@@ -38,6 +38,7 @@ HEADERS = {
 }
 
 DOMINI_AUTO = (
+    "rankings.drwhyquizlive.com",
     "vivoeventi.com", "viandantidelsud.it", "prolocoortanova.it",
     "comune.trinitapoli.bt.it", "sagradelcarciofotrinitapoli.it", "eventivicino.it", "ilborghista.it", "lovojo.it",
     "comune.stornara.fg.it", "comune.canosa.bt.it",
@@ -75,6 +76,8 @@ FONTI_VIVA = [
 ]
 
 FONTI_PORTALI = [
+    {"nome":"Dr. Why provincia Foggia","url":"https://rankings.drwhyquizlive.com/events/find?district=16&lang=it&nation=108&nresults=20&page=1&post=true&province=71&query=","dominio":"rankings.drwhyquizlive.com","curata":False,"drwhy":True,"nightlife":True,"focus_serate":True,"robots_obbligatorio":True},
+    {"nome":"Dr. Why provincia BAT","url":"https://rankings.drwhyquizlive.com/events/find?district=16&lang=it&nation=108&nresults=20&page=1&post=true&province=110&query=","dominio":"rankings.drwhyquizlive.com","curata":False,"drwhy":True,"nightlife":True,"focus_serate":True,"robots_obbligatorio":True},
     {"nome":"VivoEventi Da Italo Foggia","url":"https://vivoeventi.com/locali/da-italo-1966/","dominio":"vivoeventi.com","curata":False,"vivoeventi":True,"nightlife":True,"prefisso_schede":"/prodotto/","robots_obbligatorio":True,"max_schede":6},
     {"nome":"VivoEventi provincia Foggia","url":"https://vivoeventi.com/eventi/?provincia=fg","dominio":"vivoeventi.com","curata":False,"vivoeventi":True,"nightlife":True,"prefisso_schede":"/prodotto/","robots_obbligatorio":True,"max_schede":8},
     {"nome":"VivoEventi provincia BAT","url":"https://vivoeventi.com/eventi/?provincia=bt","dominio":"vivoeventi.com","curata":False,"vivoeventi":True,"nightlife":True,"prefisso_schede":"/prodotto/","robots_obbligatorio":True,"max_schede":8},
@@ -701,6 +704,8 @@ def classifica_categoria(testo, luogo="", fonte_url=""):
     if re.search(r"\blaborator\w*\b.{0,100}\b(?:per\s+)?(?:bambin\w*|ragazz\w*|famigli\w*)\b", t):
         return "Famiglie & Bambini"
     if re.search(r"\b(?:capodanno|san silvestro)\b", t) and re.search(r"\b(?:cenon[ei]|veglion[ei]|party|dj set|cena)\b", t):
+        return "Locali & Serate"
+    if _host_appartiene(fonte_url, "rankings.drwhyquizlive.com") and re.search(r"\bdr\.?\s*why\b",t):
         return "Locali & Serate"
     if _host_appartiene(fonte_url, "kodocollective.it") and re.search(r"\b(?:serata|dj[\s-]*set)\b", t):
         return "Locali & Serate"
@@ -3120,6 +3125,57 @@ def analizza_viandanti_ofanto(html, url, ref_dt=None):
     return [ev] if ev else []
 
 
+def analizza_calendario_drwhy(html, url, ref_dt=None):
+    """Solo righe del calendario ufficiale con sede, comune e data espliciti."""
+    if urlparse(url).hostname != "rankings.drwhyquizlive.com" or urlparse(url).path != "/events/find":
+        return []
+    soup = BeautifulSoup(html, "html.parser")
+    risultati = []
+    for tabella in soup.find_all("table"):
+        intestazioni = [x.get_text(" ", strip=True).casefold() for x in tabella.find_all("th")]
+        if not {"nome pub","indirizzo","si gioca"}.issubset(intestazioni):
+            continue
+        for tr in tabella.find_all("tr"):
+            celle = tr.find_all("td",recursive=False)
+            if len(celle)<4:
+                continue
+            link = celle[0].find("a",href=True)
+            if not link:
+                continue
+            fonte = urljoin(url,link["href"])
+            p = urlparse(fonte)
+            if p.scheme!="https" or p.hostname!="rankings.drwhyquizlive.com" or not re.fullmatch(r"/events/pub/[0-9a-f]{24}/?",p.path,re.I):
+                continue
+            sede = link.get_text(" ",strip=True)
+            if len(sede)<4 or sede.casefold()=="visualizza":
+                continue
+            indirizzo = celle[1].get_text(" ",strip=True)
+            if " - " not in indirizzo:
+                continue
+            comune=indirizzo.rsplit(" - ",1)[-1].strip()
+            citta=COMUNI_50KM.get(comune.casefold())
+            if not citta:
+                continue
+            stato=celle[3].get_text(" ",strip=True)
+            m=re.fullmatch(r"(Prossimo evento|Inaugurazione il)\s+(\d{2})/(\d{2})/(20\d{2})",stato,re.I)
+            if not m:
+                continue
+            d=_costruisci_data_sicura(int(m[2]),int(m[3]),int(m[4]))
+            if not d:
+                continue
+            giorno=d.strftime("%Y-%m-%d")
+            titolo=("Inaugurazione Dr. Why" if m[1].casefold().startswith("inaugurazione") else "Dr. Why – Quiz live")+" – "+sede
+            ev=normalizza_e_valida_evento({"titolo":titolo,"citta":citta,"luogo":sede,
+                "indirizzoMappa":indirizzo.rsplit(" - ",1)[0]+", "+citta,
+                "dataInizio":giorno,"dataFine":giorno,"dataTesto":formatta_data_italiano(giorno,giorno),
+                "descrizione":"Serata di quiz dal vivo nel calendario ufficiale Dr. Why. Orario, condizioni di ingresso e prenotazione da verificare con il locale.",
+                "costo":"Non specificato nella fonte","categoria":"Locali & Serate","fonteUrl":fonte},
+                ref_dt=ref_dt,fonte_curata_eventi=True)
+            if ev and not any(e["fonteUrl"]==ev["fonteUrl"] and e["dataInizio"]==ev["dataInizio"] for e in risultati):
+                risultati.append(ev)
+    return risultati
+
+
 def raccogli_da_portale_generico(session, fonte):
     eventi = []
     nome = fonte["nome"]
@@ -3145,6 +3201,10 @@ def raccogli_da_portale_generico(session, fonte):
             return []
         r.encoding = r.apparent_encoding or "utf-8"
         html_calendario = r.text
+        if fonte.get("drwhy"):
+            eventi=analizza_calendario_drwhy(html_calendario,url)
+            registra_statistica_fonte(nome, stato="ok", linkCandidati=len(eventi), pagineScaricate=1, eventiEstratti=len(eventi))
+            return eventi
         tipo_browser = "nightz" if fonte.get("nightz") else "ticketsms" if fonte.get("ticketsms") else ""
         if tipo_browser and not calendario_ha_link_movida(html_calendario,url,dominio,tipo_browser):
             # Il budget browser è limitato ai due calendari principali;
