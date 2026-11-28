@@ -343,6 +343,21 @@
     "fonteUrl": "https://xceed.me/it/barletta/event/domenica-29-novembre-kayma-at-atrio22/253630"
   },
   {
+    "raccoltaAutomatica": true,
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Musica & Concerti",
+    "titolo": "Accensione dell'albero di Natale con Annalisa Minetti",
+    "dataInizio": "2026-11-29",
+    "dataFine": "2026-11-29",
+    "dataTesto": "Dom 29 Nov 2026 · Ore 17:30",
+    "luogo": "Piazza Aldo Moro",
+    "descrizione": "Animazione per i bambini dalle 17:30; alle 18:00 accensione dell'albero e delle luminarie. Ospite musicale Annalisa Minetti.",
+    "fonteUrl": "https://www.batmagazine.it/notizie/2026/11/27/natale-in-grande-stile-nella-bat-andria-accende-lalbero-con-al-bano-barletta-con-annalisa-minetti/",
+    "indirizzoMappa": "Piazza Aldo Moro, Barletta",
+    "costo": "Non specificato nella fonte"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/338660_20261128_165516.jpg",
     "tipoContenuto": "evento",
     "citta": "Foggia",
@@ -719,6 +734,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/337966.html"
   },
   {
+    "raccoltaAutomatica": true,
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Attività diurne",
+    "titolo": "A Fanov – Falò dell'Immacolata",
+    "dataInizio": "2026-12-07",
+    "dataFine": "2026-12-07",
+    "dataTesto": "Lun 07 Dic 2026 · Ore 20:30",
+    "luogo": "Lungomare Pietro Paolo Mennea",
+    "descrizione": "Tradizionale falò della vigilia dell'Immacolata sul lungomare, nel programma natalizio della città.",
+    "fonteUrl": "https://europuglia.regione.puglia.it/web/press-regione/-/-segui-le-stelle.-festeggia-in-puglia-presentata-la-campagna-regionale-e-il-programma-delle-feste-negli-otto-capoluoghi-della-regione",
+    "indirizzoMappa": "Lungomare Pietro Paolo Mennea, Barletta",
+    "costo": "Non specificato nella fonte"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338102_20261126_085625.jpg",
     "tipoContenuto": "evento",
     "citta": "Foggia",
@@ -775,6 +805,21 @@
     "costo": "A pagamento",
     "descrizione": "Paladini di Francia. Spada avete voi, spada avete io! del Teatro Koreja è uno spettacolo tragicomico dedicato ai paladini di Carlo Magno. Giochi di bambini, guerra, pupi e lo spirito di Pasolini si incontrano in una prop",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335514.html"
+  },
+  {
+    "raccoltaAutomatica": true,
+    "tipoContenuto": "evento",
+    "citta": "Trani",
+    "categoria": "Musica & Concerti",
+    "titolo": "International Trani Tango Christmas Edition",
+    "dataInizio": "2026-12-10",
+    "dataFine": "2026-12-13",
+    "dataTesto": "Dal 10 al 13 Dic 2026",
+    "luogo": "Piazza Teatro e Via Zanardelli",
+    "costo": "Gratuito",
+    "descrizione": "Festival internazionale di tango in edizione invernale, con musica e ballo in Piazza Teatro e Via Zanardelli. Consultare il programma per gli orari delle singole giornate.",
+    "fonteUrl": "https://europuglia.regione.puglia.it/web/press-regione/-/-segui-le-stelle.-festeggia-in-puglia-presentata-la-campagna-regionale-e-il-programma-delle-feste-negli-otto-capoluoghi-della-regione",
+    "indirizzoMappa": "Piazza Teatro e Via Zanardelli, Trani"
   },
   {
     "tipoContenuto": "evento",
@@ -1051,6 +1096,21 @@
     "fonteUrl": "https://puglia.piazzainfesta.it/cerignola/mercatini-straordinari-de-la-cicogna-137665"
   },
   {
+    "raccoltaAutomatica": true,
+    "tipoContenuto": "evento",
+    "citta": "Andria",
+    "categoria": "Locali & Serate",
+    "titolo": "Vigilia in musica – Deeza DJ set",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "dataTesto": "Gio 24 Dic 2026",
+    "luogo": "Largo Torneo",
+    "descrizione": "DJ set di Deeza nel programma della vigilia natalizia. Orario non ancora indicato nel programma regionale.",
+    "fonteUrl": "https://europuglia.regione.puglia.it/web/press-regione/-/-segui-le-stelle.-festeggia-in-puglia-presentata-la-campagna-regionale-e-il-programma-delle-feste-negli-otto-capoluoghi-della-regione",
+    "indirizzoMappa": "Largo Torneo, Andria",
+    "costo": "Non specificato nella fonte"
+  },
+  {
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -1063,6 +1123,21 @@
     "costo": "Consulta la fonte",
     "descrizione": "Serata nel calendario ufficiale KODO con Deeza. Orari e condizioni di ingresso da verificare con il locale.",
     "fonteUrl": "https://www.kodocollective.it/"
+  },
+  {
+    "raccoltaAutomatica": true,
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Musica & Concerti",
+    "titolo": "Giordano in Jazz – Vincent Tharpe & Kenosis",
+    "dataInizio": "2026-12-25",
+    "dataFine": "2026-12-25",
+    "dataTesto": "Ven 25 Dic 2026 · Ore 21:00",
+    "luogo": "Piazza Cesare Battisti",
+    "descrizione": "Concerto natalizio di gospel e soul in piazza nell'ambito del programma Segui le stelle.",
+    "fonteUrl": "https://europuglia.regione.puglia.it/web/press-regione/-/-segui-le-stelle.-festeggia-in-puglia-presentata-la-campagna-regionale-e-il-programma-delle-feste-negli-otto-capoluoghi-della-regione",
+    "indirizzoMappa": "Piazza Cesare Battisti, Foggia",
+    "costo": "Non specificato nella fonte"
   },
   {
     "tipoContenuto": "evento",
@@ -1182,6 +1257,21 @@
     "costo": "Consulta la biglietteria",
     "descrizione": "Serata in club.",
     "fonteUrl": "https://xceed.me/it/barletta/event/luma-new-years-eve/254346"
+  },
+  {
+    "raccoltaAutomatica": true,
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Locali & Serate",
+    "titolo": "Capodanno in piazza Cavour – musica e DJ set",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "dataTesto": "Gio 31 Dic 2026",
+    "luogo": "Piazza Cavour",
+    "descrizione": "Spettacolo musicale e DJ set di San Silvestro in piazza. Artisti e orari da confermare nel programma definitivo.",
+    "fonteUrl": "https://europuglia.regione.puglia.it/web/press-regione/-/-segui-le-stelle.-festeggia-in-puglia-presentata-la-campagna-regionale-e-il-programma-delle-feste-negli-otto-capoluoghi-della-regione",
+    "indirizzoMappa": "Piazza Cavour, Foggia",
+    "costo": "Non specificato nella fonte"
   },
   {
     "tipoContenuto": "evento",
