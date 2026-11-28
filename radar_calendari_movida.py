@@ -15,7 +15,7 @@ OD = "https://osservatorio.dms.puglia.it/opendata/puglia_eventi_attivita/eventi_
 CATALOGO = "https://dati.puglia.it/v2/dataset/cosa-fare-in-puglia-progressivo/risorsa/42f8e0d3-bc1b-46b7-9fa6-7d2a8ab94992"
 
 def fonti():
-    out = [dict(nome="Quiz Dr Why v2 "+nome, tipo="drwhy", url=DR+urlencode(
+    out = [dict(nome="Quiz Dr Why v3 "+nome, tipo="drwhy", url=DR+urlencode(
         dict(district=16,lang="it",nation=108,nresults=20,page=1,post="true",province=prov,query="")),
         focus_serate=True,nightlife=True,intervallo=10800)
         for prov,nome in ((71,"Foggia"),(110,"BAT"))]
@@ -53,6 +53,29 @@ def _link(base,el,prefix):
     a,b=urlsplit(base),urlsplit(url)
     return url if b.scheme=="https" and a.netloc==b.netloc and b.path.startswith(prefix) else ""
 
+DRWHY_SEDI = {
+    "/events/pub/6aff274d7796b311c8fa7523": ("Trinitapoli", "La Taverna del Cappio"),
+    "/events/pub/6ab2891a7796b034e4d06c9d": ("Foggia", "Al Posto Giusto"),
+}
+
+def nome_sede_drwhy(url,city):
+    p=urlsplit(url)
+    sede=DRWHY_SEDI.get(p.path.rstrip("/")) if p.hostname=="rankings.drwhyquizlive.com" else None
+    return sede[1] if sede and sede[0].casefold()==str(city).strip().casefold() else ""
+
+def correggi_sede_drwhy(raw):
+    """Ripara anche le schede già pubblicate, limitatamente agli ID verificati."""
+    sede=nome_sede_drwhy(str(raw.get("fonteUrl") or ""),raw.get("citta",""))
+    if not sede:
+        return raw
+    titolo=str(raw.get("titolo") or "")
+    luogo=str(raw.get("luogo") or "")
+    if luogo==sede and titolo.endswith(" – "+sede):
+        return raw
+    if not re.match(r"^(?:Inaugurazione|Serata quiz) Dr\. Why\b",titolo,re.I):
+        return raw
+    return dict(raw,luogo=sede,titolo=titolo.split(" – ",1)[0]+" – "+sede)
+
 def parse_drwhy(html,base,today,comuni):
     out=[]
     for tr in BeautifulSoup(html,"html.parser").select("tr"):
@@ -66,9 +89,13 @@ def parse_drwhy(html,base,today,comuni):
         if not url or not m or not addr:
             continue
         street,city=addr.rsplit(" - ",1)
-        venue=_text(a)
-        if venue.casefold() in ("visualizza",""):
-            venue=_text(cells[0]).replace("Visualizza","").strip()
+        venue=nome_sede_drwhy(url,city)
+        if not venue:
+            # La prima colonna "Nome pub" contiene il nome e il pulsante Visualizza;
+            # il link può invece contenere l'indirizzo o essere solo un'icona.
+            venue=re.sub(r"\s*\bVisualizza\b\s*"," ",_text(cells[0]),flags=re.I).strip()
+            if not venue or venue.casefold()==addr.casefold() or re.match(r"^(?:via|viale|piazza|corso|largo|contrada|strada|vicolo)\b",venue,re.I) or " - " in venue and venue.rsplit(" - ",1)[-1].strip().casefold() in comuni:
+                continue
         title=("Inaugurazione Dr. Why" if m[1].casefold().startswith("inaugurazione") else "Serata quiz Dr. Why")+" – "+venue
         raw=_record(title,city,venue,street+", "+city,_date(m[2]),url,today,comuni,
                     "Quiz dal vivo Dr. Why. Orari e modalità di accesso da verificare presso il locale.")
