@@ -444,6 +444,13 @@
       "calendario": "https://iltaccodibacco.it/trani/santo-graal/",
       "social": "https://www.instagram.com/santograaltrani/",
       "evidenzaSocial": "https://restaurantguru.it/Santo-Graal-Trani"
+    },
+    {
+      "nome": "Your Event",
+      "alias": [
+        "Your Event"
+      ],
+      "evidenza": "https://rankings.drwhyquizlive.com/events/find?district=16&lang=it&nation=108&nresults=20&page=1&post=true&province=110&query="
     }
   ],
   "Bisceglie": [
@@ -481,6 +488,13 @@
         "da sergio e davide"
       ],
       "evidenza": "https://iltaccodibacco.it/puglia/eventi/337373.html"
+    },
+    {
+      "nome": "Trapetum",
+      "alias": [
+        "Trapetum"
+      ],
+      "evidenza": "https://rankings.drwhyquizlive.com/events/find?district=16&lang=it&nation=108&nresults=20&page=1&post=true&province=110&query="
     }
   ],
   "Manfredonia": [
@@ -550,6 +564,13 @@
       ],
       "calendario": "https://www.manfredoniaeventi.com/luogo/quota-7/",
       "evidenza": "https://www.manfredoniaeventi.com/evento/sapori-e-musica-saxmoods-live-quota-7-manfredonia-27-novembre-2026/"
+    },
+    {
+      "nome": "Jon Bull",
+      "alias": [
+        "Jon Bull"
+      ],
+      "evidenza": "https://rankings.drwhyquizlive.com/events/find?district=16&lang=it&nation=108&nresults=20&page=1&post=true&province=71&query="
     }
   ],
   "Foggia": [
@@ -607,6 +628,13 @@
         "rotarott"
       ],
       "evidenza": "https://www.kodocollective.it/"
+    },
+    {
+      "nome": "Al Posto Giusto",
+      "alias": [
+        "Al Posto Giusto"
+      ],
+      "evidenza": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it"
     }
   ],
   "Orta Nova": [
@@ -669,6 +697,15 @@
       ],
       "evidenza": "https://restaurantguru.it/THE-GARRISON-PUB-Stornarella",
       "nota": "Anagrafica per discovery, eventi da verificare."
+    }
+  ],
+  "Trinitapoli": [
+    {
+      "nome": "La Taverna del Cappio",
+      "alias": [
+        "La Taverna del Cappio"
+      ],
+      "evidenza": "https://rankings.drwhyquizlive.com/events/pub/6aff274d7796b311c8fa7523?lang=it"
     }
   ]
 }

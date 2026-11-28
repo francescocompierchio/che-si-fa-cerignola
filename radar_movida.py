@@ -6,7 +6,7 @@ from datetime import date
 import capodanno
 from urllib.parse import urlencode,urlparse
 
-FORMATI=re.compile(r"\b(?:jam session|open mic|quiz game|music quiz|cervellone|tribut[oi]|tribute|live|dj[\s-]*set|deejay|karaoke|clubbing|discotec\w*|club night|party|apericena|aperitivo musicale|dinner show|cena spettacolo|serata latin[ae]|bachata|salsa|reggaeton|techno|house music|musica dal vivo|vinyl di wine|vinyl set|music selection|opening(?: winter| summer)? season|opening party|serata a tema|serata anni|piano bar)\b",re.I)
+FORMATI=re.compile(r"\b(?:jam session|open mic|quiz game|music quiz|quiz dal vivo|dr\.?\s*why|cervellone|tribut[oi]|tribute|live|dj[\s-]*set|deejay|karaoke|clubbing|discotec\w*|club night|party|apericena|aperitivo musicale|dinner show|cena spettacolo|serata latin[ae]|bachata|salsa|reggaeton|techno|house music|musica dal vivo|vinyl di wine|vinyl set|music selection|opening(?: winter| summer)? season|opening party|serata a tema|serata anni|piano bar)\b",re.I)
 LIVE=re.compile(r"\b(?:concerto|concerti|jazz|rock|blues|band|jam session|live|musica dal vivo|tribut[oi]|tribute)\b",re.I)
 SCARTO=re.compile(r"\b(?:convegno|seminario|presentazione del libro|annullat[oa]|rinviat[oa]|cronaca|arrestat[oa]|incidente)\b",re.I)
 SEDI=re.compile(r"\b(?:pub|discopub|disco bar|club|lounge|bistrot|wine bar|bar|bohemien|bohémien|santo graal|cafe des artistes|café des artistes|da sergio e davide|cialuna)\b",re.I)
@@ -147,6 +147,22 @@ def fonti(registro,anagrafiche,oggi=None,promoter=None):
                     f["url"]=f["url"].replace("when%3A30d","when%3A7d")
                     f["promoter_mirato"]=True
                     rss.append(f)
+    # Artisti documentati: ricerca nominativa, non calendario inventato.
+    for nome, comune, alias in (
+        ("Angelo Erinnio DJ", "Cerignola", ["Angelo Erinnio","Angelo Erinnio Eventi"]),
+        ("3puntozero", "Cerignola", ["3puntozero","3Puntozero"]),
+        ("ZeroxZero", "Cerignola", ["ZeroxZero"]),
+        ("VASCO.ROCK", "Orta Nova", ["VASCO.ROCK","Vasco Rock"]),
+    ):
+        q = "("+" OR ".join('"'+x+'"' for x in alias)+") "+temi
+        rss.append(feed("Artista "+nome, q+" "+'"'+comune+'"', comune, alias))
+    for zona, comuni in (
+        ("Reali Siti", '(Cerignola OR "Orta Nova" OR Stornara OR Stornarella OR Trinitapoli OR "San Ferdinando di Puglia" OR Canosa OR Ordona OR Carapelle)'),
+        ("Vulture", '(Lavello OR Melfi OR Venosa OR Candela OR "Ascoli Satriano" OR Rionero OR Rapolla)'),
+        ("Costa e BAT", '(Barletta OR Trani OR Bisceglie OR Andria OR Manfredonia OR Zapponeta OR "Margherita di Savoia")'),
+        ("Capitanata", '(Foggia OR Lucera OR Bovino OR Deliceto OR Troia OR Accadia)'),
+    ):
+        rss.append(feed("Circuiti quiz "+zona, comuni+' ("Dr. Why" OR "Dr Why" OR Cervellone OR "quiz musicale" OR "music quiz")'))
     # Solo in stagione, con il validatore Capodanno dedicato: il filtro
     # nightlife generico scarterebbe i pranzi e i cenoni senza DJ.
     anno=capodanno.stagione(oggi or date.today())
