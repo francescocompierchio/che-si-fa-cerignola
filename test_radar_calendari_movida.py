@@ -11,6 +11,18 @@ class TestCalendariMovida(unittest.TestCase):
         rows=r.parse_drwhy(html,r.DR,TODAY,COMUNI)
         self.assertEqual(len(rows),1)
         self.assertEqual(rows[0]["dataInizio"],"2026-12-01")
+    def test_drwhy_nome_separato_da_link_indirizzo(self):
+        html='<table><tr><td>Pub A <a href="/events/pub/abc">Visualizza</a></td><td>Via Roma 76 - Trinitapoli</td><td></td><td>Prossimo evento 01/12/2026</td></tr></table>'
+        rows=r.parse_drwhy(html,r.DR,TODAY,COMUNI)
+        self.assertEqual(rows[0]["luogo"],"Pub A")
+    def test_riparazione_scheda_pubblicata(self):
+        raw=dict(citta="Foggia",titolo="Serata quiz Dr. Why – Via Bruno, 10 - Foggia",luogo="Via Bruno, 10 - Foggia",fonteUrl="https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it")
+        ev=r.correggi_sede_drwhy(raw)
+        self.assertEqual(ev["luogo"],"Al Posto Giusto")
+        self.assertEqual(ev["titolo"],"Serata quiz Dr. Why – Al Posto Giusto")
+    def test_indirizzo_non_diventa_sede(self):
+        html='<table><tr><td><a href="/events/pub/abc">Via Roma 76 - Trinitapoli</a></td><td>Via Roma 76 - Trinitapoli</td><td></td><td>Prossimo evento 01/12/2026</td></tr></table>'
+        self.assertEqual(r.parse_drwhy(html,r.DR,TODAY,COMUNI),[])
     def test_cervellone(self):
         html='<table><tr><td><a href="?eventid=12">Martedì01/12/2026</a></td><td><a href="?locid=2">Pub A</a></td><td>Foggia</td><td>FG</td><td>Puglia</td></tr><tr><td><a href="?eventid=13">01/12/2026</a></td><td><a>Pub B</a></td><td>Roma</td><td>RM</td><td>Lazio</td></tr></table>'
         rows=r.parse_cervellone(html,r.CV,TODAY,COMUNI)

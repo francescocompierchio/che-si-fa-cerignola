@@ -1234,6 +1234,7 @@ def evento_incontro_autore(titolo, descrizione):
 
 
 def normalizza_e_valida_evento(raw, ref_dt=None, fonte_curata_eventi=False):
+    raw = radar_calendari_movida.correggi_sede_drwhy(raw)
     # Un articolo del febbraio 2026 non può documentare il Carnevale 2027.
     if (raw.get("fonteUrl") or "").rstrip("/") == "https://www.cerignolaviva.it/notizie/il-carnevale-ortese-2026-e-pronto-a-colorare-le-strade-di-orta-nova":
         return None

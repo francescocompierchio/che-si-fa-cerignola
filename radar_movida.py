@@ -152,6 +152,12 @@ def fonti(registro,anagrafiche,oggi=None,promoter=None):
         ("Angelo Erinnio DJ", "Cerignola", ["Angelo Erinnio","Angelo Erinnio Eventi"]),
         ("3puntozero", "Cerignola", ["3puntozero","3Puntozero"]),
         ("ZeroxZero", "Cerignola", ["ZeroxZero"]),
+        ("Maurizio Divito DJ", "Cerignola", ["Maurizio Divito","DJ Maurizio Divito"]),
+        ("Man in Blues", "Cerignola", ["Man in Blues"]),
+        ("Cute Music Band", "Cerignola", ["Cute Music Band"]),
+        ("Herpes Live Band", "Calitri", ["Herpes Live Band"]),
+        ("The Peripheries", "Barletta", ["The Peripheries"]),
+        ("Soundiff", "Barletta", ["Soundiff","Musica in periferia"]),
         ("VASCO.ROCK", "Orta Nova", ["VASCO.ROCK","Vasco Rock"]),
     ):
         q = "("+" OR ".join('"'+x+'"' for x in alias)+") "+temi
@@ -163,6 +169,16 @@ def fonti(registro,anagrafiche,oggi=None,promoter=None):
         ("Capitanata", '(Foggia OR Lucera OR Bovino OR Deliceto OR Troia OR Accadia)'),
     ):
         rss.append(feed("Circuiti quiz "+zona, comuni+' ("Dr. Why" OR "Dr Why" OR Cervellone OR "quiz musicale" OR "music quiz")'))
+    # Nuove guide musicali: solo discovery indicizzata, nessuno scraping
+    # diretto delle piattaforme; data e sede richiedono una fonte verificabile.
+    for nome, host in (("Bandsintown","bandsintown.com"),("Rockol","rockol.it"),("Soundiff","soundiff.it"),("Mapulia","mapulia.org")):
+        for zona, comuni in (
+            ("Cerignola e Reali Siti",'(Cerignola OR "Orta Nova" OR Stornara OR Stornarella OR Trinitapoli OR Canosa OR Lavello)'),
+            ("Capitanata e BAT",'(Foggia OR Manfredonia OR Barletta OR Trani OR Bisceglie OR Andria OR Melfi OR Venosa)'),
+        ):
+            f=feed("Calendario artisti "+nome+" "+zona,f'site:{host} {comuni} (concerto OR live OR "dj set" OR tour OR "cover band")')
+            f.update(solo_scoperta=True,max_schede_rss=3)
+            rss.append(f)
     # Solo in stagione, con il validatore Capodanno dedicato: il filtro
     # nightlife generico scarterebbe i pranzi e i cenoni senza DJ.
     anno=capodanno.stagione(oggi or date.today())
