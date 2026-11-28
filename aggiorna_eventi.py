@@ -958,6 +958,37 @@ def orario_data_strutturata(valore):
     return " · Ore " + m.group(1) + ":" + m.group(2)
 
 
+def orario_documentato_descrizione(descrizione, data_inizio, data_fine):
+    """Recupera un orario esplicito legato alla data, mai da una rassegna o da un orario ambiguo."""
+    if data_inizio != data_fine or not _data_iso_valida(data_inizio):
+        return ""
+    testo = rimuovi_riferimenti_pubblicazione(str(descrizione or ""))
+    # Scadenze, biglietteria, prenotazioni e orari di pubblicazione non sono inizio evento.
+    if re.search(r"\b(?:entro|scadenza|termine|pubblicat[oa]|aggiornat[oa]|"
+                 r"prenotazion[ei]|biglietteria|prevendit[ae]|chiusura|fino alle)\b", testo, re.I):
+        return ""
+    dt = datetime.strptime(data_inizio, "%Y-%m-%d")
+    mesi = "|".join(sorted(MESI_IT, key=len, reverse=True))
+    ora = r"([01]?\d|2[0-3])[:.]([0-5]\d)(?!\d)"
+    pattern = rf"\b(\d{{1,2}})\s+({mesi})(?:\s+(20\d{{2}}))?\s*,?\s+(?:alle\s+ore|alle|ore|dalle\s+ore|dalle)\s+{ora}"
+    # Anche un secondo orario espresso diversamente rende l'estrazione incerta.
+    tutti = {(int(m[1]), int(m[2])) for m in re.finditer(r"\b" + ora, testo)}
+    candidati = list(re.finditer(pattern, testo, re.I))
+    if len(candidati) != 1 or len(tutti) != 1:
+        return ""
+    g, mese, anno, h, minuti = candidati[0].groups()
+    if (int(g), MESI_IT[mese.casefold()], int(anno) if anno else dt.year) != (dt.day, dt.month, dt.year):
+        return ""
+    if not giorno_settimana_compatibile(testo, data_inizio):
+        return ""
+    # Esclude intervalli di giorni anche se una fonte ha riportato un solo giorno.
+    if re.search(rf"\b(?:dal|da)\s+\d{{1,2}}\s+(?:al\s+\d{{1,2}}|(?:{mesi})\s+al)\b", testo, re.I):
+        return ""
+    if re.search(r"\b\d{1,2}\s*(?:,|e|ed|[-–])\s*\d{1,2}\s+(?:" + mesi + r")\b", testo, re.I):
+        return ""
+    return f" · Ore {int(h):02d}:{minuti}"
+
+
 def estrai_eventi_jsonld(obj, trovati):
     if isinstance(obj, list):
         for item in obj:
@@ -1338,6 +1369,8 @@ def normalizza_e_valida_evento(raw, ref_dt=None, fonte_curata_eventi=False):
 
     if not d_txt:
         d_txt = formatta_data_italiano(d1, d2)
+    if not re.search(r"\b(?:ore|alle|dalle|h)\s*\d|\b(?:[01]?\d|2[0-3])[:.][0-5]\d\b", d_txt, re.I):
+        d_txt += orario_documentato_descrizione(descrizione, d1, d2)
 
     costo = str(raw.get("costo") or "").strip() or "Non specificato nella fonte"
     desc_finale = rimuovi_riferimenti_pubblicazione(descrizione) if descrizione else ""
