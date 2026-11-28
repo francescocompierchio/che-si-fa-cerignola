@@ -33,4 +33,14 @@ jobs:
           for path in index.html manifest.json sw.js "$asset" "$community" "$tools" eventi.json; do
             curl -fsSL --max-time 20 -o /dev/null -w "%{http_code} %{size_download} %{url_effective}\n" "${base}${path}"
           done
+          # Controlla proprio il link diffuso su WhatsApp, senza un nuovo parametro di cache bust.
+          legacy="${base}?installa=1&utm_source=whatsapp&utm_medium=social&utm_campaign=installa_app"
+          for n in $(seq 1 16); do
+            if curl -fsSL --max-time 12 -H 'Cache-Control: no-cache' "$legacy" -o /tmp/csf-legacy.html && grep -Fq 'I vecchi link condivisi aprono sempre la home' /tmp/csf-legacy.html; then
+              echo "Link WhatsApp storico: HTML corretto raggiungibile" >> "$GITHUB_STEP_SUMMARY"
+              break
+            fi
+            if [ "$n" -eq 16 ]; then echo "::error::Link WhatsApp storico restituisce ancora una versione obsoleta"; exit 1; fi
+            sleep 10
+          done
           echo "Homepage e risorse raggiungibili" >> "$GITHUB_STEP_SUMMARY"

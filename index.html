@@ -1774,6 +1774,8 @@ html.csf-side-open{overflow:hidden}
     btnCloseInstall?.addEventListener("click",()=>chiudiInstallazione());
     window.addEventListener("beforeinstallprompt",aggiornaDisponibilitaHome);
     aggiornaDisponibilitaHome();
+    // La guida è sempre chiusa all’avvio, anche con link storici.
+    chiudiInstallazione(false);
     if(richiestaInstallazione){
       // I vecchi link condivisi aprono sempre la home, non il pannello.
       // Mantieni gli altri parametri (es. attribuzione) e i link agli eventi.
