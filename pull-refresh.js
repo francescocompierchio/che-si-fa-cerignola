@@ -5,26 +5,20 @@
   document.documentElement.dataset.csfRefreshVersion="2";
   const modalSelector="dialog[open],.modal-backdrop.open,.venues-drawer.open";
   const innerSelector=".drawer-body,.modal-box,.csf-side-dialog,#csfc-panel,#csfc-feed,#csfc-moderation";
-  // A fixed drawer is not the document's scroll container. Keep its backdrop
-  // stationary, and keep a small nonzero document offset in the native WebView.
-  // The original offset is restored on close; no visible change to the panel.
+  // A fixed drawer is not the document's scroll container. Keep the backdrop
+  // stationary without adding any artificial scroll offset.
   function syncPanel(){
     const open=!!document.querySelector(modalSelector);
     if(open&&!panelLock){
       const y=rootY();
-      // Only a native Android WebView needs the nonzero root offset.
-      // Compensate it with equal document padding, preserving all screen coordinates.
-      const nativeGuard=/\bwv\b/i.test(navigator.userAgent)&&y<8;
-      panelLock={original:y,anchor:y+(nativeGuard?8:0),nativeGuard};
+      panelLock={original:y,anchor:y};
       document.documentElement.classList.add("csf-scroll-isolated");
-      if(nativeGuard)document.documentElement.classList.add("csf-native-scroll-guard");
-      window.scrollTo(0,panelLock.anchor);
     }else if(!open&&panelLock){
       const locked=panelLock;
       const displaced=Math.abs(rootY()-locked.anchor)>1;
-      const y=displaced?Math.max(0,rootY()-(locked.nativeGuard?8:0)):locked.original;
+      const y=displaced?rootY():locked.original;
       panelLock=null;
-      document.documentElement.classList.remove("csf-scroll-isolated","csf-native-scroll-guard");
+      document.documentElement.classList.remove("csf-scroll-isolated");
       window.scrollTo(0,y);
     }
   }
