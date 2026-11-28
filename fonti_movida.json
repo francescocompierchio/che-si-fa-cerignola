@@ -532,6 +532,24 @@
       ],
       "calendario": "https://manfredoniaeventi.com/luogo/vetus-vallum/",
       "evidenza": "https://manfredoniaeventi.com/evento/marechia-xmas-night-2026-dj-set-con-ambro-e-cyrox-manfredonia-19-dicembre-2026/"
+    },
+    {
+      "nome": "Calamarando",
+      "alias": [
+        "Calamarando"
+      ],
+      "calendario": "https://manfredoniaeventi.com/luogo/calamarando/",
+      "evidenza": "https://manfredoniaeventi.com/luogo/calamarando/",
+      "nota": "Calendario pubblico con precedenti DJ set; nessun evento futuro confermato al 28 novembre 2026."
+    },
+    {
+      "nome": "Quota 7",
+      "alias": [
+        "Quota 7",
+        "Quota7"
+      ],
+      "calendario": "https://www.manfredoniaeventi.com/luogo/quota-7/",
+      "evidenza": "https://www.manfredoniaeventi.com/evento/sapori-e-musica-saxmoods-live-quota-7-manfredonia-27-novembre-2026/"
     }
   ],
   "Foggia": [
@@ -600,6 +618,15 @@
       ],
       "evidenza": "https://bountykillerpub.com/",
       "social": "https://www.facebook.com/Bounty-Killer-Pub-182694925088931/"
+    },
+    {
+      "nome": "Movida Cafè",
+      "alias": [
+        "Movida Cafè",
+        "Movida Caffè"
+      ],
+      "evidenza": "https://restaurantguru.it/Movida-Orta-Nova",
+      "nota": "Anagrafica per discovery, serate musicali menzionate in recensioni; non prova di eventi futuri."
     }
   ],
   "Canosa di Puglia": [
@@ -611,6 +638,37 @@
       ],
       "evidenza": "https://www.collextrofoodart.com/eventi",
       "social": "https://www.instagram.com/collexstro/"
+    },
+    {
+      "nome": "Jolie le Club",
+      "alias": [
+        "Jolie le Club"
+      ],
+      "calendario": "https://iltaccodibacco.it/canosa-di-puglia/jolie-le-club",
+      "facebook": "https://www.facebook.com/jolieleclub/",
+      "evidenza": "https://iltaccodibacco.it/canosa-di-puglia/jolie-le-club",
+      "nota": "Anagrafica pubblica; nessun evento in programma, attività attuale da confermare."
+    }
+  ],
+  "Stornara": [
+    {
+      "nome": "The Hangover",
+      "alias": [
+        "The Hangover"
+      ],
+      "evidenza": "https://www.aperitribe.com/aperitivo/stornara",
+      "nota": "Pub censito in directory; anagrafica per discovery, non prova di serate o apertura attuale."
+    }
+  ],
+  "Stornarella": [
+    {
+      "nome": "The Garrison Pub",
+      "alias": [
+        "The Garrison Pub",
+        "Garrison Pub"
+      ],
+      "evidenza": "https://restaurantguru.it/THE-GARRISON-PUB-Stornarella",
+      "nota": "Anagrafica per discovery, eventi da verificare."
     }
   ]
 }
