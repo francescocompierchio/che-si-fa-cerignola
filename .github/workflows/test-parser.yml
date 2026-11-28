@@ -6,6 +6,9 @@ on:
       - main
     paths:
       - "aggiorna_eventi.py"
+      - "radar_movida.py"
+      - "fonti_movida.json"
+      - "test_radar_movida.py"
       - "apprendimento.py"
       - "discovery_locale.py"
       - "fonti_editori.py"

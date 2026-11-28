@@ -63,3 +63,11 @@ class RadarMovidaTest(unittest.TestCase):
         self.assertTrue(any("site:alchimiacucinaevino.eatbu.com" in x for x in q))
         self.assertTrue(any('site:instagram.com "alchimia.cucinaevino"' in x for x in q))
         self.assertTrue(any("disc jockey" in x for x in q))
+
+    def test_comuni_minori(self):
+        _,rss=r.fonti({},[])
+        comuni={f.get('comune_radar') for f in rss if 'Comune minore ' in f['nome']}
+        self.assertIn('Ordona',comuni)
+        self.assertIn('Palazzo San Gervasio',comuni)
+        self.assertIn('Monticchio',comuni)
+        self.assertTrue(all(f['max_schede_rss']==2 for f in rss if 'Comune minore ' in f['nome']))
