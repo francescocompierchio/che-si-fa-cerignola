@@ -12,13 +12,19 @@
     const open=!!document.querySelector(modalSelector);
     if(open&&!panelLock){
       const y=rootY();
-      panelLock={original:y,anchor:Math.max(8,y)};
+      // Only a native Android WebView needs the nonzero root offset.
+      // Compensate it with equal document padding, preserving all screen coordinates.
+      const nativeGuard=/\bwv\b/i.test(navigator.userAgent)&&y<8;
+      panelLock={original:y,anchor:y+(nativeGuard?8:0),nativeGuard};
       document.documentElement.classList.add("csf-scroll-isolated");
+      if(nativeGuard)document.documentElement.classList.add("csf-native-scroll-guard");
       window.scrollTo(0,panelLock.anchor);
     }else if(!open&&panelLock){
-      const y=panelLock.original;
+      const locked=panelLock;
+      const displaced=Math.abs(rootY()-locked.anchor)>1;
+      const y=displaced?Math.max(0,rootY()-(locked.nativeGuard?8:0)):locked.original;
       panelLock=null;
-      document.documentElement.classList.remove("csf-scroll-isolated");
+      document.documentElement.classList.remove("csf-scroll-isolated","csf-native-scroll-guard");
       window.scrollTo(0,y);
     }
   }

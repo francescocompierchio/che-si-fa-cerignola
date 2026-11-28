@@ -89,7 +89,8 @@
     * { box-sizing: border-box; }
     html, body { overscroll-behavior-y: none; }
     .drawer-body, .modal-backdrop, .modal-box, .csf-side-dialog, #csfc-panel, #csfc-feed, #csfc-moderation { overscroll-behavior-y: none; }
-    html.csf-scroll-isolated { overflow-y: hidden; overscroll-behavior: none; }
+    html.csf-scroll-isolated { overflow-y: hidden; overscroll-behavior: none; overflow-anchor:none; }
+    html.csf-native-scroll-guard body { padding-top:8px; }
     .venues-drawer { overflow: hidden; }
     .drawer-header { flex-shrink: 0; }
     .drawer-body { min-height: 0; touch-action: pan-y pinch-zoom; -webkit-overflow-scrolling: touch; }

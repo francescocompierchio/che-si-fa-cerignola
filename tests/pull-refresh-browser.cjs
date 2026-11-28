@@ -3,7 +3,7 @@ const assert=require("node:assert/strict");
 (async()=>{
   const browser=await chromium.launch();
   try{
-    const page=await browser.newPage({viewport:{width:393,height:852},isMobile:true,hasTouch:true,serviceWorkers:"block"});
+    const page=await browser.newPage({viewport:{width:393,height:852},isMobile:true,hasTouch:true,serviceWorkers:"block",userAgent:"Mozilla/5.0 (Linux; Android 16; Pixel 9; wv) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36"});
     await page.route("**/*",r=>r.request().url().startsWith("http://127.0.0.1:8765/")?r.continue():r.abort());
     await page.goto("http://127.0.0.1:8765/index.html");
     await page.locator("#events-container").waitFor();
@@ -24,11 +24,13 @@ const assert=require("node:assert/strict");
     assert.ok(await page.evaluate(()=>scrollY<700),"Scorrimento reale verso l'alto");
     // Real Instagram venues drawer, not a synthetic placeholder.
     await page.evaluate(()=>window.scrollTo(0,0));
+    const searchTop=await page.locator("#search-input").evaluate(n=>n.getBoundingClientRect().top);
     await page.locator("#btn-open-venues").tap();
     const drawer=page.locator("#venues-drawer"),body=drawer.locator(".drawer-body");
     await drawer.waitFor({state:"visible"});
     await page.waitForFunction(()=>document.documentElement.classList.contains("csf-scroll-isolated"));
     await page.waitForFunction(()=>window.scrollY>=7);
+    assert.ok(Math.abs((await page.locator("#search-input").evaluate(n=>n.getBoundingClientRect().top))-searchTop)<=1,"WebView guard must not displace home content");
     await body.evaluate(n=>n.scrollTop=Math.min(500,n.scrollHeight-n.clientHeight));
     const initial=await body.evaluate(n=>n.scrollTop);
     assert.ok(initial>30,"Instagram drawer has a real scroll range");
