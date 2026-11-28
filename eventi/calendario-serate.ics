@@ -244,13 +244,13 @@ DTSTART;VALUE=DATE:20261128
 DTEND;VALUE=DATE:20261129
 SUMMARY:Barletta | CTRL+Z in concerto – Barletta
 LOCATION:Caffè Letterario\, Via Geremia di Scanno\, 94\, Barletta
-DESCRIPTION:Sab 28 Nov 2026\nSabato 28 novembre 2026 alle ore 21:30\, i CTR
- L+Z saranno in concerto al Caffè Letterario di Barletta\, in Via Geremia 
- Di Scanno 94/96. Ingresso gratuito. La band alternative rock barese presen
- terà dal vivo i brani dell’EP\nAccesso: Ingresso libero\nVerifica varia
- zioni\, orari e fonte nella scheda.\nhttps://francescocompierchio.github.i
- o/che-si-fa-cerignola/eventi/barletta-2026-11-28-barletta-ctrl-z-in-concer
- to.html
+DESCRIPTION:Sab 28 Nov 2026 · Ore 21:30\nSabato 28 novembre 2026 alle ore 
+ 21:30\, i CTRL+Z saranno in concerto al Caffè Letterario di Barletta\, in
+  Via Geremia Di Scanno 94/96. Ingresso gratuito. La band alternative rock 
+ barese presenterà dal vivo i brani dell’EP\nAccesso: Ingresso libero\nV
+ erifica variazioni\, orari e fonte nella scheda.\nhttps://francescocompier
+ chio.github.io/che-si-fa-cerignola/eventi/barletta-2026-11-28-barletta-ctr
+ l-z-in-concerto.html
 URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
  tta-2026-11-28-barletta-ctrl-z-in-concerto.html
 TRANSP:TRANSPARENT
@@ -264,13 +264,13 @@ DTEND;VALUE=DATE:20261129
 SUMMARY:Bisceglie | ALAMAR SYMPHONIC CONCERT Ana Carla Maza & l'Orchestra I
  CO della Magna Gre – Bisceglie
 LOCATION:Teatro Garibaldi\, Piazza Regina Margherita\, Bisceglie
-DESCRIPTION:Sab 28 Nov 2026\nALAMAR SYMPHONIC CONCERT Un viaggio musicale a
- ttraverso l'America Latina Bisceglie in Musica 2026/2027 28 novembre ore 2
- 1.00 Teatro Garibaldi\, Bisceglie Ana Carla Maza violoncello Jose Miguel R
- odilla direttore Orchestra\nAccesso: A pagamento\nVerifica variazioni\, or
- ari e fonte nella scheda.\nhttps://francescocompierchio.github.io/che-si-f
- a-cerignola/eventi/bisceglie-2026-11-28-bisceglie-alamar-symphonic-concert
- -ana-carla-maza-l-orchestra-ico-della-magna-gre.html
+DESCRIPTION:Sab 28 Nov 2026 · Ore 21:00\nALAMAR SYMPHONIC CONCERT Un viagg
+ io musicale attraverso l'America Latina Bisceglie in Musica 2026/2027 28 n
+ ovembre ore 21.00 Teatro Garibaldi\, Bisceglie Ana Carla Maza violoncello 
+ Jose Miguel Rodilla direttore Orchestra\nAccesso: A pagamento\nVerifica va
+ riazioni\, orari e fonte nella scheda.\nhttps://francescocompierchio.githu
+ b.io/che-si-fa-cerignola/eventi/bisceglie-2026-11-28-bisceglie-alamar-symp
+ honic-concert-ana-carla-maza-l-orchestra-ico-della-magna-gre.html
 URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/bisce
  glie-2026-11-28-bisceglie-alamar-symphonic-concert-ana-carla-maza-l-orches
  tra-ico-della-magna-gre.html
@@ -306,6 +306,26 @@ DESCRIPTION:Dom 29 Nov 2026\nSerata in club pubblicata sul calendario Xceed
  etta-2026-11-29-kayma-at-atrio22.html
 URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
  tta-2026-11-29-kayma-at-atrio22.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bisceglie-2026-11-30-l-illustratore-marco-petrella-e-l-ultimo-ospite-di
+ -novembre-alle-vecchie-segherie-mas@chesifacerignola
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:L’illustratore Marco Petrella è l’ultimo ospite di novembre al
+ le Vecchie Segherie Mas – Bisceglie
+LOCATION:Vecchie Segherie Mastrototaro Appuntamento\, Bisceglie
+DESCRIPTION:Lun 30 Nov 2026 · Ore 19:00\nAppuntamento il 30 novembre\, all
+ e 19:00\, per la presentazione di “Si muove la città”\nAccesso: Non s
+ pecificato nella fonte\nVerifica variazioni\, orari e fonte nella scheda.\
+ nhttps://francescocompierchio.github.io/che-si-fa-cerignola/eventi/biscegl
+ ie-2026-11-30-l-illustratore-marco-petrella-e-l-ultimo-ospite-di-novembre-
+ alle-vecchie-segherie-mas.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/bisce
+ glie-2026-11-30-l-illustratore-marco-petrella-e-l-ultimo-ospite-di-novembr
+ e-alle-vecchie-segherie-mas.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -355,13 +375,13 @@ DTEND;VALUE=DATE:20261205
 SUMMARY:Bisceglie | JUKE BOX live con Adriano – Bisceglie
 LOCATION:da Sergio e Davide\, Panoramica umberto paternostro\, 273\, Bisceg
  lie
-DESCRIPTION:Ven 04 Dic 2026\nVenerdì 4 DICEMBRE\, ore 21:00 pronti per una
-  bellissima serata come l'ultima che avete trascorso in un villaggio vacan
- ze? In compagnia di Adriano\, performer e intrattenitore nei più conosciu
- ti villaggi vacanze potrete vi\nAccesso: Ingresso libero\nVerifica variazi
- oni\, orari e fonte nella scheda.\nhttps://francescocompierchio.github.io/
- che-si-fa-cerignola/eventi/bisceglie-2026-12-04-bisceglie-juke-box-live-co
- n-adriano.html
+DESCRIPTION:Ven 04 Dic 2026 · Ore 21:00\nVenerdì 4 DICEMBRE\, ore 21:00 p
+ ronti per una bellissima serata come l'ultima che avete trascorso in un vi
+ llaggio vacanze? In compagnia di Adriano\, performer e intrattenitore nei 
+ più conosciuti villaggi vacanze potrete vi\nAccesso: Ingresso libero\nVer
+ ifica variazioni\, orari e fonte nella scheda.\nhttps://francescocompierch
+ io.github.io/che-si-fa-cerignola/eventi/bisceglie-2026-12-04-bisceglie-juk
+ e-box-live-con-adriano.html
 URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/bisce
  glie-2026-12-04-bisceglie-juke-box-live-con-adriano.html
 TRANSP:TRANSPARENT
