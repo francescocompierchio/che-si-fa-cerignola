@@ -1,0 +1,18 @@
+name: Tutela credenziali repository
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controllo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Controllo file tracciati senza divulgazione segreti
+        run: python3 scripts/verifica_segreti.py
