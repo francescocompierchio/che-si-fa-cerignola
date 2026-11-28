@@ -1,6 +1,6 @@
 "use strict";
 (function(){
-  const TOP=1, LOCK=12, TRIGGER=100;
+  const TOP=1, LOCK=6, TRIGGER=100;
   let gesture=null, refreshing=false, indicator=null, panelLock=null, innerGesture=null;
   document.documentElement.dataset.csfRefreshVersion="2";
   const modalSelector="dialog[open],.modal-backdrop.open,.venues-drawer.open";
