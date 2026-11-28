@@ -27,6 +27,7 @@ import radar_food
 import radar_movida
 import telegram_eventi
 import radar_territorio
+import radar_autonomo_movida
 import fonti_editori
 import radar_calendari_movida
 
@@ -3841,7 +3842,10 @@ def esegui_aggiornamento():
     radar_territorio.aggiorna_registro(memoria, copertura_iniziale, approvati, oggi_stagionale, now)
     copertura_ricerca = apprendimento.copertura_unita(copertura_iniziale, approvati, sono_duplicati)
     ricerche_territoriali = radar_territorio.ricerche(memoria, copertura_ricerca, oggi_stagionale, priorita_km, comuni, registro_cerignola())
+    radar_autonomo_movida.osserva(memoria, precedenti_auto + manuali_admin + approvati, oggi_stagionale, comuni, registro_locali_movida(), now)
+    fonti_autonome = radar_autonomo_movida.pianifica(memoria, now, priorita_km, comuni, set(DOMINI_AUTO))
     fonti_adattive = (ricerche_territoriali
+                      + fonti_autonome
                       + apprendimento.fonti_adattive_weekend(memoria,copertura_iniziale,oggi_stagionale)
                       + apprendimento.esplora_candidati(memoria,oggi_stagionale)
                       + fonti_editori.scegli(memoria, now, set(DOMINI_AUTO),
@@ -3961,6 +3965,10 @@ def esegui_aggiornamento():
     domini_candidati=apprendimento.candidati_fonti(memoria,scoperta,set(DOMINI_AUTO),now)
     nuovi_feed = fonti_editori.registrati(memoria, STATISTICHE_FONTI, now)
     territorio = radar_territorio.aggiorna_registro(memoria, copertura_visibile, approvati, oggi_stagionale, now)
+    nuove_sedi_prima = memoria.get("radarAutonomoMovida", {}).get("nuoveSediUltimoCiclo", 0)
+    radar_autonomo_movida.osserva(memoria, lista_finale + approvati, oggi_stagionale, comuni, registro_locali_movida(), now)
+    memoria["radarAutonomoMovida"]["nuoveSediUltimoCiclo"] += nuove_sedi_prima
+    report_autonomo = radar_autonomo_movida.registra(memoria, fonti_autonome, STATISTICHE_FONTI, now)
     piano_territoriale = radar_territorio.registra_ricerche(memoria, ricerche_territoriali, STATISTICHE_FONTI, now)
     riferimenti = apprendimento.copertura_unita(manuali_admin + approvati, editoriali_statici, sono_duplicati)
     visibili_con_approvati = apprendimento.copertura_unita(copertura_visibile, approvati, sono_duplicati)
@@ -3980,6 +3988,7 @@ def esegui_aggiornamento():
     _scrivi_json_atomico(percorso_stato,memoria)
     report = {
         "misureCiclo": qualita,
+        "radarAutonomoMovida": report_autonomo,
         "coperturaPerFascia": {
             "orizzonteGiorni": 14, "fasce": fasce, "ricerche": piano_territoriale,
             "approvatiFirebaseInclusi": len(approvati),
