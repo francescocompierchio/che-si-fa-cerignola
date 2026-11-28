@@ -38,6 +38,7 @@ HEADERS = {
 }
 
 DOMINI_AUTO = (
+    "vivoeventi.com", "viandantidelsud.it", "prolocoortanova.it",
     "comune.trinitapoli.bt.it", "sagradelcarciofotrinitapoli.it", "eventivicino.it", "ilborghista.it", "lovojo.it",
     "comune.stornara.fg.it", "comune.canosa.bt.it",
     "visitmonticchio.it", "caifoggia.it", "parcoofanto.it", "dauniatur.it", "csvfoggia.it", "oasilagosalso.it", "parcoaltamurgia.it", "pugliarte.it", "coopcommargherita.wixsite.com",
@@ -74,6 +75,11 @@ FONTI_VIVA = [
 ]
 
 FONTI_PORTALI = [
+    {"nome":"VivoEventi Da Italo Foggia","url":"https://vivoeventi.com/locali/da-italo-1966/","dominio":"vivoeventi.com","curata":False,"vivoeventi":True,"nightlife":True,"prefisso_schede":"/prodotto/","robots_obbligatorio":True,"max_schede":6},
+    {"nome":"VivoEventi provincia Foggia","url":"https://vivoeventi.com/eventi/?provincia=fg","dominio":"vivoeventi.com","curata":False,"vivoeventi":True,"nightlife":True,"prefisso_schede":"/prodotto/","robots_obbligatorio":True,"max_schede":8},
+    {"nome":"VivoEventi provincia BAT","url":"https://vivoeventi.com/eventi/?provincia=bt","dominio":"vivoeventi.com","curata":False,"vivoeventi":True,"nightlife":True,"prefisso_schede":"/prodotto/","robots_obbligatorio":True,"max_schede":8},
+    {"nome":"Pro Loco Orta Nova manifestazioni","url":"https://www.prolocoortanova.it/category/eventi-e-manifestazioni/","dominio":"prolocoortanova.it","curata":False,"citta_default":"","notizie_locali":True,"robots_obbligatorio":True,"max_schede":6},
+    {"nome":"Viandanti del Sud Valle dell'Ofanto","url":"https://www.viandantidelsud.it/home/viaggio-nella-valle-dell-ofanto/","dominio":"viandantidelsud.it","curata":False,"scheda_diretta":True,"ofanto":True,"robots_obbligatorio":True,"prioritaria":True},
     {"nome":"Comune Cerignola eventi culturali","url":"https://comune.cerignola.fg.it/tipi_evento/evento-culturale/","dominio":"comune.cerignola.fg.it","citta_default":"Cerignola","curata":True,"prefisso_schede":"/vivere-il-comune/eventi/","max_schede":16},
     {"nome":"Cose di Casa Antiquariando","url":"https://www.cosedicasa.live/mercatini/cerignola-antiquariando","dominio":"cosedicasa.live","citta_default":"Cerignola","curata":True,"scheda_diretta":True},
     {"nome":"Comune Cerignola Tempo Libero","url":"https://comune.cerignola.fg.it/argomento/tempo-libero/","dominio":"comune.cerignola.fg.it","citta_default":"Cerignola","curata": True,"max_schede":16,"prefisso_schede":"/vivere-il-comune/eventi/"},
@@ -3016,6 +3022,104 @@ def render_calendario_pubblico(session, url, html_text, dominio, tipo):
         return "", "browser non disponibile: "+type(exc).__name__
 
 
+def analizza_vivoeventi(html, url, ref_dt=None):
+    """Scheda biglietteria: solo data e città esplicite nel blocco dell'evento."""
+    if not _host_appartiene(url, "vivoeventi.com") or not re.fullmatch(r"/prodotto/[^/]+/?", urlparse(url).path):
+        return []
+    soup = BeautifulSoup(html, "html.parser")
+    h1 = soup.find("h1")
+    if not h1:
+        return []
+    heading = h1.get_text(" ", strip=True)
+    m = re.fullmatch(r"(.+?)\s+[—–]\s+(.+?)\s*\(([^()]+)\)", heading)
+    if not m:
+        return []
+    titolo, luogo, comune = (s.strip() for s in m.groups())
+    citta = COMUNI_50KM.get(comune.casefold())
+    if not citta or not re.search(r"\b(?:cena|cenone)\b.{0,65}\b(?:delitto|spettacolo|capodanno)\b", titolo, re.I):
+        return []
+    pezzi = []
+    for nodo in h1.next_elements:
+        if h1 in getattr(nodo, "parents", []):
+            continue
+        if getattr(nodo, "name", None) in {"h1","h2","h3"}:
+            break
+        if isinstance(nodo, str) and nodo.strip():
+            pezzi.append(nodo.strip())
+            if len(pezzi) >= 16:
+                break
+    testo = " ".join(pezzi)
+    mesi = "|".join(sorted(MESI_IT, key=len, reverse=True))
+    data = re.search(rf"\b(\d{{1,2}})\s+({mesi})\s+(20\d{{2}})\s+ore\s+([01]?\d|2[0-3]):([0-5]\d)\b", testo, re.I)
+    if not data:
+        return []
+    d = _costruisci_data_sicura(int(data[1]), MESI_IT[data[2].casefold()], int(data[3]))
+    if not d:
+        return []
+    giorno = d.strftime("%Y-%m-%d")
+    # Prezzo complessivo esplicito, non il prezzo del solo spettacolo.
+    intero = soup.get_text(" ", strip=True)
+    totali = set(re.findall(r"\bla serata\s*€\s*(\d+(?:[,.]\d{2})?)\s*a persona\b", intero, re.I))
+    costo = next(iter(totali))+" € a persona" if len(totali)==1 else "Consulta la fonte per cena e biglietto"
+    indirizzo = ""
+    for h in soup.find_all(["h2","h3"]):
+        if h.get_text(" ", strip=True).casefold() != luogo.casefold():
+            continue
+        for nodo in h.next_elements:
+            if h in getattr(nodo, "parents", []):
+                continue
+            if getattr(nodo, "name", None) in {"h1","h2","h3"}:
+                break
+            if isinstance(nodo, str):
+                s = nodo.strip()
+                if re.search(r"\b(?:via|viale|piazza|corso|strada)\b", s, re.I) and re.search(r"\b"+re.escape(citta)+r"\b",s,re.I):
+                    indirizzo = s
+                    break
+        if indirizzo:
+            break
+    poster = ""
+    for img in soup.find_all("img", alt=True):
+        if img["alt"].strip().casefold() == ("Locandina: "+heading).casefold():
+            poster = immagine_evento_strutturata({"image":img.get("src","")},url)
+            break
+    ev = normalizza_e_valida_evento({"titolo":titolo+" – "+luogo,"citta":citta,"luogo":luogo,
+          "indirizzoMappa":indirizzo or luogo+", "+citta,"dataInizio":giorno,"dataFine":giorno,
+          "dataTesto":formatta_data_italiano(giorno,giorno)+f" · Ore {int(data[4]):02d}:{data[5]}",
+          "descrizione":"Cena spettacolo interattiva; prenotazione e condizioni nella biglietteria dell'organizzatore.",
+          "costo":costo,"fonteUrl":url,"locandinaUrl":poster,"prenotazioniUrl":url},
+          ref_dt=ref_dt,fonte_curata_eventi=True)
+    return [ev] if ev else []
+
+
+def analizza_viandanti_ofanto(html, url, ref_dt=None):
+    """Legge solo il blocco DATE DISPONIBILI della pagina del viaggio."""
+    if not _host_appartiene(url,"viandantidelsud.it") or urlparse(url).path.rstrip("/")!="/home/viaggio-nella-valle-dell-ofanto":
+        return []
+    soup = BeautifulSoup(html,"html.parser")
+    testo = soup.get_text(" ",strip=True)
+    blocco = re.search(r"\bDATE DISPONIBILI\s*:\s*(.{0,180})",testo,re.I)
+    if not blocco or not re.search(r"\b(?:agriturismo|masseria)\s+Moschella\b",testo,re.I) or not re.search(r"\bCerignola\b",testo,re.I):
+        return []
+    mesi = "|".join(sorted(MESI_IT,key=len,reverse=True))
+    date = re.findall(rf"\bdal\s+(\d{{1,2}})\s+({mesi})\s+(20\d{{2}})\s+al\s+(\d{{1,2}})\s+({mesi})\s+(20\d{{2}})\b",blocco[1],re.I)
+    if len(date)!=1:
+        return []
+    g1,m1,a1,g2,m2,a2=date[0]
+    d1=_costruisci_data_sicura(int(g1),MESI_IT[m1.casefold()],int(a1))
+    d2=_costruisci_data_sicura(int(g2),MESI_IT[m2.casefold()],int(a2))
+    if not d1 or not d2 or not 0 <= (d2-d1).days <= 7:
+        return []
+    i,f=d1.strftime("%Y-%m-%d"),d2.strftime("%Y-%m-%d")
+    prezzo = re.search(r"\bTOUR GUIDATO\s*:\s*(\d+)\s*€\s*a persona",testo,re.I)
+    ev=normalizza_e_valida_evento({"titolo":"Viaggio nella Valle dell'Ofanto – trekking guidato",
+        "citta":"Cerignola","luogo":"Agriturismo Moschella","indirizzoMappa":"Agriturismo Moschella, Cerignola",
+        "dataInizio":i,"dataFine":f,"dataTesto":formatta_data_italiano(i,f),
+        "descrizione":"Trekking guidato di più giorni nella Valle dell'Ofanto, con pernottamenti in agriturismo.",
+        "costo":prezzo[1]+" € a persona; verificare supplementi" if prezzo else "Consulta la fonte",
+        "fonteUrl":url},ref_dt=ref_dt,fonte_curata_eventi=True)
+    return [ev] if ev else []
+
+
 def raccogli_da_portale_generico(session, fonte):
     eventi = []
     nome = fonte["nome"]
@@ -3056,7 +3160,8 @@ def raccogli_da_portale_generico(session, fonte):
             registra_statistica_fonte(nome, feedDichiarati=fonti_editori.dichiarati(soup, getattr(r, "url", "") or url), cittaDichiarataFeed=c_def)
 
         if fonte.get("scheda_diretta"):
-            eventi = analizza_pagina_evento(r.text, url, citta_default=c_def, fonte_curata_eventi=curata)
+            eventi = (analizza_viandanti_ofanto(r.text,url) if fonte.get("ofanto")
+                       else analizza_pagina_evento(r.text, url, citta_default=c_def, fonte_curata_eventi=curata))
             registra_statistica_fonte(nome, stato="ok", linkCandidati=1, pagineScaricate=1, eventiEstratti=len(eventi))
             return eventi
 
@@ -3155,6 +3260,8 @@ def raccogli_da_portale_generico(session, fonte):
                             and not ticketsms_non_attivo(BeautifulSoup(rp.text + html_scheda, "html.parser"))):
                             estratti = analizza_card_ticketsms(soup, url, link, c_def, fonte["luogo_atteso"])
                             eventi_da_calendario += len(estratti)
+                elif fonte.get("vivoeventi"):
+                    estratti = analizza_vivoeventi(rp.text, link)
                 elif fonte.get("xceed"):
                     if registra_stati_negativi(rp.text, link):
                         continue
@@ -3166,7 +3273,7 @@ def raccogli_da_portale_generico(session, fonte):
                     estratti = analizza_pagina_evento(rp.text, link, citta_default=c_def, fonte_curata_eventi=curata)
                 if not estratti and fonte.get("nightlife") and len(diagnostica) < 3:
                     diagnostica.append(diagnostica_scheda_movida(rp.text, link))
-                if not estratti and not fonte.get("nightz") and not fonte.get("ticketsms") and not fonte.get("xceed") and not fonte.get("solo_jsonld") and not registra_stati_negativi(rp.text, link):
+                if not estratti and not fonte.get("nightz") and not fonte.get("ticketsms") and not fonte.get("xceed") and not fonte.get("vivoeventi") and not fonte.get("solo_jsonld") and not registra_stati_negativi(rp.text, link):
                     h1 = BeautifulSoup(rp.text, "html.parser").find("h1")
                     titolo_immagine = h1.get_text(" ", strip=True) if h1 else ""
                     for poster,testo in estrai_testo_locandine(session,rp.text,base_url=link,singole=True):
@@ -3253,8 +3360,34 @@ def _stesso_veglione_regiohotel(a, b):
     )
 
 
+def id_evento_xceed(e):
+    url = str(e.get("fonteUrl") or "")
+    if not _host_appartiene(url,"xceed.me"):
+        return ""
+    m = re.fullmatch(r"/[a-z]{2}/[^/]+/event/[^/]+/(\d+)/?",urlparse(url).path)
+    return m[1] if m else ""
+
+
+def stesso_evento_xceed(a,b):
+    ident = id_evento_xceed(a)
+    return bool(ident and ident==id_evento_xceed(b)
+        and a.get("citta")==b.get("citta") and a.get("dataInizio")==b.get("dataInizio")
+        and a.get("dataFine")==b.get("dataFine") and a.get("dataInizio")
+        and str(a.get("luogo") or "").strip().casefold()
+        and str(a.get("luogo") or "").strip().casefold()==str(b.get("luogo") or "").strip().casefold())
+
+
 def integra_dettagli_serata(evento, duplicato):
     """Conserva dettagli già documentati per una serata riconosciuta in due fonti."""
+    if stesso_evento_xceed(evento,duplicato):
+        # L'ID 254347 ha due slug storici; il titolo attualmente indicizzato
+        # dal calendario pubblico è UNA NOCHE DE PERREO. Non mescolare locandine.
+        slug_corrente = "/luma-club-presents-una-noche-de-perreo/254347"
+        slug_storico = "/the-peak-w-inkaari/254347"
+        coppia = (evento,duplicato)
+        if any(slug_corrente in str(e.get("fonteUrl")) for e in coppia) and any(slug_storico in str(e.get("fonteUrl")) for e in coppia):
+            return next(e for e in coppia if slug_corrente in str(e.get("fonteUrl")))
+        return evento
     if _stesso_veglione_regiohotel(evento, duplicato):
         # La scheda più specifica conserva il programma e il prezzo documentati.
         def qualita(e):
@@ -3314,7 +3447,7 @@ def sono_duplicati(a, b):
                 return False
             stessa_sede_nota = True
 
-    if _stesso_veglione_regiohotel(a, b):
+    if stesso_evento_xceed(a,b) or _stesso_veglione_regiohotel(a, b):
         return True
 
     if capodanno.TEMA.search(str(a.get("titolo") or "")) and capodanno.TEMA.search(str(b.get("titolo") or "")):
