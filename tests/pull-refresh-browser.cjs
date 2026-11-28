@@ -7,7 +7,9 @@ const assert=require("node:assert/strict");
     await page.route("**/*",r=>r.request().url().startsWith("http://127.0.0.1:8765/")?r.continue():r.abort());
     await page.goto("http://127.0.0.1:8765/index.html");
     await page.locator("#events-container").waitFor();
-    let reloads=0;
+    let reloads=0,refreshes=0;
+    assert.equal(await page.locator("html").getAttribute("data-csf-refresh-version"),"2");
+    page.on("request",r=>{if(new URL(r.url()).pathname.endsWith("/eventi.json"))refreshes++;});
     page.on("framenavigated",f=>{if(f===page.mainFrame())reloads++;});
     // Real touch on the main page: vertical scrolling must not reload.
     const cdp=await page.context().newCDPSession(page);
@@ -20,6 +22,27 @@ const assert=require("node:assert/strict");
     await realSwipe(195,240,350);
     assert.equal(reloads,0);
     assert.ok(await page.evaluate(()=>scrollY<700),"Scorrimento reale verso l'alto");
+    // Real Instagram venues drawer, not a synthetic placeholder.
+    await page.evaluate(()=>window.scrollTo(0,0));
+    await page.locator("#btn-open-venues").tap();
+    const drawer=page.locator("#venues-drawer"),body=drawer.locator(".drawer-body");
+    await drawer.waitFor({state:"visible"});
+    await page.waitForFunction(()=>document.documentElement.classList.contains("csf-scroll-isolated"));
+    await page.waitForFunction(()=>window.scrollY>=7);
+    await body.evaluate(n=>n.scrollTop=Math.min(500,n.scrollHeight-n.clientHeight));
+    const initial=await body.evaluate(n=>n.scrollTop);
+    assert.ok(initial>30,"Instagram drawer has a real scroll range");
+    const bounds=await body.boundingBox();
+    await realSwipe(bounds.x+bounds.width/2,bounds.y+100,Math.min(250,bounds.height-150));
+    await page.waitForFunction(v=>document.querySelector("#venues-drawer .drawer-body").scrollTop<v,initial);
+    assert.ok(await page.evaluate(()=>scrollY>=7),"Root scroll stays isolated");
+    await body.evaluate(n=>n.scrollTop=0);
+    await realSwipe(bounds.x+bounds.width/2,bounds.y+100,Math.min(180,bounds.height-150));
+    assert.equal(reloads,0,"Drawer overscroll must not navigate");
+    assert.equal(await body.evaluate(n=>n.scrollTop),0);
+    await page.locator("#btn-close-venues").tap();
+    await page.waitForFunction(()=>!document.documentElement.classList.contains("csf-scroll-isolated"));
+    await page.waitForFunction(()=>scrollY<=1);
     // Simulate a single touch which starts below the top and crosses it.
     // Also cover horizontal, short, canceled, nested and explicit gestures.
     const gesture=async({start=0,dy=150,dx=0,cross=false,cancel=false,nested=false,overlay=false}={})=>page.evaluate(({start,dy,dx,cross,cancel,nested,overlay})=>{
@@ -41,9 +64,13 @@ const assert=require("node:assert/strict");
     await gesture({nested:true});assert.equal(reloads,0);
     await gesture({overlay:true});assert.equal(reloads,0);
     await page.evaluate(()=>scrollTo(0,0));
-    // A separate deliberate gesture at the very top actually reloads.
-    await Promise.all([page.waitForNavigation({waitUntil:"domcontentloaded"}),gesture()]);
-    assert.equal(reloads,1);
+    // A separate deliberate gesture refreshes content without navigating.
+    // Wait for the initial archive request to finish, then observe the next one.
+    await page.waitForFunction(()=>typeof window.csfRefreshContent==="function");
+    const before=refreshes;
+    await Promise.all([page.waitForRequest(r=>new URL(r.url()).pathname.endsWith("/eventi.json")),gesture()]);
+    assert.ok(refreshes>before);
+    assert.equal(reloads,0);
     console.log("OK refresh: scroll normale, attraversamento cima, gesti brevi/orizzontali/annullati, pannelli, aggiornamento intenzionale.");
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
