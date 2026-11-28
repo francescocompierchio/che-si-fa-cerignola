@@ -706,6 +706,277 @@
         "La Taverna del Cappio"
       ],
       "evidenza": "https://rankings.drwhyquizlive.com/events/pub/6aff274d7796b311c8fa7523?lang=it"
+    },
+    {
+      "nome": "Butterfly Cafè",
+      "alias": [
+        "Butterfly Cafè",
+        "Butterfly Cafe"
+      ],
+      "evidenza": "https://restaurantguru.it/Butterfly-cafe-Trinitapoli",
+      "nota": "Directory: musica live",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
+    }
+  ],
+  "San Ferdinando di Puglia": [
+    {
+      "nome": "Cialuna Caffè",
+      "alias": [
+        "Cialuna Caffè",
+        "Cialuna"
+      ],
+      "evidenza": "https://2night.it/cialuna-caffe-san-ferdinando-di-puglia.html",
+      "nota": "Scheda storica: DJ set e ballo; frequenza attuale da verificare",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
+    },
+    {
+      "nome": "Lunida Club",
+      "alias": [
+        "Lunida Club"
+      ],
+      "evidenza": "https://restaurantguru.it/Lunida-Club-San-Ferdinando-di-Puglia",
+      "nota": "Anagrafica discobar; calendario non verificato",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
+    }
+  ],
+  "Carapelle": [
+    {
+      "nome": "Montereale Dinner's Wine",
+      "alias": [
+        "Montereale Dinner's Wine",
+        "Montereale Dinner"
+      ],
+      "evidenza": "https://piatti.menu/restaurants/carapelle/montereale-dinners-wine",
+      "nota": "Directory: musica live e karaoke",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
+    },
+    {
+      "nome": "Mambo Lounge Bar",
+      "alias": [
+        "Mambo Lounge Bar"
+      ],
+      "evidenza": "https://restaurantguru.it/amp/Mambo-Lounge-Bar-Carapelle",
+      "nota": "Directory: karaoke",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
+    }
+  ],
+  "Ascoli Satriano": [
+    {
+      "nome": "Rock Bar",
+      "alias": [
+        "Rock Bar"
+      ],
+      "evidenza": "https://www.nuovaopinione.it/ascoli-satriano/bar/rock-bar-di-roberto-roccia-244437",
+      "nota": "Directory: musica dal vivo",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
+    },
+    {
+      "nome": "Gusto Ristopub",
+      "alias": [
+        "Gusto Ristopub",
+        "Ristopub Gusto"
+      ],
+      "evidenza": "https://restaurantguru.it/Gusto-Ascoli-Satriano",
+      "nota": "Recensioni: disco live",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
+    }
+  ],
+  "Minervino Murge": [
+    {
+      "nome": "Beveroni Jazzin' Club",
+      "alias": [
+        "Beveroni Jazzin' Club",
+        "Beveroni Jazzin"
+      ],
+      "evidenza": "https://www.tripadvisor.it/Restaurant_Review-g1899370-d6959410-Reviews-Beveroni_Jazzin_Club-Minervino_Murge_Province_of_Barletta_Andria_Trani_Puglia.html",
+      "nota": "Directory: musica dal vivo",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
+    }
+  ],
+  "Margherita di Savoia": [
+    {
+      "nome": "Oasi Beach Club",
+      "alias": [
+        "Oasi Beach Club",
+        "Oasi Beach Bar"
+      ],
+      "evidenza": "https://www.ticketsms.it/it/location/-margherita-di-savoia-5",
+      "nota": "Biglietteria: format estivi e DJ set",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
+    },
+    {
+      "nome": "Freedom Beach",
+      "alias": [
+        "Freedom Beach"
+      ],
+      "evidenza": "https://www.spiagge.it/stabilimenti-balneari/10460-freedom-beach/",
+      "nota": "Scheda: DJ set estivi",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
+    },
+    {
+      "nome": "Lido Apulia",
+      "alias": [
+        "Lido Apulia"
+      ],
+      "evidenza": "https://www.corriereofanto.it/?catid=216%3Afocus&id=4283%3Amargherita-lido-apulia-estate&view=article",
+      "nota": "Articolo 2024: aperitivi e DJ set",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
+    }
+  ],
+  "Zapponeta": [
+    {
+      "nome": "Nirvana Beach Club",
+      "alias": [
+        "Nirvana Beach Club",
+        "Nirvana Disco Club"
+      ],
+      "evidenza": "https://www.spiagge.it/stabilimenti-balneari/14707-nirvana-disco-club/",
+      "nota": "Scheda: DJ set estivi",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
+    },
+    {
+      "nome": "Jambo Club",
+      "alias": [
+        "Jambo Club"
+      ],
+      "evidenza": "https://restaurantguru.com/club-Zapponeta-t10",
+      "nota": "Anagrafica club; frequenza non verificata",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
+    }
+  ],
+  "Lavello": [
+    {
+      "nome": "Iguana Cafè",
+      "alias": [
+        "Iguana Cafè",
+        "Iguana Cafe"
+      ],
+      "evidenza": "https://www.sluurpy.it/lavello/ristorante/9106359/iguana-caf%C3%A8",
+      "nota": "Directory: musica dal vivo",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
+    },
+    {
+      "nome": "Sahara Ristopub",
+      "alias": [
+        "Sahara Ristopub"
+      ],
+      "evidenza": "https://www.tripadvisor.it/Restaurant_Review-g2059171-d6802695-Reviews-or75-Sahara_Ristopub-Lavello_Province_of_Potenza_Basilicata.html",
+      "nota": "Recensioni storiche: musica dal vivo",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
+    }
+  ],
+  "Melfi": [
+    {
+      "nome": "Happy Days",
+      "alias": [
+        "Happy Days Melfi",
+        "Happy Days"
+      ],
+      "evidenza": "https://www.scoutmenu.it/dettagli-locale.php?id=1254",
+      "nota": "Scheda del locale: serate musica live",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
+    }
+  ],
+  "Barile": [
+    {
+      "nome": "Old Stories Pub",
+      "alias": [
+        "Old Stories Pub",
+        "Old Stories"
+      ],
+      "evidenza": "https://aziende.virgilio.it/locali-e-ritrovi/barile-pz/oldstoriesbarile",
+      "nota": "Scheda: cover band e musica live",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
+    }
+  ],
+  "Rapolla": [
+    {
+      "nome": "Lux Pub & Grill",
+      "alias": [
+        "Lux Pub & Grill",
+        "Lux Pub"
+      ],
+      "evidenza": "https://piatti.menu/restaurants/rapolla/lux-grill",
+      "nota": "Directory: musica dal vivo",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
+    }
+  ],
+  "Troia": [
+    {
+      "nome": "New Livingstone Pub",
+      "alias": [
+        "New Livingstone Pub",
+        "New Livingstone"
+      ],
+      "evidenza": "https://www.visitmontidauni.it/it/rd/new-livingstone-pub",
+      "nota": "Portale territoriale: pub e musica",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
+    }
+  ],
+  "Lucera": [
+    {
+      "nome": "La Belle Époque",
+      "alias": [
+        "La Belle Époque",
+        "La Belle Epoque"
+      ],
+      "evidenza": "https://www.tripadvisor.it/Restaurant_Review-g662334-d24139680-Reviews-La_Belle_Epoque_Ristorante_E_Pizzeria_Bar_Pasticceria_Gelateria_Italiana-Lucera_.html",
+      "nota": "Directory: musica dal vivo",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
+    }
+  ],
+  "Andria": [
+    {
+      "nome": "Beercollo",
+      "alias": [
+        "Beercollo"
+      ],
+      "evidenza": "https://2night.it/2a60ae-/la-serata-musicale-perfetta-andria-ne-ha-per-tutti-gusti.html",
+      "nota": "Articolo 2022: musica live; stato attuale da verificare",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
+    },
+    {
+      "nome": "El Tapas de Poldo",
+      "alias": [
+        "El Tapas de Poldo"
+      ],
+      "evidenza": "https://2night.it/d69211-/migliori-locali-dove-ascoltare-musica-dal-vivo-barletta-andria-trani.html",
+      "nota": "Articolo storico: eventi live; stato attuale da verificare",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
+    }
+  ],
+  "Candela": [
+    {
+      "nome": "Evergreen",
+      "alias": [
+        "Evergreen"
+      ],
+      "evidenza": "https://garlini.it/evergreen/",
+      "nota": "Directory: organizzazione feste; solo pista",
+      "frequenza": "Non verificata; discovery indicizzata, nessun evento dedotto",
+      "tipo": "pista_anagrafica"
     }
   ]
 }

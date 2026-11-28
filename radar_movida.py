@@ -99,6 +99,12 @@ def fonti(registro,anagrafiche,oggi=None,promoter=None):
             rss.append(feed("Cerignola fonte "+r["nome"]+" "+campo,q,"Cerignola",r.get("alias",[])))
     for comune in ("Stornara","Stornarella","Orta Nova","Trinitapoli","San Ferdinando di Puglia","Canosa di Puglia","Lavello","Margherita di Savoia","Foggia","Barletta","Trani","Manfredonia","Bisceglie","Andria","Melfi","Venosa"):
         rss.append(feed(comune,'"'+comune+'" '+temi,comune))
+    # Copertura dei comuni minori riconosciuti dal validatore esistente.
+    # Query distinte, nessuna sede o data inferita dal comune della ricerca.
+    for comune in ("Ordona", "Carapelle", "Ascoli Satriano", "Zapponeta", "Castelluccio dei Sauri", "Candela", "Minervino Murge", "Deliceto", "Rapolla", "Barile", "Palazzo San Gervasio", "Rocchetta Sant'Antonio", "Rionero in Vulture", "Bovino", "Spinazzola", "Troia", "Lucera", "Monticchio"):
+        f=feed("Comune minore "+comune, '"'+comune+'" '+temi, comune)
+        f["max_schede_rss"]=2
+        rss.append(f)
     # Copertura indipendente da Apify: nomi e handle indicizzati, anche
     # Facebook e calendari social. Raggruppa al massimo quattro profili,
     # mantenendo il comune come vincolo sui risultati e non come prova.
