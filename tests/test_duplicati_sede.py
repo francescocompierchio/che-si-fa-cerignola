@@ -52,3 +52,15 @@ class TestDuplicatiSede(unittest.TestCase):
         self.assertTrue(evento_incontro_autore("Presentazione del romanzo", ""))
         self.assertFalse(evento_incontro_autore("Concerto di Natale", "A dialogare con l'autore sarà un musicista."))
         self.assertFalse(evento_incontro_autore("Festival musicale", "Un evento con autori e artisti."))
+
+    def test_xceed_identificativo_invariato_titoli_diversi(self):
+        a=dict(citta="Barletta",luogo="Luma Club",categoria="Locali & Serate",
+               dataInizio="2026-12-05",dataFine="2026-12-05",titolo="The peak w/INKAARI",
+               fonteUrl="https://xceed.me/it/barletta/event/the-peak-w-inkaari/254347",
+               locandinaUrl="https://example.org/stale.png")
+        b=dict(a,titolo="UNA NOCHE DE PERREO",fonteUrl="https://xceed.me/it/barletta/event/luma-club-presents-una-noche-de-perreo/254347",locandinaUrl="https://example.org/current.png")
+        self.assertTrue(sono_duplicati(a,b))
+        self.assertEqual(integra_dettagli_serata(a,b),b)
+        self.assertEqual(integra_dettagli_serata(b,a),b)
+        self.assertFalse(sono_duplicati(a,dict(b,dataInizio="2026-12-06",dataFine="2026-12-06")))
+        self.assertFalse(sono_duplicati(a,dict(b,fonteUrl=b["fonteUrl"].replace("254347","254348"))))
