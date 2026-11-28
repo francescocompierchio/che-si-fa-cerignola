@@ -88,6 +88,9 @@
 
     * { box-sizing: border-box; }
     html, body { overscroll-behavior-y: none; }
+    .drawer-body, .modal-backdrop, .modal-box, .csf-side-dialog, #csfc-panel { overscroll-behavior-y: contain; }
+    .csf-refresh-hint { position:fixed; z-index:200; top:max(64px,env(safe-area-inset-top)); left:50%; transform:translateX(-50%); pointer-events:none; padding:8px 14px; border-radius:999px; background:var(--card); color:var(--text); box-shadow:0 2px 12px #0003; font-size:.8rem; font-weight:700; white-space:nowrap; }
+    .csf-refresh-hint[hidden] { display:none!important; }
     #modal-segnala { overflow: hidden; overscroll-behavior: none; }
     html:has(#modal-segnala.open) body { overflow: hidden; }
     #modal-segnala .modal-box { overscroll-behavior-y: none; touch-action: pan-y pinch-zoom; -webkit-overflow-scrolling: touch; }
@@ -3861,5 +3864,6 @@ html.csf-side-open{overflow:hidden}
   <script src="community-auth-flow.js?v=1"></script>
   <script src="community.js?v=10"></script>
   <script src="side-panels.js?v=4"></script>
+  <script src="pull-refresh.js?v=1"></script>
 </body>
 </html>
