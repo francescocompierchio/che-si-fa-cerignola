@@ -3746,6 +3746,7 @@ def raccogli_calendario_kodo(session, fonte):
 def raccogli_calendari_movida(session, fonte):
     raw, report = radar_calendari_movida.raccogli(session, fonte, oggi_dt().date(), COMUNI_50KM)
     eventi = [e for x in raw if (e := normalizza_e_valida_evento(x, fonte_curata_eventi=True))]
+    report["candidatiPrimaValidazione"] = len(raw)
     report["eventiEstratti"] = len(eventi)
     registra_statistica_fonte(fonte["nome"], **report)
     return eventi
