@@ -1186,6 +1186,15 @@ def dettagli_evento_strutturato(evento, url):
     return {"artisti": artisti, "prenotazioniUrl": prenotazioni}
 
 
+def evento_incontro_autore(titolo, descrizione):
+    """Esclude presentazioni librarie esplicite, non spettacoli con autori."""
+    testo = f"{titolo or ''} {descrizione or ''}"
+    return bool(re.search(r"\b(?:a dialogare con (?:l['’]autore|l['’]autrice)|"
+                          r"presentazion[ei] (?:del|di un|della) (?:libro|volume|romanzo))\b", testo, re.I)
+                and not re.search(r"\b(?:concerto|dj\s*set|spettacolo teatrale|cena spettacolo|teatro ragazzi|cabaret)\b",
+                                  str(titolo or ""), re.I))
+
+
 def normalizza_e_valida_evento(raw, ref_dt=None, fonte_curata_eventi=False):
     # Un articolo del febbraio 2026 non può documentare il Carnevale 2027.
     if (raw.get("fonteUrl") or "").rstrip("/") == "https://www.cerignolaviva.it/notizie/il-carnevale-ortese-2026-e-pronto-a-colorare-le-strade-di-orta-nova":
@@ -1279,7 +1288,7 @@ def normalizza_e_valida_evento(raw, ref_dt=None, fonte_curata_eventi=False):
             return None
 
     testo_check = f"{titolo} {descrizione} {luogo}"
-    if REGEX_SCARTO.search(testo_check) or TITOLO_TRASPORTO_SPETTACOLO.match(titolo) or evento_informativo_comunale(titolo, url):
+    if REGEX_SCARTO.search(testo_check) or TITOLO_TRASPORTO_SPETTACOLO.match(titolo) or evento_informativo_comunale(titolo, url) or evento_incontro_autore(titolo, descrizione):
         return None
     if not fonte_curata_eventi and not REGEX_TEMA_COERENTE.search(testo_check):
         return None
@@ -3195,8 +3204,38 @@ def _sede_movida_nota(ev):
         for alias in [r.get("nome", "")] + r.get("alias", []) if len(alias) >= 5)), None)
 
 
+def _stesso_veglione_regiohotel(a, b):
+    """Alias documentati dello stesso cenone, non di altri servizi dell'hotel."""
+    url = "https://regiohotel.it/it/promo/cenone-di-san-silvestro-e-pranzo-di-capodanno"
+    titoli = {"cenone / veglione di capodanno – regiohotel manfredi",
+              "gran galà di san silvestro – regiohotel manfredi"}
+    return all(
+        e.get("fonteUrl") == url
+        and e.get("citta") == "Manfredonia"
+        and str(e.get("luogo") or "").casefold().strip() == "regiohotel manfredi"
+        and e.get("categoria") == "Locali & Serate"
+        and e.get("dataInizio") == e.get("dataFine") == "2026-12-31"
+        and str(e.get("titolo") or "").casefold().strip() in titoli
+        for e in (a, b)
+    )
+
+
 def integra_dettagli_serata(evento, duplicato):
     """Conserva dettagli già documentati per una serata riconosciuta in due fonti."""
+    if _stesso_veglione_regiohotel(evento, duplicato):
+        # La scheda più specifica conserva il programma e il prezzo documentati.
+        def qualita(e):
+            return (bool(re.search(r"\b(?:[01]?\d|2[0-3])[:.][0-5]\d\b", e.get("dataTesto") or "")),
+                    bool(re.search(r"\d\s*€|€\s*\d", e.get("costo") or "")),
+                    len(e.get("descrizione") or ""))
+        migliore, altra = sorted((evento, duplicato), key=qualita, reverse=True)
+        risultato = dict(migliore)
+        for campo in ("locandinaUrl", "prenotazioniUrl", "contattoPrenotazioni", "artisti"):
+            if not risultato.get(campo) and altra.get(campo):
+                risultato[campo] = altra[campo]
+        if evento.get("raccoltaAutomatica") or duplicato.get("raccoltaAutomatica"):
+            risultato["raccoltaAutomatica"] = True
+        return risultato
     if evento.get("categoria") != "Locali & Serate" or duplicato.get("categoria") != "Locali & Serate":
         return evento
     if not all(evento.get(k) == duplicato.get(k) for k in ("citta", "dataInizio", "dataFine")):
@@ -3241,6 +3280,9 @@ def sono_duplicati(a, b):
             if sa != sb:
                 return False
             stessa_sede_nota = True
+
+    if _stesso_veglione_regiohotel(a, b):
+        return True
 
     if capodanno.TEMA.search(str(a.get("titolo") or "")) and capodanno.TEMA.search(str(b.get("titolo") or "")):
         # Due cenoni in sale diverse non sono duplicati, anche con titoli identici.
@@ -3553,6 +3595,9 @@ def esegui_aggiornamento():
     automatici_iniziali = len(precedenti_auto)
     precedenti_auto = [e for e in precedenti_auto if not TITOLO_TRASPORTO_SPETTACOLO.match(e.get("titolo") or "")]
     scartati_trasporti = automatici_iniziali - len(precedenti_auto)
+    automatici_iniziali = len(precedenti_auto)
+    precedenti_auto = [e for e in precedenti_auto if not evento_incontro_autore(e.get("titolo"), e.get("descrizione"))]
+    scartati_incontri_autore = automatici_iniziali - len(precedenti_auto)
     STATISTICHE_FONTI.clear()
     STATI_EVENTI_NEGATIVI.clear()
     editoriali_statici=apprendimento.editoriali()
@@ -3763,6 +3808,7 @@ def esegui_aggiornamento():
         },
         "scartatiInformativiComunali": scartati_informativi_comunali,
         "scartatiTrasportiPerSpettacoli": scartati_trasporti,
+        "scartatiIncontriAutore": scartati_incontri_autore,
         "meta": meta_report,
         "telegram": {**telegram_report, "eventiAttivi": len(eventi_telegram)},
         "apifyIntegrati": [],
