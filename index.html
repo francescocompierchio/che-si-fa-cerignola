@@ -1376,7 +1376,7 @@ html.csf-side-open{overflow:hidden}
         <button type="button" class="btn btn-map" id="btn-native-install" hidden>＋ Aggiungi alla Home</button>
         <p id="guide-social" hidden><strong>Se sei dentro Instagram o Facebook:</strong> apri il menu e scegli Apri nel browser esterno (Chrome o Safari).</p>
         <p id="guide-android"><strong>Se non compare la conferma:</strong> in Chrome tocca ⋮ → Aggiungi alla schermata Home (o Installa app).</p>
-        <p id="guide-open-chrome" hidden><a class="btn btn-map" id="btn-open-install-chrome" href="https://francescocompierchio.github.io/che-si-fa-cerignola/?installa=1">Apri in Chrome</a></p>
+        <p id="guide-open-chrome" hidden><a class="btn btn-map" id="btn-open-install-chrome" href="https://francescocompierchio.github.io/che-si-fa-cerignola/">Apri in Chrome</a></p>
         <p id="guide-ios"><strong>iPhone (Safari):</strong> Condividi → Aggiungi alla schermata Home → se disponibile, Apri come app web → Aggiungi.</p>
         <p id="guide-desktop" hidden><strong>Computer:</strong> cerca l'opzione Installa app o Crea scorciatoia nel menu del browser, se disponibile.</p>
         <p id="guide-apk" hidden></p>
@@ -1416,7 +1416,7 @@ html.csf-side-open{overflow:hidden}
       <button type="button" class="btn btn-map" id="btn-segnala-evento">
         Pubblica un evento
       </button>
-      <a class="btn btn-soft" id="btn-apk-footer" href="?installa=1#home-shortcut">
+      <a class="btn btn-soft" id="btn-apk-footer" href="#home-shortcut">
         Installa App
       </a>
       <a class="btn btn-soft" href="app-release.apk" download="CheSiFaCerignola.apk" id="btn-apk-alternativo">Scarica app Android (APK)</a>
@@ -1711,7 +1711,7 @@ html.csf-side-open{overflow:hidden}
     guidaVisibile("btn-apk-alternativo",true);
     guidaVisibile("guide-open-chrome",isAndroid);
     const chromeLink=document.getElementById("btn-open-install-chrome");
-    if(chromeLink&&isAndroid){const target="https://francescocompierchio.github.io/che-si-fa-cerignola/?installa=1";chromeLink.href="intent://francescocompierchio.github.io/che-si-fa-cerignola/?installa=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(target)+";end";}
+    if(chromeLink&&isAndroid){const target="https://francescocompierchio.github.io/che-si-fa-cerignola/";chromeLink.href="intent://francescocompierchio.github.io/che-si-fa-cerignola/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(target)+";end";}
     if(btnToggleGuide)btnToggleGuide.textContent="Come fare";
     if(installTitle)installTitle.textContent="📲 Installa gratis sul telefono";
     // I controlli espliciti restano accessibili anche nelle WebView e nelle app installate.
@@ -1775,8 +1775,8 @@ html.csf-side-open{overflow:hidden}
     window.addEventListener("beforeinstallprompt",aggiornaDisponibilitaHome);
     aggiornaDisponibilitaHome();
     if(richiestaInstallazione){
-      mostraGuidaInstallazione(true);
-      // Il link apre il pannello una volta sola; un reload di consenso non lo riapre.
+      // I vecchi link condivisi aprono sempre la home, non il pannello.
+      // Mantieni gli altri parametri (es. attribuzione) e i link agli eventi.
       try{const clean=new URL(location.href);clean.searchParams.delete("installa");history.replaceState(history.state,"",clean.href);}catch(_){}
     }
     for(const id of ["btn-apk-alternativo","btn-apk-drawer"])document.getElementById(id)?.addEventListener("click",()=>window.CsfMetrics?.action?.("csf_apk_download"));
@@ -1802,8 +1802,8 @@ html.csf-side-open{overflow:hidden}
       window.CsfMetrics?.action?.("csf_app_share");
       condividiContenuto(
         "Che Si Fa Cerignola",
-        "Non sai cosa fare stasera? Scopri serate, discoteche, eventi e weekend a Cerignola e dintorni. Apri e aggiungi gratis l’app al telefono:",
-        APP_URL+"?installa=1"
+        "Non sai cosa fare stasera? Scopri serate, discoteche, eventi e weekend a Cerignola e dintorni:",
+        APP_URL
       );
     };
 
