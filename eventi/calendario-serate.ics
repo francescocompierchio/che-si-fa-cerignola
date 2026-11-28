@@ -454,22 +454,6 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:bisceglie-2026-12-05-mirito-act-i-con-solto@chesifacerignola
-DTSTAMP:20261128T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Mirito · Act I con Solto – Bisceglie
-LOCATION:Divine Club\, Bisceglie\, BT\, Italia
-DESCRIPTION:Sab 05 Dic 2026 · Ore 23:00\nSerata pubblicata sul calendario 
- Nightz. Verifica condizioni di ingresso e disponibilità con il locale.\nA
- ccesso: Consulta la fonte\nVerifica variazioni\, orari e fonte nella sched
- a.\nhttps://francescocompierchio.github.io/che-si-fa-cerignola/eventi/bisc
- eglie-2026-12-05-mirito-act-i-con-solto.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/bisce
- glie-2026-12-05-mirito-act-i-con-solto.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:manfredonia-2026-12-06-manfredonia-cenerentola-301@chesifacerignola
 DTSTAMP:20261128T000000Z
 DTSTART;VALUE=DATE:20261206
@@ -483,6 +467,22 @@ DESCRIPTION:Dom 06 Dic 2026 · Ore 18:00\nSpettacolo della Compagnia Buramb
  a/eventi/manfredonia-2026-12-06-manfredonia-cenerentola-301.html
 URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/manfr
  edonia-2026-12-06-manfredonia-cenerentola-301.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barletta-2026-12-07-a-fanov-falo-dell-immacolata@chesifacerignola
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:A Fanov – Falò dell'Immacolata – Barletta
+LOCATION:Lungomare Pietro Paolo Mennea\, Barletta
+DESCRIPTION:Lun 07 Dic 2026 · Ore 20:30\nTradizionale falò della vigilia 
+ dell'Immacolata sul lungomare\, nel programma natalizio della città.\nAcc
+ esso: Non specificato nella fonte\nVerifica variazioni\, orari e fonte nel
+ la scheda.\nhttps://francescocompierchio.github.io/che-si-fa-cerignola/eve
+ nti/barletta-2026-12-07-a-fanov-falo-dell-immacolata.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
+ tta-2026-12-07-a-fanov-falo-dell-immacolata.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -640,6 +640,22 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:andria-2026-12-24-vigilia-in-musica-deeza-dj-set@chesifacerignola
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Vigilia in musica – Deeza DJ set – Andria
+LOCATION:Largo Torneo\, Andria
+DESCRIPTION:Gio 24 Dic 2026\nDJ set di Deeza nel programma della vigilia na
+ talizia. Orario non ancora indicato nel programma regionale.\nAccesso: Non
+  specificato nella fonte\nVerifica variazioni\, orari e fonte nella scheda
+ .\nhttps://francescocompierchio.github.io/che-si-fa-cerignola/eventi/andri
+ a-2026-12-24-vigilia-in-musica-deeza-dj-set.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/andri
+ a-2026-12-24-vigilia-in-musica-deeza-dj-set.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-12-25-deeza-dj-set@chesifacerignola
 DTSTAMP:20261128T000000Z
 DTSTART;VALUE=DATE:20261225
@@ -653,6 +669,23 @@ DESCRIPTION:Ven 25 Dic 2026\nSerata nel calendario ufficiale KODO con Deeza
  12-25-deeza-dj-set.html
 URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
  tta-2026-12-25-deeza-dj-set.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:foggia-2026-12-25-giordano-in-jazz-vincent-tharpe-kenosis@chesifacerign
+ ola
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Giordano in Jazz – Vincent Tharpe & Kenosis – Foggia
+LOCATION:Piazza Cesare Battisti\, Foggia
+DESCRIPTION:Ven 25 Dic 2026 · Ore 21:00\nConcerto natalizio di gospel e so
+ ul in piazza nell'ambito del programma Segui le stelle.\nAccesso: Non spec
+ ificato nella fonte\nVerifica variazioni\, orari e fonte nella scheda.\nht
+ tps://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggia-202
+ 6-12-25-giordano-in-jazz-vincent-tharpe-kenosis.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
+ a-2026-12-25-giordano-in-jazz-vincent-tharpe-kenosis.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -671,6 +704,23 @@ DESCRIPTION:Gio 31 Dic 2026\nIl Capodanno in Piazza è il tradizionale vegl
  danno-in-piazza.html
 URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/san-f
  erdinando-di-puglia-2026-12-31-capodanno-in-piazza.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:foggia-2026-12-31-capodanno-in-piazza-cavour-musica-e-dj-set@chesifacer
+ ignola
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Capodanno in piazza Cavour – musica e DJ set – Foggia
+LOCATION:Piazza Cavour\, Foggia
+DESCRIPTION:Gio 31 Dic 2026\nSpettacolo musicale e DJ set di San Silvestro 
+ in piazza. Artisti e orari da confermare nel programma definitivo.\nAccess
+ o: Non specificato nella fonte\nVerifica variazioni\, orari e fonte nella 
+ scheda.\nhttps://francescocompierchio.github.io/che-si-fa-cerignola/eventi
+ /foggia-2026-12-31-capodanno-in-piazza-cavour-musica-e-dj-set.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
+ a-2026-12-31-capodanno-in-piazza-cavour-musica-e-dj-set.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
