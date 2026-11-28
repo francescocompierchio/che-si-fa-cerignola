@@ -6,7 +6,7 @@ const assert=require("node:assert/strict");
     const page=await browser.newPage({viewport:{width:393,height:852},isMobile:true,hasTouch:true,serviceWorkers:"block",userAgent:"Mozilla/5.0 (Linux; Android 16; Pixel 9; wv) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36"});
     await page.route("**/*",r=>r.request().url().startsWith("http://127.0.0.1:8765/")?r.continue():r.abort());
     await page.goto("http://127.0.0.1:8765/index.html");
-    await page.locator("#events-container").waitFor();
+    await page.locator("#events-container details").first().waitFor();
     let reloads=0,refreshes=0;
     assert.equal(await page.locator("html").getAttribute("data-csf-refresh-version"),"2");
     page.on("request",r=>{if(new URL(r.url()).pathname.endsWith("/eventi.json"))refreshes++;});
@@ -18,10 +18,6 @@ const assert=require("node:assert/strict");
       for(let j=1;j<=8;j++)await cdp.send("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[{x,y:y+dy*j/8}]});
       await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
     };
-    await page.evaluate(()=>window.scrollTo(0,700));
-    await realSwipe(195,240,350);
-    assert.equal(reloads,0);
-    assert.ok(await page.evaluate(()=>scrollY<700),"Scorrimento reale verso l'alto");
     // Real Instagram venues drawer, not a synthetic placeholder.
     await page.evaluate(()=>window.scrollTo(0,0));
     await page.waitForFunction(()=>scrollY<=1);
@@ -32,7 +28,8 @@ const assert=require("node:assert/strict");
     await page.waitForFunction(()=>document.documentElement.classList.contains("csf-scroll-isolated"));
     await page.waitForFunction(()=>scrollY<=1);
     await page.waitForFunction(()=>document.querySelector("#venues-drawer").getBoundingClientRect().right<=innerWidth+1);
-    assert.ok(Math.abs((await page.locator("#search-input").evaluate(n=>n.getBoundingClientRect().top))-searchTop)<=1,"Drawer must not displace home content");
+    const afterTop=await page.locator("#search-input").evaluate(n=>n.getBoundingClientRect().top);
+    assert.ok(Math.abs(afterTop-searchTop)<=1,`Drawer must not displace home content: ${searchTop} → ${afterTop}`);
     await body.evaluate(n=>n.scrollTop=Math.min(500,n.scrollHeight-n.clientHeight));
     const initial=await body.evaluate(n=>n.scrollTop);
     assert.ok(initial>30,"Instagram drawer has a real scroll range");
@@ -47,6 +44,10 @@ const assert=require("node:assert/strict");
     await page.locator("#btn-close-venues").tap();
     await page.waitForFunction(()=>!document.documentElement.classList.contains("csf-scroll-isolated"));
     await page.waitForFunction(()=>scrollY<=1);
+    await page.evaluate(()=>window.scrollTo(0,700));
+    await realSwipe(195,240,350);
+    assert.equal(reloads,0);
+    assert.ok(await page.evaluate(()=>scrollY<700),"Scorrimento reale verso l'alto");
     // Simulate a single touch which starts below the top and crosses it.
     // Also cover horizontal, short, canceled, nested and explicit gestures.
     const gesture=async({start=0,dy=150,dx=0,cross=false,cancel=false,nested=false,overlay=false}={})=>page.evaluate(({start,dy,dx,cross,cancel,nested,overlay})=>{

@@ -14,15 +14,15 @@
       panelLock={original:y,anchor:y};
       document.documentElement.classList.add("csf-scroll-isolated");
     }else if(!open&&panelLock){
-      const locked=panelLock;
-      const displaced=Math.abs(rootY()-locked.anchor)>1;
-      const y=displaced?rootY():locked.original;
+      const y=panelLock.original;
       panelLock=null;
       document.documentElement.classList.remove("csf-scroll-isolated");
       window.scrollTo(0,y);
     }
   }
-  const observer=new MutationObserver(syncPanel);
+  const observer=new MutationObserver(records=>{
+    if(records.some(r=>r.type==="childList"||r.target.matches?.("dialog,.modal-backdrop,.venues-drawer")))syncPanel();
+  });
   observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:["class","open"],childList:true});
   // Watch only scroll displacement caused by chaining/focus while a modal is open.
   window.addEventListener("scroll",()=>{
