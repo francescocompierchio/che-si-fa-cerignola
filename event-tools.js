@@ -20,7 +20,18 @@ function strumenti(){
  if(!a||!b||a.tipoContenuto==="esperienza"||b.tipoContenuto==="esperienza"||!norm(a.citta)||norm(a.citta)!==norm(b.citta)||!validDate(a.dataInizio)||a.dataInizio!==b.dataInizio||(a.dataFine||a.dataInizio)!==(b.dataFine||b.dataInizio))return false;
  const ta=norm(a.titolo),tb=norm(b.titolo);
  const la=norm(a.luogo),lb=norm(b.luogo);
- const divineClub=norm(a.citta)==="bisceglie"&&[la,lb].every(l=>["divine club","divinae follie"].includes(l));
+ const divineClub=norm(a.citta)==="bisceglie"&&[la,lb].every(l=>["divine club","divine club invernale","divinae follie"].includes(l));
+ // Identità di biglietteria stabile: slug diversi, stesso ID, data e sede.
+ const xceedId=ev=>{
+   try{const u=new URL(ev.fonteUrl);return u.hostname.replace(/^www\./,"")==="xceed.me"?(u.pathname.match(/^\/[a-z]{2}\/[^/]+\/event\/[^/]+\/(\d+)\/?$/)||[])[1]||"":"";}catch{return "";}
+ };
+ const xa=xceedId(a),xb=xceedId(b);
+ if(xa&&xa===xb&&la&&la===lb)return true;
+ // Solo coppia verificata, non qualunque serata del promoter Mirito.
+ if(divineClub&&[a,b].every(ev=>norm(ev.categoria)==="locali serate")&&a.dataInizio==="2026-12-05"&&a.dataFine==="2026-12-05"&&b.dataFine==="2026-12-05"){
+   const titoli=new Set([ta,tb]);
+   if(titoli.has("mirito presents solto")&&titoli.has("mirito act i con solto"))return true;
+ }
  if(divineClub&&[a,b].every(ev=>norm(ev.categoria)==="locali serate")){
    const titoloLocale=ev=>norm(ev.titolo).replace(/^bisceglie /,"").replace(/ con /," ");
    const [breve,esteso]=[titoloLocale(a),titoloLocale(b)].sort((x,y)=>x.length-y.length);

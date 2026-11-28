@@ -31,15 +31,29 @@ function genera(eventi, editoriali, oggi, precedenti = []) {
  const description=breve(prefix+" "+String(ev.descrizione||""),155);
  const schema={"@context":"https://schema.org","@type":"Event",name:ev.titolo,startDate:ev.dataInizio,endDate:ev.dataFine,location:{"@type":"Place",name:ev.luogo,address:{"@type":"PostalAddress",addressLocality:ev.citta,addressCountry:"IT"}},description:ev.descrizione||description,url};
  if(safe(ev.locandinaUrl))schema.image=[safe(ev.locandinaUrl)];
- if(ev.costo==="Ingresso libero")schema.isAccessibleForFree=true;
+ const costo=String(ev.costo||"").trim();
+ if(/^(?:ingresso libero|gratuito|ingresso gratuito)$/i.test(costo))schema.isAccessibleForFree=true;
+ // Solo tariffa unica esplicita, senza supplementi o più prezzi.
+ const prezzo=costo.match(/^(\d+(?:[,.]\d{1,2})?)\s*€(?:\s+a persona)?$/i);
+ if(prezzo&&Number(prezzo[1].replace(",","."))>0&&safe(ev.prenotazioniUrl)){
+   schema.offers={"@type":"Offer",price:prezzo[1].replace(",","."),priceCurrency:"EUR",url:safe(ev.prenotazioniUrl)};
+ }
  if(ev.inEvidenza&&ev.titolo==="Il Sabato di ADE"){schema.startDate=ev.dataInizio+"T21:00:00+01:00";delete schema.endDate;schema.location.address.streetAddress="Via Tiro a Segno km 3";}
  // Orari e indirizzi solo quando documentati. Niente prezzi, organizzatori o immagini inventati.
  const indirizzo=String(ev.indirizzoMappa||"").split(",").map(x=>x.trim()).find(x=>/^(?:via|viale|piazza|piazzale|corso|contrada|strada|largo|lungomare)\s/i.test(x));
  if(indirizzo)schema.location.address.streetAddress=indirizzo;
  const orario=String(ev.dataTesto||"").match(/(?:\bore\s*|·\s*)([01]?\d|2[0-3]):([0-5]\d)\b/i);
  if(orario&&ev.dataInizio===ev.dataFine&&!schema.startDate.includes("T")){
-   // A data locale nota, senza inventare l'offset o l'orario finale.
-   schema.startDate=ev.dataInizio+"T"+orario[1].padStart(2,"0")+":"+orario[2]+":00";
+   // Offset effettivo Europe/Rome: risolve ora legale e solare,
+   // non sceglie arbitrariamente nei rari orari ambigui del cambio d'ora.
+   const wall=ev.dataInizio+"T"+orario[1].padStart(2,"0")+":"+orario[2]+":00";
+   const fmtZone=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+   const validOffsets=["+01:00","+02:00"].filter(offset=>{
+     const d=new Date(wall+offset);
+     const p=Object.fromEntries(fmtZone.formatToParts(d).map(x=>[x.type,x.value]));
+     return p.year+"-"+p.month+"-"+p.day+"T"+p.hour+":"+p.minute+":"+p.second===wall;
+   });
+   schema.startDate=validOffsets.length===1?wall+validOffsets[0]:wall;
    delete schema.endDate;
  }
  const schemaTag=(ev.dataInizio===ev.dataFine?jsonld(schema):"")+breadcrumbs([...crumbsAgenda,[ev.titolo,url]]);
