@@ -25,6 +25,13 @@ class TestCalendariMovida(unittest.TestCase):
         rows,audit=r.parse_opendata("x;y\n1;2\n",TODAY,COMUNI)
         self.assertFalse(audit["schemaRiconosciuto"])
         self.assertEqual(rows,[])
+    def test_schema_regionale_date_multiple(self):
+        blob="nm_evento_it;comune;nome_location;indirizzo;data_inizio;data_fine;tipo_scheda;abstract_evento_it\nDJ set;Foggia;Via Roma 1;Pub A;2026-12-01 | 2026-12-08;2026-12-01 | 2026-12-08;evento;Musica dal vivo\n"
+        rows,audit=r.parse_opendata(blob,TODAY,COMUNI)
+        self.assertTrue(audit["schemaRiconosciuto"])
+        self.assertEqual([x["dataInizio"] for x in rows],["2026-12-01","2026-12-08"])
+        self.assertEqual(rows[0]["luogo"],"Pub A")
+        self.assertEqual(rows[0]["fonteUrl"],r.CATALOGO)
     def test_intervallo(self):
         f=r.fonti()[-1]
         self.assertFalse(r.scaduta(f,{"fonti":{f["nome"]:{"ultimoTentativo":100}}},200))

@@ -12,14 +12,15 @@ BOT = "CheSiFaCerignola"
 DR = "https://rankings.drwhyquizlive.com/events/find?"
 CV = "https://www.ilcervellone.it/dove-si-gioca/"
 OD = "https://osservatorio.dms.puglia.it/opendata/puglia_eventi_attivita/eventi_attivita.csv"
+CATALOGO = "https://dati.puglia.it/v2/dataset/cosa-fare-in-puglia-progressivo/risorsa/42f8e0d3-bc1b-46b7-9fa6-7d2a8ab94992"
 
 def fonti():
-    out = [dict(nome="Quiz Dr Why "+nome, tipo="drwhy", url=DR+urlencode(
+    out = [dict(nome="Quiz Dr Why v2 "+nome, tipo="drwhy", url=DR+urlencode(
         dict(district=16,lang="it",nation=108,nresults=20,page=1,post="true",province=prov,query="")),
         focus_serate=True,nightlife=True,intervallo=10800)
         for prov,nome in ((71,"Foggia"),(110,"BAT"))]
     out += [dict(nome="Quiz Il Cervellone",tipo="cervellone",url=CV,focus_serate=True,nightlife=True,intervallo=10800),
-            dict(nome="Open Data Puglia movida",tipo="opendata",url=OD,focus_serate=True,nightlife=True,intervallo=86400)]
+            dict(nome="Open Data Puglia movida v2",tipo="opendata",url=OD,focus_serate=True,nightlife=True,intervallo=86400)]
     return out
 
 def scaduta(fonte,memoria,now):
@@ -58,14 +59,16 @@ def parse_drwhy(html,base,today,comuni):
         cells=tr.find_all("td",recursive=False)
         if len(cells)<4:
             continue
-        a=cells[0].select_one('a[href*="/events/pub/"]')
+        a=tr.select_one('a[href*="/events/pub/"]')
         url=_link(base,a,"/events/pub/")
-        m=re.fullmatch(r"(Inaugurazione il|Prossimo evento)\s+(\d{2}/\d{2}/\d{4})",_text(cells[3]),re.I)
-        addr=_text(cells[1])
-        if not url or not m or " - " not in addr:
+        m=next((m for cell in cells for m in [re.search(r"(Inaugurazione\s+il|Prossimo\s+evento)\s*:?\s*(\d{2}/\d{2}/\d{4})",_text(cell),re.I)] if m),None)
+        addr=next((_text(cell) for cell in cells if " - " in _text(cell) and _text(cell).rsplit(" - ",1)[-1].strip().casefold() in comuni),"")
+        if not url or not m or not addr:
             continue
         street,city=addr.rsplit(" - ",1)
         venue=_text(a)
+        if venue.casefold() in ("visualizza",""):
+            venue=_text(cells[0]).replace("Visualizza","").strip()
         title=("Inaugurazione Dr. Why" if m[1].casefold().startswith("inaugurazione") else "Serata quiz Dr. Why")+" – "+venue
         raw=_record(title,city,venue,street+", "+city,_date(m[2]),url,today,comuni,
                     "Quiz dal vivo Dr. Why. Orari e modalità di accesso da verificare presso il locale.")
@@ -107,48 +110,77 @@ def _get(session,url,stream=False):
     return session.get(url,headers={"User-Agent":BOT},timeout=(5,25),allow_redirects=False,stream=stream)
 
 def parse_opendata(blob,today,comuni):
-    """Non pubblica se le colonne indispensabili non sono riconosciute."""
+    """Schema regionale reale; non trasforma date multiple in intervalli continui."""
     reader=csv.DictReader(io.StringIO(blob),dialect=csv.Sniffer().sniff(blob[:8192],delimiters=";,|\t"))
     headers=reader.fieldnames or []
     cols={k:next((h for h in headers if re.sub(r"[\s_-]+","",h).casefold() in names),None)
           for k,names in {
-              "title":{"titolo","nomeevento","denominazione","title"},
+              "title":{"titolo","nomeevento","denominazione","title","nmeventoit"},
               "city":{"comune","nomecomune","city","municipality"},
-              "venue":{"luogo","sede","nomeluogo","locationname"},
+              "venue":{"luogo","sede","nomeluogo","locationname","nomelocation"},
               "start":{"datainizio","datainizioevento","startdate"},
               "end":{"datafine","datafineevento","enddate"},
               "url":{"url","urlevento","linkevento","eventurl","urlscheda"},
-              "desc":{"descrizione","description","descrizioneevento"},
           }.items()}
-    report={"colonne":headers[:80],"righe":0,"record2026":0,"recordFuturi":0,
-            "schemaRiconosciuto":all(cols[k] for k in ("title","city","venue","start","url"))}
+    report={"colonne":headers[:100],"righe":0,"record2026":0,"recordFuturi":0,
+            "recordFuturiLocali":0,"recordMovidaLocali":0,
+            "schemaRiconosciuto":all(cols[k] for k in ("title","city","venue","start","end"))}
+    regional="nm_evento_it" in headers
     out=[]
+    def dates(s):
+        parts=[p.strip() for p in str(s or "").split("|")]
+        return [_date(p) if re.fullmatch(r"\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4}",p) else None for p in parts]
     for row in reader:
         report["righe"]+=1
-        day=_date(row.get(cols["start"],""))
-        if day and day.year==2026:
+        starts=dates(row.get(cols["start"],""))
+        if any(d and d.year==2026 for d in starts):
             report["record2026"]+=1
-        if day and day>=today:
-            report["recordFuturi"]+=1
+        if not any(d and d>=today for d in starts):
+            continue
+        report["recordFuturi"]+=1
         if not report["schemaRiconosciuto"]:
             continue
         def val(key):
             return str(row.get(cols[key]) or "").strip()
-        title,city,venue,url,desc=(val(k) for k in ("title","city","venue","url","desc"))
-        host=urlsplit(url).hostname or ""
-        if urlsplit(url).scheme!="https" or not (host=="viaggiareinpuglia.it" or host.endswith(".viaggiareinpuglia.it")):
+        title,city,venue,url=(val(k) for k in ("title","city","venue","url"))
+        if city.casefold() not in comuni:
             continue
+        report["recordFuturiLocali"]+=1
+        if regional and str(row.get("tipo_scheda") or "").strip().casefold()!="evento":
+            continue
+        desc=next((str(row.get(k)).strip() for k in ("abstract_evento_it","snippet_evento_it","descrizione","description","dsc_evento_it") if row.get(k)), "")
         if not re.search(r"\b(?:dj[\s-]*set|karaoke|quiz|discoteca|clubbing|musica dal vivo|cover band|cena spettacolo|aperitivo musicale|veglione|cenone)\b",title+" "+desc,re.I):
             continue
         if re.search(r"\b(?:annullat[oa]|rinviat[oa]|privat[oa])\b",title+" "+desc,re.I):
             continue
-        raw=_record(title,city,venue,venue+", "+city,day,url,today,comuni,
-                    (desc[:140]+" Fonte: ARET Pugliapromozione (CC BY 4.0).").strip())
-        end=_date(val("end"))
-        if raw and (not val("end") or end and end>=day and end<=today+timedelta(days=180)):
-            if end:
+        report["recordMovidaLocali"]+=1
+        host=urlsplit(url).hostname or ""
+        if urlsplit(url).scheme!="https" or not (host=="viaggiareinpuglia.it" or host.endswith(".viaggiareinpuglia.it")):
+            if not regional:
+                continue
+            url=CATALOGO
+        address=str(row.get("indirizzo") or "").strip()
+        street=re.compile(r"^(?:via|viale|piazza|corso|largo|contrada|strada|vicolo)\b",re.I)
+        if regional and street.search(venue) and address and not street.search(address):
+            venue,address=address,venue
+        if not venue or venue.casefold() in {"nd","n.d.","nan","none",city.casefold()}:
+            continue
+        ends=dates(val("end")) if val("end") else starts
+        if len(ends)!=len(starts) or any(d is None for d in starts+ends):
+            continue
+        for day,end in zip(starts,ends):
+            if end<day or end>today+timedelta(days=180):
+                continue
+            if regional and day!=end:
+                if str(row.get("flg_continuato") or "").casefold()!="true" or str(row.get("giorni_chiusura") or "").strip() or str(row.get("cadenza") or "").strip().casefold() not in ("","nessuna"):
+                    continue
+            clean=BeautifulSoup(desc,"html.parser").get_text(" ",strip=True)
+            raw=_record(title,city,venue,(address or venue)+", "+city,day,url,today,comuni,
+                        (clean[:140]+" Fonte: ARET Pugliapromozione (CC BY 4.0).").strip())
+            if raw:
                 raw["dataFine"]=end.isoformat()
-            out.append(raw)
+                raw["raccoltaAutomatica"]=True
+                out.append(raw)
     return out,report
 
 def raccogli(session,fonte,today,comuni):
@@ -176,6 +208,7 @@ def raccogli(session,fonte,today,comuni):
         report["pagineScaricate"]=1
         if fonte["tipo"]=="drwhy":
             result=parse_drwhy(resp.text,url,today,comuni)
+            report["righeConDataEsplicita"]=len(re.findall(r"(?:Inaugurazione\s+il|Prossimo\s+evento)", BeautifulSoup(resp.text,"html.parser").get_text(" ",strip=True),re.I))
         else:
             result=parse_cervellone(resp.text,url,today,comuni)
             soup=BeautifulSoup(resp.text,"html.parser")
