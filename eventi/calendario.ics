@@ -1063,6 +1063,25 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/manfr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:trinitapoli-2026-12-01-inaugurazione-dr-why-via-roma-76-trinitapoli-ita
+ ly-76015-trinitapoli@chesifacerignola
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:Inaugurazione Dr. Why – Via Roma 76\, Trinitapoli\, Italy\, 76015
+  - Trinitapoli – Trinitapoli
+LOCATION:Via Roma 76\, Trinitapoli\, Italy\, 76015\, Trinitapoli
+DESCRIPTION:Mar 01 Dic 2026\nQuiz dal vivo Dr. Why. Orari e modalità di ac
+ cesso da verificare presso il locale.\nAccesso: Non specificato nella font
+ e\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://francescocom
+ pierchio.github.io/che-si-fa-cerignola/eventi/trinitapoli-2026-12-01-inaug
+ urazione-dr-why-via-roma-76-trinitapoli-italy-76015-trinitapoli.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/trini
+ tapoli-2026-12-01-inaugurazione-dr-why-via-roma-76-trinitapoli-italy-76015
+ -trinitapoli.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:foggia-2026-12-01-foggia-forever-amadeus-orchestra-sinfonica-131-della-
  basilicata@chesifacerignola
 DTSTAMP:20261128T000000Z
@@ -1118,6 +1137,23 @@ DESCRIPTION:Mar 01 Dic 2026\nQuiz dal vivo Il Cervellone. Orari e modalità
  -serata-quiz-il-cervellone-spritzzeria.html
 URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/manfr
  edonia-2026-12-01-serata-quiz-il-cervellone-spritzzeria.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:foggia-2026-12-02-serata-quiz-dr-why-via-bruno-10-foggia@chesifacerigno
+ la
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261203
+SUMMARY:Serata quiz Dr. Why – Via Bruno\, 10 - Foggia – Foggia
+LOCATION:Via Bruno\, 10\, Foggia
+DESCRIPTION:Mer 02 Dic 2026\nQuiz dal vivo Dr. Why. Orari e modalità di ac
+ cesso da verificare presso il locale.\nAccesso: Non specificato nella font
+ e\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://francescocom
+ pierchio.github.io/che-si-fa-cerignola/eventi/foggia-2026-12-02-serata-qui
+ z-dr-why-via-bruno-10-foggia.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
+ a-2026-12-02-serata-quiz-dr-why-via-bruno-10-foggia.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
