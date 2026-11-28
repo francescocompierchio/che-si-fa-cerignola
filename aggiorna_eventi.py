@@ -28,6 +28,7 @@ import radar_movida
 import telegram_eventi
 import radar_territorio
 import fonti_editori
+import radar_calendari_movida
 
 GIORNI_ANTICIPO_MAX = 180
 
@@ -1370,7 +1371,7 @@ def normalizza_e_valida_evento(raw, ref_dt=None, fonte_curata_eventi=False):
         cat="Locali & Serate"
     if str(raw.get("categoria") or "").strip() == "Teatro & Spettacoli":
         cat = "Teatro & Spettacoli"
-    elif str(raw.get("categoria") or "").strip() == "Locali & Serate" and any(_host_appartiene(url,d) for d in ("xceed.me","ticketsms.it","nightz.it","nightoutz.it","lineupatlas.com")):
+    elif str(raw.get("categoria") or "").strip() == "Locali & Serate" and any(_host_appartiene(url,d) for d in ("xceed.me","ticketsms.it","nightz.it","nightoutz.it","lineupatlas.com","rankings.drwhyquizlive.com","ilcervellone.it","viaggiareinpuglia.it")):
         cat = "Locali & Serate"
 
     if not d_txt:
@@ -3742,6 +3743,14 @@ def raccogli_calendario_kodo(session, fonte):
     return eventi
 
 
+def raccogli_calendari_movida(session, fonte):
+    raw, report = radar_calendari_movida.raccogli(session, fonte, oggi_dt().date(), COMUNI_50KM)
+    eventi = [e for x in raw if (e := normalizza_e_valida_evento(x, fonte_curata_eventi=True))]
+    report["eventiEstratti"] = len(eventi)
+    registra_statistica_fonte(fonte["nome"], **report)
+    return eventi
+
+
 def esegui_aggiornamento():
     t_start = time.time()
     manuali_admin, precedenti_auto, scaduti_rimossi = carica_esistenti_protetti("eventi.json")
@@ -3811,6 +3820,8 @@ def esegui_aggiornamento():
     percorso_stato = os.path.join(".csf-state", "fonti.json")
     memoria = stato_raccolta.carica(percorso_stato)
     now = int(time.time())
+    compiti += [(raccogli_calendari_movida, f) for f in radar_calendari_movida.fonti()
+                if radar_calendari_movida.scaduta(f, memoria, now)]
     copertura_iniziale = apprendimento.copertura_unita(manuali_admin+precedenti_auto,editoriali_statici,sono_duplicati)
     comuni = set(COMUNI_50KM.values())
     approvati = []

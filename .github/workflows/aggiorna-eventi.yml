@@ -16,6 +16,8 @@ on:
       - "radar_natura.py"
       - "radar_food.py"
       - "radar_movida.py"
+      - "radar_calendari_movida.py"
+      - "test_radar_calendari_movida.py"
       - "radar_apify.py"
       - "radar_meta.py"
       - "test_radar_meta.py"
