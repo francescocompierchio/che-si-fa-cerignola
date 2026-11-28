@@ -1,7 +1,40 @@
 "use strict";
 (function(){
-  const TOP=1, LOCK=12, TRIGGER=100;
-  let gesture=null, refreshing=false, indicator=null;
+  const TOP=1, LOCK=6, TRIGGER=100;
+  let gesture=null, refreshing=false, indicator=null, panelLock=null, innerGesture=null;
+  document.documentElement.dataset.csfRefreshVersion="2";
+  const modalSelector="dialog[open],.modal-backdrop.open,.venues-drawer.open";
+  const innerSelector=".drawer-body,.modal-box,.csf-side-dialog,#csfc-panel,#csfc-feed,#csfc-moderation";
+  // A fixed drawer is not the document's scroll container. Keep the backdrop
+  // stationary without adding any artificial scroll offset.
+  function syncPanel(){
+    const open=!!document.querySelector(modalSelector);
+    if(open&&!panelLock){
+      const y=rootY();
+      panelLock={original:y,anchor:y};
+      document.documentElement.classList.add("csf-scroll-isolated");
+    }else if(!open&&panelLock){
+      const y=panelLock.original;
+      panelLock=null;
+      document.documentElement.classList.remove("csf-scroll-isolated");
+      window.scrollTo(0,y);
+    }
+  }
+  const observer=new MutationObserver(records=>{
+    if(records.some(r=>r.type==="childList"||r.target.matches?.("dialog,.modal-backdrop,.venues-drawer")))syncPanel();
+  });
+  observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:["class","open"],childList:true});
+  // Watch only scroll displacement caused by chaining/focus while a modal is open.
+  window.addEventListener("scroll",()=>{
+    if(panelLock&&Math.abs(rootY()-panelLock.anchor)>1)window.scrollTo(0,panelLock.anchor);
+  },{passive:true});
+  function scrollParents(target){
+    const out=[];
+    for(let n=target instanceof Element?target:null;n&&n!==document.body&&n!==document.documentElement;n=n.parentElement){
+      if(n.matches(innerSelector)||(/auto|scroll|overlay/.test(getComputedStyle(n).overflowY)&&n.scrollHeight>n.clientHeight+1))out.push(n);
+    }
+    return out;
+  }
   const rootY=()=>Math.max(0,window.scrollY||0,document.scrollingElement?.scrollTop||0);
   const overlay=()=>!!document.querySelector("dialog[open],.modal-backdrop.open,.venues-drawer.open,#csfc-panel:not([hidden])");
   const ignored=(el)=>{
@@ -27,12 +60,33 @@
   }
   document.addEventListener("touchstart",e=>{
     reset();
+    innerGesture=null;
+    if(e.touches.length===1){
+      const containers=scrollParents(e.target);
+      if(containers.length||overlay()){
+        const t=e.touches[0];
+        innerGesture={id:t.identifier,x:t.clientX,y:t.clientY,containers};
+        return;
+      }
+    }
     if(refreshing||e.touches.length!==1||rootY()>TOP||overlay()||ignored(e.target))return;
     if(window.visualViewport&&window.visualViewport.scale>1.01)return;
     const t=e.touches[0];
     gesture={id:t.identifier,x:t.clientX,y:t.clientY,locked:false,ready:false};
   },{passive:true,capture:true});
   document.addEventListener("touchmove",e=>{
+    if(innerGesture){
+      const g=innerGesture,t=e.touches[0];
+      if(e.touches.length!==1||t.identifier!==g.id){innerGesture=null;return;}
+      const dx=t.clientX-g.x,dy=t.clientY-g.y;
+      g.x=t.clientX;g.y=t.clientY;
+      if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>0){
+        const canScroll=g.containers.some(n=>dy>0?n.scrollTop>1:n.scrollTop+n.clientHeight<n.scrollHeight-1);
+        // Consume overscroll only at the edge; leave normal vertical scrolling native.
+        if(!canScroll&&e.cancelable)e.preventDefault();
+      }
+      return;
+    }
     const g=gesture;
     if(!g)return;
     if(e.touches.length!==1||rootY()>TOP||overlay()){reset();return;}
@@ -53,6 +107,7 @@
     show(g.ready);
   },{passive:false,capture:true});
   document.addEventListener("touchend",e=>{
+    innerGesture=null;
     const g=gesture;
     const t=Array.from(e.changedTouches).find(t=>t.identifier===g?.id);
     const doRefresh=!!(g?.locked&&g.ready&&t&&e.touches.length===0&&
@@ -61,10 +116,15 @@
     if(!doRefresh||refreshing)return;
     if(e.cancelable)e.preventDefault();
     refreshing=true;
-    // Ricarica solo dopo un gesto distinto iniziato già in cima.
-    window.location.reload();
+    // Aggiorna i dati, non l'intera pagina: conserva filtri, pannelli e sessione.
+    show(false);
+    indicator.textContent="Aggiornamento…";
+    Promise.resolve().then(()=>window.csfRefreshContent?.()).catch(()=>{}).finally(()=>{
+      refreshing=false;
+      hide();
+    });
   },{passive:false,capture:true});
-  document.addEventListener("touchcancel",reset,{passive:true,capture:true});
+  document.addEventListener("touchcancel",()=>{innerGesture=null;reset();},{passive:true,capture:true});
   window.addEventListener("pagehide",reset);
-  window.addEventListener("pageshow",()=>{refreshing=false;reset();});
+  window.addEventListener("pageshow",()=>{refreshing=false;innerGesture=null;reset();syncPanel();});
 })();

@@ -88,7 +88,12 @@
 
     * { box-sizing: border-box; }
     html, body { overscroll-behavior-y: none; }
-    .drawer-body, .modal-backdrop, .modal-box, .csf-side-dialog, #csfc-panel { overscroll-behavior-y: contain; }
+    .drawer-body, .modal-backdrop, .modal-box, .csf-side-dialog, #csfc-panel, #csfc-feed, #csfc-moderation { overscroll-behavior-y: none; }
+    html.csf-scroll-isolated { overflow-y: hidden; overscroll-behavior: none; overflow-anchor:none; }
+    html.csf-scroll-isolated body { overscroll-behavior:none; }
+    .venues-drawer { overflow: hidden; }
+    .drawer-header { flex-shrink: 0; }
+    .drawer-body { min-height: 0; touch-action: pan-y pinch-zoom; -webkit-overflow-scrolling: touch; }
     .csf-refresh-hint { position:fixed; z-index:200; top:max(64px,env(safe-area-inset-top)); left:50%; transform:translateX(-50%); pointer-events:none; padding:8px 14px; border-radius:999px; background:var(--card); color:var(--text); box-shadow:0 2px 12px #0003; font-size:.8rem; font-weight:700; white-space:nowrap; }
     .csf-refresh-hint[hidden] { display:none!important; }
     #modal-segnala { overflow: hidden; overscroll-behavior: none; }
@@ -1728,7 +1733,7 @@ html.csf-side-open{overflow:hidden}
       installBackdrop?.classList.remove("open");
       installGuide?.classList.remove("open");
       btnAddHome?.setAttribute("aria-expanded","false");
-      if(ripristinaFocus&&installInvoker?.isConnected&&!homeShortcut?.hidden)installInvoker.focus();
+      if(ripristinaFocus&&installInvoker?.isConnected&&!homeShortcut?.hidden)installInvoker.focus({preventScroll:true});
     }
     function suggerisciInstallazioneDopoUtilizzo(){}
     function mostraGuidaInstallazione(esplicita=false){
@@ -1741,7 +1746,7 @@ html.csf-side-open{overflow:hidden}
       installBackdrop?.classList.add("open");
       installGuide?.classList.add("open");
       btnAddHome?.setAttribute("aria-expanded","true");
-      closeInstall?.focus();
+      closeInstall?.focus({preventScroll:true});
       window.CsfMetrics?.action?.("csf_install_guide");
     }
     async function richiestaInstallaApp(esplicita=false){
@@ -1882,7 +1887,7 @@ html.csf-side-open{overflow:hidden}
       venuesDrawer.classList.add("open");
       venuesBackdrop.classList.add("open");
       venuesLauncher.setAttribute("aria-expanded","true");
-      document.getElementById("btn-close-venues")?.focus();
+      document.getElementById("btn-close-venues")?.focus({preventScroll:true});
     }
 
     function chiudiDrawerLocali() {
@@ -1890,7 +1895,7 @@ html.csf-side-open{overflow:hidden}
       venuesDrawer.setAttribute("inert","");
       venuesBackdrop.classList.remove("open");
       venuesLauncher.setAttribute("aria-expanded","false");
-      venuesLauncher.focus();
+      venuesLauncher.focus({preventScroll:true});
     }
     document.addEventListener("keydown",e=>{
       if(e.key==="Escape"){
@@ -3829,6 +3834,11 @@ html.csf-side-open{overflow:hidden}
       }).catch(err=>console.warn("Aggiornamento archivio non riuscito:",err)).finally(()=>{aggiornamentoArchivio=null;});
       return aggiornamentoArchivio;
     }
+    window.csfRefreshContent = function(){
+      aggiornaDataCorrente();
+      aggiornaBadgeTemporali();
+      return aggiornaArchivio(true);
+    };
     document.addEventListener("visibilitychange",()=>{
       if(document.hidden)return;
       aggiornaDataCorrente();
@@ -3864,6 +3874,6 @@ html.csf-side-open{overflow:hidden}
   <script src="community-auth-flow.js?v=1"></script>
   <script src="community.js?v=10"></script>
   <script src="side-panels.js?v=4"></script>
-  <script src="pull-refresh.js?v=1"></script>
+  <script src="pull-refresh.js?v=2"></script>
 </body>
 </html>

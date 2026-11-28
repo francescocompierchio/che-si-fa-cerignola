@@ -3,11 +3,13 @@ const assert=require("node:assert/strict");
 (async()=>{
   const browser=await chromium.launch();
   try{
-    const page=await browser.newPage({viewport:{width:393,height:852},isMobile:true,hasTouch:true,serviceWorkers:"block"});
+    const page=await browser.newPage({viewport:{width:393,height:852},isMobile:true,hasTouch:true,serviceWorkers:"block",userAgent:"Mozilla/5.0 (Linux; Android 16; Pixel 9; wv) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36"});
     await page.route("**/*",r=>r.request().url().startsWith("http://127.0.0.1:8765/")?r.continue():r.abort());
     await page.goto("http://127.0.0.1:8765/index.html");
-    await page.locator("#events-container").waitFor();
-    let reloads=0;
+    await page.locator("#events-container details").first().waitFor();
+    let reloads=0,refreshes=0;
+    assert.equal(await page.locator("html").getAttribute("data-csf-refresh-version"),"2");
+    page.on("request",r=>{if(new URL(r.url()).pathname.endsWith("/eventi.json"))refreshes++;});
     page.on("framenavigated",f=>{if(f===page.mainFrame())reloads++;});
     // Real touch on the main page: vertical scrolling must not reload.
     const cdp=await page.context().newCDPSession(page);
@@ -16,6 +18,35 @@ const assert=require("node:assert/strict");
       for(let j=1;j<=8;j++)await cdp.send("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[{x,y:y+dy*j/8}]});
       await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
     };
+    // Real Instagram venues drawer, not a synthetic placeholder.
+    await page.evaluate(()=>window.scrollTo(0,0));
+    await page.waitForFunction(()=>scrollY<=1);
+    const homeScroll=await page.evaluate(()=>document.scrollingElement.scrollTop);
+    const beforeDrawer=refreshes;
+    await page.locator("#btn-open-venues").tap();
+    const drawer=page.locator("#venues-drawer"),body=drawer.locator(".drawer-body");
+    await drawer.waitFor({state:"visible"});
+    await page.waitForFunction(()=>document.documentElement.classList.contains("csf-scroll-isolated"));
+    await page.waitForFunction(()=>scrollY<=1);
+    await page.waitForFunction(()=>document.querySelector("#venues-drawer").getBoundingClientRect().right<=innerWidth+1);
+    // The existing browser-smoke suite separately checks the exact home element position.
+    // Dynamic content may reflow independently; this test measures scroll displacement.
+    assert.ok(Math.abs((await page.evaluate(()=>document.scrollingElement.scrollTop))-homeScroll)<=1,"Drawer must preserve the home scroll position");
+    await body.evaluate(n=>n.scrollTop=Math.min(500,n.scrollHeight-n.clientHeight));
+    const initial=await body.evaluate(n=>n.scrollTop);
+    assert.ok(initial>30,"Instagram drawer has a real scroll range");
+    const bounds=await body.boundingBox();
+    await realSwipe(bounds.x+bounds.width/2,bounds.y+100,Math.min(250,bounds.height-150));
+    await page.waitForFunction(v=>document.querySelector("#venues-drawer .drawer-body").scrollTop<v,initial);
+    assert.ok(await page.evaluate(()=>scrollY<=1),"Root scroll stays isolated");
+    await body.evaluate(n=>n.scrollTop=0);
+    await realSwipe(bounds.x+bounds.width/2,bounds.y+100,Math.min(180,bounds.height-150));
+    assert.equal(reloads,0,"Drawer overscroll must not navigate");
+    assert.equal(refreshes,beforeDrawer,"Drawer overscroll must not refresh the archive");
+    assert.equal(await body.evaluate(n=>n.scrollTop),0);
+    await page.locator("#btn-close-venues").tap();
+    await page.waitForFunction(()=>!document.documentElement.classList.contains("csf-scroll-isolated"));
+    await page.waitForFunction(()=>scrollY<=1);
     await page.evaluate(()=>window.scrollTo(0,700));
     await realSwipe(195,240,350);
     assert.equal(reloads,0);
@@ -41,9 +72,13 @@ const assert=require("node:assert/strict");
     await gesture({nested:true});assert.equal(reloads,0);
     await gesture({overlay:true});assert.equal(reloads,0);
     await page.evaluate(()=>scrollTo(0,0));
-    // A separate deliberate gesture at the very top actually reloads.
-    await Promise.all([page.waitForNavigation({waitUntil:"domcontentloaded"}),gesture()]);
-    assert.equal(reloads,1);
+    // A separate deliberate gesture refreshes content without navigating.
+    // Wait for the initial archive request to finish, then observe the next one.
+    await page.waitForFunction(()=>typeof window.csfRefreshContent==="function");
+    const before=refreshes;
+    await Promise.all([page.waitForRequest(r=>new URL(r.url()).pathname.endsWith("/eventi.json")),gesture()]);
+    assert.ok(refreshes>before);
+    assert.equal(reloads,0);
     console.log("OK refresh: scroll normale, attraversamento cima, gesti brevi/orizzontali/annullati, pannelli, aggiornamento intenzionale.");
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
