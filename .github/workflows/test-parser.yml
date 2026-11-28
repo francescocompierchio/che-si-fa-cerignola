@@ -13,6 +13,8 @@ on:
       - "discovery_locale.py"
       - "fonti_editori.py"
       - "radar_territorio.py"
+      - "radar_autonomo_movida.py"
+      - "test_radar_autonomo_movida.py"
       - "radar_apify.py"
       - "radar_meta.py"
       - "test_radar_meta.py"

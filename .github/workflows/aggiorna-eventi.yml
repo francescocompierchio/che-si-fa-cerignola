@@ -42,6 +42,8 @@ on:
       - "ricorrenze.py"
       - "discovery_locale.py"
       - "radar_territorio.py"
+      - "radar_autonomo_movida.py"
+      - "test_radar_autonomo_movida.py"
       - "test_radar_territorio.py"
       - "fonti_editori.py"
       - "apprendimento.py"
