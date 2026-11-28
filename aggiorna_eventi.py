@@ -3611,12 +3611,15 @@ def raccogli_fonti_parallele(compiti, max_worker=MAX_WORKER_FONTI, risultati_per
         risultati = []
         with crea_session_raccolta() as session:
             limitato = False
+            ultima_google = None
             for indice, raccoglitore, fonte in gruppo:
                 nome = fonte["nome"]
                 if limitato:
                     registra_statistica_fonte(nome, stato="pausa", motivoPausa="HTTP 429 sul dominio")
                     risultati.append((indice, []))
                     continue
+                if stato_raccolta.dominio(fonte)==stato_raccolta.GOOGLE_RSS and ultima_google is not None:
+                    time.sleep(max(0, 3 - (time.monotonic()-ultima_google)))
                 inizio = time.monotonic()
                 session._csf_ocr_budget = {"rimanenti": MAX_OCR_PER_FONTE}
                 try:
@@ -3628,6 +3631,8 @@ def raccogli_fonti_parallele(compiti, max_worker=MAX_WORKER_FONTI, risultati_per
                 registra_statistica_fonte(nome, durataSecondi=round(time.monotonic() - inizio, 2),
                                           tentativiOCR=MAX_OCR_PER_FONTE - session._csf_ocr_budget["rimanenti"])
                 print(f"{nome}: completata in {time.monotonic() - inizio:.1f}s", flush=True)
+                if stato_raccolta.dominio(fonte)==stato_raccolta.GOOGLE_RSS:
+                    ultima_google = time.monotonic()
                 with _LOCK_STATISTICHE:
                     limitato = STATISTICHE_FONTI.get(nome, {}).get("stato") == "HTTP 429"
                 risultati.append((indice, eventi))
@@ -3857,9 +3862,11 @@ def esegui_aggiornamento():
             fonte["focus_serate"]=True
         if fonte["nome"]=="Tacco di Bacco Nightlife Cerignola":
             fonte["prioritaria"]=True
-    compiti, pause = stato_raccolta.pianifica(compiti, memoria, now, os.environ.get("CSF_FORZA_FONTI") == "1", priorita_km)
+    motivi_pause = {}
+    budget_rss_ciclo = stato_raccolta.budget_google(memoria,now)
+    compiti, pause = stato_raccolta.pianifica(compiti, memoria, now, os.environ.get("CSF_FORZA_FONTI") == "1", priorita_km, motivi_pause)
     for nome in pause:
-        registra_statistica_fonte(nome, stato="pausa", eventiEstratti=0)
+        registra_statistica_fonte(nome, stato="pausa", eventiEstratti=0,motivoPausa=motivi_pause.get(nome,"non_specificato"))
     for raccoglitore, fonte in compiti:
         tipologia = "calendario pubblico"
         if raccoglitore == raccogli_da_feed_social:
@@ -3870,7 +3877,7 @@ def esegui_aggiornamento():
         registra_statistica_fonte(fonte["nome"], prioritaria=stato_raccolta.fonte_locale(fonte),
                                   focus_serate=stato_raccolta.fonte_serale(fonte), dominio=stato_raccolta.dominio(fonte),
                                   tipologia=tipologia, comuneFonte=comune)
-    print(f"Raccolta parallela: {len(compiti)} fonti, {len(pause)} in pausa per blocchi ripetuti", flush=True)
+    print(f"Raccolta parallela: {len(compiti)} fonti, {len(pause)} differite (limiti, rotazione o pause tecniche)", flush=True)
     risultati_per_fonte={}
     nuovi_raccolti = raccogli_fonti_parallele(compiti, risultati_per_fonte=risultati_per_fonte)
     meta_report = {"stato": "non_configurato"}
@@ -3989,6 +3996,13 @@ def esegui_aggiornamento():
     report = {
         "misureCiclo": qualita,
         "radarAutonomoMovida": report_autonomo,
+        "pianificazioneRSS": {
+            "budgetCiclo":budget_rss_ciclo,
+            "budgetSuccessivo":memoria.get("budgetGoogleRSS",{}).get("budget",4),
+            "motiviPause":dict(Counter(d.get("motivoPausa","non_specificato") for d in STATISTICHE_FONTI.values() if d.get("stato")=="pausa")),
+            "rssEseguiti":sum(d.get("dominio")==stato_raccolta.GOOGLE_RSS and d.get("stato") not in ("pausa",None) for d in STATISTICHE_FONTI.values()),
+            "limiteGoogleFino":memoria.get("limitiDomini",{}).get(stato_raccolta.GOOGLE_RSS,0),
+        },
         "coperturaPerFascia": {
             "orizzonteGiorni": 14, "fasce": fasce, "ricerche": piano_territoriale,
             "approvatiFirebaseInclusi": len(approvati),

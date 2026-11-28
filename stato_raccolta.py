@@ -22,8 +22,51 @@ def dominio(fonte):
     return (fonte.get("dominio") or urlparse(fonte.get("url", "")).hostname or "").lower().removeprefix("www.")
 
 
-def pianifica(compiti, memoria, now, forza=False, priorita_km=None):
+GOOGLE_RSS = "news.google.com"
+MAX_GOOGLE_RSS = 12
+
+def budget_google(memoria, now):
+    if memoria.get("limitiDomini",{}).get(GOOGLE_RSS,0)>now:
+        return 0
+    stato = memoria.get("budgetGoogleRSS",{})
+    # Il primo ciclo dopo una limitazione fa una sola prova.
+    if memoria.get("limitiDomini",{}).get(GOOGLE_RSS,0):
+        return 1
+    return max(1,min(MAX_GOOGLE_RSS,int(stato.get("budget",4))))
+
+def seleziona_google(tasks, memoria, now, priorita):
+    """Quote distinte e rotazione per anzianità; nessun aggiramento del 429."""
+    budget=budget_google(memoria,now)
+    stato=memoria.get("fonti",{})
+    def ordine(task):
+        f=task[1]
+        d=stato.get(f["nome"],{})
+        # Dopo 24 ore senza turno, la sorgente ha precedenza nella sua quota.
+        ultimo=d.get("ultimoTentativo",0)
+        vecchia=not ultimo or now-ultimo>=86400
+        return (not vecchia, ultimo if vecchia else 0, priorita(task), ultimo, f["nome"])
+    gruppi=[
+        [t for t in tasks if t[1].get("radar_autonomo")],
+        [t for t in tasks if not t[1].get("radar_autonomo") and fonte_locale(t[1]) and fonte_serale(t[1])],
+        [t for t in tasks if not t[1].get("radar_autonomo") and not fonte_locale(t[1]) and fonte_serale(t[1])],
+        [t for t in tasks if not t[1].get("radar_autonomo") and not fonte_serale(t[1])],
+    ]
+    for g in gruppi:
+        g.sort(key=ordine)
+    scelti=[]
+    # Intercala l'apprendimento con la ricerca ordinaria e protegge le altre categorie.
+    sequenza=(0,1,1,2,0,1,3,2,0,1,3,0)
+    for slot in sequenza[:budget]:
+        g=gruppi[slot]
+        if g:
+            scelti.append(g.pop(0))
+    restanti=sorted((t for g in gruppi for t in g),key=ordine)
+    scelti+=restanti[:max(0,budget-len(scelti))]
+    return scelti
+
+def pianifica(compiti, memoria, now, forza=False, priorita_km=None, motivi=None):
     attivi, pause = [], []
+    motivi = motivi if motivi is not None else {}
     for task in compiti:
         fonte = task[1]
         nome = fonte["nome"]
@@ -33,6 +76,7 @@ def pianifica(compiti, memoria, now, forza=False, priorita_km=None):
         scadenza = dati.get("prossimoTentativo", 0)
         if limite_dominio > now or (scadenza > now and (pausa_tecnica or (not forza and not fonte_locale(fonte)))):
             pause.append(nome)
+            motivi[nome]="limite_dominio" if limite_dominio>now else ("pausa_tecnica" if pausa_tecnica else "pausa_produttivita")
         else:
             attivi.append(task)
 
@@ -46,7 +90,17 @@ def pianifica(compiti, memoria, now, forza=False, priorita_km=None):
         return (gruppo, distanza, -valore)
 
     attivi.sort(key=priorita)
-    return attivi, pause
+    google=[t for t in attivi if dominio(t[1])==GOOGLE_RSS]
+    scelti=seleziona_google(google,memoria,now,priorita)
+    nomi={t[1]["nome"] for t in scelti}
+    for t in google:
+        if t[1]["nome"] not in nomi:
+            pause.append(t[1]["nome"])
+            motivi[t[1]["nome"]]="rotazione_budget_rss"
+    # Mantieni l'ordine intercalato per le richieste Google (anche il primo probe).
+    # I gruppi degli altri domini mantengono le priorità già previste.
+    non_google=[t for t in attivi if dominio(t[1])!=GOOGLE_RSS]
+    return scelti+non_google, pause
 
 def aggiorna(memoria, diagnostica, now):
     fonti = memoria.setdefault("fonti", {})
@@ -90,6 +144,19 @@ def aggiorna(memoria, diagnostica, now):
                        "tentativi": prima.get("tentativi", 0) + 1}
     # Le query generate hanno nomi temporanei. Scarta le voci inattive dopo tre mesi.
     memoria["fonti"] = {nome: dati for nome, dati in fonti.items() if now - dati.get("ultimoTentativo", now) <= 90 * 86400}
+    # Registra solo risposte effettive, non fonti differite dalla rotazione.
+    google_esiti=[d.get("stato") for d in diagnostica.values()
+                  if d.get("dominio")==GOOGLE_RSS and d.get("stato") not in ("pausa",None)]
+    if google_esiti:
+        precedente=budget_google(memoria,now)
+        if "HTTP 429" in google_esiti:
+            nuovo=1
+        elif all(e=="ok" for e in google_esiti):
+            nuovo=min(MAX_GOOGLE_RSS,max(1,precedente)+2)
+        else:
+            nuovo=max(1,precedente)
+        memoria["budgetGoogleRSS"]={"budget":nuovo,"ultimoEsito":now,
+                                    "risposte":len(google_esiti),"successi":google_esiti.count("ok")}
     memoria["limitiDomini"] = limiti
     memoria["aggiornatoAl"] = datetime.fromtimestamp(now, timezone.utc).isoformat()
     return memoria

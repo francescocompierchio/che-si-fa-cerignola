@@ -75,3 +75,35 @@ class StatoFontiTests(unittest.TestCase):
         m={"fonti":{"a":{"prossimoTentativo":now+10,"blocchiConsecutivi":2,"fasce":{a.fascia(now):{"prove":20,"novita":2}}}}}
         tasks=[(None,{"nome":"a","prioritaria":True}),(None,{"nome":"b","prioritaria":True})]
         self.assertEqual(s.pianifica(tasks,m,now)[1],["a"])
+
+
+    def test_budget_google_e_ripresa(self):
+        def task(n,**kw):
+            return (None,dict(nome=n,url="https://news.google.com/rss/search?q="+n,**kw))
+        m={"fonti":{}}
+        tasks=[task("auto",radar_autonomo=True,prioritaria=True,nightlife=True)]
+        tasks += [task("locale"+str(i),prioritaria=True,nightlife=True) for i in range(10)]
+        tasks += [task("territorio"+str(i),nightlife=True) for i in range(10)]
+        tasks += [task("altro"+str(i)) for i in range(10)]
+        tasks += [(None,{"nome":"diretto","url":"https://example.it/eventi"})]
+        motivi={}
+        attivi,pause=s.pianifica(tasks,m,100,motivi=motivi)
+        self.assertEqual(len(attivi),5)
+        self.assertEqual(attivi[0][1]["nome"],"auto")
+        self.assertTrue(all(motivi[n]=="rotazione_budget_rss" for n in pause))
+        s.aggiorna(m,{"auto":{"stato":"HTTP 429","dominio":s.GOOGLE_RSS,"riprovaDopoSecondi":7200}},100)
+        self.assertEqual(s.budget_google(m,7299),0)
+        self.assertEqual([x[1]["nome"] for x in s.pianifica(tasks,m,7299,True)[0]],["diretto"])
+        attivi,pause=s.pianifica(tasks,m,7300)
+        self.assertEqual(len(attivi),2)
+        s.aggiorna(m,{"auto":{"stato":"ok","dominio":s.GOOGLE_RSS}},7300)
+        self.assertEqual(s.budget_google(m,7301),3)
+
+    def test_budget_google_rotazione(self):
+        tasks=[(None,dict(nome="locale"+str(i),url="https://news.google.com/rss/search?q="+str(i),prioritaria=True,nightlife=True)) for i in range(12)]
+        m={"fonti":{}}
+        a,_=s.pianifica(tasks,m,100000)
+        s.aggiorna(m,{t[1]["nome"]:{"stato":"ok","dominio":s.GOOGLE_RSS} for t in a},100000)
+        b,_=s.pianifica(tasks,m,101800)
+        self.assertFalse(set(t[1]["nome"] for t in a)&set(t[1]["nome"] for t in b))
+        self.assertEqual(len(b),6)
