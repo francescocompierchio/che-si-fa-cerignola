@@ -470,6 +470,23 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/bisce
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2026-12-04-serata-quiz-il-cervellone-umami-pizza@chesifacerign
+ ola
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:Serata quiz Il Cervellone – UMAMI PIZZA – Barletta
+LOCATION:UMAMI PIZZA\, Barletta
+DESCRIPTION:Ven 04 Dic 2026\nQuiz dal vivo Il Cervellone. Orari e modalità
+  di accesso da verificare presso il locale.\nAccesso: Non specificato nell
+ a fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://france
+ scocompierchio.github.io/che-si-fa-cerignola/eventi/barletta-2026-12-04-se
+ rata-quiz-il-cervellone-umami-pizza.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
+ tta-2026-12-04-serata-quiz-il-cervellone-umami-pizza.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:trani-2026-12-04-trani-gadjos-live-feel-the-music-festival@chesifacerig
  nola
 DTSTAMP:20261128T000000Z
