@@ -9,6 +9,32 @@ import aggiorna_eventi as crawler
 
 
 class QualitaEventiTests(unittest.TestCase):
+    def test_vivoeventi_data_e_prezzo_totale(self):
+        ref=crawler.datetime(2026,11,28,12)
+        url="https://vivoeventi.com/prodotto/gran-cenone-di-capodanno-con-delitto-da-italo-1966-foggia/"
+        html="""<h1>Gran Cenone di Capodanno con Delitto — DA ITALO 1966 (FOGGIA)</h1>
+        <p>giovedì 31 dicembre 2026</p><p>ore 20:30</p><p>DA ITALO 1966 · FOGGIA (FG)</p>
+        <img alt="Locandina: Gran Cenone di Capodanno con Delitto — DA ITALO 1966 (FOGGIA)" src="/wp-content/poster.jpg">
+        <h2>L'evento</h2><p>La serata € 85 a persona</p><h2>DA ITALO 1966</h2><p>Via Fiume, 6 - 71121 Foggia (FG)</p>"""
+        esiti=crawler.analizza_vivoeventi(html,url,ref)
+        self.assertEqual(len(esiti),1)
+        self.assertEqual(esiti[0]["costo"],"85 € a persona")
+        self.assertEqual(esiti[0]["categoria"],"Locali & Serate")
+        self.assertIn("20:30",esiti[0]["dataTesto"])
+        self.assertIn("Via Fiume",esiti[0]["indirizzoMappa"])
+        self.assertFalse(crawler.analizza_vivoeventi(html.replace("(FOGGIA)","(BARI)"),url,ref))
+        self.assertFalse(crawler.analizza_vivoeventi(html.replace("dicembre 2026","dicembre 2025"),url,ref))
+
+    def test_viandanti_ofanto_data_intervallo_esplicito(self):
+        ref=crawler.datetime(2026,11,28,12)
+        url="https://www.viandantidelsud.it/home/viaggio-nella-valle-dell-ofanto/"
+        html="<h2>Viaggio nella Valle dell'Ofanto</h2><p>DATE DISPONIBILI:</p><p>dal 31 dicembre 2026 al 02 gennaio 2027</p><p>Agriturismo Moschella, Cerignola</p><p>TOUR GUIDATO: 320 € a persona</p>"
+        esiti=crawler.analizza_viandanti_ofanto(html,url,ref)
+        self.assertEqual(len(esiti),1)
+        self.assertEqual(esiti[0]["dataFine"],"2027-01-02")
+        self.assertEqual(esiti[0]["categoria"],"Natura & Escursioni")
+        self.assertFalse(crawler.analizza_viandanti_ofanto(html.replace("DATE DISPONIBILI","Archivio"),url,ref))
+
     def test_orario_documentato_stessa_data(self):
         day = "2026-11-28"
         for desc in ("Sabato 28 novembre 2026 alle ore 21:30, i CTRL+Z saranno in concerto.",
