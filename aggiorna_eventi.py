@@ -481,6 +481,8 @@ def _ripara_codifica(testo):
 def normalizza_nome_luogo(luogo, citta=""):
     """Pulisce code editoriali e ripetizioni della città senza inventare una sede."""
     valore = re.sub(r"\s+", " ", str(luogo or "")).strip(" ,.;:-")
+    if str(citta or "").casefold()=="cerignola" and re.fullmatch(r"roma teatro cinema e[.…]*",valore,re.I):
+        return "Roma Teatro Cinema E…"
     valore = re.sub(
         r"\s+(?:prosegue|appuntamento|l'appuntamento|il\s+prossimo\s+appuntamento|evento\s+in\s+programma)\.?$",
         "",
@@ -1232,7 +1234,38 @@ def evento_incontro_autore(titolo, descrizione):
                                   str(titolo or ""), re.I))
 
 
+FONTI_EDIZIONI_SCADUTE = {
+    # Articoli MinervinoViva del 5 e del 1 dicembre 2023, non edizione 2026.
+    "https://www.minervinoviva.it/notizie/christmas-wonderland-si-aprono-le-porte-del-villaggio-al-castello-di-barletta",
+    "https://www.minervinoviva.it/notizie/in-viaggio-verso-christmas-wonderland-al-castello-di-barletta",
+}
+FONTE_ALBERO_CANOSA = "https://www.canosaviva.it/notizie/domani-l-accensione-dell-albero-e-delle-luminarie-natalizie-in-p-zza-vittorio-veneto"
+FONTE_GALA_ROMA = "https://romateatrocinema.it/?mec-events=gran-gala-di-capodanno&occurrence=2027-01-02"
+
+
+def rettifica_edizione_documentata(raw):
+    url = str(raw.get("fonteUrl") or "").rstrip("/")
+    if url in FONTI_EDIZIONI_SCADUTE:
+        return None
+    if url == FONTE_ALBERO_CANOSA:
+        return dict(raw, citta="Canosa di Puglia", titolo="Accensione dell'albero e delle luminarie natalizie",
+                    dataInizio="2026-11-28", dataFine="2026-11-28", dataTesto="Sab 28 Nov 2026 · Ore 18:00",
+                    luogo="Piazza Vittorio Veneto", indirizzoMappa="Piazza Vittorio Veneto, Canosa di Puglia",
+                    descrizione="Accensione dell'albero e delle luminarie, annunciata dal sindaco per il 28 novembre.",
+                    categoria="Famiglie & Bambini")
+    if url == "https://buzzeventmap.com/event/49ffc402-bfc8-47c7-ba01-0e2bd9a7c43d" and raw.get("citta")=="Cerignola":
+        return dict(raw, titolo="Gran Galà di Capodanno – ICO Suoni del Sud",
+                    dataInizio="2027-01-02", dataFine="2027-01-02", dataTesto="Sab 02 Gen 2027 · Ore 21:00",
+                    luogo="Roma Teatro Cinema E…", indirizzoMappa="Corso Roma, 49, Cerignola",
+                    descrizione="Orchestra ICO Suoni del Sud diretta da Emilia Di Pasquale. Apertura porte alle 20:30, sipario alle 21:00.",
+                    fonteUrl=FONTE_GALA_ROMA)
+    return raw
+
+
 def normalizza_e_valida_evento(raw, ref_dt=None, fonte_curata_eventi=False):
+    raw = rettifica_edizione_documentata(raw)
+    if raw is None:
+        return None
     # Un articolo del febbraio 2026 non può documentare il Carnevale 2027.
     if (raw.get("fonteUrl") or "").rstrip("/") == "https://www.cerignolaviva.it/notizie/il-carnevale-ortese-2026-e-pronto-a-colorare-le-strade-di-orta-nova":
         return None
@@ -3547,6 +3580,12 @@ def carica_esistenti_protetti(percorso_json="eventi.json"):
             manuali.append(item)
             continue
 
+        # Rettifiche documentate prima della protezione anti-perdita: non
+        # conservare un'edizione storica confermata o una data smentita.
+        item = rettifica_edizione_documentata(item)
+        if item is None:
+            continue
+        url = str(item.get("fonteUrl") or "").strip()
         d_fin = str(item.get("dataFine") or item.get("dataInizio") or "").strip()[:10]
         ha_data = _data_iso_valida(d_fin)
 
