@@ -277,6 +277,22 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/bisce
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:foggia-2026-11-28-cena-con-delitto-da-italo-1966@chesifacerignola
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261129
+SUMMARY:Cena con Delitto – DA ITALO 1966 – Foggia
+LOCATION:Via Fiume\, 6 - 71121 Foggia (FG)
+DESCRIPTION:Sab 28 Nov 2026 · Ore 20:30\nCena spettacolo interattiva\; pre
+ notazione e condizioni nella biglietteria dell'organizzatore.\nAccesso: 40
+  € a persona\nVerifica variazioni\, orari e fonte nella scheda.\nhttps:/
+ /francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggia-2026-11-
+ 28-cena-con-delitto-da-italo-1966.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
+ a-2026-11-28-cena-con-delitto-da-italo-1966.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-11-28-the-peak-w-danny-roma@chesifacerignola
 DTSTAMP:20261128T000000Z
 DTSTART;VALUE=DATE:20261128
@@ -451,21 +467,6 @@ DESCRIPTION:Sab 05 Dic 2026 · Ore 23:00\nSerata pubblicata sul calendario
  eglie-2026-12-05-mirito-act-i-con-solto.html
 URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/bisce
  glie-2026-12-05-mirito-act-i-con-solto.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:barletta-2026-12-05-the-peak-w-inkaari@chesifacerignola
-DTSTAMP:20261128T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:The peak w/INKAARI – Barletta
-LOCATION:Viale Regina Elena 100\, Barletta
-DESCRIPTION:Sab 05 Dic 2026 · Ore 23:59\nSerata in club.\nAccesso: Consult
- a la biglietteria\nVerifica variazioni\, orari e fonte nella scheda.\nhttp
- s://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barletta-202
- 6-12-05-the-peak-w-inkaari.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
- tta-2026-12-05-the-peak-w-inkaari.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -670,6 +671,40 @@ DESCRIPTION:Gio 31 Dic 2026\nIl Capodanno in Piazza è il tradizionale vegl
  danno-in-piazza.html
 URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/san-f
  erdinando-di-puglia-2026-12-31-capodanno-in-piazza.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:foggia-2026-12-31-gran-cenone-di-capodanno-con-delitto-da-italo-1966@ch
+ esifacerignola
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Gran Cenone di Capodanno con Delitto – DA ITALO 1966 – Foggia
+LOCATION:Via Fiume\, 6 - 71121 Foggia (FG)
+DESCRIPTION:Gio 31 Dic 2026 · Ore 20:30\nCena spettacolo interattiva\; pre
+ notazione e condizioni nella biglietteria dell'organizzatore.\nAccesso: 85
+  € a persona\nVerifica variazioni\, orari e fonte nella scheda.\nhttps:/
+ /francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggia-2026-12-
+ 31-gran-cenone-di-capodanno-con-delitto-da-italo-1966.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
+ a-2026-12-31-gran-cenone-di-capodanno-con-delitto-da-italo-1966.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barletta-2026-12-31-gran-cenone-di-capodanno-con-delitto-tettuccio@ches
+ ifacerignola
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Gran Cenone di Capodanno con Delitto – TETTUCCIO – Barletta
+LOCATION:Via del Duomo\, 16 - 76121 Barletta (BT)
+DESCRIPTION:Gio 31 Dic 2026 · Ore 20:30\nCena spettacolo interattiva\; pre
+ notazione e condizioni nella biglietteria dell'organizzatore.\nAccesso: 85
+  € a persona\nVerifica variazioni\, orari e fonte nella scheda.\nhttps:/
+ /francescocompierchio.github.io/che-si-fa-cerignola/eventi/barletta-2026-1
+ 2-31-gran-cenone-di-capodanno-con-delitto-tettuccio.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
+ tta-2026-12-31-gran-cenone-di-capodanno-con-delitto-tettuccio.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

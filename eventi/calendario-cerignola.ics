@@ -251,6 +251,25 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-31-viaggio-nella-valle-dell-ofanto-trekking-guidato@c
+ hesifacerignola
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270103
+SUMMARY:Viaggio nella Valle dell'Ofanto – trekking guidato – Cerignola
+LOCATION:Agriturismo Moschella\, Cerignola
+DESCRIPTION:Dal 31 Dic al 02 Gen 2027\nTre giorni con guida ambientale: Rup
+ e di Ripalta\, Lago di Capacciotti\, zone umide e Canne della Battaglia. P
+ ernottamenti e pasti in agriturismo. Info e prenotazioni nella fonte.\nAcc
+ esso: 320 € a persona\; ingresso Canne della Battaglia 6 € a parte\nVe
+ rifica variazioni\, orari e fonte nella scheda.\nhttps://francescocompierc
+ hio.github.io/che-si-fa-cerignola/eventi/cerignola-2026-12-31-viaggio-nell
+ a-valle-dell-ofanto-trekking-guidato.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
+ nola-2026-12-31-viaggio-nella-valle-dell-ofanto-trekking-guidato.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-01-03-ico-suoni-del-sud-gran-gala-di-capodanno@chesiface
  rignola
 DTSTAMP:20261128T000000Z

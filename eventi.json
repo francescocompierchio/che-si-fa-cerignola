@@ -150,6 +150,22 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/326867.html"
   },
   {
+    "prenotazioniUrl": "https://vivoeventi.com/prodotto/cena-con-delitto-da-italo-1966-foggia/",
+    "locandinaUrl": "https://vivoeventi.com/wp-content/uploads/2026/09/c08f4d88d52459bc_copertina-10320-cena-con-delitto-da-italo-1966-foggia-1024x1024.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Locali & Serate",
+    "titolo": "Cena con Delitto – DA ITALO 1966",
+    "dataTesto": "Sab 28 Nov 2026 · Ore 20:30",
+    "dataInizio": "2026-11-28",
+    "dataFine": "2026-11-28",
+    "luogo": "DA ITALO 1966",
+    "indirizzoMappa": "Via Fiume, 6 - 71121 Foggia (FG)",
+    "costo": "40 € a persona",
+    "descrizione": "Cena spettacolo interattiva; prenotazione e condizioni nella biglietteria dell'organizzatore.",
+    "fonteUrl": "https://vivoeventi.com/prodotto/cena-con-delitto-da-italo-1966-foggia/"
+  },
+  {
     "locandinaUrl": "https://images.xceed.me/events/banners/classic-saturday-habibi-with-olive-f-sabato-28-novemvre-2026-barletta-xceed-square-6578.jpg?w=1920&h=1080&ar=16:9&fm=auto",
     "tipoContenuto": "evento",
     "citta": "Barletta",
@@ -543,21 +559,6 @@
     "costo": "Consulta la fonte",
     "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
     "fonteUrl": "https://nightoutz.it/eventi/mirito-%c2%b7-act-i-con-solto/"
-  },
-  {
-    "locandinaUrl": "https://images.xceed.me/events/banners/the-peak-w-inkaari-barletta-xceed-square-ac25.png?w=1920&h=1080&ar=16:9&fm=auto",
-    "tipoContenuto": "evento",
-    "citta": "Barletta",
-    "categoria": "Locali & Serate",
-    "titolo": "The peak w/INKAARI",
-    "dataTesto": "Sab 05 Dic 2026 · Ore 23:59",
-    "dataInizio": "2026-12-05",
-    "dataFine": "2026-12-05",
-    "luogo": "Luma Club",
-    "indirizzoMappa": "Viale Regina Elena 100, Barletta",
-    "costo": "Consulta la biglietteria",
-    "descrizione": "Serata in club.",
-    "fonteUrl": "https://xceed.me/it/barletta/event/the-peak-w-inkaari/254347"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/331608_20260928_111241.jpg",
@@ -1078,6 +1079,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332943.html"
   },
   {
+    "raccoltaAutomatica": true,
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Natura & Escursioni",
+    "titolo": "Viaggio nella Valle dell'Ofanto – trekking guidato",
+    "dataTesto": "Dal 31 Dic al 02 Gen 2027",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2027-01-02",
+    "luogo": "Agriturismo Moschella",
+    "indirizzoMappa": "Agriturismo Moschella, Cerignola",
+    "costo": "320 € a persona; ingresso Canne della Battaglia 6 € a parte",
+    "descrizione": "Tre giorni con guida ambientale: Rupe di Ripalta, Lago di Capacciotti, zone umide e Canne della Battaglia. Pernottamenti e pasti in agriturismo. Info e prenotazioni nella fonte.",
+    "fonteUrl": "https://www.viandantidelsud.it/home/viaggio-nella-valle-dell-ofanto/"
+  },
+  {
     "tipoContenuto": "evento",
     "citta": "San Ferdinando di Puglia",
     "categoria": "Locali & Serate",
@@ -1107,6 +1123,38 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331492.html"
   },
   {
+    "prenotazioniUrl": "https://vivoeventi.com/prodotto/gran-cenone-di-capodanno-con-delitto-da-italo-1966-foggia/",
+    "locandinaUrl": "https://vivoeventi.com/wp-content/uploads/2026/11/50ec3489d41e3c4b_copertina-11438-gran-cenone-di-capodanno-con-delitto-da-italo-1966-foggia-1024x1024.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Locali & Serate",
+    "titolo": "Gran Cenone di Capodanno con Delitto – DA ITALO 1966",
+    "dataTesto": "Gio 31 Dic 2026 · Ore 20:30",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "luogo": "DA ITALO 1966",
+    "indirizzoMappa": "Via Fiume, 6 - 71121 Foggia (FG)",
+    "costo": "85 € a persona",
+    "descrizione": "Cena spettacolo interattiva; prenotazione e condizioni nella biglietteria dell'organizzatore.",
+    "fonteUrl": "https://vivoeventi.com/prodotto/gran-cenone-di-capodanno-con-delitto-da-italo-1966-foggia/"
+  },
+  {
+    "prenotazioniUrl": "https://vivoeventi.com/prodotto/gran-cenone-di-capodanno-con-delitto-tettuccio-barletta/",
+    "locandinaUrl": "https://vivoeventi.com/wp-content/uploads/2026/11/1eef7966ee436333_copertina-11385-gran-cenone-di-capodanno-con-delitto-tettuccio-barletta-1024x1024.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Locali & Serate",
+    "titolo": "Gran Cenone di Capodanno con Delitto – TETTUCCIO",
+    "dataTesto": "Gio 31 Dic 2026 · Ore 20:30",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "luogo": "TETTUCCIO",
+    "indirizzoMappa": "Via del Duomo, 16 - 76121 Barletta (BT)",
+    "costo": "85 € a persona",
+    "descrizione": "Cena spettacolo interattiva; prenotazione e condizioni nella biglietteria dell'organizzatore.",
+    "fonteUrl": "https://vivoeventi.com/prodotto/gran-cenone-di-capodanno-con-delitto-tettuccio-barletta/"
+  },
+  {
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Locali & Serate",
@@ -1134,38 +1182,6 @@
     "costo": "Consulta la biglietteria",
     "descrizione": "Serata in club.",
     "fonteUrl": "https://xceed.me/it/barletta/event/luma-new-years-eve/254346"
-  },
-  {
-    "locandinaUrl": "https://vivoeventi.com/wp-content/uploads/2026/11/50ec3489d41e3c4b_copertina-11438-gran-cenone-di-capodanno-con-delitto-da-italo-1966-foggia-1024x1024.jpg",
-    "raccoltaAutomatica": true,
-    "tipoContenuto": "evento",
-    "citta": "Foggia",
-    "categoria": "Locali & Serate",
-    "titolo": "Gran Cenone di Capodanno con Delitto – Da Italo 1966",
-    "dataTesto": "Gio 31 Dic 2026 · Ore 20:30",
-    "dataInizio": "2026-12-31",
-    "dataFine": "2026-12-31",
-    "luogo": "Da Italo 1966",
-    "indirizzoMappa": "Via Fiume, 6, 71121 Foggia",
-    "costo": "85 € a persona (25 € biglietto + 60 € cena)",
-    "descrizione": "Cenone con spettacolo investigativo interattivo tra le portate. Biglietto online obbligatorio; cena pagata al locale. Verificare disponibilità e tariffe nella fonte.",
-    "fonteUrl": "https://vivoeventi.com/prodotto/gran-cenone-di-capodanno-con-delitto-da-italo-1966-foggia/",
-    "prenotazioniUrl": "https://vivoeventi.com/prodotto/gran-cenone-di-capodanno-con-delitto-da-italo-1966-foggia/"
-  },
-  {
-    "raccoltaAutomatica": true,
-    "tipoContenuto": "evento",
-    "citta": "Cerignola",
-    "categoria": "Natura & Escursioni",
-    "titolo": "Viaggio nella Valle dell'Ofanto – trekking guidato",
-    "dataTesto": "Dal 31 Dic al 02 Gen 2027",
-    "dataInizio": "2026-12-31",
-    "dataFine": "2027-01-02",
-    "luogo": "Agriturismo Moschella",
-    "indirizzoMappa": "Agriturismo Moschella, Cerignola",
-    "costo": "320 € a persona; ingresso Canne della Battaglia 6 € a parte",
-    "descrizione": "Tre giorni con guida ambientale: Rupe di Ripalta, Lago di Capacciotti, zone umide e Canne della Battaglia. Pernottamenti e pasti in agriturismo. Info e prenotazioni nella fonte.",
-    "fonteUrl": "https://www.viandantidelsud.it/home/viaggio-nella-valle-dell-ofanto/"
   },
   {
     "tipoContenuto": "evento",
