@@ -2,7 +2,7 @@
 (function(){
   const TOP=1, LOCK=6, TRIGGER=100;
   let gesture=null, refreshing=false, indicator=null, panelLock=null, innerGesture=null;
-  document.documentElement.dataset.csfRefreshVersion="2";
+  document.documentElement.dataset.csfRefreshVersion="3";
   const modalSelector="dialog[open],.modal-backdrop.open,.venues-drawer.open";
   const innerSelector=".drawer-body,.modal-box,.csf-side-dialog,#csfc-panel,#csfc-feed,#csfc-moderation";
   // A fixed drawer is not the document's scroll container. Keep the backdrop
@@ -36,6 +36,9 @@
     return out;
   }
   const rootY=()=>Math.max(0,window.scrollY||0,document.scrollingElement?.scrollTop||0);
+  const syncTop=()=>document.documentElement.classList.toggle("csf-refresh-at-top",rootY()<=TOP);
+  syncTop();
+  window.addEventListener("scroll",syncTop,{passive:true});
   const overlay=()=>!!document.querySelector("dialog[open],.modal-backdrop.open,.venues-drawer.open,#csfc-panel:not([hidden])");
   const ignored=(el)=>{
     if(!(el instanceof Element))return true;
@@ -121,10 +124,13 @@
     indicator.textContent="Aggiornamento…";
     Promise.resolve().then(()=>window.csfRefreshContent?.()).catch(()=>{}).finally(()=>{
       refreshing=false;
-      hide();
+      if(indicator&&!indicator.hidden){
+        indicator.textContent="Controllo completato";
+        setTimeout(()=>{if(!refreshing&&!gesture)hide();},1000);
+      }
     });
   },{passive:false,capture:true});
   document.addEventListener("touchcancel",()=>{innerGesture=null;reset();},{passive:true,capture:true});
   window.addEventListener("pagehide",reset);
-  window.addEventListener("pageshow",()=>{refreshing=false;innerGesture=null;reset();syncPanel();});
+  window.addEventListener("pageshow",()=>{refreshing=false;innerGesture=null;reset();syncPanel();syncTop();});
 })();

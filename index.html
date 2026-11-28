@@ -91,6 +91,8 @@
     .drawer-body, .modal-backdrop, .modal-box, .csf-side-dialog, #csfc-panel, #csfc-feed, #csfc-moderation { overscroll-behavior-y: none; }
     html.csf-scroll-isolated { overflow-y: hidden; overscroll-behavior: none; overflow-anchor:none; }
     html.csf-scroll-isolated body { overscroll-behavior:none; }
+    /* In cima, il trascinamento verso il basso appartiene al refresh; quello verso l’alto scorre normalmente. */
+    html.csf-refresh-at-top .hero { touch-action:pan-x pan-down pinch-zoom; }
     .venues-drawer { overflow: hidden; }
     .drawer-header { flex-shrink: 0; }
     .drawer-body { min-height: 0; touch-action: pan-y pinch-zoom; -webkit-overflow-scrolling: touch; }
@@ -3874,6 +3876,6 @@ html.csf-side-open{overflow:hidden}
   <script src="community-auth-flow.js?v=1"></script>
   <script src="community.js?v=10"></script>
   <script src="side-panels.js?v=4"></script>
-  <script src="pull-refresh.js?v=2"></script>
+  <script src="pull-refresh.js?v=3"></script>
 </body>
 </html>

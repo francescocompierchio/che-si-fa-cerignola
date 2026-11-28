@@ -8,7 +8,7 @@ const assert=require("node:assert/strict");
     await page.goto("http://127.0.0.1:8765/index.html");
     await page.locator("#events-container details").first().waitFor();
     let reloads=0,refreshes=0;
-    assert.equal(await page.locator("html").getAttribute("data-csf-refresh-version"),"2");
+    assert.equal(await page.locator("html").getAttribute("data-csf-refresh-version"),"3");
     page.on("request",r=>{if(new URL(r.url()).pathname.endsWith("/eventi.json"))refreshes++;});
     page.on("framenavigated",f=>{if(f===page.mainFrame())reloads++;});
     // Real touch on the main page: vertical scrolling must not reload.
@@ -79,6 +79,15 @@ const assert=require("node:assert/strict");
     await Promise.all([page.waitForRequest(r=>new URL(r.url()).pathname.endsWith("/eventi.json")),gesture()]);
     assert.ok(refreshes>before);
     assert.equal(reloads,0);
-    console.log("OK refresh: scroll normale, attraversamento cima, gesti brevi/orizzontali/annullati, pannelli, aggiornamento intenzionale.");
+    // Real CDP touch on the hero, not just synthetic TouchEvents.
+    await page.waitForFunction(()=>document.querySelector(".csf-refresh-hint")?.textContent==="Controllo completato");
+    await page.waitForFunction(()=>document.querySelector(".csf-refresh-hint")?.hidden);
+    await page.evaluate(()=>window.scrollTo(0,0));
+    await page.waitForFunction(()=>document.documentElement.classList.contains("csf-refresh-at-top"));
+    const hero=await page.locator(".hero h1").boundingBox();
+    assert.ok(hero);
+    await Promise.all([page.waitForRequest(r=>new URL(r.url()).pathname.endsWith("/eventi.json")),realSwipe(hero.x+hero.width/2,hero.y+hero.height/2,180)]);
+    assert.equal(reloads,0,"Real intentional pull updates archive without navigating");
+    console.log("OK refresh: scroll normale, attraversamento cima, gesti brevi/orizzontali/annullati, pannelli e aggiornamento intenzionale con touch Chromium reale.");
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
