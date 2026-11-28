@@ -1136,6 +1136,38 @@
     "fonteUrl": "https://xceed.me/it/barletta/event/luma-new-years-eve/254346"
   },
   {
+    "locandinaUrl": "https://vivoeventi.com/wp-content/uploads/2026/11/50ec3489d41e3c4b_copertina-11438-gran-cenone-di-capodanno-con-delitto-da-italo-1966-foggia-1024x1024.jpg",
+    "raccoltaAutomatica": true,
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Locali & Serate",
+    "titolo": "Gran Cenone di Capodanno con Delitto – Da Italo 1966",
+    "dataTesto": "Gio 31 Dic 2026 · Ore 20:30",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "luogo": "Da Italo 1966",
+    "indirizzoMappa": "Via Fiume, 6, 71121 Foggia",
+    "costo": "85 € a persona (25 € biglietto + 60 € cena)",
+    "descrizione": "Cenone con spettacolo investigativo interattivo tra le portate. Biglietto online obbligatorio; cena pagata al locale. Verificare disponibilità e tariffe nella fonte.",
+    "fonteUrl": "https://vivoeventi.com/prodotto/gran-cenone-di-capodanno-con-delitto-da-italo-1966-foggia/",
+    "prenotazioniUrl": "https://vivoeventi.com/prodotto/gran-cenone-di-capodanno-con-delitto-da-italo-1966-foggia/"
+  },
+  {
+    "raccoltaAutomatica": true,
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Natura & Escursioni",
+    "titolo": "Viaggio nella Valle dell'Ofanto – trekking guidato",
+    "dataTesto": "Dal 31 Dic al 02 Gen 2027",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2027-01-02",
+    "luogo": "Agriturismo Moschella",
+    "indirizzoMappa": "Agriturismo Moschella, Cerignola",
+    "costo": "320 € a persona; ingresso Canne della Battaglia 6 € a parte",
+    "descrizione": "Tre giorni con guida ambientale: Rupe di Ripalta, Lago di Capacciotti, zone umide e Canne della Battaglia. Pernottamenti e pasti in agriturismo. Info e prenotazioni nella fonte.",
+    "fonteUrl": "https://www.viandantidelsud.it/home/viaggio-nella-valle-dell-ofanto/"
+  },
+  {
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Sagre & Food",
