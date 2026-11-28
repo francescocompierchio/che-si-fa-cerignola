@@ -209,20 +209,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/330009.html"
   },
   {
-    "tipoContenuto": "evento",
-    "citta": "Andria",
-    "categoria": "Attività diurne",
-    "titolo": "Nichi Vendola ad Andria con “Il vizio della ferocia”: il Festival della Disperazione",
-    "dataTesto": "Sab 28 Nov 2026",
-    "dataInizio": "2026-11-28",
-    "dataFine": "2026-11-28",
-    "luogo": "Chiostro di San Francesco",
-    "indirizzoMappa": "Chiostro di San Francesco, Andria",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Appuntamento sabato 28 novembre, alle ore 18:30, al Food Policy Hub. A dialogare con l'autore sarà Anna Puricella, giornalista de la Repubblica",
-    "fonteUrl": "https://www.andriaviva.it/notizie/nichi-vendola-ad-andria-con-il-vizio-della-ferocia-il-festival-della-disperazione-inaugura-verso-la-fine-la-sua-programmazione-invernale/"
-  },
-  {
     "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/1bf2b8bd6f12cab630d17f05f292d54f9e6ed195-1672x941.png?w=1200&h=630&fit=crop&q=80",
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
@@ -341,6 +327,21 @@
     "fonteUrl": "https://xceed.me/it/barletta/event/domenica-29-novembre-kayma-at-atrio22/253630"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/338660_20261128_165516.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Attività diurne",
+    "titolo": "Foggia | I colori della guerra Roman De Scisciolo e Laura Longo",
+    "dataTesto": "Lun 30 Nov 2026",
+    "dataInizio": "2026-11-30",
+    "dataFine": "2026-11-30",
+    "luogo": "Cinema Citta' Del Cinema",
+    "indirizzoMappa": "Cinema Citta' Del Cinema, Via Miranda, Foggia",
+    "costo": "A pagamento",
+    "descrizione": "I colori della guerra, il cortometraggio audiovisivo ideato, scritto e prodotto da Roman De Scisciolo, con sceneggiatura e regia di Laura Longo e dello stesso De Scisciolo, sarà presentato lunedì 30 novembre 2026 a Foggi",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338660.html"
+  },
+  {
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
     "categoria": "Attività diurne",
@@ -397,6 +398,21 @@
     "costo": "A pagamento",
     "descrizione": "“Forever Amadeus” porterà a Foggia il respiro sinfonico dell’Orchestra Sinfonica 131 della Basilicata. Il concerto vedrà Teofilo Milenkovich nel ruolo di violino solista e Vittorio Parisi sul podio. L’appuntamento è dedi",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/330208.html"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338662_20261128_165757.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Attività diurne",
+    "titolo": "Foggia | Mario Tozzi presenta “I disastri non esistono”",
+    "dataTesto": "Mar 01 Dic 2026",
+    "dataInizio": "2026-12-01",
+    "dataFine": "2026-12-01",
+    "luogo": "Libreria Ubik",
+    "indirizzoMappa": "Libreria Ubik, Piazza Umberto Giordano, 76, Foggia",
+    "costo": "Ingresso libero",
+    "descrizione": "Martedì 1° dicembre 2026, alle ore 18.30, negli spazi della Ubik di Foggia, Mario Tozzi presenta il suo nuovo libro I disastri non esistono (Mondadori, 2026). Geologo, primo ricercatore del Consiglio Nazionale delle rice",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338662.html"
   },
   {
     "tipoContenuto": "evento",
@@ -1089,20 +1105,6 @@
     "costo": "A pagamento",
     "descrizione": "Capodanno al Curci riunisce musica, comicità e spettacolo in una serata speciale. Il programma prevede lo spettacolo comico Il ripetente di Dado, seguito da Mezzanotte d’autore con Angelo Mellone e Andrea Perroni, per la",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331492.html"
-  },
-  {
-    "tipoContenuto": "evento",
-    "citta": "Manfredonia",
-    "categoria": "Locali & Serate",
-    "titolo": "Cenone / veglione di Capodanno – Regiohotel Manfredi",
-    "dataTesto": "Gio 31 Dic 2026",
-    "dataInizio": "2026-12-31",
-    "dataFine": "2026-12-31",
-    "luogo": "Regiohotel Manfredi",
-    "indirizzoMappa": "Regiohotel Manfredi, Manfredonia",
-    "costo": "Consulta menu e prezzi nella fonte",
-    "descrizione": "Gran Gala di San Silvestro e Pranzo di Capodanno Scopri il menu con il programma di Capodanno Trascorri con noi i momenti più importanti del passaggio al nuovo anno. Dal Cenone con Veglione al Pranzo di Capodanno, le nos",
-    "fonteUrl": "https://regiohotel.it/it/promo/cenone-di-san-silvestro-e-pranzo-di-capodanno"
   },
   {
     "tipoContenuto": "evento",

@@ -841,26 +841,6 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/lucer
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:andria-2026-11-28-nichi-vendola-ad-andria-con-il-vizio-della-ferocia-il
- -festival-della-disperazione@chesifacerignola
-DTSTAMP:20261128T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:Nichi Vendola ad Andria con “Il vizio della ferocia”: il Festiv
- al della Disperazione – Andria
-LOCATION:Chiostro di San Francesco\, Andria
-DESCRIPTION:Sab 28 Nov 2026\nAppuntamento sabato 28 novembre\, alle ore 18:
- 30\, al Food Policy Hub. A dialogare con l'autore sarà Anna Puricella\, g
- iornalista de la Repubblica\nAccesso: Non specificato nella fonte\nVerific
- a variazioni\, orari e fonte nella scheda.\nhttps://francescocompierchio.g
- ithub.io/che-si-fa-cerignola/eventi/andria-2026-11-28-nichi-vendola-ad-and
- ria-con-il-vizio-della-ferocia-il-festival-della-disperazione.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/andri
- a-2026-11-28-nichi-vendola-ad-andria-con-il-vizio-della-ferocia-il-festiva
- l-della-disperazione.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:barletta-2026-11-28-the-peak-w-danny-roma@chesifacerignola
 DTSTAMP:20261128T000000Z
 DTSTART;VALUE=DATE:20261128
@@ -953,6 +933,27 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:foggia-2026-11-30-foggia-i-colori-della-guerra-roman-de-scisciolo-e-lau
+ ra-longo@chesifacerignola
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:Foggia | I colori della guerra Roman De Scisciolo e Laura Longo –
+  Foggia
+LOCATION:Cinema Citta' Del Cinema\, Via Miranda\, Foggia
+DESCRIPTION:Lun 30 Nov 2026\nI colori della guerra\, il cortometraggio audi
+ ovisivo ideato\, scritto e prodotto da Roman De Scisciolo\, con sceneggiat
+ ura e regia di Laura Longo e dello stesso De Scisciolo\, sarà presentato 
+ lunedì 30 novembre 2026 a Foggi\nAccesso: A pagamento\nVerifica variazion
+ i\, orari e fonte nella scheda.\nhttps://francescocompierchio.github.io/ch
+ e-si-fa-cerignola/eventi/foggia-2026-11-30-foggia-i-colori-della-guerra-ro
+ man-de-scisciolo-e-laura-longo.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
+ a-2026-11-30-foggia-i-colori-della-guerra-roman-de-scisciolo-e-laura-longo
+ .html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:bisceglie-2026-11-30-l-illustratore-marco-petrella-e-l-ultimo-ospite-di
  -novembre-alle-vecchie-segherie-mas@chesifacerignola
 DTSTAMP:20261128T000000Z
@@ -1010,6 +1011,26 @@ DESCRIPTION:Mar 01 Dic 2026\n“Forever Amadeus” porterà a Foggia il res
 URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
  a-2026-12-01-foggia-forever-amadeus-orchestra-sinfonica-131-della-basilica
  ta.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:foggia-2026-12-01-foggia-mario-tozzi-presenta-i-disastri-non-esistono@c
+ hesifacerignola
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:Foggia | Mario Tozzi presenta “I disastri non esistono” – Fog
+ gia
+LOCATION:Libreria Ubik\, Piazza Umberto Giordano\, 76\, Foggia
+DESCRIPTION:Mar 01 Dic 2026\nMartedì 1° dicembre 2026\, alle ore 18.30\, 
+ negli spazi della Ubik di Foggia\, Mario Tozzi presenta il suo nuovo libro
+  I disastri non esistono (Mondadori\, 2026). Geologo\, primo ricercatore d
+ el Consiglio Nazionale delle rice\nAccesso: Ingresso libero\nVerifica vari
+ azioni\, orari e fonte nella scheda.\nhttps://francescocompierchio.github.
+ io/che-si-fa-cerignola/eventi/foggia-2026-12-01-foggia-mario-tozzi-present
+ a-i-disastri-non-esistono.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
+ a-2026-12-01-foggia-mario-tozzi-presenta-i-disastri-non-esistono.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1805,26 +1826,6 @@ DESCRIPTION:Gio 31 Dic 2026\nCapodanno al Curci riunisce musica\, comicità
 URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
  tta-2026-12-31-barletta-capodanno-al-curci-dado-angelo-mellone-e-andrea-pe
  rroni.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:manfredonia-2026-12-31-cenone-veglione-di-capodanno-regiohotel-manfredi
- @chesifacerignola
-DTSTAMP:20261128T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Cenone / veglione di Capodanno – Regiohotel Manfredi – Manfredo
- nia
-LOCATION:Regiohotel Manfredi\, Manfredonia
-DESCRIPTION:Gio 31 Dic 2026\nGran Gala di San Silvestro e Pranzo di Capodan
- no Scopri il menu con il programma di Capodanno Trascorri con noi i moment
- i più importanti del passaggio al nuovo anno. Dal Cenone con Veglione al 
- Pranzo di Capodanno\, le nos\nAccesso: Consulta menu e prezzi nella fonte\
- nVerifica variazioni\, orari e fonte nella scheda.\nhttps://francescocompi
- erchio.github.io/che-si-fa-cerignola/eventi/manfredonia-2026-12-31-cenone-
- veglione-di-capodanno-regiohotel-manfredi.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/manfr
- edonia-2026-12-31-cenone-veglione-di-capodanno-regiohotel-manfredi.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
