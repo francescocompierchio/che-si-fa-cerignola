@@ -9,6 +9,37 @@ import aggiorna_eventi as crawler
 
 
 class QualitaEventiTests(unittest.TestCase):
+    def test_orario_documentato_stessa_data(self):
+        day = "2026-11-28"
+        for desc in ("Sabato 28 novembre 2026 alle ore 21:30, i CTRL+Z saranno in concerto.",
+                     "28 novembre ore 21.30 Teatro Garibaldi",
+                     "Appuntamento il 28 novembre, alle 21:30."):
+            with self.subTest(desc=desc):
+                self.assertEqual(crawler.orario_documentato_descrizione(desc, day, day), " · Ore 21:30")
+        for desc in ("29 novembre ore 21:30", "28 novembre 2025 ore 21:30",
+                     "Domenica 28 novembre ore 21:30",
+                     "28 novembre ore 21:30 e ore 23:00",
+                     "Prenotazioni entro il 28 novembre ore 21:30",
+                     "Dal 27 al 28 novembre ore 21:30",
+                     "27 e 28 novembre ore 21:30",
+                     "Concerto alle ore 21:30", "Pubblicato il 28 novembre ore 21:30",
+                     "28 novembre ore 21:70"):
+            with self.subTest(desc=desc):
+                self.assertEqual(crawler.orario_documentato_descrizione(desc, day, day), "")
+        self.assertEqual(crawler.orario_documentato_descrizione("28 novembre ore 21:30", day, "2026-11-29"), "")
+
+    def test_orario_recuperato_in_normalizzazione_senza_sovrascrivere(self):
+        ref = crawler.datetime(2026, 11, 28, 12)
+        raw = dict(titolo="CTRL+Z in concerto", citta="Barletta", luogo="Caffè Letterario",
+                   dataInizio="2026-11-28", dataFine="2026-11-28", dataTesto="Sab 28 Nov 2026",
+                   descrizione="Sabato 28 novembre 2026 alle ore 21:30, concerto dei CTRL+Z.",
+                   fonteUrl="https://iltaccodibacco.it/puglia/eventi/123456.html")
+        ev = crawler.normalizza_e_valida_evento(raw, ref, True)
+        self.assertIsNotNone(ev)
+        self.assertEqual(ev["dataTesto"], "Sab 28 Nov 2026 · Ore 21:30")
+        raw["dataTesto"] += " · Ore 22:00"
+        self.assertEqual(crawler.normalizza_e_valida_evento(raw, ref, True)["dataTesto"], raw["dataTesto"])
+
     def test_comune_postale_prevale_sul_nome_della_strada(self):
         for indirizzo in (
             "Spazio Duende, Via Trani, km 2, 76123 Andria BT, Italia",
