@@ -9,6 +9,27 @@ import aggiorna_eventi as crawler
 
 
 class QualitaEventiTests(unittest.TestCase):
+    def test_rettifiche_edizioni_natale_documentate(self):
+        ref=crawler.datetime(2026,11,28,12)
+        raw=dict(titolo="Christmas Wonderland",citta="Barletta",luogo="Castello di Barletta",
+                 dataInizio="2026-12-06",dataFine="2026-12-06",descrizione="Villaggio di Natale")
+        for url in crawler.FONTI_EDIZIONI_SCADUTE:
+            self.assertIsNone(crawler.normalizza_e_valida_evento(dict(raw,fonteUrl=url+"/"),ref,True))
+        canosa=dict(raw,citta="Canosa di Puglia",fonteUrl=crawler.FONTE_ALBERO_CANOSA+"/",dataInizio="2026-12-12",dataFine="2026-12-12")
+        ev=crawler.normalizza_e_valida_evento(canosa,ref,True)
+        self.assertEqual(ev["dataInizio"],"2026-11-28")
+        self.assertEqual(ev["luogo"],"Piazza Vittorio Veneto")
+        self.assertIn("18:00",ev["dataTesto"])
+        self.assertIsNone(crawler.normalizza_e_valida_evento(canosa,crawler.datetime(2026,11,29,12),True))
+        gala=dict(raw,citta="Cerignola",luogo="ROMA TEATRO CINEMA E",categoria="Teatro & Spettacoli",
+            fonteUrl="https://buzzeventmap.com/event/49ffc402-bfc8-47c7-ba01-0e2bd9a7c43d",dataInizio="2027-01-03",dataFine="2027-01-03")
+        ev=crawler.normalizza_e_valida_evento(gala,ref,True)
+        self.assertEqual(ev["dataInizio"],"2027-01-02")
+        self.assertIn("21:00",ev["dataTesto"])
+        self.assertEqual(ev["fonteUrl"],crawler.FONTE_GALA_ROMA)
+        self.assertEqual(crawler.normalizza_nome_luogo("ROMA TEATRO CINEMA E","Cerignola"),"Roma Teatro Cinema E…")
+        self.assertEqual(crawler.normalizza_nome_luogo("ROMA TEATRO CINEMA E","Foggia"),"ROMA TEATRO CINEMA E")
+
     def test_vivoeventi_data_e_prezzo_totale(self):
         ref=crawler.datetime(2026,11,28,12)
         url="https://vivoeventi.com/prodotto/gran-cenone-di-capodanno-con-delitto-da-italo-1966-foggia/"
