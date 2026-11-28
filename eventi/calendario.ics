@@ -1063,22 +1063,20 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/manfr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:trinitapoli-2026-12-01-inaugurazione-dr-why-via-roma-76-trinitapoli-ita
- ly-76015-trinitapoli@chesifacerignola
+UID:trinitapoli-2026-12-01-inaugurazione-dr-why-la-taverna-del-cappio@chesi
+ facerignola
 DTSTAMP:20261128T000000Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
-SUMMARY:Inaugurazione Dr. Why – Via Roma 76\, Trinitapoli\, Italy\, 76015
-  - Trinitapoli – Trinitapoli
+SUMMARY:Inaugurazione Dr. Why – La Taverna del Cappio – Trinitapoli
 LOCATION:Via Roma 76\, Trinitapoli\, Italy\, 76015\, Trinitapoli
 DESCRIPTION:Mar 01 Dic 2026\nQuiz dal vivo Dr. Why. Orari e modalità di ac
  cesso da verificare presso il locale.\nAccesso: Non specificato nella font
  e\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://francescocom
  pierchio.github.io/che-si-fa-cerignola/eventi/trinitapoli-2026-12-01-inaug
- urazione-dr-why-via-roma-76-trinitapoli-italy-76015-trinitapoli.html
+ urazione-dr-why-la-taverna-del-cappio.html
 URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/trini
- tapoli-2026-12-01-inaugurazione-dr-why-via-roma-76-trinitapoli-italy-76015
- -trinitapoli.html
+ tapoli-2026-12-01-inaugurazione-dr-why-la-taverna-del-cappio.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1140,20 +1138,19 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/manfr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:foggia-2026-12-02-serata-quiz-dr-why-via-bruno-10-foggia@chesifacerigno
- la
+UID:foggia-2026-12-02-serata-quiz-dr-why-al-posto-giusto@chesifacerignola
 DTSTAMP:20261128T000000Z
 DTSTART;VALUE=DATE:20261202
 DTEND;VALUE=DATE:20261203
-SUMMARY:Serata quiz Dr. Why – Via Bruno\, 10 - Foggia – Foggia
+SUMMARY:Serata quiz Dr. Why – Al Posto Giusto – Foggia
 LOCATION:Via Bruno\, 10\, Foggia
 DESCRIPTION:Mer 02 Dic 2026\nQuiz dal vivo Dr. Why. Orari e modalità di ac
  cesso da verificare presso il locale.\nAccesso: Non specificato nella font
  e\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://francescocom
  pierchio.github.io/che-si-fa-cerignola/eventi/foggia-2026-12-02-serata-qui
- z-dr-why-via-bruno-10-foggia.html
+ z-dr-why-al-posto-giusto.html
 URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
- a-2026-12-02-serata-quiz-dr-why-via-bruno-10-foggia.html
+ a-2026-12-02-serata-quiz-dr-why-al-posto-giusto.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
