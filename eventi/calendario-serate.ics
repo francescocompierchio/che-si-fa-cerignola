@@ -8,26 +8,8 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:cerignola-2026-11-28-il-sabato-di-ade@chesifacerignola
-DTSTAMP:20261128T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:Il Sabato di ADE – Cerignola
-LOCATION:ADE - Rooftop & Luxury Space\, Via Tiro a Segno km 3\, Cerignola
-DESCRIPTION:Sab 28 Nov 2026 · Ore 21:00\nIl Sabato di ADE: show cooking e 
- music selection by Loris Ferrara\, in collaborazione con Ènosi Events. In
- izio alle 21:00. Info e prenotazioni: 329 255 6872 · 340 818 2949 · 349 
- 786 1865. Evento segnalato direttamente dal locale.\nAccesso: Non indicato
-  · Contattare il locale\nVerifica variazioni\, orari e fonte nella scheda
- .\nhttps://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2026-11-28-il-sabato-di-ade.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2026-11-28-il-sabato-di-ade.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:cerignola-2026-12-05-dinner-show-hermes-club@chesifacerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
 SUMMARY:Dinner Show – Hermes Club – Cerignola
@@ -45,7 +27,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-11-29-babbo-natale-va-in-pensione-teatro-eidos@chesiface
  rignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261129
 DTEND;VALUE=DATE:20261130
 SUMMARY:Babbo Natale va in pensione – Teatro Eidos – Cerignola
@@ -63,7 +45,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-02-serata-quiz-il-cervellone-gold-fashion@chesifaceri
  gnola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261202
 DTEND;VALUE=DATE:20261203
 SUMMARY:Serata quiz Il Cervellone – GOLD FASHION – Cerignola
@@ -78,255 +60,8 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:foggia-2026-11-28-la-notte-della-musica-carlito-s@chesifacerignola
-DTSTAMP:20261128T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:La Notte della Musica – Carlito's – Foggia
-LOCATION:Via Catalano 13\, Foggia
-DESCRIPTION:Sab 28 Nov 2026 · Ore 21:00\nPiano bar e karaoke con Antonio A
- cquaviva dalle ore 21:00. Info e prenotazioni tavoli: 388 5818972.\nAccess
- o: Non indicato · Contattare il locale\nVerifica variazioni\, orari e fon
- te nella scheda.\nhttps://francescocompierchio.github.io/che-si-fa-cerigno
- la/eventi/foggia-2026-11-28-la-notte-della-musica-carlito-s.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
- a-2026-11-28-la-notte-della-musica-carlito-s.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:foggia-2026-11-28-love-generation-90-domus-disco@chesifacerignola
-DTSTAMP:20261128T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:Love Generation 90 – Domus Disco – Foggia
-LOCATION:Viale Leone XIII 201\, Foggia
-DESCRIPTION:Sab 28 Nov 2026 · Ore 21:30 / DJ set 23:30\nOre 21:30 cena buf
- fet e spettacolo live: Enza Ganà (cover Raffaella Carrà) ed Ensamble Dan
- se. Ore 23:30 DJ set anni 90: Andrew Rossetti\, Danilo Rossetti\, Gianni V
- iola\, Ciccio Mix\, Alex Caso\, Paolo Mascolo e Angelisa voice. Percussion
- i e sax: Ubaldo Pilla\, Antonio Aucello. Info: 340 3094778 · 327 3216954 
- · 320 9050950.\nAccesso: Non indicato · Contattare il locale\nVerifica v
- ariazioni\, orari e fonte nella scheda.\nhttps://francescocompierchio.gith
- ub.io/che-si-fa-cerignola/eventi/foggia-2026-11-28-love-generation-90-domu
- s-disco.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
- a-2026-11-28-love-generation-90-domus-disco.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:foggia-2026-11-28-acquolina-in-cena-spettacolo@chesifacerignola
-DTSTAMP:20261128T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:Acquolina in Cena Spettacolo – Foggia
-LOCATION:Mirage Village\, Via Camporeale 48\, 71122 Foggia
-DESCRIPTION:Sab 28 Nov 2026 · Cena spettacolo\nCena spettacolo con lo show
- man Antonio Di Pietro\, DJ set Floyd e Michele Luciani\, percussioni live 
- Diego Pellicano. In collaborazione con Enjoy e DBA Events. Info e prenotaz
- ioni: 320 0203517 · 331 4114663. Orario e prezzo non indicati nella locan
- dina: contattare gli organizzatori. Fonte: reel Instagram di eventi_enjoy 
- segnalato dall’utente.\nAccesso: Non indicato · Contattare il locale\nV
- erifica variazioni\, orari e fonte nella scheda.\nhttps://francescocompier
- chio.github.io/che-si-fa-cerignola/eventi/foggia-2026-11-28-acquolina-in-c
- ena-spettacolo.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
- a-2026-11-28-acquolina-in-cena-spettacolo.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:barletta-2026-11-28-classic-saturday-habibi-with-olive-f@chesifacerigno
- la
-DTSTAMP:20261128T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:Classic Saturday & Habibi with OLIVE F – Barletta
-LOCATION:Via Leonardo da Vinci 15\, Barletta
-DESCRIPTION:Sab 28 Nov 2026\nSerata in club pubblicata sul calendario Xceed
-  di Atrio22. Verifica orario\, disponibilità\, dress code e condizioni di
-  ingresso sulla scheda dell'organizzatore.\nAccesso: Consulta biglietteria
-  e condizioni di ingresso\nVerifica variazioni\, orari e fonte nella sched
- a.\nhttps://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barl
- etta-2026-11-28-classic-saturday-habibi-with-olive-f.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
- tta-2026-11-28-classic-saturday-habibi-with-olive-f.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:bisceglie-2026-11-28-golden-opening-party-at-vyon-club@chesifacerignola
-DTSTAMP:20261128T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:Golden – Opening Party at Vyon Club – Bisceglie
-LOCATION:Idol Club\, Via Copenaghen 2\, Bisceglie
-DESCRIPTION:Sab 28 Nov 2026 · Ore 23:00\nApertura del format Golden: consu
- lta la biglietteria per disponibilità\, prezzo e condizioni.\nAccesso: Ve
- rifica con organizzatore\nVerifica variazioni\, orari e fonte nella scheda
- .\nhttps://francescocompierchio.github.io/che-si-fa-cerignola/eventi/bisce
- glie-2026-11-28-golden-opening-party-at-vyon-club.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/bisce
- glie-2026-11-28-golden-opening-party-at-vyon-club.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:trani-2026-11-28-habibi-28-11-aphelion-club@chesifacerignola
-DTSTAMP:20261128T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:HABIBI · 28.11 · APHELION CLUB – Trani
-LOCATION:Contrada Fontanelle\, Trani
-DESCRIPTION:Sab 28 Nov 2026\nSerata del format HABIBI presente nel calendar
- io ufficiale del promoter su Xceed. Orario\, prezzo e disponibilità da ve
- rificare.\nAccesso: Verifica con organizzatore\nVerifica variazioni\, orar
- i e fonte nella scheda.\nhttps://francescocompierchio.github.io/che-si-fa-
- cerignola/eventi/trani-2026-11-28-habibi-28-11-aphelion-club.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/trani
- -2026-11-28-habibi-28-11-aphelion-club.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:manfredonia-2026-11-28-vinyl-di-wine-al-cafe-des-artistes@chesifacerign
- ola
-DTSTAMP:20261128T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:Vinyl di Wine al Café des Artistes – Manfredonia
-LOCATION:Corso Manfredi 204\, Manfredonia
-DESCRIPTION:Sab 28 Nov 2026 · Ore 21:00 (calendario)\nUltimo appuntamento 
- della rassegna di novembre: cena e selezione musicale. L'orario è indicat
- o nel calendario\, non nella descrizione: verifica con il locale.\nAccesso
- : Verifica con organizzatore\nVerifica variazioni\, orari e fonte nella sc
- heda.\nhttps://francescocompierchio.github.io/che-si-fa-cerignola/eventi/m
- anfredonia-2026-11-28-vinyl-di-wine-al-cafe-des-artistes.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/manfr
- edonia-2026-11-28-vinyl-di-wine-al-cafe-des-artistes.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:manfredonia-2026-11-28-piatto-divino-cena-d-autunno-e-musica-dal-vivo@c
- hesifacerignola
-DTSTAMP:20261128T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:Piatto diVino – Cena d’autunno e musica dal vivo – Manfredoni
- a
-LOCATION:Villa Artemide\, Manfredonia
-DESCRIPTION:Sab 28 Nov 2026 · Ore 20:30\nCena con degustazione e musica da
- l vivo. Costo riportato dalla fonte: 40 euro. Verifica prenotazioni e disp
- onibilità.\nAccesso: 40 €\nVerifica variazioni\, orari e fonte nella sc
- heda.\nhttps://francescocompierchio.github.io/che-si-fa-cerignola/eventi/m
- anfredonia-2026-11-28-piatto-divino-cena-d-autunno-e-musica-dal-vivo.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/manfr
- edonia-2026-11-28-piatto-divino-cena-d-autunno-e-musica-dal-vivo.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:bisceglie-2026-11-28-around-us-salome-le-chat@chesifacerignola
-DTSTAMP:20261128T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:Around Us – Salomé Le Chat – Bisceglie
-LOCATION:Divine Club\, Bisceglie
-DESCRIPTION:Sab 28 Nov 2026 · Ore 23:00\nSerata con Salomé Le Chat\, Skiz
- zo\, Innocent Soul e White Soxx\, pubblicata su Nightz. Verifica disponibi
- lità e condizioni di ingresso.\nAccesso: Consulta la biglietteria\nVerifi
- ca variazioni\, orari e fonte nella scheda.\nhttps://francescocompierchio.
- github.io/che-si-fa-cerignola/eventi/bisceglie-2026-11-28-around-us-salome
- -le-chat.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/bisce
- glie-2026-11-28-around-us-salome-le-chat.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:canosa-di-puglia-2026-11-28-luci-di-casa-canosa-accende-il-natale@chesi
- facerignola
-DTSTAMP:20261128T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:Luci di Casa – Canosa accende il Natale – Canosa di Puglia
-LOCATION:Piazza Vittorio Veneto\, Canosa di Puglia
-DESCRIPTION:Sab 28 Nov 2026 · Ore 18:00\nAccensione dell’albero e delle 
- luminarie\, animazione e concerto gospel previsto intorno alle 18:30 press
- o la Cassa Armonica.\nAccesso: Non specificato nella fonte\nVerifica varia
- zioni\, orari e fonte nella scheda.\nhttps://francescocompierchio.github.i
- o/che-si-fa-cerignola/eventi/canosa-di-puglia-2026-11-28-luci-di-casa-cano
- sa-accende-il-natale.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/canos
- a-di-puglia-2026-11-28-luci-di-casa-canosa-accende-il-natale.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:barletta-2026-11-28-barletta-ctrl-z-in-concerto@chesifacerignola
-DTSTAMP:20261128T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:Barletta | CTRL+Z in concerto – Barletta
-LOCATION:Caffè Letterario\, Via Geremia di Scanno\, 94\, Barletta
-DESCRIPTION:Sab 28 Nov 2026 · Ore 21:30\nSabato 28 novembre 2026 alle ore 
- 21:30\, i CTRL+Z saranno in concerto al Caffè Letterario di Barletta\, in
-  Via Geremia Di Scanno 94/96. Ingresso gratuito. La band alternative rock 
- barese presenterà dal vivo i brani dell’EP\nAccesso: Ingresso libero\nV
- erifica variazioni\, orari e fonte nella scheda.\nhttps://francescocompier
- chio.github.io/che-si-fa-cerignola/eventi/barletta-2026-11-28-barletta-ctr
- l-z-in-concerto.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
- tta-2026-11-28-barletta-ctrl-z-in-concerto.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:bisceglie-2026-11-28-bisceglie-alamar-symphonic-concert-ana-carla-maza-
- l-orchestra-ico-della-magna-gre@chesifacerignola
-DTSTAMP:20261128T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:Bisceglie | ALAMAR SYMPHONIC CONCERT Ana Carla Maza & l'Orchestra I
- CO della Magna Gre – Bisceglie
-LOCATION:Teatro Garibaldi\, Piazza Regina Margherita\, Bisceglie
-DESCRIPTION:Sab 28 Nov 2026 · Ore 21:00\nALAMAR SYMPHONIC CONCERT Un viagg
- io musicale attraverso l'America Latina Bisceglie in Musica 2026/2027 28 n
- ovembre ore 21.00 Teatro Garibaldi\, Bisceglie Ana Carla Maza violoncello 
- Jose Miguel Rodilla direttore Orchestra\nAccesso: A pagamento\nVerifica va
- riazioni\, orari e fonte nella scheda.\nhttps://francescocompierchio.githu
- b.io/che-si-fa-cerignola/eventi/bisceglie-2026-11-28-bisceglie-alamar-symp
- honic-concert-ana-carla-maza-l-orchestra-ico-della-magna-gre.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/bisce
- glie-2026-11-28-bisceglie-alamar-symphonic-concert-ana-carla-maza-l-orches
- tra-ico-della-magna-gre.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:foggia-2026-11-28-cena-con-delitto-da-italo-1966@chesifacerignola
-DTSTAMP:20261128T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:Cena con Delitto – DA ITALO 1966 – Foggia
-LOCATION:Via Fiume\, 6 - 71121 Foggia (FG)
-DESCRIPTION:Sab 28 Nov 2026 · Ore 20:30\nCena spettacolo interattiva\; pre
- notazione e condizioni nella biglietteria dell'organizzatore.\nAccesso: 40
-  € a persona\nVerifica variazioni\, orari e fonte nella scheda.\nhttps:/
- /francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggia-2026-11-
- 28-cena-con-delitto-da-italo-1966.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
- a-2026-11-28-cena-con-delitto-da-italo-1966.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:barletta-2026-11-28-the-peak-w-danny-roma@chesifacerignola
-DTSTAMP:20261128T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:The peak w/DANNY ROMA – Barletta
-LOCATION:Viale Regina Elena 100\, Barletta
-DESCRIPTION:Sab 28 Nov 2026 · Ore 23:59\nSerata in club.\nAccesso: Consult
- a la biglietteria\nVerifica variazioni\, orari e fonte nella scheda.\nhttp
- s://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barletta-202
- 6-11-28-the-peak-w-danny-roma.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
- tta-2026-11-28-the-peak-w-danny-roma.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:barletta-2026-11-29-kayma-at-atrio22@chesifacerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261129
 DTEND;VALUE=DATE:20261130
 SUMMARY:KAYMA at ATRIO22 – Barletta
@@ -342,9 +77,30 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:trani-2026-11-29-trani-selezione-naturale-carmine-del-grosso-stand-up-c
+ omedy@chesifacerignola
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
+SUMMARY:Trani | Selezione Naturale - Carmine del Grosso - Stand-up comedy 
+ – Trani
+LOCATION:Palazzo Beltrani\, Via Beltrani\, 51\, Trani
+DESCRIPTION:Dom 29 Nov 2026\nSelezione Naturale - CARMINE DEL GROSSO Domeni
+ ca 29/11/2026 alle ore 21:00 a Palazzo delle Arti Beltrani La stand-up com
+ edy arriva al Palazzo delle Arti Beltrani con “Selezione Naturale – Ad
+ attarsi senza snaturarsi”\, la\nAccesso: € 10\,00\nVerifica variazioni
+ \, orari e fonte nella scheda.\nhttps://francescocompierchio.github.io/che
+ -si-fa-cerignola/eventi/trani-2026-11-29-trani-selezione-naturale-carmine-
+ del-grosso-stand-up-comedy.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/trani
+ -2026-11-29-trani-selezione-naturale-carmine-del-grosso-stand-up-comedy.ht
+ ml
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:bisceglie-2026-11-30-l-illustratore-marco-petrella-e-l-ultimo-ospite-di
  -novembre-alle-vecchie-segherie-mas@chesifacerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
 SUMMARY:L’illustratore Marco Petrella è l’ultimo ospite di novembre al
@@ -364,7 +120,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:trinitapoli-2026-12-01-inaugurazione-dr-why-la-taverna-del-cappio@chesi
  facerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:Inaugurazione Dr. Why – La Taverna del Cappio – Trinitapoli
@@ -381,7 +137,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-01-foggia-mario-tozzi-presenta-i-disastri-non-esistono@c
  hesifacerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:Foggia | Mario Tozzi presenta “I disastri non esistono” – Fog
@@ -399,9 +155,30 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:foggia-2026-12-01-foggia-terre-alte-sulle-tracce-dei-ghiacciai-missione
+ -in-karakorum@chesifacerignola
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:Foggia | Terre Alte – Sulle tracce dei ghiacciai – Missione in 
+ Karakorum – Foggia
+LOCATION:Istituto Da Vinci Foggia
+DESCRIPTION:Mar 01 Dic 2026 · Ore 19:30\nMartedì 1 dicembre 2026\, alle o
+ re 19.30\, presso l’istituto “Da Vinci” di Foggia\, con ingresso da 
+ via Sbano\, prosegue la terza edizione di “Terre Alte”\, rassegna cine
+ matografica dedicata alla montagna e all’ambiente. In p\nAccesso: Ingres
+ so libero\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://fran
+ cescocompierchio.github.io/che-si-fa-cerignola/eventi/foggia-2026-12-01-fo
+ ggia-terre-alte-sulle-tracce-dei-ghiacciai-missione-in-karakorum.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
+ a-2026-12-01-foggia-terre-alte-sulle-tracce-dei-ghiacciai-missione-in-kara
+ korum.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:manfredonia-2026-12-01-serata-quiz-il-cervellone-spritzzeria@chesifacer
  ignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:Serata quiz Il Cervellone – SPRITZZERIA – Manfredonia
@@ -417,7 +194,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-02-serata-quiz-dr-why-al-posto-giusto@chesifacerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261202
 DTEND;VALUE=DATE:20261203
 SUMMARY:Serata quiz Dr. Why – Al Posto Giusto – Foggia
@@ -434,7 +211,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-03-panettone-lab-laboratorio-e-aperitivo@chesifacer
  ignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 SUMMARY:Panettone Lab – laboratorio e aperitivo – Manfredonia
@@ -452,7 +229,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2026-12-04-bisceglie-juke-box-live-con-adriano@chesifacerigno
  la
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:Bisceglie | JUKE BOX live con Adriano – Bisceglie
@@ -472,7 +249,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-04-serata-quiz-il-cervellone-umami-pizza@chesifacerign
  ola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:Serata quiz Il Cervellone – UMAMI PIZZA – Barletta
@@ -489,7 +266,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:trani-2026-12-04-trani-gadjos-live-feel-the-music-festival@chesifacerig
  nola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:Trani | Gadjos live Feel the Music Festival – Trani
@@ -507,7 +284,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2026-12-05-mirito-presents-solto@chesifacerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
 SUMMARY:Mirito presents: Solto – Bisceglie
@@ -524,7 +301,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-05-luma-club-presents-una-noche-de-perreo@chesifacerig
  nola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
 SUMMARY:Luma Club presents UNA NOCHE DE PERREO – Barletta
@@ -539,7 +316,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-06-manfredonia-cenerentola-301@chesifacerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 SUMMARY:Manfredonia | Cenerentola 301 – Manfredonia
@@ -555,7 +332,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-07-a-fanov-falo-dell-immacolata@chesifacerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:A Fanov – Falò dell'Immacolata – Barletta
@@ -571,7 +348,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2026-12-07-que-pasa-noche-sinfonica@chesifacerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Que Pasa Noche Sinfonica – Bisceglie
@@ -587,7 +364,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:trani-2026-12-07-trani-15-happy-birthday-billie-hard@chesifacerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Trani | 15 Happy Birthday Billie Hard – Trani
@@ -606,7 +383,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-09-macy-gray-live-al-teatro-giordano-l-icona-mondiale-de
  l-soul-e-dell-r-b-in-concerto-a@chesifacerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Macy Gray live al Teatro Giordano: l'icona mondiale del soul e dell
@@ -627,7 +404,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-11-habibi-with-octave-one-live@chesifacerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Habibi with OCTAVE ONE live – Barletta
@@ -644,7 +421,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-18-habibi-with-benja@chesifacerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Habibi with BENJA – Barletta
@@ -662,7 +439,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-19-christmas-party-2026-caribe-dance-academy-univer
  so-manfredonia@chesifacerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Christmas Party 2026 – Caribe Dance Academy & Universo Manfredoni
@@ -684,7 +461,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-19-marechia-xmas-night-2026-dj-set-con-ambro-e-cyro
  x@chesifacerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Marechià Xmas Night 2026 – DJ set con Ambro e Cyrox – Manfredo
@@ -706,7 +483,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-19-riccardo-cocciante-live-al-teatro-umberto-giordano@ch
  esifacerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Riccardo Cocciante live al Teatro Umberto Giordano – Foggia
@@ -725,7 +502,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:andria-2026-12-24-vigilia-in-musica-deeza-dj-set@chesifacerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Vigilia in musica – Deeza DJ set – Andria
@@ -741,7 +518,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-25-deeza-dj-set@chesifacerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Deeza DJ Set – Barletta
@@ -758,7 +535,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-25-giordano-in-jazz-vincent-tharpe-kenosis@chesifacerign
  ola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Giordano in Jazz – Vincent Tharpe & Kenosis – Foggia
@@ -775,7 +552,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:san-ferdinando-di-puglia-2026-12-31-capodanno-in-piazza@chesifacerignol
  a
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Capodanno in Piazza – San Ferdinando di Puglia
@@ -793,7 +570,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-31-capodanno-in-piazza-cavour-musica-e-dj-set@chesifacer
  ignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Capodanno in piazza Cavour – musica e DJ set – Foggia
@@ -810,7 +587,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-31-gran-cenone-di-capodanno-con-delitto-da-italo-1966@ch
  esifacerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Gran Cenone di Capodanno con Delitto – DA ITALO 1966 – Foggia
@@ -827,7 +604,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-31-gran-cenone-di-capodanno-con-delitto-tettuccio@ches
  ifacerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Gran Cenone di Capodanno con Delitto – TETTUCCIO – Barletta
@@ -844,7 +621,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-31-gran-gala-di-san-silvestro-regiohotel-manfredi@c
  hesifacerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Gran Galà di San Silvestro – Regiohotel Manfredi – Manfredonia
@@ -861,7 +638,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-31-luma-new-year-s-eve@chesifacerignola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:LUMA - NEW YEAR'S EVE – Barletta
@@ -877,7 +654,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2027-01-15-manfredonia-lisistrata-lella-costa@chesifacerign
  ola
-DTSTAMP:20261128T000000Z
+DTSTAMP:20261129T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Manfredonia | Lisistrata – Lella Costa – Manfredonia
