@@ -963,6 +963,27 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/bisce
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2026-12-04-joe-sannino-pres-cornetada-proibida-venerdi-4-dicem
+ bre-2026@chesifacerignola
+DTSTAMP:20261129T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:JOE SANNINO pres. CORNETADA PROIBIDA - Venerdì 4 Dicembre 2026 –
+  Barletta
+LOCATION:15 Via Leonardo da Vinci\, Barletta
+DESCRIPTION:Ven 04 Dic 2026 · Ore 22:00\nSerata in club. ATRIO22 IS BACK. 
+ ✨ JOE SANNINO✨ JOE SANNINO presenta CORNETADA PROIBIDA: RELEASE PARTY 
+ Per la prima volta in Puglia\, Joe Sannino suona live Cornetada Proibida\,
+  il singolo che segna il suo approdo in B\nAccesso: Consulta la biglietter
+ ia\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://francescoco
+ mpierchio.github.io/che-si-fa-cerignola/eventi/barletta-2026-12-04-joe-san
+ nino-pres-cornetada-proibida-venerdi-4-dicembre-2026.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
+ tta-2026-12-04-joe-sannino-pres-cornetada-proibida-venerdi-4-dicembre-2026
+ .html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:lucera-2026-12-04-lucera-festival-della-letteratura-mediterranea-guarir
  si@chesifacerignola
 DTSTAMP:20261129T000000Z
