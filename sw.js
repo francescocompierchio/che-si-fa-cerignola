@@ -1,4 +1,4 @@
-const CACHE_NAME = "chesifa-shell-v84";
+const CACHE_NAME = "chesifa-shell-v85";
 const BASE_PATH = new URL(self.registration.scope).pathname;
 const SHELL_FILES = [
   new URL("", self.registration.scope).href,
@@ -31,6 +31,8 @@ function cacheKeyFor(request) {
   // I parametri di attribuzione non cambiano il contenuto della pagina.
   // Conserva invece parametri funzionali (per esempio admin o escludi).
   for(const p of ["utm_source","utm_medium","utm_campaign","utm_term","utm_content"])url.searchParams.delete(p);
+  // Il parametro storico di installazione non cambia la home.
+  if(isHomeRequest(request))url.searchParams.delete("installa");
   return new Request(url.toString(), { method: "GET" });
 }
 
@@ -59,7 +61,8 @@ async function paginaSalvata(cache,key,request){
 async function retePrima(request, key) {
   const cache = await caches.open(CACHE_NAME);
   try {
-    const response = await fetch(request);
+    // Navigazioni online: ricarica HTML dalla rete, conservando il fallback offline.
+    const response = await fetch(request, request.mode === "navigate" ? {cache:"reload"} : {});
     if (response && response.ok) {
       await salvaInCache(cache, key, response);
       return response;
@@ -95,7 +98,7 @@ async function cachePrima(request, key, event) {
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async cache => {
-      await cache.addAll(SHELL_FILES.slice(0,2));
+      await cache.addAll(SHELL_FILES.slice(0,2).map(url=>new Request(url,{cache:"reload"})));
       await Promise.allSettled(SHELL_FILES.slice(2).map(url=>cache.add(url)));
     })
   );
