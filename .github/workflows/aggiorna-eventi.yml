@@ -202,6 +202,12 @@ jobs:
               value = report.get(key)
               if type(value) in (int, float):
                   print(f"- {label}: {value}")
+          for section, metrics in (("budgetCapacita", (("Fonti massime per ciclo", "fontiMassime"), ("Fonti differite per capacità", "differiteCapacita"), ("Fonti differite per tempo", "differiteTempo"))), ("cacheOCR", (("Riusi OCR", "riusi"), ("Immagini non riscaricate (HTTP 304)", "risposte304")))):
+              data = report.get(section, {})
+              for label, key in metrics:
+                  value = data.get(key)
+                  if type(value) in (int, float):
+                      print(f"- {label}: {value}")
           PY
 
       - name: Verifica integrità SEO e aggiornamento archivio
