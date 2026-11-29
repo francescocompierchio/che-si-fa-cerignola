@@ -15,184 +15,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/336684.html"
   },
   {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/331468_20260925_171546.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Barletta",
-    "categoria": "Teatro & Spettacoli",
-    "titolo": "Barletta | People, Places and Things – Anna Ferzetti",
-    "dataTesto": "Dal 27 Nov al 29 Nov 2026",
-    "dataInizio": "2026-11-27",
-    "dataFine": "2026-11-29",
-    "luogo": "Teatro Curci",
-    "indirizzoMappa": "Teatro Curci, Corso Vittorio Emanuele II, 72, Barletta",
-    "costo": "A pagamento",
-    "descrizione": "People, Places and Things, tratto dal testo di Duncan Macmillan, è diretto da Pierfrancesco Favino e interpretato da Anna Ferzetti, Betti Pedrazzi, Totò Onnis e Thomas Trabacchi. La vicenda di Emma, un’attrice che perde",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331468.html"
-  },
-  {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/334751_20261026_121226.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Minervino Murge",
-    "categoria": "Sagre & Food",
-    "titolo": "Sagra della Cima di Rapa di Minervino Murge",
-    "dataTesto": "Dal 28 Nov al 29 Nov 2026",
-    "dataInizio": "2026-11-28",
-    "dataFine": "2026-11-29",
-    "luogo": "Borgo antico di Minervino Murge",
-    "indirizzoMappa": "Centro storico, Minervino Murge",
-    "costo": "Ingresso libero",
-    "descrizione": "Due giornate nel borgo antico dedicate alla cima di rapa e ai prodotti locali.",
-    "fonteUrl": "https://volontariperminervino.it/sagra-della-cima-di-rapa/"
-  },
-  {
-    "tipoContenuto": "evento",
-    "citta": "Cerignola",
-    "categoria": "Famiglie & Bambini",
-    "titolo": "Natale nelle Quattro Vie – Un Mondo di Auguri",
-    "dataTesto": "29/11/2026 · Ore 19:00",
-    "dataInizio": "2026-11-29",
-    "dataFine": "2026-11-29",
-    "luogo": "Via Don Minzoni",
-    "indirizzoMappa": "Via Don Minzoni, 120-130, Cerignola",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Tombolata di quartiere, musica e canti della tradizione natalizia.",
-    "fonteUrl": "https://www.foggiareporter.it/a-cerignola-si-accende-il-natale-nelle-quattro-vie-dal-21-novembre-al-6-dicembre.html"
-  },
-  {
-    "tipoContenuto": "evento",
-    "citta": "Minervino Murge",
-    "categoria": "Natura & Escursioni",
-    "titolo": "A Minervino un trekking tra paesaggi, masserie e sapori locali",
-    "dataTesto": "Dom 29 Nov 2026",
-    "dataInizio": "2026-11-29",
-    "dataFine": "2026-11-29",
-    "luogo": "Caserma",
-    "indirizzoMappa": "Caserma, Minervino Murge",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Iniziativa in programma domenica 29 novembre",
-    "fonteUrl": "https://www.minervinoviva.it/notizie/a-minervino-un-trekking-tra-paesaggi-masserie-e-sapori-locali/"
-  },
-  {
-    "raccoltaAutomatica": true,
-    "tipoContenuto": "evento",
-    "citta": "Barletta",
-    "categoria": "Famiglie & Bambini",
-    "titolo": "Accensione dell'albero di Natale con Annalisa Minetti",
-    "dataTesto": "Dom 29 Nov 2026 · Ore 17:30",
-    "dataInizio": "2026-11-29",
-    "dataFine": "2026-11-29",
-    "luogo": "Piazza Aldo Moro",
-    "indirizzoMappa": "Piazza Aldo Moro, Barletta",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Animazione per i bambini dalle 17:30; alle 18:00 accensione dell'albero e delle luminarie. Ospite musicale Annalisa Minetti.",
-    "fonteUrl": "https://www.batmagazine.it/notizie/2026/11/27/natale-in-grande-stile-nella-bat-andria-accende-lalbero-con-al-bano-barletta-con-annalisa-minetti/"
-  },
-  {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/338637_20261128_093129.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Andria",
-    "categoria": "Attività diurne",
-    "titolo": "Andria | Alessandro Gassmann – Di padre in figlio",
-    "dataTesto": "Dom 29 Nov 2026",
-    "dataInizio": "2026-11-29",
-    "dataFine": "2026-11-29",
-    "luogo": "Spazio Duende",
-    "indirizzoMappa": "Spazio Duende, Via Trani, km 2, 76123 Andria BT, Italia, Andria",
-    "costo": "A pagamento",
-    "descrizione": "Domenica 29 novembre 2026, dalle ore 17:00 alle 18:30, Spazio Duende accoglie ad Andria Alessandro Gassmann con «Di padre in figlio», un incontro presentato dal Premio «L’Augustale» di Federico II in collaborazione con i",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338637.html"
-  },
-  {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/337792_20261124_091458.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Barletta",
-    "categoria": "Teatro & Spettacoli",
-    "titolo": "Barletta | Spettacolo teatrale: Spedizioni Don Chisciotte",
-    "dataTesto": "Dom 29 Nov 2026",
-    "dataInizio": "2026-11-29",
-    "dataFine": "2026-11-29",
-    "luogo": "Teatro Fantàsia",
-    "indirizzoMappa": "Teatro Fantàsia, via Matteo Renato Imbriani 144, Barletta",
-    "costo": "A pagamento",
-    "descrizione": "SPEDIZIONI DON CHISCIOTTE Torna sul palco del Teatro Fantàsia “Spedizioni Don Chisciotte”, una commedia brillante, ironica e sorprendente! 🗣️ Sinossi: Quando le giornate lavorative diventano pesanti, il luogo di lavoro p",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/337792.html"
-  },
-  {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/337244_20261120_145210.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Bisceglie",
-    "categoria": "Famiglie & Bambini",
-    "titolo": "Bisceglie | Armonie di Natale per il Presepe di Francesco",
-    "dataTesto": "Dom 29 Nov 2026",
-    "dataInizio": "2026-11-29",
-    "dataFine": "2026-11-29",
-    "luogo": "Chiesa di San Lorenzo Bisceglie",
-    "indirizzoMappa": "Chiesa di San Lorenzo Bisceglie",
-    "costo": "Ingresso libero",
-    "descrizione": "Domenica 29 novembre, in occasione della 1^ domenica d’Avvento, torna la Rassegna “Armonie di Natale” alla sua 4^ edizione a cura dell’Associazione AlterAzioni con il Patrocinio del Comune di Bisceglie. “Il Presepe di Fr",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/337244.html"
-  },
-  {
-    "locandinaUrl": "https://api-gw.ect.regione.puglia.it/t/turismo.puglia.local/vip-api/1.0.0/immagine/preview/30530",
-    "tipoContenuto": "evento",
-    "citta": "Barletta",
-    "categoria": "Musica & Concerti",
-    "titolo": "Contemporary Sound L'Elefante E La Zanzara. Contrasti Sonori Dal Settecento Al Novece",
-    "dataTesto": "Dom 29 Nov 2026",
-    "dataInizio": "2026-11-29",
-    "dataFine": "2026-11-29",
-    "luogo": "Auditorium GOS",
-    "indirizzoMappa": "Auditorium GOS, Viale Marconi, 41, 76121, Barletta, BT",
-    "costo": "Ingresso gratuito",
-    "descrizione": "Un concerto brillante e sorprendente, tra virtuosismo, ironia e fantasia musicale. Christian Pio Nese, Massimiliano Nese e Francesco Ricci danno vita a un originale dialogo tra ottavino, trombone e pianoforte, in un suss",
-    "fonteUrl": "https://buzzeventmap.com/event/57f6defb-f79f-47a1-8a94-9e43804619fa"
-  },
-  {
-    "locandinaUrl": "https://images.xceed.me/events/banners/domenica-29-novembre-kayma-at-atrio22-barletta-xceed-square-b782.png?w=1920&h=1080&ar=16:9&fm=auto",
-    "tipoContenuto": "evento",
-    "citta": "Barletta",
-    "categoria": "Locali & Serate",
-    "titolo": "Domenica 29 Novembre - KAYMA at ATRIO22",
-    "dataTesto": "Dom 29 Nov 2026 · Ore 20:00",
-    "dataInizio": "2026-11-29",
-    "dataFine": "2026-11-29",
-    "luogo": "Atrio22",
-    "indirizzoMappa": "15 Via Leonardo da Vinci, Barletta",
-    "costo": "Consulta la biglietteria",
-    "descrizione": "Serata in club. KAYMA — Sunday at Atrio22 Domenica 29, lasciati trasportare dalle sonorità funky e le hit house del momento di KAYMA e goditi un aperitivo domenicale tra musica, atmosfera e good vibes. Un appuntament",
-    "fonteUrl": "https://xceed.me/it/barletta/event/domenica-29-novembre-kayma-at-atrio22/253630"
-  },
-  {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/337626_20261123_134625.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Trani",
-    "categoria": "Teatro & Spettacoli",
-    "titolo": "Trani | Olivhood - Rassegna corpi ketonici di Sciarabbà a Barletta",
-    "dataTesto": "Dom 29 Nov 2026",
-    "dataInizio": "2026-11-29",
-    "dataFine": "2026-11-29",
-    "luogo": "Il Cielo di Carta Teatro",
-    "indirizzoMappa": "Il Cielo di Carta Teatro, Via Superga 84/86, Trani",
-    "costo": "Ingresso libero",
-    "descrizione": "tutte le info nella locandina...",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/337626.html"
-  },
-  {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/336902_20261117_130715.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Trani",
-    "categoria": "Attività diurne",
-    "titolo": "Trani | Selezione Naturale - Carmine del Grosso - Stand-up comedy",
-    "dataTesto": "Dom 29 Nov 2026",
-    "dataInizio": "2026-11-29",
-    "dataFine": "2026-11-29",
-    "luogo": "Palazzo Beltrani",
-    "indirizzoMappa": "Palazzo Beltrani, Via Beltrani, 51, Trani",
-    "costo": "€ 10,00",
-    "descrizione": "Selezione Naturale - CARMINE DEL GROSSO Domenica 29/11/2026 alle ore 21:00 a Palazzo delle Arti Beltrani La stand-up comedy arriva al Palazzo delle Arti Beltrani con “Selezione Naturale – Adattarsi senza snaturarsi”, la",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/336902.html"
-  },
-  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/338660_20261128_165516.jpg",
     "tipoContenuto": "evento",
     "citta": "Foggia",
@@ -251,6 +73,7 @@
     "fonteUrl": "https://buzzeventmap.com/event/feba97b7-ede0-47ae-92ac-dfa00ccd3319"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Trinitapoli",
     "categoria": "Locali & Serate",
@@ -262,8 +85,7 @@
     "indirizzoMappa": "Via Roma 76, Trinitapoli, Italy, 76015, Trinitapoli",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Dr. Why. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6aff274d7796b311c8fa7523?lang=it",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6aff274d7796b311c8fa7523?lang=it"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/330201_20260915_083447.jpg",
@@ -341,6 +163,7 @@
     "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=9&eventid=199337"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -352,8 +175,7 @@
     "indirizzoMappa": "Via Bruno, 10, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Dr. Why. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it"
   },
   {
     "raccoltaAutomatica": true,
@@ -398,6 +220,21 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Autore: Diego Ruiz Regia: Diego Ruiz Protagonista: Iva Zanicchi, Milena Miconi, Samuel Peron, Diego Ruiz Produzione: RB Spettacoli Durata: 90 minuti Numero atti: 2",
     "fonteUrl": "https://buzzeventmap.com/event/456318e1-763d-4d98-8068-3cbc3b4629c4"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/337424_20261122_105729.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "Bisceglie | Andrà… da caséne, ‘mbróugghie e guàie, nan te nnéisse próprie màie!",
+    "dataTesto": "Dal 04 Dic al 13 Dic 2026",
+    "dataInizio": "2026-12-04",
+    "dataFine": "2026-12-13",
+    "luogo": "Teatro Politeama Italia",
+    "indirizzoMappa": "Teatro Politeama Italia, Via Montello, 2, Bisceglie",
+    "costo": "A pagamento",
+    "descrizione": "La Compagnia Dialettale Biscegliese torna in scena al Politeama Italia La Compagnia Dialettale Biscegliese APS, presieduta da Vincenzo Lopopolo, porta in scena la nuova commedia in due atti «Andrà… da caséne, ‘mbróugghie",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/337424.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338639_20261128_094946.jpg",
@@ -503,6 +340,21 @@
     "fonteUrl": "https://buzzeventmap.com/event/faa3c00a-08cb-4e8e-a753-0f48fa8dd6c2"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/326868_20260808_103717.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Musica & Concerti",
+    "titolo": "Bisceglie | Una voce e una chitarra - Omaggio a Pino Daniele",
+    "dataTesto": "Sab 05 Dic 2026",
+    "dataInizio": "2026-12-05",
+    "dataFine": "2026-12-05",
+    "luogo": "Palazzo Vives Frisari",
+    "indirizzoMappa": "Palazzo Vives Frisari, Via Ottavio Tupputi, 13, Bisceglie",
+    "costo": "15€",
+    "descrizione": "🎶 Una voce e una chitarra 🎶 Omaggio a Pino Daniele Le canzoni di Pino Daniele hanno attraversato generazioni, raccontando Napoli, la vita e l'amore con un linguaggio musicale unico, capace di fondere blues, jazz e tradiz",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/326868.html"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/332948_20261009_105438.jpg",
     "tipoContenuto": "evento",
     "citta": "Foggia",
@@ -545,6 +397,36 @@
     "costo": "Consulta la fonte",
     "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
     "fonteUrl": "https://nightoutz.it/eventi/mirito-%c2%b7-act-i-con-solto/"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/337946_20261124_230935.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Trani",
+    "categoria": "Musica & Concerti",
+    "titolo": "Trani | Dal melodramma alla canzone moderna - Concerto del Duo Di Marco - Tiburzi",
+    "dataTesto": "Sab 05 Dic 2026 · Ore 19:30",
+    "dataInizio": "2026-12-05",
+    "dataFine": "2026-12-05",
+    "luogo": "via Cavour, 104 Trani",
+    "indirizzoMappa": "via Cavour, 104 Trani, via Cavour, 104, Trani",
+    "costo": "5 euro a persona.",
+    "descrizione": "Sabato 5 dicembre 2026, alle ore 19:30, il NOMOS Open Space di Trani ospiterà il Duo Di Marco-Tiburzi, formazione composta dalla pianista Valentina Di Marco e dal soprano Natalia Tiburzi, per un concerto dal titolo “Dal",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/337946.html"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338682_20261129_130105.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Trani",
+    "categoria": "Musica & Concerti",
+    "titolo": "Trani | Sere d’Incanto XII edizione - il programma completo",
+    "dataTesto": "Dal 05 Dic al 05 Gen 2027",
+    "dataInizio": "2026-12-05",
+    "dataFine": "2027-01-05",
+    "luogo": "Polo Museale di Trani",
+    "indirizzoMappa": "Polo Museale di Trani, Piazza Duomo, 8, Trani",
+    "costo": "A pagamento",
+    "descrizione": "Dal 5 dicembre 2026 al 5 gennaio 2027, la Fondazione S.E.C.A. presenta a Trani la XII edizione di “Sere d’Incanto”, rassegna natalizia che coinvolge il Polo Museale di Trani e Piazza Duomo con concerti, spettacoli, cinem",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338682.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/331608_20260928_111241.jpg",
@@ -662,6 +544,21 @@
     "fonteUrl": "https://www.minervinoviva.it/notizie/in-viaggio-verso-christmas-wonderland-al-castello-di-barletta/"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/03/315754_20260224_163037.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Lucera",
+    "categoria": "Musica & Concerti",
+    "titolo": "Lucera | Gianni Fiorellino",
+    "dataTesto": "Dom 06 Dic 2026",
+    "dataInizio": "2026-12-06",
+    "dataFine": "2026-12-06",
+    "luogo": "Cinema Dell'Opera",
+    "indirizzoMappa": "Cinema Dell'Opera, Via Giordano Bruno, 3, Lucera",
+    "costo": "A pagamento",
+    "descrizione": "Dopo anni di successi, palcoscenici gremiti e un legame sempre più forte con il suo pubblico, Gianni Fiorellino annuncia ufficialmente il “VAI TOUR 2026”, un nuovo attesissimo progetto live che porterà la sua musica nei",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/330010.html"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/335502_20261103_164919.jpg",
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
@@ -762,6 +659,20 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Martedì 8 dicembre 2026 il ritorno nella Foggia di Federico II: visita guidata nel centro storico e (ri)scoperta della Cripta della Cattedrale presso centro storico e (Foggia).",
     "fonteUrl": "https://www.lucera.it/eventi/martedi-8-dicembre-2026-il-ritorno-nella-foggia-di-federico-ii-visita-guidata-nel-centro-storico-e-riscoperta-della-cripta-della-cattedrale/"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Troia",
+    "categoria": "Sagre & Food",
+    "titolo": "Sagra di Pizz' Fritt' (Festa dell'Immacolata)",
+    "dataTesto": "Mar 08 Dic 2026",
+    "dataInizio": "2026-12-08",
+    "dataFine": "2026-12-08",
+    "luogo": "Centro storico di Troia (Piazza Episcopio)",
+    "indirizzoMappa": "Centro storico di Troia (Piazza Episcopio), Piazza Episcopio, 71029, Troia, FG",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Sagra di Pizz' Fritt' (Festa dell'Immacolata) presso Centro storico di Troia (Piazza Episcopio) (Troia). Verifica orari e modalità di accesso nella fonte dell'organizzatore.",
+    "fonteUrl": "https://buzzeventmap.com/event/0bb95e31-22f1-4cdb-9bdb-8a725bd71962"
   },
   {
     "tipoContenuto": "evento",
@@ -964,6 +875,21 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Protagonista: Biagio Izzo Regia: Augusto Fornari Autore: Augusto Fornari, Toni Fornari, Andrea Maia, Vincenzo Sinopoli Produzione: AG Spettacoli, Tradizione e Turismo Durata: 90 minuti Numero atti: 2",
     "fonteUrl": "https://buzzeventmap.com/event/ade92b92-9080-4b5d-92fd-a8b90da25540"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/331470_20260925_172538.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "Barletta | Ero l’uomo della guerra – Elena Cotugno",
+    "dataTesto": "Dal 18 Dic al 20 Dic 2026",
+    "dataInizio": "2026-12-18",
+    "dataFine": "2026-12-20",
+    "luogo": "Teatro Curci",
+    "indirizzoMappa": "Teatro Curci, Corso Vittorio Emanuele II, 72, Barletta",
+    "costo": "A pagamento",
+    "descrizione": "Ero l’uomo della guerra è scritto, diretto e interpretato da Elena Cotugno, a partire dalla storia di Vito Alfieri Fontana. L’opera racconta il percorso di un ingegnere ed ex produttore di mine antiuomo che sceglie di ca",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331470.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/332940_20261009_104621.jpg",
@@ -1315,6 +1241,21 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Valerio Lundini & I Vazzanikki trasformano il Teatro Umberto Giordano in una Tombolata musicale, appuntamento fuori abbonamento pensato per il periodo dell’Epifania. Lo spettacolo combina concerto, gioco collettivo e com",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332990.html"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/01/331471_20260925_172849.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "Barletta | A casa tutti bene – Anna Galiena e Fabio Troiano",
+    "dataTesto": "Dal 08 Gen al 10 Gen 2027",
+    "dataInizio": "2027-01-08",
+    "dataFine": "2027-01-10",
+    "luogo": "Teatro Curci",
+    "indirizzoMappa": "Teatro Curci, Corso Vittorio Emanuele II, 72, Barletta",
+    "costo": "A pagamento",
+    "descrizione": "A casa tutti bene è la trasposizione teatrale firmata da Gabriele Muccino del suo celebre film. Anna Galiena, Fabio Troiano e Alice Arcuri sono al centro della storia di una famiglia riunita per l’ottantesimo compleanno",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331471.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/335502_20261103_164919.jpg",
