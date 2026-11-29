@@ -251,7 +251,6 @@
     "fonteUrl": "https://buzzeventmap.com/event/feba97b7-ede0-47ae-92ac-dfa00ccd3319"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Trinitapoli",
     "categoria": "Locali & Serate",
@@ -263,7 +262,8 @@
     "indirizzoMappa": "Via Roma 76, Trinitapoli, Italy, 76015, Trinitapoli",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Dr. Why. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6aff274d7796b311c8fa7523?lang=it"
+    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6aff274d7796b311c8fa7523?lang=it",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/330201_20260915_083447.jpg",
@@ -341,7 +341,6 @@
     "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=9&eventid=199337"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -353,10 +352,10 @@
     "indirizzoMappa": "Via Bruno, 10, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Dr. Why. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it"
+    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it",
+    "raccoltaAutomatica": true
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
     "categoria": "Locali & Serate",
@@ -368,10 +367,10 @@
     "indirizzoMappa": "COPA PAN PUB, Bisceglie",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=12&eventid=199407"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=12&eventid=199407",
+    "raccoltaAutomatica": true
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -383,7 +382,8 @@
     "indirizzoMappa": "PAPONE 2.0, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=13&eventid=199440"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=13&eventid=199440",
+    "raccoltaAutomatica": true
   },
   {
     "tipoContenuto": "evento",
@@ -445,7 +445,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/336619.html"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -457,7 +456,8 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=16&eventid=199501"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=16&eventid=199501",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338617_20261127_190715.jpg",
