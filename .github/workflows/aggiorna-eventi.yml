@@ -14,6 +14,8 @@ on:
     paths:
       - "esperienze.json"
       - "genera_pagine_eventi.js"
+      - "genera_feed_territoriali.js"
+      - "tests/feed-territoriali.cjs"
       - "event-tools.js"
       - "index.html"
       - "collabora.html"
@@ -74,7 +76,7 @@ jobs:
       - name: Prepara input pubblici e configurazione di collaudo
         run: |
           set -euo pipefail
-          for file in eventi.json esperienze.json telegram-eventi.json; do
+          for file in eventi.json esperienze.json telegram-eventi.json index.html; do
             cp "$file" ".motore-privato/$file"
           done
           mkdir -p .motore-privato/.github/workflows
@@ -208,12 +210,17 @@ jobs:
       - name: Genera pagine HTML e sitemap SEO
         run: node genera_pagine_eventi.js
 
+      - name: Verifica e genera feed geografici selettivi
+        run: |
+          node tests/feed-territoriali.cjs
+          node genera_feed_territoriali.js
+
       - name: Salva modifiche su GitHub se ci sono novità
         id: salva
         run: |
           git config user.name "CheSiFa Bot"
           git config user.email "bot@users.noreply.github.com"
-          git add eventi.json telegram-eventi.json eventi/ sitemap.xml
+          git add eventi.json telegram-eventi.json eventi/ sitemap.xml territori/
           if ! git diff --cached --quiet; then
             # I file dell'agenda sono derivati dall'archivio e dal codice di
             # questa esecuzione: non fonderli con quelli di una versione diversa.
