@@ -1,0 +1,49 @@
+name: Collaudo collegamento motore privato
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verifica:
+    if: github.repository == 'francescocompierchio/che-si-fa-cerignola' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Controlla autorizzazione
+        env:
+          CSF_MOTORE_TOKEN: ${{ secrets.CSF_MOTORE_TOKEN }}
+        run: |
+          test -n "$CSF_MOTORE_TOKEN" || { echo "::error::Configurare CSF_MOTORE_TOKEN nei segreti Actions"; exit 1; }
+      - name: Scarica dati pubblici
+        uses: actions/checkout@v4
+        with:
+          path: pubblico
+          persist-credentials: false
+      - name: Accedi al motore riservato
+        uses: actions/checkout@v4
+        with:
+          repository: francescocompierchio/che-si-fa-motore
+          ref: main
+          token: ${{ secrets.CSF_MOTORE_TOKEN }}
+          path: motore
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Installa dipendenze
+        run: pip install requests beautifulsoup4 lxml pillow pytesseract playwright
+      - name: Collauda in isolamento, senza pubblicare dettagli riservati
+        shell: bash
+        run: |
+          set -euo pipefail
+          log="$(mktemp)"
+          trap 'rm -f "$log"' EXIT
+          for file in eventi.json esperienze.json telegram-eventi.json; do
+            cp "pubblico/$file" "motore/$file"
+          done
+          cd motore
+          if ! (python scripts/verifica_segreti.py && python -m unittest discover -s . -p 'test_*.py' -q && python -m unittest discover -s tests -p 'test_*.py' -q) > "$log" 2>&1; then
+            echo "::error::Collaudo del motore non superato. Consultare i test nel repository privato."
+            exit 1
+          fi
+          echo "Collegamento e test del motore superati; nessuna modifica al sito."
