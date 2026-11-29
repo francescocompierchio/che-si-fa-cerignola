@@ -41,6 +41,8 @@ jobs:
           for file in eventi.json esperienze.json telegram-eventi.json; do
             cp "pubblico/$file" "motore/$file"
           done
+          mkdir -p motore/.github/workflows
+          cp pubblico/.github/workflows/aggiorna-eventi.yml motore/.github/workflows/aggiorna-eventi.yml
           cd motore
           if ! (python scripts/verifica_segreti.py && python -m unittest discover -s . -p 'test_*.py' -q && python -m unittest discover -s tests -p 'test_*.py' -q) > "$log" 2>&1; then
             echo "::error::Collaudo del motore non superato. Consultare i test nel repository privato."
