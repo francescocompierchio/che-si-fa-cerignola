@@ -12,46 +12,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "aggiorna_eventi.py"
-      - "radar_natura.py"
-      - "radar_food.py"
-      - "radar_movida.py"
-      - "radar_calendari_movida.py"
-      - "test_radar_calendari_movida.py"
-      - "radar_apify.py"
-      - "radar_meta.py"
-      - "test_radar_meta.py"
-      - "telegram_eventi.py"
-      - "test_telegram_eventi.py"
-      - "test_radar_movida.py"
-      - "test_radar_food.py"
-      - "test_radar_natura.py"
       - "esperienze.json"
-      - "stato_raccolta.py"
-      - "scripts/memoria_raccolta.py"
-      - "fonti_movida.json"
-      - "fonti_promoter.json"
-      - "test_radar_apify.py"
-      - "fonti_cerignola.json"
-      - "fonti_capodanno.json"
-      - "fonti_capodanno_estese.json"
-      - "capodanno.py"
-      - "test_capodanno.py"
-      - "festivita.py"
-      - "test_festivita.py"
-      - "ricorrenze.py"
-      - "discovery_locale.py"
-      - "radar_territorio.py"
-      - "radar_autonomo_movida.py"
-      - "test_radar_autonomo_movida.py"
-      - "test_radar_territorio.py"
-      - "fonti_editori.py"
-      - "apprendimento.py"
-      - "test_apprendimento.py"
-      - "test_discovery_locale.py"
-      - "test_ricorrenze.py"
-      - "test_fonti_cerignola.py"
-      - "test_stato_raccolta.py"
       - "genera_pagine_eventi.js"
       - "event-tools.js"
       - "index.html"
@@ -69,13 +30,29 @@ permissions:
 
 jobs:
   aggiorna:
+    if: github.repository == 'francescocompierchio/che-si-fa-cerignola' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Scarica repository
+      - name: Scarica repository pubblico
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
+
+      - name: Controlla configurazione motore privato
+        env:
+          CSF_MOTORE_TOKEN: ${{ secrets.CSF_MOTORE_TOKEN }}
+        run: |
+          test -n "$CSF_MOTORE_TOKEN" || { echo "::error::Credenziale del motore non configurata"; exit 1; }
+
+      - name: Scarica motore privato
+        uses: actions/checkout@v4
+        with:
+          repository: francescocompierchio/che-si-fa-motore
+          ref: main
+          token: ${{ secrets.CSF_MOTORE_TOKEN }}
+          path: .motore-privato
+          persist-credentials: false
 
       - name: Configura Python
         uses: actions/setup-python@v7
@@ -94,32 +71,50 @@ jobs:
           pip install requests beautifulsoup4 lxml pillow pytesseract playwright
           google-chrome --version || echo "Chrome non disponibile: il fallback browser resta disattivato"
 
-      - name: Ripristina memoria delle fonti
-        uses: actions/cache/restore@v4
-        with:
-          path: .csf-state
-          key: fonti-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: fonti-v1-
-
-      - name: Controlla il checkpoint persistente
-        continue-on-error: true
-        timeout-minutes: 1
-        run: python scripts/memoria_raccolta.py ripristina
-
-      - name: Pulisce report e salva copia precedente
+      - name: Prepara input pubblici e configurazione di collaudo
         run: |
-          rm -f report_copertura.json
-          cp eventi.json backup-eventi.json
+          set -euo pipefail
+          for file in eventi.json esperienze.json telegram-eventi.json; do
+            cp "$file" ".motore-privato/$file"
+          done
+          mkdir -p .motore-privato/.github/workflows
+          cp .github/workflows/aggiorna-eventi.yml .motore-privato/.github/workflows/aggiorna-eventi.yml
 
-      - name: Verifica parser, categorie e indirizzi
+      - name: Ripristina memoria riservata
+        working-directory: .motore-privato
+        env:
+          GH_TOKEN: ${{ secrets.CSF_MOTORE_TOKEN }}
+          GIT_TERMINAL_PROMPT: "0"
+          GIT_CONFIG_COUNT: "2"
+          GIT_CONFIG_KEY_0: credential.helper
+          GIT_CONFIG_VALUE_0: ""
+          GIT_CONFIG_KEY_1: credential.helper
+          GIT_CONFIG_VALUE_1: "!gh auth git-credential"
         run: |
-          python -m unittest discover -s . -p "test_*.py" -q
-          python -m unittest discover -s tests -p "test_*.py" -q
+          log="$(mktemp)"
+          trap 'rm -f "$log"' EXIT
+          python scripts/memoria_privata.py ripristina > "$log" 2>&1 || { echo "::error::Ripristino memoria privata non riuscito; archivio pubblico invariato"; exit 1; }
+
+      - name: Verifica il motore senza divulgare il codice
+        working-directory: .motore-privato
+        run: |
+          log="$(mktemp)"
+          trap 'rm -f "$log"' EXIT
+          if ! (python scripts/verifica_segreti.py && python -m unittest discover -s . -p 'test_*.py' -q && python -m unittest discover -s tests -p 'test_*.py' -q) > "$log" 2>&1; then
+            echo "::error::Test del motore non superati; archivio pubblico invariato"
+            exit 1
+          fi
+          echo "Test del motore privato superati."
 
       - name: Registra il budget zero Apify
-        run: python radar_apify.py
+        working-directory: .motore-privato
+        run: |
+          log="$(mktemp)"
+          trap 'rm -f "$log"' EXIT
+          python radar_apify.py > "$log" 2>&1 || { echo "::error::Verifica budget zero non riuscita"; exit 1; }
 
       - name: Radar ufficiale Meta per profili e pagine autorizzati
+        working-directory: .motore-privato
         continue-on-error: true
         timeout-minutes: 2
         env:
@@ -129,9 +124,13 @@ jobs:
           META_FB_PAGE_IDS: ${{ vars.META_FB_PAGE_IDS }}
           META_IG_ACCESS_TOKEN: ${{ secrets.META_IG_ACCESS_TOKEN }}
           META_FB_ACCESS_TOKEN: ${{ secrets.META_FB_ACCESS_TOKEN }}
-        run: python radar_meta.py
+        run: |
+          log="$(mktemp)"
+          trap 'rm -f "$log"' EXIT
+          python radar_meta.py > "$log" 2>&1 || { echo "::warning::Radar Meta non disponibile"; exit 1; }
 
-      - name: Cerca nuovi eventi e aggiorna eventi.json
+      - name: Cerca eventi con il motore privato
+        working-directory: .motore-privato
         env:
           TELEGRAM_EVENT_BOT_TOKEN: ${{ secrets.TELEGRAM_EVENT_BOT_TOKEN }}
           TELEGRAM_EVENT_CHANNELS: ${{ secrets.TELEGRAM_EVENT_CHANNELS }}
@@ -139,117 +138,72 @@ jobs:
           CSF_FEEDBACK_APPROVATI: "1"
           OMP_THREAD_LIMIT: "1"
           CSF_FORZA_FONTI: ${{ github.event_name == 'workflow_dispatch' && inputs.forza_fonti && '1' || '0' }}
-        run: python aggiorna_eventi.py
-
-      - name: Salva memoria delle fonti
-        uses: actions/cache/save@v4
-        with:
-          path: .csf-state
-          key: fonti-v1-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: Pubblica riepilogo della raccolta
-        if: always()
         run: |
-          if [ -f report_copertura.json ]; then
-            python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          log="$(mktemp)"
+          trap 'rm -f "$log"' EXIT
+          python aggiorna_eventi.py > "$log" 2>&1 || { echo "::error::Raccolta privata non riuscita; archivio pubblico invariato"; exit 1; }
+
+      - name: Valida e trasferisce soltanto gli archivi pubblici
+        run: |
+          python - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          private = Path(".motore-privato")
+          files = ("eventi.json", "telegram-eventi.json")
+          for name in files:
+              original = json.loads(Path(name).read_text(encoding="utf-8"))
+              source = private / name
+              if source.is_symlink() or not source.is_file():
+                  raise SystemExit("Output non valido; nessuna pubblicazione")
+              result = json.loads(source.read_text(encoding="utf-8"))
+              if type(result) is not type(original) or not isinstance(result, (list, dict)):
+                  raise SystemExit("Formato archivio non valido; nessuna pubblicazione")
+              if name == "eventi.json" and (not isinstance(result, list) or not all(isinstance(e, dict) for e in result) or (original and not result)):
+                  raise SystemExit("Archivio eventi anomalo; nessuna pubblicazione")
+          for name in files:
+              shutil.copyfile(private / name, name)
+          print("Archivi pubblici validati.")
+          PY
+
+      - name: Conserva memoria e report nel repository privato
+        working-directory: .motore-privato
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.CSF_MOTORE_TOKEN }}
+          GIT_TERMINAL_PROMPT: "0"
+          GIT_CONFIG_COUNT: "2"
+          GIT_CONFIG_KEY_0: credential.helper
+          GIT_CONFIG_VALUE_0: ""
+          GIT_CONFIG_KEY_1: credential.helper
+          GIT_CONFIG_VALUE_1: "!gh auth git-credential"
+        run: |
+          log="$(mktemp)"
+          trap 'rm -f "$log"' EXIT
+          python scripts/memoria_privata.py salva > "$log" 2>&1 || { echo "::warning::Salvataggio memoria privata non riuscito"; exit 1; }
+
+      - name: Pubblica solo indicatori aggregati
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json
           from pathlib import Path
-          report = json.loads(Path("report_copertura.json").read_text(encoding="utf-8"))
+          report = json.loads(Path(".motore-privato/report_copertura.json").read_text(encoding="utf-8"))
           print("## Riepilogo raccolta eventi")
-          print(f"- Aggiornato: {report.get('aggiornatoAl', 'n/d')} ({report.get('fusoOrario', 'fuso non specificato')})")
-          print(f"- Eventi nell'archivio: {report.get('totaleContenuti', 0)}")
-          print(f"- Nuovi eventi rispetto all'archivio: {report.get('nuoviAggiunti', 0)}")
-          print(f"- Eventi già presenti ritrovati: {report.get('automaticiRitrovati', 0)}")
-          print(f"- Eventi a Cerignola nei prossimi 7 giorni: {report.get('eventiCerignolaProssimi7Giorni', 0)}")
-          print(f"- Serate automatiche a Cerignola: {report.get('serateCerignola', 0)}")
-          print(f"- Eventi con concordanza esatta tra domini diversi: {report.get('eventiConcordanti', 0)}")
-          print(f"- Schede ricontrollate: {report.get('controlloStato', {}).get('schedeLette', 0)}")
-          print(f"- Record esclusi per stato esplicito: {report.get('recordEsclusiPerStato', 0)}")
-          print(f"- Durata raccolta: {report.get('durataSecondi', 0)} secondi")
-          print(f"- Domini contemporanei massimi: {report.get('workerMassimi', 1)}")
-          print(f"- Eventi automatici riconvalidati: {report.get('automaticiRiconvalidati', 0)}")
-          print(f"- Eventi manuali JSON protetti: {report.get('manualiConservati', 0)}")
-          print(f"- Scaduti rimossi: {report.get('scadutiEliminati', 0)}")
-          salute = report.get("saluteFonti", {})
-          print("### Salute delle fonti")
-          print(f"- Fonti monitorate: {salute.get('fontiMonitorate', 0)}")
-          print(f"- Fonti in pausa: {', '.join(salute.get('fontiInPausa', [])) or 'nessuna'}")
-          print(f"- Fonti da rivedere: {', '.join(salute.get('fontiDaRivedere', [])) or 'nessuna'}")
-          if not report.get("serateCerignola", 0):
-              print("**Attenzione:** nessuna serata automatica a Cerignola nell'archivio.")
-          print("### Ricorrenze annuali Cerignola")
-          print(f"- Ricerche stagionali attive: {', '.join(report.get('ricorrenzeAttive', [])) or 'nessuna'}")
-          print("### Festivita Cerignola")
-          print(f"- Appuntamenti festivi in archivio nei prossimi 45 giorni: {report.get('festivitaCerignola', 0)}")
-          print("### Capodanno Cerignola")
-          print(f"- Strutture censite: {report.get('registroCapodanno', 0)}")
-          print(f"- Appuntamenti confermati: {report.get('capodannoCerignola', 0)}")
-          print("### Registro locali e copertura weekend")
-          print(f"- Organizzatori e locali censiti a Cerignola: {report.get('registroOrganizzatoriCerignola', 0)}")
-          for comune,count in sorted(report.get("registroLocaliMovida", {}).items()):
-              print(f"- {comune}: {count} locali censiti; {report.get('movidaProssimoWeekend', {}).get(comune,0)} appuntamenti automatici nel weekend")
-          print("### Movida automatica per comune")
-          for comune,count in sorted(report.get("movidaPerComune", {}).items()):
-              print(f"- {comune}: {count}")
-          print("### Distribuzione per comune")
-          for comune, count in sorted(report.get("eventiPerComune", {}).items(), key=lambda x: (-x[1], x[0])):
-              print(f"- {comune}: {count}")
-          print("### Distribuzione per fonte")
-          for fonte, count in sorted(report.get("eventiPerFonte", {}).items(), key=lambda x: (-x[1], x[0])):
-              print(f"- {fonte}: {count}")
-          print(f"- Locandine in archivio: {report.get('locandineInArchivio', 0)}")
-          print(f"- Fonti con candidati pertinenti ma nessun evento estratto: {', '.join(report.get('fontiConCandidatiNonEstratti', [])) or 'nessuna'}")
-          appr = report.get("apprendimento", {})
-          print("### Apprendimento operativo")
-          print(f"- Cicli di apprendimento: {appr.get('cicli', 0)}")
-          print(f"- Copertura Cerignola prossimi 14 giorni: {appr.get('lacune14Giorni', {})}")
-          territorio = report.get("registroTerritoriale", {})
-          qualita = report.get("misureCiclo", {})
-          print("### Registro territoriale e qualità")
-          print(f"- Organizzatori osservati: {territorio.get('organizzatoriOsservati', 0)}")
-          print(f"- Feed rilevati: {territorio.get('feedEditori', 0)} (nuovi: {territorio.get('nuoviFeed', 0)})")
-          print(f"- Campione delle segnalazioni approvate: {territorio.get('feedbackApprovati', {})}")
-          print(f"- Duplicati evitati: {qualita.get('duplicatiEvitati', 0)}")
-          print(f"- Ritardo mediano delle schede con pubblicazione datata: {qualita.get('ritardoMedianoMinuti')} min, {qualita.get('campioniRitardo', 0)} campioni")
-          print(f"- Scarti per motivo: {qualita.get('scartiSchede', {})}")
-          print(f"- Anomalie rispetto alle ultime 24 ore: {', '.join(qualita.get('anomalie', [])) or 'nessuna'}")
-          print("### Esito interrogazione fonti")
-          print(f"- Fonti che hanno restituito eventi: {report.get('fontiConEventi', 0)}")
-          print(f"- Fonti senza eventi: {len(report.get('fontiSenzaEventi', []))}")
-          for fonte, dati in sorted(report.get("diagnosticaFonti", {}).items()):
-              print(
-                  f"- {fonte}: {dati.get('stato', 'n/d')}; "
-                  f"{dati.get('linkCandidati', 0)} schede candidate, "
-                  f"{dati.get('pagineScaricate', 0)} pagine lette, "
-                  f"{dati.get('eventiEstratti', 0)} eventi, "
-                  f"{dati.get('durataSecondi', 0)} s; "
-                  f"{dati.get('tentativiOCR', 0)} tentativi OCR"
-              )
+          for label, key in (
+              ("Eventi in archivio", "totaleContenuti"),
+              ("Nuovi eventi", "nuoviAggiunti"),
+              ("Eventi a Cerignola nei prossimi 7 giorni", "eventiCerignolaProssimi7Giorni"),
+              ("Serate automatiche a Cerignola", "serateCerignola"),
+              ("Manuali conservati", "manualiConservati"),
+              ("Scaduti rimossi", "scadutiEliminati"),
+              ("Durata in secondi", "durataSecondi"),
+          ):
+              value = report.get(key)
+              if type(value) in (int, float):
+                  print(f"- {label}: {value}")
           PY
-          else
-            echo "Il report di copertura non è stato generato." >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-      - name: Conserva report di copertura per 14 giorni
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: copertura-eventi-${{ github.run_id }}
-          path: |
-            report_copertura.json
-            apify-rapporto.json
-            meta-rapporto.json
-            backup-eventi.json
-          if-no-files-found: ignore
-          retention-days: 14
 
       - name: Verifica integrità SEO e aggiornamento archivio
         run: node tests/seo-integrity.cjs
-
-      - name: Salva il checkpoint giornaliero
-        continue-on-error: true
-        timeout-minutes: 1
-        run: python scripts/memoria_raccolta.py salva
 
       - name: Genera pagine HTML e sitemap SEO
         run: node genera_pagine_eventi.js
