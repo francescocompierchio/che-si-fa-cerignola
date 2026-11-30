@@ -1,7 +1,7 @@
 "use strict";
 const test=require("node:test");
 const assert=require("node:assert/strict");
-const {privateStateRules,pendingHashes,computeChanges,message}=require("../scripts/admin-push.cjs");
+const {privateStateRules,pendingHashes,computeChanges,message,safeDiagnostic}=require("../scripts/admin-push.cjs");
 test("stato privato: nessuna concessione superiore o wildcard",()=>{
   assert.equal(privateStateRules({rules:{}}),true);
   assert.equal(privateStateRules({rules:{".read":false,adminPushState:{".read":false,".write":false}}}),true);
@@ -27,4 +27,10 @@ test("destinatario singolo: niente topic, niente dati evento",()=>{
   assert.equal(m.webpush.fcmOptions.link,"https://francescocompierchio.github.io/che-si-fa-cerignola/admin.html");
   assert.equal(m.notification.body,"Nuovo evento da approvare.");
   assert.throws(()=>message("a b",1));assert.throws(()=>message("",1));
+});
+
+test("diagnostica limitata a codici noti, senza credenziali",()=>{
+  assert.equal(safeDiagnostic({code:"messaging/authentication-error",message:"testo privato"}),"messaging/authentication-error");
+  assert.equal(safeDiagnostic(new Error("invalid-recipient")),"invalid-recipient");
+  assert.equal(safeDiagnostic({code:"token-segreto",message:"token-segreto"}),"causa-non-classificata");
 });
