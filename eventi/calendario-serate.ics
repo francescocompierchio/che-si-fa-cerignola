@@ -297,6 +297,25 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/bisce
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2026-12-05-classic-saturday-sabato-5-dicembre-2026@chesifaceri
+ gnola
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Classic Saturday - Sabato 5 Dicembre 2026 – Barletta
+LOCATION:15 Via Leonardo da Vinci\, Barletta
+DESCRIPTION:Sab 05 Dic 2026 · Ore 22:00\nSerata in club. ATRIO22 IS BACK. 
+ ✨ CLASSIC SATURDAY ✨ Il sabato di Atrio22 è un grande classico: atmos
+ fera\, good vibes e musica che accompagna tutta la notte. 🍸🎶 Il tuo 
+ sabato sera\, il tuo posto preferito. ❤️‍🔥 🍽️ RE\nAccesso: C
+ onsulta la biglietteria\nVerifica variazioni\, orari e fonte nella scheda.
+ \nhttps://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barlet
+ ta-2026-12-05-classic-saturday-sabato-5-dicembre-2026.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
+ tta-2026-12-05-classic-saturday-sabato-5-dicembre-2026.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-12-05-luma-club-presents-una-noche-de-perreo@chesifacerig
  nola
 DTSTAMP:20261130T000000Z
