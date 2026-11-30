@@ -3861,13 +3861,6 @@ html.csf-side-open{overflow:hidden}
 
     // Il link per gestori apre il modulo, senza conferire autorizzazioni.
     if(urlParams.get("pubblica")==="gestore" && urlParams.get("segnalaSocial")!=="1"){
-      const handle=(urlParams.get("locale")||"").toLowerCase();
-      const venue=LOCALI_CERIGNOLA_DEFAULT.find(v=>handle&&String(v.igUser||"").toLowerCase()===handle);
-      if(venue){
-        document.getElementById("seg-luogo").value=[venue.nome,String(venue.mappa||"").replace(new RegExp(",\\s*"+venue.citta+"$","i"),"")].filter(Boolean).join(", ").slice(0,200);
-        segCitta.value=venue.citta||"";
-        segContatto.value="@"+venue.igUser;
-      }
       document.getElementById("btn-segnala-evento").click();
       apriModuloSegnalazione(false);
     }
