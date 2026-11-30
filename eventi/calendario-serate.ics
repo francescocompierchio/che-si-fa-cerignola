@@ -333,6 +333,22 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:bisceglie-2026-12-05-hub-culture-ep-07@chesifacerignola
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:HUB.culture ep. 07 – Bisceglie
+LOCATION:Divine Club\, Bisceglie\, BT\, Italia
+DESCRIPTION:Sab 05 Dic 2026 · Ore 23:59\nSerata pubblicata sul calendario 
+ Nightz. Verifica condizioni di ingresso e disponibilità con il locale.\nA
+ ccesso: Consulta la fonte\nVerifica variazioni\, orari e fonte nella sched
+ a.\nhttps://francescocompierchio.github.io/che-si-fa-cerignola/eventi/bisc
+ eglie-2026-12-05-hub-culture-ep-07.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/bisce
+ glie-2026-12-05-hub-culture-ep-07.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-12-05-luma-club-presents-una-noche-de-perreo@chesifacerig
  nola
 DTSTAMP:20261130T000000Z

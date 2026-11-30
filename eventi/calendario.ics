@@ -709,6 +709,23 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/trani
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2026-12-04-barletta-femmenella@chesifacerignola
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:Barletta | Femmenella – Barletta
+LOCATION:Astare\, Via Geremia di scanno 32\, Barletta
+DESCRIPTION:Ven 04 Dic 2026\nLo scrittore Davide Piras presenterà il suo n
+ uovo romanzo FEMMENELLA per Piemme Ed.Riprendendo la grande tradizione del
+ la narrativa sarda\, da Marcello Fois a Sergio Atzeni\, l'autore intreccia
+  scene d'amore e di violenza\nAccesso: Ingresso libero\nVerifica variazion
+ i\, orari e fonte nella scheda.\nhttps://francescocompierchio.github.io/ch
+ e-si-fa-cerignola/eventi/barletta-2026-12-04-barletta-femmenella.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
+ tta-2026-12-04-barletta-femmenella.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:bisceglie-2026-12-04-bisceglie-andra-da-casene-mbrougghie-e-guaie-nan-t
  e-nneisse-proprie-maie@chesifacerignola
 DTSTAMP:20261130T000000Z
@@ -936,6 +953,22 @@ DESCRIPTION:Dal 05 Dic al 08 Dic 2026\nLa gatta con gli stivali è il secon
  tivali.html
 URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
  a-2026-12-05-foggia-la-gatta-con-gli-stivali.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bisceglie-2026-12-05-hub-culture-ep-07@chesifacerignola
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:HUB.culture ep. 07 – Bisceglie
+LOCATION:Divine Club\, Bisceglie\, BT\, Italia
+DESCRIPTION:Sab 05 Dic 2026 · Ore 23:59\nSerata pubblicata sul calendario 
+ Nightz. Verifica condizioni di ingresso e disponibilità con il locale.\nA
+ ccesso: Consulta la fonte\nVerifica variazioni\, orari e fonte nella sched
+ a.\nhttps://francescocompierchio.github.io/che-si-fa-cerignola/eventi/bisc
+ eglie-2026-12-05-hub-culture-ep-07.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/bisce
+ glie-2026-12-05-hub-culture-ep-07.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

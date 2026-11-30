@@ -163,7 +163,6 @@
     "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=9&eventid=199337"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -175,7 +174,8 @@
     "indirizzoMappa": "Via Bruno, 10, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Dr. Why. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it"
+    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it",
+    "raccoltaAutomatica": true
   },
   {
     "raccoltaAutomatica": true,
@@ -235,6 +235,21 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Autore: Diego Ruiz Regia: Diego Ruiz Protagonista: Iva Zanicchi, Milena Miconi, Samuel Peron, Diego Ruiz Produzione: RB Spettacoli Durata: 90 minuti Numero atti: 2",
     "fonteUrl": "https://buzzeventmap.com/event/456318e1-763d-4d98-8068-3cbc3b4629c4"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338865_20261130_194746.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Attività diurne",
+    "titolo": "Barletta | Femmenella",
+    "dataTesto": "Ven 04 Dic 2026",
+    "dataInizio": "2026-12-04",
+    "dataFine": "2026-12-04",
+    "luogo": "Astare",
+    "indirizzoMappa": "Astare, Via Geremia di scanno 32, Barletta",
+    "costo": "Ingresso libero",
+    "descrizione": "Lo scrittore Davide Piras presenterà il suo nuovo romanzo FEMMENELLA per Piemme Ed.Riprendendo la grande tradizione della narrativa sarda, da Marcello Fois a Sergio Atzeni, l'autore intreccia scene d'amore e di violenza",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338865.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/337424_20261122_105729.jpg",
@@ -398,6 +413,20 @@
     "costo": "A pagamento",
     "descrizione": "La gatta con gli stivali è il secondo appuntamento di Merende da Favola. Lo spettacolo è scritto da Michele Ciuffreda e diretto da M. Ciuffreda e Maggie Salice. La produzione del Teatro dei Limoni propone al pubblico del",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332948.html"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Locali & Serate",
+    "titolo": "HUB.culture ep. 07",
+    "dataTesto": "Sab 05 Dic 2026 · Ore 23:59",
+    "dataInizio": "2026-12-05",
+    "dataFine": "2026-12-05",
+    "luogo": "Divine Club",
+    "indirizzoMappa": "Divine Club, Bisceglie, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/hub-culture-ep-07/"
   },
   {
     "locandinaUrl": "https://images.xceed.me/events/banners/luma-club-presents-una-noche-de-perreo-barletta-xceed-square-77f2.png?w=1920&h=1080&ar=16:9&fm=auto",
