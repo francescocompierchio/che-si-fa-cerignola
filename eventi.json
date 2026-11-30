@@ -163,7 +163,6 @@
     "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=9&eventid=199337"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -175,7 +174,8 @@
     "indirizzoMappa": "Via Bruno, 10, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Dr. Why. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it"
+    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it",
+    "raccoltaAutomatica": true
   },
   {
     "raccoltaAutomatica": true,
@@ -282,7 +282,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/336619.html"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -294,7 +293,8 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=15&eventid=199501"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=15&eventid=199501",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338617_20261127_190715.jpg",
@@ -601,6 +601,21 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Tradizionale falò della vigilia dell'Immacolata sul lungomare, nel programma natalizio della città.",
     "fonteUrl": "https://europuglia.regione.puglia.it/web/press-regione/-/-segui-le-stelle.-festeggia-in-puglia-presentata-la-campagna-regionale-e-il-programma-delle-feste-negli-otto-capoluoghi-della-regione"
+  },
+  {
+    "locandinaUrl": "https://images.xceed.me/events/banners/locura-w-el-chapo-jr-barletta-xceed-square-fd39.png?w=1920&h=1080&ar=16:9&fm=auto",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Locali & Serate",
+    "titolo": "LOCURA w/EL CHAPO JR",
+    "dataTesto": "Lun 07 Dic 2026 · Ore 23:00",
+    "dataInizio": "2026-12-07",
+    "dataFine": "2026-12-07",
+    "luogo": "VOID CLUB",
+    "indirizzoMappa": "1 SP124, Barletta",
+    "costo": "Consulta la biglietteria",
+    "descrizione": "Serata in club. Halloween Night - Void Opening",
+    "fonteUrl": "https://xceed.me/it/barletta/event/locura-w-el-chapo-jr/254724"
   },
   {
     "tipoContenuto": "evento",

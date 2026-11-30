@@ -366,6 +366,21 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2026-12-07-locura-w-el-chapo-jr@chesifacerignola
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:LOCURA w/EL CHAPO JR – Barletta
+LOCATION:1 SP124\, Barletta
+DESCRIPTION:Lun 07 Dic 2026 · Ore 23:00\nSerata in club. Halloween Night -
+  Void Opening\nAccesso: Consulta la biglietteria\nVerifica variazioni\, or
+ ari e fonte nella scheda.\nhttps://francescocompierchio.github.io/che-si-f
+ a-cerignola/eventi/barletta-2026-12-07-locura-w-el-chapo-jr.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
+ tta-2026-12-07-locura-w-el-chapo-jr.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:bisceglie-2026-12-07-que-pasa-noche-sinfonica@chesifacerignola
 DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20261207
