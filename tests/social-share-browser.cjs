@@ -184,27 +184,25 @@ const assert = require("node:assert/strict");
     const professional=await page.evaluate(()=>window.segnalazioniTest[1]);
     assert.equal(professional.contatto,"@locale_collaudo");
     assert.match(professional.locandinaUrl,/^data:image\/jpeg;base64,/);
-    // Link per gestori: apertura diretta e dati pubblici del locale precompilati.
-    await page.goto("http://127.0.0.1:8765/?pubblica=gestore&locale=ade_rooftopluxuryspace");
+    // Unico link universale al modulo professionale esistente.
+    await page.goto("http://127.0.0.1:8765/?pubblica=gestore");
     assert.ok(await page.locator("#form-segnalazione-pubblica").isVisible());
     assert.ok(await page.locator("#seg-scelta").isHidden());
     assert.ok(await page.locator("#seg-rapida").isHidden());
-    assert.equal(await page.locator("#seg-contatto").inputValue(),"@ade_rooftopluxuryspace");
-    assert.equal(await page.locator("#seg-citta").inputValue(),"Cerignola");
-    assert.match(await page.locator("#seg-luogo").inputValue(),/ADE.*Via Tiro a Segno/i);
+    assert.equal(await page.locator("#seg-contatto").inputValue(),"");
+    assert.equal(await page.locator("#seg-luogo").inputValue(),"");
     assert.equal(await page.locator("#seg-autorizzato").isChecked(),false);
     assert.equal(await page.locator("#btn-segnala-wa-diretto").count(),0);
     assert.ok(await page.locator("#seg-dati-evento").isHidden());
-    await page.goto("http://127.0.0.1:8765/?pubblica=gestore");
-    assert.ok(await page.locator("#form-segnalazione-pubblica").isVisible());
-    assert.equal(await page.locator("#seg-contatto").inputValue(),"");
     await page.locator("#seg-indietro").click();
     await page.locator("#seg-social").click();
     assert.ok(await page.locator("#seg-rapida").isVisible());
     assert.equal(await page.locator("#quick-wa").count(),1);
-    await page.goto("http://127.0.0.1:8765/?pubblica=gestore&locale=profilo-inesistente");
+    // Parametri locale non attribuiscono identità né precompilano dati.
+    await page.goto("http://127.0.0.1:8765/?pubblica=gestore&locale=profilo-test");
     assert.ok(await page.locator("#form-segnalazione-pubblica").isVisible());
     assert.equal(await page.locator("#seg-contatto").inputValue(),"");
+    assert.equal(await page.locator("#seg-luogo").inputValue(),"");
     assert.equal(await page.locator("#seg-autorizzato").isChecked(),false);
     assert.deepEqual(errors, []);
     console.log("OK segnalazioni complete: OCR, dati mancanti, link non leggibile rifiutato, immagine allegata, link strutturato simulato, share target e anteprima admin.");
