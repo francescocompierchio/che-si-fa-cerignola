@@ -200,6 +200,8 @@
       text-decoration: none;
     }
 
+    #admin-push-copy[hidden] { display: none; }
+
     .btn:disabled {
       opacity: 0.65;
       cursor: not-allowed;
@@ -452,6 +454,16 @@
       <div id="tab-segnalazioni" class="panel active">
         <div class="card">
           <h2>Segnalazioni ricevute (Serate, Attività, Luoghi)</h2>
+          <details class="field" id="admin-push-config">
+            <summary>Notifiche anche a pannello chiuso (configurazione iniziale)</summary>
+            <p class="item-meta">Registra esclusivamente il tuo dispositivo. Il codice non viene inviato al database pubblico: va configurato come secret del repository.</p>
+            <label for="admin-push-vapid">Chiave pubblica Web Push di Firebase</label>
+            <input id="admin-push-vapid" type="text" autocomplete="off" maxlength="120" spellcheck="false" placeholder="Chiave pubblica VAPID" />
+            <button type="button" class="btn btn-soft btn-sm" id="admin-push-register">Registra questo dispositivo</button>
+            <button type="button" class="btn btn-soft btn-sm" id="admin-push-copy" hidden>Copia codice dispositivo</button>
+            <button type="button" class="btn btn-soft btn-sm" id="admin-push-revoke">Revoca registrazione su questo dispositivo</button>
+            <p id="admin-push-status" class="item-meta" role="status" aria-live="polite"></p>
+          </details>
           <div id="lista-segnalazioni">
             <p class="empty-txt">Caricamento segnalazioni...</p>
           </div>
@@ -754,6 +766,65 @@
       }
     });
 
+    const avvisiSupportati=()=>typeof Notification!=="undefined"&&"serviceWorker" in navigator;
+    let segnalazioniViste=null;
+    function avvisaNuoveSegnalazioni(records){
+      if(!auth.currentUser)return;
+      const ids=Object.keys(records);
+      const nuove=segnalazioniViste===null?[]:ids.filter(id=>!segnalazioniViste.has(id));
+      segnalazioniViste=new Set(ids);
+      if(nuove.length)showToast(nuove.length===1?"Nuovo evento da approvare":nuove.length+" nuovi eventi da approvare");
+    }
+
+    // Il destinatario push viene selezionato esclusivamente dal secret del mittente.
+    // Nessun token è salvato in RTDB o trasmesso dal modulo pubblico.
+    const pushStatus=document.getElementById("admin-push-status");
+    const pushCopy=document.getElementById("admin-push-copy");
+    const pushRegister=document.getElementById("admin-push-register");
+    let pushToken="", pushMessaging=null;
+    async function caricaMessagingAdmin(){
+      if(!firebase.messaging){
+        await new Promise((resolve,reject)=>{
+          const script=document.createElement("script");
+          script.src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js";
+          script.onload=resolve;script.onerror=reject;document.head.appendChild(script);
+        });
+      }
+      if(!firebase.messaging||!await firebase.messaging.isSupported())throw Error("unsupported");
+      return firebase.messaging();
+    }
+    function azzeraCodicePush(){pushToken="";pushCopy.hidden=true;}
+    pushRegister.addEventListener("click",async()=>{
+      if(!auth.currentUser||segnalazioniViste===null){pushStatus.textContent="Accedi come amministratore e attendi la lettura delle richieste.";return;}
+      const uid=auth.currentUser.uid;
+      const vapid=document.getElementById("admin-push-vapid").value.trim();
+      if(!/^[A-Za-z0-9_-]{87}$/.test(vapid)){pushStatus.textContent="Inserisci la chiave VAPID pubblica del progetto Firebase.";return;}
+      if(!avvisiSupportati()){pushStatus.textContent="Questo browser non supporta le notifiche push.";return;}
+      pushRegister.disabled=true;azzeraCodicePush();
+      try{
+        if(await Notification.requestPermission()!=="granted")throw Error("permission");
+        const messaging=await caricaMessagingAdmin();
+        const registration=await navigator.serviceWorker.register("admin-push-sw.js",{scope:"./admin.html",updateViaCache:"none"});
+        if(auth.currentUser?.uid!==uid)return;
+        const token=await messaging.getToken({vapidKey:vapid,serviceWorkerRegistration:registration});
+        if(auth.currentUser?.uid!==uid){await messaging.deleteToken().catch(()=>{});return;}
+        if(!token)throw Error("token");
+        pushMessaging=messaging;pushToken=token;pushCopy.hidden=false;
+        pushStatus.textContent="Dispositivo registrato. Copia il codice e configura il secret ADMIN_PUSH_TOKEN. Nessun invio finché il mittente non è attivo.";
+      }catch(_){pushStatus.textContent="Registrazione non riuscita. Controlla permessi, chiave pubblica e connessione.";}
+      finally{pushRegister.disabled=false;}
+    });
+    pushCopy.addEventListener("click",async()=>{
+      if(!auth.currentUser||segnalazioniViste===null||!pushToken)return;
+      try{await navigator.clipboard.writeText(pushToken);azzeraCodicePush();pushStatus.textContent="Codice copiato. Incollalo solo nel secret ADMIN_PUSH_TOKEN di GitHub.";}
+      catch(_){pushStatus.textContent="Copia non consentita dal browser. Riprova con un browser compatibile.";}
+    });
+    document.getElementById("admin-push-revoke").addEventListener("click",async()=>{
+      if(!auth.currentUser||segnalazioniViste===null)return;
+      try{const messaging=pushMessaging||await caricaMessagingAdmin();await messaging.deleteToken();azzeraCodicePush();pushStatus.textContent="Registrazione revocata. Rimuovi anche il secret del destinatario da GitHub.";}
+      catch(_){pushStatus.textContent="Revoca non riuscita. Rimuovi il secret ADMIN_PUSH_TOKEN per interrompere gli invii.";}
+    });
+
     btnLogout.addEventListener("click", () => auth.signOut());
 
     auth.onAuthStateChanged(user => {
@@ -766,6 +837,8 @@
         loginSection.style.display = "block";
         dashboardSection.style.display = "none";
         btnLogout.style.display = "none";
+        segnalazioniViste=null;
+        azzeraCodicePush();
       }
     });
 
@@ -790,7 +863,9 @@
       });
 
       db.ref("segnalazioniDaApprovare").on("value", s => {
+        if(!auth.currentUser)return;
         cacheSegnalazioni = s.val() || {};
+        avvisaNuoveSegnalazioni(cacheSegnalazioni);
         renderSegnalazioni();
       });
 

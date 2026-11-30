@@ -1,0 +1,52 @@
+name: Avvisi privati amministratore
+on:
+  pull_request:
+    paths: ['scripts/admin-push.cjs','tests/admin-push.test.cjs','admin-push-sw.js','admin.html','.github/workflows/admin-push.yml']
+  push:
+    branches: [main]
+    paths: ['scripts/admin-push.cjs','tests/admin-push.test.cjs','admin-push-sw.js','admin.html','.github/workflows/admin-push.yml']
+  schedule:
+    - cron: '2/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      send_test:
+        description: Invia notifica di prova al solo dispositivo configurato
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: csf-admin-push
+  cancel-in-progress: false
+jobs:
+  test:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check admin-push-sw.js && node --test tests/admin-push.test.cjs
+  send:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.ADMIN_PUSH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock --ignore-scripts firebase-admin@13.6.0
+      - name: Controlla solo le chiavi delle richieste e avvisa il dispositivo autorizzato
+        env:
+          ADMIN_PUSH_TOKEN: ${{ secrets.ADMIN_PUSH_TOKEN }}
+          EVENT_STATS_FIREBASE_SERVICE_ACCOUNT: ${{ secrets.EVENT_STATS_FIREBASE_SERVICE_ACCOUNT }}
+          ADMIN_PUSH_TEST: ${{ inputs.send_test || false }}
+        run: node scripts/admin-push.cjs
