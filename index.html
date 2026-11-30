@@ -1466,8 +1466,8 @@ html.csf-side-open{overflow:hidden}
       </div>
       <div id="seg-scelta">
         <p class="seg-intro">Eventi a Cerignola e dintorni (50 km). Pubblicazione dopo verifica.</p>
-        <button type="button" class="btn btn-map seg-full" id="seg-gestore">Pubblica il mio evento</button>
-        <p class="seg-choice-note">Sei il gestore o organizzi l’evento? Usa questa modalità per chiedere visibilità promozionale e fornire il contatto ufficiale. Basta la locandina e la conferma dei dati.</p>
+        <button type="button" class="btn btn-map seg-full" id="seg-gestore">Sono un gestore · Pubblica evento</button>
+        <p class="seg-choice-note">Per locali e organizzatori: carica la locandina, verifica i dati e invia direttamente dall’app. Non occorre mandare messaggi privati.</p>
         <button type="button" class="btn btn-soft seg-full" id="seg-social">Segnala un evento in pochi secondi</button>
         <p class="seg-choice-note">Solo per chi segnala spontaneamente eventi altrui: nessun diritto alla pubblicazione, priorità, promozione o gestione dell’evento. Le richieste commerciali vanno nella prima modalità.</p>
         <p class="seg-intro">L’amministratore verifica eventuali usi commerciali impropri e decide liberamente quali eventi mettere in evidenza.</p>
@@ -1496,10 +1496,6 @@ html.csf-side-open{overflow:hidden}
       <form id="form-segnalazione-pubblica" novalidate hidden>
         <button type="button" class="seg-link" id="seg-indietro">‹ Cambia modalità</button>
         <p class="seg-intro" id="seg-istruzioni">Compila i dati essenziali. Verificheremo il tuo evento prima di pubblicarlo.</p>
-        <details class="m-field"><summary>Link all’annuncio (facoltativo)</summary>
-          <label for="seg-fonte" id="seg-fonte-label">Link del post o del sito</label>
-          <input type="url" id="seg-fonte" maxlength="1800" placeholder="https://www.instagram.com/..." />
-        </details>
         <details class="m-field" id="seg-social-testo" hidden>
           <summary>Compila dal testo del post</summary>
           <textarea id="seg-social-incolla" maxlength="10000" aria-label="Testo del post" placeholder="Incolla la descrizione dell’annuncio"></textarea>
@@ -1507,14 +1503,15 @@ html.csf-side-open{overflow:hidden}
         </details>
         <p id="seg-social-stato" role="status" aria-live="polite" hidden></p>
         <div class="m-field" id="seg-poster-tools">
-          <label class="btn btn-map seg-full" for="seg-poster-file">📷 Carica locandina e compila automaticamente</label>
-          <p class="seg-intro">Scegli una foto JPG/PNG/WebP (fino a 32 MB): lettura e compressione automatiche sul dispositivo. La locandina compressa sarà allegata alla richiesta; controlla i dati e il contatto prima di inviare.</p>
+          <label class="btn btn-map seg-full" for="seg-poster-file">1. Carica la locandina</label>
+          <p class="seg-intro">Scegli la locandina dalla galleria (fino a 32 MB). L’app legge e compila i dati automaticamente. Non serve inviarla su Instagram o WhatsApp.</p>
           <input type="file" id="seg-poster-file" accept="image/jpeg,image/png,image/webp" style="position:absolute;width:1px;height:1px;opacity:0" /><img id="seg-poster-preview" alt="Locandina allegata" hidden style="display:block;max-height:120px;max-width:100%;object-fit:contain;margin:8px auto;border-radius:9px" />
           <button type="button" class="seg-link" id="seg-poster-read" hidden>Rileggi locandina</button>
           <p id="seg-poster-status" role="status" aria-live="polite"></p>
           <textarea id="seg-poster-text" aria-label="Testo estratto dalla locandina" hidden></textarea>
           <button type="button" class="btn btn-soft" id="seg-poster-apply" hidden>Usa testo e dati riconosciuti</button>
         </div>
+        <p class="seg-intro"><strong>2. Verifica i dati e il contatto</strong></p>
         <p id="seg-dati-riepilogo" class="seg-intro" role="status" hidden></p>
         <button type="button" class="seg-link" id="seg-dati-toggle" aria-expanded="false">Non ho una locandina · inserisci i dati</button>
         <select id="seg-tipo" hidden aria-hidden="true" tabindex="-1">
@@ -1555,6 +1552,7 @@ html.csf-side-open{overflow:hidden}
         </div>
         <details class="m-field" id="seg-altri-dati">
           <summary>Altri dettagli (facoltativi)</summary>
+          <div class="m-field"><label for="seg-fonte" id="seg-fonte-label">Link all’annuncio (facoltativo)</label><input type="url" id="seg-fonte" maxlength="1800" placeholder="https://www.instagram.com/..." /></div>
           <div class="m-field">
             <label for="seg-categoria">Categoria</label>
             <select id="seg-categoria">
@@ -1584,9 +1582,8 @@ html.csf-side-open{overflow:hidden}
         </details>
         <label class="seg-dichiarazione"><input type="checkbox" id="seg-autorizzato" required /> <span id="seg-autorizzato-testo">Dichiaro di essere il gestore o un organizzatore autorizzato.</span></label>
         <p id="seg-invio-esito" class="report-result" role="status" aria-live="polite" hidden></p>
-        <button type="submit" class="btn btn-map seg-full" id="btn-invia-segnalazione">Invia evento</button>
-        <button type="button" class="btn btn-wa seg-full" id="btn-segnala-wa-diretto" style="margin-top:8px;">Invia locandina via WhatsApp</button>
-        <p class="seg-intro" style="margin-top:5px;">Puoi inviare direttamente la foto allegandola nella conversazione WhatsApp, senza compilare tutto il modulo.</p>
+        <button type="submit" class="btn btn-map seg-full" id="btn-invia-segnalazione">3. Invia evento</button>
+        <p class="seg-intro" style="margin-top:5px;">La richiesta arriva direttamente nell’app per la verifica e la pubblicazione. Non occorre inviarla anche sui social.</p>
       </form>
     </div>
   </div>
@@ -1668,27 +1665,6 @@ html.csf-side-open{overflow:hidden}
       const link=linkCondivisioneTracciato(url,"link_copiato");
       try{await navigator.clipboard.writeText(link);mostraToast("Link copiato");}
       catch(_){window.prompt("Copia il link da condividere",link);}
-    }
-
-    function apriSegnalazioneWhatsApp() {
-      if(!document.getElementById("seg-autorizzato")?.checked){reportMessage(segEsito,"Manca la dichiarazione di autorizzazione. Spunta la casella prima di inviare via WhatsApp.",true);return;}
-      const campo=id=>document.getElementById(id)?.value.trim()||"";
-      const testoSegnalazione=encodeURIComponent([
-        modalitaSocial ? "Ciao, vorrei segnalare questo annuncio pubblico a Che Si Fa Cerignola:" : "Ciao, sono un gestore o organizzatore autorizzato e vorrei pubblicare il mio evento su Che Si Fa Cerignola:",
-        "- Tipo: "+campo("seg-tipo"),
-        "- Titolo: "+campo("seg-titolo"),
-        "- Data e ora: "+[campo("seg-data"),campo("seg-ora")].filter(Boolean).join(" · "),
-        "- Comune: "+campo("seg-citta"),
-        "- Luogo: "+campo("seg-luogo"),
-        "- Costo: "+campo("seg-costo"),
-        "- Descrizione: "+campo("seg-descrizione"),
-        "- Contatto locale: "+campo("seg-contatto"),
-        "- Fonte: "+campo("seg-fonte"),
-        "- Link locandina: "+campo("seg-locandina")
-      ].join("\n"));
-      const url="https://wa.me/393474181072?text="+testoSegnalazione;
-      // Richiedi una finestra esterna anche in Android; il contenitore decide come gestirla.
-      const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";document.body.appendChild(link);link.click();link.remove();
     }
 
     const installBox = document.getElementById("install-box");
@@ -3328,7 +3304,7 @@ html.csf-side-open{overflow:hidden}
       segContatto.required=!social;
       document.getElementById("seg-contatto-wrap").hidden=social;
       document.getElementById("seg-locandina-wrap").hidden=social;
-      document.getElementById("seg-social-testo").hidden=false;
+      document.getElementById("seg-social-testo").hidden=!social;
       document.getElementById("seg-fonte-label").textContent=social?"Link pubblico all’annuncio *":"Link all’annuncio (facoltativo)";
       document.getElementById("seg-autorizzato-testo").textContent=social
         ?"Confermo che il link rimanda a un annuncio pubblico e che posso condividere l’eventuale locandina."
@@ -3336,7 +3312,7 @@ html.csf-side-open{overflow:hidden}
       document.getElementById("seg-autorizzato").checked=false;
       document.getElementById("seg-istruzioni").textContent=social
         ?"Incolla il link all’annuncio. Puoi ricavare i dati dal testo o dalla locandina. La segnalazione sarà verificata prima della pubblicazione."
-        :"Carica la locandina, conferma i dati riconosciuti e inserisci il contatto ufficiale. Ti chiediamo solo ciò che manca.";
+        :"Pubblica direttamente dall’app in tre passaggi. Ti chiediamo solo i dati mancanti.";
       segShowFields(posterProfessionale?"missing":"closed");
       modalSegnala.querySelector(".modal-box").scrollTop=0;
       document.getElementById("seg-indietro").focus({preventScroll:true});
@@ -3398,7 +3374,6 @@ html.csf-side-open{overflow:hidden}
       if (e.target === modalSegnala) modalSegnala.classList.remove("open");
     });
 
-    document.getElementById("btn-segnala-wa-diretto").addEventListener("click", apriSegnalazioneWhatsApp);
 
     document.getElementById("form-segnalazione-pubblica").addEventListener("submit", async e => {
       e.preventDefault();
@@ -3420,7 +3395,7 @@ html.csf-side-open{overflow:hidden}
       if(ocrInCorso){reportMessage(segEsito,"La lettura della locandina è ancora in corso. Attendi che termini, verifica i dati e riprova.",true);return;}
       if(navigator.onLine===false){reportMessage(segEsito,CsfQuick.sendError(null,false),true);return;}
       if (!dbGlobal) {
-        reportMessage(segEsito,"Il servizio di invio non si è caricato. Controlla Internet e riprova oppure usa il pulsante WhatsApp.",true);
+        reportMessage(segEsito,"Il servizio di invio non si è caricato. Controlla Internet e riprova dall’app: i dati restano nel modulo.",true);
         return;
       }
 
@@ -3459,7 +3434,7 @@ html.csf-side-open{overflow:hidden}
 
       if(modalitaSocial&&tuttiEventiAttivi.some(ev=>sonoEventiDuplicatiClient(ev,segnalazione))){
         reportMessage(segEsito,"Questo evento è già nell’agenda. Non occorre inviarlo di nuovo; usa WhatsApp se devi comunicare una modifica.",true);
-        btn.disabled=false;btn.textContent="Invia evento";
+        btn.disabled=false;btn.textContent="3. Invia evento";
         return;
       }
       reportMessage(segEsito,"Invio in corso…");
@@ -3478,7 +3453,7 @@ html.csf-side-open{overflow:hidden}
       } finally {
         clearTimeout(timer);
         btn.disabled = false;
-        btn.textContent = "Invia evento";
+        btn.textContent = "3. Invia evento";
       }
     });
 
@@ -3883,6 +3858,18 @@ html.csf-side-open{overflow:hidden}
       document.getElementById("btn-segnala-evento").click();
     }
 
+    // Il link per gestori apre il modulo, senza conferire autorizzazioni.
+    if(urlParams.get("pubblica")==="gestore" && urlParams.get("segnalaSocial")!=="1"){
+      const handle=(urlParams.get("locale")||"").toLowerCase();
+      const venue=LOCALI_CERIGNOLA_DEFAULT.find(v=>handle&&String(v.igUser||"").toLowerCase()===handle);
+      if(venue){
+        document.getElementById("seg-luogo").value=[venue.nome,String(venue.mappa||"").replace(new RegExp(",\\s*"+venue.citta+"$","i"),"")].filter(Boolean).join(", ").slice(0,200);
+        segCitta.value=venue.citta||"";
+        segContatto.value="@"+venue.igUser;
+      }
+      document.getElementById("btn-segnala-evento").click();
+      apriModuloSegnalazione(false);
+    }
     importaBozzaSocial();
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
