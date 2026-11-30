@@ -163,7 +163,6 @@
     "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=9&eventid=199337"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -175,7 +174,8 @@
     "indirizzoMappa": "Via Bruno, 10, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Dr. Why. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it"
+    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it",
+    "raccoltaAutomatica": true
   },
   {
     "raccoltaAutomatica": true,
@@ -206,6 +206,21 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
     "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=13&eventid=199440"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338813_20261130_165909.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Trani",
+    "categoria": "Locali & Serate",
+    "titolo": "Trani | La JAM Session del Santo Graal!",
+    "dataTesto": "Gio 03 Dic 2026",
+    "dataInizio": "2026-12-03",
+    "dataFine": "2026-12-03",
+    "luogo": "Santo Graal",
+    "indirizzoMappa": "Santo Graal, via San Giorgio, Trani",
+    "costo": "Ingresso libero",
+    "descrizione": "Siamo a Dicembre, è tempo di JAM! Ci vediamo al Santo Graal Trani per 3 giovedì consecutivi prima delle feste! Sul palco a disposizione chitarra, basso, batteria e tastiere. Resident Band: RAINBOW BRIDGE...",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338813.html"
   },
   {
     "tipoContenuto": "evento",

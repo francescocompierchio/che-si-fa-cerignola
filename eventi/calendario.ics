@@ -692,6 +692,23 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:trani-2026-12-03-trani-la-jam-session-del-santo-graal@chesifacerignola
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:Trani | La JAM Session del Santo Graal! – Trani
+LOCATION:Santo Graal\, via San Giorgio\, Trani
+DESCRIPTION:Gio 03 Dic 2026\nSiamo a Dicembre\, è tempo di JAM! Ci vediamo
+  al Santo Graal Trani per 3 giovedì consecutivi prima delle feste! Sul pa
+ lco a disposizione chitarra\, basso\, batteria e tastiere. Resident Band: 
+ RAINBOW BRIDGE...\nAccesso: Ingresso libero\nVerifica variazioni\, orari e
+  fonte nella scheda.\nhttps://francescocompierchio.github.io/che-si-fa-cer
+ ignola/eventi/trani-2026-12-03-trani-la-jam-session-del-santo-graal.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/trani
+ -2026-12-03-trani-la-jam-session-del-santo-graal.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:bisceglie-2026-12-04-bisceglie-andra-da-casene-mbrougghie-e-guaie-nan-t
  e-nneisse-proprie-maie@chesifacerignola
 DTSTAMP:20261130T000000Z
