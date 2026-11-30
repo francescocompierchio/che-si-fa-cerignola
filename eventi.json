@@ -15,50 +15,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/336684.html"
   },
   {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/338660_20261128_165516.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Foggia",
-    "categoria": "Attività diurne",
-    "titolo": "Foggia | I colori della guerra Roman De Scisciolo e Laura Longo",
-    "dataTesto": "Lun 30 Nov 2026",
-    "dataInizio": "2026-11-30",
-    "dataFine": "2026-11-30",
-    "luogo": "Cinema Citta' Del Cinema",
-    "indirizzoMappa": "Cinema Citta' Del Cinema, Via Miranda, Foggia",
-    "costo": "A pagamento",
-    "descrizione": "I colori della guerra, il cortometraggio audiovisivo ideato, scritto e prodotto da Roman De Scisciolo, con sceneggiatura e regia di Laura Longo e dello stesso De Scisciolo, sarà presentato lunedì 30 novembre 2026 a Foggi",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338660.html"
-  },
-  {
-    "tipoContenuto": "evento",
-    "citta": "Bisceglie",
-    "categoria": "Attività diurne",
-    "titolo": "L’illustratore Marco Petrella è l’ultimo ospite di novembre alle Vecchie Segherie Mas",
-    "dataTesto": "Lun 30 Nov 2026 · Ore 19:00",
-    "dataInizio": "2026-11-30",
-    "dataFine": "2026-11-30",
-    "luogo": "Vecchie Segherie Mastrototaro",
-    "indirizzoMappa": "Vecchie Segherie Mastrototaro Appuntamento, Bisceglie",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Appuntamento il 30 novembre, alle 19:00, per la presentazione di “Si muove la città”",
-    "fonteUrl": "https://www.bisceglieviva.it/notizie/l-illustratore-marco-petrella-e-l-ultimo-ospite-di-novembre-alle-vecchie-segherie-mastrototaro/"
-  },
-  {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/335502_20261103_164919.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Manfredonia",
-    "categoria": "Teatro & Spettacoli",
-    "titolo": "Manfredonia | L’universo è un materasso",
-    "dataTesto": "Lun 30 Nov 2026",
-    "dataInizio": "2026-11-30",
-    "dataFine": "2026-11-30",
-    "luogo": "Teatro Comunale Lucio Dalla",
-    "indirizzoMappa": "Teatro Comunale Lucio Dalla, Via della Crocie, Manfredonia",
-    "costo": "Ingresso gratuito",
-    "descrizione": "L’universo è un materasso, diretto e interpretato da Flavio Albanese per la Compagnia Teatro del Sole, appartiene alla sezione “Le mattine del teatro”. Lo spettacolo propone alle scuole un’occasione di avvicinamento alla",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335511.html"
-  },
-  {
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Attività diurne",
@@ -368,6 +324,21 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Sabato 5 dicembre Gelsomino Home a Manfredonia accoglie Babbo Natale per l'ultimo appuntamento del calendario Casa Natale 2026. A partire dalle ore 17:00, i bambini e le loro famiglie potranno partecipare a un pomeriggio",
     "fonteUrl": "https://buzzeventmap.com/event/faa3c00a-08cb-4e8e-a753-0f48fa8dd6c2"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338867_20261130_200015.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Musica & Concerti",
+    "titolo": "Barletta | Jazz Around the World",
+    "dataTesto": "Sab 05 Dic 2026",
+    "dataInizio": "2026-12-05",
+    "dataFine": "2026-12-05",
+    "luogo": "Astare",
+    "indirizzoMappa": "Astare, Via Geremia di scanno 32, Barletta",
+    "costo": "Ingresso gratuito",
+    "descrizione": "Sabato 5 dicembre h.21.00 JAZZ A ROUND THE WORLD - CRISTINA LACIRIGNOLA voce, ANDREA GARGIULO pianoforte, MINO LACIRIGNOLA tromba e filicorno. Un viaggio musicale emozionante....",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338867.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/326868_20260808_103717.jpg",
@@ -1140,6 +1111,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332943.html"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/331494_20260925_172652.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Musica & Concerti",
+    "titolo": "Barletta | Concerto sinfonico di Capodanno – Emilia Di Pasquale",
+    "dataTesto": "Mar 29 Dic 2026",
+    "dataInizio": "2026-12-29",
+    "dataFine": "2026-12-29",
+    "luogo": "Teatro Curci",
+    "indirizzoMappa": "Teatro Curci, Corso Vittorio Emanuele II, 72, Barletta",
+    "costo": "A pagamento",
+    "descrizione": "Concerto sinfonico di Capodanno inaugura la 43ª Stagione Musicale del Teatro Curci con l’Orchestra Sinfonica Suoni del Sud, diretta per la prima volta nella storia del teatro da Emilia Di Pasquale. L’appuntamento propone",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331494.html"
+  },
+  {
     "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Cerignola",
@@ -1303,6 +1289,7 @@
     "fonteUrl": "https://buzzeventmap.com/event/49ffc402-bfc8-47c7-ba01-0e2bd9a7c43d"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/332978_20261009_161009.jpg",
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Famiglie & Bambini",
@@ -1312,7 +1299,7 @@
     "dataFine": "2027-01-05",
     "luogo": "Teatro Umberto Giordano",
     "indirizzoMappa": "Teatro Umberto Giordano, Piazza Cesare Battisti, Foggia",
-    "costo": "Non specificato nella fonte",
+    "costo": "A pagamento",
     "descrizione": "Valerio Lundini & I Vazzanikki trasformano il Teatro Umberto Giordano in una Tombolata musicale, appuntamento fuori abbonamento pensato per il periodo dell’Epifania. Lo spettacolo combina concerto, gioco collettivo e com",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332990.html"
   },
@@ -1449,6 +1436,21 @@
     "costo": "A pagamento",
     "descrizione": "Massimo Venturiello, con la partecipazione di Maurizio Micheli e Antonella Piccolo, interpreta La Mandragola di Niccolò Machiavelli. In scena anche Guglielmo Poggi, Marco Imparato, Martina Fatighenti, Enrico Spelta e Mat",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331611.html"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Musica & Concerti",
+    "titolo": "Barletta | Questione di Feeling",
+    "dataTesto": "Dom 28 Feb 2027",
+    "dataInizio": "2027-02-28",
+    "dataFine": "2027-02-28",
+    "luogo": "Teatro Curci",
+    "indirizzoMappa": "Teatro Curci, Corso Vittorio Emanuele II, 72, Barletta",
+    "costo": "A pagamento",
+    "descrizione": "Questione di Feeling è l’omaggio a Riccardo Cocciante. Il concerto vede la partecipazione dell’Orchestra Ritmico-Sinfonica Suoni del Sud, diretta da Agostino Ruscillo, con arrangiamenti di Mario Longo. Il programma riper",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331499.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/331606_20260928_110948.jpg",

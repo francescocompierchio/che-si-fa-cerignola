@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:cerignola-2026-12-05-dinner-show-hermes-club@chesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
 SUMMARY:Dinner Show – Hermes Club – Cerignola
@@ -27,7 +27,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-02-serata-quiz-il-cervellone-gold-fashion@chesifaceri
  gnola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261202
 DTEND;VALUE=DATE:20261203
 SUMMARY:Serata quiz Il Cervellone – GOLD FASHION – Cerignola
@@ -42,29 +42,9 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:bisceglie-2026-11-30-l-illustratore-marco-petrella-e-l-ultimo-ospite-di
- -novembre-alle-vecchie-segherie-mas@chesifacerignola
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20261130
-DTEND;VALUE=DATE:20261201
-SUMMARY:L’illustratore Marco Petrella è l’ultimo ospite di novembre al
- le Vecchie Segherie Mas – Bisceglie
-LOCATION:Vecchie Segherie Mastrototaro Appuntamento\, Bisceglie
-DESCRIPTION:Lun 30 Nov 2026 · Ore 19:00\nAppuntamento il 30 novembre\, all
- e 19:00\, per la presentazione di “Si muove la città”\nAccesso: Non s
- pecificato nella fonte\nVerifica variazioni\, orari e fonte nella scheda.\
- nhttps://francescocompierchio.github.io/che-si-fa-cerignola/eventi/biscegl
- ie-2026-11-30-l-illustratore-marco-petrella-e-l-ultimo-ospite-di-novembre-
- alle-vecchie-segherie-mas.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/bisce
- glie-2026-11-30-l-illustratore-marco-petrella-e-l-ultimo-ospite-di-novembr
- e-alle-vecchie-segherie-mas.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:trinitapoli-2026-12-01-inaugurazione-dr-why-la-taverna-del-cappio@chesi
  facerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:Inaugurazione Dr. Why – La Taverna del Cappio – Trinitapoli
@@ -81,7 +61,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-01-foggia-mario-tozzi-presenta-i-disastri-non-esistono@c
  hesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:Foggia | Mario Tozzi presenta “I disastri non esistono” – Fog
@@ -101,7 +81,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-01-foggia-terre-alte-sulle-tracce-dei-ghiacciai-missione
  -in-karakorum@chesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:Foggia | Terre Alte – Sulle tracce dei ghiacciai – Missione in 
@@ -122,7 +102,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-01-serata-quiz-il-cervellone-spritzzeria@chesifacer
  ignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:Serata quiz Il Cervellone – SPRITZZERIA – Manfredonia
@@ -138,7 +118,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-02-serata-quiz-dr-why-al-posto-giusto@chesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261202
 DTEND;VALUE=DATE:20261203
 SUMMARY:Serata quiz Dr. Why – Al Posto Giusto – Foggia
@@ -155,7 +135,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-03-panettone-lab-laboratorio-e-aperitivo@chesifacer
  ignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 SUMMARY:Panettone Lab – laboratorio e aperitivo – Manfredonia
@@ -173,7 +153,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2026-12-03-serata-quiz-il-cervellone-copa-pan-pub@chesifaceri
  gnola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 SUMMARY:Serata quiz Il Cervellone – COPA PAN PUB – Bisceglie
@@ -189,7 +169,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-03-serata-quiz-il-cervellone-papone-2-0@chesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 SUMMARY:Serata quiz Il Cervellone – PAPONE 2.0 – Foggia
@@ -205,7 +185,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:trani-2026-12-03-trani-la-jam-session-del-santo-graal@chesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 SUMMARY:Trani | La JAM Session del Santo Graal! – Trani
@@ -223,7 +203,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2026-12-04-bisceglie-juke-box-live-con-adriano@chesifacerigno
  la
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:Bisceglie | JUKE BOX live con Adriano – Bisceglie
@@ -243,7 +223,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-04-joe-sannino-pres-cornetada-proibida-venerdi-4-dicem
  bre-2026@chesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:JOE SANNINO pres. CORNETADA PROIBIDA - Venerdì 4 Dicembre 2026 –
@@ -264,7 +244,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-04-serata-quiz-il-cervellone-umami-pizza@chesifacerign
  ola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:Serata quiz Il Cervellone – UMAMI PIZZA – Barletta
@@ -281,7 +261,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:trani-2026-12-04-trani-gadjos-live-feel-the-music-festival@chesifacerig
  nola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:Trani | Gadjos live Feel the Music Festival – Trani
@@ -299,7 +279,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2026-12-05-mirito-presents-solto@chesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
 SUMMARY:Mirito presents: Solto – Bisceglie
@@ -316,7 +296,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-05-classic-saturday-sabato-5-dicembre-2026@chesifaceri
  gnola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
 SUMMARY:Classic Saturday - Sabato 5 Dicembre 2026 – Barletta
@@ -334,7 +314,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2026-12-05-hub-culture-ep-07@chesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
 SUMMARY:HUB.culture ep. 07 – Bisceglie
@@ -351,7 +331,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-05-luma-club-presents-una-noche-de-perreo@chesifacerig
  nola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
 SUMMARY:Luma Club presents UNA NOCHE DE PERREO – Barletta
@@ -367,7 +347,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:trani-2026-12-05-trani-dal-melodramma-alla-canzone-moderna-concerto-del
  -duo-di-marco-tiburzi@chesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
 SUMMARY:Trani | Dal melodramma alla canzone moderna - Concerto del Duo Di M
@@ -387,7 +367,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-06-manfredonia-cenerentola-301@chesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 SUMMARY:Manfredonia | Cenerentola 301 – Manfredonia
@@ -403,7 +383,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-07-a-fanov-falo-dell-immacolata@chesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:A Fanov – Falò dell'Immacolata – Barletta
@@ -419,7 +399,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-07-locura-w-el-chapo-jr@chesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:LOCURA w/EL CHAPO JR – Barletta
@@ -434,7 +414,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2026-12-07-que-pasa-noche-sinfonica@chesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Que Pasa Noche Sinfonica – Bisceglie
@@ -450,7 +430,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:trani-2026-12-07-trani-15-happy-birthday-billie-hard@chesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Trani | 15 Happy Birthday Billie Hard – Trani
@@ -469,7 +449,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-09-macy-gray-live-al-teatro-giordano-l-icona-mondiale-de
  l-soul-e-dell-r-b-in-concerto-a@chesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Macy Gray live al Teatro Giordano: l'icona mondiale del soul e dell
@@ -490,7 +470,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-11-habibi-with-octave-one-live@chesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Habibi with OCTAVE ONE live – Barletta
@@ -507,7 +487,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-18-habibi-with-benja@chesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Habibi with BENJA – Barletta
@@ -525,7 +505,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-19-christmas-party-2026-caribe-dance-academy-univer
  so-manfredonia@chesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Christmas Party 2026 – Caribe Dance Academy & Universo Manfredoni
@@ -547,7 +527,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-19-marechia-xmas-night-2026-dj-set-con-ambro-e-cyro
  x@chesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Marechià Xmas Night 2026 – DJ set con Ambro e Cyrox – Manfredo
@@ -569,7 +549,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-19-riccardo-cocciante-live-al-teatro-umberto-giordano@ch
  esifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Riccardo Cocciante live al Teatro Umberto Giordano – Foggia
@@ -588,7 +568,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:andria-2026-12-24-vigilia-in-musica-deeza-dj-set@chesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Vigilia in musica – Deeza DJ set – Andria
@@ -604,7 +584,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-25-deeza-dj-set@chesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Deeza DJ Set – Barletta
@@ -621,7 +601,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-25-giordano-in-jazz-vincent-tharpe-kenosis@chesifacerign
  ola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Giordano in Jazz – Vincent Tharpe & Kenosis – Foggia
@@ -638,7 +618,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:san-ferdinando-di-puglia-2026-12-31-capodanno-in-piazza@chesifacerignol
  a
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Capodanno in Piazza – San Ferdinando di Puglia
@@ -656,7 +636,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-31-capodanno-in-piazza-cavour-musica-e-dj-set@chesifacer
  ignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Capodanno in piazza Cavour – musica e DJ set – Foggia
@@ -673,7 +653,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-31-gran-cenone-di-capodanno-con-delitto-da-italo-1966@ch
  esifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Gran Cenone di Capodanno con Delitto – DA ITALO 1966 – Foggia
@@ -690,7 +670,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-31-gran-cenone-di-capodanno-con-delitto-tettuccio@ches
  ifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Gran Cenone di Capodanno con Delitto – TETTUCCIO – Barletta
@@ -707,7 +687,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-31-gran-gala-di-san-silvestro-regiohotel-manfredi@c
  hesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Gran Galà di San Silvestro – Regiohotel Manfredi – Manfredonia
@@ -724,7 +704,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-31-luma-new-year-s-eve@chesifacerignola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:LUMA - NEW YEAR'S EVE – Barletta
@@ -740,7 +720,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2027-01-15-manfredonia-lisistrata-lella-costa@chesifacerign
  ola
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Manfredonia | Lisistrata – Lella Costa – Manfredonia
