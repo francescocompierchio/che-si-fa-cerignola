@@ -1496,12 +1496,6 @@ html.csf-side-open{overflow:hidden}
       <form id="form-segnalazione-pubblica" novalidate hidden>
         <button type="button" class="seg-link" id="seg-indietro">‹ Cambia modalità</button>
         <p class="seg-intro" id="seg-istruzioni">Compila i dati essenziali. Verificheremo il tuo evento prima di pubblicarlo.</p>
-        <details class="m-field" id="seg-social-testo" hidden>
-          <summary>Compila dal testo del post</summary>
-          <textarea id="seg-social-incolla" maxlength="10000" aria-label="Testo del post" placeholder="Incolla la descrizione dell’annuncio"></textarea>
-          <button type="button" class="btn btn-soft" id="seg-social-applica">Usa i dati del testo</button>
-        </details>
-        <p id="seg-social-stato" role="status" aria-live="polite" hidden></p>
         <div class="m-field" id="seg-poster-tools">
           <label class="btn btn-map seg-full" for="seg-poster-file">1. Carica la locandina</label>
           <p class="seg-intro">Scegli la locandina dalla galleria (fino a 32 MB). L’app legge e compila i dati automaticamente. Non serve inviarla su Instagram o WhatsApp.</p>
@@ -1550,6 +1544,12 @@ html.csf-side-open{overflow:hidden}
           <input type="text" id="seg-contatto" required maxlength="150" placeholder="@profilo o numero" />
           <small class="seg-intro">Solo per verificare la richiesta; non viene mostrato nella scheda evento.</small>
         </div>
+        <details class="m-field" id="seg-social-testo" hidden>
+          <summary>Importa dati dal testo (facoltativo)</summary>
+          <textarea id="seg-social-incolla" maxlength="10000" aria-label="Testo del post" placeholder="Incolla la descrizione dell’annuncio"></textarea>
+          <button type="button" class="btn btn-soft" id="seg-social-applica">Usa i dati del testo</button>
+        </details>
+        <p id="seg-social-stato" role="status" aria-live="polite" hidden></p>
         <details class="m-field" id="seg-altri-dati">
           <summary>Altri dettagli (facoltativi)</summary>
           <div class="m-field"><label for="seg-fonte" id="seg-fonte-label">Link all’annuncio (facoltativo)</label><input type="url" id="seg-fonte" maxlength="1800" placeholder="https://www.instagram.com/..." /></div>
@@ -3304,7 +3304,7 @@ html.csf-side-open{overflow:hidden}
       segContatto.required=!social;
       document.getElementById("seg-contatto-wrap").hidden=social;
       document.getElementById("seg-locandina-wrap").hidden=social;
-      document.getElementById("seg-social-testo").hidden=!social;
+      document.getElementById("seg-social-testo").hidden=false;
       document.getElementById("seg-fonte-label").textContent=social?"Link pubblico all’annuncio *":"Link all’annuncio (facoltativo)";
       document.getElementById("seg-autorizzato-testo").textContent=social
         ?"Confermo che il link rimanda a un annuncio pubblico e che posso condividere l’eventuale locandina."
