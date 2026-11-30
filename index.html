@@ -3414,6 +3414,7 @@ html.csf-side-open{overflow:hidden}
         ? (oraScelta || "Sempre visitabile")
         : (oraScelta ? `${dataScelta} · ${oraScelta}` : dataScelta);
 
+      const campo=id=>document.getElementById(id).value.trim();
       const segnalazione = {
         tipoSegnalazione: tipoScelto,
         titolo: document.getElementById("seg-titolo").value.trim(),
@@ -3424,7 +3425,7 @@ html.csf-side-open{overflow:hidden}
         dataTesto: dataTestoFinale,
         luogo: luogoVal,
         indirizzoMappa: `${luogoVal}, ${cittaVal}`,
-        descrizione: document.getElementById("seg-descrizione").value.trim() || document.getElementById("seg-titolo").value.trim()+" presso "+luogoVal+".",
+        descrizione: campo("seg-descrizione") || campo("seg-titolo")+" presso "+luogoVal+".",
         costo: document.getElementById("seg-costo").value.trim(),
         contatto: modalitaSocial ? "Segnalazione da fonte pubblica" : segContatto.value.trim(),
         fonteUrl: fonteVal,
