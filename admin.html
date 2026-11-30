@@ -452,8 +452,6 @@
       <div id="tab-segnalazioni" class="panel active">
         <div class="card">
           <h2>Segnalazioni ricevute (Serate, Attività, Luoghi)</h2>
-          <button type="button" class="btn btn-soft btn-sm" id="admin-avvisi">Attiva avvisi sul dispositivo</button>
-          <p id="admin-avvisi-stato" role="status" aria-live="polite" class="item-meta">Gli avvisi funzionano mentre questo pannello resta aperto e connesso, anche in un’altra scheda. Non sono notifiche push a pannello chiuso.</p>
           <details class="field" id="admin-push-config">
             <summary>Notifiche anche a pannello chiuso (configurazione iniziale)</summary>
             <p class="item-meta">Registra esclusivamente il tuo dispositivo. Il codice non viene inviato al database pubblico: va configurato come secret del repository.</p>
@@ -766,48 +764,14 @@
       }
     });
 
-    const avvisiButton=document.getElementById("admin-avvisi");
-    const avvisiStato=document.getElementById("admin-avvisi-stato");
     const avvisiSupportati=()=>typeof Notification!=="undefined"&&"serviceWorker" in navigator;
-    let avvisiAttivi=false, segnalazioniViste=null, avvisiRegistration=null;
-    const avvisiKey="csf_admin_avvisi_v1";
-    function preferenzaAvvisi(valore){try{if(valore!==undefined)localStorage.setItem(avvisiKey,valore?"1":"0");return localStorage.getItem(avvisiKey)==="1";}catch(_){return false;}}
-    function aggiornaAvvisi(){
-      avvisiAttivi=avvisiSupportati()&&Notification.permission==="granted"&&preferenzaAvvisi();
-      avvisiButton.textContent=avvisiAttivi?"Disattiva avvisi sul dispositivo":"Attiva avvisi sul dispositivo";
-      avvisiStato.textContent=avvisiAttivi?"Avvisi attivi mentre il pannello resta aperto e connesso. A pannello chiuso non vengono ricevuti.":"Gli avvisi richiedono il pannello aperto e connesso. Non sono notifiche push a pannello chiuso.";
-    }
-    aggiornaAvvisi();
-    avvisiButton.addEventListener("click",async()=>{
-      if(!auth.currentUser)return;
-      if(avvisiAttivi){preferenzaAvvisi(false);aggiornaAvvisi();return;}
-      if(!avvisiSupportati()){avvisiStato.textContent="Notifiche non supportate in questo browser. Usa il contatore Da approvare.";return;}
-      try{
-        const permission=await Notification.requestPermission();
-        if(permission!=="granted"){avvisiStato.textContent="Permesso non concesso. Consenti le notifiche nelle impostazioni del browser.";return;}
-        avvisiRegistration=await navigator.serviceWorker.register("sw.js",{updateViaCache:"none"});
-        if(!auth.currentUser)return;
-        preferenzaAvvisi(true);aggiornaAvvisi();
-      }catch(_){avvisiStato.textContent="Attivazione non riuscita. Riprova dal browser.";}
-    });
+    let segnalazioniViste=null;
     function avvisaNuoveSegnalazioni(records){
       if(!auth.currentUser)return;
       const ids=Object.keys(records);
-      if(segnalazioniViste===null){segnalazioniViste=new Set(ids);return;}
-      const nuove=ids.filter(id=>!segnalazioniViste.has(id));
-      for(const id of ids)segnalazioniViste.add(id);
-      if(!nuove.length)return;
-      const messaggio=nuove.length===1?"Nuovo evento da approvare":nuove.length+" nuovi eventi da approvare";
-      showToast(messaggio);
-      aggiornaAvvisi();
-      if(!avvisiAttivi)return;
-      (async()=>{
-        try{
-          const registration=avvisiRegistration?.active?avvisiRegistration:await navigator.serviceWorker.getRegistration(location.href);
-          if(!registration?.active||!auth.currentUser||!avvisiAttivi)return;
-          await registration.showNotification("Che Si Fa Cerignola",{body:messaggio+". Apri il pannello admin.",tag:"csf-admin-segnalazioni",data:{url:new URL("admin.html",location.href).href},icon:"csf-icon-v2.svg"});
-        }catch(_){/* Il contatore e il toast restano disponibili. */}
-      })();
+      const nuove=segnalazioniViste===null?[]:ids.filter(id=>!segnalazioniViste.has(id));
+      segnalazioniViste=new Set(ids);
+      if(nuove.length)showToast(nuove.length===1?"Nuovo evento da approvare":nuove.length+" nuovi eventi da approvare");
     }
 
     // Il destinatario push viene selezionato esclusivamente dal secret del mittente.
@@ -845,7 +809,6 @@
         if(!token)throw Error("token");
         pushMessaging=messaging;pushToken=token;pushCopy.hidden=false;
         pushStatus.textContent="Dispositivo registrato. Copia il codice e configura il secret ADMIN_PUSH_TOKEN. Nessun invio finché il mittente non è attivo.";
-        preferenzaAvvisi(false);aggiornaAvvisi();
       }catch(_){pushStatus.textContent="Registrazione non riuscita. Controlla permessi, chiave pubblica e connessione.";}
       finally{pushRegister.disabled=false;}
     });

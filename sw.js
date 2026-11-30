@@ -122,13 +122,6 @@ self.addEventListener("notificationclick", event => {
     : new URL("index.html", self.registration.scope).href;
   event.waitUntil((async () => {
     const finestre = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-    const adminUrl = new URL("admin.html", self.registration.scope).href;
-    if (event.notification.tag === "csf-admin-segnalazioni") {
-      const admin = finestre.find(f => f.url.split(/[?#]/)[0] === adminUrl);
-      if (admin && "focus" in admin) await admin.focus();
-      else if (self.clients.openWindow) await self.clients.openWindow(adminUrl);
-      return;
-    }
     for (const finestra of finestre) {
       if (finestra.url.startsWith(self.registration.scope) && "focus" in finestra) {
         await finestra.focus();
