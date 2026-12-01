@@ -15,95 +15,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/336684.html"
   },
   {
-    "tipoContenuto": "evento",
-    "citta": "Cerignola",
-    "categoria": "Attività diurne",
-    "titolo": "Natale in Piazza",
-    "dataTesto": "Mar 01 Dic 2026",
-    "dataInizio": "2026-12-01",
-    "dataFine": "2026-12-01",
-    "luogo": "Piazza Matteotti",
-    "indirizzoMappa": "Piazza Matteotti, Piazza Matteo, 71042, Cerignola, FG",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Natale in Piazza è l'appuntamento natalizio di Cerignola, nel cuore della Capitanata, in provincia di Foggia. Nella cornice di Piazza Matteo...",
-    "fonteUrl": "https://buzzeventmap.com/event/feba97b7-ede0-47ae-92ac-dfa00ccd3319"
-  },
-  {
-    "raccoltaAutomatica": true,
-    "tipoContenuto": "evento",
-    "citta": "Trinitapoli",
-    "categoria": "Locali & Serate",
-    "titolo": "Inaugurazione Dr. Why – La Taverna del Cappio",
-    "dataTesto": "Mar 01 Dic 2026",
-    "dataInizio": "2026-12-01",
-    "dataFine": "2026-12-01",
-    "luogo": "La Taverna del Cappio",
-    "indirizzoMappa": "Via Roma 76, Trinitapoli, Italy, 76015, Trinitapoli",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Quiz dal vivo Dr. Why. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6aff274d7796b311c8fa7523?lang=it"
-  },
-  {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/330201_20260915_083447.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Foggia",
-    "categoria": "Musica & Concerti",
-    "titolo": "Foggia | Forever Amadeus – Orchestra Sinfonica 131 della Basilicata",
-    "dataTesto": "Mar 01 Dic 2026",
-    "dataInizio": "2026-12-01",
-    "dataFine": "2026-12-01",
-    "luogo": "Teatro Umberto Giordano",
-    "indirizzoMappa": "Teatro Umberto Giordano, Piazza Cesare Battisti, Foggia",
-    "costo": "A pagamento",
-    "descrizione": "“Forever Amadeus” porterà a Foggia il respiro sinfonico dell’Orchestra Sinfonica 131 della Basilicata. Il concerto vedrà Teofilo Milenkovich nel ruolo di violino solista e Vittorio Parisi sul podio. L’appuntamento è dedi",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/330208.html"
-  },
-  {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338662_20261128_165757.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Foggia",
-    "categoria": "Attività diurne",
-    "titolo": "Foggia | Mario Tozzi presenta “I disastri non esistono”",
-    "dataTesto": "Mar 01 Dic 2026",
-    "dataInizio": "2026-12-01",
-    "dataFine": "2026-12-01",
-    "luogo": "Libreria Ubik",
-    "indirizzoMappa": "Libreria Ubik, Piazza Umberto Giordano, 76, Foggia",
-    "costo": "Ingresso libero",
-    "descrizione": "Martedì 1° dicembre 2026, alle ore 18.30, negli spazi della Ubik di Foggia, Mario Tozzi presenta il suo nuovo libro I disastri non esistono (Mondadori, 2026). Geologo, primo ricercatore del Consiglio Nazionale delle rice",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338662.html"
-  },
-  {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338664_20261128_170753.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Foggia",
-    "categoria": "Attività diurne",
-    "titolo": "Foggia | Terre Alte – Sulle tracce dei ghiacciai – Missione in Karakorum",
-    "dataTesto": "Mar 01 Dic 2026 · Ore 19:30",
-    "dataInizio": "2026-12-01",
-    "dataFine": "2026-12-01",
-    "luogo": "Istituto Da Vinci Foggia",
-    "indirizzoMappa": "Istituto Da Vinci Foggia",
-    "costo": "Ingresso libero",
-    "descrizione": "Martedì 1 dicembre 2026, alle ore 19.30, presso l’istituto “Da Vinci” di Foggia, con ingresso da via Sbano, prosegue la terza edizione di “Terre Alte”, rassegna cinematografica dedicata alla montagna e all’ambiente. In p",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338664.html"
-  },
-  {
-    "raccoltaAutomatica": true,
-    "tipoContenuto": "evento",
-    "citta": "Manfredonia",
-    "categoria": "Locali & Serate",
-    "titolo": "Serata quiz Il Cervellone – SPRITZZERIA",
-    "dataTesto": "Mar 01 Dic 2026",
-    "dataInizio": "2026-12-01",
-    "dataFine": "2026-12-01",
-    "luogo": "SPRITZZERIA",
-    "indirizzoMappa": "SPRITZZERIA, Manfredonia",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=2&eventid=199268"
-  },
-  {
     "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Cerignola",
@@ -134,7 +45,6 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/kara-music-quiz-20-harry-potter-night-marilyn-manfredonia-2-dicembre-2026/"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -146,7 +56,8 @@
     "indirizzoMappa": "Via Bruno, 10, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Dr. Why. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it"
+    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it",
+    "raccoltaAutomatica": true
   },
   {
     "raccoltaAutomatica": true,
@@ -428,6 +339,21 @@
     "costo": "Consulta la fonte",
     "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
     "fonteUrl": "https://nightoutz.it/eventi/hub-culture-ep-07/"
+  },
+  {
+    "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/1ffcfb4a6d603ccfc0cb4421eca8bcea26293392-1600x900.png?w=1200&h=630&fit=crop&q=80",
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Sagre & Food",
+    "titolo": "Inaugurazione GauDrink – Degustazione gratuita di pinse",
+    "dataTesto": "Sab 05 Dic 2026 · Ore 19:30",
+    "dataInizio": "2026-12-05",
+    "dataFine": "2026-12-05",
+    "luogo": "GauDrink",
+    "indirizzoMappa": "GauDrink, Corso Manfredi 267, 71043 Manfredonia (FG), Manfredonia, FG",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Inaugurazione GauDrink – Degustazione gratuita di pinse presso GauDrink (Manfredonia). Verifica orari e modalità di accesso nella fonte dell'organizzatore.",
+    "fonteUrl": "https://buzzeventmap.com/event/a757ab47-382b-42d5-8140-24af3c74806b"
   },
   {
     "locandinaUrl": "https://images.xceed.me/events/banners/luma-club-presents-una-noche-de-perreo-barletta-xceed-square-77f2.png?w=1920&h=1080&ar=16:9&fm=auto",
@@ -822,6 +748,21 @@
     "costo": "Gratuito",
     "descrizione": "Terza edizione della sagra del dolce natalizio canosino, con degustazioni, musica e animazione. Date annunciate dalla Pro Loco; verificare orari e programma definitivo.",
     "fonteUrl": "https://www.canosaviva.it/notizie/l-11-12-e-13-dicembre-la-3-edizione-della-sagra-della-sfogliatella-a-canosa/"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/332980_20261009_161458.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "Foggia | Falstaff – L’arte di farla franca – Emilio Solfrizzi",
+    "dataTesto": "Dal 11 Dic al 12 Dic 2026",
+    "dataInizio": "2026-12-11",
+    "dataFine": "2026-12-12",
+    "luogo": "Teatro Umberto Giordano",
+    "indirizzoMappa": "Teatro Umberto Giordano, Piazza Cesare Battisti, Foggia",
+    "costo": "A pagamento",
+    "descrizione": "Emilio Solfrizzi e Giorgio Borghetti sono protagonisti di Falstaff – L’arte di farla franca, testo e regia di Davide Sacco, liberamente ispirato a Shakespeare e Molière. Le allegre comari di Windsor e Don Giovanni conflu",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332980.html"
   },
   {
     "locandinaUrl": "https://images.xceed.me/events/banners/habibi-with-octave-one-live-venerdi-11-dicembre-2026-barletta-xceed-square-b7aa.jpg?w=1920&h=1080&ar=16:9&fm=auto",
