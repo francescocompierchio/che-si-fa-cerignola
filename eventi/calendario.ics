@@ -784,6 +784,24 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/trani
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:trani-2026-12-04-trani-soffi-leggendari@chesifacerignola
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:Trani | Soffi Leggendari – Trani
+LOCATION:Palazzo Discanno - Corso Vittorio Emanuele\, 188 Trani\, Palazzo D
+ iscanno - Corso Vittorio Emanuele\, 188\, Trani
+DESCRIPTION:Ven 04 Dic 2026\nVenerdì 4 dicembre il recital “Soffi leggen
+ dari” - I grandi maestri italiani con pagine di Soler\, Schubert\, Haydn
+  e l’integrale dei 12 Studi op. 25 di Chopin corona un cartellone che ha
+  portato nella città pugliese i mas\nAccesso: A pagamento\nVerifica varia
+ zioni\, orari e fonte nella scheda.\nhttps://francescocompierchio.github.i
+ o/che-si-fa-cerignola/eventi/trani-2026-12-04-trani-soffi-leggendari.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/trani
+ -2026-12-04-trani-soffi-leggendari.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:bisceglie-2026-12-05-mirito-presents-solto@chesifacerignola
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261205
