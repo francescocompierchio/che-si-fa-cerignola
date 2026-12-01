@@ -18,6 +18,13 @@
 9. Se una fonte è bloccata, rispettare i limiti. Non aggirare autenticazione e non pubblicare annunci incerti. Non inventare eventi o locandine.
 10. Segnalare solo risultati sostanziali, errori o necessità di revisione; conservare un audit delle evidenze nella proposta.
 
+## Interventi eccezionali sulle notifiche amministrative
+
+- Solo dopo autorizzazione esplicita del proprietario, un ramo separato può modificare esattamente la coppia `scripts/admin-push.cjs` e `tests/admin-push.test.cjs`, senza altre modifiche.
+- Rimangono vietati interventi a regole Firebase, credenziali, destinatari, permessi e configurazioni di produzione. Non si autorizzano letture di dati personali o invii reali da parte dell'agente.
+- Il gate esegue entrambe le suite Python, i controlli SEO, il controllo dei registri e i test Node delle notifiche senza credenziali. La PR deve anche superare i controlli di sicurezza previsti e richiede revisione umana prima del merge. Nessun merge automatico del codice.
+- Una variazione del perimetro stesso è una decisione del proprietario, da revisionare in una PR separata. Il gate dell'agente continua a rifiutare modifiche a workflow e documentazione della policy nei rami operativi; non si auto-autorizza.
+
 ## Arresto
 
 L'apprendimento operativo resta parte della raccolta programmata. L'agente IA può essere sospeso dalle attività programmate di ChatGPT. Il workflow di verifica non ha un proprio timer e non pubblica sul sito.
