@@ -451,6 +451,29 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:foggia-2026-12-06-1-incoronata-nature-trail-9-9-km@chesifacerignola
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:1° Incoronata Nature Trail – 9\,9 km – Foggia
+LOCATION:Basilica Santuario Madre di Dio Incoronata\, Borgo Incoronata\, Fo
+ ggia (FG)
+DESCRIPTION:Dom 6 Dic 2026 · Ritrovo 07:30 · Gara 09:00\nPrima edizione d
+ el trail nel Parco Naturale Regionale Bosco Incoronata\, organizzata dall'
+ ASD I Podisti di Capitanata. Parteciperanno anche gli atleti dell'Associaz
+ ione Podistica Santo Stefano di Cerignola! Circuito unico di 9\,9 km con p
+ artenza e arrivo al Santuario\; gara agonistica (massimo 200 iscritti\, te
+ mpo limite 1 ora e 40 minuti). Programma: 07:30 ritrovo\; 08:30 percorso l
+ udico-ricreativo…\nAccesso: Agonistica 10 € con Pettorale Unico\; 12 
+ € fuori regione con pettorale giornaliero\; passeggiate 10 €\; percors
+ o 1 km gratuito. Eventuale commissione online.\nVerifica variazioni\, orar
+ i e fonte nella scheda.\nhttps://francescocompierchio.github.io/che-si-fa-
+ cerignola/eventi/foggia-2026-12-06-1-incoronata-nature-trail-9-9-km.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
+ a-2026-12-06-1-incoronata-nature-trail-9-9-km.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:foggia-2026-11-25-foggia-mario-schifano-e-gli-altri@chesifacerignola
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20261125
