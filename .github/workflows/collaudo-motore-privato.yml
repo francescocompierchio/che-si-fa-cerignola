@@ -75,6 +75,42 @@ jobs:
             exit 1
           fi
           git -C motore archive HEAD | tar -xf - -C "$work/source"
+          # git archive può omettere o trasformare file tramite attributi Git.
+          # Verifica indipendente dello snapshot prima di eseguire il candidato.
+          if ! python3 - "$work/source" <<'PY'
+          import hashlib
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          root = Path(sys.argv[1])
+          records = subprocess.check_output(
+              ["git", "-C", "motore", "ls-tree", "-r", "-z", "HEAD"]
+          ).split(b"\0")
+          expected = set()
+          for record in filter(None, records):
+              meta, raw_path = record.split(b"\t", 1)
+              mode, kind, oid = meta.split()
+              rel = Path(os.fsdecode(raw_path))
+              if rel.is_absolute() or ".." in rel.parts or kind != b"blob" or mode not in (b"100644", b"100755"):
+                  sys.exit(1)
+              target = root / rel
+              if not target.is_file() or target.is_symlink():
+                  sys.exit(1)
+              data = target.read_bytes()
+              actual = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest().encode()
+              if actual != oid:
+                  sys.exit(1)
+              expected.add(rel)
+          extracted = {p.relative_to(root) for p in root.rglob("*") if p.is_file() or p.is_symlink()}
+          if extracted != expected:
+              sys.exit(1)
+          PY
+          then
+            echo "::error::Snapshot candidato non identico ai file del commit"
+            exit 1
+          fi
           for file in eventi.json esperienze.json telegram-eventi.json; do
             install -m 0644 "pubblico/$file" "$work/input/$file"
           done
