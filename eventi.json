@@ -89,6 +89,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338664.html"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Locali & Serate",
@@ -100,8 +101,7 @@
     "indirizzoMappa": "SPRITZZERIA, Manfredonia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=2&eventid=199268",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=2&eventid=199268"
   },
   {
     "raccoltaAutomatica": true,
@@ -119,6 +119,7 @@
     "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=5&eventid=199337"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -130,8 +131,7 @@
     "indirizzoMappa": "Via Bruno, 10, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Dr. Why. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it"
   },
   {
     "raccoltaAutomatica": true,
@@ -1198,6 +1198,21 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Spettacolo musicale e DJ set di San Silvestro in piazza. Artisti e orari da confermare nel programma definitivo.",
     "fonteUrl": "https://europuglia.regione.puglia.it/web/press-regione/-/-segui-le-stelle.-festeggia-in-puglia-presentata-la-campagna-regionale-e-il-programma-delle-feste-negli-otto-capoluoghi-della-regione"
+  },
+  {
+    "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/f211465302b9ae46d0a5d2afd7268459c4e8393a-1600x900.png?w=1200&h=630&fit=crop&q=80",
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Locali & Serate",
+    "titolo": "Cenone di San Silvestro 2027 | Maiorano Boutique Hotel",
+    "dataTesto": "Gio 31 Dic 2026 · Ore 20:30",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "luogo": "Maiorano Boutique Hotel",
+    "indirizzoMappa": "Maiorano Boutique Hotel, Viale Eunostides, 20 – Manfredonia, Manfredonia, FG",
+    "costo": "120€",
+    "descrizione": "Per chi cerca dove festeggiare il Capodanno 2027 a Manfredonia e sul Gargano, il Maiorano Boutique Hotel, a Siponto, propone il Cenone di San Silvestro, in programma giovedì 31 dicembre 2026. Una serata all’insegna dell’",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/cenone-di-san-silvestro-2027-maiorano-boutique-hotel-manfredonia-31-dicembre-2026/"
   },
   {
     "prenotazioniUrl": "https://vivoeventi.com/prodotto/gran-cenone-di-capodanno-con-delitto-da-italo-1966-foggia/",

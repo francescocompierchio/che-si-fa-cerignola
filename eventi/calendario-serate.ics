@@ -651,6 +651,28 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:manfredonia-2026-12-31-cenone-di-san-silvestro-2027-maiorano-boutique-h
+ otel@chesifacerignola
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Cenone di San Silvestro 2027 | Maiorano Boutique Hotel – Manfredo
+ nia
+LOCATION:Maiorano Boutique Hotel\, Viale Eunostides\, 20 – Manfredonia\, 
+ Manfredonia\, FG
+DESCRIPTION:Gio 31 Dic 2026 · Ore 20:30\nPer chi cerca dove festeggiare il
+  Capodanno 2027 a Manfredonia e sul Gargano\, il Maiorano Boutique Hotel\,
+  a Siponto\, propone il Cenone di San Silvestro\, in programma giovedì 31
+  dicembre 2026. Una serata all’insegna dell’\nAccesso: 120€\nVerific
+ a variazioni\, orari e fonte nella scheda.\nhttps://francescocompierchio.g
+ ithub.io/che-si-fa-cerignola/eventi/manfredonia-2026-12-31-cenone-di-san-s
+ ilvestro-2027-maiorano-boutique-hotel.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/manfr
+ edonia-2026-12-31-cenone-di-san-silvestro-2027-maiorano-boutique-hotel.htm
+ l
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:foggia-2026-12-31-gran-cenone-di-capodanno-con-delitto-da-italo-1966@ch
  esifacerignola
 DTSTAMP:20261201T000000Z
