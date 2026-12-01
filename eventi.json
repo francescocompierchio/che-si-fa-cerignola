@@ -119,7 +119,21 @@
     "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=5&eventid=199337"
   },
   {
-    "raccoltaAutomatica": true,
+    "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/d802bfcda807715a71ace5fc3dd97a93532e331d-1600x900.png?w=1200&h=630&fit=crop&q=80",
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Locali & Serate",
+    "titolo": "Kara Music Quiz 2.0 – Harry Potter Night | Marilyn",
+    "dataTesto": "Mer 02 Dic 2026 · Ore 21:30",
+    "dataInizio": "2026-12-02",
+    "dataFine": "2026-12-02",
+    "luogo": "Marilyn Food&Drink",
+    "indirizzoMappa": "Marilyn Food&Drink, Via Console Claudio, 1 – Manfredonia, Manfredonia, FG",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Mercoledì 2 dicembre 2026, Marilyn Food & Drink, a Siponto, propone un nuovo appuntamento con Kara Music Quiz 2.0, questa volta interamente ispirato all’universo di Harry Potter. Il format, che combina karaoke, quiz musi",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/kara-music-quiz-20-harry-potter-night-marilyn-manfredonia-2-dicembre-2026/"
+  },
+  {
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -131,7 +145,8 @@
     "indirizzoMappa": "Via Bruno, 10, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Dr. Why. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it"
+    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it",
+    "raccoltaAutomatica": true
   },
   {
     "raccoltaAutomatica": true,
@@ -268,7 +283,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/336619.html"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -280,7 +294,8 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=13&eventid=199501"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=13&eventid=199501",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338617_20261127_190715.jpg",
@@ -721,6 +736,7 @@
     "fonteUrl": "https://www.lucera.it/eventi/martedi-8-dicembre-2026-il-ritorno-nella-foggia-di-federico-ii-visita-guidata-nel-centro-storico-e-riscoperta-della-cripta-della-cattedrale/"
   },
   {
+    "locandinaUrl": "https://xrwqhepxpcfjzzimfiyg.supabase.co/storage/v1/object/public/sponsor-images/generated/0bb95e31-22f1-4cdb-9bdb-8a725bd71962/generated-20261201-a97b08c9.webp",
     "tipoContenuto": "evento",
     "citta": "Troia",
     "categoria": "Sagre & Food",
