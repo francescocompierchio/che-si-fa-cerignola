@@ -66,7 +66,16 @@ jobs:
               and blob('HEAD:tests/browser-smoke.cjs') == '7a5217d986a3dc021ccbcc965d4332bddcbebd89'
               and blob('origin/main:tests/browser-smoke.cjs') == '26c4dd87d1108018ddb53b417a75ab0be877a0c4'
           )
-          if forbidden and not (grafica_autorizzata or restyling_autorizzato):
+          # PR #173: autorizzazione una tantum, codice e test esatti.
+          home_visiva_autorizzata = (
+              os.environ.get('BRANCH') == 'agente/home-visual-first-20261202'
+              and set(changed) == {'index.html', 'tests/browser-smoke.cjs'}
+              and blob('HEAD:index.html') == 'b3732b18e78fb35d429eddca73bbb4b7318aa5c1'
+              and blob('origin/main:index.html') == '7fd075c39f067084c9ced29a2919f05f4438472a'
+              and blob('HEAD:tests/browser-smoke.cjs') == '3f1389e1fc1cfcb78eea5ba3666d8b0fad169255'
+              and blob('origin/main:tests/browser-smoke.cjs') == '7a5217d986a3dc021ccbcc965d4332bddcbebd89'
+          )
+          if forbidden and not (grafica_autorizzata or restyling_autorizzato or home_visiva_autorizzata):
               raise SystemExit('Modifiche fuori perimetro: ' + ', '.join(sorted(forbidden)))
           print('Perimetro valido:', ', '.join(changed))
           PY
