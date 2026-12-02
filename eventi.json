@@ -45,7 +45,6 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/kara-music-quiz-20-harry-potter-night-marilyn-manfredonia-2-dicembre-2026/"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -57,7 +56,8 @@
     "indirizzoMappa": "Via Bruno, 10, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Dr. Why. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it"
+    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it",
+    "raccoltaAutomatica": true
   },
   {
     "raccoltaAutomatica": true,
@@ -400,6 +400,20 @@
     "fonteUrl": "https://nightoutz.it/eventi/mirito-%c2%b7-act-i-con-solto/"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Attività diurne",
+    "titolo": "Natale a Bisceglie, il 5 dicembre l'accensione dell'albero in piazza Vittorio Emanuel",
+    "dataTesto": "Sab 05 Dic 2026",
+    "dataInizio": "2026-12-05",
+    "dataFine": "2026-12-05",
+    "luogo": "piazza Vittorio Emanuele II Musica",
+    "indirizzoMappa": "piazza Vittorio Emanuele II Musica, Bisceglie",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Musica, intrattenimento, sand art e light show accompagneranno la cerimonia a partire dalle ore 19",
+    "fonteUrl": "https://www.bisceglieviva.it/notizie/natale-a-bisceglie-il-5-dicembre-l-accensione-dell-albero-in-piazza-vittorio-emanuele-ii/"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/337946_20261124_230935.jpg",
     "tipoContenuto": "evento",
     "citta": "Trani",
@@ -705,6 +719,21 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Sagra di Pizz' Fritt' (Festa dell'Immacolata) presso Centro storico di Troia (Piazza Episcopio) (Troia). Verifica orari e modalità di accesso nella fonte dell'organizzatore.",
     "fonteUrl": "https://buzzeventmap.com/event/0bb95e31-22f1-4cdb-9bdb-8a725bd71962"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Locali & Serate",
+    "titolo": "Serata quiz Il Cervellone – SPRITZZERIA",
+    "dataTesto": "Mar 08 Dic 2026",
+    "dataInizio": "2026-12-08",
+    "dataFine": "2026-12-08",
+    "luogo": "SPRITZZERIA",
+    "indirizzoMappa": "SPRITZZERIA, Manfredonia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=19&eventid=199699",
+    "raccoltaAutomatica": true
   },
   {
     "tipoContenuto": "evento",

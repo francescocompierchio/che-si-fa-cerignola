@@ -312,6 +312,26 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:bisceglie-2026-12-05-natale-a-bisceglie-il-5-dicembre-l-accensione-dell
+ -albero-in-piazza-vittorio-emanuel@chesifacerignola
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Natale a Bisceglie\, il 5 dicembre l'accensione dell'albero in piaz
+ za Vittorio Emanuel – Bisceglie
+LOCATION:piazza Vittorio Emanuele II Musica\, Bisceglie
+DESCRIPTION:Sab 05 Dic 2026\nMusica\, intrattenimento\, sand art e light sh
+ ow accompagneranno la cerimonia a partire dalle ore 19\nAccesso: Non speci
+ ficato nella fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhtt
+ ps://francescocompierchio.github.io/che-si-fa-cerignola/eventi/bisceglie-2
+ 026-12-05-natale-a-bisceglie-il-5-dicembre-l-accensione-dell-albero-in-pia
+ zza-vittorio-emanuel.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/bisce
+ glie-2026-12-05-natale-a-bisceglie-il-5-dicembre-l-accensione-dell-albero-
+ in-piazza-vittorio-emanuel.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:trani-2026-12-05-trani-dal-melodramma-alla-canzone-moderna-concerto-del
  -duo-di-marco-tiburzi@chesifacerignola
 DTSTAMP:20261202T000000Z
@@ -411,6 +431,23 @@ DESCRIPTION:Lun 07 Dic 2026\n🔥 L'EVENTO ROCK 'N' ROLL DELL'ANNO È QUI!
  lie-hard.html
 URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/trani
  -2026-12-07-trani-15-happy-birthday-billie-hard.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:manfredonia-2026-12-08-serata-quiz-il-cervellone-spritzzeria@chesifacer
+ ignola
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Serata quiz Il Cervellone – SPRITZZERIA – Manfredonia
+LOCATION:SPRITZZERIA\, Manfredonia
+DESCRIPTION:Mar 08 Dic 2026\nQuiz dal vivo Il Cervellone. Orari e modalità
+  di accesso da verificare presso il locale.\nAccesso: Non specificato nell
+ a fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://france
+ scocompierchio.github.io/che-si-fa-cerignola/eventi/manfredonia-2026-12-08
+ -serata-quiz-il-cervellone-spritzzeria.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/manfr
+ edonia-2026-12-08-serata-quiz-il-cervellone-spritzzeria.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
