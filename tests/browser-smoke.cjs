@@ -21,6 +21,12 @@ const assert = require("node:assert/strict");
     assert.equal(await featured.locator("img.event-poster").count(),1);
     assert.ok(await firstPreview.locator("img").evaluate(img=>img.naturalWidth>0 && getComputedStyle(img).objectFit==="contain"));
     await page.evaluate(()=>window.scrollTo(0,0));
+    // Home visual-first: funzioni secondarie raccolte, prima scheda più vicina.
+    assert.equal(await page.locator("#csf-discovery-options").evaluate(el=>el.open),false);
+    assert.equal(await page.locator(".csf-category-icon svg").count(),9);
+    await page.evaluate(()=>window.scrollTo(0,0));
+    const firstTop=await page.locator("#events-container details").first().evaluate(el=>el.getBoundingClientRect().top);
+    assert.ok(firstTop<852,"Prima scheda raggiunge il viewport: "+firstTop);
     // Dock: stesso gradiente dei filtri, contrasto e dimensioni anche in tema scuro.
     for(const theme of ["light","dark"]){
       await page.evaluate(t=>document.documentElement.dataset.csfTheme=t,theme);
@@ -118,10 +124,13 @@ const assert = require("node:assert/strict");
     // Community: il dock non deve coprire accesso o chiusura, anche su schermi piccoli.
     for(const [width,height] of [[320,568],[393,852],[430,740]]){
       await page.setViewportSize({width,height});
+      await page.evaluate(()=>window.scrollTo(0,0));
       const tab=await page.locator("#csfc-toggle").boundingBox();
-      assert.ok(tab&&tab.x>=0&&tab.x+tab.width<=width-5&&tab.width>=43&&tab.height>=95,"Linguetta interamente dentro lo schermo e leggibile");
-      assert.equal(await page.locator("#csfc-toggle").evaluate(el=>getComputedStyle(el).writingMode),"horizontal-tb","Testo normale ruotato, senza layout verticale nativo");
-      assert.ok(tab&&tab.y>=0&&tab.y+tab.height<=height*.42,"Linguetta Community più in alto, fuori dai filtri rapidi");
+      assert.ok(tab&&tab.x>=0&&tab.x+tab.width<=width&&tab.width>=44&&tab.height>=44,"Community leggibile e accessibile");
+      assert.equal(await page.locator("#csfc-toggle").evaluate(el=>getComputedStyle(el).transform),"none","Community orizzontale, non ruotata");
+      assert.equal(await page.locator("#csf-community-slot #csfc-toggle").count(),1,"Community integrata nella barra di ricerca");
+      const search=await page.locator("#search-input").boundingBox();
+      assert.ok(search&&search.x+search.width<=tab.x,"Community non copre la ricerca");
       await page.locator("#csfc-toggle").click();
       const panel=page.locator("#csfc-panel");
       await panel.waitFor({state:"visible"});
@@ -189,6 +198,8 @@ const assert = require("node:assert/strict");
     }
     await page.setViewportSize({width:393,height:852});
     await page.evaluate(originale=>{document.getElementById("event-counter").textContent=originale;for(const id of ["live-pill","views-pill"])document.getElementById(id).style.display="none";},conteggioOriginale);
+    await page.locator("#csf-discovery-options > summary").click();
+    assert.ok(await page.locator(".agenda-panel").isVisible());
     for(const width of [320,360,393,430]){
       await page.setViewportSize({width,height:852});
       const layout=await page.evaluate(()=>{
@@ -232,6 +243,7 @@ const assert = require("node:assert/strict");
     assert.ok(await page.locator("#events-container details").filter({hasText:"Capodanno in Piazza"}).count(),"Evento futuro già presente");
     assert.equal(await page.locator("#agenda-future-date").inputValue(),"2026-12-31");
     assert.ok(await page.locator("#agenda-selected-info").isVisible());
+    assert.match(await page.locator("#csf-options-status").textContent(),/31/);
     await page.locator("#clear-selected-date").click();
     await page.locator("#quick-weekend").click();
     await page.locator("#agenda-new-year").click();
