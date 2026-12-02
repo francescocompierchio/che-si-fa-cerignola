@@ -26,6 +26,10 @@ Su autorizzazione esplicita del titolare del 2 dicembre 2026, è ammessa esclusi
 
 Il proprietario ha richiesto il restyling completo in data 2 dicembre 2026. Si propone l'autorizzazione esclusivamente per il ramo agente/restyling-editoriale-20261202 e la coppia esatta index.html / tests/browser-smoke.cjs, identificati dai quattro blob Git (prima e dopo) riportati nel gate. Nessun altro file o versione è autorizzato. Tutte le suite preesistenti restano obbligatorie e il test browser include anche i nuovi controlli di anteprima; nessun merge prima dei risultati positivi sul candidato esatto. Non si autorizza il frontend alla manutenzione autonoma ordinaria né si modificano credenziali, Firebase, costi, permessi o workflow di produzione. La policy è una PR separata soggetta alla revisione del titolare.
 
+## Eccezione home visual-first una tantum — PR #173
+
+Su richiesta esplicita del titolare, dopo confronto dei rendering Chromium del ramo principale (run 46969410139) e del candidato (run 46970716541), si propone l'autorizzazione esclusivamente per il ramo agente/home-visual-first-20261202 e i due file index.html e tests/browser-smoke.cjs vincolati ai quattro blob esatti nel gate. Le sei verifiche funzionali e visive della PR sono riuscite; la modifica al perimetro richiede la revisione indipendente del titolare. Tutti i test, il collaudo visivo, la sicurezza, la verifica del diff e il divieto di integrazione automatica dei cambiamenti al frontend nella manutenzione ordinaria restano in vigore. Nessun accesso a credenziali, Firebase, workflow di produzione o spese aggiuntive.
+
 ## Arresto
 
 L'apprendimento operativo resta parte della raccolta programmata. L'agente IA può essere sospeso dalle attività programmate di ChatGPT. Il workflow di verifica non ha un proprio timer e non pubblica sul sito.
