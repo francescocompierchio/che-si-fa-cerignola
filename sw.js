@@ -4,6 +4,9 @@ const SHELL_FILES = [
   new URL("", self.registration.scope).href,
   new URL("index.html", self.registration.scope).href,
   new URL("manifest.json", self.registration.scope).href,
+  // La prima pagina richiede gli archivi prima che il worker abbia il controllo.
+  new URL("eventi.json", self.registration.scope).href,
+  new URL("esperienze.json", self.registration.scope).href,
   new URL("event-tools.js", self.registration.scope).href,
   new URL("event-tools.js?v=44", self.registration.scope).href,
   new URL("metrics.js", self.registration.scope).href,
