@@ -11,6 +11,17 @@ on:
       - "sw.js"
       - ".github/workflows/test-discovery.yml"
       - ".github/workflows/aggiorna-eventi.yml"
+      - "index.html"
+      - "ui.css"
+      - "ui.js"
+      - "community.css"
+      - "app-extras.js"
+      - "side-panels.js"
+      - "event-tools.js"
+      - "event-page.js"
+      - "pull-refresh.js"
+      - "csf-icon-v2.svg"
+      - "csf-icon-maskable-v2.svg"
   workflow_dispatch:
 
 permissions:

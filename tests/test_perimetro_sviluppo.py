@@ -25,6 +25,11 @@ class SviluppoScope(unittest.TestCase):
                           b"", raw("index.html")[:-1], raw("index.html") + raw("index.html")):
             with self.assertRaises(ValueError):
                 scope.validate_raw(candidate)
+    def test_current_index_supported(self):
+        html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
+        scope.validate_index(html, html)
+        self.assertTrue(scope.protected_values(html)[0])
+
     def test_preserve_sensitive_index_blocks(self):
         html = '''<script src="https://example.test/a.js"></script>
 <script src="metrics.js?v=1"></script>

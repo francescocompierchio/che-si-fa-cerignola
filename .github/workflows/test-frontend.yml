@@ -39,8 +39,6 @@ on:
       - "eventi/**"
       - "sitemap.xml"
       - ".github/workflows/test-frontend.yml"
-
-permissions:
       - 'ui.css'
       - 'ui.js'
       - 'community.css'
@@ -50,6 +48,7 @@ permissions:
       - 'csf-icon-maskable-v2.svg'
       - 'tests/browser-smoke.cjs'
 
+permissions:
   contents: read
 
 jobs:
