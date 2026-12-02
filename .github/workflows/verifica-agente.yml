@@ -33,6 +33,8 @@ jobs:
             git fetch origin main
             git diff --name-only origin/main...HEAD > /tmp/agente-files.txt
             python - <<'PY'
+          import os
+          import subprocess
           from pathlib import Path
           allowed = {
               'fonti_cerignola.json', 'fonti_capodanno.json', 'fonti_movida.json',
@@ -45,7 +47,17 @@ jobs:
           }
           changed = Path('/tmp/agente-files.txt').read_text().splitlines()
           forbidden = set(changed) - allowed
-          if forbidden:
+          # Eccezione puntuale richiesta dal titolare per la sola PR grafica #168.
+          # Vincolata ai due blob revisionati: nessun altro ramo o modifica ammessi.
+          def blob(ref):
+              return subprocess.check_output(['git', 'rev-parse', ref], text=True).strip()
+          grafica_autorizzata = (
+              os.environ.get('BRANCH') == 'agente/rifinitura-grafica-20261202'
+              and set(changed) == {'index.html'}
+              and blob('HEAD:index.html') == '65c64f8d75595317a3b81886faa00ab8ebee28f9'
+              and blob('origin/main:index.html') == 'df247fe357077e322311e99fb76f824a033718a6'
+          )
+          if forbidden and not grafica_autorizzata:
               raise SystemExit('Modifiche fuori perimetro: ' + ', '.join(sorted(forbidden)))
           print('Perimetro valido:', ', '.join(changed))
           PY
