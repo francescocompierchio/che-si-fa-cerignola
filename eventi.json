@@ -15,52 +15,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/336684.html"
   },
   {
-    "raccoltaAutomatica": true,
-    "tipoContenuto": "evento",
-    "citta": "Cerignola",
-    "categoria": "Locali & Serate",
-    "titolo": "Serata quiz Il Cervellone – GOLD FASHION",
-    "dataTesto": "Mer 02 Dic 2026",
-    "dataInizio": "2026-12-02",
-    "dataFine": "2026-12-02",
-    "luogo": "GOLD FASHION",
-    "indirizzoMappa": "GOLD FASHION, Cerignola",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=3&eventid=199337"
-  },
-  {
-    "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/d802bfcda807715a71ace5fc3dd97a93532e331d-1600x900.png?w=1200&h=630&fit=crop&q=80",
-    "tipoContenuto": "evento",
-    "citta": "Manfredonia",
-    "categoria": "Locali & Serate",
-    "titolo": "Kara Music Quiz 2.0 – Harry Potter Night | Marilyn",
-    "dataTesto": "Mer 02 Dic 2026 · Ore 21:30",
-    "dataInizio": "2026-12-02",
-    "dataFine": "2026-12-02",
-    "luogo": "Marilyn Food&Drink",
-    "indirizzoMappa": "Marilyn Food&Drink, Via Console Claudio, 1 – Manfredonia, Manfredonia, FG",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Mercoledì 2 dicembre 2026, Marilyn Food & Drink, a Siponto, propone un nuovo appuntamento con Kara Music Quiz 2.0, questa volta interamente ispirato all’universo di Harry Potter. Il format, che combina karaoke, quiz musi",
-    "fonteUrl": "https://www.manfredoniaeventi.com/evento/kara-music-quiz-20-harry-potter-night-marilyn-manfredonia-2-dicembre-2026/"
-  },
-  {
-    "raccoltaAutomatica": true,
-    "tipoContenuto": "evento",
-    "citta": "Foggia",
-    "categoria": "Locali & Serate",
-    "titolo": "Serata quiz Dr. Why – Al Posto Giusto",
-    "dataTesto": "Mer 02 Dic 2026",
-    "dataInizio": "2026-12-02",
-    "dataFine": "2026-12-02",
-    "luogo": "Al Posto Giusto",
-    "indirizzoMappa": "Via Bruno, 10, Foggia",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Quiz dal vivo Dr. Why. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it"
-  },
-  {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
     "categoria": "Locali & Serate",
@@ -72,10 +26,10 @@
     "indirizzoMappa": "COPA PAN PUB, Bisceglie",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=9&eventid=199407"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=199407",
+    "raccoltaAutomatica": true
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -87,7 +41,8 @@
     "indirizzoMappa": "PAPONE 2.0, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=9&eventid=199440"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=199440",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338813_20261130_165909.jpg",
@@ -780,6 +735,21 @@
     "costo": "Gratuito",
     "descrizione": "Terza edizione della sagra del dolce natalizio canosino, con degustazioni, musica e animazione. Date annunciate dalla Pro Loco; verificare orari e programma definitivo.",
     "fonteUrl": "https://www.canosaviva.it/notizie/l-11-12-e-13-dicembre-la-3-edizione-della-sagra-della-sfogliatella-a-canosa/"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/331469_20260925_172416.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "Barletta | Malinconico. Moderatamente felice – Massimiliano Gallo",
+    "dataTesto": "Dal 11 Dic al 13 Dic 2026",
+    "dataInizio": "2026-12-11",
+    "dataFine": "2026-12-13",
+    "luogo": "Teatro Curci",
+    "indirizzoMappa": "Teatro Curci, Corso Vittorio Emanuele II, 72, Barletta",
+    "costo": "A pagamento",
+    "descrizione": "Malinconico. Moderatamente felice porta a teatro l’avvocato nato dalla penna di Diego De Silva, interpretato e diretto da Massimiliano Gallo insieme a Biagio Musella, Eleonora Russo, Diego D’Elia, Greta Esposito e Manuel",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331469.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/332980_20261009_161458.jpg",
