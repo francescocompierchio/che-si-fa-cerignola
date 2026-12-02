@@ -18,6 +18,10 @@
 9. Se una fonte è bloccata, rispettare i limiti. Non aggirare autenticazione e non pubblicare annunci incerti. Non inventare eventi o locandine.
 10. Segnalare solo risultati sostanziali, errori o necessità di revisione; conservare un audit delle evidenze nella proposta.
 
+## Eccezione grafica una tantum — PR #168
+
+Su autorizzazione esplicita del titolare del 2 dicembre 2026, è ammessa esclusivamente la rifinitura CSS già revisionata staticamente nella PR #168. Il gate controlla il nome esatto del ramo, la presenza del solo file index.html e l'identità dei blob Git di partenza e di arrivo. Ogni modifica successiva, anche sullo stesso ramo, richiede una nuova revisione. Restano obbligatori le due suite Python, i controlli SEO, il controllo dei registri, i test web, mobile e credenziali. Il divieto generale di modifiche al frontend, ai workflow e alle protezioni rimane invariato per la manutenzione autonoma. Questa variazione di policy è separata dal codice grafico e richiede revisione del titolare prima dell'integrazione.
+
 ## Arresto
 
 L'apprendimento operativo resta parte della raccolta programmata. L'agente IA può essere sospeso dalle attività programmate di ChatGPT. Il workflow di verifica non ha un proprio timer e non pubblica sul sito.
