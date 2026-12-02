@@ -45,7 +45,6 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/kara-music-quiz-20-harry-potter-night-marilyn-manfredonia-2-dicembre-2026/"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -57,7 +56,8 @@
     "indirizzoMappa": "Via Bruno, 10, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Dr. Why. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it"
+    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it",
+    "raccoltaAutomatica": true
   },
   {
     "raccoltaAutomatica": true,
@@ -132,6 +132,21 @@
     "costo": "Ingresso libero",
     "descrizione": "Lo scrittore Davide Piras presenterà il suo nuovo romanzo FEMMENELLA per Piemme Ed.Riprendendo la grande tradizione della narrativa sarda, da Marcello Fois a Sergio Atzeni, l'autore intreccia scene d'amore e di violenza",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338865.html"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/339097_20261202_124730.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Musica & Concerti",
+    "titolo": "Barletta | Rainbow Bridge Live!",
+    "dataTesto": "Ven 04 Dic 2026",
+    "dataInizio": "2026-12-04",
+    "dataFine": "2026-12-04",
+    "luogo": "Kalispera, Piazza della Disfida 17 Barletta",
+    "indirizzoMappa": "Kalispera, Piazza della Disfida 17 Barletta, Kalispera, Piazza della Disfida 17, Barletta",
+    "costo": "Ingresso libero",
+    "descrizione": "Rainbow Bridge, in attività dal 2006, la band è una celebrazione della musica, dello spirito e dell'attitudine di Jimi Hendrix e dei Psychedelic Sixties. Non il solito tributo ma una libera interpretazione di \"quel sound",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/339097.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/337424_20261122_105729.jpg",
