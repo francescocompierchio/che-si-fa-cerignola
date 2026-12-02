@@ -9,6 +9,18 @@ const assert = require("node:assert/strict");
     await page.clock.setFixedTime(new Date("2026-11-24T18:00:00+01:00"));
     await page.goto("http://127.0.0.1:8765/index.html");
     await page.locator("#events-container details").first().waitFor();
+    // Restyling: anteprima reale, unica immagine per evento e categorie accessibili.
+    assert.equal(await page.locator(".csf-hero-kicker").count(),1);
+    assert.equal(await page.locator(".smart-filter-btn .csf-category-icon").count(),9);
+    const previews=page.locator("#events-container .csf-poster-stage");
+    assert.ok(await previews.count()>0 && await previews.count()<=4,"Vetrina limitata");
+    const firstPreview=previews.first();
+    await firstPreview.scrollIntoViewIfNeeded();
+    await firstPreview.locator("img").evaluate(img=>img.decode());
+    const featured=firstPreview.locator("xpath=ancestor::details");
+    assert.equal(await featured.locator("img.event-poster").count(),1);
+    assert.ok(await firstPreview.locator("img").evaluate(img=>img.naturalWidth>0 && getComputedStyle(img).objectFit==="contain"));
+    await page.evaluate(()=>window.scrollTo(0,0));
     // Dock: stesso gradiente dei filtri, contrasto e dimensioni anche in tema scuro.
     for(const theme of ["light","dark"]){
       await page.evaluate(t=>document.documentElement.dataset.csfTheme=t,theme);
