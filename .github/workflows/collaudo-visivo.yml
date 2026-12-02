@@ -9,6 +9,15 @@ on:
       - "side-panels.js"
       - "tests/visual-capture.cjs"
       - ".github/workflows/collaudo-visivo.yml"
+      - 'ui.css'
+      - 'ui.js'
+      - 'event-tools.js'
+      - 'event-page.js'
+      - 'pull-refresh.js'
+      - 'csf-icon-v2.svg'
+      - 'csf-icon-maskable-v2.svg'
+      - 'tests/browser-smoke.cjs'
+
   push:
     branches: [main]
     paths:

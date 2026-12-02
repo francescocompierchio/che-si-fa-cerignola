@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "agente/**"
+      - "sviluppo/**"
     paths:
       - "**"
   workflow_dispatch:
@@ -29,7 +30,11 @@ jobs:
         env:
           BRANCH: ${{ github.ref_name }}
         run: |
-          if [[ "$BRANCH" == agente/* ]]; then
+          if [[ "$BRANCH" == sviluppo/* ]]; then
+            git fetch origin main
+            git show origin/main:scripts/perimetro_sviluppo.py > /tmp/perimetro-sviluppo.py
+            python3 /tmp/perimetro-sviluppo.py
+          elif [[ "$BRANCH" == agente/* ]]; then
             git fetch origin main
             git diff --name-only origin/main...HEAD > /tmp/agente-files.txt
             python - <<'PY'

@@ -39,6 +39,14 @@ on:
       - "eventi/**"
       - "sitemap.xml"
       - ".github/workflows/test-frontend.yml"
+      - 'ui.css'
+      - 'ui.js'
+      - 'community.css'
+      - 'side-panels.js'
+      - 'pull-refresh.js'
+      - 'csf-icon-v2.svg'
+      - 'csf-icon-maskable-v2.svg'
+      - 'tests/browser-smoke.cjs'
 
 permissions:
   contents: read
