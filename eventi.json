@@ -105,6 +105,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338813.html"
   },
   {
+    "locandinaUrl": "https://cerignola.gocity.it/library/foto/2016/calendario_eventi_natale_insieme_a_torre_alemanna.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Accensione dell’albero di Natale a Torre Alemanna",
+    "dataTesto": "Ven 04 Dic 2026 · Ore 17:30",
+    "dataInizio": "2026-12-04",
+    "dataFine": "2026-12-04",
+    "luogo": "Complesso Museale di Torre Alemanna",
+    "indirizzoMappa": "SP95, Borgo Libertà, Cerignola",
+    "costo": "Ingresso gratuito",
+    "descrizione": "Accensione dell’albero di Natale nel complesso museale di Borgo Libertà, con attività per famiglie. Consulta il programma alla fonte.",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/torre-alemanna-accende-il-natale-di-borgo-liberta-un-mese-di-magie-e-sorprese/"
+  },
+  {
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Teatro & Spettacoli",
@@ -112,7 +127,7 @@
     "dataTesto": "Ven 04 Dic 2026",
     "dataInizio": "2026-12-04",
     "dataFine": "2026-12-04",
-    "luogo": "ROMA TEATRO CINEMA E",
+    "luogo": "Roma Teatro Cinema E…",
     "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
     "costo": "Non specificato nella fonte",
     "descrizione": "Autore: Diego Ruiz Regia: Diego Ruiz Protagonista: Iva Zanicchi, Milena Miconi, Samuel Peron, Diego Ruiz Produzione: RB Spettacoli Durata: 90 minuti Numero atti: 2",
@@ -489,20 +504,6 @@
   {
     "tipoContenuto": "evento",
     "citta": "Barletta",
-    "categoria": "Attività diurne",
-    "titolo": "\"Christmas Wonderland\", si aprono le porte del villaggio al Castello di Barletta",
-    "dataTesto": "Dom 06 Dic 2026 · Ore 17:30",
-    "dataInizio": "2026-12-06",
-    "dataFine": "2026-12-06",
-    "luogo": "Castello di Barletta Domani 6 dicembre alle ore 17",
-    "indirizzoMappa": "Castello di Barletta Domani 6 dicembre alle ore 17, Barletta",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Domani 6 dicembre alle ore 17.30 l'inaugurazione ufficiale aperta a grandi e piccini",
-    "fonteUrl": "https://www.minervinoviva.it/notizie/christmas-wonderland-si-aprono-le-porte-del-villaggio-al-castello-di-barletta/"
-  },
-  {
-    "tipoContenuto": "evento",
-    "citta": "Barletta",
     "categoria": "Natura & Escursioni",
     "titolo": "AgroArcheoTrekking 4.0 a Canne della Battaglia: un cammino inclusivo tra natura, cult",
     "dataTesto": "Dom 06 Dic 2026",
@@ -558,20 +559,6 @@
     "costo": "A pagamento",
     "descrizione": "Quest'anno a portare l'atmosfera di Natale a Foggia ci penserà CandleNight, uno spettacolo musicale tra 5.000 candele che si terrà il 6 dicembre al Teatro del Fuoco. In una sala illuminata solo dalle fiammelle un ensembl",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335753.html"
-  },
-  {
-    "tipoContenuto": "evento",
-    "citta": "Barletta",
-    "categoria": "Attività diurne",
-    "titolo": "In viaggio verso \"Christmas Wonderland\" al Castello di Barletta",
-    "dataTesto": "Dal 06 Dic al 07 Gen 2027",
-    "dataInizio": "2026-12-06",
-    "dataFine": "2027-01-07",
-    "luogo": "viaggio verso",
-    "indirizzoMappa": "viaggio verso, Barletta",
-    "costo": "Gratuito",
-    "descrizione": "Ecco tutti i dettagli su ingresso e biglietti",
-    "fonteUrl": "https://www.minervinoviva.it/notizie/in-viaggio-verso-christmas-wonderland-al-castello-di-barletta/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/03/315754_20260224_163037.jpg",
@@ -780,20 +767,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335514.html"
   },
   {
-    "tipoContenuto": "evento",
-    "citta": "Canosa di Puglia",
-    "categoria": "Famiglie & Bambini",
-    "titolo": "Domani l'accensione dell'Albero e delle luminarie natalizie in P.zza Vittorio Veneto",
-    "dataTesto": "Ven 11 Dic 2026",
-    "dataInizio": "2026-12-11",
-    "dataFine": "2026-12-11",
-    "luogo": "Villa Comunale e delle luminarie",
-    "indirizzoMappa": "Villa Comunale e delle luminarie, Canosa di Puglia",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Tutto pronto a Canosa di Puglia per l'inizio ufficiale delle festività natalizie",
-    "fonteUrl": "https://www.canosaviva.it/notizie/domani-l-accensione-dell-albero-e-delle-luminarie-natalizie-in-p-zza-vittorio-veneto/"
-  },
-  {
     "locandinaUrl": "https://glnbdtlftdlvofuhqmjo.supabase.co/storage/v1/object/public/il-borghista-backend/events/06a75296-b65c-488e-8b95-c097d35f4bba.webp",
     "tipoContenuto": "evento",
     "citta": "Canosa di Puglia",
@@ -870,20 +843,6 @@
   },
   {
     "tipoContenuto": "evento",
-    "citta": "Canosa di Puglia",
-    "categoria": "Famiglie & Bambini",
-    "titolo": "Domani l'accensione dell'Albero e delle luminarie natalizie in P.zza Vittorio Veneto",
-    "dataTesto": "Sab 12 Dic 2026",
-    "dataInizio": "2026-12-12",
-    "dataFine": "2026-12-12",
-    "luogo": "Villa Comunale e delle luminarie",
-    "indirizzoMappa": "Villa Comunale e delle luminarie, Canosa di Puglia",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Tutto pronto a Canosa di Puglia per l'inizio ufficiale delle festività natalizie",
-    "fonteUrl": "https://www.canosaviva.it/notizie/domani-l-accensione-dell-albero-e-delle-luminarie-natalizie-in-p-zza-vittorio-veneto/"
-  },
-  {
-    "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Attività diurne",
     "titolo": "Antiquariando – Mercatino dell'antiquariato e dell'usato",
@@ -911,18 +870,19 @@
     "fonteUrl": "https://puglia.piazzainfesta.it/cerignola/mercatini-straordinari-de-la-cicogna-137665"
   },
   {
+    "locandinaUrl": "https://images.xceed.me/events/banners/domenica-13-dicembre-indie-italy-at-atrio22-barletta-xceed-square-08b0.jpg?w=1920&h=1080&ar=16:9&fm=auto",
     "tipoContenuto": "evento",
-    "citta": "Canosa di Puglia",
-    "categoria": "Famiglie & Bambini",
-    "titolo": "Domani l'accensione dell'Albero e delle luminarie natalizie in P.zza Vittorio Veneto",
-    "dataTesto": "Dom 13 Dic 2026",
+    "citta": "Barletta",
+    "categoria": "Locali & Serate",
+    "titolo": "Domenica 13 Dicembre - INDIE ITALY at ATRIO22",
+    "dataTesto": "Dom 13 Dic 2026 · Ore 19:00",
     "dataInizio": "2026-12-13",
     "dataFine": "2026-12-13",
-    "luogo": "Villa Comunale e delle luminarie",
-    "indirizzoMappa": "Villa Comunale e delle luminarie, Canosa di Puglia",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Tutto pronto a Canosa di Puglia per l'inizio ufficiale delle festività natalizie",
-    "fonteUrl": "https://www.canosaviva.it/notizie/domani-l-accensione-dell-albero-e-delle-luminarie-natalizie-in-p-zza-vittorio-veneto/"
+    "luogo": "Atrio22",
+    "indirizzoMappa": "15 Via Leonardo da Vinci, Barletta",
+    "costo": "Consulta la biglietteria",
+    "descrizione": "Serata in club. NON È SOLO INDIE. È UN MODO DI SENTIRSI A CASA. Le canzoni che hanno fatto da colonna sonora ai nostri viaggi, agli amori sbagliati, alle notti infinite e a quei momenti che non sapevamo sarebbero divent",
+    "fonteUrl": "https://xceed.me/it/barletta/event/domenica-13-dicembre-indie-italy-at-atrio22/255121"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/330201_20260915_083447.jpg",
@@ -961,7 +921,7 @@
     "dataTesto": "Gio 17 Dic 2026",
     "dataInizio": "2026-12-17",
     "dataFine": "2026-12-17",
-    "luogo": "ROMA TEATRO CINEMA E",
+    "luogo": "Roma Teatro Cinema E…",
     "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
     "costo": "Non specificato nella fonte",
     "descrizione": "Protagonista: Biagio Izzo Regia: Augusto Fornari Autore: Augusto Fornari, Toni Fornari, Andrea Maia, Vincenzo Sinopoli Produzione: AG Spettacoli, Tradizione e Turismo Durata: 90 minuti Numero atti: 2",
@@ -1365,19 +1325,19 @@
     "fonteUrl": "https://regiohotel.it/it/promo/cenone-di-san-silvestro-e-pranzo-di-capodanno"
   },
   {
-    "locandinaUrl": "https://api-gw.ect.regione.puglia.it/t/turismo.puglia.local/vip-api/1.0.0/immagine/preview/30243",
+    "locandinaUrl": "https://romateatrocinema.it/wp-content/uploads/2026/08/ISG_-6.png",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
-    "categoria": "Teatro & Spettacoli",
-    "titolo": "Ico Suoni Del Sud \"gran Gala Di Capodanno\"",
-    "dataTesto": "Dom 03 Gen 2027",
-    "dataInizio": "2027-01-03",
-    "dataFine": "2027-01-03",
-    "luogo": "ROMA TEATRO CINEMA E",
+    "categoria": "Musica & Concerti",
+    "titolo": "Gran Galà di Capodanno – ICO Suoni del Sud",
+    "dataTesto": "Sab 02 Gen 2027 · Ore 21:00",
+    "dataInizio": "2027-01-02",
+    "dataFine": "2027-01-02",
+    "luogo": "Roma Teatro Cinema E…",
     "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
     "costo": "Non specificato nella fonte",
-    "descrizione": "Maestro: Emilia Di Pasquale Orcestra ICO Suoni del Sud",
-    "fonteUrl": "https://buzzeventmap.com/event/49ffc402-bfc8-47c7-ba01-0e2bd9a7c43d"
+    "descrizione": "Orchestra ICO Suoni del Sud diretta da Emilia Di Pasquale. Apertura porte alle 20:30, sipario alle 21:00.",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=gran-gala-di-capodanno&occurrence=2027-01-02"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/332978_20261009_161009.jpg",

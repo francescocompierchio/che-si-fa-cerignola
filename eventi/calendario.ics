@@ -62,6 +62,24 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-04-accensione-dell-albero-di-natale-a-torre-alemanna@
+ chesifacerignola
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:Accensione dell’albero di Natale a Torre Alemanna – Cerignola
+LOCATION:SP95\, Borgo Libertà\, Cerignola
+DESCRIPTION:Ven 04 Dic 2026 · Ore 17:30\nAccensione dell’albero di Natal
+ e nel complesso museale di Borgo Libertà\, con attività per famiglie. Co
+ nsulta il programma alla fonte.\nAccesso: Ingresso gratuito\nVerifica vari
+ azioni\, orari e fonte nella scheda.\nhttps://francescocompierchio.github.
+ io/che-si-fa-cerignola/eventi/cerignola-2026-12-04-accensione-dell-albero-
+ di-natale-a-torre-alemanna.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
+ nola-2026-12-04-accensione-dell-albero-di-natale-a-torre-alemanna.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-04-iva-zanicchi-e-samuel-peron-viva-la-mamma@chesifac
  erignola
 DTSTAMP:20261202T000000Z
@@ -213,20 +231,20 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-01-03-ico-suoni-del-sud-gran-gala-di-capodanno@chesiface
+UID:cerignola-2027-01-02-gran-gala-di-capodanno-ico-suoni-del-sud@chesiface
  rignola
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270103
-DTEND;VALUE=DATE:20270104
-SUMMARY:Ico Suoni Del Sud "gran Gala Di Capodanno" – Cerignola
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Gran Galà di Capodanno – ICO Suoni del Sud – Cerignola
 LOCATION:Roma Teatro Cinema E…\, Corso Roma\, 49\, Cerignola
-DESCRIPTION:Dom 03 Gen 2027\nMaestro: Emilia Di Pasquale Orcestra ICO Suoni
-  del Sud\nAccesso: Non specificato nella fonte\nVerifica variazioni\, orar
- i e fonte nella scheda.\nhttps://francescocompierchio.github.io/che-si-fa-
- cerignola/eventi/cerignola-2027-01-03-ico-suoni-del-sud-gran-gala-di-capod
- anno.html
+DESCRIPTION:Sab 02 Gen 2027 · Ore 21:00\nOrchestra ICO Suoni del Sud diret
+ ta da Emilia Di Pasquale. Apertura porte alle 20:30\, sipario alle 21:00.\
+ nAccesso: Non specificato nella fonte\nVerifica variazioni\, orari e fonte
+  nella scheda.\nhttps://francescocompierchio.github.io/che-si-fa-cerignola
+ /eventi/cerignola-2027-01-02-gran-gala-di-capodanno-ico-suoni-del-sud.html
 URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2027-01-03-ico-suoni-del-sud-gran-gala-di-capodanno.html
+ nola-2027-01-02-gran-gala-di-capodanno-ico-suoni-del-sud.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -995,26 +1013,6 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/trani
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:barletta-2026-12-06-christmas-wonderland-si-aprono-le-porte-del-villagg
- io-al-castello-di-barletta@chesifacerignola
-DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20261207
-SUMMARY:"Christmas Wonderland"\, si aprono le porte del villaggio al Castel
- lo di Barletta – Barletta
-LOCATION:Castello di Barletta Domani 6 dicembre alle ore 17\, Barletta
-DESCRIPTION:Dom 06 Dic 2026 · Ore 17:30\nDomani 6 dicembre alle ore 17.30 
- l'inaugurazione ufficiale aperta a grandi e piccini\nAccesso: Non specific
- ato nella fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps:
- //francescocompierchio.github.io/che-si-fa-cerignola/eventi/barletta-2026-
- 12-06-christmas-wonderland-si-aprono-le-porte-del-villaggio-al-castello-di
- -barletta.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
- tta-2026-12-06-christmas-wonderland-si-aprono-le-porte-del-villaggio-al-ca
- stello-di-barletta.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:barletta-2026-12-06-agroarcheotrekking-4-0-a-canne-della-battaglia-un-c
  ammino-inclusivo-tra-natura-cult@chesifacerignola
 DTSTAMP:20261202T000000Z
@@ -1091,25 +1089,6 @@ DESCRIPTION:Dom 06 Dic 2026\nQuest'anno a portare l'atmosfera di Natale a F
 URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
  a-2026-12-06-foggia-candlenight-il-concerto-di-natale-tra-5000-candele.htm
  l
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:barletta-2026-12-06-in-viaggio-verso-christmas-wonderland-al-castello-d
- i-barletta@chesifacerignola
-DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20270108
-SUMMARY:In viaggio verso "Christmas Wonderland" al Castello di Barletta –
-  Barletta
-LOCATION:viaggio verso\, Barletta
-DESCRIPTION:Dal 06 Dic al 07 Gen 2027\nEcco tutti i dettagli su ingresso e 
- biglietti\nAccesso: Gratuito\nVerifica variazioni\, orari e fonte nella sc
- heda.\nhttps://francescocompierchio.github.io/che-si-fa-cerignola/eventi/b
- arletta-2026-12-06-in-viaggio-verso-christmas-wonderland-al-castello-di-ba
- rletta.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
- tta-2026-12-06-in-viaggio-verso-christmas-wonderland-al-castello-di-barlet
- ta.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1386,26 +1365,6 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:canosa-di-puglia-2026-12-11-domani-l-accensione-dell-albero-e-delle-lum
- inarie-natalizie-in-p-zza-vittorio-veneto@chesifacerignola
-DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-SUMMARY:Domani l'accensione dell'Albero e delle luminarie natalizie in P.zz
- a Vittorio Veneto – Canosa di Puglia
-LOCATION:Villa Comunale e delle luminarie\, Canosa di Puglia
-DESCRIPTION:Ven 11 Dic 2026\nTutto pronto a Canosa di Puglia per l'inizio u
- fficiale delle festività natalizie\nAccesso: Non specificato nella fonte\
- nVerifica variazioni\, orari e fonte nella scheda.\nhttps://francescocompi
- erchio.github.io/che-si-fa-cerignola/eventi/canosa-di-puglia-2026-12-11-do
- mani-l-accensione-dell-albero-e-delle-luminarie-natalizie-in-p-zza-vittori
- o-veneto.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/canos
- a-di-puglia-2026-12-11-domani-l-accensione-dell-albero-e-delle-luminarie-n
- atalizie-in-p-zza-vittorio-veneto.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:canosa-di-puglia-2026-12-11-sagra-della-sfogliatella-3-edizione@chesifa
  cerignola
 DTSTAMP:20261202T000000Z
@@ -1485,43 +1444,22 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/manfr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:canosa-di-puglia-2026-12-12-domani-l-accensione-dell-albero-e-delle-lum
- inarie-natalizie-in-p-zza-vittorio-veneto@chesifacerignola
-DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-SUMMARY:Domani l'accensione dell'Albero e delle luminarie natalizie in P.zz
- a Vittorio Veneto – Canosa di Puglia
-LOCATION:Villa Comunale e delle luminarie\, Canosa di Puglia
-DESCRIPTION:Sab 12 Dic 2026\nTutto pronto a Canosa di Puglia per l'inizio u
- fficiale delle festività natalizie\nAccesso: Non specificato nella fonte\
- nVerifica variazioni\, orari e fonte nella scheda.\nhttps://francescocompi
- erchio.github.io/che-si-fa-cerignola/eventi/canosa-di-puglia-2026-12-12-do
- mani-l-accensione-dell-albero-e-delle-luminarie-natalizie-in-p-zza-vittori
- o-veneto.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/canos
- a-di-puglia-2026-12-12-domani-l-accensione-dell-albero-e-delle-luminarie-n
- atalizie-in-p-zza-vittorio-veneto.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:canosa-di-puglia-2026-12-13-domani-l-accensione-dell-albero-e-delle-lum
- inarie-natalizie-in-p-zza-vittorio-veneto@chesifacerignola
+UID:barletta-2026-12-13-domenica-13-dicembre-indie-italy-at-atrio22@chesifa
+ cerignola
 DTSTAMP:20261202T000000Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
-SUMMARY:Domani l'accensione dell'Albero e delle luminarie natalizie in P.zz
- a Vittorio Veneto – Canosa di Puglia
-LOCATION:Villa Comunale e delle luminarie\, Canosa di Puglia
-DESCRIPTION:Dom 13 Dic 2026\nTutto pronto a Canosa di Puglia per l'inizio u
- fficiale delle festività natalizie\nAccesso: Non specificato nella fonte\
- nVerifica variazioni\, orari e fonte nella scheda.\nhttps://francescocompi
- erchio.github.io/che-si-fa-cerignola/eventi/canosa-di-puglia-2026-12-13-do
- mani-l-accensione-dell-albero-e-delle-luminarie-natalizie-in-p-zza-vittori
- o-veneto.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/canos
- a-di-puglia-2026-12-13-domani-l-accensione-dell-albero-e-delle-luminarie-n
- atalizie-in-p-zza-vittorio-veneto.html
+SUMMARY:Domenica 13 Dicembre - INDIE ITALY at ATRIO22 – Barletta
+LOCATION:15 Via Leonardo da Vinci\, Barletta
+DESCRIPTION:Dom 13 Dic 2026 · Ore 19:00\nSerata in club. NON È SOLO INDIE
+ . È UN MODO DI SENTIRSI A CASA. Le canzoni che hanno fatto da colonna son
+ ora ai nostri viaggi\, agli amori sbagliati\, alle notti infinite e a quei
+  momenti che non sapevamo sarebbero divent\nAccesso: Consulta la bigliette
+ ria\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://francescoc
+ ompierchio.github.io/che-si-fa-cerignola/eventi/barletta-2026-12-13-domeni
+ ca-13-dicembre-indie-italy-at-atrio22.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
+ tta-2026-12-13-domenica-13-dicembre-indie-italy-at-atrio22.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

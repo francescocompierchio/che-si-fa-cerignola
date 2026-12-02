@@ -62,6 +62,24 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-04-accensione-dell-albero-di-natale-a-torre-alemanna@
+ chesifacerignola
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:Accensione dell’albero di Natale a Torre Alemanna – Cerignola
+LOCATION:SP95\, Borgo Libertà\, Cerignola
+DESCRIPTION:Ven 04 Dic 2026 · Ore 17:30\nAccensione dell’albero di Natal
+ e nel complesso museale di Borgo Libertà\, con attività per famiglie. Co
+ nsulta il programma alla fonte.\nAccesso: Ingresso gratuito\nVerifica vari
+ azioni\, orari e fonte nella scheda.\nhttps://francescocompierchio.github.
+ io/che-si-fa-cerignola/eventi/cerignola-2026-12-04-accensione-dell-albero-
+ di-natale-a-torre-alemanna.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
+ nola-2026-12-04-accensione-dell-albero-di-natale-a-torre-alemanna.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-04-iva-zanicchi-e-samuel-peron-viva-la-mamma@chesifac
  erignola
 DTSTAMP:20261202T000000Z
@@ -213,20 +231,20 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-01-03-ico-suoni-del-sud-gran-gala-di-capodanno@chesiface
+UID:cerignola-2027-01-02-gran-gala-di-capodanno-ico-suoni-del-sud@chesiface
  rignola
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270103
-DTEND;VALUE=DATE:20270104
-SUMMARY:Ico Suoni Del Sud "gran Gala Di Capodanno" – Cerignola
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Gran Galà di Capodanno – ICO Suoni del Sud – Cerignola
 LOCATION:Roma Teatro Cinema E…\, Corso Roma\, 49\, Cerignola
-DESCRIPTION:Dom 03 Gen 2027\nMaestro: Emilia Di Pasquale Orcestra ICO Suoni
-  del Sud\nAccesso: Non specificato nella fonte\nVerifica variazioni\, orar
- i e fonte nella scheda.\nhttps://francescocompierchio.github.io/che-si-fa-
- cerignola/eventi/cerignola-2027-01-03-ico-suoni-del-sud-gran-gala-di-capod
- anno.html
+DESCRIPTION:Sab 02 Gen 2027 · Ore 21:00\nOrchestra ICO Suoni del Sud diret
+ ta da Emilia Di Pasquale. Apertura porte alle 20:30\, sipario alle 21:00.\
+ nAccesso: Non specificato nella fonte\nVerifica variazioni\, orari e fonte
+  nella scheda.\nhttps://francescocompierchio.github.io/che-si-fa-cerignola
+ /eventi/cerignola-2027-01-02-gran-gala-di-capodanno-ico-suoni-del-sud.html
 URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2027-01-03-ico-suoni-del-sud-gran-gala-di-capodanno.html
+ nola-2027-01-02-gran-gala-di-capodanno-ico-suoni-del-sud.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

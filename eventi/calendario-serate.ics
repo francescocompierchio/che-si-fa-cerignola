@@ -42,6 +42,23 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-01-02-gran-gala-di-capodanno-ico-suoni-del-sud@chesiface
+ rignola
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Gran Galà di Capodanno – ICO Suoni del Sud – Cerignola
+LOCATION:Roma Teatro Cinema E…\, Corso Roma\, 49\, Cerignola
+DESCRIPTION:Sab 02 Gen 2027 · Ore 21:00\nOrchestra ICO Suoni del Sud diret
+ ta da Emilia Di Pasquale. Apertura porte alle 20:30\, sipario alle 21:00.\
+ nAccesso: Non specificato nella fonte\nVerifica variazioni\, orari e fonte
+  nella scheda.\nhttps://francescocompierchio.github.io/che-si-fa-cerignola
+ /eventi/cerignola-2027-01-02-gran-gala-di-capodanno-ico-suoni-del-sud.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
+ nola-2027-01-02-gran-gala-di-capodanno-ico-suoni-del-sud.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:manfredonia-2026-12-02-kara-music-quiz-2-0-harry-potter-night-marilyn@c
  hesifacerignola
 DTSTAMP:20261202T000000Z
@@ -487,6 +504,25 @@ DESCRIPTION:Ven 11 Dic 2026\nSerata in club pubblicata sul calendario Xceed
  etta-2026-12-11-habibi-with-octave-one-live.html
 URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
  tta-2026-12-11-habibi-with-octave-one-live.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barletta-2026-12-13-domenica-13-dicembre-indie-italy-at-atrio22@chesifa
+ cerignola
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Domenica 13 Dicembre - INDIE ITALY at ATRIO22 – Barletta
+LOCATION:15 Via Leonardo da Vinci\, Barletta
+DESCRIPTION:Dom 13 Dic 2026 · Ore 19:00\nSerata in club. NON È SOLO INDIE
+ . È UN MODO DI SENTIRSI A CASA. Le canzoni che hanno fatto da colonna son
+ ora ai nostri viaggi\, agli amori sbagliati\, alle notti infinite e a quei
+  momenti che non sapevamo sarebbero divent\nAccesso: Consulta la bigliette
+ ria\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://francescoc
+ ompierchio.github.io/che-si-fa-cerignola/eventi/barletta-2026-12-13-domeni
+ ca-13-dicembre-indie-italy-at-atrio22.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/barle
+ tta-2026-12-13-domenica-13-dicembre-indie-italy-at-atrio22.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
