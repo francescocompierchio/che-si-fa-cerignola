@@ -8,6 +8,18 @@ on:
       - 'tests/event-stats*.cjs'
       - '.github/workflows/test-event-stats.yml'
       - 'scripts/sync-event-stats.cjs'
+      - 'ui.css'
+      - 'ui.js'
+      - 'community.css'
+      - 'app-extras.js'
+      - 'side-panels.js'
+      - 'event-tools.js'
+      - 'event-page.js'
+      - 'pull-refresh.js'
+      - 'csf-icon-v2.svg'
+      - 'csf-icon-maskable-v2.svg'
+      - 'tests/browser-smoke.cjs'
+
   workflow_dispatch:
 permissions:
   contents: read

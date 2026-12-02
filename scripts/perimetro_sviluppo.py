@@ -1,0 +1,90 @@
+"""Perimetro verificabile per lo sviluppo interattivo autorizzato dal titolare.
+
+Eseguire la versione presente su origin/main, non quella del candidato.
+Controllo di percorso e integrità minima: non sostituisce la revisione del diff.
+"""
+import json
+import re
+import subprocess
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
+
+ALLOWED = frozenset(["index.html","ui.css","ui.js","community.css","app-extras.js","side-panels.js","event-tools.js","event-page.js","pull-refresh.js","csf-icon-v2.svg","csf-icon-maskable-v2.svg","tests/browser-smoke.cjs"])
+
+def validate_raw(raw):
+    """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
+    fields = raw.split(b"\0")
+    if fields[-1] != b"":
+        raise ValueError("Diff Git non terminato")
+    changed = set()
+    fields = fields[:-1]
+    if len(fields) % 2:
+        raise ValueError("Formato diff Git inatteso")
+    for pos in range(0, len(fields), 2):
+        meta = fields[pos].decode("ascii").split()
+        path = fields[pos + 1].decode("utf-8")
+        if len(meta) != 5 or not meta[0].startswith(":"):
+            raise ValueError("Metadati Git inattesi")
+        old, new, _, _, status = meta
+        if (path not in ALLOWED or new != "100644" or
+                (status, old) not in {("M", ":100644"), ("A", ":000000")} or
+                path in changed):
+            raise ValueError("Modifica fuori perimetro: " + repr(path))
+        changed.add(path)
+    if not changed:
+        raise ValueError("Nessuna modifica di prodotto")
+    return changed
+
+class Scripts(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.external = []
+        self.protected = []
+    def handle_starttag(self, tag, attrs):
+        if tag != "script":
+            return
+        src = dict(attrs).get("src")
+        if not src:
+            return
+        u = urlsplit(src)
+        if u.scheme or u.netloc:
+            self.external.append(src)
+        elif u.path.lstrip("./") in {"metrics.js", "public-views.js", "quick-report.js",
+              "community-config.js", "community-auth-flow.js", "community-auth-callback.js", "community.js"}:
+            self.protected.append(src)
+
+def protected_values(html):
+    marker = re.search(r"(?m)^\s*const eventiEditoriali\s*=\s*", html)
+    if not marker:
+        raise ValueError("Archivio editoriale non trovato")
+    archive, _ = json.JSONDecoder().raw_decode(html[marker.end():])
+    if not isinstance(archive, list):
+        raise ValueError("Archivio editoriale non valido")
+    config = re.search(r"(?ms)^    const firebaseConfig = \{.*?^    \};", html)
+    if not config:
+        raise ValueError("Configurazione Firebase non trovata")
+    parser = Scripts()
+    parser.feed(html)
+    return archive, config.group(0), parser.external, parser.protected
+
+def validate_index(before, after):
+    if protected_values(before) != protected_values(after):
+        raise ValueError("Archivio editoriale, configurazione Firebase o script protetti modificati")
+
+def git(*args):
+    return subprocess.check_output(["git", *args])
+
+def main():
+    subprocess.run(["git", "merge-base", "--is-ancestor", "origin/main", "HEAD"], check=True)
+    changed = validate_raw(git("diff", "--raw", "-z", "--no-renames", "origin/main", "HEAD"))
+    if "index.html" in changed:
+        validate_index(git("show", "origin/main:index.html").decode("utf-8"),
+                       git("show", "HEAD:index.html").decode("utf-8"))
+    print("Perimetro sviluppo valido:", ", ".join(sorted(changed)))
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, UnicodeError, subprocess.CalledProcessError) as exc:
+        # Non stampare contenuti dei file o configurazioni.
+        raise SystemExit("Perimetro sviluppo non valido: " + str(exc))
