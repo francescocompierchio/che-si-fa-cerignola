@@ -1316,6 +1316,87 @@ html[data-csf-theme="dark"] #events-container details.is-featured{background:lin
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
  #events-container details:not([open]):hover{transform:translateY(-1px);box-shadow:0 5px 15px var(--depth-contact)}
 }
+
+/* CSF Editorial 2026-12-02 — identity, discovery and event cards. */
+:root{--csf-ink:#0b1c35;--csf-champagne:#efd08b;--csf-paper:#f6f7fa;--csf-card-shadow:0 7px 24px #1027460d;--csf-section:#4a617d}
+body{background:var(--csf-paper)}
+html[data-csf-theme="dark"]{--csf-paper:#0a1322;--csf-card-shadow:0 7px 24px #0003;--csf-section:#a9bdd7}
+html[data-csf-theme="dark"] body{background:var(--csf-paper)}
+.top-nav{background:var(--card);box-shadow:0 1px 0 var(--border)}
+.hero{background:radial-gradient(ellipse at 100% 5%,#2b65b5 0,transparent 58%),linear-gradient(125deg,#08172e,#102e59 70%,#1d4b8c);padding:24px 20px 25px;border:0;border-bottom:3px solid var(--csf-champagne);border-radius:0 0 32px 32px;box-shadow:0 12px 28px #10284b25;margin-bottom:18px}
+.hero::before{opacity:0}
+.hero::after{right:-70px;top:-115px;width:280px;height:280px;border-color:#efd08b35;box-shadow:0 0 0 20px #efd08b0a,0 0 0 46px #efd08b07}
+.csf-hero-kicker{display:flex;align-items:center;gap:8px;font-size:.67rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#f5d894;margin-bottom:8px}
+.csf-hero-kicker::before{content:"";width:22px;height:2px;background:#efd08b;border-radius:4px}
+.hero h1{font-size:clamp(2rem,7.5vw,3rem);line-height:1.04;font-weight:900;letter-spacing:-.055em;max-width:16ch;margin:0 0 9px;text-shadow:none}
+.hero p{font-size:.92rem;line-height:1.45;max-width:43ch;color:#e3edff}
+.hero .stats-row{margin-top:13px;gap:6px}
+.hero .counter{background:#efd08b;color:#10243f;box-shadow:none}
+.hero .live-pill{background:#ffffff12;border:1px solid #ffffff26;box-shadow:none}
+main{max-width:820px}
+.csf-search-wrap{position:relative;margin:0 0 14px}
+.csf-search-wrap svg{position:absolute;left:15px;top:15px;width:22px;height:22px;color:var(--accent);pointer-events:none}
+.csf-search-wrap .search-box{padding-left:46px;min-height:52px;margin:0;border-radius:17px;background:var(--card);box-shadow:var(--csf-card-shadow)}
+.discovery-toolbar{margin-bottom:16px}
+.discovery-actions .discovery-btn{border-radius:13px;min-height:46px;font-weight:800}
+.smart-filters{background:none;border:0;box-shadow:none;padding:0 0 5px;margin:0 0 14px;border-radius:0}
+.smart-filters-label,.csf-filter-label{display:block;color:var(--text);font-size:1.03rem;font-weight:850;letter-spacing:-.025em;text-transform:none;margin:0 0 8px}
+.smart-filters-row{gap:8px;padding:2px 2px 5px;scroll-snap-type:x proximity}
+.smart-filter-btn{min-width:76px;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:16px;background:var(--card);border:1px solid var(--border);box-shadow:var(--csf-card-shadow);font-size:.72rem;scroll-snap-align:start}
+.smart-filter-btn .csf-category-icon{font-size:1.35rem;line-height:1.2}
+.smart-filter-btn[data-smart-filter="NIGHT"]:not(.active),.smart-filter-btn[data-smart-filter="TONIGHT"]:not(.active){background:linear-gradient(145deg,#102b50,#1a4884);color:#fff;border-color:#254e80}
+.smart-filter-btn.active{background:#1746a2;color:#fff;border-color:#a9c9ff;outline:2px solid #efd08b;outline-offset:-3px}
+.agenda-panel{background:var(--card);border-radius:18px;box-shadow:var(--csf-card-shadow);margin:0 0 16px}
+.filters{margin-bottom:16px}
+.filter-btn{border-radius:12px;min-height:44px;box-shadow:none}
+.csf-events-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:5px 0 12px;padding:0 2px}
+.csf-events-heading h2{margin:0;font-size:1.47rem;font-weight:850;letter-spacing:-.045em;line-height:1.15}
+.csf-events-heading small{display:block;color:var(--csf-section);font-size:.73rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+#events-container{gap:16px}
+#events-container details{padding:16px;border:1px solid var(--border);border-radius:23px;background:var(--card);box-shadow:var(--csf-card-shadow);overflow-wrap:anywhere;scroll-margin-top:135px}
+#events-container details[open]{border-color:#9bb4d7;box-shadow:var(--csf-card-shadow)}
+#events-container details.is-featured,html[data-csf-theme="dark"] #events-container details.is-featured{background:radial-gradient(ellipse at 100% 0,#294b75 0,transparent 65%),linear-gradient(145deg,#0b1c35,#142e51);color:#f7f9ff;border:1px solid #cfa75d;border-radius:23px;box-shadow:0 8px 26px #142b4f2c}
+#events-container details.is-today:not(.is-featured){border-left:4px solid var(--today)}
+#events-container summary{padding-right:0}
+#events-container .meta-top{margin:0 50px 9px 0;min-height:40px;justify-content:flex-start;align-content:center;gap:5px;color:var(--accent);font-size:.72rem;font-weight:750}
+#events-container .meta-top>span{display:block;max-width:100%}
+#events-container summary h3{margin:0 0 9px;font-size:clamp(1.13rem,4.7vw,1.45rem);line-height:1.22;font-weight:850;letter-spacing:-.035em}
+#events-container .summary-info{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;margin-bottom:10px;font-size:.85rem;line-height:1.4}
+#events-container .summary-info b{display:inline-block;background:var(--premium-selected);color:var(--text);padding:5px 9px;border-radius:9px;font-size:.81rem}
+#events-container .csf-event-place{color:var(--muted);font-weight:550;min-width:0}
+#events-container .csf-event-place::before{content:"⌖ ";font-weight:800}
+#events-container .toggle-hint{display:inline-flex;align-items:center;min-height:30px;font-size:.78rem;font-weight:800;color:var(--accent)}
+#events-container .badge-featured{background:#efd08b;color:#132845;font-size:.67rem;padding:4px 8px;letter-spacing:.025em}
+#events-container details.is-featured .meta-top,#events-container details.is-featured .toggle-hint{color:#f1d591}
+#events-container details.is-featured .summary-info b{background:#ffffff18;color:#fff}
+#events-container details.is-featured .csf-event-place,#events-container details.is-featured .summary-info{color:#dce7f8}
+#events-container details.is-featured .details-body{border-color:#ffffff30}
+#events-container details.is-featured .access-tag{background:#ffffff18;color:#edf3ff}
+#events-container details.is-featured [data-csf-event-stats]{color:#e1e9f8}
+#events-container .csf-poster-stage{margin:0 0 13px;border-radius:16px;background:#081526;border:1px solid #ffffff24;display:grid;place-items:center;overflow:hidden}
+#events-container .csf-poster-stage[hidden]{display:none}
+#events-container .csf-poster-stage .event-poster{width:100%;height:clamp(190px,52vw,280px);max-width:100%;max-height:none;object-fit:contain;display:block;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+#events-container details[open] .csf-poster-stage .event-poster{height:auto;max-height:min(75vh,720px);width:auto;max-width:100%}
+#events-container .favorite-toggle{top:14px;right:14px;width:44px;height:44px;border-radius:14px;box-shadow:none}
+#events-container details.is-featured .favorite-toggle:not(.saved){background:#ffffff12;border-color:#ffffff38;color:#efd08b}
+#events-container .details-body{margin-top:8px;padding-top:14px}
+#events-container .actions{gap:8px}
+#events-container .actions .btn{font-weight:750}
+@media(max-width:600px){
+ .hero{padding:20px 17px 19px;margin-bottom:14px;border-radius:0 0 26px 26px}
+ .hero p{font-size:.85rem}
+ .hero h1{font-size:clamp(1.85rem,7.9vw,2.4rem)}
+ .hero .stats-row{margin-top:10px}
+ main{padding-inline:13px}
+ #events-container details{padding:14px;border-radius:20px}
+ #events-container details.is-featured,html[data-csf-theme="dark"] #events-container details.is-featured{border-radius:20px}
+ .mobile-dock{padding:6px;gap:5px}
+ .mobile-dock .dock-btn{min-height:48px}
+}
+@media(min-width:601px){
+ .hero-inner{max-width:820px}
+ #events-container details.is-featured{padding:20px}
+}
 </style>
   <link rel="stylesheet" href="community.css?v=8">
 </head>
@@ -1343,8 +1424,9 @@ html[data-csf-theme="dark"] #events-container details.is-featured{background:lin
 
   <header class="hero">
     <div class="hero-inner">
+      <span class="csf-hero-kicker">Il tuo territorio, da vivere</span>
       <h1>Che Si Fa Cerignola</h1>
-      <p>Cerignola e dintorni a 360° (raggio 50 km): serate, attività serali e diurne, famiglie ed escursioni.</p>
+      <p>Serate, musica, food, famiglie e natura. Scopri cosa fare a Cerignola e nei dintorni, fino a 50 km.</p>
       <div class="stats-row">
         <span class="counter" id="event-counter" title="Eventi in programma">Caricamento…</span>
         <span class="live-pill" id="live-pill" style="display:none;">
@@ -1359,23 +1441,23 @@ html[data-csf-theme="dark"] #events-container details.is-featured{background:lin
   </header>
 
   <main>
-    <input type="search" id="search-input" class="search-box" placeholder="Es. discoteche a Trani sabato sera..." aria-label="Cerca evento o attività" />
+    <div class="csf-search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input type="search" id="search-input" class="search-box" placeholder="Es. discoteche a Trani sabato sera..." aria-label="Cerca evento o attività" /></div>
 
     <section class="discovery-toolbar" aria-label="Strumenti per esplorare"><div class="discovery-actions"><button type="button" class="discovery-btn active" id="quick-all" aria-pressed="true">✨ Tutti</button><button type="button" class="discovery-btn" id="quick-weekend" aria-pressed="false">🌿 Weekend</button><button type="button" class="discovery-btn" id="quick-favorites" aria-pressed="false">☆ Salvati <span class="count" id="favorites-count">0</span></button><button type="button" class="discovery-btn" id="surprise-me" aria-label="Sorprendimi" title="Sorprendimi">🎲</button></div></section>
     <section id="saved-plan-share" class="saved-plan-share" hidden><div><strong>Il tuo piano è pronto?</strong><span>Condividi in un messaggio tutti gli eventi e le idee che hai salvato</span></div><button type="button" id="btn-share-saved-plan" class="discovery-btn active">↗ Condividi il mio piano</button></section>
     <section id="weekend-share" class="saved-plan-share" hidden><div><strong>Organizza il weekend con gli amici</strong><span>Condividi una selezione aggiornata delle proposte del fine settimana.</span></div><button type="button" id="btn-share-weekend" class="discovery-btn active">↗ Condividi weekend</button></section>
     <div class="smart-filters" aria-label="Filtri intelligenti">
-      <span class="smart-filters-label">Scopri per tema o compagnia</span>
+      <span class="smart-filters-label">Cosa ti va di fare?</span>
       <div class="smart-filters-row">
-        <button type="button" class="smart-filter-btn" data-smart-filter="NIGHT" aria-pressed="false">🌙 Serate</button>
-        <button type="button" class="smart-filter-btn" data-smart-filter="TONIGHT" aria-pressed="false">🌙 Stasera</button>
-        <button type="button" class="smart-filter-btn" data-smart-filter="FREE" aria-pressed="false">🟢 Gratis</button>
-        <button type="button" class="smart-filter-btn" data-smart-filter="FAMILY" aria-pressed="false">👨‍👩‍👧 Famiglie</button>
-        <button type="button" class="smart-filter-btn" data-smart-filter="NATURE" aria-pressed="false">🌳 Natura</button>
-        <button type="button" class="smart-filter-btn" data-smart-filter="NEXT7" aria-pressed="false">📅 7 giorni</button>
-        <button type="button" class="smart-filter-btn" data-smart-filter="COUPLE" aria-pressed="false">💑 A due</button>
-        <button type="button" class="smart-filter-btn" data-smart-filter="FRIENDS" aria-pressed="false">👥 Con amici</button>
-        <button type="button" class="smart-filter-btn" data-smart-filter="CULTURE" aria-pressed="false">🎭 Cultura</button>
+        <button type="button" class="smart-filter-btn" data-smart-filter="NIGHT" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true">🌙</span><span>Serate</span></button>
+        <button type="button" class="smart-filter-btn" data-smart-filter="TONIGHT" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true">🌙</span><span>Stasera</span></button>
+        <button type="button" class="smart-filter-btn" data-smart-filter="FREE" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true">🟢</span><span>Gratis</span></button>
+        <button type="button" class="smart-filter-btn" data-smart-filter="FAMILY" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true">👨‍👩‍👧</span><span>Famiglie</span></button>
+        <button type="button" class="smart-filter-btn" data-smart-filter="NATURE" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true">🌳</span><span>Natura</span></button>
+        <button type="button" class="smart-filter-btn" data-smart-filter="NEXT7" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true">📅</span><span>7 giorni</span></button>
+        <button type="button" class="smart-filter-btn" data-smart-filter="COUPLE" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true">💑</span><span>A due</span></button>
+        <button type="button" class="smart-filter-btn" data-smart-filter="FRIENDS" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true">👥</span><span>Con amici</span></button>
+        <button type="button" class="smart-filter-btn" data-smart-filter="CULTURE" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true">🎭</span><span>Cultura</span></button>
       </div>
     </div>
     <section class="agenda-panel" aria-label="Agenda degli eventi e date future">
@@ -1390,8 +1472,9 @@ html[data-csf-theme="dark"] #events-container details.is-featured{background:lin
       </div>
       <p id="agenda-selected-info" class="agenda-selected-info" aria-live="polite" hidden></p>
     </section>
+    <div class="csf-filter-label">Esplora per zona e categoria</div>
     <div class="filters" id="filters"></div>
-    <h2 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Elenco degli eventi</h2>
+    <div class="csf-events-heading"><div><small>La tua prossima uscita</small><h2 id="csf-events-title">Eventi da scoprire</h2></div></div>
     <div id="events-container"></div>
   </main>
 
@@ -3724,6 +3807,8 @@ html[data-csf-theme="dark"] #events-container details.is-featured{background:lin
       });
       const numeroEsperienze = filtrati.filter(ev => ev.tipoContenuto === "esperienza").length;
       const numeroEventi = filtrati.length - numeroEsperienze;
+      const heading = document.getElementById("csf-events-title");
+      if (heading) heading.textContent = modalitaRapida === "FAVORITES" ? "I tuoi salvati" : modalitaRapida === "WEEKEND" ? "Il tuo weekend" : filtroSmart === "TONIGHT" ? "Cosa fare stasera" : filtroSmart === "NIGHT" ? "Serate e movida" : "Eventi da scoprire";
       counterBadge.textContent = `${numeroEventi} ${numeroEventi === 1 ? "evento" : "eventi"}`;
       counterBadge.setAttribute("aria-label", `${numeroEventi} ${numeroEventi === 1 ? "evento in programma" : "eventi in programma"}`);
 
@@ -3735,6 +3820,7 @@ html[data-csf-theme="dark"] #events-container details.is-featured{background:lin
         return;
       }
 
+      let anteprimeDisponibili = 4;
       filtrati.forEach(ev => {
         const isToday = ev.tipoContenuto !== "esperienza" && oggi >= ev.dataInizio && oggi <= ev.dataFine;
         const details = document.createElement("details");
@@ -3780,7 +3866,10 @@ html[data-csf-theme="dark"] #events-container details.is-featured{background:lin
         const boldDate = document.createElement("b");
         boldDate.textContent = ev.dataTesto;
         info.appendChild(boldDate);
-        info.append(` · ${ev.luogo}`);
+        const place = document.createElement("span");
+        place.className = "csf-event-place";
+        place.textContent = ev.luogo || ev.citta || "";
+        info.appendChild(place);
         if (ev.tipoContenuto === "esperienza" && ev.adattoA) info.append(` · ${ev.adattoA}`);
 
         const hint = document.createElement("span");
@@ -3800,16 +3889,34 @@ html[data-csf-theme="dark"] #events-container details.is-featured{background:lin
           poster.loading = "lazy";
           poster.decoding = "async";
           window.CsfMetrics?.observePoster?.(ev,poster);
-          // Scarica la locandina soltanto quando viene aperta la scheda.
+          // Vetrina limitata a quattro locandine locali: nessun fetch anticipato verso terzi.
+          let previewPath = "";
+          if (ev.inEvidenza && anteprimeDisponibili > 0) {
+            try {
+              const u = new URL(ev.locandinaUrl, APP_URL), base = new URL("locandine/", APP_URL);
+              if (u.origin === base.origin && !u.username && !u.password && u.pathname.startsWith(base.pathname)) {
+                const name = u.pathname.slice(base.pathname.length);
+                if (/^[a-zA-Z0-9_-]+\.(?:avif|webp|png|jpe?g)$/i.test(name)) previewPath = "locandine/" + name;
+              }
+            } catch (_) {}
+          }
+          let stage = null;
+          if (previewPath) {
+            anteprimeDisponibili--;
+            stage = document.createElement("div");
+            stage.className = "csf-poster-stage";
+            stage.appendChild(poster);
+            summary.insertBefore(stage, title);
+          } else body.appendChild(poster);
+          poster.onerror = () => { if (stage) stage.hidden = true; else poster.style.display = "none"; };
+          // Un solo elemento immagine, una sola osservazione statistica.
           const caricaLocandina = () => {
-            if (details.open && !poster.hasAttribute("src")) {
-              poster.src = ev.locandinaUrl.trim();
+            if ((previewPath || details.open) && !poster.hasAttribute("src")) {
+              poster.src = previewPath || ev.locandinaUrl.trim();
             }
           };
           details.addEventListener("toggle", caricaLocandina);
           caricaLocandina();
-          poster.onerror = () => { poster.style.display = "none"; };
-          body.appendChild(poster);
         }
 
         const desc = document.createElement("p");
