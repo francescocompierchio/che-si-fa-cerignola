@@ -22,6 +22,10 @@
 
 Su autorizzazione esplicita del titolare del 2 dicembre 2026, è ammessa esclusivamente la rifinitura CSS già revisionata staticamente nella PR #168. Il gate controlla il nome esatto del ramo, la presenza del solo file index.html e l'identità dei blob Git di partenza e di arrivo. Ogni modifica successiva, anche sullo stesso ramo, richiede una nuova revisione. Restano obbligatori le due suite Python, i controlli SEO, il controllo dei registri, i test web, mobile e credenziali. Il divieto generale di modifiche al frontend, ai workflow e alle protezioni rimane invariato per la manutenzione autonoma. Questa variazione di policy è separata dal codice grafico e richiede revisione del titolare prima dell'integrazione.
 
+## Eccezione restyling editoriale una tantum — PR #170
+
+Il proprietario ha richiesto il restyling completo in data 2 dicembre 2026. Si propone l'autorizzazione esclusivamente per il ramo agente/restyling-editoriale-20261202 e la coppia esatta index.html / tests/browser-smoke.cjs, identificati dai quattro blob Git (prima e dopo) riportati nel gate. Nessun altro file o versione è autorizzato. Tutte le suite preesistenti restano obbligatorie e il test browser include anche i nuovi controlli di anteprima; nessun merge prima dei risultati positivi sul candidato esatto. Non si autorizza il frontend alla manutenzione autonoma ordinaria né si modificano credenziali, Firebase, costi, permessi o workflow di produzione. La policy è una PR separata soggetta alla revisione del titolare.
+
 ## Arresto
 
 L'apprendimento operativo resta parte della raccolta programmata. L'agente IA può essere sospeso dalle attività programmate di ChatGPT. Il workflow di verifica non ha un proprio timer e non pubblica sul sito.
