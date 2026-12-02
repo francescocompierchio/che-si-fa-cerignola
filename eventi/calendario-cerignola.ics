@@ -45,6 +45,28 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-11-30-natale-in-biblioteca-calendario-delle-attivita@che
+ sifacerignola
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261224
+SUMMARY:Natale in Biblioteca – calendario delle attività – Cerignola
+LOCATION:Via Cesare Battisti 11-13\, Cerignola (FG)
+DESCRIPTION:Dal 30 Nov al 23 Dic 2026 · Date e orari da programma\nRassegn
+ a natalizia con appuntamenti in giorni specifici\, non un evento quotidian
+ o. Tra le prossime attività: 10 dicembre ore 17 laboratorio Il pettirosso
+  e Babbo Natale (5–6 anni)\; 11 dicembre ore 16:30 laboratorio di uncine
+ tto\; 14 dicembre ore 17 giochi da tavolo\; 15 dicembre ore 17 laboratorio
+  musicale (0–24 mesi) e ore 17:30 gruppo di lettura\; 16 dicembre ore 17
+ :30 tombolata di comunità\; 17…\nAccesso: Gratuito\; alcuni incontri a 
+ numero chiuso\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://
+ francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerignola-2026-1
+ 1-30-natale-in-biblioteca-calendario-delle-attivita.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
+ nola-2026-11-30-natale-in-biblioteca-calendario-delle-attivita.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-02-serata-quiz-il-cervellone-gold-fashion@chesifaceri
  gnola
 DTSTAMP:20261202T000000Z
@@ -59,6 +81,24 @@ DESCRIPTION:Mer 02 Dic 2026\nQuiz dal vivo Il Cervellone. Orari e modalità
  erata-quiz-il-cervellone-gold-fashion.html
 URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
  nola-2026-12-02-serata-quiz-il-cervellone-gold-fashion.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-03-pon-pon-e-la-ricerca-del-natale@chesifacerignola
+DTSTAMP:20261202T000000Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:Pon Pon e la ricerca del Natale – Cerignola
+LOCATION:Via Cesare Battisti 11-13\, Cerignola (FG)
+DESCRIPTION:Gio 3 Dic 2026 · 17:00–18:00\nLaboratorio di lettura e creat
+ ività natalizia per bambini di 3 e 4 anni. I piccoli lettori aiuteranno i
+ l coniglietto Pon Pon a scoprire la magia del Natale. Info e prenotazioni:
+  0885 410355\, biblioteca@comune.cerignola.fg.it.\nAccesso: Gratuito su pr
+ enotazione\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://fra
+ ncescocompierchio.github.io/che-si-fa-cerignola/eventi/cerignola-2026-12-0
+ 3-pon-pon-e-la-ricerca-del-natale.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
+ nola-2026-12-03-pon-pon-e-la-ricerca-del-natale.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
