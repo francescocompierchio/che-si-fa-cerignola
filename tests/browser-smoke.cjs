@@ -30,9 +30,10 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.clock.setFixedTime(new Date(giorno + "T18:00:00+01:00"));
     await page.goto(base);
 
-    const section = page.getByRole("region", {name: "Stasera a Cerignola"});
+    const section = page.locator("#csf-tonight");
     const anteprime = section.locator(".csf-tonight-event");
     await anteprime.first().waitFor();
+    assert.ok(await page.getByRole("region", {name: "Stasera a Cerignola", exact: true}).isVisible());
     assert.deepEqual(await anteprime.locator("strong").allTextContents(), ["Cena musicale", "Karaoke al pub"]);
     assert.match(await anteprime.first().innerText(), /Ore 21:00/);
     for (const [width, height] of [[320, 568], [1280, 900]]) {
@@ -62,8 +63,15 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.evaluate(() => window.csfRefreshContent());
     assert.deepEqual(await anteprime.locator("strong").allTextContents(), ["Serata a Orta Nova"],
       "Al cambio di data, privilegia una serata con fonte nella fascia più vicina");
-    assert.match(await section.innerText(), /Stasera nei dintorni/);
+    assert.ok(await page.getByRole("region", {name: "Stasera nei dintorni", exact: true}).isVisible());
+    assert.equal(await section.getByText("Stasera a Cerignola", {exact: true}).count(), 0);
     assert.match(await anteprime.first().innerText(), /Orta Nova.*Ore 21:00/s);
+    await page.setViewportSize({width:393, height:740});
+    const compatta = await section.boundingBox();
+    assert.ok(compatta && compatta.height <= 104, "Una sola scheda compatta per la proposta nei dintorni");
+    assert.ok(await section.locator("#csf-tonight-weekend").isHidden());
+    assert.ok(await page.locator("#dock-weekend").isVisible());
+    await page.setViewportSize({width:1280, height:900});
     await anteprime.first().click();
     const schedaVicina = page.locator("#events-container details").filter({has: page.getByRole("heading", {name: "Serata a Orta Nova", exact: true})});
     assert.ok(await schedaVicina.evaluate(el => el.open));
@@ -288,17 +296,21 @@ async function verificaStaseraCerignola(browser, errors) {
       await page.setViewportSize({width,height:852});
       const layout=await page.evaluate(()=>{
         const rect=id=>{const r=document.getElementById(id).getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,height:r.height};};
-        const duplicates=["quick-all","quick-weekend","quick-favorites","btn-home"].map(rect);
-        const row=["search-input","csfc-toggle","surprise-me"].map(rect);
-        const nav=["btn-add-home","btn-open-venues","csf-music-toggle","csf-theme-toggle","btn-share-nav"].map(rect);
-        return {duplicates,row,nav,agenda:document.querySelector(".agenda-panel").getBoundingClientRect().height,w:document.documentElement.clientWidth};
+        const duplicates=["quick-all","quick-weekend","quick-favorites","surprise-me"].map(rect);
+        const search=["search-input","csfc-toggle"].map(rect);
+        const nav=["btn-home","csf-music-toggle","csf-theme-toggle","btn-share-nav"].map(rect);
+        const shortcuts=["btn-add-home","btn-open-venues"].map(rect);
+        return {duplicates,search,nav,shortcuts,agenda:document.querySelector(".agenda-panel").getBoundingClientRect().height,w:document.documentElement.clientWidth};
       });
       assert.ok(layout.duplicates.every(r=>r.height===0),"Comandi duplicati visibili a "+width);
-      for (const row of [layout.row, layout.nav]) {
+      for (const row of [layout.search, layout.nav, layout.shortcuts]) {
         const center = r => r.top + r.height / 2;
         assert.ok(row.every(r=>Math.abs(center(r)-center(row[0]))<2&&r.left>=0&&r.right<=layout.w&&r.height>=44&&r.right-r.left>=44),
           "Comandi non allineati o troppo piccoli a "+width+": "+JSON.stringify(row));
       }
+      assert.ok(layout.shortcuts[0].top >= layout.nav[0].top + layout.nav[0].height,
+        "Installazione e locali su una riga distinta");
+      assert.ok(await page.locator("#csf-surprise-more").isVisible(), "Sorprendimi disponibile nei filtri");
       assert.ok(layout.agenda<155,"Agenda non compatta a "+width+": "+layout.agenda);
     }
     await page.setViewportSize({width:1024,height:852});
@@ -315,6 +327,11 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.equal(await page.locator(".footer-links a").count(),5);
     // Stasera e città devono comporsi in entrambi gli ordini, senza modificare la grafica.
     const tonightButton=page.locator('[data-smart-filter="TONIGHT"]');
+    const nightButton=page.locator('[data-smart-filter="NIGHT"]');
+    assert.equal(await nightButton.getAttribute("aria-pressed"), "false");
+    assert.equal(await tonightButton.getAttribute("aria-pressed"), "false");
+    const inactiveStyle = await nightButton.evaluate(el => getComputedStyle(el).backgroundImage);
+    assert.equal(inactiveStyle, "none", "Un filtro serale inattivo non usa il gradiente di selezione");
     const cityButton=page.locator("#filters .filter-btn").filter({hasText:/^Cerignola$/});
     const allFilter=page.locator("#filters .filter-btn").filter({hasText:/^Tutti$/});
     await page.evaluate(()=>{
@@ -370,7 +387,7 @@ async function verificaStaseraCerignola(browser, errors) {
       return [...document.querySelectorAll("#events-container details")].map(el=>map.get(el.dataset.eventKey)).filter(ev=>ev&&ev.tipoContenuto!=="esperienza");
     });
     assert.ok(ordinati.every((ev,i)=>i===0||Number(!!ordinati[i-1].inEvidenza)>Number(!!ev.inEvidenza)||(!!ordinati[i-1].inEvidenza===!!ev.inEvidenza&&ordinati[i-1].dataInizio<=ev.dataInizio)),"Prima evidenza, poi cronologia");
-    await page.locator("#surprise-me").click();
+    await page.locator("#csf-surprise-more").click();
     assert.ok(await page.locator("#events-container details[open]").count()>0);
     await page.locator("#search-input").fill("Cosa fare nel weekend a Cerignola?");
     await page.waitForFunction(()=>Array.from(document.querySelectorAll("#events-container details")).some(el=>el.textContent.includes("Il Sabato di ADE")));

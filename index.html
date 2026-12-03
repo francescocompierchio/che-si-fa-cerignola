@@ -1504,7 +1504,10 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 .csf-tonight-event strong { font-size: .9rem; }
 .csf-tonight-event small { margin-top: 2px; color: var(--muted); font-size: .75rem; }
 .csf-tonight-event:hover strong { text-decoration: underline; }
-.csf-share-icon { display: none; }
+.csf-tonight[data-nearby] { padding-block: 7px; }
+.csf-tonight[data-nearby] h2 { font-size: .88rem; color: var(--muted); }
+.csf-tonight[data-nearby] .csf-tonight-list { margin-top: 0; }
+#csf-surprise-more { display: none; }
 @media (min-width: 601px) {
   .csf-tonight:not([hidden]):has(.csf-tonight-event):has(#csf-tonight-weekend:not([hidden])) {
     display: grid;
@@ -1515,31 +1518,14 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
   .csf-tonight-head, .csf-tonight p { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
-  .top-nav { position: static; padding: 6px 12px; }
-  .top-nav-inner { grid-template-columns: minmax(0, 1fr) max-content; gap: 8px; }
-  .top-nav #btn-home { display: none; }
-  .top-nav .nav-shortcuts { grid-column: 1; grid-row: 1; gap: 8px; }
-  .top-nav .nav-actions { grid-column: 2; grid-row: 1; gap: 4px; }
-  .top-nav .nav-shortcuts .nav-tool {
-    flex-direction: column;
-    gap: 2px;
-    padding: 4px 2px;
-    text-align: center;
+  .discovery-toolbar, #csf-tonight-weekend, .csf-events-heading small { display: none; }
+  #csf-surprise-more { display: inline-flex; min-height: 44px; margin-top: 8px; align-items: center; }
+  .smart-filter-btn:is([data-smart-filter="NIGHT"], [data-smart-filter="TONIGHT"]):not(.active) {
+    background: var(--card);
+    color: var(--text);
+    border-color: var(--border);
   }
-  .top-nav .nav-shortcuts .nav-tool svg { width: 15px; height: 15px; flex-basis: 15px; }
-  .top-nav .nav-tool-copy strong { font-size: .65rem; line-height: 1.05; }
-  .top-nav .nav-share-btn { display: grid; width: 44px; padding: 0; place-items: center; }
-  .top-nav .nav-share-btn span { display: none; }
-  .csf-share-icon { display: block; width: 19px; height: 19px; }
-  .csf-discovery-top { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 8px; margin-bottom: 10px; }
-  .csf-discovery-top .csf-search-wrap, .csf-discovery-top .discovery-toolbar { margin-bottom: 0; }
-  .csf-discovery-top .discovery-actions { grid-template-columns: 1fr; }
-  #quick-all, #quick-weekend, #quick-favorites { display: none; }
-  .csf-discovery-top .search-box { padding-right: 7px; }
   .csf-tonight { margin-bottom: 8px; }
-}
-@media (max-width: 350px) {
-  .csf-discovery-top .search-box::placeholder { font-size: .85rem; }
 }
 </style>
   <link rel="stylesheet" href="community.css?v=8">
@@ -1556,7 +1542,6 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         <button type="button" class="theme-toggle csf-music-toggle" id="csf-music-toggle" aria-label="Attiva musica di sottofondo" aria-pressed="false" title="Attiva musica"><span class="csf-music-mark" aria-hidden="true">♪</span></button>
         <button type="button" class="theme-toggle" id="csf-theme-toggle" aria-label="Modalità notturna" aria-pressed="false" title="Modalità notturna">☾</button>
         <button type="button" class="nav-share-btn" id="btn-share-nav" aria-label="Condividi app">
-          <svg class="csf-share-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg>
           <span>Condividi app</span>
         </button>
       </div>
@@ -1586,11 +1571,9 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
   </header>
 
   <main>
-    <div class="csf-discovery-top">
     <div class="csf-search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input type="search" id="search-input" class="search-box" placeholder="Cerca eventi..." aria-label="Cerca evento o attività" /><div id="csf-community-slot" hidden></div></div>
 
     <section class="discovery-toolbar" aria-label="Strumenti per esplorare"><div class="discovery-actions"><button type="button" class="discovery-btn active" id="quick-all" aria-pressed="true">✨ Tutti</button><button type="button" class="discovery-btn" id="quick-weekend" aria-pressed="false">🌿 Weekend</button><button type="button" class="discovery-btn" id="quick-favorites" aria-pressed="false">☆ Salvati <span class="count" id="favorites-count">0</span></button><button type="button" class="discovery-btn" id="surprise-me" aria-label="Sorprendimi" title="Sorprendimi">🎲</button></div></section>
-    </div>
     <section id="csf-tonight" class="csf-tonight" aria-labelledby="csf-tonight-title" hidden>
       <div class="csf-tonight-head">
         <h2 id="csf-tonight-title">Stasera a Cerignola</h2>
@@ -1631,6 +1614,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     </section>
     <div class="csf-filter-label">Esplora per zona e categoria</div>
     <div class="filters" id="filters"></div>
+    <button type="button" class="discovery-btn" id="csf-surprise-more">Sorprendimi</button>
     </div></details>
     <div class="csf-events-heading"><div><small>La tua prossima uscita</small><h2 id="csf-events-title">Eventi da scoprire</h2></div></div>
     <div id="events-container"></div>
@@ -3195,6 +3179,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     document.getElementById("dock-weekend").addEventListener("click",()=>{impostaModalitaRapida("WEEKEND");document.getElementById("events-container").scrollIntoView({behavior:"smooth"});});
     document.getElementById("dock-saved").addEventListener("click",()=>{impostaModalitaRapida("FAVORITES");document.getElementById("events-container").scrollIntoView({behavior:"smooth"});});
     document.getElementById("dock-suggest").addEventListener("click",()=>document.getElementById("btn-segnala-evento").click());
+    document.getElementById("csf-surprise-more").addEventListener("click",()=>document.getElementById("surprise-me").click());
     document.getElementById("surprise-me").addEventListener("click",()=>{const a=[...document.querySelectorAll("#events-container details")];if(!a.length){mostraToast("Nessuna proposta con questi filtri");return;}const map=new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));const interessi=new Set(tuttiEventiAttivi.filter(ev=>preferiti.has(chiaveEvento(ev))).map(ev=>ev.categoria));const candidati=a.map(el=>{const ev=map.get(el.dataset.eventKey)||{};return {el,locale:ev.citta==="Cerignola",imminente:entroSetteGiorni(ev),categoria:ev.categoria};});const c=(CsfExtras.propostaPonderata?.(candidati,interessi)||candidati[0]).el;c.open=true;c.scrollIntoView({behavior:"smooth",block:"center"});mostraToast("Ecco una proposta da scoprire!");});
     aggiornaContatorePreferiti();
 
@@ -3204,6 +3189,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     const searchInput = document.getElementById("search-input");
     const counterBadge = document.getElementById("event-counter");
     const riepilogoSerate = document.getElementById("csf-tonight");
+    const titoloSerate = document.getElementById("csf-tonight-title");
     const listaSerate = document.getElementById("csf-tonight-list");
     const tutteSerate = document.getElementById("csf-tonight-all");
     const weekendAlternativo = document.getElementById("csf-tonight-weekend");
@@ -3246,8 +3232,9 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 
       listaSerate.replaceChildren();
       listaSerate.hidden = !proposte.length;
-      nessunaSerata.hidden = serate.length > 0;
-      nessunaSerata.textContent = vicina ? "Stasera nei dintorni" : "Nessuna serata in agenda in città.";
+      nessunaSerata.hidden = proposte.length > 0;
+      titoloSerate.textContent = vicina ? "Stasera nei dintorni" : "Stasera a Cerignola";
+      riepilogoSerate.toggleAttribute("data-nearby", Boolean(vicina));
       weekendAlternativo.hidden = serate.length > 0;
       tutteSerate.hidden = serate.length <= 2;
       riepilogoSerate.hidden = false;
