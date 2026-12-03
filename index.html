@@ -1489,7 +1489,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
   cursor: pointer;
 }
 .csf-tonight button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 7px; }
-.csf-tonight-head button { padding: 0 4px; font-size: .81rem; font-weight: 750; text-decoration: underline; }
+#csf-tonight-all, #csf-tonight-weekend { padding: 0 4px; font-size: .81rem; font-weight: 750; text-decoration: underline; }
 .csf-tonight-event {
   display: flex;
   width: 100%;
@@ -1504,6 +1504,43 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 .csf-tonight-event strong { font-size: .9rem; }
 .csf-tonight-event small { margin-top: 2px; color: var(--muted); font-size: .75rem; }
 .csf-tonight-event:hover strong { text-decoration: underline; }
+.csf-share-icon { display: none; }
+@media (min-width: 601px) {
+  .csf-tonight:not([hidden]):has(.csf-tonight-event):has(#csf-tonight-weekend:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    align-items: center;
+  }
+  .csf-tonight-head, .csf-tonight p { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .top-nav { position: static; padding: 6px 12px; }
+  .top-nav-inner { grid-template-columns: minmax(0, 1fr) max-content; gap: 8px; }
+  .top-nav #btn-home { display: none; }
+  .top-nav .nav-shortcuts { grid-column: 1; grid-row: 1; gap: 8px; }
+  .top-nav .nav-actions { grid-column: 2; grid-row: 1; gap: 4px; }
+  .top-nav .nav-shortcuts .nav-tool {
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px 2px;
+    text-align: center;
+  }
+  .top-nav .nav-shortcuts .nav-tool svg { width: 15px; height: 15px; flex-basis: 15px; }
+  .top-nav .nav-tool-copy strong { font-size: .65rem; line-height: 1.05; }
+  .top-nav .nav-share-btn { display: grid; width: 44px; padding: 0; place-items: center; }
+  .top-nav .nav-share-btn span { display: none; }
+  .csf-share-icon { display: block; width: 19px; height: 19px; }
+  .csf-discovery-top { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 8px; margin-bottom: 10px; }
+  .csf-discovery-top .csf-search-wrap, .csf-discovery-top .discovery-toolbar { margin-bottom: 0; }
+  .csf-discovery-top .discovery-actions { grid-template-columns: 1fr; }
+  #quick-all, #quick-weekend, #quick-favorites { display: none; }
+  .csf-discovery-top .search-box { padding-right: 7px; }
+  .csf-tonight { margin-bottom: 8px; }
+}
+@media (max-width: 350px) {
+  .csf-discovery-top .search-box::placeholder { font-size: .85rem; }
+}
 </style>
   <link rel="stylesheet" href="community.css?v=8">
 </head>
@@ -1518,7 +1555,8 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       <div class="nav-actions">
         <button type="button" class="theme-toggle csf-music-toggle" id="csf-music-toggle" aria-label="Attiva musica di sottofondo" aria-pressed="false" title="Attiva musica"><span class="csf-music-mark" aria-hidden="true">♪</span></button>
         <button type="button" class="theme-toggle" id="csf-theme-toggle" aria-label="Modalità notturna" aria-pressed="false" title="Modalità notturna">☾</button>
-        <button type="button" class="nav-share-btn" id="btn-share-nav">
+        <button type="button" class="nav-share-btn" id="btn-share-nav" aria-label="Condividi app">
+          <svg class="csf-share-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg>
           <span>Condividi app</span>
         </button>
       </div>
@@ -1548,17 +1586,19 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
   </header>
 
   <main>
+    <div class="csf-discovery-top">
     <div class="csf-search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input type="search" id="search-input" class="search-box" placeholder="Cerca eventi..." aria-label="Cerca evento o attività" /><div id="csf-community-slot" hidden></div></div>
 
     <section class="discovery-toolbar" aria-label="Strumenti per esplorare"><div class="discovery-actions"><button type="button" class="discovery-btn active" id="quick-all" aria-pressed="true">✨ Tutti</button><button type="button" class="discovery-btn" id="quick-weekend" aria-pressed="false">🌿 Weekend</button><button type="button" class="discovery-btn" id="quick-favorites" aria-pressed="false">☆ Salvati <span class="count" id="favorites-count">0</span></button><button type="button" class="discovery-btn" id="surprise-me" aria-label="Sorprendimi" title="Sorprendimi">🎲</button></div></section>
+    </div>
     <section id="csf-tonight" class="csf-tonight" aria-labelledby="csf-tonight-title" hidden>
       <div class="csf-tonight-head">
         <h2 id="csf-tonight-title">Stasera a Cerignola</h2>
         <button type="button" id="csf-tonight-all" hidden>Tutte le serate</button>
-        <button type="button" id="csf-tonight-weekend" hidden>Vedi il weekend</button>
       </div>
-      <p id="csf-tonight-empty" hidden>Nessuna serata in agenda a Cerignola per oggi.</p>
+      <p id="csf-tonight-empty" hidden>Nessuna serata in agenda in città.</p>
       <ul id="csf-tonight-list" class="csf-tonight-list" hidden></ul>
+      <button type="button" id="csf-tonight-weekend" hidden>Vedi il weekend</button>
     </section>
     <section id="saved-plan-share" class="saved-plan-share" hidden><div><strong>Il tuo piano è pronto?</strong><span>Condividi in un messaggio tutti gli eventi e le idee che hai salvato</span></div><button type="button" id="btn-share-saved-plan" class="discovery-btn active">↗ Condividi il mio piano</button></section>
     <section id="weekend-share" class="saved-plan-share" hidden><div><strong>Organizza il weekend con gli amici</strong><span>Condividi una selezione aggiornata delle proposte del fine settimana.</span></div><button type="button" id="btn-share-weekend" class="discovery-btn active">↗ Condividi weekend</button></section>
@@ -3028,7 +3068,30 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     function salvaPreferiti(){try{localStorage.setItem(PREFERITI_KEY,JSON.stringify([...preferiti]));}catch(e){}aggiornaContatorePreferiti();}
     function mostraToast(msg){const t=document.getElementById("app-toast");if(!t)return;t.textContent=msg;t.classList.add("show");clearTimeout(mostraToast.timer);mostraToast.timer=setTimeout(()=>t.classList.remove("show"),2200);}
     function eWeekend(ev){const [start,end]=CsfEventTools.weekend(oggi);return CsfEventTools.overlaps(ev,start,end); }
-    function aggiornaComandiRapidi(){const m={ALL:"quick-all",WEEKEND:"quick-weekend",FAVORITES:"quick-favorites"};Object.entries(m).forEach(([k,id])=>{const b=document.getElementById(id);if(b){b.classList.toggle("active",modalitaRapida===k);b.setAttribute("aria-pressed",String(modalitaRapida===k));}});document.querySelectorAll(".dock-btn").forEach(b=>b.classList.remove("active"));document.getElementById(modalitaRapida==="WEEKEND"?"dock-weekend":modalitaRapida==="FAVORITES"?"dock-saved":"dock-home")?.classList.add("active");const weekendShare=document.getElementById("weekend-share");if(weekendShare)weekendShare.hidden=!(modalitaRapida==="WEEKEND"&&tuttiEventiAttivi.some(ev=>ev.tipoContenuto!=="esperienza"&&eWeekend(ev)));const sharePlan=document.getElementById("saved-plan-share");if(sharePlan)sharePlan.hidden=!(modalitaRapida==="FAVORITES"&&tuttiEventiAttivi.some(ev=>preferiti.has(chiaveEvento(ev))));document.querySelectorAll(".smart-filter-btn").forEach(b=>{const active=b.dataset.smartFilter===filtroSmart;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});}
+    function aggiornaComandiRapidi() {
+      const comandi = {
+        ALL: ["quick-all", "dock-home"],
+        WEEKEND: ["quick-weekend", "dock-weekend"],
+        FAVORITES: ["quick-favorites", "dock-saved"]
+      };
+      for (const [modalita, ids] of Object.entries(comandi)) {
+        const attivo = modalitaRapida === modalita;
+        for (const id of ids) {
+          const bottone = document.getElementById(id);
+          bottone.classList.toggle("active", attivo);
+          bottone.setAttribute("aria-pressed", String(attivo));
+        }
+      }
+      document.getElementById("weekend-share").hidden =
+        modalitaRapida !== "WEEKEND" || !tuttiEventiAttivi.some(ev => eWeekend(ev));
+      document.getElementById("saved-plan-share").hidden =
+        modalitaRapida !== "FAVORITES" || !tuttiEventiAttivi.some(ev => preferiti.has(chiaveEvento(ev)));
+      document.querySelectorAll(".smart-filter-btn").forEach(bottone => {
+        const attivo = bottone.dataset.smartFilter === filtroSmart;
+        bottone.classList.toggle("active", attivo);
+        bottone.setAttribute("aria-pressed", String(attivo));
+      });
+    }
     function normalizzaRicerca(v){return String(v||"").toLocaleLowerCase("it").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();}
     function spostaGiorniISO(data,giorni){const [a,m,g]=data.split("-").map(Number),d=new Date(a,m-1,g,12);d.setDate(d.getDate()+giorni);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
     function contaEventiGiorno(data,eventi){return eventi.filter(ev=>ev.tipoContenuto!=="esperienza"&&ev.dataInizio&&ev.dataInizio<=data&&(ev.dataFine||ev.dataInizio)>=data).length;}
@@ -3128,7 +3191,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     document.getElementById("quick-all").addEventListener("click",()=>impostaModalitaRapida("ALL"));
     document.getElementById("quick-weekend").addEventListener("click",()=>impostaModalitaRapida("WEEKEND"));
     document.getElementById("quick-favorites").addEventListener("click",()=>impostaModalitaRapida("FAVORITES"));
-    document.getElementById("dock-home").addEventListener("click",()=>{impostaModalitaRapida("ALL");window.scrollTo({top:0,behavior:"smooth"});});
+    document.getElementById("dock-home").addEventListener("click",()=>document.getElementById("btn-home").click());
     document.getElementById("dock-weekend").addEventListener("click",()=>{impostaModalitaRapida("WEEKEND");document.getElementById("events-container").scrollIntoView({behavior:"smooth"});});
     document.getElementById("dock-saved").addEventListener("click",()=>{impostaModalitaRapida("FAVORITES");document.getElementById("events-container").scrollIntoView({behavior:"smooth"});});
     document.getElementById("dock-suggest").addEventListener("click",()=>document.getElementById("btn-segnala-evento").click());
@@ -3171,27 +3234,35 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       riepilogoSerate.hidden = true;
       if (!home) return;
 
-      const serate = eventi.filter(ev =>
-        getFasciaCerchioCerignola(ev.citta) === 0 && CsfEventTools.tonight(ev, oggi)
-      );
+      const serateDiOggi = eventi.filter(ev => CsfEventTools.tonight(ev, oggi));
+      const serate = serateDiOggi.filter(ev => getFasciaCerchioCerignola(ev.citta) === 0);
       if (!serate.length && !archivioAutomaticoCaricato) return;
 
+      const vicina = serate.length ? null : serateDiOggi
+        .map(evento => ({evento, fascia: getFasciaCerchioCerignola(evento.citta)}))
+        .filter(({evento, fascia}) => fascia > 0 && fascia <= 2 && isSafeHttpUrl(evento.fonteUrl))
+        .sort((a, b) => a.fascia - b.fascia || CsfEventTools.quality(b.evento) - CsfEventTools.quality(a.evento))[0]?.evento;
+      const proposte = vicina ? [vicina] : serate.slice(0, 2);
+
       listaSerate.replaceChildren();
-      listaSerate.hidden = !serate.length;
+      listaSerate.hidden = !proposte.length;
       nessunaSerata.hidden = serate.length > 0;
+      nessunaSerata.textContent = vicina ? "Stasera nei dintorni" : "Nessuna serata in agenda in città.";
       weekendAlternativo.hidden = serate.length > 0;
       tutteSerate.hidden = serate.length <= 2;
       riepilogoSerate.hidden = false;
-      for (const evento of serate.slice(0, 2)) {
+      for (const evento of proposte) {
         const li = document.createElement("li");
         const bottone = document.createElement("button");
         bottone.className = "csf-tonight-event";
         bottone.type = "button";
         const testo = document.createElement("span");
         const nome = document.createElement("strong");
-        nome.textContent = evento.titolo;
+        const prefisso = evento.citta + " | ";
+        nome.textContent = vicina && evento.titolo.startsWith(prefisso) ?
+          evento.titolo.slice(prefisso.length).trim() || evento.titolo : evento.titolo;
         const info = document.createElement("small");
-        info.textContent = [evento.luogo, evento.dataTesto].filter(Boolean).join(" · ");
+        info.textContent = [vicina ? evento.citta : "", evento.luogo, evento.dataTesto].filter(Boolean).join(" · ");
         const freccia = document.createElement("span");
         freccia.setAttribute("aria-hidden", "true");
         freccia.textContent = "›";
