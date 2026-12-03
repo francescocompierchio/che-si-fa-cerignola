@@ -42,6 +42,12 @@ Prima dell'integrazione: diff entro il perimetro, nessuna PR duplicata, main e c
 
 Usare runner Linux standard del repository pubblico, nessun servizio a pagamento. Controllare dopo l'integrazione il deploy e la disponibilità pubblica, conservare SHA e link dei collaudi. In caso di regressione proporre un ripristino circoscritto via PR; non sovrascrivere gli eventi. Le eccezioni storiche restano limitate ai rami/blob già autorizzati e non sono una scorciatoia per lo sviluppo futuro. Il titolare può revocare questa modalità con una successiva revisione del protocollo.
 
+## Delega dell’esecuzione del merge
+
+Quando il titolare autorizza l’assistente a eseguire il merge, l’assistente può completarlo tramite la pull request appena risultano soddisfatti le revisioni richieste dal presente protocollo, i controlli previsti sullo SHA esatto e le regole GitHub. Se la revisione indipendente del titolare è richiesta soltanto dal protocollo, il titolare può dare il via libera in chat indicando la PR e la versione revisionata. L’assistente verifica la corrispondenza dello SHA prima del merge. Una revisione richiesta da GitHub deve invece essere registrata su GitHub da un revisore idoneo.
+
+La delega si applica al repository pubblico e al motore privato per gli interventi richiesti in chat. Le autorizzazioni della manutenzione periodica previste al punto 7, le revisioni delle modifiche di governance e le protezioni GitHub restano obbligatorie. In caso di modifiche al candidato o controlli mancanti, rieseguire le verifiche pertinenti e ottenere la revisione richiesta sulla versione aggiornata. Dopo il merge, verificare la pubblicazione o il successivo ciclo di raccolta, secondo il tipo di intervento.
+
 ## Arresto
 
 L'apprendimento operativo resta parte della raccolta programmata. L'agente IA può essere sospeso dalle attività programmate di ChatGPT. Il workflow di verifica non ha un proprio timer e non pubblica sul sito.
