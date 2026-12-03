@@ -262,6 +262,70 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-20-mercatini-strao
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-25-menu-di-natale-ossobuco@chesifacerignola
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Menù di Natale – Ossobuco – Cerignola
+LOCATION:Viale Giuseppe Di Vittorio 31\, Cerignola (FG)
+DESCRIPTION:Ven 25 Dic 2026 · Orario da confermare\nMenù Christmas: crost
+ one con pomodorini semi dry\, burratina e basilico\; antipasti centrali co
+ n salumi artigianali e formaggi locali con confettura\, polpettine fritte 
+ con favette e cicoria\, parmigiana di melanzane\; cavatelli con ragù bian
+ co di manzo\, funghi e fonduta di pecorino\; tagliata di manzo irlandese a
+ lla brace con patate al forno e fondo\; cheesecake al caramello salato e a
+ rachidi. Acqua…\nAccesso: 50 € · Acqua\, vino e bevande inclusi\nVeri
+ fica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it
+ /eventi/cerignola-2026-12-25-menu-di-natale-ossobuco.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-25-menu-di-natale-
+ ossobuco.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-26-pranzo-di-santo-stefano-ossobuco@chesifacerignola
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Pranzo di Santo Stefano – Ossobuco – Cerignola
+LOCATION:Viale Giuseppe Di Vittorio 31\, Cerignola (FG)
+DESCRIPTION:Sab 26 Dic 2026 · Pranzo · Orario da confermare\nCarpaccio ma
+ rinato di manzo con rucola\, scaglie di grana e citronette agli agrumi\; a
+ ntipasti centrali con bruschetta al pomodoro\, crocchetta con pulled pork 
+ e maionese artigianale al tartufo\, porchetta artigianale con finocchi al 
+ forno\; fusilloni con crema di peperoni e guanciale\; guancia di maiale CB
+ T su crema di patate e glassa balsamica\; tiramisù fatto in casa. Vino\, 
+ acqua e bevande incluse…\nAccesso: 45 € · Acqua\, vino e bevande incl
+ usi\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacer
+ ignola.it/eventi/cerignola-2026-12-26-pranzo-di-santo-stefano-ossobuco.htm
+ l
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-26-pranzo-di-santo
+ -stefano-ossobuco.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-31-menu-di-capodanno-ossobuco-giorno-da-confermare@ch
+ esifacerignola
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270102
+SUMMARY:Menù di Capodanno – Ossobuco (giorno da confermare) – Cerignol
+ a
+LOCATION:Viale Giuseppe Di Vittorio 31\, Cerignola (FG)
+DESCRIPTION:31 Dic 2026 oppure 1 Gen 2027 · Giorno e orario da confermare\
+ nMenù di Capodanno: capocollo di Martina Franca\, bufala e pomodoro secco
+ \; antipasti centrali con polpettine al sugo\, fonduta di pecorino e basil
+ ico\, flan di zucchine con provola affumicata e speck\, pancetta croccante
+  glassata al miele e senape\; mezze maniche con crema di zucca e speck\; c
+ oppa di maiale alla brace con carotine marinate\; panettone artigianale co
+ n crema pasticcera. Acqua\, vino e…\nAccesso: 50 € · Acqua\, vino e b
+ evande inclusi\nVerifica variazioni\, orari e fonte nella scheda.\nhttps:/
+ /chesifacerignola.it/eventi/cerignola-2026-12-31-menu-di-capodanno-ossobuc
+ o-giorno-da-confermare.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-31-menu-di-capodan
+ no-ossobuco-giorno-da-confermare.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-31-la-notte-di-hermes-cenone-di-capodanno-2027@chesif
  acerignola
 DTSTAMP:20261203T000000Z
