@@ -1,7 +1,7 @@
 "use strict";
 const crypto=require("node:crypto");
 const DB_URL="https://chesifa-cerignola-default-rtdb.europe-west1.firebasedatabase.app";
-const ADMIN_URL="https://francescocompierchio.github.io/che-si-fa-cerignola/admin.html";
+const ADMIN_URL="https://chesifacerignola.it/admin.html";
 const STATE_PATH="adminPushState";
 const hash=value=>crypto.createHash("sha256").update(String(value)).digest("hex");
 const denied=value=>value===undefined||value===false||value==="false";
@@ -28,7 +28,7 @@ function computeChanges(state,recipient,current){
 function message(token,count,test=false){
   if(typeof token!=="string"||token.length<50||token.length>4096||/\s/.test(token))throw Error("invalid-recipient");
   const body=test?"Notifica di prova. Apri il pannello admin.":count===1?"Nuovo evento da approvare.":count+" nuovi eventi da approvare.";
-  return {token,notification:{title:"Che Si Fa Cerignola",body},webpush:{headers:{TTL:"3600"},notification:{tag:"csf-admin-push",icon:"https://francescocompierchio.github.io/che-si-fa-cerignola/csf-icon-v2.svg"},fcmOptions:{link:ADMIN_URL}}};
+  return {token,notification:{title:"Che Si Fa Cerignola",body},webpush:{headers:{TTL:"3600"},notification:{tag:"csf-admin-push",icon:"https://chesifacerignola.it/csf-icon-v2.svg"},fcmOptions:{link:ADMIN_URL}}};
 }
 const diagnosticCodes=new Set([
   "invalid-recipient","invalid-project","private-state-rules-not-verified","queue-read-failed","invalid-queue","queue-limit-or-invalid","invalid-state",

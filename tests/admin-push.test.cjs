@@ -24,7 +24,7 @@ test("destinatario singolo: niente topic, niente dati evento",()=>{
   const token="test-token-"+"A".repeat(70);
   const m=message(token,1);
   assert.equal(m.token,token);assert.equal(m.topic,undefined);assert.equal(m.condition,undefined);
-  assert.equal(m.webpush.fcmOptions.link,"https://francescocompierchio.github.io/che-si-fa-cerignola/admin.html");
+  assert.equal(m.webpush.fcmOptions.link,"https://chesifacerignola.it/admin.html");
   assert.equal(m.notification.body,"Nuovo evento da approvare.");
   assert.throws(()=>message("a b",1));assert.throws(()=>message("",1));
 });

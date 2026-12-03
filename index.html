@@ -15,10 +15,10 @@
     };
     window.csfFeedIniziale = Promise.all([window.csfFeedPubblico("eventi.json"),window.csfFeedPubblico("esperienze.json")]);
   </script>
-  <script src="app-extras.js?v=3"></script>
+  <script src="app-extras.js?v=4"></script>
   <script src="quick-report.js?v=6"></script>
-  <script src="event-page.js?v=69" defer></script>
-  <script src="metrics.js?v=34"></script>
+  <script src="event-page.js?v=70" defer></script>
+  <script src="metrics.js?v=35"></script>
 
   <meta charset="UTF-8" />
   <script>
@@ -56,12 +56,12 @@
   <meta name="description" content="L’agenda di Cerignola e dintorni con serate nei locali, concerti, sagre, attività per famiglie ed escursioni. Consulta date, luoghi e fonti degli eventi." />
   <meta name="author" content="Francesco Compierchio" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://francescocompierchio.github.io/che-si-fa-cerignola/" />
+  <link rel="canonical" href="https://chesifacerignola.it/" />
   <link rel="manifest" href="manifest.json" />
   <link rel="alternate" type="application/rss+xml" title="Che Si Fa Cerignola – Eventi" href="eventi/feed.xml" />
   <link rel="alternate" type="application/rss+xml" title="Che Si Fa Cerignola – Serate" href="eventi/serate.xml" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Che Si Fa Cerignola","url":"https://francescocompierchio.github.io/che-si-fa-cerignola/","applicationCategory":"LifestyleApplication","operatingSystem":"Android, iOS, Web","browserRequirements":"Richiede un browser web moderno","inLanguage":"it","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Agenda gratuita di eventi, serate, concerti e attività a Cerignola e nei comuni vicini."}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Che Si Fa Cerignola","url":"https://francescocompierchio.github.io/che-si-fa-cerignola/","inLanguage":"it","description":"Eventi e serate a Cerignola e dintorni."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Che Si Fa Cerignola","url":"https://chesifacerignola.it/","applicationCategory":"LifestyleApplication","operatingSystem":"Android, iOS, Web","browserRequirements":"Richiede un browser web moderno","inLanguage":"it","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Agenda gratuita di eventi, serate, concerti e attività a Cerignola e nei comuni vicini."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Che Si Fa Cerignola","url":"https://chesifacerignola.it/","inLanguage":"it","description":"Eventi e serate a Cerignola e dintorni."}</script>
   <meta name="theme-color" content="#004aad" />
   <link rel="apple-touch-icon" href="1795175413227~4.jpg" />
   <link rel="icon" href="1795175413227~4.jpg" type="image/jpeg" />
@@ -70,8 +70,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Che Si Fa Cerignola" />
   <meta property="og:description" content="Scopri eventi, serate, attività serali e diurne, famiglie ed escursioni a Cerignola e nel raggio di 50 km." />
-  <meta property="og:url" content="https://francescocompierchio.github.io/che-si-fa-cerignola/" />
-  <meta property="og:image" content="https://francescocompierchio.github.io/che-si-fa-cerignola/1795175413227~3.jpg" />
+  <meta property="og:url" content="https://chesifacerignola.it/" />
+  <meta property="og:image" content="https://chesifacerignola.it/1795175413227~3.jpg" />
 
   <style>
     :root {
@@ -1648,7 +1648,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         <button type="button" class="btn btn-map" id="btn-native-install" hidden>＋ Aggiungi alla Home</button>
         <p id="guide-social" hidden><strong>Se sei dentro Instagram o Facebook:</strong> apri il menu e scegli Apri nel browser esterno (Chrome o Safari).</p>
         <p id="guide-android"><strong>Se non compare la conferma:</strong> in Chrome tocca ⋮ → Aggiungi alla schermata Home (o Installa app).</p>
-        <p id="guide-open-chrome" hidden><a class="btn btn-map" id="btn-open-install-chrome" href="https://francescocompierchio.github.io/che-si-fa-cerignola/">Apri in Chrome</a></p>
+        <p id="guide-open-chrome" hidden><a class="btn btn-map" id="btn-open-install-chrome" href="https://chesifacerignola.it/">Apri in Chrome</a></p>
         <p id="guide-ios"><strong>iPhone (Safari):</strong> Condividi → Aggiungi alla schermata Home → se disponibile, Apri come app web → Aggiungi.</p>
         <p id="guide-desktop" hidden><strong>Computer:</strong> cerca l'opzione Installa app o Crea scorciatoia nel menu del browser, se disponibile.</p>
         <p id="guide-apk" hidden></p>
@@ -1860,13 +1860,13 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     </div>
   </div>
 
-  <script src="event-tools.js?v=44"></script>
+  <script src="event-tools.js?v=45"></script>
   <!-- SDK Firebase -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 
   <script>
-    const APP_URL = "https://francescocompierchio.github.io/che-si-fa-cerignola/";
+    const APP_URL = "https://chesifacerignola.it/";
     const ua = navigator.userAgent || "";
     const isAndroid = /Android/i.test(ua);
     const isIOS = /iPhone|iPad|iPod/i.test(ua);
@@ -1916,8 +1916,8 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 
     function linkCondivisioneTracciato(raw,source){
       try{
-        const u=new URL(raw,"https://francescocompierchio.github.io/che-si-fa-cerignola/");
-        if(u.origin!=="https://francescocompierchio.github.io"||!u.pathname.startsWith("/che-si-fa-cerignola/"))return raw;
+        const u=new URL(raw,"https://chesifacerignola.it/");
+        if(u.origin!==new URL(APP_URL).origin)return raw;
         u.searchParams.set("utm_source",source);
         u.searchParams.set("utm_medium","social");
         u.searchParams.set("utm_campaign",(u.pathname.endsWith("/eventi/weekend.html")||u.searchParams.get("vista")==="weekend")?"condivisione_weekend":u.searchParams.get("installa")==="1"?"installa_app":"condivisione_eventi");
@@ -1962,7 +1962,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     guidaVisibile("btn-apk-alternativo",true);
     guidaVisibile("guide-open-chrome",isAndroid);
     const chromeLink=document.getElementById("btn-open-install-chrome");
-    if(chromeLink&&isAndroid){const target="https://francescocompierchio.github.io/che-si-fa-cerignola/";chromeLink.href="intent://francescocompierchio.github.io/che-si-fa-cerignola/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(target)+";end";}
+    if(chromeLink&&isAndroid){const target="https://chesifacerignola.it/";chromeLink.href="intent://chesifacerignola.it/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(target)+";end";}
     if(btnToggleGuide)btnToggleGuide.textContent="Come fare";
     if(installTitle)installTitle.textContent="📲 Installa gratis sul telefono";
     // I controlli espliciti restano accessibili anche nelle WebView e nelle app installate.
@@ -4155,7 +4155,8 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         const body = document.createElement("div");
         body.className = "details-body";
 
-        if (isSafeHttpUrl(ev.locandinaUrl)||CsfQuick.safeImage(ev.locandinaUrl)) {
+        const locandina = CsfEventTools.publicAsset(ev.locandinaUrl);
+        if (isSafeHttpUrl(locandina)||CsfQuick.safeImage(locandina)) {
           const poster = document.createElement("img");
           poster.className = ev.inEvidenza ? "event-poster event-poster-full" : "event-poster";
           poster.alt = "Locandina: " + ev.titolo;
@@ -4166,7 +4167,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
           let previewPath = "";
           if (ev.inEvidenza && anteprimeDisponibili > 0) {
             try {
-              const u = new URL(ev.locandinaUrl, APP_URL), base = new URL("locandine/", APP_URL);
+              const u = new URL(locandina, APP_URL), base = new URL("locandine/", APP_URL);
               if (u.origin === base.origin && !u.username && !u.password && u.pathname.startsWith(base.pathname)) {
                 const name = u.pathname.slice(base.pathname.length);
                 if (/^[a-zA-Z0-9_-]+\.(?:avif|webp|png|jpe?g)$/i.test(name)) previewPath = "locandine/" + name;
@@ -4185,7 +4186,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
           // Un solo elemento immagine, una sola osservazione statistica.
           const caricaLocandina = () => {
             if ((previewPath || details.open) && !poster.hasAttribute("src")) {
-              poster.src = previewPath || ev.locandinaUrl.trim();
+              poster.src = previewPath || locandina.trim();
             }
           };
           details.addEventListener("toggle", caricaLocandina);
@@ -4349,7 +4350,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     }
   </script>
   <script src="community-config.js?v=2"></script>
-  <script src="community-auth-flow.js?v=1"></script>
+  <script src="community-auth-flow.js?v=2"></script>
   <script src="community.js?v=10"></script>
   <script>
     (()=>{const slot=document.getElementById("csf-community-slot"),root=document.getElementById("csfc"),toggle=document.getElementById("csfc-toggle");if(slot&&root&&toggle){root.classList.add("csf-community-docked");slot.hidden=false;slot.appendChild(toggle);}})();

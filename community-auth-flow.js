@@ -1,8 +1,8 @@
 /* OpenID Connect: solo ID token, nessun popup, stato e nonce monouso. */
 (function(root){
   "use strict";
-  const CALLBACK="https://francescocompierchio.github.io/che-si-fa-cerignola/community-accesso.html";
-  const HOME="https://francescocompierchio.github.io/che-si-fa-cerignola/?community=1";
+  const CALLBACK="https://chesifacerignola.it/community-accesso.html";
+  const HOME="https://chesifacerignola.it/?community=1";
   const KEY="csfc_oidc_attempt_v1";
   const MAX_AGE=10*60*1000;
   const issuer="https://accounts.google.com";

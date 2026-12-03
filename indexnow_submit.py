@@ -9,7 +9,7 @@ import urllib.error
 import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
 
-BASE = "https://francescocompierchio.github.io/che-si-fa-cerignola/"
+BASE = "https://chesifacerignola.it/"
 HOST = urlsplit(BASE).hostname
 KEY = "4efda12986bc4ea58704d2a938cf1f51"
 KEY_URL = BASE + KEY + ".txt"

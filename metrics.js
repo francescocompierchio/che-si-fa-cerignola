@@ -45,6 +45,9 @@ function csfEventStatsClient({request,allowed,visible,now=Date.now,notify=()=>{}
 }
 if(typeof module==="object"&&module.exports){module.exports={csfEventStatsKey,csfEventStatsData,csfEventStatsClient};}else (function(){
  const id="G-M2QBFBHQXQ",key="csf_statistiche_consent_v1";
+ const basePath = location.hostname==="chesifacerignola.it" ? "/" :
+   location.hostname==="francescocompierchio.github.io"&&location.pathname.startsWith("/che-si-fa-cerignola/") ? "/che-si-fa-cerignola/" : "";
+ const sitePage = basePath ? location.pathname.slice(basePath.length) : null;
  let choice="";try{choice=localStorage.getItem(key)||"";}catch(_){}
  function excluded(){try{const q=new URLSearchParams(location.search);return localStorage.getItem("csf_escludi_visite")==="1"||!!localStorage.getItem("csf_admin_pin")||q.get("admin")==="1"||q.get("escludi")==="1";}catch(_){return true;}}
  function allowed(){return choice==="yes"&&!excluded();}
@@ -52,7 +55,7 @@ if(typeof module==="object"&&module.exports){module.exports={csfEventStatsKey,cs
  function startAggregate(){
    // Statistiche aggregate senza cookie; non ignorare un precedente rifiuto.
    if(!aggregateAllowed()||window.__csfCfStarted)return;
-   if(location.hostname!=="francescocompierchio.github.io"||!location.pathname.startsWith("/che-si-fa-cerignola/"))return;
+   if(!basePath)return;
    const beacon=document.createElement("script");
    beacon.type="module";
    beacon.src="https://static.cloudflareinsights.com/beacon.min.js";
@@ -73,7 +76,7 @@ if(typeof module==="object"&&module.exports){module.exports={csfEventStatsKey,cs
  const appActions=new Set(["csf_app_share","csf_weekend_reminder","csf_report_open","csf_report_sent","csf_filter_used","csf_search_used","csf_install_guide","csf_install_prompt","csf_install_accepted","csf_pwa_installed","csf_standalone_open","csf_apk_download","csf_weekend_share","csf_install_link","csf_calendar_subscribe","csf_install_entry"]);
  // Interruttore prudenziale: attivare soltanto dopo collaudo del Firebase reale.
  const EVENT_STATS_ENABLED=true;
- const liveStats=EVENT_STATS_ENABLED&&location.hostname==="francescocompierchio.github.io"&&location.pathname.startsWith("/che-si-fa-cerignola/");
+ const liveStats=EVENT_STATS_ENABLED&&!!basePath;
  const statsBase="https://chesifa-cerignola-default-rtdb.europe-west1.firebasedatabase.app/statisticheEventi/";
  function statsRender(node,data){
    if(!data){node.style.display="none";return;}
@@ -156,8 +159,8 @@ if(typeof module==="object"&&module.exports){module.exports={csfEventStatsKey,cs
    document.getElementById("csf-consent-settings").addEventListener("click",()=>{banner.hidden=false;banner.scrollIntoView({block:"center"});});
    startAggregate();
    start();
-   if(location.hostname==="francescocompierchio.github.io"&&/^\/che-si-fa-cerignola\/(?:index\.html|eventi\/.*)?$/.test(location.pathname)){
-     const views=document.createElement("script");views.src="/che-si-fa-cerignola/public-views.js?v=31";views.async=true;document.body.appendChild(views);
+   if(sitePage!==null&&/^(?:index\.html|eventi\/.*)?$/.test(sitePage)){
+     const views=document.createElement("script");views.src=basePath+"public-views.js?v=32";views.async=true;document.body.appendChild(views);
    }
  });
 })();

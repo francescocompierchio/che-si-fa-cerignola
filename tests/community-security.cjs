@@ -98,6 +98,7 @@ test("OIDC: ritorno diretto, nonce, state monouso, scadenza, nessun access token
   let u=start();
   assert.equal(u.origin,"https://accounts.google.com");
   assert.equal(u.searchParams.get("response_type"),"id_token");
+  assert.equal(api.CALLBACK,"https://chesifacerignola.it/community-accesso.html");
   assert.equal(u.searchParams.get("redirect_uri"),api.CALLBACK);
   assert.equal(u.searchParams.get("state").length,64);
   assert.notEqual(u.searchParams.get("state"),u.searchParams.get("nonce"));
