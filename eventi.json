@@ -693,6 +693,21 @@
   },
   {
     "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Locali & Serate",
+    "titolo": "Serata quiz Il Cervellone – GOLD FASHION",
+    "dataTesto": "Mer 09 Dic 2026",
+    "dataInizio": "2026-12-09",
+    "dataFine": "2026-12-09",
+    "luogo": "GOLD FASHION",
+    "indirizzoMappa": "GOLD FASHION, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=19&eventid=199760",
+    "raccoltaAutomatica": true
+  },
+  {
+    "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Musica & Concerti",
     "titolo": "Macy Gray live al Teatro Giordano: l'icona mondiale del soul e dell’R&B in concerto a",

@@ -158,6 +158,23 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-09-serata-quiz-il-cervellone-gold-fashion@chesifaceri
+ gnola
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:Serata quiz Il Cervellone – GOLD FASHION – Cerignola
+LOCATION:GOLD FASHION\, Cerignola
+DESCRIPTION:Mer 09 Dic 2026\nQuiz dal vivo Il Cervellone. Orari e modalità
+  di accesso da verificare presso il locale.\nAccesso: Non specificato nell
+ a fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://france
+ scocompierchio.github.io/che-si-fa-cerignola/eventi/cerignola-2026-12-09-s
+ erata-quiz-il-cervellone-gold-fashion.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
+ nola-2026-12-09-serata-quiz-il-cervellone-gold-fashion.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-13-mercatini-straordinari-la-cicogna@chesifacerignola
 DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261213
