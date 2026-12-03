@@ -979,6 +979,25 @@ URL:https://chesifacerignola.it/eventi/barletta-2026-12-05-classic-saturday
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:foggia-2026-12-05-foggia-a-foggia-il-primo-circo-gonfiabile-al-mondo@ch
+ esifacerignola
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Foggia | A Foggia il primo circo gonfiabile al mondo – Foggia
+LOCATION:Cinema Citta' Del Cinema\, Via Miranda\, Foggia
+DESCRIPTION:Sab 05 Dic 2026\nSabato 5 dicembre alle 18\, il piazzale de La 
+ Città del Cinema di Foggia ospiterà la "data zero" del tour natalizio de
+  “Il Circo delle Meraviglie”\, il primo circo gonfiabile al mondo. Dop
+ o l'anteprima foggiana\, lo spettac\nAccesso: Ingresso gratuito\nVerifica 
+ variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/even
+ ti/foggia-2026-12-05-foggia-a-foggia-il-primo-circo-gonfiabile-al-mondo.ht
+ ml
+URL:https://chesifacerignola.it/eventi/foggia-2026-12-05-foggia-a-foggia-il
+ -primo-circo-gonfiabile-al-mondo.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:foggia-2026-12-05-foggia-la-gatta-con-gli-stivali@chesifacerignola
 DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261205
@@ -1770,6 +1789,24 @@ DESCRIPTION:Sab 19 Dic 2026 · Ore 20:30\nRiccardo Cocciante live al Teatro
  rto-giordano.html
 URL:https://chesifacerignola.it/eventi/foggia-2026-12-19-riccardo-cocciante
  -live-al-teatro-umberto-giordano.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:san-ferdinando-di-puglia-2026-12-20-concerto-di-natale@chesifacerignola
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Concerto di Natale – San Ferdinando di Puglia
+LOCATION:Auditorium Michele Dell'Aquila\, Via Antonio Gramsci 73\, 76017\, 
+ San Ferdinando di Puglia\, BT
+DESCRIPTION:Dom 20 Dic 2026\nConcerto di Natale presso Auditorium Michele D
+ ell'Aquila\, San Ferdinando di Puglia (BT) - Via Antonio Gramsci\, 73. Acq
+ uista subito il tuo biglietto! Oppure prenota online e paga in tutti i Pun
+ ti Mooney\nAccesso: Non specificato nella fonte\nVerifica variazioni\, ora
+ ri e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/san-ferdinand
+ o-di-puglia-2026-12-20-concerto-di-natale.html
+URL:https://chesifacerignola.it/eventi/san-ferdinando-di-puglia-2026-12-20-
+ concerto-di-natale.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
