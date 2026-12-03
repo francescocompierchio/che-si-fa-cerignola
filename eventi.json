@@ -179,7 +179,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/336619.html"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -191,7 +190,8 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=13&eventid=199501"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=8&eventid=199501",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338617_20261127_190715.jpg",
