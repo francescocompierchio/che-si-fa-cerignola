@@ -692,6 +692,7 @@
     "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=16&eventid=199699"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Locali & Serate",
@@ -703,8 +704,7 @@
     "indirizzoMappa": "GOLD FASHION, Cerignola",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=19&eventid=199760",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=19&eventid=199760"
   },
   {
     "tipoContenuto": "evento",
@@ -868,6 +868,20 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Mercatino mensile di antiquariato e usato dalle 08:00 alle 18:00; verificare eventuali variazioni con l'organizzatore.",
     "fonteUrl": "https://www.cosedicasa.live/mercatini/cerignola-antiquariando"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Musica & Concerti",
+    "titolo": "Cerignola, al Teatro Mercadante il Concerto di Scambio Culturale Corea-Italia",
+    "dataTesto": "Dom 13 Dic 2026",
+    "dataInizio": "2026-12-13",
+    "dataFine": "2026-12-13",
+    "luogo": "Teatro Mercadante",
+    "indirizzoMappa": "Teatro Mercadante, Cerignola",
+    "costo": "Ingresso libero",
+    "descrizione": "Cerignola, al Teatro Mercadante il Concerto di Scambio Culturale Corea-Italia presso Teatro Mercadante (Cerignola).",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/cerignola-al-teatro-mercadante-il-concerto-di-scambio-culturale-corea-italia/"
   },
   {
     "tipoContenuto": "evento",
