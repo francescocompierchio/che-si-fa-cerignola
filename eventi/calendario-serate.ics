@@ -42,6 +42,22 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-09-serata-quiz-il-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-17-candle-night-concerto-a-lume-di-candela@chesifacer
+ ignola
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Candle Night – Concerto a lume di candela – Cerignola
+LOCATION:SP95\, Borgo Libertà\, Cerignola (FG)
+DESCRIPTION:Gio 17 Dic 2026 · Ore 19:30\nConcerto natalizio aperto al pubb
+ lico a Torre Alemanna.\nAccesso: Ingresso gratuito\nVerifica variazioni\, 
+ orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-
+ 2026-12-17-candle-night-concerto-a-lume-di-candela.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-17-candle-night-co
+ ncerto-a-lume-di-candela.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-31-la-notte-di-hermes-cenone-di-capodanno-2027@chesif
  acerignola
 DTSTAMP:20261203T000000Z
@@ -78,6 +94,24 @@ DESCRIPTION:Sab 02 Gen 2027 · Ore 21:00\nOrchestra ICO Suoni del Sud diret
  an-gala-di-capodanno-ico-suoni-del-sud.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-01-02-gran-gala-di-ca
  podanno-ico-suoni-del-sud.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-01-05-laboratorio-di-biscotti-e-pizza-a-7-sfoglie-torre-
+ alemanna@chesifacerignola
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Laboratorio di biscotti e Pizza a 7 sfoglie – Torre Alemanna – 
+ Cerignola
+LOCATION:SP95\, Borgo Libertà\, Cerignola (FG)
+DESCRIPTION:Mar 05 Gen 2027 · Ore 18:00\nLaboratorio creativo di biscotti 
+ e gara dedicata al dolce tradizionale di Cerignola.\nAccesso: Ingresso gra
+ tuito\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifac
+ erignola.it/eventi/cerignola-2027-01-05-laboratorio-di-biscotti-e-pizza-a-
+ 7-sfoglie-torre-alemanna.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-05-laboratorio-di-
+ biscotti-e-pizza-a-7-sfoglie-torre-alemanna.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -682,6 +716,24 @@ DESCRIPTION:Gio 31 Dic 2026\nSpettacolo musicale e DJ set di San Silvestro
  -piazza-cavour-musica-e-dj-set.html
 URL:https://chesifacerignola.it/eventi/foggia-2026-12-31-capodanno-in-piazz
  a-cavour-musica-e-dj-set.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:manfredonia-2026-12-31-cenone-di-capodanno-2027-villa-artemide@chesifac
+ erignola
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Cenone di Capodanno 2027 | Villa Artemide – Manfredonia
+LOCATION:Villa Artemide\, Vicolo dei Noci 2\, 71043 Manfredonia (FG)\, FG
+DESCRIPTION:Gio 31 Dic 2026 · Ore 20:30\nPer chi cerca dove festeggiare il
+  Capodanno 2027 a Manfredonia e sul Gargano\, Villa Artemide propone un ce
+ none di San Silvestro all’insegna della cucina d’autore\, della musica
+  dal vivo e dell’intrattenimento. L’appuntame\nAccesso: 100€\nVerifi
+ ca variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/e
+ venti/manfredonia-2026-12-31-cenone-di-capodanno-2027-villa-artemide.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-31-cenone-di-cap
+ odanno-2027-villa-artemide.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

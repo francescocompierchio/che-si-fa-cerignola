@@ -15,6 +15,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/336684.html"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
     "categoria": "Locali & Serate",
@@ -26,10 +27,10 @@
     "indirizzoMappa": "COPA PAN PUB, Bisceglie",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=199407",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=199407"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -41,8 +42,7 @@
     "indirizzoMappa": "PAPONE 2.0, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=199440",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=199440"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338813_20261130_165909.jpg",
@@ -83,7 +83,7 @@
     "dataInizio": "2026-12-04",
     "dataFine": "2026-12-04",
     "luogo": "Complesso Museale di Torre Alemanna",
-    "indirizzoMappa": "SP95, Borgo Libertà, Cerignola",
+    "indirizzoMappa": "SP95, Borgo Libertà, Cerignola (FG)",
     "costo": "Ingresso gratuito",
     "descrizione": "Accensione dell’albero di Natale nel complesso museale di Borgo Libertà, con attività per famiglie. Consulta il programma alla fonte.",
     "fonteUrl": "https://www.cerignolaviva.it/notizie/torre-alemanna-accende-il-natale-di-borgo-liberta-un-mese-di-magie-e-sorprese/"
@@ -796,6 +796,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335514.html"
   },
   {
+    "locandinaUrl": "https://cerignola.gocity.it/library/foto/2016/calendario_eventi_natale_insieme_a_torre_alemanna.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "La porticina dell’elfo – laboratorio a Torre Alemanna",
+    "dataTesto": "Ven 11 Dic 2026",
+    "dataInizio": "2026-12-11",
+    "dataFine": "2026-12-11",
+    "luogo": "Complesso Museale di Torre Alemanna",
+    "indirizzoMappa": "SP95, Borgo Libertà, Cerignola (FG)",
+    "costo": "Ingresso gratuito",
+    "descrizione": "Laboratorio creativo di Natale per bambini dai 5 ai 12 anni.",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/torre-alemanna-accende-il-natale-di-borgo-liberta-un-mese-di-magie-e-sorprese/"
+  },
+  {
     "locandinaUrl": "https://glnbdtlftdlvofuhqmjo.supabase.co/storage/v1/object/public/il-borghista-backend/events/06a75296-b65c-488e-8b95-c097d35f4bba.webp",
     "tipoContenuto": "evento",
     "citta": "Canosa di Puglia",
@@ -986,6 +1001,36 @@
     "fonteUrl": "https://buzzeventmap.com/event/ade92b92-9080-4b5d-92fd-a8b90da25540"
   },
   {
+    "locandinaUrl": "https://cerignola.gocity.it/library/foto/2016/calendario_eventi_natale_insieme_a_torre_alemanna.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Musica & Concerti",
+    "titolo": "Candle Night – Concerto a lume di candela",
+    "dataTesto": "Gio 17 Dic 2026 · Ore 19:30",
+    "dataInizio": "2026-12-17",
+    "dataFine": "2026-12-17",
+    "luogo": "Complesso Museale di Torre Alemanna",
+    "indirizzoMappa": "SP95, Borgo Libertà, Cerignola (FG)",
+    "costo": "Ingresso gratuito",
+    "descrizione": "Concerto natalizio aperto al pubblico a Torre Alemanna.",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/torre-alemanna-accende-il-natale-di-borgo-liberta-un-mese-di-magie-e-sorprese/"
+  },
+  {
+    "locandinaUrl": "https://cerignola.gocity.it/library/foto/2016/calendario_eventi_natale_insieme_a_torre_alemanna.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Laboratorio di argilla – Torre Alemanna",
+    "dataTesto": "Ven 18 Dic 2026 · Ore 16:30",
+    "dataInizio": "2026-12-18",
+    "dataFine": "2026-12-18",
+    "luogo": "Complesso Museale di Torre Alemanna",
+    "indirizzoMappa": "SP95, Borgo Libertà, Cerignola (FG)",
+    "costo": "Ingresso gratuito",
+    "descrizione": "Laboratorio per bambini dai 5 ai 12 anni per creare decorazioni di Natale.",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/torre-alemanna-accende-il-natale-di-borgo-liberta-un-mese-di-magie-e-sorprese/"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/331470_20260925_172538.jpg",
     "tipoContenuto": "evento",
     "citta": "Barletta",
@@ -1146,6 +1191,21 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/noche-de-gala-christmas-edition-by-sabor-diferente-academy-manfredonia-20-dicembre-2026/"
   },
   {
+    "locandinaUrl": "https://cerignola.gocity.it/library/foto/2016/calendario_eventi_natale_insieme_a_torre_alemanna.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Luna park e truccabimbi – Torre Alemanna",
+    "dataTesto": "Mer 23 Dic 2026 · Ore 17:30",
+    "dataInizio": "2026-12-23",
+    "dataFine": "2026-12-23",
+    "luogo": "Complesso Museale di Torre Alemanna",
+    "indirizzoMappa": "SP95, Borgo Libertà, Cerignola (FG)",
+    "costo": "Ingresso gratuito",
+    "descrizione": "Animazione per bambini e famiglie a Borgo Libertà, con luna park e truccabimbi.",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/torre-alemanna-accende-il-natale-di-borgo-liberta-un-mese-di-magie-e-sorprese/"
+  },
+  {
     "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Andria",
@@ -1202,6 +1262,21 @@
     "costo": "A pagamento",
     "descrizione": "Durante le festività il Teatro dei Limoni presenta I fantasmi di Dickens, nuovo testo di Christian Di Furia, già vincitore del Premio Riccione per il teatro e del Premio Hystrio. Lo spettacolo si inserisce nel percorso p",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332943.html"
+  },
+  {
+    "locandinaUrl": "https://cerignola.gocity.it/library/foto/2016/calendario_eventi_natale_insieme_a_torre_alemanna.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Laboratorio di angeli natalizi – Torre Alemanna",
+    "dataTesto": "Lun 28 Dic 2026 · Ore 16:30",
+    "dataInizio": "2026-12-28",
+    "dataFine": "2026-12-28",
+    "luogo": "Complesso Museale di Torre Alemanna",
+    "indirizzoMappa": "SP95, Borgo Libertà, Cerignola (FG)",
+    "costo": "Ingresso gratuito",
+    "descrizione": "Laboratorio creativo per bambini dai 5 ai 12 anni.",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/torre-alemanna-accende-il-natale-di-borgo-liberta-un-mese-di-magie-e-sorprese/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/331494_20260925_172652.jpg",
@@ -1276,6 +1351,21 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Spettacolo musicale e DJ set di San Silvestro in piazza. Artisti e orari da confermare nel programma definitivo.",
     "fonteUrl": "https://europuglia.regione.puglia.it/web/press-regione/-/-segui-le-stelle.-festeggia-in-puglia-presentata-la-campagna-regionale-e-il-programma-delle-feste-negli-otto-capoluoghi-della-regione"
+  },
+  {
+    "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/7f71b1615aeaa3b651196bf275d17c36b4c7544b-1600x900.png?w=1200&h=630&fit=crop&q=80",
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Locali & Serate",
+    "titolo": "Cenone di Capodanno 2027 | Villa Artemide",
+    "dataTesto": "Gio 31 Dic 2026 · Ore 20:30",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "luogo": "Villa Artemide",
+    "indirizzoMappa": "Villa Artemide, Vicolo dei Noci 2, 71043 Manfredonia (FG), FG",
+    "costo": "100€",
+    "descrizione": "Per chi cerca dove festeggiare il Capodanno 2027 a Manfredonia e sul Gargano, Villa Artemide propone un cenone di San Silvestro all’insegna della cucina d’autore, della musica dal vivo e dell’intrattenimento. L’appuntame",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/cenone-di-capodanno-2027-villa-artemide-manfredonia-31-dicembre-2026/"
   },
   {
     "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/f211465302b9ae46d0a5d2afd7268459c4e8393a-1600x900.png?w=1200&h=630&fit=crop&q=80",
@@ -1412,6 +1502,21 @@
     "fonteUrl": "https://romateatrocinema.it/?mec-events=gran-gala-di-capodanno&occurrence=2027-01-02"
   },
   {
+    "locandinaUrl": "https://cerignola.gocity.it/library/foto/2016/calendario_eventi_natale_insieme_a_torre_alemanna.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Laboratorio di biscotti e Pizza a 7 sfoglie – Torre Alemanna",
+    "dataTesto": "Mar 05 Gen 2027 · Ore 18:00",
+    "dataInizio": "2027-01-05",
+    "dataFine": "2027-01-05",
+    "luogo": "Complesso Museale di Torre Alemanna",
+    "indirizzoMappa": "SP95, Borgo Libertà, Cerignola (FG)",
+    "costo": "Ingresso gratuito",
+    "descrizione": "Laboratorio creativo di biscotti e gara dedicata al dolce tradizionale di Cerignola.",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/torre-alemanna-accende-il-natale-di-borgo-liberta-un-mese-di-magie-e-sorprese/"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/332978_20261009_161009.jpg",
     "tipoContenuto": "evento",
     "citta": "Foggia",
@@ -1425,6 +1530,21 @@
     "costo": "A pagamento",
     "descrizione": "Valerio Lundini & I Vazzanikki trasformano il Teatro Umberto Giordano in una Tombolata musicale, appuntamento fuori abbonamento pensato per il periodo dell’Epifania. Lo spettacolo combina concerto, gioco collettivo e com",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332990.html"
+  },
+  {
+    "locandinaUrl": "https://cerignola.gocity.it/library/foto/2016/calendario_eventi_natale_insieme_a_torre_alemanna.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Arrivo della Befana e laboratorio – Torre Alemanna",
+    "dataTesto": "Mer 06 Gen 2027",
+    "dataInizio": "2027-01-06",
+    "dataFine": "2027-01-06",
+    "luogo": "Complesso Museale di Torre Alemanna",
+    "indirizzoMappa": "SP95, Borgo Libertà, Cerignola (FG)",
+    "costo": "Ingresso gratuito",
+    "descrizione": "Laboratorio creativo dell’Epifania per bambini e famiglie.",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/torre-alemanna-accende-il-natale-di-borgo-liberta-un-mese-di-magie-e-sorprese/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/01/331471_20260925_172849.jpg",
