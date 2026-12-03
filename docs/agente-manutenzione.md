@@ -49,3 +49,9 @@ L'apprendimento operativo resta parte della raccolta programmata. L'agente IA pu
 ## Guardiano tecnico (15 minuti)
 
 Il workflow `guardiano.yml` controlla la disponibilità dell'archivio pubblico, la validità JSON e lo stato della raccolta. Se l'ultima raccolta risulta riuscita o annullata da almeno 90 minuti e non vi sono esecuzioni attive, richiede una nuova raccolta sul ramo main, senza ignorare le pause delle fonti. Non riattiva workflow disabilitati, non ripete errori non diagnosticati, non annulla job e non cambia codice o dati. Le esecuzioni manuali e su push verificano senza recupero. Gli avvisi sono nei riepiloghi Actions. Il timer GitHub è best effort. L'agente IA mantiene il proprio timer separato.
+
+### Migrazione una tantum al dominio ufficiale
+
+La PR #182 sposta la piattaforma pubblica su `https://chesifacerignola.it/`. Il titolare revisiona e integra separatamente questa autorizzazione. La verifica su `origin/main` lega l'eccezione al ramo `sviluppo/migrazione-dominio-20261203` e all'impronta del diff Git completo, che include modalità, stato, percorso e blob integrali prima e dopo per ciascun file. Qualsiasi modifica al diff richiede una nuova revisione. Anche per questa PR si confrontano archivio editoriale, configurazione Firebase e script esterni in home. Le uniche variazioni ammesse ai riferimenti degli script protetti sono le due versioni indicate nel controllo.
+
+Prima del rilascio sono richiesti tutti i collaudi del protocollo sullo SHA esatto e la verifica del callback Google sul client già in uso. Dopo l'integrazione verificare sitemap e canonical pubblicati, reindirizzamenti, accesso alla Community, installazione e contatori. Le attività periodiche e le protezioni del repository conservano il perimetro ordinario.
