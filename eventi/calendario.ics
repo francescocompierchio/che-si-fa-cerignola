@@ -1295,6 +1295,25 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:foggia-2026-12-10-foggia-impegno-donna-l-arte-rompe-il-silenzio@chesifa
+ cerignola
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Foggia | Impegno Donna – L’arte rompe il silenzio – Foggia
+LOCATION:Palazzo Dogana\, Piazza XX Settembre\, 22\, Foggia
+DESCRIPTION:Gio 10 Dic 2026 · Ore 17:30\nGiovedì 10 dicembre 2026\, alle 
+ ore 17.30\, nella Sala del Tribunale di Palazzo Dogana a Foggia\, si terr
+ à “L’arte rompe il silenzio. Non osserva il cambiamento\, lo crea”\
+ , l’iniziativa organizzata dall’associazione Impegno\nAccesso: A pagam
+ ento\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://francesco
+ compierchio.github.io/che-si-fa-cerignola/eventi/foggia-2026-12-10-foggia-
+ impegno-donna-l-arte-rompe-il-silenzio.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/foggi
+ a-2026-12-10-foggia-impegno-donna-l-arte-rompe-il-silenzio.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:trani-2026-12-10-international-trani-tango-christmas-edition@chesifacer
  ignola
 DTSTAMP:20261203T000000Z

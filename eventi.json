@@ -663,7 +663,6 @@
     "fonteUrl": "https://buzzeventmap.com/event/0bb95e31-22f1-4cdb-9bdb-8a725bd71962"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Locali & Serate",
@@ -675,7 +674,8 @@
     "indirizzoMappa": "SPRITZZERIA, Manfredonia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=19&eventid=199699"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=16&eventid=199699",
+    "raccoltaAutomatica": true
   },
   {
     "tipoContenuto": "evento",
@@ -690,6 +690,21 @@
     "costo": "i biglietti sono già disponibili su Vivaticket.",
     "descrizione": "Macy Gray live al Teatro Giordano: l'icona mondiale del soul e dell’R&B in concerto a Foggia (FG), Puglia: concerto in programma mercoledì 9 dicembre 2026. Una voce inconfondibile, un’icona mondiale del soul e dell’R&B d",
     "fonteUrl": "https://experience-app.com/evento/2399"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/339175_20261203_081515.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Attività diurne",
+    "titolo": "Foggia | Impegno Donna – L’arte rompe il silenzio",
+    "dataTesto": "Gio 10 Dic 2026 · Ore 17:30",
+    "dataInizio": "2026-12-10",
+    "dataFine": "2026-12-10",
+    "luogo": "Palazzo Dogana",
+    "indirizzoMappa": "Palazzo Dogana, Piazza XX Settembre, 22, Foggia",
+    "costo": "A pagamento",
+    "descrizione": "Giovedì 10 dicembre 2026, alle ore 17.30, nella Sala del Tribunale di Palazzo Dogana a Foggia, si terrà “L’arte rompe il silenzio. Non osserva il cambiamento, lo crea”, l’iniziativa organizzata dall’associazione Impegno",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/339175.html"
   },
   {
     "raccoltaAutomatica": true,
