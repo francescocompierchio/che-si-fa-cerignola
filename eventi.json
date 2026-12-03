@@ -15,7 +15,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/336684.html"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
     "categoria": "Locali & Serate",
@@ -27,10 +26,10 @@
     "indirizzoMappa": "COPA PAN PUB, Bisceglie",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=199407"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=199407",
+    "raccoltaAutomatica": true
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -42,7 +41,8 @@
     "indirizzoMappa": "PAPONE 2.0, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=199440"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=199440",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338813_20261130_165909.jpg",
@@ -101,6 +101,21 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Autore: Diego Ruiz Regia: Diego Ruiz Protagonista: Iva Zanicchi, Milena Miconi, Samuel Peron, Diego Ruiz Produzione: RB Spettacoli Durata: 90 minuti Numero atti: 2",
     "fonteUrl": "https://buzzeventmap.com/event/456318e1-763d-4d98-8068-3cbc3b4629c4"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/339277_20261203_191614.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Andria",
+    "categoria": "Attività diurne",
+    "titolo": "Andria | VIOLENTI di Luca 'o Zulù Persico",
+    "dataTesto": "Ven 04 Dic 2026",
+    "dataInizio": "2026-12-04",
+    "dataFine": "2026-12-04",
+    "luogo": "Officina San Domenico",
+    "indirizzoMappa": "Officina San Domenico, via Sant'Angelo dei Meli, 36, Andria",
+    "costo": "10 €",
+    "descrizione": "VIOLENTI di Luca 'o Zulù Persico con Caterina Bianco Per oltre trent'anni Luca 'o Zulù Persico ha usato le parole per raccontare conflitti, strade, politica, rabbia, contraddizioni. Le abbiamo conosciute dentro le canz..",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/339277.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338865_20261130_194746.jpg",

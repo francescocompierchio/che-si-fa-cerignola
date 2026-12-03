@@ -704,6 +704,24 @@ URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-03-tutto-pronto-pe
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:andria-2026-12-04-andria-violenti-di-luca-o-zulu-persico@chesifacerigno
+ la
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:Andria | VIOLENTI di Luca 'o Zulù Persico – Andria
+LOCATION:Officina San Domenico\, via Sant'Angelo dei Meli\, 36\, Andria
+DESCRIPTION:Ven 04 Dic 2026\nVIOLENTI di Luca 'o Zulù Persico con Caterina
+  Bianco Per oltre trent'anni Luca 'o Zulù Persico ha usato le parole per 
+ raccontare conflitti\, strade\, politica\, rabbia\, contraddizioni. Le abb
+ iamo conosciute dentro le canz..\nAccesso: 10 €\nVerifica variazioni\, o
+ rari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/andria-2026
+ -12-04-andria-violenti-di-luca-o-zulu-persico.html
+URL:https://chesifacerignola.it/eventi/andria-2026-12-04-andria-violenti-di
+ -luca-o-zulu-persico.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-12-04-barletta-femmenella@chesifacerignola
 DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261204
