@@ -523,6 +523,17 @@ async function verificaStaseraCerignola(browser, errors) {
     await shareMenu.waitFor({state:"visible"});
     const waShare=await shareMenu.getByRole("link",{name:"WhatsApp",exact:true}).getAttribute("href");
     assert.match(waShare,/^https:\/\/wa\.me\//);
+    assert.ok(decodeURIComponent(waShare).includes("https://chesifacerignola.it/"),"Condivisione app: dominio ufficiale");
+    assert.ok(!decodeURIComponent(waShare).includes("francescocompierchio.github.io"),"Nessun vecchio dominio nel messaggio");
+    const migrationLinks=await chrome.evaluate(()=>{
+      const old="https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/weekend.html?vista=weekend#evento=1";
+      const foreign="https://francescocompierchio.github.io/altro/";
+      return [linkCondivisioneTracciato(old,"whatsapp"),csfLinkPaginaTracciato(old,"telegram"),linkCondivisioneTracciato(foreign,"whatsapp"),csfLinkPaginaTracciato(foreign,"telegram")];
+    });
+    for(const link of migrationLinks.slice(0,2)){
+      const u=new URL(link);assert.equal(u.origin,"https://chesifacerignola.it");assert.equal(u.pathname,"/eventi/weekend.html");assert.equal(u.searchParams.get("vista"),"weekend");assert.equal(u.hash,"#evento=1");assert.equal(u.searchParams.get("utm_campaign"),"condivisione_weekend");
+    }
+    for(const link of migrationLinks.slice(2))assert.equal(link,"https://francescocompierchio.github.io/altro/");
     assert.ok(!decodeURIComponent(waShare).includes("?installa=1"),"I nuovi link condivisi non aprono il pannello");
     assert.match(await shareMenu.getByRole("link",{name:"Telegram",exact:true}).getAttribute("href"),/^https:\/\/t\.me\/share\/url/);
     assert.match(await shareMenu.getByRole("link",{name:"Apri Messenger",exact:true}).getAttribute("href"),/^https:\/\/www\.messenger\.com\//);
