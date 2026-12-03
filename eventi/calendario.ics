@@ -584,6 +584,25 @@ URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/trani
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:bisceglie-2026-12-03-tutto-pronto-per-la-13-edizione-del-presepe-vivent
+ e-del-700-napoletano@chesifacerignola
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:Tutto pronto per la 13ª edizione del Presepe Vivente del '700 Napo
+ letano – Bisceglie
+LOCATION:centro storico di Bisceglie
+DESCRIPTION:Gio 03 Dic 2026\nLa grande rievocazione storica e culturale è 
+ curata dall'associazione Schára\nAccesso: Gratuito\nVerifica variazioni\,
+  orari e fonte nella scheda.\nhttps://francescocompierchio.github.io/che-s
+ i-fa-cerignola/eventi/bisceglie-2026-12-03-tutto-pronto-per-la-13-edizione
+ -del-presepe-vivente-del-700-napoletano.html
+URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/bisce
+ glie-2026-12-03-tutto-pronto-per-la-13-edizione-del-presepe-vivente-del-70
+ 0-napoletano.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-12-04-barletta-femmenella@chesifacerignola
 DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20261204

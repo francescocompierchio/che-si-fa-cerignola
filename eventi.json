@@ -60,6 +60,20 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338813.html"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Tutto pronto per la 13ª edizione del Presepe Vivente del '700 Napoletano",
+    "dataTesto": "Gio 03 Dic 2026",
+    "dataInizio": "2026-12-03",
+    "dataFine": "2026-12-03",
+    "luogo": "centro storico di Bisceglie",
+    "indirizzoMappa": "centro storico di Bisceglie",
+    "costo": "Gratuito",
+    "descrizione": "La grande rievocazione storica e culturale è curata dall'associazione Schára",
+    "fonteUrl": "https://www.bisceglieviva.it/notizie/tutto-pronto-13-edizione-presepe-vivente-700-napoletano/"
+  },
+  {
     "locandinaUrl": "https://cerignola.gocity.it/library/foto/2016/calendario_eventi_natale_insieme_a_torre_alemanna.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
@@ -663,6 +677,7 @@
     "fonteUrl": "https://buzzeventmap.com/event/0bb95e31-22f1-4cdb-9bdb-8a725bd71962"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Locali & Serate",
@@ -674,8 +689,7 @@
     "indirizzoMappa": "SPRITZZERIA, Manfredonia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=16&eventid=199699",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=16&eventid=199699"
   },
   {
     "tipoContenuto": "evento",
