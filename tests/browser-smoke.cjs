@@ -6,6 +6,8 @@ async function verificaStaseraCerignola(browser, errors) {
   const giorno = "2032-01-02";
   const domani = "2032-01-03";
   const domenica = "2032-01-04";
+  const pubblica = "https://francescocompierchio.github.io/che-si-fa-cerignola/";
+  const paginaVicina = "eventi/orta-nova-" + domani + "-serata-a-orta-nova.html";
   const ora = "Ore 21:00";
   const evento = (titolo, citta, giornoEvento = giorno, dataTesto = ora, categoria = "Locali & Serate") => ({
     titolo, citta, luogo: titolo, dataInizio: giornoEvento, dataFine: giornoEvento, dataTesto, categoria
@@ -27,6 +29,10 @@ async function verificaStaseraCerignola(browser, errors) {
     page.on("pageerror", e => errors.push(e.message));
     await page.route("**/*", route => route.request().url().startsWith(base) ? route.continue() : route.abort());
     await page.route(base + "eventi.json", route => route.fulfill({json: eventi}));
+    await page.route(base + "sitemap.xml", route => route.fulfill({
+      contentType: "application/xml",
+      body: "<urlset><url><loc>" + pubblica + paginaVicina + "</loc></url></urlset>"
+    }));
     await page.clock.setFixedTime(new Date(giorno + "T18:00:00+01:00"));
     await page.goto(base);
 
@@ -48,6 +54,8 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.keyboard.press("Enter");
     const scheda = page.locator("#events-container details").filter({has: page.getByRole("heading", {name: "Cena musicale", exact: true})});
     assert.ok(await scheda.evaluate(el => el.open && document.activeElement === el.querySelector("summary")));
+    assert.equal(await scheda.getByRole("link", {name: "Pagina dell’evento"}).count(), 0,
+      "Le schede prive di URL canonico non espongono collegamenti");
 
     await section.getByRole("button", {name: "Tutte le serate"}).click();
     assert.deepEqual(await page.locator("#events-container details h3").allTextContents(),
@@ -76,6 +84,10 @@ async function verificaStaseraCerignola(browser, errors) {
     const schedaVicina = page.locator("#events-container details").filter({has: page.getByRole("heading", {name: "Serata a Orta Nova", exact: true})});
     assert.ok(await schedaVicina.evaluate(el => el.open));
     assert.equal(await schedaVicina.getByRole("link", {name: "Fonte ufficiale ↗"}).getAttribute("href"), "https://example.test/orta-nova");
+    const pagina = schedaVicina.getByRole("link", {name: "Pagina dell’evento"});
+    await pagina.waitFor();
+    assert.equal(await pagina.getAttribute("href"), paginaVicina);
+    assert.equal(await page.getByRole("link", {name: "Eventi di Capodanno", exact: true}).count(), 0);
     await section.getByRole("button", {name: "Vedi il weekend"}).click();
     assert.ok(await section.isHidden());
     assert.equal(await page.locator("#quick-weekend").getAttribute("aria-pressed"), "true");
@@ -324,7 +336,10 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.setViewportSize({width:393,height:852});
     assert.match(await page.locator("#author-signature").textContent(),/Francesco Compierchio/);
     assert.equal(await page.locator("#btn-author-ig").getAttribute("href"),"https://www.instagram.com/francesco_c_92/");
-    assert.equal(await page.locator(".footer-links a").count(),5);
+    assert.equal(await page.locator(".footer-links a:not([data-csf-public-page])").count(),7);
+    assert.equal(await page.getByRole("link", {name: "Agenda degli eventi a Cerignola"}).getAttribute("href"), "eventi/cerignola.html");
+    assert.equal(await page.getByRole("link", {name: "Serate e locali a Cerignola e dintorni"}).getAttribute("href"), "eventi/hub-serate.html");
+    assert.equal(await page.getByRole("link", {name: "Collabora con l’agenda"}).getAttribute("href"), "collabora.html");
     // Stasera e città devono comporsi in entrambi gli ordini, senza modificare la grafica.
     const tonightButton=page.locator('[data-smart-filter="TONIGHT"]');
     const nightButton=page.locator('[data-smart-filter="NIGHT"]');

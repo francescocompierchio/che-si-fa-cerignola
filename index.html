@@ -52,8 +52,8 @@
   </script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eventi a Cerignola oggi e nel weekend | Che Si Fa Cerignola</title>
-  <meta name="description" content="Cosa fare a Cerignola oggi, stasera e nel weekend: eventi, serate nei locali, concerti, sagre, attività per famiglie ed escursioni nei dintorni." />
+  <title>Che Si Fa Cerignola | Agenda di eventi e serate</title>
+  <meta name="description" content="L’agenda di Cerignola e dintorni con serate nei locali, concerti, sagre, attività per famiglie ed escursioni. Consulta date, luoghi e fonti degli eventi." />
   <meta name="author" content="Francesco Compierchio" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://francescocompierchio.github.io/che-si-fa-cerignola/" />
@@ -1328,6 +1328,10 @@ html[data-csf-theme="dark"] body{background:var(--csf-paper)}
 .hero::after{right:-70px;top:-115px;width:280px;height:280px;border-color:#efd08b35;box-shadow:0 0 0 20px #efd08b0a,0 0 0 46px #efd08b07}
 .csf-hero-kicker{display:flex;align-items:center;gap:8px;font-size:.67rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#f5d894;margin-bottom:8px}
 .csf-hero-kicker::before{content:"";width:22px;height:2px;background:#efd08b;border-radius:4px}
+a.csf-hero-kicker{width:fit-content;text-decoration:none}
+a.csf-hero-kicker:hover{text-decoration:underline}
+a.csf-hero-kicker:focus-visible{outline:2px solid #efd08b;outline-offset:3px}
+a[data-csf-public-page][hidden]{display:none}
 .hero h1{font-size:clamp(2rem,7.5vw,3rem);line-height:1.04;font-weight:900;letter-spacing:-.055em;max-width:16ch;margin:0 0 9px;text-shadow:none}
 .hero p{font-size:.92rem;line-height:1.45;max-width:43ch;color:#e3edff}
 .hero .stats-row{margin-top:13px;gap:6px}
@@ -1554,7 +1558,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 
   <header class="hero">
     <div class="hero-inner">
-      <span class="csf-hero-kicker">Agenda degli eventi</span>
+      <a class="csf-hero-kicker" href="eventi/cerignola.html" aria-label="Agenda degli eventi a Cerignola">Agenda degli eventi</a>
       <h1>Che Si Fa Cerignola</h1>
       <p>Serate, musica, food, famiglie e natura. Scopri cosa fare a Cerignola e nei dintorni, fino a 50 km.</p>
       <div class="stats-row">
@@ -1710,9 +1714,12 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       </div>
       <nav class="footer-links" aria-label="Risorse e informazioni">
         <a href="eventi/">Agenda eventi</a>
-        <a href="eventi/cerignola.html">Eventi a Cerignola</a>
-        <a href="eventi/weekend.html">Eventi nel weekend</a>
+        <a href="eventi/cerignola.html">Eventi di oggi a Cerignola</a>
+        <a href="eventi/weekend.html">Eventi del weekend a Cerignola e dintorni</a>
+        <a href="eventi/hub-serate.html">Serate e locali a Cerignola e dintorni</a>
+        <a data-csf-public-page="eventi/hub-capodanno.html" hidden>Eventi di Capodanno</a>
         <a href="eventi/calendari.html">Calendari sincronizzabili</a>
+        <a href="collabora.html">Collabora con l’agenda</a>
         <a href="privacy.html">Privacy &amp; Cookie Policy</a>
         <button type="button" class="csf-side-footer" id="csf-open-left">Scopri il territorio</button><button type="button" class="csf-side-footer" id="csf-open-right">Il tuo spazio</button>
       </nav>
@@ -2752,8 +2759,22 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     let linkEventoDaAprire = "";
     try { if (location.hash.startsWith("#evento=")) linkEventoDaAprire=decodeURIComponent(location.hash.slice(8)); } catch (_) {}
     let pagineEventoPubbliche = new Set();
+    function collegaPaginaPubblica(link){
+      const percorso = link.dataset.csfPublicPage;
+      const pubblicata = pagineEventoPubbliche.has(APP_URL + percorso);
+      if(pubblicata) link.setAttribute("href", percorso);
+      else link.removeAttribute("href");
+      link.hidden = !pubblicata;
+    }
     function aggiornaLinkPubblici(){
-      return fetch("sitemap.xml", {cache:"no-cache"}).then(r=>r.ok?r.text():null).then(xml=>{if(xml&&xml.includes("<urlset"))pagineEventoPubbliche=new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));}).catch(()=>{});
+      return fetch("sitemap.xml", {cache:"no-cache"})
+        .then(r=>r.ok?r.text():null)
+        .then(xml=>{
+          if(!xml || !xml.includes("<urlset")) return;
+          pagineEventoPubbliche = new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
+          document.querySelectorAll("a[data-csf-public-page]").forEach(collegaPaginaPubblica);
+        })
+        .catch(()=>{});
     }
     aggiornaLinkPubblici();
     const PREFERITI_KEY = "csf_eventi_preferiti_v1";
@@ -4229,6 +4250,14 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
           actions.appendChild(srcBtn);
         }
 
+        if (ev.tipoContenuto !== "esperienza") {
+          const pagina = document.createElement("a");
+          pagina.className = "btn btn-soft";
+          pagina.textContent = "Pagina dell’evento";
+          pagina.dataset.csfPublicPage = "eventi/" + CsfEventTools.id(ev) + ".html";
+          collegaPaginaPubblica(pagina);
+          actions.appendChild(pagina);
+        }
         body.appendChild(actions);
         details.append(summary, body);
         details.appendChild(favoriteBtn);
