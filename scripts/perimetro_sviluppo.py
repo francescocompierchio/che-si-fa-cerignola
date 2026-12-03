@@ -16,7 +16,7 @@ ALLOWED = frozenset(["index.html","ui.css","ui.js","community.css","app-extras.j
 # PR #182: verifica modalità, stato, percorsi e SHA dei blob prima/dopo.
 # git diff --raw --full-index --abbrev=40 -z --no-renames origin/main HEAD | sha256sum
 MIGRATION_BRANCH = "sviluppo/migrazione-dominio-20261203"
-MIGRATION_DIFF = "4e6d92e048ad8ac62778be747a6b611cca5376294a3f12fec646b73fb4d27848"
+MIGRATION_DIFF = "c7b6b0ac199367a666f45f494abfe66ed2041350a1dc87348024d8921ee076d9"
 MIGRATION_SCRIPT_VERSIONS = {
     "metrics.js?v=35": "metrics.js?v=34",
     "community-auth-flow.js?v=2": "community-auth-flow.js?v=1",
