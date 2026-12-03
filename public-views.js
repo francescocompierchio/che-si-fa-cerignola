@@ -34,8 +34,9 @@
 }
   if(typeof module==="object"&&module.exports){module.exports=creaVisualizzazioni;module.exports.totaleVisualizzazioni=totaleVisualizzazioni;return;}
   if(root.CsfPublicViews)return;
-  const prefix="/che-si-fa-cerignola/";
-  if(location.hostname!=="francescocompierchio.github.io"||!location.pathname.startsWith(prefix))return;
+  const pubblico=location.hostname==="chesifacerignola.it" ||
+    (location.hostname==="francescocompierchio.github.io"&&location.pathname.startsWith("/che-si-fa-cerignola/"));
+  if(!pubblico)return;
   const pill=document.getElementById("views-pill");
   const permesso=()=>!!root.CsfMetrics?.aggregateAllowed();
   const escluso=()=>{try{const q=new URLSearchParams(location.search);return localStorage.getItem("csf_escludi_visite")==="1"||!!localStorage.getItem("csf_admin_pin")||q.get("admin")==="1"||q.get("escludi")==="1";}catch(_){return true;}};

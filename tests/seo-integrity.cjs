@@ -11,7 +11,20 @@ assert.ok(!u.tonight({...eveningSample,titolo:"Laboratorio natalizio per bambini
 assert.ok(!u.tonight({...eveningSample,titolo:"Pranzo",dataTesto:"Ore 12:30"},"2026-11-26"));
 assert.ok(u.tonight({...eveningSample,dataFine:"2026-12-05",descrizione:"Tutte le sere"},"2026-11-27"));
 const html=fs.readFileSync("index.html","utf8");
-const base="https://francescocompierchio.github.io/che-si-fa-cerignola/";
+const base="https://chesifacerignola.it/";
+const legacy="https://francescocompierchio.github.io/che-si-fa-cerignola/";
+const manifest=JSON.parse(fs.readFileSync("manifest.json","utf8"));
+assert.equal(new URL(manifest.start_url,base).href,base);
+assert.equal(new URL(manifest.scope,base).href,base);
+assert.equal(new URL(manifest.id,base).href,base);
+assert.equal(new URL(manifest.share_target.action,base).href,base+"index.html?ricevi-social=1");
+assert.ok(manifest.shortcuts.every(({url})=>new URL(url,base).href.startsWith(base+"eventi/")));
+assert.ok(html.includes('rel="canonical" href="'+base+'"'));
+assert.ok(fs.readFileSync("robots.txt","utf8").includes("Sitemap: "+base+"sitemap.xml"));
+const poster="locandine/serata.webp";
+assert.equal(u.publicAsset(legacy+poster),base+poster);
+assert.equal(u.publicAsset("https://example.org/"+poster),"https://example.org/"+poster);
+assert.equal(u.publicAsset(legacy+"other"),legacy+"other");
 assert.equal(u.weekendShareUrl(new Set([base+"eventi/weekend.html"]),base),base+"eventi/weekend.html");
 assert.equal(u.weekendShareUrl(new Set(),base),base+"?vista=weekend");
 const ev={titolo:"Serata di prova",citta:"Cerignola",categoria:"Locali & Serate",luogo:"Piazza",dataInizio:"2026-11-28",dataFine:"2026-11-28",fonteUrl:"https://example.org/evento"};
@@ -45,6 +58,7 @@ const schemaOf=(record)=>{
 };
 const paid={...ev,costo:"85 € a persona",prenotazioniUrl:"https://example.org/ticket",dataTesto:"Ore 20:30"};
 assert.equal(schemaOf(paid).offers.price,"85");
+assert.deepEqual(schemaOf({...paid,locandinaUrl:legacy+poster}).image,[base+poster]);
 assert.equal(schemaOf(paid).startDate,"2026-11-28T20:30:00+01:00");
 assert.equal(schemaOf({...paid,dataInizio:"2027-07-12",dataFine:"2027-07-12"}).startDate,"2027-07-12T20:30:00+02:00");
 assert.equal(schemaOf({...paid,costo:"25 € + 60 €"}).offers,undefined);
@@ -58,6 +72,7 @@ assert.ok(!files["sitemap.xml"].includes("data-impossibile"));
 assert.equal(u.overlaps(invalid,"2027-02-01","2027-03-31"),false);
 const links=[...files["sitemap.xml"].matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 assert.equal(new Set(links).size,links.length);
+assert.ok(links.includes(base)&&links.every(url=>url.startsWith(base)));
 for(const url of links){if(url===base||url===base+"collabora.html")continue;const p=url.slice(base.length)+(url.endsWith("/")?"index.html":"");assert.ok(files[p]?.includes('<link rel="canonical" href="'+url+'">'));assert.ok(!files[p].includes('name="robots" content="noindex,follow"'));}
 const digest=u.weekendDigest([ev,second,third,invalid,{...ev,dataInizio:"2026-11-20",dataFine:"2026-11-20"},{...ev,tipoContenuto:"esperienza",titolo:"Esperienza"}],"2026-11-24");
 assert.ok(digest.includes("Serata di prova")&&digest.includes("Serata due")&&digest.includes("Serata tre"));

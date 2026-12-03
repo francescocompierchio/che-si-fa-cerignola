@@ -38,7 +38,7 @@ jobs:
           node <<'NODE'
           const { chromium }=require("playwright");
           const assert=require("node:assert/strict");
-          const site="https://francescocompierchio.github.io/che-si-fa-cerignola/";
+          const site="https://chesifacerignola.it/";
           const db="https://chesifa-cerignola-default-rtdb.europe-west1.firebasedatabase.app/statistiche/";
           async function read(k){const r=await fetch(db+k+".json",{signal:AbortSignal.timeout(15000),cache:"no-store"});if(!r.ok)throw Error(k+": HTTP "+r.status);return r.json();}
           async function snapshot(){const [v,w,o]=await Promise.all(["visiteTotali","visualizzazioniTotali","utentiOnline"].map(read));return {visite:v??0,visualizzazioni:w??0,online:Object.keys(o||{}).length};}

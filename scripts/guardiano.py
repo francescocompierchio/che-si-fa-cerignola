@@ -12,7 +12,7 @@ ATTIVI={"queued","in_progress","pending","waiting","requested"}
 SOGLIA=timedelta(minutes=90)
 REPO="francescocompierchio/che-si-fa-cerignola"
 BASE="https://api.github.com/repos/"+REPO
-SITE="https://francescocompierchio.github.io/che-si-fa-cerignola/"
+SITE="https://chesifacerignola.it/"
 WORKFLOW="/actions/workflows/aggiorna-eventi.yml"
 COMMUNITY="/actions/workflows/community-moderazione.yml"
 SOGLIA_COMMUNITY=timedelta(minutes=25)

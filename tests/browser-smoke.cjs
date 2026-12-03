@@ -6,7 +6,7 @@ async function verificaStaseraCerignola(browser, errors) {
   const giorno = "2032-01-02";
   const domani = "2032-01-03";
   const domenica = "2032-01-04";
-  const pubblica = "https://francescocompierchio.github.io/che-si-fa-cerignola/";
+  const pubblica = "https://chesifacerignola.it/";
   const paginaVicina = "eventi/orta-nova-" + domani + "-serata-a-orta-nova.html";
   const ora = "Ore 21:00";
   const evento = (titolo, citta, giornoEvento = giorno, dataTesto = ora, categoria = "Locali & Serate") => ({

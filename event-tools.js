@@ -3,6 +3,13 @@ function strumenti(){
  const norm=v=>String(v??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
  const slug=v=>norm(v).replace(/ /g,"-");
  const key=ev=>[ev.tipoContenuto||"evento",ev.titolo||"",ev.citta||"",ev.dataInizio||"",ev.luogo||""].join("|").toLowerCase();
+ // Normalizza i riferimenti alle locandine locali già salvati prima della migrazione.
+ function publicAsset(value){
+   const legacy="https://francescocompierchio.github.io/che-si-fa-cerignola/locandine/";
+   return typeof value==="string"&&value.startsWith(legacy)
+     ?"https://chesifacerignola.it/locandine/"+value.slice(legacy.length)
+     :value;
+ }
  const id=ev=>[slug(ev.citta),ev.dataInizio,slug(ev.titolo).slice(0,115)].join("-");
  const validDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
  function overlaps(ev,start,end){return ev.tipoContenuto!=="esperienza"&&validDate(ev.dataInizio)&&validDate(ev.dataFine||ev.dataInizio)&&ev.dataInizio<=end&&(ev.dataFine||ev.dataInizio)>=start;}
@@ -116,7 +123,7 @@ function strumenti(){
    if(fascia<=1)return 4;
    return 5;
  }
- return {norm,slug,key,id,overlaps,weekend,duplicate,dedup,quality,evening,tonight,shareUrl,weekendShareUrl,weekendDigest,discoteca,vitaNotturna,statoTemporale,prioritaScoperta};
+ return {norm,slug,key,id,publicAsset,overlaps,weekend,duplicate,dedup,quality,evening,tonight,shareUrl,weekendShareUrl,weekendDigest,discoteca,vitaNotturna,statoTemporale,prioritaScoperta};
 }
 const CsfEventTools = strumenti();
 if (typeof module !== "undefined" && module.exports) module.exports=CsfEventTools;

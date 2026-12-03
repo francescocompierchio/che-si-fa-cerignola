@@ -1,5 +1,8 @@
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
+const { readFileSync } = require("node:fs");
+const manifest = require("../manifest.json");
+const cacheName = readFileSync("sw.js", "utf8").match(/const CACHE_NAME = "(chesifa-shell-v\d+)";/)[1];
 
 (async () => {
   const browser = await chromium.launch();
@@ -51,7 +54,7 @@ const assert = require("node:assert/strict");
     assert.ok(await page.locator("#install-box").isHidden());
     assert.equal(new URL(page.url()).searchParams.has("installa"),false);
     assert.equal(new URL(page.url()).searchParams.get("utm_campaign"),"installa_app");
-    const cached=await page.evaluate(async()=>{const c=await caches.open("chesifa-shell-v85");return (await c.keys()).map(x=>x.url);});
+    const cached=await page.evaluate(async name=>{const c=await caches.open(name);return (await c.keys()).map(x=>x.url);},cacheName);
     assert.ok(cached.length>0,"Cache nuova attiva");
     assert.ok(!cached.some(u=>new URL(u).searchParams.has("installa")),"Nessuna home separata per il link storico");
     await page.reload();
@@ -125,11 +128,11 @@ const assert = require("node:assert/strict");
     assert.equal(resolved.data.titolo,"Concerto");assert.equal(resolved.data.dataTesto,"21:00");assert.equal(resolved.type,"image/png");
     await Promise.all([
       page.waitForNavigation(),
-      page.evaluate(async ({source,text}) => {
+      page.evaluate(async ({source,text,action}) => {
         const form = document.createElement("form");
         form.method = "post";
         form.enctype = "multipart/form-data";
-        form.action = "index.html?ricevi-social=1";
+        form.action = action;
         for (const [name, value] of Object.entries({fonte:source, testo:text})) {
           const field = document.createElement("textarea");
           field.name = name;
@@ -153,7 +156,7 @@ const assert = require("node:assert/strict");
         form.append(attachment);
         document.body.append(form);
         form.submit();
-      }, {source,text})
+      }, {source,text,action:manifest.share_target.action})
     ]);
     await page.waitForFunction(() => document.querySelector("#quick-link").value.includes("/reel/AbCd1234/"));
     await page.waitForFunction(()=>!document.querySelector("#quick-invia").disabled&&document.querySelector("#quick-preview").offsetParent!==null);
