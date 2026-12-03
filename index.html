@@ -1459,6 +1459,51 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 @media(min-width:601px){
  #events-container details:not([open]) summary:has(.csf-poster-stage:not([hidden])){grid-template-columns:145px minmax(0,1fr)}
 }
+.csf-tonight {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-left: 3px solid #cfa75d;
+  border-radius: 15px;
+  box-shadow: var(--csf-card-shadow);
+}
+.csf-tonight-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+.csf-tonight h2 { margin: 0; font-size: 1.06rem; }
+.csf-tonight p { margin: 3px 0 0; font-size: .83rem; line-height: 1.4; color: var(--muted); }
+.csf-tonight-list { list-style: none; margin: 4px 0 0; padding: 0; }
+.csf-tonight-list li + li { border-top: 1px solid var(--border); }
+.csf-tonight button {
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+.csf-tonight button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 7px; }
+.csf-tonight-head button { padding: 0 4px; font-size: .81rem; font-weight: 750; text-decoration: underline; }
+.csf-tonight-event {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 4px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.csf-tonight-event strong, .csf-tonight-event small { display: block; }
+.csf-tonight-event strong { font-size: .9rem; }
+.csf-tonight-event small { margin-top: 2px; color: var(--muted); font-size: .75rem; }
+.csf-tonight-event:hover strong { text-decoration: underline; }
 </style>
   <link rel="stylesheet" href="community.css?v=8">
 </head>
@@ -1506,6 +1551,15 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     <div class="csf-search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input type="search" id="search-input" class="search-box" placeholder="Cerca eventi..." aria-label="Cerca evento o attività" /><div id="csf-community-slot" hidden></div></div>
 
     <section class="discovery-toolbar" aria-label="Strumenti per esplorare"><div class="discovery-actions"><button type="button" class="discovery-btn active" id="quick-all" aria-pressed="true">✨ Tutti</button><button type="button" class="discovery-btn" id="quick-weekend" aria-pressed="false">🌿 Weekend</button><button type="button" class="discovery-btn" id="quick-favorites" aria-pressed="false">☆ Salvati <span class="count" id="favorites-count">0</span></button><button type="button" class="discovery-btn" id="surprise-me" aria-label="Sorprendimi" title="Sorprendimi">🎲</button></div></section>
+    <section id="csf-tonight" class="csf-tonight" aria-labelledby="csf-tonight-title" hidden>
+      <div class="csf-tonight-head">
+        <h2 id="csf-tonight-title">Stasera a Cerignola</h2>
+        <button type="button" id="csf-tonight-all" hidden>Tutte le serate</button>
+        <button type="button" id="csf-tonight-weekend" hidden>Vedi il weekend</button>
+      </div>
+      <p id="csf-tonight-empty" hidden>Nessuna serata in agenda a Cerignola per oggi.</p>
+      <ul id="csf-tonight-list" class="csf-tonight-list" hidden></ul>
+    </section>
     <section id="saved-plan-share" class="saved-plan-share" hidden><div><strong>Il tuo piano è pronto?</strong><span>Condividi in un messaggio tutti gli eventi e le idee che hai salvato</span></div><button type="button" id="btn-share-saved-plan" class="discovery-btn active">↗ Condividi il mio piano</button></section>
     <section id="weekend-share" class="saved-plan-share" hidden><div><strong>Organizza il weekend con gli amici</strong><span>Condividi una selezione aggiornata delle proposte del fine settimana.</span></div><button type="button" id="btn-share-weekend" class="discovery-btn active">↗ Condividi weekend</button></section>
     <div class="smart-filters" aria-label="Filtri intelligenti">
@@ -3086,6 +3140,75 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     const filtersBar = document.getElementById("filters");
     const searchInput = document.getElementById("search-input");
     const counterBadge = document.getElementById("event-counter");
+    const riepilogoSerate = document.getElementById("csf-tonight");
+    const listaSerate = document.getElementById("csf-tonight-list");
+    const tutteSerate = document.getElementById("csf-tonight-all");
+    const weekendAlternativo = document.getElementById("csf-tonight-weekend");
+    const nessunaSerata = document.getElementById("csf-tonight-empty");
+
+    function vaiAiRisultati() {
+      const titolo = document.getElementById("csf-events-title");
+      titolo.setAttribute("tabindex", "-1");
+      titolo.focus({preventScroll: true});
+      titolo.scrollIntoView({block: "center"});
+    }
+
+    tutteSerate.addEventListener("click", () => {
+      filtroAttivo = "CITY:Cerignola";
+      costruisciFiltri(tuttiEventiAttivi);
+      impostaFiltroSmart("TONIGHT");
+      vaiAiRisultati();
+    });
+    weekendAlternativo.addEventListener("click", () => {
+      impostaModalitaRapida("WEEKEND");
+      vaiAiRisultati();
+    });
+
+    function renderSerateCerignola(eventi) {
+      const home = modalitaRapida === "ALL" && filtroAttivo === "ALL" &&
+        filtroSmart === "ALL" && !dataSelezionata && !queryRicerca.trim() &&
+        !location.hash.startsWith("#evento=");
+      riepilogoSerate.hidden = true;
+      if (!home) return;
+
+      const serate = eventi.filter(ev =>
+        getFasciaCerchioCerignola(ev.citta) === 0 && CsfEventTools.tonight(ev, oggi)
+      );
+      if (!serate.length && !archivioAutomaticoCaricato) return;
+
+      listaSerate.replaceChildren();
+      listaSerate.hidden = !serate.length;
+      nessunaSerata.hidden = serate.length > 0;
+      weekendAlternativo.hidden = serate.length > 0;
+      tutteSerate.hidden = serate.length <= 2;
+      riepilogoSerate.hidden = false;
+      for (const evento of serate.slice(0, 2)) {
+        const li = document.createElement("li");
+        const bottone = document.createElement("button");
+        bottone.className = "csf-tonight-event";
+        bottone.type = "button";
+        const testo = document.createElement("span");
+        const nome = document.createElement("strong");
+        nome.textContent = evento.titolo;
+        const info = document.createElement("small");
+        info.textContent = [evento.luogo, evento.dataTesto].filter(Boolean).join(" · ");
+        const freccia = document.createElement("span");
+        freccia.setAttribute("aria-hidden", "true");
+        freccia.textContent = "›";
+        testo.append(nome, info);
+        bottone.append(testo, freccia);
+        bottone.addEventListener("click", () => {
+          const chiave = chiaveEvento(evento);
+          const scheda = [...container.querySelectorAll("details[data-event-key]")].find(el => el.dataset.eventKey === chiave);
+          if (!scheda) return;
+          scheda.open = true;
+          scheda.querySelector("summary").focus({preventScroll: true});
+          scheda.scrollIntoView({block: "start"});
+        });
+        li.appendChild(bottone);
+        listaSerate.appendChild(li);
+      }
+    }
 
     function isCategoriaCulturaleEsclusa(ev) {
       const cat = (ev && ev.categoria ? String(ev.categoria) : "").toLowerCase().trim();
@@ -3871,6 +3994,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       });
       const numeroEsperienze = filtrati.filter(ev => ev.tipoContenuto === "esperienza").length;
       const numeroEventi = filtrati.length - numeroEsperienze;
+      renderSerateCerignola(filtrati);
       const optionsStatus = document.getElementById("csf-options-status");
       if(optionsStatus){
         const dateLabel = fineDataSelezionata ? "Capodanno" : dataSelezionata ? new Date(dataSelezionata+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"}) : "Tutte le date";
@@ -4080,10 +4204,11 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       aggiornamentoArchivio=richieste.then(([eventi,esperienze])=>{
         aggiornaDataCorrente();
         // Un errore temporaneo non deve cancellare gli eventi già caricati.
+        const primoArchivio = !archivioAutomaticoCaricato && Array.isArray(eventi);
         if(Array.isArray(eventi)){eventiDaJson=eventi;archivioAutomaticoCaricato=true;}
         if(Array.isArray(esperienze))esperienzeDaJson=esperienze;
         const impronta=JSON.stringify([eventiDaJson,esperienzeDaJson]);
-        if(impronta!==improntaArchivio){
+        if(primoArchivio || impronta!==improntaArchivio){
           improntaArchivio=impronta;
           aggiornaListaCompleta();
           aggiornaLinkPubblici();
