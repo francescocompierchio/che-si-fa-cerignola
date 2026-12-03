@@ -1,5 +1,19 @@
 [
   {
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Sagre & Food",
+    "titolo": "Un posto a tavola per tutti: il pranzo di Natale della Comunità di Sant’Egidio",
+    "dataTesto": "Dal 27 Giu al 31 Dic 2026",
+    "dataInizio": "2026-06-27",
+    "dataFine": "2026-12-31",
+    "luogo": "via Arpi",
+    "indirizzoMappa": "via Arpi, Foggia",
+    "costo": "A pagamento",
+    "descrizione": "Foggia Chiesa di San Giovanni di Dio pranzo ingresso a pagamento Info. 0881.747103 (clicca per ingrandire )",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/339171.html"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/336684_20261114_185323.jpg",
     "tipoContenuto": "evento",
     "citta": "Foggia",
@@ -13,65 +27,6 @@
     "costo": "Ingresso libero",
     "descrizione": "La Contemporanea Galleria d’Arte di Foggia presenta l’appuntamento espositivo “Mario Schifano e gli altri”, in programma da 25 novembre 2026 a 7 gennaio 2027. La mostra sarà ospitata negli spazi della galleria in Viale M",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/336684.html"
-  },
-  {
-    "raccoltaAutomatica": true,
-    "tipoContenuto": "evento",
-    "citta": "Bisceglie",
-    "categoria": "Locali & Serate",
-    "titolo": "Serata quiz Il Cervellone – COPA PAN PUB",
-    "dataTesto": "Gio 03 Dic 2026",
-    "dataInizio": "2026-12-03",
-    "dataFine": "2026-12-03",
-    "luogo": "COPA PAN PUB",
-    "indirizzoMappa": "COPA PAN PUB, Bisceglie",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=199407"
-  },
-  {
-    "raccoltaAutomatica": true,
-    "tipoContenuto": "evento",
-    "citta": "Foggia",
-    "categoria": "Locali & Serate",
-    "titolo": "Serata quiz Il Cervellone – PAPONE 2.0",
-    "dataTesto": "Gio 03 Dic 2026",
-    "dataInizio": "2026-12-03",
-    "dataFine": "2026-12-03",
-    "luogo": "PAPONE 2.0",
-    "indirizzoMappa": "PAPONE 2.0, Foggia",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=199440"
-  },
-  {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338813_20261130_165909.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Trani",
-    "categoria": "Locali & Serate",
-    "titolo": "Trani | La JAM Session del Santo Graal!",
-    "dataTesto": "Gio 03 Dic 2026",
-    "dataInizio": "2026-12-03",
-    "dataFine": "2026-12-03",
-    "luogo": "Santo Graal",
-    "indirizzoMappa": "Santo Graal, via San Giorgio, Trani",
-    "costo": "Ingresso libero",
-    "descrizione": "Siamo a Dicembre, è tempo di JAM! Ci vediamo al Santo Graal Trani per 3 giovedì consecutivi prima delle feste! Sul palco a disposizione chitarra, basso, batteria e tastiere. Resident Band: RAINBOW BRIDGE...",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338813.html"
-  },
-  {
-    "tipoContenuto": "evento",
-    "citta": "Bisceglie",
-    "categoria": "Famiglie & Bambini",
-    "titolo": "Tutto pronto per la 13ª edizione del Presepe Vivente del '700 Napoletano",
-    "dataTesto": "Gio 03 Dic 2026",
-    "dataInizio": "2026-12-03",
-    "dataFine": "2026-12-03",
-    "luogo": "centro storico di Bisceglie",
-    "indirizzoMappa": "centro storico di Bisceglie",
-    "costo": "Gratuito",
-    "descrizione": "La grande rievocazione storica e culturale è curata dall'associazione Schára",
-    "fonteUrl": "https://www.bisceglieviva.it/notizie/tutto-pronto-13-edizione-presepe-vivente-700-napoletano/"
   },
   {
     "locandinaUrl": "https://cerignola.gocity.it/library/foto/2016/calendario_eventi_natale_insieme_a_torre_alemanna.jpg",
@@ -267,6 +222,21 @@
     "fonteUrl": "https://buzzeventmap.com/event/374d6b0f-e310-4653-a1e2-251060eba4b5"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/339279_20261203_192533.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Andria",
+    "categoria": "Attività diurne",
+    "titolo": "Andria | MINDFUL SEX - il piacere è tutto nostro",
+    "dataTesto": "Sab 05 Dic 2026",
+    "dataInizio": "2026-12-05",
+    "dataFine": "2026-12-05",
+    "luogo": "Officina San Domenico",
+    "indirizzoMappa": "Officina San Domenico, via Sant'Angelo dei Meli, 36, Andria",
+    "costo": "15 €",
+    "descrizione": "MINDFUL SEX - il piacere è tutto nostro Sabato 5 dicembre Ore 16 - \"Mindful sex\", workshop con Caty Barone, educatrice e consulente sessuale e relazionale Ore 19 - \"Il piacere è tutto nostro\", cerchio di discus...",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/339279.html"
+  },
+  {
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Famiglie & Bambini",
@@ -336,7 +306,7 @@
     "dataFine": "2026-12-05",
     "luogo": "Cinema Citta' Del Cinema",
     "indirizzoMappa": "Cinema Citta' Del Cinema, Via Miranda, Foggia",
-    "costo": "Ingresso gratuito",
+    "costo": "A pagamento",
     "descrizione": "Sabato 5 dicembre alle 18, il piazzale de La Città del Cinema di Foggia ospiterà la \"data zero\" del tour natalizio de “Il Circo delle Meraviglie”, il primo circo gonfiabile al mondo. Dopo l'anteprima foggiana, lo spettac",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/339260.html"
   },
@@ -1085,7 +1055,7 @@
     "dataFine": "2026-12-19",
     "luogo": "Via Michele Zezza",
     "indirizzoMappa": "Via Michele Zezza, 71030, Zapponeta, FG",
-    "costo": "Non specificato nella fonte",
+    "costo": "Ingresso gratuito",
     "descrizione": "Ogni dicembre il centro di Zapponeta, piccolo comune costiero della provincia di Foggia, si trasforma nell'antica Betlemme. Il Presepe Viven...",
     "fonteUrl": "https://buzzeventmap.com/event/b83b88e4-1b34-4f33-8d63-90dd3633d1dd"
   },
@@ -1635,6 +1605,21 @@
     "costo": "A pagamento",
     "descrizione": "Sergio Rubini è protagonista di Mio, sempre, mio Andrea, progetto dedicato ad Andrea Pazienza. Lo spettacolo coinvolge DauniaOrchestra feat. Giò Sada e Umberto Sangiovanni, Angelo Verziera e Michele De Costanzo. Lettere,",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331610.html"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/335502_20261103_164919.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "Manfredonia | Femina – Michele Abbondanza e Antonella Bertoni",
+    "dataTesto": "Ven 29 Gen 2027",
+    "dataInizio": "2027-01-29",
+    "dataFine": "2027-01-29",
+    "luogo": "Teatro Comunale Lucio Dalla",
+    "indirizzoMappa": "Teatro Comunale Lucio Dalla, Via della Crocie, Manfredonia",
+    "costo": "A pagamento",
+    "descrizione": "Femina della Compagnia Abbondanza/Bertoni è lo spettacolo del Focus Danza dedicato all’universo femminile. In scena, la ricerca coreografica di Michele Abbondanza e Antonella Bertoni attraversa il corpo, l’identità e le",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335520.html"
   },
   {
     "tipoContenuto": "evento",
