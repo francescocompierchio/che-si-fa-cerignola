@@ -262,6 +262,28 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-20-mercatini-strao
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-31-la-notte-di-hermes-cenone-di-capodanno-2027@chesif
+ acerignola
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270102
+SUMMARY:La Notte di Hermes – Cenone di Capodanno 2027 – Cerignola
+LOCATION:Strada San Marco km 0.80\, Cerignola (FG)
+DESCRIPTION:Gio 31 Dic 2026 · Orario da confermare\nDinner & Aftershow per
+  il Capodanno 2027. Due menù a scelta. Mare: ostrica Gillardeau con tarta
+ re di ricciola\; gambero con zucchine al lime\, lardo di Colonnata e crema
+  di cime di rapa\; riso Acquerello cacio e pepe Sichuan con violette di Ga
+ llipoli\, tartufo nero e olio all’aglio nero\; tagliata di polpo marinat
+ o al Primitivo con crema di cannellini e zenzero\, maionese alla carota\, 
+ polvere di olive…\nAccesso: Prezzo non indicato · Contattare il locale\
+ nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerigno
+ la.it/eventi/cerignola-2026-12-31-la-notte-di-hermes-cenone-di-capodanno-2
+ 027.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-31-la-notte-di-her
+ mes-cenone-di-capodanno-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-31-viaggio-nella-valle-dell-ofanto-trekking-guidato@c
  hesifacerignola
 DTSTAMP:20261203T000000Z
