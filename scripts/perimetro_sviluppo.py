@@ -25,6 +25,12 @@ MIGRATION_SCRIPT_VERSIONS = {
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
     migration = branch == MIGRATION_BRANCH and hashlib.sha256(raw).hexdigest() == MIGRATION_DIFF
+    # PR #187: eccezione una tantum, limitata al singolo workflow e ai blob esatti.
+    counters = branch == "sviluppo/collaudo-soglia-online-20261203" and raw == (
+        b":100644 100644 1acf146d0c54198025a1f08028d1c23029b304e3 "
+        b"0855ef85853d59b53ddfabec31cafdb916b81682 M\0"
+        b".github/workflows/verifica-contatori-live.yml\0"
+    )
     fields = raw.split(b"\0")
     if fields[-1] != b"":
         raise ValueError("Diff Git non terminato")
@@ -38,7 +44,7 @@ def validate_raw(raw, branch=""):
         if len(meta) != 5 or not meta[0].startswith(":"):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
-        if ((path not in ALLOWED and not migration) or new != "100644" or
+        if ((path not in ALLOWED and not migration and not counters) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
                 path in changed):
             raise ValueError("Modifica fuori perimetro: " + repr(path))
