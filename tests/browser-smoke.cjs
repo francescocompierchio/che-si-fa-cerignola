@@ -1,5 +1,72 @@
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
+
+async function verificaStaseraCerignola(browser, errors) {
+  const base = "http://127.0.0.1:8765/";
+  const giorno = "2032-01-02";
+  const domani = "2032-01-03";
+  const ora = "Ore 21:00";
+  const evento = (titolo, citta, giornoEvento = giorno, dataTesto = ora, categoria = "Locali & Serate") => ({
+    titolo, citta, luogo: titolo, dataInizio: giornoEvento, dataFine: giornoEvento, dataTesto, categoria
+  });
+  const eventi = [
+    evento("Cena musicale", "Cerignola"),
+    evento("Karaoke al pub", "Cerignola"),
+    evento("Musica in piazza", "Cerignola", giorno, ora, "Musica & Concerti"),
+    evento("Concerto nei dintorni", "Foggia"),
+    evento("Evento di domani", "Foggia", domani),
+    evento("Laboratorio pomeridiano", "Cerignola", giorno, "Ore 15:00", "Famiglie & Bambini")
+  ];
+  const page = await browser.newPage({viewport: {width: 320, height: 568}, isMobile: true, hasTouch: true, serviceWorkers: "block"});
+  try {
+    page.on("pageerror", e => errors.push(e.message));
+    await page.route("**/*", route => route.request().url().startsWith(base) ? route.continue() : route.abort());
+    await page.route(base + "eventi.json", route => route.fulfill({json: eventi}));
+    await page.clock.setFixedTime(new Date(giorno + "T18:00:00+01:00"));
+    await page.goto(base);
+
+    const section = page.getByRole("region", {name: "Stasera a Cerignola"});
+    const anteprime = section.locator(".csf-tonight-event");
+    await anteprime.first().waitFor();
+    assert.deepEqual(await anteprime.locator("strong").allTextContents(), ["Cena musicale", "Karaoke al pub"]);
+    assert.match(await anteprime.first().innerText(), /Ore 21:00/);
+    for (const [width, height] of [[320, 568], [1280, 900]]) {
+      await page.setViewportSize({width, height});
+      const bounds = await anteprime.first().boundingBox();
+      assert.ok(bounds && bounds.x >= 0 && bounds.x + bounds.width <= width &&
+        bounds.y + bounds.height < height - 70 && bounds.height >= 44,
+        "Prima proposta subito visibile a " + width + " px: " + JSON.stringify(bounds));
+    }
+
+    await anteprime.first().focus();
+    await page.keyboard.press("Enter");
+    const scheda = page.locator("#events-container details").filter({has: page.getByRole("heading", {name: "Cena musicale", exact: true})});
+    assert.ok(await scheda.evaluate(el => el.open && document.activeElement === el.querySelector("summary")));
+
+    await section.getByRole("button", {name: "Tutte le serate"}).click();
+    assert.deepEqual(await page.locator("#events-container details h3").allTextContents(),
+      ["Cena musicale", "Karaoke al pub", "Musica in piazza"]);
+    assert.ok(await section.isHidden());
+    await page.locator("#quick-all").click();
+    await page.locator("#search-input").fill("Karaoke");
+    await section.waitFor({state: "hidden"});
+    await page.locator("#search-input").fill("");
+    await anteprime.first().waitFor();
+
+    await page.clock.setFixedTime(new Date(domani + "T00:01:00+01:00"));
+    await page.evaluate(() => window.csfRefreshContent());
+    assert.equal(await anteprime.count(), 0, "La selezione cambia al passaggio di data in Italia");
+    assert.match(await section.innerText(), /Nessuna serata in agenda a Cerignola/);
+    await section.getByRole("button", {name: "Vedi il weekend"}).click();
+    assert.ok(await section.isHidden());
+    assert.equal(await page.locator("#quick-weekend").getAttribute("aria-pressed"), "true");
+    assert.ok(await page.getByRole("heading", {name: "Evento di domani"}).isVisible());
+    console.log("OK Stasera a Cerignola: selezione, viewport, dettagli, filtri, cambio data e weekend.");
+  } finally {
+    await page.close();
+  }
+}
+
 (async () => {
   const browser = await chromium.launch();
   try {
@@ -476,6 +543,7 @@ const assert = require("node:assert/strict");
     await social.locator("#csf-consent-no").click();
     await social.waitForFunction(()=>localStorage.getItem("csf_statistiche_consent_v1")==="no" && !window.CsfMetrics?.allowed());
     await social.close();
+    await verificaStaseraCerignola(browser, errors);
     assert.deepEqual(errors,[]);
     console.log("OK: avvio, ricerca, scheda, preferiti persistenti, weekend, modulo, consenso.");
   } finally { await browser.close(); }
