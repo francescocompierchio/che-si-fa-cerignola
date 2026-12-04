@@ -349,10 +349,10 @@
     "dataInizio": "2026-12-05",
     "dataFine": "2026-12-05",
     "luogo": "GauDrink",
-    "indirizzoMappa": "GauDrink, Corso Manfredi 267, 71043 Manfredonia (FG), Manfredonia, FG",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Inaugurazione GauDrink – Degustazione gratuita di pinse presso GauDrink (Manfredonia). Verifica orari e modalità di accesso nella fonte dell'organizzatore.",
-    "fonteUrl": "https://buzzeventmap.com/event/a757ab47-382b-42d5-8140-24af3c74806b"
+    "indirizzoMappa": "GauDrink, Corso Manfredi 267, 71043 Manfredonia (FG), FG",
+    "costo": "Gratuito",
+    "descrizione": "Sabato 5 dicembre 2026, a partire dalle ore 19:30, inaugura GauDrink – Vino, Drink & Pinse, una nuova realtà nel panorama della ristorazione e della convivialità di Manfredonia. Situato in Corso Manfredi 267, nel cuore d",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/inaugurazione-gaudrink-degustazione-gratuita-di-pinse-manfredonia-5-dicembre-2026/"
   },
   {
     "locandinaUrl": "https://images.xceed.me/events/banners/luma-club-presents-una-noche-de-perreo-barletta-xceed-square-77f2.png?w=1920&h=1080&ar=16:9&fm=auto",
@@ -764,6 +764,36 @@
     "costo": "A pagamento",
     "descrizione": "Paladini di Francia. Spada avete voi, spada avete io! del Teatro Koreja è uno spettacolo tragicomico dedicato ai paladini di Carlo Magno. Giochi di bambini, guerra, pupi e lo spirito di Pasolini si incontrano in una prop",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335514.html"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Locali & Serate",
+    "titolo": "Serata quiz Il Cervellone – COPA PAN PUB",
+    "dataTesto": "Gio 10 Dic 2026",
+    "dataInizio": "2026-12-10",
+    "dataFine": "2026-12-10",
+    "luogo": "COPA PAN PUB",
+    "indirizzoMappa": "COPA PAN PUB, Bisceglie",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=19&eventid=199819",
+    "raccoltaAutomatica": true
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Locali & Serate",
+    "titolo": "Serata quiz Il Cervellone – PAPONE 2.0",
+    "dataTesto": "Gio 10 Dic 2026",
+    "dataInizio": "2026-12-10",
+    "dataFine": "2026-12-10",
+    "luogo": "PAPONE 2.0",
+    "indirizzoMappa": "PAPONE 2.0, Foggia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=19&eventid=199852",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://cerignola.gocity.it/library/foto/2016/calendario_eventi_natale_insieme_a_torre_alemanna.jpg",
