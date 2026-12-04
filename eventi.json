@@ -133,6 +133,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338639.html"
   },
   {
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-cornetada-proibida-atrio22-2026-12-04.webp",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Locali & Serate",
+    "titolo": "Cornetada Proibida – Joe Sannino release party",
+    "dataTesto": "Ven 04 Dic 2026",
+    "dataInizio": "2026-12-04",
+    "dataFine": "2026-12-04",
+    "luogo": "Atrio 22",
+    "indirizzoMappa": "Atrio 22, Via Leonardo da Vinci 15, Barletta, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/cornetada-proibida-joe-sannino-release-party/"
+  },
+  {
     "locandinaUrl": "https://images.xceed.me/events/banners/joe-sannino-pres-cornetada-proibida-venerdi-4-dicembre-2026-barletta-xceed-square-3394.jpg?w=1920&h=1080&ar=16:9&fm=auto",
     "tipoContenuto": "evento",
     "citta": "Barletta",
@@ -206,6 +221,21 @@
     "costo": "A pagamento",
     "descrizione": "Venerdì 4 dicembre il recital “Soffi leggendari” - I grandi maestri italiani con pagine di Soler, Schubert, Haydn e l’integrale dei 12 Studi op. 25 di Chopin corona un cartellone che ha portato nella città pugliese i mas",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338903.html"
+  },
+  {
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-vinyl-session-synthesi-2026-12-04.webp",
+    "tipoContenuto": "evento",
+    "citta": "Andria",
+    "categoria": "Locali & Serate",
+    "titolo": "Vinyl Session con Pharma D",
+    "dataTesto": "Ven 04 Dic 2026 · Ore 20:00",
+    "dataInizio": "2026-12-04",
+    "dataFine": "2026-12-04",
+    "luogo": "Synthesi",
+    "indirizzoMappa": "Synthesi, Via Regina Margherita 37, Andria, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/vinyl-session-con-pharma-d/"
   },
   {
     "tipoContenuto": "evento",
@@ -631,6 +661,20 @@
     "costo": "Ingresso libero",
     "descrizione": "🔥 L'EVENTO ROCK 'N' ROLL DELL'ANNO È QUI! 🔥 Quindici anni di strada, sudore, note sparate a mille e pura passione: i Billie Hard compiono 15 anni e lo festeggiamo insieme sul palco del SantoGraal di Trani! 📅 Quan...",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/337966.html"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Musica & Concerti",
+    "titolo": "Cerignola dà il via al Natale: l’8 dicembre accensione dell’albero in Piazza Duomo",
+    "dataTesto": "Mar 08 Dic 2026",
+    "dataInizio": "2026-12-08",
+    "dataFine": "2026-12-08",
+    "luogo": "Piazza Duomo Alle 20",
+    "indirizzoMappa": "Piazza Duomo Alle 20, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Alle 20:30 lo spettacolo di videomapping e laser show, seguito dalla tradizionale accensione dell’Albero di Natale e dagli auguri dell’Amministrazione",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/cerignola-da-il-via-al-natale-l-8-dicembre-accensione-dell-albero-in-piazza-duomo/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338102_20261126_085625.jpg",
@@ -1085,7 +1129,7 @@
     "dataFine": "2026-12-19",
     "luogo": "Via Michele Zezza",
     "indirizzoMappa": "Via Michele Zezza, 71030, Zapponeta, FG",
-    "costo": "Ingresso gratuito",
+    "costo": "Non specificato nella fonte",
     "descrizione": "Ogni dicembre il centro di Zapponeta, piccolo comune costiero della provincia di Foggia, si trasforma nell'antica Betlemme. Il Presepe Viven...",
     "fonteUrl": "https://buzzeventmap.com/event/b83b88e4-1b34-4f33-8d63-90dd3633d1dd"
   },

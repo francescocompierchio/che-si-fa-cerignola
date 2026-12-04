@@ -137,6 +137,25 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-06-corricerignola.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-08-cerignola-da-il-via-al-natale-l-8-dicembre-accensi
+ one-dell-albero-in-piazza-duomo@chesifacerignola
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Cerignola dà il via al Natale: l’8 dicembre accensione dell’al
+ bero in Piazza Duomo – Cerignola
+LOCATION:Piazza Duomo Alle 20\, Cerignola
+DESCRIPTION:Mar 08 Dic 2026\nAlle 20:30 lo spettacolo di videomapping e las
+ er show\, seguito dalla tradizionale accensione dell’Albero di Natale e 
+ dagli auguri dell’Amministrazione\nAccesso: Non specificato nella fonte\
+ nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerigno
+ la.it/eventi/cerignola-2026-12-08-cerignola-da-il-via-al-natale-l-8-dicemb
+ re-accensione-dell-albero-in-piazza-duomo.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-08-cerignola-da-il
+ -via-al-natale-l-8-dicembre-accensione-dell-albero-in-piazza-duomo.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-09-serata-quiz-il-cervellone-gold-fashion@chesifaceri
  gnola
 DTSTAMP:20261204T000000Z
