@@ -1103,14 +1103,14 @@ DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
 SUMMARY:Inaugurazione GauDrink – Degustazione gratuita di pinse – Manfr
  edonia
-LOCATION:GauDrink\, Corso Manfredi 267\, 71043 Manfredonia (FG)\, FG
-DESCRIPTION:Sab 05 Dic 2026 · Ore 19:30\nSabato 5 dicembre 2026\, a partir
- e dalle ore 19:30\, inaugura GauDrink – Vino\, Drink & Pinse\, una nuova
-  realtà nel panorama della ristorazione e della convivialità di Manfredo
- nia. Situato in Corso Manfredi 267\, nel cuore d\nAccesso: Gratuito\nVerif
- ica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/
- eventi/manfredonia-2026-12-05-inaugurazione-gaudrink-degustazione-gratuita
- -di-pinse.html
+LOCATION:GauDrink\, Corso Manfredi 267\, 71043 Manfredonia (FG)\, Manfredon
+ ia\, FG
+DESCRIPTION:Sab 05 Dic 2026 · Ore 19:30\nInaugurazione GauDrink – Degust
+ azione gratuita di pinse presso GauDrink (Manfredonia). Verifica orari e m
+ odalità di accesso nella fonte dell'organizzatore.\nAccesso: Non specific
+ ato nella fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps:
+ //chesifacerignola.it/eventi/manfredonia-2026-12-05-inaugurazione-gaudrink
+ -degustazione-gratuita-di-pinse.html
 URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-05-inaugurazione
  -gaudrink-degustazione-gratuita-di-pinse.html
 TRANSP:TRANSPARENT
@@ -1991,6 +1991,25 @@ DESCRIPTION:Dal 26 Dic al 30 Dic 2026\nDurante le festività il Teatro dei
  i/foggia-2026-12-26-foggia-i-fantasmi-di-dickens.html
 URL:https://chesifacerignola.it/eventi/foggia-2026-12-26-foggia-i-fantasmi-
  di-dickens.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barletta-2026-12-27-christmasongs-note-di-natale-tra-swing-soul-e-colon
+ ne-sonore@chesifacerignola
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:ChristmaSongs Note di Natale tra Swing\, Soul e Colonne Sonore – 
+ Barletta
+LOCATION:Viale Marconi\, 41\, Barletta
+DESCRIPTION:Dom 27 Dic 2026\nIl quartetto di sassofoni\, accompagnato dalla
+  batteria\, chiude la rassegna con un viaggio musicale tra swing natalizio
+ \, soul e celebri colon Fonte: ARET Pugliapromozione (CC BY 4.0).\nAccesso
+ : Non specificato nella fonte\nVerifica variazioni\, orari e fonte nella s
+ cheda.\nhttps://chesifacerignola.it/eventi/barletta-2026-12-27-christmason
+ gs-note-di-natale-tra-swing-soul-e-colonne-sonore.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-27-christmasongs-no
+ te-di-natale-tra-swing-soul-e-colonne-sonore.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
