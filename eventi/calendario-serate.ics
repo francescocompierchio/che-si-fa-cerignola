@@ -534,6 +534,26 @@ URL:https://chesifacerignola.it/eventi/barletta-2026-12-13-domenica-13-dice
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:manfredonia-2026-12-16-tombolata-party-al-tartaruga-bar-games@chesiface
+ rignola
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Tombolata Party al Tartaruga Bar & Games – Manfredonia
+LOCATION:Tartaruga Bar & Games\, Via Pasubio 2/G\, 71043 Manfredonia (FG)\,
+  FG
+DESCRIPTION:Mer 16 Dic 2026 · Ore 20:30\nMercoledì 16 dicembre 2026\, a p
+ artire dalle ore 21:30\, Tartaruga Bar & Games propone Tombolata Party\, u
+ na serata dedicata a uno dei giochi più rappresentativi della tradizione 
+ natalizia. Tra cartelle\, numeri\, premi e mom\nAccesso: Non specificato n
+ ella fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://che
+ sifacerignola.it/eventi/manfredonia-2026-12-16-tombolata-party-al-tartarug
+ a-bar-games.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-16-tombolata-par
+ ty-al-tartaruga-bar-games.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-12-18-habibi-with-benja@chesifacerignola
 DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20261218
