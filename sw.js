@@ -1,4 +1,4 @@
-const CACHE_NAME = "chesifa-shell-v86";
+const CACHE_NAME = "chesifa-shell-v87";
 const BASE_PATH = new URL(self.registration.scope).pathname;
 const SHELL_FILES = [
   new URL("", self.registration.scope).href,
@@ -9,6 +9,7 @@ const SHELL_FILES = [
   new URL("esperienze.json", self.registration.scope).href,
   new URL("event-tools.js", self.registration.scope).href,
   new URL("event-tools.js?v=45", self.registration.scope).href,
+  new URL("event-moderation.js?v=1", self.registration.scope).href,
   new URL("metrics.js", self.registration.scope).href,
   new URL("metrics.js?v=35", self.registration.scope).href,
   new URL("public-views.js", self.registration.scope).href,
@@ -211,7 +212,7 @@ self.addEventListener("fetch", event => {
   const isPage = request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname === BASE_PATH;
 
   // I contatori devono usare codice coerente con la pagina appena pubblicata.
-  const isMetrics = [`${BASE_PATH}metrics.js`, `${BASE_PATH}public-views.js`, `${BASE_PATH}event-page.js`, `${BASE_PATH}pull-refresh.js`].includes(url.pathname);
+  const isMetrics = [`${BASE_PATH}metrics.js`, `${BASE_PATH}public-views.js`, `${BASE_PATH}event-page.js`, `${BASE_PATH}pull-refresh.js`, `${BASE_PATH}event-moderation.js`].includes(url.pathname);
   event.respondWith(
     isData || isPage || isMetrics
       ? retePrima(request, key)
