@@ -610,6 +610,13 @@
           </form>
         </div>
 
+        <div class="card" id="gestione-evidenza">
+          <h2>★ Gestione eventi in evidenza</h2>
+          <p class="item-meta">Tutti gli eventi in evidenza, anche quelli editoriali. Le decisioni sono reversibili.</p>
+          <p id="moderazione-status" role="status" aria-live="polite">Caricamento...</p>
+          <button type="button" class="btn btn-soft btn-sm" id="moderazione-aggiorna">Aggiorna elenco</button>
+          <div id="moderazione-lista"></div>
+        </div>
         <div class="card">
           <div class="item-top" style="margin-bottom:10px;">
             <h2 style="margin:0;">Contenuti salvati su Firebase</h2>
@@ -673,6 +680,7 @@
   <!-- Firebase SDK -->
   <script src="app-extras.js?v=4"></script>
   <script src="quick-report.js?v=6"></script>
+  <script src="event-moderation.js?v=1"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
@@ -871,7 +879,7 @@
 
       db.ref("eventiManuali").on("value", s => {
         cacheEventi = s.val() || {};
-        renderEventiAdmin();renderSegnalazioni();
+        renderEventiAdmin();renderSegnalazioni();renderModerazione();
       });
 
       db.ref("localiCerignola").on("value", s => {
@@ -1187,6 +1195,83 @@
         btn.disabled = false;
         btn.textContent = testoOriginale;
       }
+    });
+
+
+    // Il server deve autorizzare le scritture con la stessa regola admin di eventiManuali.
+    // Nessuna scrittura in assenza della lettura confermata della nuova anagrafica.
+    const modRef=db.ref("moderazioneEventi");
+    const modStatus=document.getElementById("moderazione-status");
+    const modList=document.getElementById("moderazione-lista");
+    let modEditoriali=[],modAutomatici=[],modRecords=[],modPronta=false,modArchivioPronto=false,modEpoca=0,modCallback=null;
+    const modPending=new Set();
+    function renderModerazione(){
+      modList.replaceChildren();
+      if(!auth.currentUser||!modPronta||!modArchivioPronto)return;
+      const records=CsfEventModeration.elencoAdmin(Object.values(cacheEventi),modEditoriali,modAutomatici,modRecords,getOggiISO());
+      modStatus.textContent=records.length?records.length+" eventi da gestire.":"Nessun evento in evidenza da gestire.";
+      for(const ev of records){
+        const div=document.createElement("div");div.className="item-card";
+        const title=document.createElement("p");title.className="item-title";title.textContent=ev.titolo;
+        const meta=document.createElement("p");meta.className="item-meta";meta.textContent=[ev.citta,ev.luogo,ev.dataInizio].join(" · ");
+        const stato=document.createElement("p");stato.className="item-meta";stato.textContent=({evidenza:"★ In evidenza",ordinario:"Evento normale",nascosto:"Nascosto dall'app"})[ev.stato];
+        const actions=document.createElement("div");actions.className="item-actions";
+        const btn=(label,cls,next)=>{
+          const b=document.createElement("button");b.type="button";b.className="btn btn-sm "+cls;b.textContent=label;b.disabled=modPending.has(ev.key);
+          b.addEventListener("click",()=>salvaModerazione(ev,next));actions.append(b);
+        };
+        if(ev.stato==="evidenza")btn("Togli evidenza","btn-soft","ordinario");
+        if(ev.stato!=="nascosto")btn("Elimina dall'app","btn-red","nascosto");
+        if(ev.stato!=="evidenza")btn("Ripristina","btn-soft",null);
+        div.append(title,meta,stato,actions);modList.append(div);
+      }
+    }
+    async function salvaModerazione(ev,next){
+      const user=auth.currentUser,epoca=modEpoca;
+      if(!user||!modPronta||!modArchivioPronto||modPending.has(ev.key))return;
+      if(next==="nascosto"&&!confirm("Nascondere "+ev.titolo+" dall'elenco dell'app? Potrai ripristinarlo."))return;
+      const payload=next===null?null:CsfEventModeration.record(ev,next);
+      if(next!==null&&!payload)return;
+      modPending.add(ev.key);renderModerazione();
+      try{
+        await user.getIdToken(true);
+        if(auth.currentUser?.uid!==user.uid||epoca!==modEpoca||!modPronta)throw Error("Sessione cambiata");
+        await modRef.child(ev.key).set(payload);
+        showToast(next===null?"Evento ripristinato.":next==="ordinario"?"Evidenza rimossa.":"Evento nascosto.");
+      }catch(err){showToast("Operazione non confermata: "+(err.code||err.message));}
+      finally{modPending.delete(ev.key);renderModerazione();}
+    }
+    async function caricaArchivioModerazione(){
+      const epoca=modEpoca;
+      if(!auth.currentUser)return;
+      modArchivioPronto=false;modStatus.textContent="Caricamento archivio pubblico...";renderModerazione();
+      try{
+        const [h,j]=await Promise.all([fetch("index.html",{cache:"no-store"}),fetch("eventi.json",{cache:"no-store"})]);
+        if(!h.ok||!j.ok)throw Error("Archivio non disponibile");
+        const [html,automatici]=await Promise.all([h.text(),j.json()]);
+        if(!Array.isArray(automatici))throw Error("Archivio automatico non valido");
+        const editoriali=CsfEventModeration.estraiEditoriali(html);
+        if(epoca!==modEpoca||!auth.currentUser)return;
+        modEditoriali=editoriali;modAutomatici=automatici;modArchivioPronto=true;renderModerazione();
+        if(!modPronta)modStatus.textContent="Attesa autorizzazione del registro.";
+      }catch(err){if(epoca===modEpoca)modStatus.textContent="Archivio non disponibile. Riprova con Aggiorna elenco.";}
+    }
+    document.getElementById("moderazione-aggiorna").addEventListener("click",caricaArchivioModerazione);
+    auth.onAuthStateChanged(user=>{
+      modEpoca++;
+      if(modCallback)modRef.off("value",modCallback);
+      modCallback=null;modPronta=false;modArchivioPronto=false;modRecords=[];modEditoriali=[];modAutomatici=[];modList.replaceChildren();
+      if(!user)return;
+      const epoca=modEpoca;
+      modCallback=s=>{
+        if(epoca!==modEpoca||auth.currentUser?.uid!==user.uid)return;
+        modRecords=CsfEventModeration.elenco(s.val());modPronta=true;renderModerazione();
+      };
+      modRef.on("value",modCallback,()=>{
+        if(epoca!==modEpoca)return;
+        modPronta=false;modStatus.textContent="Registro non autorizzato o non disponibile. Nessuna modifica effettuata.";modList.replaceChildren();
+      });
+      void caricaArchivioModerazione();
     });
 
     function renderEventiAdmin() {

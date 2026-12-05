@@ -1862,6 +1862,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
   </div>
 
   <script src="event-tools.js?v=45"></script>
+  <script src="event-moderation.js?v=1"></script>
   <!-- SDK Firebase -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
@@ -2292,6 +2293,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     let eventiDaJson = [];
     let esperienzeDaJson = [];
     let eventiDaFirebase = [];
+    let moderazioneEventi = [];
     // Eventi editoriali approvati, indipendenti dalla raccolta automatica.
     // Un eventuale evento manuale corrispondente su Firebase ha la precedenza.
     const eventiEditoriali = [
@@ -3388,7 +3390,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       );
       const uniti = CsfEventTools.dedup([...curati, ...jsonSenzaDuplicati, ...esperienzeDaJson]);
 
-      tuttiEventiAttivi = uniti
+      tuttiEventiAttivi = CsfEventModeration.applica(uniti, moderazioneEventi)
         .filter(ev => ev && ev.dataFine && ev.dataFine >= oggi && !isCategoriaCulturaleEsclusa(ev))
         .sort((a, b) => {
           const tipoA = a.tipoContenuto === "esperienza" ? 1 : 0;
@@ -3509,6 +3511,12 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       document.addEventListener("visibilitychange", () => contatoriGlobal?.aggiorna());
       window.setInterval(() => { if (!document.hidden) contatoriGlobal?.aggiorna(); }, 60000);
       window.addEventListener("online", () => contatoriGlobal?.aggiorna());
+
+      // Decisioni editoriali pubbliche, senza modificare gli archivi originali.
+      db.ref("moderazioneEventi").on("value", snap => {
+        moderazioneEventi=CsfEventModeration.elenco(snap.val());
+        aggiornaListaCompleta();
+      }, err => console.warn("Moderazione eventi non disponibile:",err.code));
 
       db.ref("eventiManuali").on("value", snap => {
         const val = snap.val();
