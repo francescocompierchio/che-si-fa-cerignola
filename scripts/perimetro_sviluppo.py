@@ -22,6 +22,20 @@ MIGRATION_SCRIPT_VERSIONS = {
     "community-auth-flow.js?v=2": "community-auth-flow.js?v=1",
 }
 
+MODERATION_BRANCH = "sviluppo/gestione-evidenza-20261205"
+# PR #195: eccezione una tantum, diff raw completo con blob esatti.
+MODERATION_RAW = (
+    b":100644 100644 6451af2178c7ce289a088e1b29168d1ffd7aa4d9 77dc179f3e2f43cfb148a2b08ae3ea8064ee6553 M\0admin.html\0"
+    b":000000 100644 0000000000000000000000000000000000000000 984c70c845608dedbd438beeb3f7e3a6ee47692f A\0docs/moderazione-eventi.fragment.json\0"
+    b":000000 100644 0000000000000000000000000000000000000000 a287d27d599422f5d6a2bf42fa7eadbefcf9e40e A\0docs/proposta-gestione-evidenza.md\0"
+    b":000000 100644 0000000000000000000000000000000000000000 b10866c588e402f790ed8a261a7e4bd772e72729 A\0event-moderation.js\0"
+    b":100644 100644 a69f95be8d6b94179229285d1ad9e187f4f779d4 60090b5f1496c1eb871a0ca905f59136d19dfc49 M\0index.html\0"
+    b":000000 100644 0000000000000000000000000000000000000000 07cb9a32cee4331baf7299fda3945ac72105f40e A\0tests/event-moderation-rules.cjs\0"
+    b":000000 100644 0000000000000000000000000000000000000000 be80b7e27702e985e6e3e9a15a0ead0d7c491a7e A\0tests/event-moderation.cjs\0"
+    b":100644 100644 23281ce23c46b5a599c3f12ff899da3ead1456b6 11518b262903405b1e22a855d9349c1d70512ff3 M\0tests/event-stats-rules.cjs\0"
+)
+
+
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
     migration = branch == MIGRATION_BRANCH and hashlib.sha256(raw).hexdigest() == MIGRATION_DIFF
@@ -31,6 +45,7 @@ def validate_raw(raw, branch=""):
         b"0855ef85853d59b53ddfabec31cafdb916b81682 M\0"
         b".github/workflows/verifica-contatori-live.yml\0"
     )
+    moderation = branch == MODERATION_BRANCH and raw == MODERATION_RAW
     fields = raw.split(b"\0")
     if fields[-1] != b"":
         raise ValueError("Diff Git non terminato")
@@ -44,7 +59,7 @@ def validate_raw(raw, branch=""):
         if len(meta) != 5 or not meta[0].startswith(":"):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
-        if ((path not in ALLOWED and not migration and not counters) or new != "100644" or
+        if ((path not in ALLOWED and not migration and not counters and not moderation) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
                 path in changed):
             raise ValueError("Modifica fuori perimetro: " + repr(path))

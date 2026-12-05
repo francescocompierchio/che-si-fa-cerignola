@@ -19,6 +19,17 @@ class SviluppoScope(unittest.TestCase):
                      "fonti_cerignola.json", ".gitignore", "ui/evil.js", "index.html\nadmin.html"):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 scope.validate_raw(raw(name))
+    def test_moderation_one_time_only(self):
+        candidate = scope.MODERATION_RAW
+        branch = scope.MODERATION_BRANCH
+        self.assertEqual(scope.validate_raw(candidate, branch), {"admin.html", "docs/moderazione-eventi.fragment.json", "docs/proposta-gestione-evidenza.md", "event-moderation.js", "index.html", "tests/event-moderation-rules.cjs", "tests/event-moderation.cjs", "tests/event-stats-rules.cjs"})
+        for altered, ref in ((candidate, "sviluppo/altro"),
+                             (candidate.replace(b"77dc179f3e2f43cfb148a2b08ae3ea8064ee6553", b"ffffffffffffffffffffffffffffffffffffffff", 1), branch),
+                             (candidate + raw("ui.css"), branch),
+                             (candidate[candidate.index(b"admin.html\0")+len(b"admin.html\0"):], branch)):
+            with self.assertRaises(ValueError):
+                scope.validate_raw(altered, ref)
+
     def test_modes_deletion_rename_and_empty(self):
         for candidate in (raw("index.html", "D", "100644", "000000"), raw("ui.js", "A", "000000", "120000"),
                           raw("index.html", "M", "100644", "100755"), raw("index.html", "R100"),
