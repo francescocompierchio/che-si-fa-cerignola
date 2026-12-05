@@ -662,7 +662,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335514.html"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
     "categoria": "Locali & Serate",
@@ -674,10 +673,10 @@
     "indirizzoMappa": "COPA PAN PUB, Bisceglie",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=19&eventid=199819"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=15&eventid=199819",
+    "raccoltaAutomatica": true
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -689,7 +688,8 @@
     "indirizzoMappa": "PAPONE 2.0, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=19&eventid=199852"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=15&eventid=199852",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338814_20261130_170011.jpg",
@@ -825,6 +825,21 @@
     "costo": "Gratuito",
     "descrizione": "Venerdì 11 dicembre 2026, dalle ore 17:00 alle 22:00, AT Beauty Factory a Manfredonia celebra le festività natalizie con il Pink Christmas Party, un appuntamento dedicato alla bellezza, al benessere e al piacere di prend",
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/pink-christmas-party-at-beauty-factory-manfredonia-11-dicembre-2026/"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/339590_20261205_124439.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Trani",
+    "categoria": "Locali & Serate",
+    "titolo": "Trani | HaT in the Garret live \"Feel the Music Festival\"",
+    "dataTesto": "Ven 11 Dic 2026",
+    "dataInizio": "2026-12-11",
+    "dataFine": "2026-12-11",
+    "luogo": "Santo Graal",
+    "indirizzoMappa": "Santo Graal, via San Giorgio, Trani",
+    "costo": "Ingresso libero",
+    "descrizione": "HaT in the Garret\" è un progetto di Giuseppe JimiRay Piazzolla che basa le sue fondamenta nel Blues, dalle radici a tutte le sue forme, attraverso i ritmi legati ancora all'Africa e integrati con il popolo di New Orleans",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/339590.html"
   },
   {
     "locandinaUrl": "https://cdn-az.allevents.in/events8/banners/1184cce0fe75bfc5bedb2ee9355f06117154c08bf962ea4d9474dfbd14f7a66a-rimg-w1200-h1697-dce8e8d8-gmir?v=1795885795",

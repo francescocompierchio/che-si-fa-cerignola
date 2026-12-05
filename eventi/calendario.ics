@@ -1595,6 +1595,24 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-11-pink-christma
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:trani-2026-12-11-trani-hat-in-the-garret-live-feel-the-music-festival@c
+ hesifacerignola
+DTSTAMP:20261205T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Trani | HaT in the Garret live "Feel the Music Festival" – Trani
+LOCATION:Santo Graal\, via San Giorgio\, Trani
+DESCRIPTION:Ven 11 Dic 2026\nHaT in the Garret" è un progetto di Giuseppe 
+ JimiRay Piazzolla che basa le sue fondamenta nel Blues\, dalle radici a tu
+ tte le sue forme\, attraverso i ritmi legati ancora all'Africa e integrati
+  con il popolo di New Orleans\nAccesso: Ingresso libero\nVerifica variazio
+ ni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/trani
+ -2026-12-11-trani-hat-in-the-garret-live-feel-the-music-festival.html
+URL:https://chesifacerignola.it/eventi/trani-2026-12-11-trani-hat-in-the-ga
+ rret-live-feel-the-music-festival.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-12-12-villaggio-di-babbo-natale@chesifacerignola
 DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20261212
