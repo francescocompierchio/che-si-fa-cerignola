@@ -1855,7 +1855,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         </details>
         <label class="seg-dichiarazione"><input type="checkbox" id="seg-autorizzato" required /> <span id="seg-autorizzato-testo">Dichiaro di essere il gestore o un organizzatore autorizzato.</span></label>
         <p id="seg-invio-esito" class="report-result" role="status" aria-live="polite" hidden></p>
-        <button type="submit" class="btn btn-map seg-full" id="btn-invia-segnalazione">3. Invia evento</button>
+        <button type="submit" class="btn btn-map seg-full" id="btn-invia-segnalazione">Pubblica in evidenza</button>
         <p class="seg-intro" style="margin-top:5px;">La richiesta arriva direttamente nell’app per la verifica e la pubblicazione. Non occorre inviarla anche sui social.</p>
       </form>
     </div>
@@ -3815,6 +3815,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 
       }
       modalitaSocial=social;
+      document.getElementById("btn-invia-segnalazione").textContent=social?"3. Invia evento":"Pubblica in evidenza";
       quickForm.hidden=true;segScelta.hidden=true;segForm.hidden=false;
       segFonte.required=social;
       segContatto.required=!social;
@@ -3891,6 +3892,10 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     });
 
 
+    function inviaRichiestaProfessionale(database, richiesta) {
+      return database.ref("segnalazioniDaApprovare").push(richiesta);
+    }
+
     document.getElementById("form-segnalazione-pubblica").addEventListener("submit", async e => {
       e.preventDefault();
       if(segForm.hidden||document.getElementById("btn-invia-segnalazione").disabled)return;
@@ -3916,6 +3921,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       }
 
       const btn = document.getElementById("btn-invia-segnalazione");
+      const testoPulsante = btn.textContent;
       btn.disabled = true;
       btn.textContent = "Invio in corso...";
 
@@ -3951,13 +3957,13 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 
       if(modalitaSocial&&tuttiEventiAttivi.some(ev=>sonoEventiDuplicatiClient(ev,segnalazione))){
         reportMessage(segEsito,"Questo evento è già nell’agenda. Non occorre inviarlo di nuovo; usa WhatsApp se devi comunicare una modifica.",true);
-        btn.disabled=false;btn.textContent="3. Invia evento";
+        btn.disabled=false;btn.textContent=testoPulsante;
         return;
       }
       reportMessage(segEsito,"Invio in corso…");
       const timer=setTimeout(()=>reportMessage(segEsito,"Il servizio non ha ancora confermato la ricezione. Controlla Internet e lascia aperta questa pagina; non inviare di nuovo per evitare duplicati."),12000);
       try {
-        await dbGlobal.ref("segnalazioniDaApprovare").push(segnalazione);
+        await inviaRichiestaProfessionale(dbGlobal, segnalazione);
         try{window.CsfMetrics?.action?.("csf_report_sent");}catch(_){}
         reportMessage(segEsito,"");
         e.target.reset();posterCondiviso=null;posterProfessionale="";posterAutoValues={};posterRead.hidden=true;document.getElementById("seg-poster-preview").hidden=true;document.getElementById("seg-poster-preview").removeAttribute("src");segStatus.hidden=true;posterText.value="";posterText.hidden=true;posterApply.hidden=true;posterStatus.textContent="";
@@ -3970,7 +3976,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       } finally {
         clearTimeout(timer);
         btn.disabled = false;
-        btn.textContent = "3. Invia evento";
+        btn.textContent = testoPulsante;
       }
     });
 

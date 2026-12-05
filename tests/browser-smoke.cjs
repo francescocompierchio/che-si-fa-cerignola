@@ -436,6 +436,12 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.ok(await page.locator("#form-segnalazione-pubblica").isHidden());
     await page.locator("#seg-gestore").click();
     assert.ok(await page.locator("#form-segnalazione-pubblica").isVisible());
+    assert.equal(await page.locator("#btn-invia-segnalazione").textContent(),"Pubblica in evidenza");
+    const richiestaApprovazione = await page.evaluate(async () => {
+      const richiesta = {titolo:"Evento professionale di prova"};
+      return inviaRichiestaProfessionale({ref:percorso=>({push:dati=>({percorso,dati})})}, richiesta);
+    });
+    assert.deepEqual(richiestaApprovazione,{percorso:"segnalazioniDaApprovare",dati:{titolo:"Evento professionale di prova"}});
     assert.ok(await page.locator("#seg-dati-evento").isHidden(),"Prima scelta: locandina, non modulo lungo");
     assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).overscrollBehaviorY),"none");
     assert.equal(await page.evaluate(()=>getComputedStyle(document.querySelector("#modal-segnala .modal-box")).overscrollBehaviorY),"none");
@@ -448,6 +454,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.locator("#seg-indietro").click();
     await page.locator("#seg-social").click();
     assert.ok(await page.locator("#seg-rapida").isVisible());
+    assert.equal(await page.locator("#quick-invia").textContent(),"Verifica e invia");
     assert.ok(await page.locator("#form-segnalazione-pubblica").isHidden());
     await page.locator("#quick-invia").click();
     assert.match(await page.locator("#quick-esito").textContent(),/Manca la prova/);
