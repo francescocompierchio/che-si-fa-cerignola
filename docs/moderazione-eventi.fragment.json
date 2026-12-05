@@ -1,0 +1,25 @@
+{
+  ".read": true,
+  "$key": {
+    ".write": "auth != null && auth.uid === '__ADMIN_UID__' && $key.matches(/^[A-Za-z0-9_%!~*'()-]{1,700}$/)",
+    ".validate": "newData.hasChildren(['titolo','citta','luogo','dataInizio','stato'])",
+    "titolo": {
+      ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 300"
+    },
+    "citta": {
+      ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 300"
+    },
+    "luogo": {
+      ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 300"
+    },
+    "dataInizio": {
+      ".validate": "newData.isString() && newData.val().matches(/^20[0-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/)"
+    },
+    "stato": {
+      ".validate": "newData.val() === 'ordinario' || newData.val() === 'nascosto'"
+    },
+    "$other": {
+      ".validate": false
+    }
+  }
+}

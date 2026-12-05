@@ -2294,6 +2294,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     let esperienzeDaJson = [];
     let eventiDaFirebase = [];
     let moderazioneEventi = [];
+    try{if(typeof CsfEventModeration!=="undefined")moderazioneEventi=CsfEventModeration.caricaCache(localStorage);}catch{}
     // Eventi editoriali approvati, indipendenti dalla raccolta automatica.
     // Un eventuale evento manuale corrispondente su Firebase ha la precedenza.
     const eventiEditoriali = [
@@ -3390,7 +3391,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       );
       const uniti = CsfEventTools.dedup([...curati, ...jsonSenzaDuplicati, ...esperienzeDaJson]);
 
-      tuttiEventiAttivi = CsfEventModeration.applica(uniti, moderazioneEventi)
+      tuttiEventiAttivi = (typeof CsfEventModeration!=="undefined"?CsfEventModeration.applica(uniti,moderazioneEventi):uniti)
         .filter(ev => ev && ev.dataFine && ev.dataFine >= oggi && !isCategoriaCulturaleEsclusa(ev))
         .sort((a, b) => {
           const tipoA = a.tipoContenuto === "esperienza" ? 1 : 0;
@@ -3514,7 +3515,9 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 
       // Decisioni editoriali pubbliche, senza modificare gli archivi originali.
       db.ref("moderazioneEventi").on("value", snap => {
+        if(typeof CsfEventModeration==="undefined")return;
         moderazioneEventi=CsfEventModeration.elenco(snap.val());
+        try{CsfEventModeration.salvaCache(localStorage,moderazioneEventi);}catch{}
         aggiornaListaCompleta();
       }, err => console.warn("Moderazione eventi non disponibile:",err.code));
 

@@ -1262,6 +1262,7 @@
       if(modCallback)modRef.off("value",modCallback);
       modCallback=null;modPronta=false;modArchivioPronto=false;modRecords=[];modEditoriali=[];modAutomatici=[];modList.replaceChildren();
       if(!user)return;
+      if(typeof CsfEventModeration==="undefined"){modStatus.textContent="Modulo non disponibile. Ricarica la pagina.";return;}
       const epoca=modEpoca;
       modCallback=s=>{
         if(epoca!==modEpoca||auth.currentUser?.uid!==user.uid)return;

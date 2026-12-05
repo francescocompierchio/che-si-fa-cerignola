@@ -27,6 +27,24 @@ function creaModerazioneEventi(){
     if(!val||typeof val!=="object"||Array.isArray(val))return [];
     return Object.entries(val).flatMap(([k,v])=>v&&chiave(v)===k&&record(v,v.stato)?[{key:k,...record(v,v.stato)}]:[]);
   }
+  // Solo decisioni già pubbliche, nessun identificatore utente o dato di navigazione.
+  const CACHE_KEY="csf_moderazione_eventi_v1";
+  function caricaCache(storage){
+    try{
+      const raw=storage.getItem(CACHE_KEY);
+      return raw&&raw.length<=500000?elenco(JSON.parse(raw)):[];
+    }catch{return [];}
+  }
+  function salvaCache(storage,records){
+    try{
+      const safe=Object.fromEntries(records.flatMap(v=>{
+        const r=record(v,v.stato);return r&&chiave(v)===v.key?[[v.key,r]]:[];
+      }));
+      const raw=JSON.stringify(safe);
+      if(raw.length<=500000)storage.setItem(CACHE_KEY,raw);
+      else storage.removeItem(CACHE_KEY);
+    }catch{}
+  }
   function corrisponde(a,b){
     const k=chiave(a);return Boolean(k&&k===chiave(b));
   }
@@ -58,7 +76,7 @@ function creaModerazioneEventi(){
     if(!Array.isArray(result))throw Error("Archivio editoriale non valido");
     return result;
   }
-  return {identita,chiave,record,elenco,corrisponde,stato,applica,elencoAdmin,estraiEditoriali};
+  return {identita,chiave,record,elenco,corrisponde,stato,applica,elencoAdmin,estraiEditoriali,caricaCache,salvaCache};
 }
 const CsfEventModeration=creaModerazioneEventi();
 if(typeof module!=="undefined"&&module.exports)module.exports=CsfEventModeration;
