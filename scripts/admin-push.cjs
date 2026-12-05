@@ -21,8 +21,16 @@ function pendingHashes(value){
 }
 function computeChanges(state,recipient,current){
   if(!state||state.recipient!==recipient)return {first:true,newCount:0};
-  if(!Array.isArray(state.pending)||state.pending.length>1000||state.pending.some(k=>typeof k!=="string"||!/^[a-f0-9]{64}$/.test(k)))throw Error("invalid-state");
-  const previous=new Set(state.pending);
+  // RTDB removes empty arrays. Accept only the exact legacy empty-state shape
+  // written by this script, or the explicit empty marker used from now on.
+  const validStamp=Number.isSafeInteger(state.updatedAt)&&state.updatedAt>0;
+  const validRecipient=typeof state.recipient==="string"&&/^[a-f0-9]{64}$/.test(state.recipient);
+  const own=key=>Object.prototype.hasOwnProperty.call(state,key);
+  const legacyEmpty=!own("pending")&&Object.keys(state).length===2&&own("recipient")&&own("updatedAt");
+  const explicitEmpty=state.pending===false&&Object.keys(state).length===3&&own("recipient")&&own("pending")&&own("updatedAt");
+  const pending=(validStamp&&validRecipient&&(legacyEmpty||explicitEmpty))?[]:state.pending;
+  if(!Array.isArray(pending)||pending.length>1000||pending.some(k=>typeof k!=="string"||!/^[a-f0-9]{64}$/.test(k)))throw Error("invalid-state");
+  const previous=new Set(pending);
   return {first:false,newCount:current.filter(k=>!previous.has(k)).length};
 }
 function message(token,count,test=false){
@@ -81,7 +89,7 @@ async function run(){
     if(changes.newCount>0)await getMessaging(app).send(message(token,changes.newCount));
     // Keep previous state if delivery request fails. At-least-once if state save fails.
     stage="salvataggio-stato";
-    await ref.set({recipient,pending:current,updatedAt:Date.now()});
+    await ref.set({recipient,pending:current.length?current:false,updatedAt:Date.now()});
     console.log(changes.first?"Inizializzazione: nessuna notifica per lo storico.":changes.newCount>0?"Richiesta di notifica accettata da FCM.":"Nessuna nuova richiesta.");
   }finally{await deleteApp(app);}
 }
