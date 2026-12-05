@@ -8,26 +8,9 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:cerignola-2026-12-05-dinner-show-hermes-club@chesifacerignola
-DTSTAMP:20261205T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Dinner Show – Hermes Club – Cerignola
-LOCATION:Strada San Marco km 0.80\, Cerignola (FG)
-DESCRIPTION:Sab 5 Dic 2026 · Orario da confermare\nDinner Show re-clap con
-  voice show di EMA e music selection di Angel D. Info e prenotazioni: +39 
- 351 490 2504. Orario e prezzo non indicati nella locandina.\nAccesso: Non 
- indicato · Contattare il locale\nVerifica variazioni\, orari e fonte nell
- a scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12-05-dinner-
- show-hermes-club.html
-URL:https://chesifacerignola.it/eventi/cerignola-2026-12-05-dinner-show-her
- mes-club.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:cerignola-2026-12-06-natale-nelle-quattro-vie-il-rintocco-delle-campane
  @chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 SUMMARY:Natale nelle Quattro Vie – Il Rintocco delle Campane – Cerignol
@@ -46,7 +29,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-11-30-natale-in-biblioteca-calendario-delle-attivita@che
  sifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261224
 SUMMARY:Natale in Biblioteca – calendario delle attività – Cerignola
@@ -68,7 +51,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-06-cerignola-breaking-brecht-sing-n-song-cabaret@ches
  ifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 SUMMARY:Cerignola | Breaking Brecht – Sing’n’Song Cabaret – Cerigno
@@ -86,7 +69,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-06-corricerignola@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 SUMMARY:CorriCerignola – Cerignola
@@ -104,7 +87,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-08-cerignola-da-il-via-al-natale-l-8-dicembre-accensi
  one-dell-albero-in-piazza-duomo@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
 SUMMARY:Cerignola dà il via al Natale: l’8 dicembre accensione dell’al
@@ -123,7 +106,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-09-serata-quiz-il-cervellone-gold-fashion@chesifaceri
  gnola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Serata quiz Il Cervellone – GOLD FASHION – Cerignola
@@ -140,7 +123,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-11-la-porticina-dell-elfo-laboratorio-a-torre-alemann
  a@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:La porticina dell’elfo – laboratorio a Torre Alemanna – Cerig
@@ -156,7 +139,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-13-mercatini-straordinari-la-cicogna@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Mercatini straordinari La Cicogna – Cerignola
@@ -174,7 +157,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-13-antiquariando-mercatino-dell-antiquariato-e-dell-u
  sato@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Antiquariando – mercatino dell'antiquariato e dell'usato – Ceri
@@ -194,7 +177,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-13-cerignola-al-teatro-mercadante-il-concerto-di-scam
  bio-culturale-corea-italia@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Cerignola\, al Teatro Mercadante il Concerto di Scambio Culturale C
@@ -212,7 +195,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-17-biagio-izzo-finche-giudice-non-ci-separi@chesiface
  rignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Biagio Izzo "finche Giudice Non Ci Separi" – Cerignola
@@ -230,7 +213,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-17-candle-night-concerto-a-lume-di-candela@chesifacer
  ignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Candle Night – Concerto a lume di candela – Cerignola
@@ -246,7 +229,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-18-laboratorio-di-argilla-torre-alemanna@chesifacerig
  nola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Laboratorio di argilla – Torre Alemanna – Cerignola
@@ -261,7 +244,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-20-mercatini-straordinari-la-cicogna@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:Mercatini straordinari La Cicogna – Cerignola
@@ -279,7 +262,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-23-luna-park-e-truccabimbi-torre-alemanna@chesifaceri
  gnola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Luna park e truccabimbi – Torre Alemanna – Cerignola
@@ -295,7 +278,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-25-menu-di-natale-ossobuco@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Menù di Natale – Ossobuco – Cerignola
@@ -315,7 +298,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-26-pranzo-di-santo-stefano-ossobuco@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Pranzo di Santo Stefano – Ossobuco – Cerignola
@@ -337,7 +320,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-28-laboratorio-di-angeli-natalizi-torre-alemanna@ches
  ifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Laboratorio di angeli natalizi – Torre Alemanna – Cerignola
@@ -353,7 +336,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-31-menu-di-capodanno-ossobuco-giorno-da-confermare@ch
  esifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270102
 SUMMARY:Menù di Capodanno – Ossobuco (giorno da confermare) – Cerignol
@@ -376,7 +359,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-31-la-notte-di-hermes-cenone-di-capodanno-2027@chesif
  acerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270102
 SUMMARY:La Notte di Hermes – Cenone di Capodanno 2027 – Cerignola
@@ -398,7 +381,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-31-viaggio-nella-valle-dell-ofanto-trekking-guidato@c
  hesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270103
 SUMMARY:Viaggio nella Valle dell'Ofanto – trekking guidato – Cerignola
@@ -417,7 +400,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-02-gran-gala-di-capodanno-ico-suoni-del-sud@chesiface
  rignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Gran Galà di Capodanno – ICO Suoni del Sud – Cerignola
@@ -434,7 +417,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-05-laboratorio-di-biscotti-e-pizza-a-7-sfoglie-torre-
  alemanna@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Laboratorio di biscotti e Pizza a 7 sfoglie – Torre Alemanna – 
@@ -452,7 +435,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-06-arrivo-della-befana-e-laboratorio-torre-alemanna@c
  hesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Arrivo della Befana e laboratorio – Torre Alemanna – Cerignola
@@ -468,7 +451,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-20-cerignola-basta-un-filo-di-rossetto-barbara-foria@
  chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Cerignola | Basta un filo di rossetto – Barbara Foria – Cerigno
@@ -487,7 +470,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-29-cerignola-mio-sempre-mio-andrea-sergio-rubini@ches
  ifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:Cerignola | Mio\, sempre\, mio Andrea – Sergio Rubini – Cerigno
@@ -506,7 +489,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-02-02-cerignola-c-era-una-volta-l-africa-bottega-degli-a
  pocrifi@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270202
 DTEND;VALUE=DATE:20270203
 SUMMARY:Cerignola | C’era una volta l’Africa – Bottega degli Apocrifi
@@ -526,7 +509,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-02-23-cerignola-la-mandragola-massimo-venturiello-e-maur
  izio-micheli@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270223
 DTEND;VALUE=DATE:20270224
 SUMMARY:Cerignola | La Mandragola – Massimo Venturiello e Maurizio Michel
@@ -546,7 +529,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-03-05-cerignola-l-arrago-storia-di-una-baby-gang-teatri-
  di-bari@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Cerignola | L’Arrago. Storia di una baby gang – Teatri di Bari 
@@ -566,7 +549,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-03-16-cerignola-malinconico-moderatamente-felice-massimi
  liano-gallo@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270316
 DTEND;VALUE=DATE:20270317
 SUMMARY:Cerignola | Malinconico. Moderatamente felice – Massimiliano Gall
@@ -586,7 +569,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-04-02-cerignola-ripetizioni-d-amore-ditemi-se-ho-capito-
  bene-angelo-mellone@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270402
 DTEND;VALUE=DATE:20270403
 SUMMARY:Cerignola | Ripetizioni d’amore: ditemi se ho capito bene! – An
@@ -606,7 +589,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-04-14-cerignola-come-il-brutto-anatroccolo-crest@chesifa
  cerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270414
 DTEND;VALUE=DATE:20270415
 SUMMARY:Cerignola | Come il brutto anatroccolo – Crest – Cerignola
@@ -624,7 +607,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-04-17-cerignola-kaos-la-vita-e-quantica-luca-perri@chesi
  facerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270417
 DTEND;VALUE=DATE:20270418
 SUMMARY:Cerignola | Kaos. La vita è quantica – Luca Perri – Cerignola
@@ -642,7 +625,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-05-06-cerignola-l-uomo-dal-fiore-in-bocca-gianni-ciardo-
  e-franco-ferrante@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270506
 DTEND;VALUE=DATE:20270507
 SUMMARY:Cerignola | L’uomo dal fiore in bocca – Gianni Ciardo e Franco 
@@ -661,7 +644,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-06-1-incoronata-nature-trail-9-9-km@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 SUMMARY:1° Incoronata Nature Trail – 9\,9 km – Foggia
@@ -685,7 +668,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-06-27-un-posto-a-tavola-per-tutti-il-pranzo-di-natale-della
  -comunita-di-sant-egidio@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20260627
 DTEND;VALUE=DATE:20270101
 SUMMARY:Un posto a tavola per tutti: il pranzo di Natale della Comunità di
@@ -702,7 +685,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-11-25-foggia-mario-schifano-e-gli-altri@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261125
 DTEND;VALUE=DATE:20270108
 SUMMARY:Foggia | Mario Schifano e gli altri – Foggia
@@ -720,7 +703,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2026-12-04-bisceglie-andra-da-casene-mbrougghie-e-guaie-nan-t
  e-nneisse-proprie-maie@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261214
 SUMMARY:Bisceglie | Andrà… da caséne\, ‘mbróugghie e guàie\, nan te
@@ -740,7 +723,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:lucera-2026-12-04-lucera-festival-della-letteratura-mediterranea-guarir
  si@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261207
 SUMMARY:Lucera | Festival della Letteratura Mediterranea – Guarirsi – L
@@ -758,25 +741,9 @@ URL:https://chesifacerignola.it/eventi/lucera-2026-12-04-lucera-festival-de
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:bisceglie-2026-12-05-mirito-presents-solto@chesifacerignola
-DTSTAMP:20261205T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Mirito presents: Solto – Bisceglie
-LOCATION:Divine Club Invernale\, Bisceglie
-DESCRIPTION:Sab 05 Dic 2026 · Ore 21:30\nSerata di clubbing proposta da Mi
- rito. Verifica disponibilità e condizioni sulla biglietteria.\nAccesso: V
- erifica con organizzatore\nVerifica variazioni\, orari e fonte nella sched
- a.\nhttps://chesifacerignola.it/eventi/bisceglie-2026-12-05-mirito-present
- s-solto.html
-URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-05-mirito-presents
- -solto.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:canosa-di-puglia-2026-12-05-mercatini-di-natale-la-citta-del-natale@che
  sifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261209
 SUMMARY:Mercatini di Natale – La Città del Natale – Canosa di Puglia
@@ -793,117 +760,8 @@ URL:https://chesifacerignola.it/eventi/canosa-di-puglia-2026-12-05-mercatin
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:andria-2026-12-05-andria-mindful-sex-il-piacere-e-tutto-nostro@chesifac
- erignola
-DTSTAMP:20261205T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Andria | MINDFUL SEX - il piacere è tutto nostro – Andria
-LOCATION:Officina San Domenico\, via Sant'Angelo dei Meli\, 36\, Andria
-DESCRIPTION:Sab 05 Dic 2026\nMINDFUL SEX - il piacere è tutto nostro Sabat
- o 5 dicembre Ore 16 - "Mindful sex"\, workshop con Caty Barone\, educatric
- e e consulente sessuale e relazionale Ore 19 - "Il piacere è tutto nostro
- "\, cerchio di discus...\nAccesso: 15 €\nVerifica variazioni\, orari e f
- onte nella scheda.\nhttps://chesifacerignola.it/eventi/andria-2026-12-05-a
- ndria-mindful-sex-il-piacere-e-tutto-nostro.html
-URL:https://chesifacerignola.it/eventi/andria-2026-12-05-andria-mindful-sex
- -il-piacere-e-tutto-nostro.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:manfredonia-2026-12-05-arriva-babbo-natale-gelsomino-home@chesifacerign
- ola
-DTSTAMP:20261205T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Arriva Babbo Natale| Gelsomino Home – Manfredonia
-LOCATION:Gelsomino Home\, Manfredonia
-DESCRIPTION:Sab 05 Dic 2026\nSabato 5 dicembre Gelsomino Home a Manfredonia
-  accoglie Babbo Natale per l'ultimo appuntamento del calendario Casa Natal
- e 2026. A partire dalle ore 17:00\, i bambini e le loro famiglie potranno 
- partecipare a un pomeriggio\nAccesso: Non specificato nella fonte\nVerific
- a variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/ev
- enti/manfredonia-2026-12-05-arriva-babbo-natale-gelsomino-home.html
-URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-05-arriva-babbo-
- natale-gelsomino-home.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:barletta-2026-12-05-barletta-jazz-around-the-world@chesifacerignola
-DTSTAMP:20261205T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Barletta | Jazz Around the World – Barletta
-LOCATION:Astare\, Via Geremia di scanno 32\, Barletta
-DESCRIPTION:Sab 05 Dic 2026\nSabato 5 dicembre h.21.00 JAZZ A ROUND THE WOR
- LD - CRISTINA LACIRIGNOLA voce\, ANDREA GARGIULO pianoforte\, MINO LACIRIG
- NOLA tromba e filicorno. Un viaggio musicale emozionante....\nAccesso: Ing
- resso gratuito\nVerifica variazioni\, orari e fonte nella scheda.\nhttps:/
- /chesifacerignola.it/eventi/barletta-2026-12-05-barletta-jazz-around-the-w
- orld.html
-URL:https://chesifacerignola.it/eventi/barletta-2026-12-05-barletta-jazz-ar
- ound-the-world.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:bisceglie-2026-12-05-bisceglie-una-voce-e-una-chitarra-omaggio-a-pino-d
- aniele@chesifacerignola
-DTSTAMP:20261205T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Bisceglie | Una voce e una chitarra - Omaggio a Pino Daniele – Bi
- sceglie
-LOCATION:Palazzo Vives Frisari\, Via Ottavio Tupputi\, 13\, Bisceglie
-DESCRIPTION:Sab 05 Dic 2026\n🎶 Una voce e una chitarra 🎶 Omaggio a Pi
- no Daniele Le canzoni di Pino Daniele hanno attraversato generazioni\, rac
- contando Napoli\, la vita e l'amore con un linguaggio musicale unico\, cap
- ace di fondere blues\, jazz e tradiz\nAccesso: 15€\nVerifica variazioni\
- , orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/biscegli
- e-2026-12-05-bisceglie-una-voce-e-una-chitarra-omaggio-a-pino-daniele.html
-URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-05-bisceglie-una-v
- oce-e-una-chitarra-omaggio-a-pino-daniele.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:barletta-2026-12-05-classic-saturday-sabato-5-dicembre-2026@chesifaceri
- gnola
-DTSTAMP:20261205T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Classic Saturday - Sabato 5 Dicembre 2026 – Barletta
-LOCATION:15 Via Leonardo da Vinci\, Barletta
-DESCRIPTION:Sab 05 Dic 2026 · Ore 22:00\nSerata in club. ATRIO22 IS BACK. 
- ✨ CLASSIC SATURDAY ✨ Il sabato di Atrio22 è un grande classico: atmos
- fera\, good vibes e musica che accompagna tutta la notte. 🍸🎶 Il tuo 
- sabato sera\, il tuo posto preferito. ❤️‍🔥 🍽️ RE\nAccesso: C
- onsulta la biglietteria\nVerifica variazioni\, orari e fonte nella scheda.
- \nhttps://chesifacerignola.it/eventi/barletta-2026-12-05-classic-saturday-
- sabato-5-dicembre-2026.html
-URL:https://chesifacerignola.it/eventi/barletta-2026-12-05-classic-saturday
- -sabato-5-dicembre-2026.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:foggia-2026-12-05-foggia-a-foggia-il-primo-circo-gonfiabile-al-mondo@ch
- esifacerignola
-DTSTAMP:20261205T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Foggia | A Foggia il primo circo gonfiabile al mondo – Foggia
-LOCATION:Cinema Citta' Del Cinema\, Via Miranda\, Foggia
-DESCRIPTION:Sab 05 Dic 2026\nSabato 5 dicembre alle 18\, il piazzale de La 
- Città del Cinema di Foggia ospiterà la "data zero" del tour natalizio de
-  “Il Circo delle Meraviglie”\, il primo circo gonfiabile al mondo. Dop
- o l'anteprima foggiana\, lo spettac\nAccesso: A pagamento\nVerifica variaz
- ioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/fog
- gia-2026-12-05-foggia-a-foggia-il-primo-circo-gonfiabile-al-mondo.html
-URL:https://chesifacerignola.it/eventi/foggia-2026-12-05-foggia-a-foggia-il
- -primo-circo-gonfiabile-al-mondo.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:foggia-2026-12-05-foggia-la-gatta-con-gli-stivali@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261209
 SUMMARY:Foggia | La gatta con gli stivali – Foggia
@@ -919,138 +777,9 @@ URL:https://chesifacerignola.it/eventi/foggia-2026-12-05-foggia-la-gatta-co
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:bisceglie-2026-12-05-hub-culture-ep-07@chesifacerignola
-DTSTAMP:20261205T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:HUB.culture ep. 07 – Bisceglie
-LOCATION:Divine Club\, Bisceglie\, BT\, Italia
-DESCRIPTION:Sab 05 Dic 2026 · Ore 23:59\nSerata pubblicata sul calendario 
- Nightz. Verifica condizioni di ingresso e disponibilità con il locale.\nA
- ccesso: Consulta la fonte\nVerifica variazioni\, orari e fonte nella sched
- a.\nhttps://chesifacerignola.it/eventi/bisceglie-2026-12-05-hub-culture-ep
- -07.html
-URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-05-hub-culture-ep-
- 07.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:manfredonia-2026-12-05-inaugurazione-gaudrink-degustazione-gratuita-di-
- pinse@chesifacerignola
-DTSTAMP:20261205T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Inaugurazione GauDrink – Degustazione gratuita di pinse – Manfr
- edonia
-LOCATION:GauDrink\, Corso Manfredi 267\, 71043 Manfredonia (FG)\, FG
-DESCRIPTION:Sab 05 Dic 2026 · Ore 19:30\nSabato 5 dicembre 2026\, a partir
- e dalle ore 19:30\, inaugura GauDrink – Vino\, Drink & Pinse\, una nuova
-  realtà nel panorama della ristorazione e della convivialità di Manfredo
- nia. Situato in Corso Manfredi 267\, nel cuore d\nAccesso: Gratuito\nVerif
- ica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/
- eventi/manfredonia-2026-12-05-inaugurazione-gaudrink-degustazione-gratuita
- -di-pinse.html
-URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-05-inaugurazione
- -gaudrink-degustazione-gratuita-di-pinse.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:barletta-2026-12-05-luma-club-presents-una-noche-de-perreo@chesifacerig
- nola
-DTSTAMP:20261205T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Luma Club presents UNA NOCHE DE PERREO – Barletta
-LOCATION:Viale Regina Elena 100\, Barletta
-DESCRIPTION:Sab 05 Dic 2026 · Ore 23:59\nSerata in club.\nAccesso: Consult
- a la biglietteria\nVerifica variazioni\, orari e fonte nella scheda.\nhttp
- s://chesifacerignola.it/eventi/barletta-2026-12-05-luma-club-presents-una-
- noche-de-perreo.html
-URL:https://chesifacerignola.it/eventi/barletta-2026-12-05-luma-club-presen
- ts-una-noche-de-perreo.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:bisceglie-2026-12-05-natale-a-bisceglie-il-5-dicembre-l-accensione-dell
- -albero-in-piazza-vittorio-emanuel@chesifacerignola
-DTSTAMP:20261205T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Natale a Bisceglie\, il 5 dicembre l'accensione dell'albero in piaz
- za Vittorio Emanuel – Bisceglie
-LOCATION:piazza Vittorio Emanuele II Musica\, Bisceglie
-DESCRIPTION:Sab 05 Dic 2026\nMusica\, intrattenimento\, sand art e light sh
- ow accompagneranno la cerimonia a partire dalle ore 19\nAccesso: Non speci
- ficato nella fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhtt
- ps://chesifacerignola.it/eventi/bisceglie-2026-12-05-natale-a-bisceglie-il
- -5-dicembre-l-accensione-dell-albero-in-piazza-vittorio-emanuel.html
-URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-05-natale-a-bisceg
- lie-il-5-dicembre-l-accensione-dell-albero-in-piazza-vittorio-emanuel.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:trani-2026-12-05-trani-dal-melodramma-alla-canzone-moderna-concerto-del
- -duo-di-marco-tiburzi@chesifacerignola
-DTSTAMP:20261205T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Trani | Dal melodramma alla canzone moderna - Concerto del Duo Di M
- arco - Tiburzi – Trani
-LOCATION:via Cavour\, 104 Trani\, via Cavour\, 104\, Trani
-DESCRIPTION:Sab 05 Dic 2026 · Ore 19:30\nSabato 5 dicembre 2026\, alle ore
-  19:30\, il NOMOS Open Space di Trani ospiterà il Duo Di Marco-Tiburzi\, 
- formazione composta dalla pianista Valentina Di Marco e dal soprano Natali
- a Tiburzi\, per un concerto dal titolo “Dal\nAccesso: 5 euro a persona.\
- nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerigno
- la.it/eventi/trani-2026-12-05-trani-dal-melodramma-alla-canzone-moderna-co
- ncerto-del-duo-di-marco-tiburzi.html
-URL:https://chesifacerignola.it/eventi/trani-2026-12-05-trani-dal-melodramm
- a-alla-canzone-moderna-concerto-del-duo-di-marco-tiburzi.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:trani-2026-12-05-trani-incontro-tematico-su-resti-sacri-e-flussi-di-int
- eresse-e-presentazione-del-li@chesifacerignola
-DTSTAMP:20261205T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Trani | Incontro tematico su RESTI SACRI E FLUSSI DI INTERESSE e Pr
- esentazione del li – Trani
-LOCATION:Biblioteca Comunale "G. Bovio"\, Piazzetta San Francesco\, n. 1\, 
- Trani
-DESCRIPTION:Sab 05 Dic 2026\nLa Città di Trani\, in collaborazione con l
- ’Associazione Tranensis\, invita a partecipare all’incontro culturale 
- dedicato al valore storico\, religioso e identitario degli oggetti sacri\,
-  in occasione della presentazione del\nAccesso: Ingresso libero\nVerifica 
- variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/even
- ti/trani-2026-12-05-trani-incontro-tematico-su-resti-sacri-e-flussi-di-int
- eresse-e-presentazione-del-li.html
-URL:https://chesifacerignola.it/eventi/trani-2026-12-05-trani-incontro-tema
- tico-su-resti-sacri-e-flussi-di-interesse-e-presentazione-del-li.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:trani-2026-12-05-trani-risonanze-sonore-natale-ad-arte-2026@chesifaceri
- gnola
-DTSTAMP:20261205T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Trani | Risonanze sonore - Natale ad Arte 2026 – Trani
-LOCATION:Palazzo Beltrani\, Via Beltrani\, 51\, Trani
-DESCRIPTION:Sab 05 Dic 2026 · Ore 21:00\n"Risonanze sonore" Natale ad Arte
-  2026 Sabato 5 dicembre alle ore 21:00 a Palazzo delle Arti Beltrani Dalle
-  architetture barocche alle emozioni del Romanticismo\, dalle suggestioni 
- iberiche alla magia del cinema: un viagg\nAccesso: Ingresso libero\nVerifi
- ca variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/e
- venti/trani-2026-12-05-trani-risonanze-sonore-natale-ad-arte-2026.html
-URL:https://chesifacerignola.it/eventi/trani-2026-12-05-trani-risonanze-son
- ore-natale-ad-arte-2026.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:trani-2026-12-05-trani-sere-d-incanto-xii-edizione-il-programma-complet
  o@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20270106
 SUMMARY:Trani | Sere d’Incanto XII edizione - il programma completo – T
@@ -1070,7 +799,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-06-agroarcheotrekking-4-0-a-canne-della-battaglia-un-c
  ammino-inclusivo-tra-natura-cult@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 SUMMARY:AgroArcheoTrekking 4.0 a Canne della Battaglia: un cammino inclusiv
@@ -1086,9 +815,27 @@ URL:https://chesifacerignola.it/eventi/barletta-2026-12-06-agroarcheotrekki
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:andria-2026-12-06-andria-sentiti-a-casa-da-leonetti-store@chesifacerign
+ ola
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:Andria | "Sentiti a Casa" da Leonetti Store – Andria
+LOCATION:via regina margherita 28 Andria
+DESCRIPTION:Dom 06 Dic 2026\nDomenica 06 Dicembre prosegue la nostra rasseg
+ na natalizia “Sentiti a Casa”\, il progetto che ogni anno ci accompagn
+ a durante le feste torna con un calendario ricco di appuntamenti\, pensati
+  per condividere esperienze\, sco\nAccesso: Ingresso libero\nVerifica vari
+ azioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/a
+ ndria-2026-12-06-andria-sentiti-a-casa-da-leonetti-store.html
+URL:https://chesifacerignola.it/eventi/andria-2026-12-06-andria-sentiti-a-c
+ asa-da-leonetti-store.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:andria-2026-12-06-andria-castel-del-monte-la-corona-di-pietra-della-mur
  gia@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 SUMMARY:Andria | CASTEL DEL MONTE la corona di pietra della Murgia – Andr
@@ -1106,7 +853,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:andria-2026-12-06-andria-mercatino-di-natale@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 SUMMARY:Andria | mercatino di Natale – Andria
@@ -1125,7 +872,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-06-foggia-candlenight-il-concerto-di-natale-tra-5000-can
  dele@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 SUMMARY:Foggia | CandleNight\, il concerto di Natale tra 5000 candele – F
@@ -1143,7 +890,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:lucera-2026-12-06-lucera-gianni-fiorellino@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 SUMMARY:Lucera | Gianni Fiorellino – Lucera
@@ -1160,7 +907,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-06-manfredonia-cenerentola-301@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 SUMMARY:Manfredonia | Cenerentola 301 – Manfredonia
@@ -1175,9 +922,27 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-06-manfredonia-c
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:trani-2026-12-06-trani-note-di-luna-natale-ad-arte-2026@chesifacerignol
+ a
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:Trani | Note di luna - Natale ad Arte 2026 – Trani
+LOCATION:Palazzo Beltrani\, Via Beltrani\, 51\, Trani
+DESCRIPTION:Dom 06 Dic 2026 · Ore 21:00\nNote di luna Natale ad Arte 2026 
+ Domenica 6 dicembre 2026 alle ore 21:00 a Palazzo delle Arti Beltrani Musa
+  di poeti\, musicisti e artisti\, la luna custodisce il fascino dell’amo
+ re\, del mistero e del silenzio della notte.\nAccesso: € 15\,00\nVerific
+ a variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/ev
+ enti/trani-2026-12-06-trani-note-di-luna-natale-ad-arte-2026.html
+URL:https://chesifacerignola.it/eventi/trani-2026-12-06-trani-note-di-luna-
+ natale-ad-arte-2026.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:monticchio-2026-12-06-wild-water-river-trekking-sull-ofanto@chesifaceri
  gnola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 SUMMARY:Wild & Water – river trekking sull’Ofanto – Monticchio
@@ -1194,7 +959,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-07-a-fanov-falo-dell-immacolata@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:A Fanov – Falò dell'Immacolata – Barletta
@@ -1209,8 +974,27 @@ URL:https://chesifacerignola.it/eventi/barletta-2026-12-07-a-fanov-falo-del
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:andria-2026-12-07-andria-soul-of-life-concerto-di-beneficenza@chesiface
+ rignola
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Andria | Soul of Life Concerto di beneficenza – Andria
+LOCATION:Spazio Duende\, Via Trani\, km 2\, 76123 Andria BT\, Italia\, Andr
+ ia
+DESCRIPTION:Lun 07 Dic 2026\nSoul of Life – Concerto di beneficenza Luned
+ ì 7 dicembre 2026 · ore 21:00 · Spazio Duende\, Via Trani\, km 2\, Andr
+ ia (BT). Soul of Life – Le grandi voci\, la forza della vita è il conce
+ rto con Luciana Negroponte a sostegno\nAccesso: € 20\,00\nVerifica varia
+ zioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/an
+ dria-2026-12-07-andria-soul-of-life-concerto-di-beneficenza.html
+URL:https://chesifacerignola.it/eventi/andria-2026-12-07-andria-soul-of-lif
+ e-concerto-di-beneficenza.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-12-07-locura-w-el-chapo-jr@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:LOCURA w/EL CHAPO JR – Barletta
@@ -1225,7 +1009,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2026-12-07-que-pasa-noche-sinfonica@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Que Pasa Noche Sinfonica – Bisceglie
@@ -1241,7 +1025,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:trani-2026-12-07-trani-15-happy-birthday-billie-hard@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Trani | 15 Happy Birthday Billie Hard – Trani
@@ -1259,7 +1043,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-08-foggia-fogia-regalis-imperialis-inclita-sedes-frideri
  ci-ii-tertia-editio@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
 SUMMARY:Foggia | Fogia Regalis: Imperialis Inclita Sedes Friderici II - Ter
@@ -1279,7 +1063,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-08-martedi-8-dicembre-2026-il-ritorno-nella-foggia-di-fe
  derico-ii-visita-guidata-nel-ce@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
 SUMMARY:Martedì 8 dicembre 2026 il ritorno nella Foggia di Federico II: vi
@@ -1298,7 +1082,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:troia-2026-12-08-sagra-di-pizz-fritt-festa-dell-immacolata@chesifacerig
  nola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
 SUMMARY:Sagra di Pizz' Fritt' (Festa dell'Immacolata) – Troia
@@ -1317,7 +1101,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-08-serata-quiz-il-cervellone-spritzzeria@chesifacer
  ignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
 SUMMARY:Serata quiz Il Cervellone – SPRITZZERIA – Manfredonia
@@ -1334,7 +1118,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-09-macy-gray-live-al-teatro-giordano-l-icona-mondiale-de
  l-soul-e-dell-r-b-in-concerto-a@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Macy Gray live al Teatro Giordano: l'icona mondiale del soul e dell
@@ -1355,7 +1139,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-10-foggia-impegno-donna-l-arte-rompe-il-silenzio@chesifa
  cerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Foggia | Impegno Donna – L’arte rompe il silenzio – Foggia
@@ -1374,7 +1158,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:trani-2026-12-10-international-trani-tango-christmas-edition@chesifacer
  ignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261214
 SUMMARY:International Trani Tango Christmas Edition – Trani
@@ -1392,7 +1176,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-10-manfredonia-paladini-di-francia-spada-avete-voi-
  spada-avete-io-teatro-koreja@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Manfredonia | Paladini di Francia. Spada avete voi\, spada avete io
@@ -1412,7 +1196,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2026-12-10-serata-quiz-il-cervellone-copa-pan-pub@chesifaceri
  gnola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Serata quiz Il Cervellone – COPA PAN PUB – Bisceglie
@@ -1428,7 +1212,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-10-serata-quiz-il-cervellone-papone-2-0@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Serata quiz Il Cervellone – PAPONE 2.0 – Foggia
@@ -1444,7 +1228,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:trani-2026-12-10-trani-la-jam-session-del-santo-graal@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Trani | La JAM Session del Santo Graal – Trani
@@ -1461,7 +1245,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-11-habibi-with-octave-one-live@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Habibi with OCTAVE ONE live – Barletta
@@ -1479,7 +1263,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:canosa-di-puglia-2026-12-11-sagra-della-sfogliatella-3-edizione@chesifa
  cerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261214
 SUMMARY:Sagra della Sfogliatella – 3ª edizione – Canosa di Puglia
@@ -1497,7 +1281,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-11-barletta-malinconico-moderatamente-felice-massimili
  ano-gallo@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261214
 SUMMARY:Barletta | Malinconico. Moderatamente felice – Massimiliano Gallo
@@ -1517,7 +1301,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2026-12-11-bisceglie-la-contrabbanda-live-covers-dai-60-ad-og
  gi@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Bisceglie | La CONTRABBANDA live Covers dai '60 ad oggi – Biscegl
@@ -1538,7 +1322,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-11-foggia-falstaff-l-arte-di-farla-franca-emilio-solfriz
  zi@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261213
 SUMMARY:Foggia | Falstaff – L’arte di farla franca – Emilio Solfrizzi
@@ -1558,7 +1342,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-11-manfredonia-paladini-di-francia-spada-avete-voi-
  spada-avete-io@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Manfredonia | Paladini di Francia. Spada avete voi\, spada avete io
@@ -1578,7 +1362,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-11-pink-christmas-party-at-beauty-factory@chesiface
  rignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Pink Christmas Party – AT Beauty Factory – Manfredonia
@@ -1597,7 +1381,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-11-serata-quiz-il-cervellone-umami-pizza@chesifacerign
  ola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Serata quiz Il Cervellone – UMAMI PIZZA – Barletta
@@ -1614,7 +1398,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:trani-2026-12-11-trani-hat-in-the-garret-live-feel-the-music-festival@c
  hesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Trani | HaT in the Garret live "Feel the Music Festival" – Trani
@@ -1631,7 +1415,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-12-villaggio-di-babbo-natale@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:Villaggio di Babbo Natale – Barletta
@@ -1651,7 +1435,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-13-domenica-13-dicembre-indie-italy-at-atrio22@chesifa
  cerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Domenica 13 Dicembre - INDIE ITALY at ATRIO22 – Barletta
@@ -1670,7 +1454,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-15-foggia-christmas-vocal-harmony-seiottavi@chesifacerig
  nola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Foggia | Christmas Vocal Harmony – SeiOttavi – Foggia
@@ -1688,7 +1472,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-16-barletta-il-lago-dei-cigni-e-l-incantesimo-delle-pi
  ume@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Barletta | Il lago dei cigni e l’incantesimo delle piume – Barl
@@ -1708,7 +1492,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-16-tombolata-party-al-tartaruga-bar-games@chesiface
  rignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Tombolata Party al Tartaruga Bar & Games – Manfredonia
@@ -1727,7 +1511,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-18-habibi-with-benja@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Habibi with BENJA – Barletta
@@ -1745,7 +1529,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-18-barletta-ero-l-uomo-della-guerra-elena-cotugno@ches
  ifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261221
 SUMMARY:Barletta | Ero l’uomo della guerra – Elena Cotugno – Barletta
@@ -1764,7 +1548,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-18-foggia-victoria-station-con-gianmarco-saurino-e-rober
  to-galano@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261221
 SUMMARY:Foggia | Victoria Station con Gianmarco Saurino e Roberto Galano 
@@ -1783,7 +1567,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:zapponeta-2026-12-19-presepe-vivente-di-zapponeta@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Presepe Vivente di Zapponeta – Zapponeta
@@ -1800,7 +1584,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-19-anello-di-siponto-itinerario-archeologico-e-degu
  stazione@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Anello di Siponto – itinerario archeologico e degustazione – Ma
@@ -1819,7 +1603,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-19-christmas-party-2026-caribe-dance-academy-univer
  so-manfredonia@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Christmas Party 2026 – Caribe Dance Academy & Universo Manfredoni
@@ -1840,7 +1624,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-19-marechia-xmas-night-2026-dj-set-con-ambro-e-cyro
  x@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Marechià Xmas Night 2026 – DJ set con Ambro e Cyrox – Manfredo
@@ -1862,7 +1646,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-19-riccardo-cocciante-live-al-teatro-umberto-giordano@ch
  esifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Riccardo Cocciante live al Teatro Umberto Giordano – Foggia
@@ -1881,7 +1665,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:san-ferdinando-di-puglia-2026-12-20-concerto-di-natale@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:Concerto di Natale – San Ferdinando di Puglia
@@ -1900,7 +1684,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-20-noche-de-gala-christmas-edition-by-sabor-diferen
  te-academy@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:Noche de Gala – Christmas Edition by Sabor Diferente Academy – 
@@ -1920,7 +1704,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:andria-2026-12-24-vigilia-in-musica-deeza-dj-set@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Vigilia in musica – Deeza DJ set – Andria
@@ -1936,7 +1720,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-25-deeza-dj-set@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Deeza DJ Set – Barletta
@@ -1952,7 +1736,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-25-giordano-in-jazz-vincent-tharpe-kenosis@chesifacerign
  ola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Giordano in Jazz – Vincent Tharpe & Kenosis – Foggia
@@ -1968,7 +1752,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-26-foggia-i-fantasmi-di-dickens@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261231
 SUMMARY:Foggia | I fantasmi di Dickens – Foggia
@@ -1986,7 +1770,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-27-christmasongs-note-di-natale-tra-swing-soul-e-colon
  ne-sonore@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:ChristmaSongs Note di Natale tra Swing\, Soul e Colonne Sonore – 
@@ -2005,7 +1789,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-29-barletta-concerto-sinfonico-di-capodanno-emilia-di-
  pasquale@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Barletta | Concerto sinfonico di Capodanno – Emilia Di Pasquale 
@@ -2025,7 +1809,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:san-ferdinando-di-puglia-2026-12-31-capodanno-in-piazza@chesifacerignol
  a
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Capodanno in Piazza – San Ferdinando di Puglia
@@ -2042,7 +1826,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-31-barletta-capodanno-al-curci-dado-angelo-mellone-e-a
  ndrea-perroni@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Barletta | Capodanno al Curci – Dado\, Angelo Mellone e Andrea Pe
@@ -2051,10 +1835,10 @@ LOCATION:Teatro Curci\, Corso Vittorio Emanuele II\, 72\, Barletta
 DESCRIPTION:Gio 31 Dic 2026\nCapodanno al Curci riunisce musica\, comicità
   e spettacolo in una serata speciale. Il programma prevede lo spettacolo c
  omico Il ripetente di Dado\, seguito da Mezzanotte d’autore con Angelo M
- ellone e Andrea Perroni\, per la\nAccesso: A pagamento\nVerifica variazion
- i\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/barlet
- ta-2026-12-31-barletta-capodanno-al-curci-dado-angelo-mellone-e-andrea-per
- roni.html
+ ellone e Andrea Perroni\, per la\nAccesso: Ingresso libero\nVerifica varia
+ zioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/ba
+ rletta-2026-12-31-barletta-capodanno-al-curci-dado-angelo-mellone-e-andrea
+ -perroni.html
 URL:https://chesifacerignola.it/eventi/barletta-2026-12-31-barletta-capodan
  no-al-curci-dado-angelo-mellone-e-andrea-perroni.html
 TRANSP:TRANSPARENT
@@ -2062,7 +1846,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-31-capodanno-in-piazza-cavour-musica-e-dj-set@chesifacer
  ignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Capodanno in piazza Cavour – musica e DJ set – Foggia
@@ -2079,7 +1863,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-31-cenone-di-capodanno-2027-villa-artemide@chesifac
  erignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Cenone di Capodanno 2027 | Villa Artemide – Manfredonia
@@ -2097,7 +1881,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-31-cenone-di-san-silvestro-2027-maiorano-boutique-h
  otel@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Cenone di San Silvestro 2027 | Maiorano Boutique Hotel – Manfredo
@@ -2118,7 +1902,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-31-gran-cenone-di-capodanno-2027-grill-event@chesif
  acerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Gran Cenone di Capodanno 2027 | Grill Event – Manfredonia
@@ -2138,7 +1922,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-31-gran-cenone-di-capodanno-con-delitto-da-italo-1966@ch
  esifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Gran Cenone di Capodanno con Delitto – DA ITALO 1966 – Foggia
@@ -2155,7 +1939,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-31-gran-cenone-di-capodanno-con-delitto-tettuccio@ches
  ifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Gran Cenone di Capodanno con Delitto – TETTUCCIO – Barletta
@@ -2172,7 +1956,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-31-gran-gala-di-san-silvestro-regiohotel-manfredi@c
  hesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Gran Galà di San Silvestro – Regiohotel Manfredi – Manfredonia
@@ -2188,7 +1972,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-31-luma-new-year-s-eve@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:LUMA - NEW YEAR'S EVE – Barletta
@@ -2203,7 +1987,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2027-01-01-pranzo-di-capodanno-posta-bassi@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Pranzo di Capodanno – Posta Bassi – Foggia
@@ -2219,7 +2003,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2027-01-01-pranzo-di-capodanno-regiohotel-manfredi@chesifac
  erignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Pranzo di Capodanno – Regiohotel Manfredi – Manfredonia
@@ -2236,7 +2020,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2027-01-05-foggia-tombolata-musicale-valerio-lundini-i-vazzanikk
  i@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Foggia | Tombolata musicale – Valerio Lundini & I Vazzanikki – 
@@ -2255,7 +2039,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2027-01-08-barletta-a-casa-tutti-bene-anna-galiena-e-fabio-tro
  iano@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270111
 SUMMARY:Barletta | A casa tutti bene – Anna Galiena e Fabio Troiano – B
@@ -2275,7 +2059,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2027-01-08-manfredonia-lu-baciu-santu-mors-resextensa@chesi
  facerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Manfredonia | Lu baciu Santu/Mors – ResExtensa – Manfredonia
@@ -2293,7 +2077,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2027-01-13-manfredonia-la-bambola-e-la-bambina@chesifacerig
  nola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:Manfredonia | La bambola e la bambina – Manfredonia
@@ -2311,7 +2095,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2027-01-15-manfredonia-lisistrata-lella-costa@chesifacerign
  ola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Manfredonia | Lisistrata – Lella Costa – Manfredonia
@@ -2328,7 +2112,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2027-01-29-manfredonia-femina-michele-abbondanza-e-antonell
  a-bertoni@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:Manfredonia | Femina – Michele Abbondanza e Antonella Bertoni –
@@ -2347,7 +2131,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2027-01-30-barletta-arvo-part-vs-david-bowie@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
 SUMMARY:Barletta | Arvo Pärt vs David Bowie – Barletta
@@ -2364,7 +2148,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2027-02-28-barletta-questione-di-feeling@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:Barletta | Questione di Feeling – Barletta
@@ -2381,7 +2165,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:andria-2027-04-23-579-fiera-d-aprile@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270423
 DTEND;VALUE=DATE:20270426
 SUMMARY:579^ Fiera d'Aprile – Andria
@@ -2396,7 +2180,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:andria-2027-05-16-andria-eleazaro-rossi-kamikaze@chesifacerignola
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270516
 DTEND;VALUE=DATE:20270517
 SUMMARY:Andria | Eleazaro Rossi - KAMIKAZE – Andria
