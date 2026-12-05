@@ -1595,6 +1595,23 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-11-pink-christma
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2026-12-11-serata-quiz-il-cervellone-umami-pizza@chesifacerign
+ ola
+DTSTAMP:20261205T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Serata quiz Il Cervellone – UMAMI PIZZA – Barletta
+LOCATION:UMAMI PIZZA\, Barletta
+DESCRIPTION:Ven 11 Dic 2026\nQuiz dal vivo Il Cervellone. Orari e modalità
+  di accesso da verificare presso il locale.\nAccesso: Non specificato nell
+ a fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesif
+ acerignola.it/eventi/barletta-2026-12-11-serata-quiz-il-cervellone-umami-p
+ izza.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-11-serata-quiz-il-c
+ ervellone-umami-pizza.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:trani-2026-12-11-trani-hat-in-the-garret-live-feel-the-music-festival@c
  hesifacerignola
 DTSTAMP:20261205T000000Z
