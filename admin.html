@@ -1203,11 +1203,11 @@
     const modRef=db.ref("moderazioneEventi");
     const modStatus=document.getElementById("moderazione-status");
     const modList=document.getElementById("moderazione-lista");
-    let modEditoriali=[],modAutomatici=[],modRecords=[],modPronta=false,modArchivioPronto=false,modEpoca=0,modCallback=null;
+    let modEditoriali=[],modAutomatici=[],modRecords=[],modPronta=false,modArchivioPronto=false,modAdmin=false,modEpoca=0,modCallback=null;
     const modPending=new Set();
     function renderModerazione(){
       modList.replaceChildren();
-      if(!auth.currentUser||!modPronta||!modArchivioPronto)return;
+      if(!auth.currentUser||!modAdmin||!modPronta||!modArchivioPronto)return;
       const records=CsfEventModeration.elencoAdmin(Object.values(cacheEventi),modEditoriali,modAutomatici,modRecords,getOggiISO());
       modStatus.textContent=records.length?records.length+" eventi da gestire.":"Nessun evento in evidenza da gestire.";
       for(const ev of records){
@@ -1228,14 +1228,14 @@
     }
     async function salvaModerazione(ev,next){
       const user=auth.currentUser,epoca=modEpoca;
-      if(!user||!modPronta||!modArchivioPronto||modPending.has(ev.key))return;
+      if(!user||!modAdmin||!modPronta||!modArchivioPronto||modPending.has(ev.key))return;
       if(next==="nascosto"&&!confirm("Nascondere "+ev.titolo+" dall'elenco dell'app? Potrai ripristinarlo."))return;
       const payload=next===null?null:CsfEventModeration.record(ev,next);
       if(next!==null&&!payload)return;
       modPending.add(ev.key);renderModerazione();
       try{
         await user.getIdToken(true);
-        if(auth.currentUser?.uid!==user.uid||epoca!==modEpoca||!modPronta)throw Error("Sessione cambiata");
+        if(auth.currentUser?.uid!==user.uid||epoca!==modEpoca||!modAdmin||!modPronta)throw Error("Sessione cambiata");
         await modRef.child(ev.key).set(payload);
         showToast(next===null?"Evento ripristinato.":next==="ordinario"?"Evidenza rimossa.":"Evento nascosto.");
       }catch(err){showToast("Operazione non confermata: "+(err.code||err.message));}
@@ -1243,7 +1243,7 @@
     }
     async function caricaArchivioModerazione(){
       const epoca=modEpoca;
-      if(!auth.currentUser)return;
+      if(!auth.currentUser||!modAdmin)return;
       modArchivioPronto=false;modStatus.textContent="Caricamento archivio pubblico...";renderModerazione();
       try{
         const [h,j]=await Promise.all([fetch("index.html",{cache:"no-store"}),fetch("eventi.json",{cache:"no-store"})]);
@@ -1257,13 +1257,20 @@
       }catch(err){if(epoca===modEpoca)modStatus.textContent="Archivio non disponibile. Riprova con Aggiorna elenco.";}
     }
     document.getElementById("moderazione-aggiorna").addEventListener("click",caricaArchivioModerazione);
-    auth.onAuthStateChanged(user=>{
+    auth.onAuthStateChanged(async user=>{
       modEpoca++;
       if(modCallback)modRef.off("value",modCallback);
-      modCallback=null;modPronta=false;modArchivioPronto=false;modRecords=[];modEditoriali=[];modAutomatici=[];modList.replaceChildren();
+      modCallback=null;modPronta=false;modArchivioPronto=false;modAdmin=false;modRecords=[];modEditoriali=[];modAutomatici=[];modList.replaceChildren();
       if(!user)return;
       if(typeof CsfEventModeration==="undefined"){modStatus.textContent="Modulo non disponibile. Ricarica la pagina.";return;}
       const epoca=modEpoca;
+      modStatus.textContent="Verifica accesso amministratore...";
+      try{
+        // Sola verifica della regola admin già esistente; nessun dato letto viene conservato.
+        await db.ref("segnalazioniDaApprovare/__csf_admin_access_check__").once("value");
+      }catch(err){if(epoca===modEpoca)modStatus.textContent="Funzione riservata all’amministratore.";return;}
+      if(epoca!==modEpoca||auth.currentUser?.uid!==user.uid)return;
+      modAdmin=true;
       modCallback=s=>{
         if(epoca!==modEpoca||auth.currentUser?.uid!==user.uid)return;
         modRecords=CsfEventModeration.elenco(s.val());modPronta=true;renderModerazione();
