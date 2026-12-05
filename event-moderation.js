@@ -29,10 +29,12 @@ function creaModerazioneEventi(){
   }
   // Solo decisioni già pubbliche, nessun identificatore utente o dato di navigazione.
   const CACHE_KEY="csf_moderazione_eventi_v1";
+  const REGISTRO_URL="https://chesifa-cerignola-default-rtdb.europe-west1.firebasedatabase.app/moderazioneEventi.json";
+  const MAX_REGISTRO=500000;
   function caricaCache(storage){
     try{
       const raw=storage.getItem(CACHE_KEY);
-      return raw&&raw.length<=500000?elenco(JSON.parse(raw)):[];
+      return raw&&raw.length<=MAX_REGISTRO?elenco(JSON.parse(raw)):[];
     }catch{return [];}
   }
   function salvaCache(storage,records){
@@ -41,16 +43,21 @@ function creaModerazioneEventi(){
         const r=record(v,v.stato);return r&&chiave(v)===v.key?[[v.key,r]]:[];
       }));
       const raw=JSON.stringify(safe);
-      if(raw.length<=500000)storage.setItem(CACHE_KEY,raw);
+      if(raw.length<=MAX_REGISTRO)storage.setItem(CACHE_KEY,raw);
       else storage.removeItem(CACHE_KEY);
     }catch{}
   }
   function corrisponde(a,b){
-    const k=chiave(a);return Boolean(k&&k===chiave(b));
+    const x=identita(a),y=identita(b);
+    if(!x||!y||x.dataInizio!==y.dataInizio||norm(x.citta)!==norm(y.citta)||norm(x.luogo)!==norm(y.luogo))return false;
+    const titolo=v=>norm(v).replace(/[^\p{L}\p{N}]+/gu," ").trim();
+    const [breve,esteso]=[titolo(x.titolo),titolo(y.titolo)].sort((s,t)=>s.length-t.length);
+    return Boolean(breve&&(breve===esteso||(breve.length>=12&&(" "+esteso+" ").includes(" "+breve+" "))));
   }
   function stato(ev,records){
     const k=chiave(ev);if(!k)return null;
-    return records.find(x=>x.key===k)?.stato||null;
+    const abbinamenti=records.filter(x=>x.key===k||corrisponde(ev,x));
+    return abbinamenti.some(x=>x.stato==="nascosto")?"nascosto":abbinamenti[0]?.stato||null;
   }
   function applica(events,records){
     return events.flatMap(ev=>{
@@ -76,7 +83,52 @@ function creaModerazioneEventi(){
     if(!Array.isArray(result))throw Error("Archivio editoriale non valido");
     return result;
   }
-  return {identita,chiave,record,elenco,corrisponde,stato,applica,elencoAdmin,estraiEditoriali,caricaCache,salvaCache};
+  async function leggiRegistro(leggi=fetch){
+    const reply=await leggi(REGISTRO_URL,{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(6000)});
+    if(!reply.ok)throw Error("Registro di moderazione non disponibile");
+    const raw=await reply.text();
+    if(raw.length>MAX_REGISTRO)throw Error("Registro di moderazione oltre il limite");
+    const data=JSON.parse(raw);
+    if(data===null)return [];
+    if(typeof data!=="object"||Array.isArray(data))throw Error("Registro di moderazione non valido");
+    const records=elenco(data);
+    if(records.length!==Object.keys(data).length)throw Error("Registro di moderazione non valido");
+    return records;
+  }
+  async function conRegistro(genera){
+    let records;
+    try { records=await leggiRegistro(); }
+    catch { console.warn("Registro di moderazione non disponibile. I contenuti derivati già pubblicati sono preservati."); return; }
+    return genera(records);
+  }
+  return {identita,chiave,record,elenco,corrisponde,stato,applica,elencoAdmin,estraiEditoriali,caricaCache,salvaCache,leggiRegistro,conRegistro};
 }
 const CsfEventModeration=creaModerazioneEventi();
 if(typeof module!=="undefined"&&module.exports)module.exports=CsfEventModeration;
+if(typeof document!=="undefined"){
+  const pagina=document.querySelector("article[data-moderazione-evento]");
+  if(pagina){
+    const {title:titolo,city:citta,venue:luogo,date:dataInizio}=pagina.dataset;
+    const evento={titolo,citta,luogo,dataInizio};
+    const mostra=records=>{
+      const esito=CsfEventModeration.stato(evento,records);
+      const avviso=document.getElementById("csf-evento-rimosso");
+      if(avviso)avviso.hidden=esito!=="nascosto";
+      pagina.hidden=esito==="nascosto";
+      const evidenza=pagina.querySelector(".featured");
+      if(evidenza)evidenza.hidden=esito==="ordinario";
+    };
+    let storage;
+    try{storage=localStorage;}catch{}
+    mostra(CsfEventModeration.caricaCache(storage));
+    async function aggiornaModerazionePagina(){
+      try{
+        const records=await CsfEventModeration.leggiRegistro();
+        CsfEventModeration.salvaCache(storage,records);
+        mostra(records);
+      }catch{}
+    }
+    void aggiornaModerazionePagina();
+    window.addEventListener("pageshow",event=>{if(event.persisted)void aggiornaModerazionePagina();});
+  }
+}

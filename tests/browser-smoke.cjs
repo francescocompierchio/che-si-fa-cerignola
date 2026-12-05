@@ -1,6 +1,40 @@
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 
+async function verificaModerazionePagina(browser) {
+  const genera = require("../genera_pagine_eventi.js");
+  const moderazione = require("../event-moderation.js");
+  const evento = {titolo:"Concerto di prova",luogo:"Sala Test",citta:"Cerignola",dataInizio:"2032-01-03",
+    dataFine:"2032-01-03",categoria:"Musica & Concerti",fonteUrl:"https://example.test/evento",inEvidenza:true};
+  const sito = "https://chesifacerignola.it/";
+  const pagina = sito + "eventi/cerignola-2032-01-03-concerto-di-prova.html";
+  const html = genera([evento], [], "2032-01-02")[pagina.slice(sito.length)];
+  const registro = {[moderazione.chiave(evento)]:moderazione.record(evento,"nascosto")};
+  const page = await browser.newPage({viewport:{width:390,height:844},serviceWorkers:"block"});
+  try {
+    let risposta = registro;
+    await page.route("**/*",route=>route.abort());
+    await page.route(pagina,route=>route.fulfill({contentType:"text/html",body:html}));
+    await page.route(sito+"event-moderation.js?v=1",route=>route.fulfill({path:"event-moderation.js"}));
+    await page.route("**/moderazioneEventi.json",route=>risposta===undefined
+      ?route.abort():route.fulfill({json:risposta,headers:{"access-control-allow-origin":sito.slice(0,-1)}}));
+    const avviso=page.locator("#csf-evento-rimosso");
+    const scheda=page.locator("#csf-event-page");
+    await page.goto(pagina);
+    await avviso.waitFor({state:"visible"});
+    assert.ok(await scheda.isHidden(),"Un link diretto recupera la rimozione appena pubblicata");
+    risposta=undefined;
+    await page.setViewportSize({width:1280,height:900});
+    await page.reload();
+    await avviso.waitFor({state:"visible"});
+    assert.ok(await scheda.isHidden(),"La decisione sincronizzata vale anche senza risposta dalla rete");
+    risposta=null;
+    await page.reload();
+    await scheda.waitFor({state:"visible"});
+    assert.ok(await avviso.isHidden(),"La rimozione della decisione ripristina la scheda");
+  } finally { await page.close(); }
+}
+
 async function verificaStaseraCerignola(browser, errors) {
   const base = "http://127.0.0.1:8765/";
   const giorno = "2032-01-02";
@@ -626,6 +660,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await social.waitForFunction(()=>localStorage.getItem("csf_statistiche_consent_v1")==="no" && !window.CsfMetrics?.allowed());
     await social.close();
     await verificaStaseraCerignola(browser, errors);
+    await verificaModerazionePagina(browser);
     assert.deepEqual(errors,[]);
     console.log("OK: avvio, ricerca, scheda, preferiti persistenti, weekend, modulo, consenso.");
   } finally { await browser.close(); }

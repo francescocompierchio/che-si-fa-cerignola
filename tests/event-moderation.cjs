@@ -1,6 +1,9 @@
 "use strict";
 const assert=require("node:assert/strict");
 const u=require("../event-moderation.js");
+const genera=require("../genera_pagine_eventi.js");
+const {build,MAX_CHUNK}=require("../genera_feed_territoriali.js");
+const {id}=require("../event-tools.js");
 const ev={"titolo":"Serata #1 / DJ 🎧","citta":"Cerignola","luogo":"Locale A","dataInizio":"2026-12-05","dataFine":"2026-12-05","inEvidenza":true},other={...ev,dataInizio:"2026-12-06",dataFine:"2026-12-06"},k=u.chiave(ev);
 assert.ok(k&&!/[.#$\[\]\/]/.test(k));
 assert.equal(u.chiave({...ev,titolo:ev.titolo.toUpperCase()}),k);
@@ -25,4 +28,36 @@ u.salvaCache(storage,[]);
 assert.deepEqual(u.caricaCache(storage),[]);
 stored.set("csf_moderazione_eventi_v1","{bad json");
 assert.deepEqual(u.caricaCache(storage),[]);
-console.log("Test moderazione eventi riusciti");
+
+const serata={...ev,titolo:"Serata speciale con DJ",categoria:"Locali & Serate",fonteUrl:"https://example.org/evento"};
+const variante={...serata,titolo:"Cerignola | Serata speciale con DJ"};
+const altraSede={...variante,luogo:"Locale B",titolo:"Serata speciale con DJ al Locale B"};
+const decisioni=u.elenco({[u.chiave(serata)]:u.record(serata,"nascosto")});
+assert.deepEqual(u.applica([variante,altraSede],decisioni),[altraSede]);
+const path="eventi/"+id(variante)+".html";
+const pages=genera([variante,altraSede],[],"2026-12-05",[],decisioni);
+assert.match(pages[path],/Evento non disponibile/);
+assert.match(pages[path],/noindex,follow/);
+assert.doesNotMatch(pages[path],/@type":"Event"|Serata speciale/);
+assert.ok(!pages["sitemap.xml"].includes(path));
+assert.ok(!pages["eventi/feed.xml"].includes(variante.titolo));
+assert.match(pages["eventi/"+id(altraSede)+".html"],/Serata speciale/);
+const territori=build([variante,altraSede],[],[],"2026-12-05",MAX_CHUNK,decisioni);
+assert.deepEqual(JSON.parse(territori["cerignola-0000.json"]),[altraSede]);
+const ordinaria=u.elenco({[u.chiave(serata)]:u.record(serata,"ordinario")});
+assert.doesNotMatch(genera([variante],[],"2026-12-05",[],ordinaria)[path],/IN EVIDENZA/);
+const ripristinata=genera([variante],[],"2026-12-05");
+assert.match(ripristinata[path],/data-moderazione-evento.*IN EVIDENZA/);
+assert.ok(ripristinata["sitemap.xml"].includes(path));
+
+async function testLettura(){
+  const risposta=(text,ok=true)=>async()=>({ok,text:async()=>text});
+  assert.deepEqual(await u.leggiRegistro(risposta("null")),[]);
+  await assert.rejects(u.leggiRegistro(risposta("null",false)));
+  await assert.rejects(u.leggiRegistro(risposta("[]")));
+  await assert.rejects(u.leggiRegistro(risposta('{"chiave-errata":{}}')));
+  const registro={[u.chiave(serata)]:u.record(serata,"nascosto")};
+  assert.deepEqual(await u.leggiRegistro(risposta(JSON.stringify(registro))),decisioni);
+}
+testLettura().then(()=>console.log("Test moderazione eventi riusciti"))
+  .catch(error=>{console.error(error);process.exitCode=1;});
