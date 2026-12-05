@@ -1574,6 +1574,25 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-11-pink-christma
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2026-12-12-villaggio-di-babbo-natale@chesifacerignola
+DTSTAMP:20261205T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Villaggio di Babbo Natale – Barletta
+LOCATION:Via Alcide De Gasperi\, 76012 Canosa di Puglia BT\, Italia\, Via A
+ lcide De Gasperi\, 84\, 76012 Canosa di Puglia BT\, Italia\, 76012\, Barle
+ tta\, BT
+DESCRIPTION:Sab 12 Dic 2026 · Ore 18:00\nVillaggio di Babbo Natale. Serata
+  indimenticabile per grandi e piccini: tra stand ricchi di bontà\, labora
+ tori creativi\, spettacoli e suggestive LED\, avremo anche l'occasione di 
+ incontrare dal vivo Babbo Natale e i suoi e\nAccesso: Non specificato nell
+ a fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesif
+ acerignola.it/eventi/barletta-2026-12-12-villaggio-di-babbo-natale.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-12-villaggio-di-bab
+ bo-natale.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-12-13-domenica-13-dicembre-indie-italy-at-atrio22@chesifa
  cerignola
 DTSTAMP:20261205T000000Z
