@@ -36,6 +36,18 @@ class SviluppoScope(unittest.TestCase):
                           b"", raw("index.html")[:-1], raw("index.html") + raw("index.html")):
             with self.assertRaises(ValueError):
                 scope.validate_raw(candidate)
+    def test_moderation_seo_one_time_only(self):
+        candidate = scope.MODERATION_SEO_RAW
+        branch = scope.MODERATION_SEO_BRANCH
+        self.assertEqual(scope.validate_raw(candidate, branch), {
+            "event-moderation.js", "genera_feed_territoriali.js", "genera_pagine_eventi.js",
+            "sw.js", "tests/browser-smoke.cjs", "tests/event-moderation.cjs",
+        })
+        for altered, ref in ((candidate, scope.MODERATION_BRANCH),
+                             (candidate.replace(b"f05a0059", b"deadbeef", 1), branch),
+                             (candidate + raw("admin.html"), branch)):
+            with self.assertRaises(ValueError):
+                scope.validate_raw(altered, ref)
     def test_current_index_supported(self):
         html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
         scope.validate_index(html, html)

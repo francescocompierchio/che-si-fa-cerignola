@@ -34,6 +34,15 @@ MODERATION_RAW = (
     b":000000 100644 0000000000000000000000000000000000000000 be80b7e27702e985e6e3e9a15a0ead0d7c491a7e A\0tests/event-moderation.cjs\0"
     b":100644 100644 23281ce23c46b5a599c3f12ff899da3ead1456b6 11518b262903405b1e22a855d9349c1d70512ff3 M\0tests/event-stats-rules.cjs\0"
 )
+MODERATION_SEO_BRANCH = "sviluppo/evidenza-seo-cache-20261205"
+MODERATION_SEO_RAW = (
+    b":100644 100644 b10866c588e402f790ed8a261a7e4bd772e72729 a45b69bd31be14763207ba927110004a05ee9549 M\0event-moderation.js\0"
+    b":100644 100644 8f5858fb37098152a19023b7919a1066e9cf2144 b64c0a58feaa6de31c7e8cf847b3e83468be6c76 M\0genera_feed_territoriali.js\0"
+    b":100644 100644 c307a417b70e19863df501e6d331c73d8be1712b 478e22473456bc6a23186dec79fbf8c097853b6f M\0genera_pagine_eventi.js\0"
+    b":100644 100644 4e0675413edf7d087b6c87e2f6613c16a3119273 f05a0059fd1e73401415d7c3f84811d11c432ef2 M\0sw.js\0"
+    b":100644 100644 05c4b39daf3c97f63a763907f847e8b8342b4ab9 2d6b19f5e666fefba3f6a0c6c2317fc87632625e M\0tests/browser-smoke.cjs\0"
+    b":100644 100644 be80b7e27702e985e6e3e9a15a0ead0d7c491a7e 6a2804f3c423a6a41d2b7ab52c4e208e12fec844 M\0tests/event-moderation.cjs\0"
+)
 
 
 def validate_raw(raw, branch=""):
@@ -45,7 +54,10 @@ def validate_raw(raw, branch=""):
         b"0855ef85853d59b53ddfabec31cafdb916b81682 M\0"
         b".github/workflows/verifica-contatori-live.yml\0"
     )
-    moderation = branch == MODERATION_BRANCH and raw == MODERATION_RAW
+    moderation = (branch, raw) in (
+        (MODERATION_BRANCH, MODERATION_RAW),
+        (MODERATION_SEO_BRANCH, MODERATION_SEO_RAW),
+    )
     fields = raw.split(b"\0")
     if fields[-1] != b"":
         raise ValueError("Diff Git non terminato")
