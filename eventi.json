@@ -695,6 +695,7 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/pink-christmas-party-at-beauty-factory-manfredonia-11-dicembre-2026/"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -706,8 +707,7 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=17&eventid=199916",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=17&eventid=199916"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/339590_20261205_124439.jpg",
