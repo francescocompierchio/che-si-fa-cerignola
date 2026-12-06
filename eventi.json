@@ -250,6 +250,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335513.html"
   },
   {
+    "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/2d9bb451797254ba34131fc87a8fe3ea9342d5d6-1672x941.png?w=1200&h=630&fit=crop&q=80",
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Locali & Serate",
+    "titolo": "Radio Star Vinyl Set con dj PAZ | SottoScala Caffè",
+    "dataTesto": "Dom 06 Dic 2026 · Ore 10:30",
+    "dataInizio": "2026-12-06",
+    "dataFine": "2026-12-06",
+    "luogo": "Sottoscala Caffè",
+    "indirizzoMappa": "Sottoscala Caffè, Largo Diomede 9, 71043 Manfredonia (FG), FG",
+    "costo": "Ingresso\nlibero",
+    "descrizione": "Domenica 6 dicembre 2026, a partire dalle ore 10:30, il Sottoscala Caffè di Largo Diomede a Manfredonia ospita un nuovo appuntamento di Radio Star, il format musicale che porta la selezione su vinile negli spazi del loca",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/radio-star-vinyl-set-con-dj-paz-sottoscala-caffe-manfredonia-6-dicembre-2026/"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338130_20261126_115105.jpg",
     "tipoContenuto": "evento",
     "citta": "Trani",
@@ -394,6 +409,21 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Martedì 8 dicembre 2026 il ritorno nella Foggia di Federico II: visita guidata nel centro storico e (ri)scoperta della Cripta della Cattedrale presso centro storico e (Foggia).",
     "fonteUrl": "https://www.lucera.it/eventi/martedi-8-dicembre-2026-il-ritorno-nella-foggia-di-federico-ii-visita-guidata-nel-centro-storico-e-riscoperta-della-cripta-della-cattedrale/"
+  },
+  {
+    "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/5ed27344c3295dc28335dae86e9eba1337909ed4-1672x941.png?w=1200&h=630&fit=crop&q=80",
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Sagre & Food",
+    "titolo": "Pranzo dell’Immacolata con DJ set Maurizio Losciale | Calamarando",
+    "dataTesto": "Mar 08 Dic 2026 · Ore 13:00",
+    "dataInizio": "2026-12-08",
+    "dataFine": "2026-12-08",
+    "luogo": "Calamarando",
+    "indirizzoMappa": "Calamarando, Lungomare Nazario Sauro 19, 71043 Manfredonia (FG), FG",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Martedì 8 dicembre 2026, Calamarando a Manfredonia propone un modo diverso di trascorrere la festa dell’Immacolata, unendo il piacere della tavola alla musica e al divertimento. Dalle 13:00 alle 17:00, il locale sul Lung",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/pranzo-dellimmacolata-con-dj-set-maurizio-losciale-calamarando-manfredonia-8-dicembre-2026/"
   },
   {
     "locandinaUrl": "https://xrwqhepxpcfjzzimfiyg.supabase.co/storage/v1/object/public/sponsor-images/generated/0bb95e31-22f1-4cdb-9bdb-8a725bd71962/generated-20261201-a97b08c9.webp",

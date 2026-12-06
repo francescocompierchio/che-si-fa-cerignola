@@ -922,6 +922,25 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-06-manfredonia-c
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:manfredonia-2026-12-06-radio-star-vinyl-set-con-dj-paz-sottoscala-caffe
+ @chesifacerignola
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:Radio Star Vinyl Set con dj PAZ | SottoScala Caffè – Manfredonia
+LOCATION:Sottoscala Caffè\, Largo Diomede 9\, 71043 Manfredonia (FG)\, FG
+DESCRIPTION:Dom 06 Dic 2026 · Ore 10:30\nDomenica 6 dicembre 2026\, a part
+ ire dalle ore 10:30\, il Sottoscala Caffè di Largo Diomede a Manfredonia 
+ ospita un nuovo appuntamento di Radio Star\, il format musicale che porta 
+ la selezione su vinile negli spazi del loca\nAccesso: Ingresso\nlibero\nVe
+ rifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.
+ it/eventi/manfredonia-2026-12-06-radio-star-vinyl-set-con-dj-paz-sottoscal
+ a-caffe.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-06-radio-star-vi
+ nyl-set-con-dj-paz-sottoscala-caffe.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:trani-2026-12-06-trani-note-di-luna-natale-ad-arte-2026@chesifacerignol
  a
 DTSTAMP:20261206T000000Z
@@ -1077,6 +1096,27 @@ DESCRIPTION:Mar 08 Dic 2026\nMartedì 8 dicembre 2026 il ritorno nella Fogg
  26-il-ritorno-nella-foggia-di-federico-ii-visita-guidata-nel-ce.html
 URL:https://chesifacerignola.it/eventi/foggia-2026-12-08-martedi-8-dicembre
  -2026-il-ritorno-nella-foggia-di-federico-ii-visita-guidata-nel-ce.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:manfredonia-2026-12-08-pranzo-dell-immacolata-con-dj-set-maurizio-losci
+ ale-calamarando@chesifacerignola
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Pranzo dell’Immacolata con DJ set Maurizio Losciale | Calamarando
+  – Manfredonia
+LOCATION:Calamarando\, Lungomare Nazario Sauro 19\, 71043 Manfredonia (FG)\
+ , FG
+DESCRIPTION:Mar 08 Dic 2026 · Ore 13:00\nMartedì 8 dicembre 2026\, Calama
+ rando a Manfredonia propone un modo diverso di trascorrere la festa dell
+ ’Immacolata\, unendo il piacere della tavola alla musica e al divertimen
+ to. Dalle 13:00 alle 17:00\, il locale sul Lung\nAccesso: Non specificato 
+ nella fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://ch
+ esifacerignola.it/eventi/manfredonia-2026-12-08-pranzo-dell-immacolata-con
+ -dj-set-maurizio-losciale-calamarando.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-08-pranzo-dell-i
+ mmacolata-con-dj-set-maurizio-losciale-calamarando.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
