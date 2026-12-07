@@ -3203,6 +3203,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       return [...unici.values()];
     }
     function selezionaData(inizio,fine=""){
+      if(inizio)preparaDataFutura();
       dataSelezionata=inizio;fineDataSelezionata=fine;
       renderEventi();
     }
@@ -3228,7 +3229,8 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         }
       }
       for(let offset=0;offset<7;offset++){
-        const data=spostaGiorniISO(oggi,offset),date=new Date(data+"T12:00:00"),day=date.toLocaleDateString("it-IT",{weekday:"short"}).replace(".",""),count=contaEventiGiorno(data,eventi);
+        const data=spostaGiorniISO(oggi,offset),date=new Date(data+"T12:00:00"),count=contaEventiGiorno(data,eventi);
+        const day=offset===0?"Oggi":offset===1?"Domani":date.toLocaleDateString("it-IT",{weekday:"short"}).replace(".","");
         const btn=document.createElement("button");btn.type="button";btn.className="agenda-date-btn"+(count===0?" empty":"")+(dataSelezionata===data?" active":"");btn.setAttribute("aria-pressed",String(dataSelezionata===data));btn.setAttribute("aria-label",day+" "+date.getDate()+" "+(count===1?"1 evento":count+" eventi")+" · "+date.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"}));
         const wd=document.createElement("span");wd.className="agenda-date-weekday";wd.textContent=day;
         const num=document.createElement("span");num.className="agenda-date-number";num.textContent=String(date.getDate());
@@ -3248,7 +3250,6 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     document.getElementById("agenda-future-date").addEventListener("change",ev=>{
       const value=ev.target.value;
       if(value&&value<oggi){ev.target.value="";return;}
-      if(value)preparaDataFutura();
       selezionaData(value);
     });
     document.getElementById("agenda-new-year").addEventListener("click",()=>{
@@ -3256,7 +3257,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       if(dataSelezionata===inizio&&fineDataSelezionata===fine){selezionaData("");return;}
       modalitaRapida="ALL";filtroSmart="ALL";queryRicerca="";searchInput.value="";
       if(filtroAttivo.startsWith("CAT:")){filtroAttivo="ALL";document.querySelectorAll(".filter-btn").forEach((b,i)=>b.classList.toggle("active",i===0));}
-      preparaDataFutura();selezionaData(inizio,fine);
+      selezionaData(inizio,fine);
     });
     function entroSetteGiorni(ev){
       return CsfEventTools.overlaps(ev,oggi,spostaGiorniISO(oggi,6));
@@ -4096,25 +4097,20 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       const schedeAperte = new Set([...container.querySelectorAll("details[open][data-event-key]")].map(el=>el.dataset.eventKey));
       container.innerHTML = "";
       const intento=CsfExtras.interpretaRicerca?.(queryRicerca)||{modo:"",parole:normalizzaRicerca(queryRicerca).split(/\s+/).filter(Boolean)};
-      let filtrati = tuttiEventiAttivi.filter(ev => {
-        const isToday = ev.tipoContenuto !== "esperienza" && oggi >= ev.dataInizio && oggi <= ev.dataFine;
+      const candidatiAgenda = tuttiEventiAttivi.filter(ev => {
         const cittaEv = (ev.citta || "").toLowerCase().trim();
         const fascia = getFasciaCerchioCerignola(cittaEv);
 
         if (modalitaRapida === "FAVORITES" && !preferiti.has(chiaveEvento(ev))) return false;
-        if (modalitaRapida === "WEEKEND" && (ev.tipoContenuto === "esperienza" || !eWeekend(ev))) return false;
         const categoriaSmart=(ev.categoria||"").toLowerCase(),targetSmart=(ev.adattoA||"").toLowerCase(),tipoSmart=(ev.tipoEsperienza||"").toLowerCase(),testoSmart=(ev.titolo+" "+ev.descrizione).toLowerCase();
         if(filtroSmart==="FREE"&&!/gratis|gratuit|ingresso libero|free/i.test(ev.costo||""))return false;
         if(filtroSmart==="FAMILY"&&!(/famigl|bambin|ragazz|famiglie|children/i.test(categoriaSmart+" "+targetSmart+" "+testoSmart)))return false;
         if(filtroSmart==="NATURE"&&!eventoNatura(ev))return false;
-        if(filtroSmart==="NEXT7"&&!entroSetteGiorni(ev))return false;
-        if(filtroSmart==="TONIGHT"&&!CsfEventTools.tonight(ev,oggi))return false;
         const contestoOccasione=normalizzaRicerca([ev.categoria,ev.adattoA,ev.tipoEsperienza,ev.titolo,ev.descrizione,ev.luogo].join(" "));
         if(filtroSmart==="COUPLE"&&!(/copp|romant|degustaz|cantin|agritur|panoram|passeggiat|ristor|teatro|cen|aperitiv|natura|borgo|benessere/.test(contestoOccasione)))return false;
         if(filtroSmart==="FRIENDS"&&!(/amic|grupp|bowling|dj|live|karaoke|quiz|concert|sport|sagra|festival|aperitiv|serat|locale|birr|street food/.test(contestoOccasione)))return false;
         if(filtroSmart==="NIGHT"&&!(CsfEventTools.vitaNotturna?.(ev)??/locali|serat/.test(categoriaSmart)))return false;
         if(filtroSmart==="CULTURE"&&!(/teatro|spettacol|mostra|museo|storia|arte|archeolog|cultura|letter|libro|cinema|monument|castello|torre/.test(contestoOccasione)))return false;
-        if (filtroAttivo === "OGGI" && !isToday) return false;
         if (filtroAttivo === "ENTRO_25_KM" && fascia > 1) return false;
         if (filtroAttivo === "RAGGIO_50_KM" && fascia > 2) return false;
         if (filtroAttivo.startsWith("CITY:")) {
@@ -4137,6 +4133,16 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         return true;
       });
 
+      // I conteggi dell’agenda anticipano il cambio di giorno, che azzera i filtri temporali.
+      const filtraPerPeriodo = {
+        WEEKEND: eWeekend,
+        NEXT7: entroSetteGiorni,
+        TONIGHT: ev=>CsfEventTools.tonight(ev,oggi),
+        OGGI: ev=>ev.tipoContenuto!=="esperienza"&&oggi>=ev.dataInizio&&oggi<=ev.dataFine
+      };
+      const periodi = [modalitaRapida, filtroSmart, filtroAttivo].map(modo=>filtraPerPeriodo[modo]).filter(Boolean);
+      let filtrati = periodi.length ? candidatiAgenda.filter(ev=>periodi.every(include=>include(ev))) : candidatiAgenda;
+
       // Un titolo esatto non deve essere confuso con parole isolate in altre schede.
       // Le domande in linguaggio naturale e i filtri espliciti mantengono il comportamento precedente.
       if(queryRicerca.trim()&&!intento.modo&&!intento.tipo){
@@ -4145,7 +4151,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         const esatti=q?filtrati.filter(ev=>normalizzaTitolo(ev.titolo)===q&&(!dataSelezionata||CsfEventTools.overlaps(ev,dataSelezionata,fineDataSelezionata||dataSelezionata))):[];
         if(esatti.length)filtrati=esatti;
       }
-      renderAgendaRapida(filtrati);
+      renderAgendaRapida(periodi.length ? candidatiAgenda : filtrati);
       if (dataSelezionata) {
         const [nyStart,nyEnd]=dateCapodanno();
         filtrati = dataSelezionata===nyStart&&fineDataSelezionata===nyEnd?eventiCapodanno(filtrati,nyStart,nyEnd):filtrati.filter(ev => CsfEventTools.overlaps(ev,dataSelezionata,fineDataSelezionata||dataSelezionata));
