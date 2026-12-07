@@ -2,6 +2,10 @@ name: Sincronizza registro statistiche eventi
 on:
   schedule:
     - cron: '17,47 * * * *'
+  workflow_run:
+    workflows: ['Operazioni editoriali da GitHub']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       activate_rules:
@@ -18,7 +22,14 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sync:
-    if: github.ref == 'refs/heads/main'
+    # Non eseguire il registro privilegiato dopo PR o run di fork.
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_branch == 'main' &&
+        github.event.workflow_run.head_repository.id == github.event.repository.id))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
