@@ -14,6 +14,20 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/339171.html"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Musica & Concerti",
+    "titolo": "Organizzare Solidarietà – Resistere al Genocidio",
+    "dataTesto": "Dal 14 Nov al 12 Dic 2026",
+    "dataInizio": "2026-11-14",
+    "dataFine": "2026-12-12",
+    "luogo": "Parco Naturale Regionale Litorale di Ugento Gallipoli",
+    "indirizzoMappa": "Parco Naturale Regionale Litorale di Ugento Gallipoli, Foggia",
+    "costo": "Ingresso libero",
+    "descrizione": "Gli spettacoli e i concerti da non perdere.",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/339817.html"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/336684_20261114_185323.jpg",
     "tipoContenuto": "evento",
     "citta": "Foggia",
@@ -295,7 +309,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338131.html"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Locali & Serate",
@@ -307,21 +320,38 @@
     "indirizzoMappa": "GOLD FASHION, Cerignola",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=7&eventid=199760"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=7&eventid=199760",
+    "raccoltaAutomatica": true
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/339818_20261207_172937.jpg",
     "tipoContenuto": "evento",
     "citta": "Foggia",
-    "categoria": "Musica & Concerti",
-    "titolo": "Macy Gray live al Teatro Giordano: l'icona mondiale del soul e dell’R&B in concerto a",
-    "dataTesto": "Mer 09 Dic 2026 · Ore 21:00",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "Foggia | Macy Gray – Giordano in Jazz – Autumn Winter Edition 2026",
+    "dataTesto": "Mer 09 Dic 2026",
     "dataInizio": "2026-12-09",
     "dataFine": "2026-12-09",
-    "luogo": "Teatro Giordano",
-    "indirizzoMappa": "Teatro Giordano, Piazza Cesare Battisti, Foggia (FG), Puglia",
-    "costo": "i biglietti sono già disponibili su Vivaticket.",
-    "descrizione": "Macy Gray live al Teatro Giordano: l'icona mondiale del soul e dell’R&B in concerto a Foggia (FG), Puglia: concerto in programma mercoledì 9 dicembre 2026. Una voce inconfondibile, un’icona mondiale del soul e dell’R&B d",
-    "fonteUrl": "https://experience-app.com/evento/2399"
+    "luogo": "Teatro Umberto Giordano",
+    "indirizzoMappa": "Teatro Umberto Giordano, Piazza Cesare Battisti, Foggia",
+    "costo": "A pagamento",
+    "descrizione": "Mercoledì 9 dicembre 2026, alle ore 21, il Teatro Umberto Giordano di Foggia ospita Macy Gray, protagonista della rassegna Giordano in Jazz – Autumn Winter Edition 2026, organizzata dall’Assessorato alla Cultura del Comu",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/339818.html"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/339807_20261207_172329.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Attività diurne",
+    "titolo": "Foggia | Mafie di Capitanata: presentazione del terzo Rapporto dell’Osservatorio",
+    "dataTesto": "Mer 09 Dic 2026 · Ore 17:00",
+    "dataInizio": "2026-12-09",
+    "dataFine": "2026-12-09",
+    "luogo": "Palazzo Dogana",
+    "indirizzoMappa": "Palazzo Dogana, Piazza XX Settembre, 22, Foggia",
+    "costo": "Ingresso libero",
+    "descrizione": "Mercoledì 9 dicembre 2026, alle 17.00, nella Sala della Ruota di Palazzo Dogana a Foggia, sarà presentato il terzo Rapporto dell’Osservatorio Mafie di Foggia e provincia. L’incontro approfondirà il rapporto tra intimidaz",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/339807.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/339190_20261203_100959.jpg",

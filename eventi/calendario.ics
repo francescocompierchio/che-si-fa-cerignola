@@ -606,6 +606,22 @@ URL:https://chesifacerignola.it/eventi/foggia-2026-06-27-un-posto-a-tavola-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:foggia-2026-11-14-organizzare-solidarieta-resistere-al-genocidio@chesif
+ acerignola
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261114
+DTEND;VALUE=DATE:20261213
+SUMMARY:Organizzare Solidarietà – Resistere al Genocidio – Foggia
+LOCATION:Parco Naturale Regionale Litorale di Ugento Gallipoli\, Foggia
+DESCRIPTION:Dal 14 Nov al 12 Dic 2026\nGli spettacoli e i concerti da non p
+ erdere.\nAccesso: Ingresso libero\nVerifica variazioni\, orari e fonte nel
+ la scheda.\nhttps://chesifacerignola.it/eventi/foggia-2026-11-14-organizza
+ re-solidarieta-resistere-al-genocidio.html
+URL:https://chesifacerignola.it/eventi/foggia-2026-11-14-organizzare-solida
+ rieta-resistere-al-genocidio.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:foggia-2026-11-25-foggia-mario-schifano-e-gli-altri@chesifacerignola
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20261125
@@ -930,24 +946,43 @@ URL:https://chesifacerignola.it/eventi/trani-2026-12-08-trani-the-bumps-nat
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:foggia-2026-12-09-macy-gray-live-al-teatro-giordano-l-icona-mondiale-de
- l-soul-e-dell-r-b-in-concerto-a@chesifacerignola
+UID:foggia-2026-12-09-foggia-macy-gray-giordano-in-jazz-autumn-winter-editi
+ on-2026@chesifacerignola
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
-SUMMARY:Macy Gray live al Teatro Giordano: l'icona mondiale del soul e dell
- ’R&B in concerto a – Foggia
-LOCATION:Teatro Giordano\, Piazza Cesare Battisti\, Foggia (FG)\, Puglia
-DESCRIPTION:Mer 09 Dic 2026 · Ore 21:00\nMacy Gray live al Teatro Giordano
- : l'icona mondiale del soul e dell’R&B in concerto a Foggia (FG)\, Pugli
- a: concerto in programma mercoledì 9 dicembre 2026. Una voce inconfondibi
- le\, un’icona mondiale del soul e dell’R&B d\nAccesso: i biglietti son
- o già disponibili su Vivaticket.\nVerifica variazioni\, orari e fonte nel
- la scheda.\nhttps://chesifacerignola.it/eventi/foggia-2026-12-09-macy-gray
- -live-al-teatro-giordano-l-icona-mondiale-del-soul-e-dell-r-b-in-concerto-
- a.html
-URL:https://chesifacerignola.it/eventi/foggia-2026-12-09-macy-gray-live-al-
- teatro-giordano-l-icona-mondiale-del-soul-e-dell-r-b-in-concerto-a.html
+SUMMARY:Foggia | Macy Gray – Giordano in Jazz – Autumn Winter Edition 2
+ 026 – Foggia
+LOCATION:Teatro Umberto Giordano\, Piazza Cesare Battisti\, Foggia
+DESCRIPTION:Mer 09 Dic 2026\nMercoledì 9 dicembre 2026\, alle ore 21\, il 
+ Teatro Umberto Giordano di Foggia ospita Macy Gray\, protagonista della ra
+ ssegna Giordano in Jazz – Autumn Winter Edition 2026\, organizzata dall
+ ’Assessorato alla Cultura del Comu\nAccesso: A pagamento\nVerifica varia
+ zioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/fo
+ ggia-2026-12-09-foggia-macy-gray-giordano-in-jazz-autumn-winter-edition-20
+ 26.html
+URL:https://chesifacerignola.it/eventi/foggia-2026-12-09-foggia-macy-gray-g
+ iordano-in-jazz-autumn-winter-edition-2026.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:foggia-2026-12-09-foggia-mafie-di-capitanata-presentazione-del-terzo-ra
+ pporto-dell-osservatorio@chesifacerignola
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:Foggia | Mafie di Capitanata: presentazione del terzo Rapporto dell
+ ’Osservatorio – Foggia
+LOCATION:Palazzo Dogana\, Piazza XX Settembre\, 22\, Foggia
+DESCRIPTION:Mer 09 Dic 2026 · Ore 17:00\nMercoledì 9 dicembre 2026\, alle
+  17.00\, nella Sala della Ruota di Palazzo Dogana a Foggia\, sarà present
+ ato il terzo Rapporto dell’Osservatorio Mafie di Foggia e provincia. L
+ ’incontro approfondirà il rapporto tra intimidaz\nAccesso: Ingresso lib
+ ero\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacer
+ ignola.it/eventi/foggia-2026-12-09-foggia-mafie-di-capitanata-presentazion
+ e-del-terzo-rapporto-dell-osservatorio.html
+URL:https://chesifacerignola.it/eventi/foggia-2026-12-09-foggia-mafie-di-ca
+ pitanata-presentazione-del-terzo-rapporto-dell-osservatorio.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
