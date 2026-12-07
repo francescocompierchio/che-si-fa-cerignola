@@ -10,9 +10,10 @@ on:
       - 'tests/operazioni-eventi*'
       - 'eventi-admin/richieste/*.json'
       - 'locandine/admin/*.jpg'
-  pull_request_target:
-    types: [closed]
+  push:
     branches: [main]
+    paths:
+      - 'eventi-admin/richieste/*.json'
 permissions: {}
 jobs:
   test:
@@ -43,11 +44,9 @@ jobs:
       - run: ./node_modules/.bin/firebase emulators:exec --only database --project demo-csf-event-stats --config event-stats-emulator.json 'node tests/operazioni-eventi-rules.cjs'
   pubblica:
     if: >-
-      github.event_name == 'pull_request_target' && github.event.repository.id == 1465271665 &&
-      github.event.pull_request.merged && github.event.pull_request.base.repo.id == 1465271665 &&
-      github.event.pull_request.head.repo.id == 1465271665 && github.event.sender.id == 359093856 &&
-      github.event.pull_request.user.id == 359093856 && github.event.pull_request.merged_by.id == 359093856 &&
-      github.run_attempt == 1 && startsWith(github.head_ref, 'operazioni-eventi/') &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      github.event.repository.id == 1465271665 && github.event.sender.id == 359093856 &&
+      !github.event.deleted && !github.event.forced && github.run_attempt == 1 &&
       vars.CSF_EVENT_WORKER_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 3

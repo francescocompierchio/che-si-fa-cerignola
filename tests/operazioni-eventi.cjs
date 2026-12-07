@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
 const test=require('node:test');
-const {request,authorize,manifest,contentVersion,jpeg,apply,run,firebase}=require('../scripts/operazioni-eventi.cjs');
+const {request,authorize,mergedRequest,manifest,contentVersion,jpeg,apply,run,firebase}=require('../scripts/operazioni-eventi.cjs');
 const moderation=require('../event-moderation.js');
 
 const id='94866500-8dcd-4ce0-83c4-7cb9e9420ed9';
@@ -19,12 +19,14 @@ const insert={id,version:1,action:'inserisci',event};
 const identity=moderation.identita(event);
 const manifestPath=`eventi-admin/richieste/${id}.json`;
 const posterPath=`locandine/admin/${id}.jpg`;
-const env={GITHUB_EVENT_NAME:'pull_request_target',GITHUB_RUN_ATTEMPT:'1',GITHUB_REPOSITORY:repo,
+const env={GITHUB_EVENT_NAME:'push',GITHUB_RUN_ATTEMPT:'1',GITHUB_REPOSITORY:repo,
+  GITHUB_REF:'refs/heads/main',GITHUB_SHA:commit,
   GITHUB_TOKEN:'simulato',CSF_FIREBASE_API_KEY:'configurazione',CSF_EVENT_WORKER_EMAIL:'test@example.invalid',
   CSF_EVENT_WORKER_PASSWORD:'simulato',CSF_EVENT_WORKER_UID:'worker'};
 const pr={number:31,merged:true,base:{ref:'main',repo:{id:repoId}},
   head:{ref:`operazioni-eventi/${id}`,repo:{id:repoId}},user:{id:owner},merged_by:{id:owner},merge_commit_sha:commit};
-const payload={action:'closed',repository:{id:repoId},sender:{id:owner},pull_request:pr};
+const payload={repository:{id:repoId},sender:{id:owner},ref:'refs/heads/main',
+  after:commit,deleted:false,forced:false,commits:[{id:commit}]};
 const store=(...values)=>Object.fromEntries(values.map(([key,value])=>[key,{...value}]));
 function memoryDb(initial={}){
   const state={eventiManuali:{},moderazioneEventi:{},...structuredClone(initial)};
@@ -56,12 +58,16 @@ test('accetta esclusivamente il JSON previsto e date, campi e link sicuri',()=>{
   assert.throws(()=>request({...insert,event:{...event,dataFine:'2020-06-05',dataInizio:'2020-06-05'}},id));
 });
 test('verifica identità GitHub, merge, origine e singolo tentativo',()=>{
-  assert.deepEqual(authorize(payload,env),{id,pr:31,commit});
+  assert.equal(authorize(payload,env),commit);
+  assert.deepEqual(mergedRequest(pr,commit),{id,pr:31,commit});
   for(const change of [{merged:false},{user:{id:1}},{merged_by:{id:1}},{head:{...pr.head,repo:{id:2}}},
     {head:{...pr.head,ref:`sviluppo/${id}`}},{base:{...pr.base,ref:'preview'}},{merge_commit_sha:'main'}]){
-    assert.throws(()=>authorize({...payload,pull_request:{...pr,...change}},env));
+    assert.throws(()=>mergedRequest({...pr,...change},commit));
   }
   assert.throws(()=>authorize({...payload,sender:{id:2}},env));
+  assert.throws(()=>authorize({...payload,forced:true},env));
+  assert.throws(()=>authorize({...payload,commits:[{id:commit},{id:'b'.repeat(40)}]},env));
+  assert.throws(()=>authorize({...payload,after:'b'.repeat(40)},env));
   assert.throws(()=>authorize(payload,{...env,GITHUB_RUN_ATTEMPT:'2'}));
   assert.throws(()=>authorize(payload,{...env,GITHUB_EVENT_NAME:'pull_request'}));
 });
@@ -140,7 +146,7 @@ test('trasporto RTDB con ETag, una scrittura e conferma della rilettura',async()
   assert.equal(await db.write('eventiManuali','id',prior,event),'scrittura-confermata');
   await assert.rejects(db.write('eventiManuali','id',prior,{...event,descrizione:'stale'}),/412/);
 });
-test('catena completa con GitHub e Firebase simulati, JPEG, verifica pubblica e nessun segreto nei log',async()=>{
+test('catena completa con push, PR unita, Firebase simulato, JPEG, verifica pubblica e nessun segreto nei log',async()=>{
   const bytes=syntheticJpeg();
   const poster=createHash('sha256').update(bytes).digest('hex');
   let value=null,tag='null_etag',anonymous=false,logins=0;
@@ -149,6 +155,8 @@ test('catena completa con GitHub e Firebase simulati, JPEG, verifica pubblica e 
     const json=data=>new Response(JSON.stringify(data));
     if(url.hostname==='api.github.com'){
       assert.equal(init.headers.authorization,'Bearer simulato');
+      if(url.pathname.includes('/commits/')&&url.pathname.endsWith('/pulls'))return json([pr]);
+      if(url.pathname.endsWith('/pulls/31'))return json(pr);
       if(url.pathname.endsWith('/files'))return json([manifestPath,posterPath].map(filename=>({filename,status:'added'})));
       if(url.pathname.includes('/git/trees/'))return json({truncated:false,tree:[manifestPath,posterPath].map(path=>({path,type:'blob',mode:'100644',size:120}))});
       assert.equal(url.searchParams.get('ref'),commit);
@@ -176,5 +184,8 @@ test('catena completa con GitHub e Firebase simulati, JPEG, verifica pubblica e 
   assert.equal(anonymous,true);
   assert.doesNotMatch(JSON.stringify(result),/token-di-prova|simulato|@example/);
   await assert.rejects(run(fetcher,env,{...payload,sender:{id:22}}),/origine-non-autorizzata/);
+  assert.equal(logins,1);
+  const noMerge=async(input,init)=>new URL(input).pathname.endsWith('/pulls')?new Response('[]'):fetcher(input,init);
+  await assert.rejects(run(noMerge,env,payload),/merge-pr-non-univoco/);
   assert.equal(logins,1);
 });
