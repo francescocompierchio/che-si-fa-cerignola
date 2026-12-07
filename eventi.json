@@ -265,6 +265,7 @@
     "fonteUrl": "https://buzzeventmap.com/event/0bb95e31-22f1-4cdb-9bdb-8a725bd71962"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Locali & Serate",
@@ -276,8 +277,7 @@
     "indirizzoMappa": "SPRITZZERIA, Manfredonia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=199699",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=199699"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338131_20261126_115616.jpg",
@@ -295,6 +295,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338131.html"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Locali & Serate",
@@ -306,8 +307,7 @@
     "indirizzoMappa": "GOLD FASHION, Cerignola",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=7&eventid=199760",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=7&eventid=199760"
   },
   {
     "tipoContenuto": "evento",
@@ -822,7 +822,7 @@
     "dataFine": "2026-12-19",
     "luogo": "Via Michele Zezza",
     "indirizzoMappa": "Via Michele Zezza, 71030, Zapponeta, FG",
-    "costo": "Ingresso gratuito",
+    "costo": "Non specificato nella fonte",
     "descrizione": "Ogni dicembre il centro di Zapponeta, piccolo comune costiero della provincia di Foggia, si trasforma nell'antica Betlemme. Il Presepe Viven...",
     "fonteUrl": "https://buzzeventmap.com/event/b83b88e4-1b34-4f33-8d63-90dd3633d1dd"
   },
