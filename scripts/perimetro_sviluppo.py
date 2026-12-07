@@ -58,10 +58,11 @@ def validate_raw(raw, branch=""):
         (MODERATION_BRANCH, MODERATION_RAW),
         (MODERATION_SEO_BRANCH, MODERATION_SEO_RAW),
     )
-    # PR #201: rilascio del canale operativo, legato al diff integrale revisionato.
-    event_operations = (branch == "sviluppo/operazioni-eventi-github-20261207" and
-                        hashlib.sha256(raw).hexdigest() ==
-                        "84edf26064f0ecb11207125467ab4622c8b8fc94822e01eac97b054dc3da1ab9")
+    # PR #201 e #206: eccezioni separate e limitate ai due diff integrali revisionati.
+    event_operations = (branch, hashlib.sha256(raw).hexdigest()) in {
+        ("sviluppo/operazioni-eventi-github-20261207", "84edf26064f0ecb11207125467ab4622c8b8fc94822e01eac97b054dc3da1ab9"),
+        ("sviluppo/editoriale-trigger-main-20261207", "ab99fa9c1b0d1ce5c32fffc238a9d794db2b86c4ff45e3251a0f7ad69a532c03"),
+    }
     fields = raw.split(b"\0")
     if fields[-1] != b"":
         raise ValueError("Diff Git non terminato")
