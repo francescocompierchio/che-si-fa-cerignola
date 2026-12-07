@@ -20,7 +20,7 @@ function creaModerazioneEventi(){
     }catch{return "";}
   }
   function record(ev,stato){
-    if(!["nascosto","ordinario"].includes(stato)||!chiave(ev))return null;
+    if(!["nascosto","ordinario","evidenza"].includes(stato)||!chiave(ev))return null;
     return {...identita(ev),stato};
   }
   function elenco(val){
@@ -62,7 +62,7 @@ function creaModerazioneEventi(){
   function applica(events,records){
     return events.flatMap(ev=>{
       const s=stato(ev,records);
-      return s==="nascosto"?[]:[s==="ordinario"?{...ev,inEvidenza:false}:ev];
+      return s==="nascosto"?[]:[s?{...ev,inEvidenza:s==="evidenza"}:ev];
     });
   }
   function elencoAdmin(manuali,editoriali,automatici,records,oggi){
