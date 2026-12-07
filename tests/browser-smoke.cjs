@@ -35,6 +35,49 @@ async function verificaModerazionePagina(browser) {
   } finally { await page.close(); }
 }
 
+async function verificaAnteprimeLocandine(browser) {
+  const base = "http://127.0.0.1:8765/";
+  const remote = "https://poster.example.test/locandina.jpg";
+  const broken = "https://poster.example.test/assente.jpg";
+  const page = await browser.newPage({viewport:{width:393,height:852},serviceWorkers:"block",timezoneId:"Europe/Rome"});
+  const fixture = (n, locandinaUrl = "") => ({titolo:`Evento anteprima ${String(n).padStart(2,"0")}`,
+    citta:"Cerignola",categoria:"Locali & Serate",luogo:`Locale ${n}`,dataInizio:"2032-01-03",dataFine:"2032-01-03",
+    dataTesto:"Ore 21:00",descrizione:"Contenuto di prova isolato",locandinaUrl});
+  const items = [fixture(1,remote),fixture(2,broken),...Array.from({length:28},(_,i)=>fixture(i+3)),
+    fixture(31,remote.replace("locandina", "lontana"))];
+  const requests = [];
+  try {
+    await page.route("**/*", route=>route.request().url().startsWith(base) ? route.continue() : route.abort());
+    await page.route(/\/eventi\.json(?:\?.*)?$/, route=>route.fulfill({json:items}));
+    await page.route("https://poster.example.test/**", route=>{
+      const url = route.request().url();
+      requests.push({url,referer:route.request().headers().referer});
+      return url===broken ? route.fulfill({status:404}) : route.fulfill({path:"locandine/baraonda-immacolata-2026-12-08.jpg",contentType:"image/jpeg"});
+    });
+    await page.clock.setFixedTime(new Date("2032-01-02T18:00:00+01:00"));
+    await page.goto(base);
+    const card = n => page.locator("#events-container details").filter({has:page.getByRole("heading",{name:`Evento anteprima ${String(n).padStart(2,"0")}`,exact:true})});
+    const poster = card(1).locator("summary img.event-poster");
+    await poster.scrollIntoViewIfNeeded();
+    await card(1).locator("summary img[src]").evaluate(img=>img.decode());
+    assert.equal(await card(1).evaluate(d=>d.open),false,"Anteprima visibile su una scheda ordinaria chiusa");
+    assert.equal(await card(1).locator("img.event-poster").count(),1);
+    assert.ok(await poster.evaluate(img=>img.naturalWidth>0&&img.loading==="lazy"));
+    assert.equal(await card(31).locator("img").getAttribute("src"),null,"Locandina lontana senza richieste prima dello scroll");
+    await card(2).locator("summary").scrollIntoViewIfNeeded();
+    await card(2).locator(".csf-poster-stage").waitFor({state:"hidden"});
+    assert.equal(await card(3).locator(".csf-poster-stage").count(),0,"Nessun riquadro senza locandina");
+    await page.setViewportSize({width:1280,height:900});
+    const last=card(31).locator("summary img");
+    await last.scrollIntoViewIfNeeded();
+    await card(31).locator("summary img[src]").evaluate(img=>img.decode());
+    assert.equal(await card(31).evaluate(d=>d.open),false);
+    assert.ok(requests.some(entry=>entry.url===remote));
+    assert.ok(requests.every(entry=>!entry.referer),"Nessun referrer alle fonti esterne");
+    console.log("OK locandine chiuse: eventi ordinari, mobile, desktop, caricamento allo scroll e recupero immagine non disponibile.");
+  } finally { await page.close(); }
+}
+
 async function verificaStaseraCerignola(browser, errors) {
   const base = "http://127.0.0.1:8765/";
   const giorno = "2032-01-02";
@@ -151,7 +194,7 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.equal(await page.locator(".csf-hero-kicker").count(),1);
     assert.equal(await page.locator(".smart-filter-btn .csf-category-icon").count(),9);
     const previews=page.locator("#events-container .csf-poster-stage");
-    assert.ok(await previews.count()>0 && await previews.count()<=4,"Vetrina limitata");
+    assert.ok(await previews.count()>=5,"Anche le locandine oltre le prime quattro hanno un’anteprima");
     const firstPreview=previews.first();
     await firstPreview.scrollIntoViewIfNeeded();
     await firstPreview.locator("img").evaluate(img=>img.decode());
@@ -661,6 +704,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await social.close();
     await verificaStaseraCerignola(browser, errors);
     await verificaModerazionePagina(browser);
+    await verificaAnteprimeLocandine(browser);
     assert.deepEqual(errors,[]);
     console.log("OK: avvio, ricerca, scheda, preferiti persistenti, weekend, modulo, consenso.");
   } finally { await browser.close(); }
