@@ -876,6 +876,7 @@
     #modal-segnala [aria-invalid="true"]{outline:2px solid #b85a40;outline-offset:1px}
     #modal-segnala .report-field-error{display:block;color:var(--text);font-size:.77rem;line-height:1.4;margin-top:4px}
     #seg-rapida .quick-status{font-size:.82rem;color:var(--muted);overflow-wrap:anywhere;line-height:1.4;margin:8px 0}
+    #seg-rapida .report-success{font-size:.95rem;font-weight:700;color:var(--today);background:var(--today-bg);border-color:var(--today);padding:12px;border-radius:10px}
     #seg-rapida .quick-note{font-size:.75rem;color:var(--muted);line-height:1.45;margin:10px 0}
     #seg-rapida .quick-share-help{font-size:.78rem;color:var(--muted);line-height:1.4;margin:8px 0 0}
     #modal-segnala .seg-choice-note{margin:6px 0 14px;font-size:.78rem;color:var(--muted);line-height:1.4}
@@ -1762,7 +1763,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         <details class="m-field"><summary>Aggiungi una nota (facoltativa)</summary><textarea id="quick-nota" maxlength="500" rows="2" aria-label="Nota facoltativa" placeholder="Es. È a Cerignola"></textarea></details>
         <p class="quick-note">Invia solo annunci pubblici senza dati privati. Le immagini fino a 32 MB vengono ridimensionate e compresse automaticamente sul telefono. Il link è sufficiente solo se riusciamo a recuperare la locandina. Controlla che l’immagine non contenga informazioni private.</p>
         <button type="submit" class="btn btn-map seg-full" id="quick-invia">Verifica e invia</button>
-        <p id="quick-esito" class="quick-status" role="status" aria-live="polite"></p>
+        <p id="quick-esito" class="quick-status report-result" role="status" aria-live="polite" tabindex="-1" hidden></p>
         <button type="button" class="seg-link" id="quick-wa" hidden>Invia invece via WhatsApp</button>
         <p class="quick-share-help">Su Android, se Che Si Fa è installata e compare tra le app di condivisione, puoi usare Condividi direttamente da Instagram. Altrimenti usa lo screenshot.</p>
       </form>
@@ -3635,17 +3636,17 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     posterFileInput.addEventListener("change",()=>{posterCondiviso=null;posterProfessionale="";document.getElementById("seg-poster-preview").hidden=true;document.getElementById("seg-poster-preview").removeAttribute("src");for(const [id,value] of Object.entries(posterAutoValues)){const field=document.getElementById(id);if(field.value===value)field.value="";}posterAutoValues={};if(posterFileInput.files.length)posterRead.click();else segShowFields("all");});
     function applicaDatiSegnalazione(testo,stato){
       const result=CsfExtras.parsePoster(testo);
-      const recognised=CsfQuick.draft(testo,oggi,quickCities);
+      const recognised=completaBozzaLocandina(testo,getDataLocaleOggi(),quickCities);
       const campi=[
-        ["seg-titolo",result.title],["seg-luogo",result.venue],
-        ["seg-citta",recognised.citta||result.city],["seg-ora",result.time],["seg-costo",result.price],
+        ["seg-titolo",recognised.titolo],["seg-luogo",recognised.luogo],
+        ["seg-citta",recognised.citta],["seg-ora",recognised.dataTesto?"Ore "+recognised.dataTesto:""],["seg-costo",result.price],
         ["seg-descrizione",result.text.slice(0,1000)]
       ];
       for(const [id,valore] of campi){
         const campo=document.getElementById(id);
         if(valore&&!campo.value.trim()){campo.value=valore;posterAutoValues[id]=valore;}
       }
-      if(result.date&&result.date>=oggi&&!segDataInput.value){segDataInput.value=result.date;posterAutoValues["seg-data"]=result.date;}
+      if(recognised.dataInizio&&recognised.dataInizio>=oggi&&!segDataInput.value){segDataInput.value=recognised.dataInizio;posterAutoValues["seg-data"]=recognised.dataInizio;}
       segShowFields("missing");
       stato.hidden=false;
       stato.textContent=result.ambiguousDate||result.ambiguousTime
@@ -3688,7 +3689,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     const segEsito=document.getElementById("seg-invio-esito");
     function reportMessage(el,message,error=false){
       el.hidden=!message;el.textContent=message;
-      el.classList.toggle("report-error",error);
+      el.classList.toggle("report-error",error);el.classList.remove("report-success");
       if(error&&message)el.scrollIntoView({block:"nearest"});
     }
     function clearFieldError(field){
@@ -3703,11 +3704,63 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       field.setAttribute("aria-describedby",[field.getAttribute("aria-describedby"),note.id].filter(Boolean).join(" "));
     }
     for(const field of segForm.querySelectorAll("input,textarea,select")){field.addEventListener("input",()=>clearFieldError(field));field.addEventListener("change",()=>clearFieldError(field));}
+    // Lettura di locandine reali, anche senza etichette: suggerimenti, mai dati inventati.
+    function completaBozzaLocandina(testo,today,cities){
+      const raw=String(testo||"").slice(0,10000),p=CsfExtras.parsePoster(raw),d=CsfQuick.draft(raw,today,cities);
+      const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+      const uniq=values=>[...new Map(values.filter(Boolean).map(v=>[norm(v),v])).values()];
+      const lines=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+      const months=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+      const days=["domenica","lunedi","martedi","mercoledi","giovedi","venerdi","sabato"];
+      const dateRe=new RegExp("\\b(\\d{1,2})\\s+("+months.join("|")+")(?:\\s+(20\\d{2}))?\\b","gi");
+      if(!p.date&&!p.ambiguousDate&&!/\b20\d{2}\b/.test(raw)){
+        const candidates=[...raw.matchAll(dateRe)].filter(m=>!m[3]);
+        if(candidates.length===1&&!/\b\d{1,2}\s*(?:[-–/]|e|al|,)\s*\d{1,2}\s+(?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\b/i.test(raw)){
+          const m=candidates[0],month=months.indexOf(m[2].toLowerCase())+1,day=Number(m[1]);
+          const start=new Date(today+"T12:00:00Z");
+          const weekday=days.indexOf(norm(raw.slice(Math.max(0,m.index-18),m.index)).split(" ").pop());
+          const choices=[];
+          if(Number.isFinite(start.getTime()))for(const year of [start.getUTCFullYear(),start.getUTCFullYear()+1]){
+            const dt=new Date(Date.UTC(year,month-1,day,12));
+            if(dt.getUTCMonth()===month-1&&dt.getUTCDate()===day&&dt>=start&&dt-start<=120*86400000&&(weekday<0||dt.getUTCDay()===weekday))choices.push(dt.toISOString().slice(0,10));
+          }
+          if(choices.length===1)d.dataInizio=choices[0];
+        }
+      }
+      const clock=uniq([...raw.matchAll(/\b([01]?\d|2[0-3]):([0-5]\d)\b/g)].map(m=>m[1].padStart(2,"0")+":"+m[2]));
+      if(!d.dataTesto&&!p.ambiguousTime&&clock.length===1)d.dataTesto=clock[0];
+      if(d.dataTesto&&clock.some(v=>v!==d.dataTesto))d.dataTesto="";
+      const stripCity=s=>{
+        let v=s.trim().replace(/^[\s@·–-]+/,"");
+        const parts=v.split(/[,·–]/).map(s=>s.trim());
+        if(parts.length>1&&cities.some(c=>norm(c)===norm(parts[parts.length-1])))v=parts.slice(0,-1).join(", ");
+        return v;
+      };
+      const usable=s=>s.length>=3&&s.length<=150&&!/^[@#]|https?:|www\.|\b(?:instagram|facebook|whatsapp|seguici|prenotazion[ei]|biglietti|info|contatti|ingresso|prezzo|sold out|condividi|mi piace)\b/i.test(s)&&!/\b\d{6,}\b/.test(s);
+      const venuePattern=/^(?:teatro|auditorium|piazza|palazzo|masseria|agriturismo|villa|sala|parco|biblioteca|cinema|castello|chiesa|caff[eè]|pub|ristorante|club)\b|\b(?:caf[eéè]|rooftop|lounge bar|cocktail bar|disco club)$/i;
+      if(!d.luogo){
+        const explicit=uniq(lines.map(s=>s.match(/^(?:presso|location\s*:|dove\s*:|@ )\s*(.{3,150})$/i)?.[1]||"").map(stripCity).filter(usable));
+        const contextual=uniq(lines.map(stripCity).filter(s=>usable(s)&&venuePattern.test(s)&&!/\b(?:concerto|festa|dj set|spettacolo|laboratorio|mercatino)\b/i.test(s)));
+        const venues=explicit.length?explicit:contextual;
+        if(venues.length===1)d.luogo=venues[0];
+      }
+      if(!d.titolo){
+        const candidates=uniq(lines.filter(s=>usable(s)&&norm(s)!==norm(d.luogo)&&!venuePattern.test(s)&&!cities.some(c=>norm(c)===norm(s))&&!/\b(?:\d{1,2}[:.]\d{2}|20\d{2})\b/.test(s)&&/\b(?:dj\s*set|extended set|vinyl session|live music|concerto|mercatin[oi]|sagra|festa|laboratorio|spettacolo|karaoke|quiz|escursione|torneo|mostra|festival|aperitivo|cena spettacolo|veglione|cenone|open day|gara|maratona|natale in|presentazione|musica dal vivo)\b/i.test(s)));
+        if(candidates.length===1)d.titolo=candidates[0].slice(0,150);
+      }
+      return d;
+    }
+    function bozzaRapidaCompleta(draft){
+      const d={...draft};
+      if(!String(d.descrizione||"").trim()&&d.titolo&&d.luogo&&d.citta)
+        d.descrizione=d.titolo+" presso "+d.luogo+", "+d.citta+".";
+      return d;
+    }
     let quickImage="",quickBusy=false,quickSending=false,quickSequence=0,quickDraft={},quickShowAll=false;
     const quickFields=document.getElementById("quick-fields"),quickDetails=document.getElementById("quick-details");
     const quickCities=["Cerignola",...[...CINTURA_25_KM,...CINTURA_50_KM].map(c=>c.replace(/\b\w/g,x=>x.toUpperCase()))];
     const validQuickCity=c=>getFasciaCerchioCerignola(c)<3;
-    const quickMissing=()=>CsfQuick.missing(quickDraft,getDataLocaleOggi(),validQuickCity);
+    const quickMissing=()=>CsfQuick.missing(bozzaRapidaCompleta(quickDraft),getDataLocaleOggi(),validQuickCity).filter(k=>k!=="descrizione");
     for(const [key,label,max] of CsfQuick.fields){
       const wrap=document.createElement("div");wrap.className="m-field";wrap.dataset.quickField=key;
       const l=document.createElement("label");l.textContent=label;l.htmlFor="quick-data-"+key;
@@ -3724,8 +3777,10 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       if(!quickImage){quickDetails.hidden=true;return;}
       quickDetails.hidden=false;const missing=quickMissing();
       const names=CsfQuick.fields.filter(([k])=>missing.includes(k)).map(([,label])=>label);
-      document.getElementById("quick-draft-summary").textContent=missing.length?"Completa soltanto: "+names.join(", ")+".":"Dati rilevati: "+[quickDraft.titolo,quickDraft.luogo,quickDraft.citta,quickDraft.dataInizio,quickDraft.dataTesto].join(" · ")+". Controlla i dati prima dell’invio.";
-      for(const [key] of CsfQuick.fields){const f=document.getElementById("quick-data-"+key);f.value=quickDraft[key]||"";f.parentElement.hidden=!quickShowAll&&!missing.includes(key);}
+      const dati=[quickDraft.titolo,quickDraft.luogo,quickDraft.citta,quickDraft.dataInizio,quickDraft.dataTesto].filter(Boolean).join(" · ");
+      document.getElementById("quick-draft-summary").textContent=(dati?"Dati rilevati: "+dati+". ":"")+(missing.length?"Completa soltanto: "+names.join(", ")+".":"Controlla il riepilogo e premi Verifica e invia.");
+      document.getElementById("quick-edit-draft").textContent=quickShowAll?"Mostra solo i dati mancanti":"Modifica dati riconosciuti (facoltativo)";
+      for(const [key] of CsfQuick.fields){const f=document.getElementById("quick-data-"+key);f.value=quickDraft[key]||"";f.parentElement.hidden=!quickShowAll&&!missing.includes(key);f.setAttribute("aria-required",String(missing.includes(key)));}
     }
     document.getElementById("quick-edit-draft").addEventListener("click",()=>{quickShowAll=!quickShowAll;showQuickDraft();});
     async function readQuickImage(image,seq){
@@ -3734,14 +3789,14 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         const engine=await caricaOCR();
         const work=async()=>{worker=await engine.createWorker("ita",1,{workerPath:"https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js"});if(expired||seq!==quickSequence){await worker.terminate();worker=null;throw Error("stale");}return worker.recognize(image);};
         const result=await Promise.race([work(),new Promise((_,reject)=>{timer=setTimeout(()=>{expired=true;reject(Error("timeout"));},45000);})]);
-        return CsfQuick.draft(result.data.text,getDataLocaleOggi(),quickCities);
+        return completaBozzaLocandina(result.data.text,getDataLocaleOggi(),quickCities);
       }finally{expired=true;clearTimeout(timer);if(worker)try{await worker.terminate();}catch(_){}}
     }
     function quickUpdate(){
       const source=CsfQuick.publicUrl(quickInput.value);
       const help=document.getElementById("quick-link-help");
       help.textContent=source&&CsfExtras.socialUrl(source)?"Per i link social, il recupero può non essere consentito. Lo screenshot permette la lettura automatica.":quickInput.value.trim()&&!source?"Inserisci un link diretto HTTPS, non testo o un profilo.":"Se il link non è leggibile automaticamente, ti chiederemo lo screenshot.";
-      quickSend.disabled=quickBusy||quickSending;
+      quickSend.disabled=quickBusy||quickSending;quickFile.disabled=quickSending;quickRemove.disabled=quickSending;
     }
     function quickClearPhoto(){
       quickSequence++;quickBusy=false;quickImage="";quickDraft={};quickShowAll=false;quickDetails.hidden=true;quickFile.value="";
@@ -3795,8 +3850,8 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         finally{quickSending=false;quickUpdate();}
         if(!quickImage)return;
       }
-      const item=CsfQuick.payload(quickInput.value,quickNote.value,quickImage,new Date().toISOString(),quickDraft,getDataLocaleOggi(),validQuickCity);
-      if(!item){showQuickDraft();reportMessage(quickStatus,"Completa i dati mancanti o non validi indicati sopra (data futura o odierna, orario e comune entro 50 km).",true);return;}
+      const item=CsfQuick.payload(quickInput.value,quickNote.value,quickImage,new Date().toISOString(),bozzaRapidaCompleta(quickDraft),getDataLocaleOggi(),validQuickCity);
+      if(!item){quickShowAll=false;showQuickDraft();const missing=quickMissing();reportMessage(quickStatus,"Completa i dati mancanti o non validi: soltanto quelli indicati sopra.",true);if(missing.length)document.getElementById("quick-data-"+missing[0])?.focus();return;}
       if(tuttiEventiAttivi.some(ev=>CsfQuick.sameEvent(ev,item))){reportMessage(quickStatus,"Questo evento è già nell’agenda. Non occorre inviarlo nuovamente.",true);return;}
       if(navigator.onLine===false){reportMessage(quickStatus,CsfQuick.sendError(null,false),true);return;}
       if(!dbGlobal){reportMessage(quickStatus,"Il servizio di invio non è disponibile o non si è caricato. Controlla Internet e riprova, oppure usa WhatsApp e allega lì la foto.",true);quickWA.hidden=false;return;}
@@ -3805,7 +3860,11 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       try{
         await dbGlobal.ref("segnalazioniDaApprovare").push(item);
         try{window.CsfMetrics?.action?.("csf_report_sent");}catch(_){}
-        quickReset();reportMessage(quickStatus,"Grazie! Evento completo e locandina ricevuti. Saranno verificati prima della pubblicazione.");
+        clearTimeout(timer);
+        quickReset();reportMessage(quickStatus,"✓ Inviata con successo! Evento e locandina ricevuti. Saranno verificati prima della pubblicazione.");
+        quickStatus.classList.add("report-success");
+        if(!quickForm.hidden&&modalSegnala.classList.contains("open")){quickStatus.focus({preventScroll:true});quickStatus.scrollIntoView({block:"center"});}
+        else mostraToast("Inviata con successo! Evento e locandina ricevuti.");
       }catch(err){reportMessage(quickStatus,CsfQuick.sendError(err,navigator.onLine!==false)+" Se usi WhatsApp, allega lì la foto.",true);quickWA.hidden=false;}
       finally{clearTimeout(timer);quickSending=false;quickUpdate();}
     });
@@ -3971,7 +4030,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         segShowFields("closed");
         aggiornaCampiTipoSegnalazione();
         modalSegnala.classList.remove("open");
-        alert("Richiesta professionale ricevuta. Pubblicazione e promozione sono soggette a verifica.");
+        alert("Inviata con successo! Richiesta ricevuta. Pubblicazione e promozione sono soggette a verifica.");
       } catch (err) {
         reportMessage(segEsito,CsfQuick.sendError(err,navigator.onLine!==false),true);
       } finally {
