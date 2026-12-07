@@ -554,6 +554,43 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.ok(await page.locator("#form-segnalazione-pubblica").isHidden());
     await page.locator("#quick-invia").click();
     assert.match(await page.locator("#quick-esito").textContent(),/Manca la prova/);
+    // OCR sintetico e database simulato: nessuna segnalazione reale.
+    const decoded=await page.evaluate(()=>{
+      const fixture="FESTA DELLA MUSICA\nPiazza Duomo\nCerignola\nsabato 3 gennaio\n21:30";
+      const full=completaBozzaLocandina(fixture,"2032-01-02",["Cerignola","Foggia"]);
+      const ambiguous=completaBozzaLocandina(fixture+"\n22:30","2032-01-02",["Cerignola","Foggia"]);
+      const stale=completaBozzaLocandina(fixture.replace("3 gennaio","3 gennaio 2025"),"2032-01-02",["Cerignola","Foggia"]);
+      return {full,ambiguous,stale};
+    });
+    assert.equal(decoded.full.titolo,"FESTA DELLA MUSICA");
+    assert.equal(decoded.full.luogo,"Piazza Duomo");
+    assert.equal(decoded.full.citta,"Cerignola");
+    assert.equal(decoded.full.dataInizio,"2032-01-03");
+    assert.equal(decoded.full.dataTesto,"21:30");
+    assert.equal(decoded.ambiguous.dataTesto,"");
+    assert.equal(decoded.stale.dataInizio,"");
+    await page.evaluate(()=>{
+      quickImage="data:image/jpeg;base64,AAAA";
+      quickDraft={titolo:"Evento isolato di prova",luogo:"Piazza Test",citta:"Cerignola",dataInizio:"2032-01-03",dataTesto:"",descrizione:""};
+      showQuickDraft();
+    });
+    assert.deepEqual(await page.locator("#quick-fields [data-quick-field]:visible").evaluateAll(els=>els.map(x=>x.dataset.quickField)),["dataTesto"]);
+    await page.locator("#quick-data-dataTesto").fill("21:30");
+    await page.evaluate(()=>{showQuickDraft();});
+    assert.equal(await page.locator("#quick-fields [data-quick-field]:visible").count(),0);
+    await page.evaluate(()=>{
+      window.__quickTestDb=dbGlobal;
+      window.__quickTestPushes=[];
+      dbGlobal={ref:path=>({push:item=>{window.__quickTestPushes.push({path,item});return Promise.reject({code:"permission-denied"});}})};
+    });
+    await page.locator("#quick-invia").click();
+    await page.waitForFunction(()=>document.getElementById("quick-esito").classList.contains("report-error"));
+    assert.doesNotMatch(await page.locator("#quick-esito").textContent(),/Inviata con successo/);
+    await page.evaluate(()=>{dbGlobal={ref:path=>({push:item=>{window.__quickTestPushes.push({path,item});return Promise.resolve();}})};});
+    await page.locator("#quick-invia").click();
+    await page.locator("#quick-esito.report-success").waitFor({state:"visible"});
+    assert.match(await page.locator("#quick-esito").textContent(),/Inviata con successo/);
+    assert.ok(await page.evaluate(()=>{const calls=window.__quickTestPushes;dbGlobal=window.__quickTestDb;delete window.__quickTestDb;delete window.__quickTestPushes;return calls.length===2&&calls.every(x=>x.path==="segnalazioniDaApprovare"&&x.item.descrizione==="Evento isolato di prova presso Piazza Test, Cerignola."&&x.item.dataTesto==="Ore 21:30");}));
     await page.locator("#quick-indietro").click();
     await page.locator("#seg-gestore").click();
     assert.ok(await page.locator("#seg-contatto").evaluate(el=>el.required));
