@@ -99,6 +99,8 @@ async function verificaStaseraCerignola(browser, errors) {
     evento("Appuntamento senza fonte", "Stornara", domani),
     {...evento("Evento fuori zona", "Napoli", domani), fonteUrl: "https://example.test/napoli"},
     evento("Evento di domenica", "Foggia", domenica, "Ore 10:00", "Famiglie & Bambini"),
+    evento("Laboratorio di domani", "Cerignola", domani, "Ore 15:00", "Famiglie & Bambini"),
+    evento("Evento di lunedì", "Foggia", "2032-01-05", "Ore 10:00", "Famiglie & Bambini"),
     evento("Laboratorio pomeridiano", "Cerignola", giorno, "Ore 15:00", "Famiglie & Bambini")
   ];
   const page = await browser.newPage({viewport: {width: 320, height: 568}, isMobile: true, hasTouch: true, serviceWorkers: "block"});
@@ -138,6 +140,23 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.deepEqual(await page.locator("#events-container details h3").allTextContents(),
       ["Cena musicale", "Karaoke al pub", "Musica in piazza"]);
     assert.ok(await section.isHidden());
+    const agenda = page.locator("#csf-discovery-options");
+    const pulsanteDomani = agenda.locator(".agenda-date-btn").nth(1);
+    await agenda.locator("summary").click();
+    assert.match(await pulsanteDomani.innerText(), /1 evento/,
+      "L’agenda conta gli eventi di domani anche partendo da Stasera filtrato per Cerignola");
+    assert.match(await pulsanteDomani.innerText(), /Domani/i);
+    await pulsanteDomani.click();
+    assert.equal(await pulsanteDomani.getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator('[data-smart-filter="TONIGHT"]').getAttribute("aria-pressed"), "false");
+    assert.deepEqual(await page.locator("#events-container details h3").allTextContents(), ["Laboratorio di domani"]);
+    await page.locator("#quick-weekend").click();
+    const lunedi = agenda.locator(".agenda-date-btn").nth(3);
+    assert.match(await lunedi.innerText(), /1 evento/, "Il conteggio include anche i giorni fuori dal weekend attivo");
+    await lunedi.click();
+    assert.equal(await page.locator("#quick-weekend").getAttribute("aria-pressed"), "false");
+    assert.deepEqual(await page.locator("#events-container details h3").allTextContents(), ["Evento di lunedì"]);
+    await agenda.locator("summary").click();
     await page.locator("#quick-all").click();
     await page.locator("#search-input").fill("Karaoke");
     await section.waitFor({state: "hidden"});
