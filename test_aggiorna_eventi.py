@@ -454,7 +454,8 @@ class QualitaEventiTests(unittest.TestCase):
             "/rassegna/cerignola-stagione-teatrale-2026-27-un-teatro-per-tutti/"
         ))
 
-    def test_elenco_puglia_culture_usa_card_evento_come_fallback(self):
+    @patch.object(crawler, "oggi_dt", return_value=crawler.datetime(2026, 12, 5, 12))
+    def test_elenco_puglia_culture_usa_card_evento_come_fallback(self, _clock):
         html = """
         <html><body><main>
           <div class="event-card">
@@ -489,7 +490,8 @@ class QualitaEventiTests(unittest.TestCase):
         self.assertTrue(all(evento["citta"] == "Cerignola" for evento in eventi))
         self.assertTrue(all(evento["luogo"] == "Teatro Comunale S. Mercadante" for evento in eventi))
 
-    def test_puglia_culture_card_riconosce_sede_con_link_separati(self):
+    @patch.object(crawler, "oggi_dt", return_value=crawler.datetime(2026, 12, 5, 12))
+    def test_puglia_culture_card_riconosce_sede_con_link_separati(self, _clock):
         html = """
         <html><body><main>
           <article class="event-card">

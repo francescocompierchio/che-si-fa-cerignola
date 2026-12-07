@@ -19,7 +19,7 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = []) {
  const rimossi=new Set();
  for(const originale of [...editoriali,...eventi]){
  const stato=CsfEventModeration.stato(originale,moderazione);
- const ev=stato==="ordinario"?{...originale,inEvidenza:false}:originale;
+ const ev=stato==="ordinario"||stato==="evidenza"?{...originale,inEvidenza:stato==="evidenza"}:originale;
  if(!ev||ev.tipoContenuto==="esperienza"||!date(ev.dataInizio)||!date(ev.dataFine)||ev.dataFine<oggi||ev.dataFine<ev.dataInizio||!ev.titolo||!ev.citta||!ev.luogo||!safe(ev.fonteUrl)||String(ev.categoria||"").toLowerCase().includes("cultura"))continue;
  const id=[slug(ev.citta),ev.dataInizio,slug(ev.titolo).slice(0,115)].join("-");
  if(seen.has(id))continue;seen.add(id);

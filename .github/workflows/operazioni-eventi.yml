@@ -1,0 +1,69 @@
+name: Operazioni editoriali da GitHub
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/operazioni-eventi.yml'
+      - 'scripts/operazioni-eventi.cjs'
+      - 'event-moderation.js'
+      - 'genera_pagine_eventi.js'
+      - 'docs/operazioni-eventi*'
+      - 'tests/operazioni-eventi*'
+      - 'eventi-admin/richieste/*.json'
+      - 'locandine/admin/*.jpg'
+  pull_request_target:
+    types: [closed]
+    branches: [main]
+permissions: {}
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - if: startsWith(github.head_ref, 'operazioni-eventi/')
+        run: node scripts/operazioni-eventi.cjs --check-request
+      - run: node --test tests/operazioni-eventi.cjs tests/event-moderation.cjs
+  emulatore:
+    if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'operazioni-eventi/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      - run: npm install --no-save --no-package-lock firebase@11.10.0 @firebase/rules-unit-testing@4.0.1 firebase-tools@14.12.0
+      - run: ./node_modules/.bin/firebase emulators:exec --only database --project demo-csf-event-stats --config event-stats-emulator.json 'node tests/operazioni-eventi-rules.cjs'
+  pubblica:
+    if: >-
+      github.event_name == 'pull_request_target' && github.event.repository.id == 1465271665 &&
+      github.event.pull_request.merged && github.event.pull_request.base.repo.id == 1465271665 &&
+      github.event.pull_request.head.repo.id == 1465271665 && github.event.sender.id == 359093856 &&
+      github.event.pull_request.user.id == 359093856 && github.event.pull_request.merged_by.id == 359093856 &&
+      github.run_attempt == 1 && startsWith(github.head_ref, 'operazioni-eventi/') &&
+      vars.CSF_EVENT_WORKER_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: produzione-eventi
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - run: node scripts/operazioni-eventi.cjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CSF_FIREBASE_API_KEY: ${{ vars.CSF_FIREBASE_API_KEY }}
+          CSF_EVENT_WORKER_UID: ${{ vars.CSF_EVENT_WORKER_UID }}
+          CSF_EVENT_WORKER_EMAIL: ${{ secrets.CSF_EVENT_WORKER_EMAIL }}
+          CSF_EVENT_WORKER_PASSWORD: ${{ secrets.CSF_EVENT_WORKER_PASSWORD }}
