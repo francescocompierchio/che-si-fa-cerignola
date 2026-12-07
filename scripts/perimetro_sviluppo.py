@@ -58,6 +58,10 @@ def validate_raw(raw, branch=""):
         (MODERATION_BRANCH, MODERATION_RAW),
         (MODERATION_SEO_BRANCH, MODERATION_SEO_RAW),
     )
+    # PR #201: rilascio del canale operativo, legato al diff integrale revisionato.
+    event_operations = (branch == "sviluppo/operazioni-eventi-github-20261207" and
+                        hashlib.sha256(raw).hexdigest() ==
+                        "84edf26064f0ecb11207125467ab4622c8b8fc94822e01eac97b054dc3da1ab9")
     fields = raw.split(b"\0")
     if fields[-1] != b"":
         raise ValueError("Diff Git non terminato")
@@ -71,7 +75,8 @@ def validate_raw(raw, branch=""):
         if len(meta) != 5 or not meta[0].startswith(":"):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
-        if ((path not in ALLOWED and not migration and not counters and not moderation) or new != "100644" or
+        if ((path not in ALLOWED and not migration and not counters and not moderation and
+             not event_operations) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
                 path in changed):
             raise ValueError("Modifica fuori perimetro: " + repr(path))
