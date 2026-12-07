@@ -3851,7 +3851,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         if(!quickImage)return;
       }
       const item=CsfQuick.payload(quickInput.value,quickNote.value,quickImage,new Date().toISOString(),bozzaRapidaCompleta(quickDraft),getDataLocaleOggi(),validQuickCity);
-      if(!item){quickShowAll=false;showQuickDraft();const missing=quickMissing();reportMessage(quickStatus,"Completa soltanto le informazioni mancanti o non valide indicate sopra.",true);if(missing.length)document.getElementById("quick-data-"+missing[0])?.focus();return;}
+      if(!item){quickShowAll=false;showQuickDraft();const missing=quickMissing();reportMessage(quickStatus,"Completa i dati mancanti o non validi: soltanto quelli indicati sopra.",true);if(missing.length)document.getElementById("quick-data-"+missing[0])?.focus();return;}
       if(tuttiEventiAttivi.some(ev=>CsfQuick.sameEvent(ev,item))){reportMessage(quickStatus,"Questo evento è già nell’agenda. Non occorre inviarlo nuovamente.",true);return;}
       if(navigator.onLine===false){reportMessage(quickStatus,CsfQuick.sendError(null,false),true);return;}
       if(!dbGlobal){reportMessage(quickStatus,"Il servizio di invio non è disponibile o non si è caricato. Controlla Internet e riprova, oppure usa WhatsApp e allega lì la foto.",true);quickWA.hidden=false;return;}
