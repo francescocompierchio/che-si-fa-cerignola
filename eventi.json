@@ -132,6 +132,20 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/337836.html"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Domani a Barletta \"Il Villaggio di Babbo Natale\"",
+    "dataTesto": "Lun 07 Dic 2026",
+    "dataInizio": "2026-12-07",
+    "dataFine": "2026-12-07",
+    "luogo": "Corso Vittorio Emanuele Barletta - lunedì 7 dicembre 2026 18",
+    "indirizzoMappa": "Corso Vittorio Emanuele Barletta - lunedì 7 dicembre 2026 18, Barletta",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Appuntamento a partire dalle 11 in Corso Vittorio Emanuele",
+    "fonteUrl": "https://www.barlettaviva.it/notizie/domani-a-barletta-il-villaggio-di-babbo-natale/"
+  },
+  {
     "locandinaUrl": "https://images.xceed.me/events/banners/locura-w-el-chapo-jr-barletta-xceed-square-fd39.png?w=1920&h=1080&ar=16:9&fm=auto",
     "tipoContenuto": "evento",
     "citta": "Barletta",
@@ -309,6 +323,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338131.html"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Locali & Serate",
@@ -320,8 +335,7 @@
     "indirizzoMappa": "GOLD FASHION, Cerignola",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=7&eventid=199760",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=7&eventid=199760"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/339818_20261207_172937.jpg",

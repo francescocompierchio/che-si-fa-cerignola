@@ -750,6 +750,23 @@ URL:https://chesifacerignola.it/eventi/andria-2026-12-07-andria-soul-of-lif
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2026-12-07-domani-a-barletta-il-villaggio-di-babbo-natale@ches
+ ifacerignola
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Domani a Barletta "Il Villaggio di Babbo Natale" – Barletta
+LOCATION:Corso Vittorio Emanuele Barletta - lunedì 7 dicembre 2026 18\, Ba
+ rletta
+DESCRIPTION:Lun 07 Dic 2026\nAppuntamento a partire dalle 11 in Corso Vitto
+ rio Emanuele\nAccesso: Non specificato nella fonte\nVerifica variazioni\, 
+ orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/barletta-2
+ 026-12-07-domani-a-barletta-il-villaggio-di-babbo-natale.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-07-domani-a-barlett
+ a-il-villaggio-di-babbo-natale.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-12-07-locura-w-el-chapo-jr@chesifacerignola
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20261207
