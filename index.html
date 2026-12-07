@@ -4090,7 +4090,9 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       return cat==="natura escursioni"&&/\b(?:anello|itinerario|percorso)\b/.test(titolo)&&/\b(?:escursion\w*|trekking|sentier\w*|itinerario archeologico)\b/.test(norm([ev.descrizione,ev.fonteUrl].join(" ")));
     }
 
+    let osservatoreLocandine;
     function renderEventi() {
+      osservatoreLocandine?.disconnect();
       const schedeAperte = new Set([...container.querySelectorAll("details[open][data-event-key]")].map(el=>el.dataset.eventKey));
       container.innerHTML = "";
       const intento=CsfExtras.interpretaRicerca?.(queryRicerca)||{modo:"",parole:normalizzaRicerca(queryRicerca).split(/\s+/).filter(Boolean)};
@@ -4178,7 +4180,13 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         return;
       }
 
-      let anteprimeDisponibili = 4;
+      const caricamentiLocandine = new WeakMap();
+      const osservatore = typeof IntersectionObserver === "function" ? new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) caricamentiLocandine.get(entry.target)?.();
+        });
+      }, {rootMargin:"200px 0px"}) : null;
+      osservatoreLocandine = osservatore;
       filtrati.forEach(ev => {
         const isToday = ev.tipoContenuto !== "esperienza" && oggi >= ev.dataInizio && oggi <= ev.dataFine;
         const details = document.createElement("details");
@@ -4248,34 +4256,27 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
           poster.loading = "lazy";
           poster.decoding = "async";
           window.CsfMetrics?.observePoster?.(ev,poster);
-          // Vetrina limitata a quattro locandine locali: nessun fetch anticipato verso terzi.
-          let previewPath = "";
-          if (ev.inEvidenza && anteprimeDisponibili > 0) {
-            try {
-              const u = new URL(locandina, APP_URL), base = new URL("locandine/", APP_URL);
-              if (u.origin === base.origin && !u.username && !u.password && u.pathname.startsWith(base.pathname)) {
-                const name = u.pathname.slice(base.pathname.length);
-                if (/^[a-zA-Z0-9_-]+\.(?:avif|webp|png|jpe?g)$/i.test(name)) previewPath = "locandine/" + name;
-              }
-            } catch (_) {}
+          poster.referrerPolicy = "no-referrer";
+          let imgSrc = locandina.trim();
+          const url = new URL(imgSrc, APP_URL), base = new URL("locandine/", APP_URL);
+          if (url.origin === base.origin && url.pathname.startsWith(base.pathname)) {
+            const name = url.pathname.slice(base.pathname.length);
+            if (/^(?:admin\/)?[a-zA-Z0-9_-]+\.(?:avif|webp|png|jpe?g)$/i.test(name)) imgSrc = "locandine/" + name;
           }
-          let stage = null;
-          if (previewPath) {
-            anteprimeDisponibili--;
-            stage = document.createElement("div");
-            stage.className = "csf-poster-stage";
-            stage.appendChild(poster);
-            summary.insertBefore(stage, title);
-          } else body.appendChild(poster);
-          poster.onerror = () => { if (stage) stage.hidden = true; else poster.style.display = "none"; };
-          // Un solo elemento immagine, una sola osservazione statistica.
+          const stage = document.createElement("div");
+          stage.className = "csf-poster-stage";
+          stage.appendChild(poster);
+          summary.insertBefore(stage, title);
+          poster.onerror = () => { stage.hidden = true; };
           const caricaLocandina = () => {
-            if ((previewPath || details.open) && !poster.hasAttribute("src")) {
-              poster.src = previewPath || locandina.trim();
-            }
+            osservatore?.unobserve(stage);
+            if (!poster.hasAttribute("src")) poster.src = imgSrc;
           };
+          // La scheda aperta da un link può caricare la locandina prima dello scroll.
           details.addEventListener("toggle", caricaLocandina);
-          caricaLocandina();
+          caricamentiLocandine.set(stage, caricaLocandina);
+          if (osservatore && !details.open) osservatore.observe(stage);
+          else caricaLocandina();
         }
 
         const desc = document.createElement("p");
