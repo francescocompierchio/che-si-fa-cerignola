@@ -8,134 +8,83 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:cerignola-2026-12-05-dinner-show-hermes-club@chesifacerignola
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Dinner Show – Hermes Club – Cerignola
-LOCATION:Strada San Marco km 0.80\, Cerignola (FG)
-DESCRIPTION:Sab 5 Dic 2026 · Orario da confermare\nDinner Show re-clap con
-  voice show di EMA e music selection di Angel D. Info e prenotazioni: +39 
- 351 490 2504. Orario e prezzo non indicati nella locandina.\nAccesso: Non 
- indicato · Contattare il locale\nVerifica variazioni\, orari e fonte nell
- a scheda.\nhttps://francescocompierchio.github.io/che-si-fa-cerignola/even
- ti/cerignola-2026-12-05-dinner-show-hermes-club.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2026-12-05-dinner-show-hermes-club.html
+UID:cerignola-2026-11-30-natale-in-biblioteca-calendario-delle-attivita@che
+ sifacerignola
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261224
+SUMMARY:Natale in Biblioteca – calendario delle attività – Cerignola
+LOCATION:Via Cesare Battisti 11-13\, Cerignola (FG)
+DESCRIPTION:Dal 30 Nov al 23 Dic 2026 · Date e orari da programma\nRassegn
+ a natalizia con appuntamenti in giorni specifici\, non un evento quotidian
+ o. Tra le prossime attività: 10 dicembre ore 17 laboratorio Il pettirosso
+  e Babbo Natale (5–6 anni)\; 11 dicembre ore 16:30 laboratorio di uncine
+ tto\; 14 dicembre ore 17 giochi da tavolo\; 15 dicembre ore 17 laboratorio
+  musicale (0–24 mesi) e ore 17:30 gruppo di lettura\; 16 dicembre ore 17
+ :30 tombolata di comunità\; 17…\nAccesso: Gratuito\; alcuni incontri a 
+ numero chiuso\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://
+ chesifacerignola.it/eventi/cerignola-2026-11-30-natale-in-biblioteca-calen
+ dario-delle-attivita.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-11-30-natale-in-bibli
+ oteca-calendario-delle-attivita.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2026-12-06-natale-nelle-quattro-vie-il-rintocco-delle-campane
- @chesifacerignola
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20261207
-SUMMARY:Natale nelle Quattro Vie – Il Rintocco delle Campane – Cerignol
- a
-LOCATION:Via Don Minzoni 120\, Cerignola
-DESCRIPTION:Dom 6 Dic 2026 · 19:00–21:30\nTombolata e performance corale
-  e strumentale degli studenti della scuola secondaria Don Puglisi – Pavo
- ncelli\, con canti natalizi. Organizzazione: Collettivo delle Quattro Vie.
- \nAccesso: Non indicato nella fonte\nVerifica variazioni\, orari e fonte n
- ella scheda.\nhttps://francescocompierchio.github.io/che-si-fa-cerignola/e
- venti/cerignola-2026-12-06-natale-nelle-quattro-vie-il-rintocco-delle-camp
- ane.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2026-12-06-natale-nelle-quattro-vie-il-rintocco-delle-campane.html
+UID:cerignola-2026-12-08-cerignola-da-il-via-al-natale-l-8-dicembre-accensi
+ one-dell-albero-in-piazza-duomo@chesifacerignola
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Cerignola dà il via al Natale: l’8 dicembre accensione dell’al
+ bero in Piazza Duomo – Cerignola
+LOCATION:Piazza Duomo Alle 20\, Cerignola
+DESCRIPTION:Mar 08 Dic 2026\nAlle 20:30 lo spettacolo di videomapping e las
+ er show\, seguito dalla tradizionale accensione dell’Albero di Natale e 
+ dagli auguri dell’Amministrazione\nAccesso: Non specificato nella fonte\
+ nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerigno
+ la.it/eventi/cerignola-2026-12-08-cerignola-da-il-via-al-natale-l-8-dicemb
+ re-accensione-dell-albero-in-piazza-duomo.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-08-cerignola-da-il
+ -via-al-natale-l-8-dicembre-accensione-dell-albero-in-piazza-duomo.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2026-12-01-natale-in-piazza@chesifacerignola
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261202
-SUMMARY:Natale in Piazza – Cerignola
-LOCATION:Piazza Matteotti\, Piazza Matteo\, 71042\, Cerignola\, FG
-DESCRIPTION:Mar 01 Dic 2026\nNatale in Piazza è l'appuntamento natalizio d
- i Cerignola\, nel cuore della Capitanata\, in provincia di Foggia. Nella c
- ornice di Piazza Matteo...\nAccesso: Non specificato nella fonte\nVerifica
-  variazioni\, orari e fonte nella scheda.\nhttps://francescocompierchio.gi
- thub.io/che-si-fa-cerignola/eventi/cerignola-2026-12-01-natale-in-piazza.h
- tml
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2026-12-01-natale-in-piazza.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:cerignola-2026-12-02-serata-quiz-il-cervellone-gold-fashion@chesifaceri
+UID:cerignola-2026-12-09-serata-quiz-il-cervellone-gold-fashion@chesifaceri
  gnola
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261202
-DTEND;VALUE=DATE:20261203
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
 SUMMARY:Serata quiz Il Cervellone – GOLD FASHION – Cerignola
 LOCATION:GOLD FASHION\, Cerignola
-DESCRIPTION:Mer 02 Dic 2026\nQuiz dal vivo Il Cervellone. Orari e modalità
+DESCRIPTION:Mer 09 Dic 2026\nQuiz dal vivo Il Cervellone. Orari e modalità
   di accesso da verificare presso il locale.\nAccesso: Non specificato nell
- a fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://france
- scocompierchio.github.io/che-si-fa-cerignola/eventi/cerignola-2026-12-02-s
- erata-quiz-il-cervellone-gold-fashion.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2026-12-02-serata-quiz-il-cervellone-gold-fashion.html
+ a fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesif
+ acerignola.it/eventi/cerignola-2026-12-09-serata-quiz-il-cervellone-gold-f
+ ashion.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-09-serata-quiz-il-
+ cervellone-gold-fashion.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2026-12-04-iva-zanicchi-e-samuel-peron-viva-la-mamma@chesifac
- erignola
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261204
-DTEND;VALUE=DATE:20261205
-SUMMARY:Iva Zanicchi E Samuel Peron "viva La Mamma" – Cerignola
-LOCATION:Roma Teatro Cinema E…\, Corso Roma\, 49\, Cerignola
-DESCRIPTION:Ven 04 Dic 2026\nAutore: Diego Ruiz Regia: Diego Ruiz Protagoni
- sta: Iva Zanicchi\, Milena Miconi\, Samuel Peron\, Diego Ruiz Produzione: 
- RB Spettacoli Durata: 90 minuti Numero atti: 2\nAccesso: Non specificato n
- ella fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://fra
- ncescocompierchio.github.io/che-si-fa-cerignola/eventi/cerignola-2026-12-0
- 4-iva-zanicchi-e-samuel-peron-viva-la-mamma.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2026-12-04-iva-zanicchi-e-samuel-peron-viva-la-mamma.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:cerignola-2026-12-06-cerignola-breaking-brecht-sing-n-song-cabaret@ches
- ifacerignola
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20261207
-SUMMARY:Cerignola | Breaking Brecht – Sing’n’Song Cabaret – Cerigno
- la
-LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
-DESCRIPTION:Dom 06 Dic 2026\nVeronica Pivetti\, Manuela Mandracchia e Lucia
-  Vasini sono le protagoniste di Breaking Brecht – Sing’n’Song Cabare
- t\, scritto e diretto da Giovanna Gra\, con la direzione musicale di Aless
- andro Nidi. Lo spettacolo è un caba\nAccesso: A pagamento\nVerifica varia
- zioni\, orari e fonte nella scheda.\nhttps://francescocompierchio.github.i
- o/che-si-fa-cerignola/eventi/cerignola-2026-12-06-cerignola-breaking-brech
- t-sing-n-song-cabaret.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2026-12-06-cerignola-breaking-brecht-sing-n-song-cabaret.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:cerignola-2026-12-06-corricerignola@chesifacerignola
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20261207
-SUMMARY:CorriCerignola – Cerignola
-LOCATION:Palazzetto dello Sport\, Viale dei Mandorli\, 71042\, Cerignola\, 
- FG
-DESCRIPTION:Dom 06 Dic 2026\nCorriCerignola è la classica gara podistica d
- i 10 chilometri su strada che ogni anno anima le vie del centro di Cerigno
- la\, nella provincia d...\nAccesso: Non specificato nella fonte\nVerifica 
- variazioni\, orari e fonte nella scheda.\nhttps://francescocompierchio.git
- hub.io/che-si-fa-cerignola/eventi/cerignola-2026-12-06-corricerignola.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2026-12-06-corricerignola.html
+UID:cerignola-2026-12-11-la-porticina-dell-elfo-laboratorio-a-torre-alemann
+ a@chesifacerignola
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:La porticina dell’elfo – laboratorio a Torre Alemanna – Cerig
+ nola
+LOCATION:SP95\, Borgo Libertà\, Cerignola (FG)
+DESCRIPTION:Ven 11 Dic 2026\nLaboratorio creativo di Natale per bambini dai
+  5 ai 12 anni.\nAccesso: Ingresso gratuito\nVerifica variazioni\, orari e 
+ fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12-
+ 11-la-porticina-dell-elfo-laboratorio-a-torre-alemanna.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-11-la-porticina-de
+ ll-elfo-laboratorio-a-torre-alemanna.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-13-mercatini-straordinari-la-cicogna@chesifacerignola
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Mercatini straordinari La Cicogna – Cerignola
@@ -144,17 +93,16 @@ DESCRIPTION:Dom 13 Dic 2026 · Ore 07:00–14:30\nAppuntamento del Consorzi
  o La Cicogna lungo il perimetro della villa comunale\, dalle 7:00 alle 14:
  30. Data riportata dal calendario Piazza in Festa\; verifica eventuali var
  iazioni.\nAccesso: Non specificato nella fonte\nVerifica variazioni\, orar
- i e fonte nella scheda.\nhttps://francescocompierchio.github.io/che-si-fa-
- cerignola/eventi/cerignola-2026-12-13-mercatini-straordinari-la-cicogna.ht
- ml
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2026-12-13-mercatini-straordinari-la-cicogna.html
+ i e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026
+ -12-13-mercatini-straordinari-la-cicogna.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-13-mercatini-strao
+ rdinari-la-cicogna.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-13-antiquariando-mercatino-dell-antiquariato-e-dell-u
  sato@chesifacerignola
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Antiquariando – mercatino dell'antiquariato e dell'usato – Ceri
@@ -165,18 +113,34 @@ DESCRIPTION:Dom 13 Dic 2026 · Ore 08:00–18:00\nMercatino mensile di anti
  ta dal calendario Vintagery e coincide con la seconda domenica del mese in
  dicata da Cose di Casa. Verifica eventuali variazioni con gli organizzator
  i.\nAccesso: Non specificato nella fonte\nVerifica variazioni\, orari e fo
- nte nella scheda.\nhttps://francescocompierchio.github.io/che-si-fa-cerign
- ola/eventi/cerignola-2026-12-13-antiquariando-mercatino-dell-antiquariato-
- e-dell-usato.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2026-12-13-antiquariando-mercatino-dell-antiquariato-e-dell-usato.htm
- l
+ nte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12-13
+ -antiquariando-mercatino-dell-antiquariato-e-dell-usato.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-13-antiquariando-m
+ ercatino-dell-antiquariato-e-dell-usato.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-13-cerignola-al-teatro-mercadante-il-concerto-di-scam
+ bio-culturale-corea-italia@chesifacerignola
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Cerignola\, al Teatro Mercadante il Concerto di Scambio Culturale C
+ orea-Italia – Cerignola
+LOCATION:Teatro Mercadante\, Cerignola
+DESCRIPTION:Dom 13 Dic 2026\nCerignola\, al Teatro Mercadante il Concerto d
+ i Scambio Culturale Corea-Italia presso Teatro Mercadante (Cerignola).\nAc
+ cesso: Ingresso libero\nVerifica variazioni\, orari e fonte nella scheda.\
+ nhttps://chesifacerignola.it/eventi/cerignola-2026-12-13-cerignola-al-teat
+ ro-mercadante-il-concerto-di-scambio-culturale-corea-italia.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-13-cerignola-al-te
+ atro-mercadante-il-concerto-di-scambio-culturale-corea-italia.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-17-biagio-izzo-finche-giudice-non-ci-separi@chesiface
  rignola
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Biagio Izzo "finche Giudice Non Ci Separi" – Cerignola
@@ -185,16 +149,47 @@ DESCRIPTION:Gio 17 Dic 2026\nProtagonista: Biagio Izzo Regia: Augusto Forna
  ri Autore: Augusto Fornari\, Toni Fornari\, Andrea Maia\, Vincenzo Sinopol
  i Produzione: AG Spettacoli\, Tradizione e Turismo Durata: 90 minuti Numer
  o atti: 2\nAccesso: Non specificato nella fonte\nVerifica variazioni\, ora
- ri e fonte nella scheda.\nhttps://francescocompierchio.github.io/che-si-fa
- -cerignola/eventi/cerignola-2026-12-17-biagio-izzo-finche-giudice-non-ci-s
- epari.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2026-12-17-biagio-izzo-finche-giudice-non-ci-separi.html
+ ri e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-202
+ 6-12-17-biagio-izzo-finche-giudice-non-ci-separi.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-17-biagio-izzo-fin
+ che-giudice-non-ci-separi.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-17-candle-night-concerto-a-lume-di-candela@chesifacer
+ ignola
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Candle Night – Concerto a lume di candela – Cerignola
+LOCATION:SP95\, Borgo Libertà\, Cerignola (FG)
+DESCRIPTION:Gio 17 Dic 2026 · Ore 19:30\nConcerto natalizio aperto al pubb
+ lico a Torre Alemanna.\nAccesso: Ingresso gratuito\nVerifica variazioni\, 
+ orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-
+ 2026-12-17-candle-night-concerto-a-lume-di-candela.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-17-candle-night-co
+ ncerto-a-lume-di-candela.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-18-laboratorio-di-argilla-torre-alemanna@chesifacerig
+ nola
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Laboratorio di argilla – Torre Alemanna – Cerignola
+LOCATION:SP95\, Borgo Libertà\, Cerignola (FG)
+DESCRIPTION:Ven 18 Dic 2026 · Ore 16:30\nLaboratorio per bambini dai 5 ai 
+ 12 anni per creare decorazioni di Natale.\nAccesso: Ingresso gratuito\nVer
+ ifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.i
+ t/eventi/cerignola-2026-12-18-laboratorio-di-argilla-torre-alemanna.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-18-laboratorio-di-
+ argilla-torre-alemanna.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-20-mercatini-straordinari-la-cicogna@chesifacerignola
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:Mercatini straordinari La Cicogna – Cerignola
@@ -203,17 +198,135 @@ DESCRIPTION:Dom 20 Dic 2026 · Ore 07:00–14:30\nAppuntamento del Consorzi
  o La Cicogna lungo il perimetro della villa comunale\, dalle 7:00 alle 14:
  30. Data riportata dal calendario Piazza in Festa\; verifica eventuali var
  iazioni.\nAccesso: Non specificato nella fonte\nVerifica variazioni\, orar
- i e fonte nella scheda.\nhttps://francescocompierchio.github.io/che-si-fa-
- cerignola/eventi/cerignola-2026-12-20-mercatini-straordinari-la-cicogna.ht
- ml
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2026-12-20-mercatini-straordinari-la-cicogna.html
+ i e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026
+ -12-20-mercatini-straordinari-la-cicogna.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-20-mercatini-strao
+ rdinari-la-cicogna.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-23-luna-park-e-truccabimbi-torre-alemanna@chesifaceri
+ gnola
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Luna park e truccabimbi – Torre Alemanna – Cerignola
+LOCATION:SP95\, Borgo Libertà\, Cerignola (FG)
+DESCRIPTION:Mer 23 Dic 2026 · Ore 17:30\nAnimazione per bambini e famiglie
+  a Borgo Libertà\, con luna park e truccabimbi.\nAccesso: Ingresso gratui
+ to\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifaceri
+ gnola.it/eventi/cerignola-2026-12-23-luna-park-e-truccabimbi-torre-alemann
+ a.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-23-luna-park-e-tru
+ ccabimbi-torre-alemanna.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-25-menu-di-natale-ossobuco@chesifacerignola
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Menù di Natale – Ossobuco – Cerignola
+LOCATION:Viale Giuseppe Di Vittorio 31\, Cerignola (FG)
+DESCRIPTION:Ven 25 Dic 2026 · Orario da confermare\nMenù Christmas: crost
+ one con pomodorini semi dry\, burratina e basilico\; antipasti centrali co
+ n salumi artigianali e formaggi locali con confettura\, polpettine fritte 
+ con favette e cicoria\, parmigiana di melanzane\; cavatelli con ragù bian
+ co di manzo\, funghi e fonduta di pecorino\; tagliata di manzo irlandese a
+ lla brace con patate al forno e fondo\; cheesecake al caramello salato e a
+ rachidi. Acqua…\nAccesso: 50 € · Acqua\, vino e bevande inclusi\nVeri
+ fica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it
+ /eventi/cerignola-2026-12-25-menu-di-natale-ossobuco.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-25-menu-di-natale-
+ ossobuco.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-26-pranzo-di-santo-stefano-ossobuco@chesifacerignola
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Pranzo di Santo Stefano – Ossobuco – Cerignola
+LOCATION:Viale Giuseppe Di Vittorio 31\, Cerignola (FG)
+DESCRIPTION:Sab 26 Dic 2026 · Pranzo · Orario da confermare\nCarpaccio ma
+ rinato di manzo con rucola\, scaglie di grana e citronette agli agrumi\; a
+ ntipasti centrali con bruschetta al pomodoro\, crocchetta con pulled pork 
+ e maionese artigianale al tartufo\, porchetta artigianale con finocchi al 
+ forno\; fusilloni con crema di peperoni e guanciale\; guancia di maiale CB
+ T su crema di patate e glassa balsamica\; tiramisù fatto in casa. Vino\, 
+ acqua e bevande incluse…\nAccesso: 45 € · Acqua\, vino e bevande incl
+ usi\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacer
+ ignola.it/eventi/cerignola-2026-12-26-pranzo-di-santo-stefano-ossobuco.htm
+ l
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-26-pranzo-di-santo
+ -stefano-ossobuco.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-28-laboratorio-di-angeli-natalizi-torre-alemanna@ches
+ ifacerignola
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Laboratorio di angeli natalizi – Torre Alemanna – Cerignola
+LOCATION:SP95\, Borgo Libertà\, Cerignola (FG)
+DESCRIPTION:Lun 28 Dic 2026 · Ore 16:30\nLaboratorio creativo per bambini 
+ dai 5 ai 12 anni.\nAccesso: Ingresso gratuito\nVerifica variazioni\, orari
+  e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-
+ 12-28-laboratorio-di-angeli-natalizi-torre-alemanna.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-28-laboratorio-di-
+ angeli-natalizi-torre-alemanna.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-31-menu-di-capodanno-ossobuco-giorno-da-confermare@ch
+ esifacerignola
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270102
+SUMMARY:Menù di Capodanno – Ossobuco (giorno da confermare) – Cerignol
+ a
+LOCATION:Viale Giuseppe Di Vittorio 31\, Cerignola (FG)
+DESCRIPTION:31 Dic 2026 oppure 1 Gen 2027 · Giorno e orario da confermare\
+ nMenù di Capodanno: capocollo di Martina Franca\, bufala e pomodoro secco
+ \; antipasti centrali con polpettine al sugo\, fonduta di pecorino e basil
+ ico\, flan di zucchine con provola affumicata e speck\, pancetta croccante
+  glassata al miele e senape\; mezze maniche con crema di zucca e speck\; c
+ oppa di maiale alla brace con carotine marinate\; panettone artigianale co
+ n crema pasticcera. Acqua\, vino e…\nAccesso: 50 € · Acqua\, vino e b
+ evande inclusi\nVerifica variazioni\, orari e fonte nella scheda.\nhttps:/
+ /chesifacerignola.it/eventi/cerignola-2026-12-31-menu-di-capodanno-ossobuc
+ o-giorno-da-confermare.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-31-menu-di-capodan
+ no-ossobuco-giorno-da-confermare.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-31-la-notte-di-hermes-cenone-di-capodanno-2027@chesif
+ acerignola
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270102
+SUMMARY:La Notte di Hermes – Cenone di Capodanno 2027 – Cerignola
+LOCATION:Strada San Marco km 0.80\, Cerignola (FG)
+DESCRIPTION:Gio 31 Dic 2026 · Orario da confermare\nDinner & Aftershow per
+  il Capodanno 2027. Due menù a scelta. Mare: ostrica Gillardeau con tarta
+ re di ricciola\; gambero con zucchine al lime\, lardo di Colonnata e crema
+  di cime di rapa\; riso Acquerello cacio e pepe Sichuan con violette di Ga
+ llipoli\, tartufo nero e olio all’aglio nero\; tagliata di polpo marinat
+ o al Primitivo con crema di cannellini e zenzero\, maionese alla carota\, 
+ polvere di olive…\nAccesso: Prezzo non indicato · Contattare il locale\
+ nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerigno
+ la.it/eventi/cerignola-2026-12-31-la-notte-di-hermes-cenone-di-capodanno-2
+ 027.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-31-la-notte-di-her
+ mes-cenone-di-capodanno-2027.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-31-viaggio-nella-valle-dell-ofanto-trekking-guidato@c
  hesifacerignola
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270103
 SUMMARY:Viaggio nella Valle dell'Ofanto – trekking guidato – Cerignola
@@ -222,34 +335,68 @@ DESCRIPTION:Dal 31 Dic al 02 Gen 2027\nTre giorni con guida ambientale: Rup
  e di Ripalta\, Lago di Capacciotti\, zone umide e Canne della Battaglia. P
  ernottamenti e pasti in agriturismo. Info e prenotazioni nella fonte.\nAcc
  esso: 320 € a persona\; ingresso Canne della Battaglia 6 € a parte\nVe
- rifica variazioni\, orari e fonte nella scheda.\nhttps://francescocompierc
- hio.github.io/che-si-fa-cerignola/eventi/cerignola-2026-12-31-viaggio-nell
- a-valle-dell-ofanto-trekking-guidato.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2026-12-31-viaggio-nella-valle-dell-ofanto-trekking-guidato.html
+ rifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.
+ it/eventi/cerignola-2026-12-31-viaggio-nella-valle-dell-ofanto-trekking-gu
+ idato.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-31-viaggio-nella-v
+ alle-dell-ofanto-trekking-guidato.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-01-03-ico-suoni-del-sud-gran-gala-di-capodanno@chesiface
+UID:cerignola-2027-01-02-gran-gala-di-capodanno-ico-suoni-del-sud@chesiface
  rignola
-DTSTAMP:20261201T000000Z
-DTSTART;VALUE=DATE:20270103
-DTEND;VALUE=DATE:20270104
-SUMMARY:Ico Suoni Del Sud "gran Gala Di Capodanno" – Cerignola
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Gran Galà di Capodanno – ICO Suoni del Sud – Cerignola
 LOCATION:Roma Teatro Cinema E…\, Corso Roma\, 49\, Cerignola
-DESCRIPTION:Dom 03 Gen 2027\nMaestro: Emilia Di Pasquale Orcestra ICO Suoni
-  del Sud\nAccesso: Non specificato nella fonte\nVerifica variazioni\, orar
- i e fonte nella scheda.\nhttps://francescocompierchio.github.io/che-si-fa-
- cerignola/eventi/cerignola-2027-01-03-ico-suoni-del-sud-gran-gala-di-capod
- anno.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2027-01-03-ico-suoni-del-sud-gran-gala-di-capodanno.html
+DESCRIPTION:Sab 02 Gen 2027 · Ore 21:00\nOrchestra ICO Suoni del Sud diret
+ ta da Emilia Di Pasquale. Apertura porte alle 20:30\, sipario alle 21:00.\
+ nAccesso: Non specificato nella fonte\nVerifica variazioni\, orari e fonte
+  nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2027-01-02-gr
+ an-gala-di-capodanno-ico-suoni-del-sud.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-02-gran-gala-di-ca
+ podanno-ico-suoni-del-sud.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-01-05-laboratorio-di-biscotti-e-pizza-a-7-sfoglie-torre-
+ alemanna@chesifacerignola
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Laboratorio di biscotti e Pizza a 7 sfoglie – Torre Alemanna – 
+ Cerignola
+LOCATION:SP95\, Borgo Libertà\, Cerignola (FG)
+DESCRIPTION:Mar 05 Gen 2027 · Ore 18:00\nLaboratorio creativo di biscotti 
+ e gara dedicata al dolce tradizionale di Cerignola.\nAccesso: Ingresso gra
+ tuito\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifac
+ erignola.it/eventi/cerignola-2027-01-05-laboratorio-di-biscotti-e-pizza-a-
+ 7-sfoglie-torre-alemanna.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-05-laboratorio-di-
+ biscotti-e-pizza-a-7-sfoglie-torre-alemanna.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-01-06-arrivo-della-befana-e-laboratorio-torre-alemanna@c
+ hesifacerignola
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Arrivo della Befana e laboratorio – Torre Alemanna – Cerignola
+LOCATION:SP95\, Borgo Libertà\, Cerignola (FG)
+DESCRIPTION:Mer 06 Gen 2027\nLaboratorio creativo dell’Epifania per bambi
+ ni e famiglie.\nAccesso: Ingresso gratuito\nVerifica variazioni\, orari e 
+ fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2027-01-
+ 06-arrivo-della-befana-e-laboratorio-torre-alemanna.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-06-arrivo-della-be
+ fana-e-laboratorio-torre-alemanna.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-20-cerignola-basta-un-filo-di-rossetto-barbara-foria@
  chesifacerignola
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Cerignola | Basta un filo di rossetto – Barbara Foria – Cerigno
@@ -259,17 +406,16 @@ DESCRIPTION:Mer 20 Gen 2027\nBarbara Foria porta in scena Basta un filo di
  rossetto\, scritto dalla stessa Foria insieme a Manuela D’Angelo e Marco
   Terenzi\, che firma anche la regia. Lo spettacolo si presenta come il dia
  rio ironico di una donna arriv\nAccesso: A pagamento\nVerifica variazioni\
- , orari e fonte nella scheda.\nhttps://francescocompierchio.github.io/che-
- si-fa-cerignola/eventi/cerignola-2027-01-20-cerignola-basta-un-filo-di-ros
- setto-barbara-foria.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2027-01-20-cerignola-basta-un-filo-di-rossetto-barbara-foria.html
+ , orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignol
+ a-2027-01-20-cerignola-basta-un-filo-di-rossetto-barbara-foria.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-20-cerignola-basta
+ -un-filo-di-rossetto-barbara-foria.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-29-cerignola-mio-sempre-mio-andrea-sergio-rubini@ches
  ifacerignola
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:Cerignola | Mio\, sempre\, mio Andrea – Sergio Rubini – Cerigno
@@ -279,17 +425,16 @@ DESCRIPTION:Ven 29 Gen 2027\nSergio Rubini è protagonista di Mio\, sempre\
  , mio Andrea\, progetto dedicato ad Andrea Pazienza. Lo spettacolo coinvol
  ge DauniaOrchestra feat. Giò Sada e Umberto Sangiovanni\, Angelo Verziera
   e Michele De Costanzo. Lettere\,\nAccesso: A pagamento\nVerifica variazio
- ni\, orari e fonte nella scheda.\nhttps://francescocompierchio.github.io/c
- he-si-fa-cerignola/eventi/cerignola-2027-01-29-cerignola-mio-sempre-mio-an
- drea-sergio-rubini.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
+ ni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerig
  nola-2027-01-29-cerignola-mio-sempre-mio-andrea-sergio-rubini.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-29-cerignola-mio-s
+ empre-mio-andrea-sergio-rubini.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-02-02-cerignola-c-era-una-volta-l-africa-bottega-degli-a
  pocrifi@chesifacerignola
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270202
 DTEND;VALUE=DATE:20270203
 SUMMARY:Cerignola | C’era una volta l’Africa – Bottega degli Apocrifi
@@ -299,18 +444,17 @@ DESCRIPTION:Mar 02 Feb 2027\nBottega degli Apocrifi presenta C’era una vo
  lta l’Africa\, secondo appuntamento della sezione Teatro Ragazzi della s
  tagione del Teatro Comunale Mercadante. Lo spettacolo è rivolto alle nuov
  e generazioni e contribuisce a u\nAccesso: A pagamento\nVerifica variazion
- i\, orari e fonte nella scheda.\nhttps://francescocompierchio.github.io/ch
- e-si-fa-cerignola/eventi/cerignola-2027-02-02-cerignola-c-era-una-volta-l-
- africa-bottega-degli-apocrifi.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2027-02-02-cerignola-c-era-una-volta-l-africa-bottega-degli-apocrifi.
- html
+ i\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerign
+ ola-2027-02-02-cerignola-c-era-una-volta-l-africa-bottega-degli-apocrifi.h
+ tml
+URL:https://chesifacerignola.it/eventi/cerignola-2027-02-02-cerignola-c-era
+ -una-volta-l-africa-bottega-degli-apocrifi.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-02-23-cerignola-la-mandragola-massimo-venturiello-e-maur
  izio-micheli@chesifacerignola
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270223
 DTEND;VALUE=DATE:20270224
 SUMMARY:Cerignola | La Mandragola – Massimo Venturiello e Maurizio Michel
@@ -320,18 +464,17 @@ DESCRIPTION:Mar 23 Feb 2027\nMassimo Venturiello\, con la partecipazione di
   Maurizio Micheli e Antonella Piccolo\, interpreta La Mandragola di Niccol
  ò Machiavelli. In scena anche Guglielmo Poggi\, Marco Imparato\, Martina 
  Fatighenti\, Enrico Spelta e Mat\nAccesso: A pagamento\nVerifica variazion
- i\, orari e fonte nella scheda.\nhttps://francescocompierchio.github.io/ch
- e-si-fa-cerignola/eventi/cerignola-2027-02-23-cerignola-la-mandragola-mass
- imo-venturiello-e-maurizio-micheli.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2027-02-23-cerignola-la-mandragola-massimo-venturiello-e-maurizio-mic
- heli.html
+ i\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerign
+ ola-2027-02-23-cerignola-la-mandragola-massimo-venturiello-e-maurizio-mich
+ eli.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-02-23-cerignola-la-ma
+ ndragola-massimo-venturiello-e-maurizio-micheli.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-03-05-cerignola-l-arrago-storia-di-una-baby-gang-teatri-
  di-bari@chesifacerignola
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Cerignola | L’Arrago. Storia di una baby gang – Teatri di Bari 
@@ -341,18 +484,17 @@ DESCRIPTION:Ven 05 Mar 2027\nTeatri di Bari porta in scena L’Arrago. Stor
  ia di una baby gang\, appuntamento della rassegna Teatro Ragazzi inserita 
  nella stagione “Un teatro per tutti”. La proposta è dedicata alle nuo
  ve generazioni e conferma la volon\nAccesso: A pagamento\nVerifica variazi
- oni\, orari e fonte nella scheda.\nhttps://francescocompierchio.github.io/
- che-si-fa-cerignola/eventi/cerignola-2027-03-05-cerignola-l-arrago-storia-
- di-una-baby-gang-teatri-di-bari.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2027-03-05-cerignola-l-arrago-storia-di-una-baby-gang-teatri-di-bari.
- html
+ oni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/ceri
+ gnola-2027-03-05-cerignola-l-arrago-storia-di-una-baby-gang-teatri-di-bari
+ .html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-03-05-cerignola-l-arr
+ ago-storia-di-una-baby-gang-teatri-di-bari.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-03-16-cerignola-malinconico-moderatamente-felice-massimi
  liano-gallo@chesifacerignola
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270316
 DTEND;VALUE=DATE:20270317
 SUMMARY:Cerignola | Malinconico. Moderatamente felice – Massimiliano Gall
@@ -362,18 +504,17 @@ DESCRIPTION:Mar 16 Mar 2027\nMassimiliano Gallo porta in scena Malinconico.
   Moderatamente felice\, scritto da Diego De Silva e Massimiliano Gallo e d
  iretto dallo stesso Gallo. Con lui sul palco Biagio Musella\, Eleonora Rus
  so\, Diego D’Elia\, Greta Espo\nAccesso: A pagamento\nVerifica variazion
- i\, orari e fonte nella scheda.\nhttps://francescocompierchio.github.io/ch
- e-si-fa-cerignola/eventi/cerignola-2027-03-16-cerignola-malinconico-modera
- tamente-felice-massimiliano-gallo.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2027-03-16-cerignola-malinconico-moderatamente-felice-massimiliano-ga
- llo.html
+ i\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerign
+ ola-2027-03-16-cerignola-malinconico-moderatamente-felice-massimiliano-gal
+ lo.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-03-16-cerignola-malin
+ conico-moderatamente-felice-massimiliano-gallo.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-04-02-cerignola-ripetizioni-d-amore-ditemi-se-ho-capito-
  bene-angelo-mellone@chesifacerignola
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270402
 DTEND;VALUE=DATE:20270403
 SUMMARY:Cerignola | Ripetizioni d’amore: ditemi se ho capito bene! – An
@@ -383,18 +524,17 @@ DESCRIPTION:Ven 02 Apr 2027\nAngelo Mellone presenta Ripetizioni d’amore:
   ditemi se ho capito bene!\, con la regia di Raffaello Fusaro e l’accomp
  agnamento di una band composta da Salvatore Russo\, Francesco Longo\, Gius
  eppe Fornaro\, Pierluigi Balducci\nAccesso: A pagamento\nVerifica variazio
- ni\, orari e fonte nella scheda.\nhttps://francescocompierchio.github.io/c
- he-si-fa-cerignola/eventi/cerignola-2027-04-02-cerignola-ripetizioni-d-amo
- re-ditemi-se-ho-capito-bene-angelo-mellone.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
+ ni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerig
  nola-2027-04-02-cerignola-ripetizioni-d-amore-ditemi-se-ho-capito-bene-ang
  elo-mellone.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-02-cerignola-ripet
+ izioni-d-amore-ditemi-se-ho-capito-bene-angelo-mellone.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-04-14-cerignola-come-il-brutto-anatroccolo-crest@chesifa
  cerignola
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270414
 DTEND;VALUE=DATE:20270415
 SUMMARY:Cerignola | Come il brutto anatroccolo – Crest – Cerignola
@@ -403,17 +543,16 @@ DESCRIPTION:Mer 14 Apr 2027\nCrest presenta Come il brutto anatroccolo\, qu
  arto e ultimo appuntamento del Teatro Ragazzi all’interno della stagione
   del Teatro Comunale Mercadante. Lo spettacolo completa un percorso dedica
  to alle nuove generazioni\, na\nAccesso: A pagamento\nVerifica variazioni\
- , orari e fonte nella scheda.\nhttps://francescocompierchio.github.io/che-
- si-fa-cerignola/eventi/cerignola-2027-04-14-cerignola-come-il-brutto-anatr
- occolo-crest.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2027-04-14-cerignola-come-il-brutto-anatroccolo-crest.html
+ , orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignol
+ a-2027-04-14-cerignola-come-il-brutto-anatroccolo-crest.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-14-cerignola-come-
+ il-brutto-anatroccolo-crest.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-04-17-cerignola-kaos-la-vita-e-quantica-luca-perri@chesi
  facerignola
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270417
 DTEND;VALUE=DATE:20270418
 SUMMARY:Cerignola | Kaos. La vita è quantica – Luca Perri – Cerignola
@@ -422,17 +561,16 @@ DESCRIPTION:Sab 17 Apr 2027\nLuca Perri conduce il pubblico in Kaos. La vit
  a è quantica\, un viaggio tra fisica quantistica e biologia quantistica. 
  Lo spettacolo intreccia scienza\, meraviglia e interrogativi sulla realtà
  \, proponendo una divulgazione\nAccesso: A pagamento\nVerifica variazioni\
- , orari e fonte nella scheda.\nhttps://francescocompierchio.github.io/che-
- si-fa-cerignola/eventi/cerignola-2027-04-17-cerignola-kaos-la-vita-e-quant
- ica-luca-perri.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2027-04-17-cerignola-kaos-la-vita-e-quantica-luca-perri.html
+ , orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignol
+ a-2027-04-17-cerignola-kaos-la-vita-e-quantica-luca-perri.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-cerignola-kaos-
+ la-vita-e-quantica-luca-perri.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-05-06-cerignola-l-uomo-dal-fiore-in-bocca-gianni-ciardo-
  e-franco-ferrante@chesifacerignola
-DTSTAMP:20261201T000000Z
+DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270506
 DTEND;VALUE=DATE:20270507
 SUMMARY:Cerignola | L’uomo dal fiore in bocca – Gianni Ciardo e Franco 
@@ -442,12 +580,11 @@ DESCRIPTION:Gio 06 Mag 2027\nA chiudere la stagione è L’uomo dal fiore i
  n bocca di Luigi Pirandello\, con Gianni Ciardo e Franco Ferrante e la reg
  ia dello stesso Ciardo. Un incontro casuale in un bar vicino alla stazione
   diventa l’occasione per rifle\nAccesso: A pagamento\nVerifica variazion
- i\, orari e fonte nella scheda.\nhttps://francescocompierchio.github.io/ch
- e-si-fa-cerignola/eventi/cerignola-2027-05-06-cerignola-l-uomo-dal-fiore-i
- n-bocca-gianni-ciardo-e-franco-ferrante.html
-URL:https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/cerig
- nola-2027-05-06-cerignola-l-uomo-dal-fiore-in-bocca-gianni-ciardo-e-franco
- -ferrante.html
+ i\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerign
+ ola-2027-05-06-cerignola-l-uomo-dal-fiore-in-bocca-gianni-ciardo-e-franco-
+ ferrante.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-05-06-cerignola-l-uom
+ o-dal-fiore-in-bocca-gianni-ciardo-e-franco-ferrante.html
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "agente/**"
+      - "sviluppo/**"
     paths:
       - "**"
   workflow_dispatch:
@@ -29,10 +30,17 @@ jobs:
         env:
           BRANCH: ${{ github.ref_name }}
         run: |
-          if [[ "$BRANCH" == agente/* ]]; then
+          if [[ "$BRANCH" == sviluppo/* ]]; then
+            git fetch origin main
+            git show origin/main:scripts/perimetro_sviluppo.py > /tmp/perimetro-sviluppo.py
+            python3 /tmp/perimetro-sviluppo.py
+          elif [[ "$BRANCH" == agente/* ]]; then
             git fetch origin main
             git diff --name-only origin/main...HEAD > /tmp/agente-files.txt
             python - <<'PY'
+          import hashlib
+          import os
+          import subprocess
           from pathlib import Path
           allowed = {
               'fonti_cerignola.json', 'fonti_capodanno.json', 'fonti_movida.json',
@@ -45,7 +53,43 @@ jobs:
           }
           changed = Path('/tmp/agente-files.txt').read_text().splitlines()
           forbidden = set(changed) - allowed
-          if forbidden:
+          # Eccezione puntuale richiesta dal titolare per la sola PR grafica #168.
+          # Vincolata ai due blob revisionati: nessun altro ramo o modifica ammessi.
+          def blob(ref):
+              return subprocess.check_output(['git', 'rev-parse', ref], text=True).strip()
+          grafica_autorizzata = (
+              os.environ.get('BRANCH') == 'agente/rifinitura-grafica-20261202'
+              and set(changed) == {'index.html'}
+              and blob('HEAD:index.html') == '65c64f8d75595317a3b81886faa00ab8ebee28f9'
+              and blob('origin/main:index.html') == 'df247fe357077e322311e99fb76f824a033718a6'
+          )
+          # PR #170: autorizzazione una tantum, codice e test esatti.
+          restyling_autorizzato = (
+              os.environ.get('BRANCH') == 'agente/restyling-editoriale-20261202'
+              and set(changed) == {'index.html', 'tests/browser-smoke.cjs'}
+              and blob('HEAD:index.html') == '7fd075c39f067084c9ced29a2919f05f4438472a'
+              and blob('origin/main:index.html') == '65c64f8d75595317a3b81886faa00ab8ebee28f9'
+              and blob('HEAD:tests/browser-smoke.cjs') == '7a5217d986a3dc021ccbcc965d4332bddcbebd89'
+              and blob('origin/main:tests/browser-smoke.cjs') == '26c4dd87d1108018ddb53b417a75ab0be877a0c4'
+          )
+          # PR #173: autorizzazione una tantum, codice e test esatti.
+          home_visiva_autorizzata = (
+              os.environ.get('BRANCH') == 'agente/home-visual-first-20261202'
+              and set(changed) == {'index.html', 'tests/browser-smoke.cjs'}
+              and blob('HEAD:index.html') == 'b3732b18e78fb35d429eddca73bbb4b7318aa5c1'
+              and blob('origin/main:index.html') == '7fd075c39f067084c9ced29a2919f05f4438472a'
+              and blob('HEAD:tests/browser-smoke.cjs') == '3f1389e1fc1cfcb78eea5ba3666d8b0fad169255'
+              and blob('origin/main:tests/browser-smoke.cjs') == '7a5217d986a3dc021ccbcc965d4332bddcbebd89'
+          )
+          notifiche_autorizzate = (
+              os.environ.get('BRANCH') == 'agente/push-stato-vuoto-20261201'
+              and subprocess.run(['git', 'merge-base', '--is-ancestor', 'origin/main', 'HEAD']).returncode == 0
+              and hashlib.sha256(subprocess.check_output([
+                  'git', 'diff', '--raw', '--full-index', '--abbrev=40', '-z', '--no-renames',
+                  'origin/main', 'HEAD',
+              ])).hexdigest() == '427bbd269f9baa42e7c6ba0b751c77f817cfba95b5100c3e19bf8088374cb265'
+          )
+          if forbidden and not (grafica_autorizzata or restyling_autorizzato or home_visiva_autorizzata or notifiche_autorizzate):
               raise SystemExit('Modifiche fuori perimetro: ' + ', '.join(sorted(forbidden)))
           print('Perimetro valido:', ', '.join(changed))
           PY
@@ -65,6 +109,11 @@ jobs:
           python -m compileall -q .
           python -m unittest discover -s . -p "test_*.py" -v
           python -m unittest discover -s tests -v
+      - name: Test notifiche amministrative senza credenziali
+        if: github.ref_name == 'agente/push-stato-vuoto-20261201'
+        run: |
+          node --check scripts/admin-push.cjs
+          node --test tests/admin-push.test.cjs
       - name: Controlli integrità archivio e SEO
         run: node tests/seo-integrity.cjs
       - name: Controlla i registri pubblici

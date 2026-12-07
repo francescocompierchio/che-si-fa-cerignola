@@ -18,7 +18,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          base='https://francescocompierchio.github.io/che-si-fa-cerignola/'
+          base='https://chesifacerignola.it/'
           asset="$(grep -oE 'event-page\.js\?v=[0-9]+' index.html | head -n1)"
           community="$(grep -oE 'community\.css\?v=[0-9]+' index.html | head -n1)"
           tools="$(grep -oE 'event-tools\.js\?v=[0-9]+' index.html | head -n1)"

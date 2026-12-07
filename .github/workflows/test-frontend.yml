@@ -39,6 +39,14 @@ on:
       - "eventi/**"
       - "sitemap.xml"
       - ".github/workflows/test-frontend.yml"
+      - 'ui.css'
+      - 'ui.js'
+      - 'community.css'
+      - 'side-panels.js'
+      - 'pull-refresh.js'
+      - 'csf-icon-v2.svg'
+      - 'csf-icon-maskable-v2.svg'
+      - 'tests/browser-smoke.cjs'
 
 permissions:
   contents: read
@@ -173,7 +181,11 @@ jobs:
           assert.ok(!html.includes("site:instagram.com "), "La rubrica non deve usare Google come fallback Instagram");
           assert.ok(html.includes("Profilo Instagram non verificato"), "Stato profilo mancante assente");
           assert.ok(html.includes('igUser: "teku_33"') && html.includes('igUser: "31grani"'), "Nuovi profili Instagram assenti");
-          assert.ok(fs.readFileSync("sitemap.xml", "utf8").includes("https://francescocompierchio.github.io/che-si-fa-cerignola/"), "Sitemap assente");
+          const sitemap = require("./genera_pagine_eventi.js")(
+            JSON.parse(fs.readFileSync("eventi.json","utf8")), editoriali, "2026-11-28"
+          )["sitemap.xml"];
+          assert.ok(sitemap.includes("<loc>https://chesifacerignola.it/</loc>"), "Sitemap del dominio ufficiale assente");
+          assert.ok(!sitemap.includes("francescocompierchio.github.io"), "URL del vecchio dominio nella sitemap generata");
           assert.ok(html.includes("citta: \"Orta Nova\"") && html.includes("citta: \"Canosa di Puglia\"") && html.includes("citta: \"Barletta\""), "Locali dei dintorni assenti");
           assert.ok(html.includes("function creaTestoPianoSalvati"), "Funzione condivisione piano salvato assente");
           const planSource = html.match(/function creaTestoPianoSalvati\(salvati\)\{[\s\S]*?\n    \}/);
@@ -278,15 +290,15 @@ jobs:
           assert.ok(!html.includes('src="https://www.googletagmanager.com/gtag/js'));
           assert.ok(metrics.includes('choice==="yes"'));
           assert.ok(html.includes('window.CsfMetrics?.aggregateAllowed()'));
-          assert.ok(html.includes('src="metrics.js?v=34"'));
-          assert.ok(metrics.includes("public-views.js?v=31"));
+          assert.ok(html.includes('src="metrics.js?v=35"'));
+          assert.ok(metrics.includes("public-views.js?v=32"));
           assert.ok(!html.includes("visualizzazioni (incl. storico)"));
           assert.ok(!html.includes('id="visits-pill"'));
           assert.ok(html.includes('if (tipo !== "online") return;'));
           assert.ok(html.includes('document.getElementById("views-pill").addEventListener("click", registraToccoAdmin)'));
           new Function(metrics);
           const vm=require("node:vm");
-          for (const [choice,admin,host,path,expected] of [["",false,"francescocompierchio.github.io","/che-si-fa-cerignola/",1],["no",false,"francescocompierchio.github.io","/che-si-fa-cerignola/",0],["yes",true,"francescocompierchio.github.io","/che-si-fa-cerignola/",0],["",false,"example.org","/che-si-fa-cerignola/",0],["",false,"francescocompierchio.github.io","/other/",0],["yes",false,"francescocompierchio.github.io","/che-si-fa-cerignola/eventi/weekend.html",1]]) {
+          for (const [choice,admin,host,path,expected] of [["",false,"chesifacerignola.it","/",1],["no",false,"chesifacerignola.it","/",0],["yes",true,"chesifacerignola.it","/",0],["yes",false,"chesifacerignola.it","/eventi/weekend.html",1],["",false,"francescocompierchio.github.io","/che-si-fa-cerignola/",1],["no",false,"francescocompierchio.github.io","/che-si-fa-cerignola/",0],["yes",true,"francescocompierchio.github.io","/che-si-fa-cerignola/",0],["",false,"example.org","/che-si-fa-cerignola/",0],["",false,"francescocompierchio.github.io","/other/",0],["yes",false,"francescocompierchio.github.io","/che-si-fa-cerignola/eventi/weekend.html",1]]) {
             const inserted=[], els={}, fake=()=>({addEventListener(){},querySelector(){return null;},setAttribute(k,v){this[k]=v;}});
             const document={getElementById:id=>els[id]??=fake(),createElement:fake,body:{appendChild:s=>inserted.push(s)},head:{appendChild:s=>inserted.push(s)},addEventListener:(n,cb)=>cb()};
             const window={};

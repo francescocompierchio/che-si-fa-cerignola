@@ -27,6 +27,14 @@ on:
       - 'tests/pull-refresh-browser.cjs'
       - 'tests/social-share-browser.cjs'
       - '.github/workflows/test-browser.yml'
+      - 'ui.css'
+      - 'ui.js'
+      - 'community.css'
+      - 'side-panels.js'
+      - 'event-page.js'
+      - 'csf-icon-v2.svg'
+      - 'csf-icon-maskable-v2.svg'
+
   workflow_dispatch:
 permissions:
   contents: read

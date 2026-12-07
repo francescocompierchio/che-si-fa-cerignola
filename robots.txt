@@ -1,0 +1,2 @@
+User-agent: *
+Sitemap: https://chesifacerignola.it/sitemap.xml

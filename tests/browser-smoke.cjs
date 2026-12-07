@@ -1,5 +1,205 @@
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
+
+async function verificaModerazionePagina(browser) {
+  const genera = require("../genera_pagine_eventi.js");
+  const moderazione = require("../event-moderation.js");
+  const evento = {titolo:"Concerto di prova",luogo:"Sala Test",citta:"Cerignola",dataInizio:"2032-01-03",
+    dataFine:"2032-01-03",categoria:"Musica & Concerti",fonteUrl:"https://example.test/evento",inEvidenza:true};
+  const sito = "https://chesifacerignola.it/";
+  const pagina = sito + "eventi/cerignola-2032-01-03-concerto-di-prova.html";
+  const html = genera([evento], [], "2032-01-02")[pagina.slice(sito.length)];
+  const registro = {[moderazione.chiave(evento)]:moderazione.record(evento,"nascosto")};
+  const page = await browser.newPage({viewport:{width:390,height:844},serviceWorkers:"block"});
+  try {
+    let risposta = registro;
+    await page.route("**/*",route=>route.abort());
+    await page.route(pagina,route=>route.fulfill({contentType:"text/html",body:html}));
+    await page.route(sito+"event-moderation.js?v=1",route=>route.fulfill({path:"event-moderation.js"}));
+    await page.route("**/moderazioneEventi.json",route=>risposta===undefined
+      ?route.abort():route.fulfill({json:risposta,headers:{"access-control-allow-origin":sito.slice(0,-1)}}));
+    const avviso=page.locator("#csf-evento-rimosso");
+    const scheda=page.locator("#csf-event-page");
+    await page.goto(pagina);
+    await avviso.waitFor({state:"visible"});
+    assert.ok(await scheda.isHidden(),"Un link diretto recupera la rimozione appena pubblicata");
+    risposta=undefined;
+    await page.setViewportSize({width:1280,height:900});
+    await page.reload();
+    await avviso.waitFor({state:"visible"});
+    assert.ok(await scheda.isHidden(),"La decisione sincronizzata vale anche senza risposta dalla rete");
+    risposta=null;
+    await page.reload();
+    await scheda.waitFor({state:"visible"});
+    assert.ok(await avviso.isHidden(),"La rimozione della decisione ripristina la scheda");
+  } finally { await page.close(); }
+}
+
+async function verificaAnteprimeLocandine(browser) {
+  const base = "http://127.0.0.1:8765/";
+  const remote = "https://poster.example.test/locandina.jpg";
+  const broken = "https://poster.example.test/assente.jpg";
+  const page = await browser.newPage({viewport:{width:393,height:852},serviceWorkers:"block",timezoneId:"Europe/Rome"});
+  const fixture = (n, locandinaUrl = "") => ({titolo:`Evento anteprima ${String(n).padStart(2,"0")}`,
+    citta:"Cerignola",categoria:"Locali & Serate",luogo:`Locale ${n}`,dataInizio:"2032-01-03",dataFine:"2032-01-03",
+    dataTesto:"Ore 21:00",descrizione:"Contenuto di prova isolato",locandinaUrl});
+  const items = [fixture(1,remote),fixture(2,broken),...Array.from({length:28},(_,i)=>fixture(i+3)),
+    fixture(31,remote.replace("locandina", "lontana"))];
+  const requests = [];
+  try {
+    await page.route("**/*", route=>route.request().url().startsWith(base) ? route.continue() : route.abort());
+    await page.route(/\/eventi\.json(?:\?.*)?$/, route=>route.fulfill({json:items}));
+    await page.route("https://poster.example.test/**", route=>{
+      const url = route.request().url();
+      requests.push({url,referer:route.request().headers().referer});
+      return url===broken ? route.fulfill({status:404}) : route.fulfill({path:"locandine/baraonda-immacolata-2026-12-08.jpg",contentType:"image/jpeg"});
+    });
+    await page.clock.setFixedTime(new Date("2032-01-02T18:00:00+01:00"));
+    await page.goto(base);
+    const card = n => page.locator("#events-container details").filter({has:page.getByRole("heading",{name:`Evento anteprima ${String(n).padStart(2,"0")}`,exact:true})});
+    const poster = card(1).locator("summary img.event-poster");
+    await poster.scrollIntoViewIfNeeded();
+    await card(1).locator("summary img[src]").evaluate(img=>img.decode());
+    assert.equal(await card(1).evaluate(d=>d.open),false,"Anteprima visibile su una scheda ordinaria chiusa");
+    assert.equal(await card(1).locator("img.event-poster").count(),1);
+    assert.ok(await poster.evaluate(img=>img.naturalWidth>0&&img.loading==="lazy"));
+    assert.equal(await card(31).locator("img").getAttribute("src"),null,"Locandina lontana senza richieste prima dello scroll");
+    await card(2).locator("summary").scrollIntoViewIfNeeded();
+    await card(2).locator(".csf-poster-stage").waitFor({state:"hidden"});
+    assert.equal(await card(3).locator(".csf-poster-stage").count(),0,"Nessun riquadro senza locandina");
+    await page.setViewportSize({width:1280,height:900});
+    const last=card(31).locator("summary img");
+    await last.scrollIntoViewIfNeeded();
+    await card(31).locator("summary img[src]").evaluate(img=>img.decode());
+    assert.equal(await card(31).evaluate(d=>d.open),false);
+    assert.ok(requests.some(entry=>entry.url===remote));
+    assert.ok(requests.every(entry=>!entry.referer),"Nessun referrer alle fonti esterne");
+    console.log("OK locandine chiuse: eventi ordinari, mobile, desktop, caricamento allo scroll e recupero immagine non disponibile.");
+  } finally { await page.close(); }
+}
+
+async function verificaStaseraCerignola(browser, errors) {
+  const base = "http://127.0.0.1:8765/";
+  const giorno = "2032-01-02";
+  const domani = "2032-01-03";
+  const domenica = "2032-01-04";
+  const pubblica = "https://chesifacerignola.it/";
+  const paginaVicina = "eventi/orta-nova-" + domani + "-serata-a-orta-nova.html";
+  const ora = "Ore 21:00";
+  const evento = (titolo, citta, giornoEvento = giorno, dataTesto = ora, categoria = "Locali & Serate") => ({
+    titolo, citta, luogo: titolo, dataInizio: giornoEvento, dataFine: giornoEvento, dataTesto, categoria
+  });
+  const eventi = [
+    evento("Cena musicale", "Cerignola"),
+    evento("Karaoke al pub", "Cerignola"),
+    evento("Musica in piazza", "Cerignola", giorno, ora, "Musica & Concerti"),
+    evento("Concerto nei dintorni", "Foggia"),
+    {...evento("Concerto a Foggia", "Foggia", domani), fonteUrl: "https://example.test/foggia"},
+    {...evento("Serata a Orta Nova", "Orta Nova", domani), fonteUrl: "https://example.test/orta-nova"},
+    evento("Appuntamento senza fonte", "Stornara", domani),
+    {...evento("Evento fuori zona", "Napoli", domani), fonteUrl: "https://example.test/napoli"},
+    evento("Evento di domenica", "Foggia", domenica, "Ore 10:00", "Famiglie & Bambini"),
+    evento("Laboratorio di domani", "Cerignola", domani, "Ore 15:00", "Famiglie & Bambini"),
+    evento("Evento di lunedì", "Foggia", "2032-01-05", "Ore 10:00", "Famiglie & Bambini"),
+    evento("Laboratorio pomeridiano", "Cerignola", giorno, "Ore 15:00", "Famiglie & Bambini")
+  ];
+  const page = await browser.newPage({viewport: {width: 320, height: 568}, isMobile: true, hasTouch: true, serviceWorkers: "block"});
+  try {
+    page.on("pageerror", e => errors.push(e.message));
+    await page.route("**/*", route => route.request().url().startsWith(base) ? route.continue() : route.abort());
+    await page.route(base + "eventi.json", route => route.fulfill({json: eventi}));
+    await page.route(base + "sitemap.xml", route => route.fulfill({
+      contentType: "application/xml",
+      body: "<urlset><url><loc>" + pubblica + paginaVicina + "</loc></url></urlset>"
+    }));
+    await page.clock.setFixedTime(new Date(giorno + "T18:00:00+01:00"));
+    await page.goto(base);
+
+    const section = page.locator("#csf-tonight");
+    const anteprime = section.locator(".csf-tonight-event");
+    await anteprime.first().waitFor();
+    assert.ok(await page.getByRole("region", {name: "Stasera a Cerignola", exact: true}).isVisible());
+    assert.deepEqual(await anteprime.locator("strong").allTextContents(), ["Cena musicale", "Karaoke al pub"]);
+    assert.match(await anteprime.first().innerText(), /Ore 21:00/);
+    for (const [width, height] of [[320, 568], [1280, 900]]) {
+      await page.setViewportSize({width, height});
+      const bounds = await anteprime.first().boundingBox();
+      assert.ok(bounds && bounds.x >= 0 && bounds.x + bounds.width <= width &&
+        bounds.y + bounds.height < height - 70 && bounds.height >= 44,
+        "Prima proposta subito visibile a " + width + " px: " + JSON.stringify(bounds));
+    }
+
+    await anteprime.first().focus();
+    await page.keyboard.press("Enter");
+    const scheda = page.locator("#events-container details").filter({has: page.getByRole("heading", {name: "Cena musicale", exact: true})});
+    assert.ok(await scheda.evaluate(el => el.open && document.activeElement === el.querySelector("summary")));
+    assert.equal(await scheda.getByRole("link", {name: "Pagina dell’evento"}).count(), 0,
+      "Le schede prive di URL canonico non espongono collegamenti");
+
+    await section.getByRole("button", {name: "Tutte le serate"}).click();
+    assert.deepEqual(await page.locator("#events-container details h3").allTextContents(),
+      ["Cena musicale", "Karaoke al pub", "Musica in piazza"]);
+    assert.ok(await section.isHidden());
+    const agenda = page.locator("#csf-discovery-options");
+    const pulsanteDomani = agenda.locator(".agenda-date-btn").nth(1);
+    await agenda.locator("summary").click();
+    assert.match(await pulsanteDomani.innerText(), /1 evento/,
+      "L’agenda conta gli eventi di domani anche partendo da Stasera filtrato per Cerignola");
+    assert.match(await pulsanteDomani.innerText(), /Domani/i);
+    await pulsanteDomani.click();
+    assert.equal(await pulsanteDomani.getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator('[data-smart-filter="TONIGHT"]').getAttribute("aria-pressed"), "false");
+    assert.deepEqual(await page.locator("#events-container details h3").allTextContents(), ["Laboratorio di domani"]);
+    await page.locator("#quick-weekend").click();
+    const lunedi = agenda.locator(".agenda-date-btn").nth(3);
+    assert.match(await lunedi.innerText(), /1 evento/, "Il conteggio include anche i giorni fuori dal weekend attivo");
+    await lunedi.click();
+    assert.equal(await page.locator("#quick-weekend").getAttribute("aria-pressed"), "false");
+    assert.deepEqual(await page.locator("#events-container details h3").allTextContents(), ["Evento di lunedì"]);
+    await agenda.locator("summary").click();
+    await page.locator("#quick-all").click();
+    await page.locator("#search-input").fill("Karaoke");
+    await section.waitFor({state: "hidden"});
+    await page.locator("#search-input").fill("");
+    await anteprime.first().waitFor();
+
+    await page.clock.setFixedTime(new Date(domani + "T00:01:00+01:00"));
+    await page.evaluate(() => window.csfRefreshContent());
+    assert.deepEqual(await anteprime.locator("strong").allTextContents(), ["Serata a Orta Nova"],
+      "Al cambio di data, privilegia una serata con fonte nella fascia più vicina");
+    assert.ok(await page.getByRole("region", {name: "Stasera nei dintorni", exact: true}).isVisible());
+    assert.equal(await section.getByText("Stasera a Cerignola", {exact: true}).count(), 0);
+    assert.match(await anteprime.first().innerText(), /Orta Nova.*Ore 21:00/s);
+    await page.setViewportSize({width:393, height:740});
+    const compatta = await section.boundingBox();
+    assert.ok(compatta && compatta.height <= 104, "Una sola scheda compatta per la proposta nei dintorni");
+    assert.ok(await section.locator("#csf-tonight-weekend").isHidden());
+    assert.ok(await page.locator("#dock-weekend").isVisible());
+    await page.setViewportSize({width:1280, height:900});
+    await anteprime.first().click();
+    const schedaVicina = page.locator("#events-container details").filter({has: page.getByRole("heading", {name: "Serata a Orta Nova", exact: true})});
+    assert.ok(await schedaVicina.evaluate(el => el.open));
+    assert.equal(await schedaVicina.getByRole("link", {name: "Fonte ufficiale ↗"}).getAttribute("href"), "https://example.test/orta-nova");
+    const pagina = schedaVicina.getByRole("link", {name: "Pagina dell’evento"});
+    await pagina.waitFor();
+    assert.equal(await pagina.getAttribute("href"), paginaVicina);
+    assert.equal(await page.getByRole("link", {name: "Eventi di Capodanno", exact: true}).count(), 0);
+    await section.getByRole("button", {name: "Vedi il weekend"}).click();
+    assert.ok(await section.isHidden());
+    assert.equal(await page.locator("#quick-weekend").getAttribute("aria-pressed"), "true");
+    assert.ok(await page.getByRole("heading", {name: "Evento di domenica"}).isVisible());
+    await page.locator("#quick-all").click();
+    await page.clock.setFixedTime(new Date(domenica + "T00:01:00+01:00"));
+    await page.evaluate(() => window.csfRefreshContent());
+    assert.equal(await anteprime.count(), 0);
+    assert.match(await section.innerText(), /Nessuna serata in agenda in città/);
+    assert.ok(await section.getByRole("button", {name: "Vedi il weekend"}).isVisible());
+    console.log("OK Stasera a Cerignola: selezione, viewport, dettagli, filtri, data italiana, dintorni e weekend.");
+  } finally {
+    await page.close();
+  }
+}
+
 (async () => {
   const browser = await chromium.launch();
   try {
@@ -9,6 +209,24 @@ const assert = require("node:assert/strict");
     await page.clock.setFixedTime(new Date("2026-11-24T18:00:00+01:00"));
     await page.goto("http://127.0.0.1:8765/index.html");
     await page.locator("#events-container details").first().waitFor();
+    // Restyling: anteprima reale, unica immagine per evento e categorie accessibili.
+    assert.equal(await page.locator(".csf-hero-kicker").count(),1);
+    assert.equal(await page.locator(".smart-filter-btn .csf-category-icon").count(),9);
+    const previews=page.locator("#events-container .csf-poster-stage");
+    assert.ok(await previews.count()>=5,"Anche le locandine oltre le prime quattro hanno un’anteprima");
+    const firstPreview=previews.first();
+    await firstPreview.scrollIntoViewIfNeeded();
+    await firstPreview.locator("img").evaluate(img=>img.decode());
+    const featured=firstPreview.locator("xpath=ancestor::details");
+    assert.equal(await featured.locator("img.event-poster").count(),1);
+    assert.ok(await firstPreview.locator("img").evaluate(img=>img.naturalWidth>0 && getComputedStyle(img).objectFit==="contain"));
+    await page.evaluate(()=>window.scrollTo(0,0));
+    // Home visual-first: funzioni secondarie raccolte, prima scheda più vicina.
+    assert.equal(await page.locator("#csf-discovery-options").evaluate(el=>el.open),false);
+    assert.equal(await page.locator(".csf-category-icon svg").count(),9);
+    await page.evaluate(()=>window.scrollTo(0,0));
+    const firstTop=await page.locator("#events-container details").first().evaluate(el=>el.getBoundingClientRect().top);
+    assert.ok(firstTop<852,"Prima scheda raggiunge il viewport: "+firstTop);
     // Dock: stesso gradiente dei filtri, contrasto e dimensioni anche in tema scuro.
     for(const theme of ["light","dark"]){
       await page.evaluate(t=>document.documentElement.dataset.csfTheme=t,theme);
@@ -30,11 +248,11 @@ const assert = require("node:assert/strict");
     await page.evaluate(()=>document.documentElement.dataset.csfTheme="light");
     await page.setViewportSize({width:393,height:852});
     await page.locator("#dock-weekend").click();
-    assert.ok(await page.locator("#dock-weekend").evaluate(el=>el.classList.contains("active")));
+    assert.equal(await page.locator("#dock-weekend").getAttribute("aria-pressed"), "true");
     await page.locator("#dock-saved").click();
-    assert.ok(await page.locator("#dock-saved").evaluate(el=>el.classList.contains("active")));
+    assert.equal(await page.locator("#dock-saved").getAttribute("aria-pressed"), "true");
     await page.locator("#dock-home").click();
-    assert.ok(await page.locator("#dock-home").evaluate(el=>el.classList.contains("active")));
+    assert.equal(await page.locator("#dock-home").getAttribute("aria-pressed"), "true");
     console.log("OK dock: contrasto, gradiente, rilievo, temi e navigazione mobile.");
     // Pannelli laterali: chiusi per default, accesso alternativo, swipe e funzioni reali.
     const leftPanel=page.locator('dialog.csf-side-dialog[data-side="left"]'),rightPanel=page.locator('dialog.csf-side-dialog[data-side="right"]');
@@ -106,10 +324,13 @@ const assert = require("node:assert/strict");
     // Community: il dock non deve coprire accesso o chiusura, anche su schermi piccoli.
     for(const [width,height] of [[320,568],[393,852],[430,740]]){
       await page.setViewportSize({width,height});
+      await page.evaluate(()=>window.scrollTo(0,0));
       const tab=await page.locator("#csfc-toggle").boundingBox();
-      assert.ok(tab&&tab.x>=0&&tab.x+tab.width<=width-5&&tab.width>=43&&tab.height>=95,"Linguetta interamente dentro lo schermo e leggibile");
-      assert.equal(await page.locator("#csfc-toggle").evaluate(el=>getComputedStyle(el).writingMode),"horizontal-tb","Testo normale ruotato, senza layout verticale nativo");
-      assert.ok(tab&&tab.y>=0&&tab.y+tab.height<=height*.42,"Linguetta Community più in alto, fuori dai filtri rapidi");
+      assert.ok(tab&&tab.x>=0&&tab.x+tab.width<=width&&tab.width>=44&&tab.height>=44,"Community leggibile e accessibile");
+      assert.equal(await page.locator("#csfc-toggle").evaluate(el=>getComputedStyle(el).transform),"none","Community orizzontale, non ruotata");
+      assert.equal(await page.locator("#csf-community-slot #csfc-toggle").count(),1,"Community integrata nella barra di ricerca");
+      const search=await page.locator("#search-input").boundingBox();
+      assert.ok(search&&search.x+search.width<=tab.x,"Community non copre la ricerca");
       await page.locator("#csfc-toggle").click();
       const panel=page.locator("#csfc-panel");
       await panel.waitFor({state:"visible"});
@@ -177,22 +398,51 @@ const assert = require("node:assert/strict");
     }
     await page.setViewportSize({width:393,height:852});
     await page.evaluate(originale=>{document.getElementById("event-counter").textContent=originale;for(const id of ["live-pill","views-pill"])document.getElementById(id).style.display="none";},conteggioOriginale);
+    await page.locator("#csf-discovery-options > summary").click();
+    assert.ok(await page.locator(".agenda-panel").isVisible());
     for(const width of [320,360,393,430]){
       await page.setViewportSize({width,height:852});
       const layout=await page.evaluate(()=>{
         const rect=id=>{const r=document.getElementById(id).getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,height:r.height};};
-        const buttons=["quick-all","quick-weekend","quick-favorites","surprise-me"].map(rect);
-        return {buttons,agenda:document.querySelector(".agenda-panel").getBoundingClientRect().height,w:document.documentElement.clientWidth};
+        const duplicates=["quick-all","quick-weekend","quick-favorites","surprise-me"].map(rect);
+        const search=["search-input","csfc-toggle"].map(rect);
+        const nav=["btn-home","csf-music-toggle","csf-theme-toggle","btn-share-nav"].map(rect);
+        const shortcuts=["btn-add-home","btn-open-venues"].map(rect);
+        return {duplicates,search,nav,shortcuts,agenda:document.querySelector(".agenda-panel").getBoundingClientRect().height,w:document.documentElement.clientWidth};
       });
-      assert.ok(layout.buttons.every(r=>Math.abs(r.top-layout.buttons[0].top)<2&&r.left>=0&&r.right<=layout.w&&r.height>=44),"Comandi rapidi fuori riga a "+width);
+      assert.ok(layout.duplicates.every(r=>r.height===0),"Comandi duplicati visibili a "+width);
+      for (const row of [layout.search, layout.nav, layout.shortcuts]) {
+        const center = r => r.top + r.height / 2;
+        assert.ok(row.every(r=>Math.abs(center(r)-center(row[0]))<2&&r.left>=0&&r.right<=layout.w&&r.height>=44&&r.right-r.left>=44),
+          "Comandi non allineati o troppo piccoli a "+width+": "+JSON.stringify(row));
+      }
+      assert.ok(layout.shortcuts[0].top >= layout.nav[0].top + layout.nav[0].height,
+        "Installazione e locali su una riga distinta");
+      assert.ok(await page.locator("#csf-surprise-more").isVisible(), "Sorprendimi disponibile nei filtri");
       assert.ok(layout.agenda<155,"Agenda non compatta a "+width+": "+layout.agenda);
     }
+    await page.setViewportSize({width:1024,height:852});
+    const desktopButtons = await page.locator("#quick-all, #quick-weekend, #quick-favorites, #surprise-me").evaluateAll(els => els.map(el => {
+      const {x,right,top,height} = el.getBoundingClientRect();
+      return {x,right,top,height};
+    }));
+    assert.ok(desktopButtons.every(r=>Math.abs(r.top-desktopButtons[0].top)<2&&r.x>=0&&r.right<=1024&&r.height>=44),
+      "Comandi desktop fuori riga");
+    assert.ok(await page.locator(".mobile-dock").isHidden());
     await page.setViewportSize({width:393,height:852});
     assert.match(await page.locator("#author-signature").textContent(),/Francesco Compierchio/);
     assert.equal(await page.locator("#btn-author-ig").getAttribute("href"),"https://www.instagram.com/francesco_c_92/");
-    assert.equal(await page.locator(".footer-links a").count(),5);
+    assert.equal(await page.locator(".footer-links a:not([data-csf-public-page])").count(),7);
+    assert.equal(await page.getByRole("link", {name: "Agenda degli eventi a Cerignola"}).getAttribute("href"), "eventi/cerignola.html");
+    assert.equal(await page.getByRole("link", {name: "Serate e locali a Cerignola e dintorni"}).getAttribute("href"), "eventi/hub-serate.html");
+    assert.equal(await page.getByRole("link", {name: "Collabora con l’agenda"}).getAttribute("href"), "collabora.html");
     // Stasera e città devono comporsi in entrambi gli ordini, senza modificare la grafica.
     const tonightButton=page.locator('[data-smart-filter="TONIGHT"]');
+    const nightButton=page.locator('[data-smart-filter="NIGHT"]');
+    assert.equal(await nightButton.getAttribute("aria-pressed"), "false");
+    assert.equal(await tonightButton.getAttribute("aria-pressed"), "false");
+    const inactiveStyle = await nightButton.evaluate(el => getComputedStyle(el).backgroundImage);
+    assert.equal(inactiveStyle, "none", "Un filtro serale inattivo non usa il gradiente di selezione");
     const cityButton=page.locator("#filters .filter-btn").filter({hasText:/^Cerignola$/});
     const allFilter=page.locator("#filters .filter-btn").filter({hasText:/^Tutti$/});
     await page.evaluate(()=>{
@@ -220,8 +470,9 @@ const assert = require("node:assert/strict");
     assert.ok(await page.locator("#events-container details").filter({hasText:"Capodanno in Piazza"}).count(),"Evento futuro già presente");
     assert.equal(await page.locator("#agenda-future-date").inputValue(),"2026-12-31");
     assert.ok(await page.locator("#agenda-selected-info").isVisible());
+    assert.match(await page.locator("#csf-options-status").textContent(),/31/);
     await page.locator("#clear-selected-date").click();
-    await page.locator("#quick-weekend").click();
+    await page.locator("#dock-weekend").click();
     await page.locator("#agenda-new-year").click();
     assert.equal(await page.locator("#agenda-new-year").getAttribute("aria-pressed"),"true");
     assert.ok(await page.locator("#events-container details").filter({hasText:"Regiohotel Manfredi"}).count(),"Cenoni e pranzi di Capodanno");
@@ -247,7 +498,7 @@ const assert = require("node:assert/strict");
       return [...document.querySelectorAll("#events-container details")].map(el=>map.get(el.dataset.eventKey)).filter(ev=>ev&&ev.tipoContenuto!=="esperienza");
     });
     assert.ok(ordinati.every((ev,i)=>i===0||Number(!!ordinati[i-1].inEvidenza)>Number(!!ev.inEvidenza)||(!!ordinati[i-1].inEvidenza===!!ev.inEvidenza&&ordinati[i-1].dataInizio<=ev.dataInizio)),"Prima evidenza, poi cronologia");
-    await page.locator("#surprise-me").click();
+    await page.locator("#csf-surprise-more").click();
     assert.ok(await page.locator("#events-container details[open]").count()>0);
     await page.locator("#search-input").fill("Cosa fare nel weekend a Cerignola?");
     await page.waitForFunction(()=>Array.from(document.querySelectorAll("#events-container details")).some(el=>el.textContent.includes("Il Sabato di ADE")));
@@ -268,12 +519,12 @@ const assert = require("node:assert/strict");
     assert.ok(await card.evaluate(el => el.open), "La scheda aperta deve sopravvivere al rendering");
     await card.locator(".favorite-toggle").click();
     await page.locator("#search-input").fill("");
-    await page.locator("#quick-favorites").click();
+    await page.locator("#dock-saved").click();
     assert.equal(await page.locator("#events-container details").count(),1);
     await page.reload(); await page.locator("#events-container details").first().waitFor();
-    await page.locator("#quick-favorites").click();
+    await page.locator("#dock-saved").click();
     assert.equal(await page.locator("#events-container details").count(),1);
-    await page.locator("#quick-weekend").click();
+    await page.locator("#dock-weekend").click();
     assert.ok(await page.locator("#weekend-share").isVisible());
     assert.ok(await page.locator("#events-container details").filter({hasText:"Il Sabato di ADE"}).count());
     await page.locator("#btn-segnala-evento").click();
@@ -281,6 +532,12 @@ const assert = require("node:assert/strict");
     assert.ok(await page.locator("#form-segnalazione-pubblica").isHidden());
     await page.locator("#seg-gestore").click();
     assert.ok(await page.locator("#form-segnalazione-pubblica").isVisible());
+    assert.equal(await page.locator("#btn-invia-segnalazione").textContent(),"Pubblica in evidenza");
+    const richiestaApprovazione = await page.evaluate(async () => {
+      const richiesta = {titolo:"Evento professionale di prova"};
+      return inviaRichiestaProfessionale({ref:percorso=>({push:dati=>({percorso,dati})})}, richiesta);
+    });
+    assert.deepEqual(richiestaApprovazione,{percorso:"segnalazioniDaApprovare",dati:{titolo:"Evento professionale di prova"}});
     assert.ok(await page.locator("#seg-dati-evento").isHidden(),"Prima scelta: locandina, non modulo lungo");
     assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).overscrollBehaviorY),"none");
     assert.equal(await page.evaluate(()=>getComputedStyle(document.querySelector("#modal-segnala .modal-box")).overscrollBehaviorY),"none");
@@ -293,6 +550,7 @@ const assert = require("node:assert/strict");
     await page.locator("#seg-indietro").click();
     await page.locator("#seg-social").click();
     assert.ok(await page.locator("#seg-rapida").isVisible());
+    assert.equal(await page.locator("#quick-invia").textContent(),"Verifica e invia");
     assert.ok(await page.locator("#form-segnalazione-pubblica").isHidden());
     await page.locator("#quick-invia").click();
     assert.match(await page.locator("#quick-esito").textContent(),/Manca la prova/);
@@ -368,6 +626,17 @@ const assert = require("node:assert/strict");
     await shareMenu.waitFor({state:"visible"});
     const waShare=await shareMenu.getByRole("link",{name:"WhatsApp",exact:true}).getAttribute("href");
     assert.match(waShare,/^https:\/\/wa\.me\//);
+    assert.ok(decodeURIComponent(waShare).includes("https://chesifacerignola.it/"),"Condivisione app: dominio ufficiale");
+    assert.ok(!decodeURIComponent(waShare).includes("francescocompierchio.github.io"),"Nessun vecchio dominio nel messaggio");
+    const migrationLinks=await chrome.evaluate(()=>{
+      const old="https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/weekend.html?vista=weekend#evento=1";
+      const foreign="https://francescocompierchio.github.io/altro/";
+      return [linkCondivisioneTracciato(old,"whatsapp"),csfLinkPaginaTracciato(old,"telegram"),linkCondivisioneTracciato(foreign,"whatsapp"),csfLinkPaginaTracciato(foreign,"telegram")];
+    });
+    for(const link of migrationLinks.slice(0,2)){
+      const u=new URL(link);assert.equal(u.origin,"https://chesifacerignola.it");assert.equal(u.pathname,"/eventi/weekend.html");assert.equal(u.searchParams.get("vista"),"weekend");assert.equal(u.hash,"#evento=1");assert.equal(u.searchParams.get("utm_campaign"),"condivisione_weekend");
+    }
+    for(const link of migrationLinks.slice(2))assert.equal(link,"https://francescocompierchio.github.io/altro/");
     assert.ok(!decodeURIComponent(waShare).includes("?installa=1"),"I nuovi link condivisi non aprono il pannello");
     assert.match(await shareMenu.getByRole("link",{name:"Telegram",exact:true}).getAttribute("href"),/^https:\/\/t\.me\/share\/url/);
     assert.match(await shareMenu.getByRole("link",{name:"Apri Messenger",exact:true}).getAttribute("href"),/^https:\/\/www\.messenger\.com\//);
@@ -452,6 +721,9 @@ const assert = require("node:assert/strict");
     await social.locator("#csf-consent-no").click();
     await social.waitForFunction(()=>localStorage.getItem("csf_statistiche_consent_v1")==="no" && !window.CsfMetrics?.allowed());
     await social.close();
+    await verificaStaseraCerignola(browser, errors);
+    await verificaModerazionePagina(browser);
+    await verificaAnteprimeLocandine(browser);
     assert.deepEqual(errors,[]);
     console.log("OK: avvio, ricerca, scheda, preferiti persistenti, weekend, modulo, consenso.");
   } finally { await browser.close(); }

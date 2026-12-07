@@ -328,8 +328,14 @@
 
 function csfLinkPaginaTracciato(raw,source){
   try{
-    const u=new URL(raw,"https://francescocompierchio.github.io/che-si-fa-cerignola/");
-    if(u.origin!=="https://francescocompierchio.github.io"||!u.pathname.startsWith("/che-si-fa-cerignola/"))return raw;
+    const u=new URL(raw,"https://chesifacerignola.it/");
+    // Migra soltanto URL della precedente origine ufficiale, preservando percorso, query e hash.
+    if(u.origin==="https://francescocompierchio.github.io"&&!u.username&&!u.password&&
+       (u.pathname==="/che-si-fa-cerignola"||u.pathname.startsWith("/che-si-fa-cerignola/"))){
+      u.hostname="chesifacerignola.it";
+      u.pathname=u.pathname.slice("/che-si-fa-cerignola".length)||"/";
+    }
+    if(u.origin!=="https://chesifacerignola.it")return raw;
     u.searchParams.set("utm_source",source);
     u.searchParams.set("utm_medium","social");
     u.searchParams.set("utm_campaign",u.pathname.endsWith("/eventi/weekend.html")?"condivisione_weekend":"condivisione_eventi");

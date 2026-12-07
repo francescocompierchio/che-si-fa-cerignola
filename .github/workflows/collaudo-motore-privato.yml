@@ -1,5 +1,7 @@
 name: Collaudo collegamento motore privato
 on:
+  schedule:
+    - cron: '23 4 * * *'
   workflow_dispatch:
     inputs:
       commit_motore:
@@ -9,11 +11,18 @@ on:
         default: ""
 permissions:
   contents: read
+concurrency:
+  group: csf-collaudo-motore-isolato
+  cancel-in-progress: false
 jobs:
   verifica:
-    if: github.repository == 'francescocompierchio/che-si-fa-cerignola' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    if: >-
+      github.repository == 'francescocompierchio/che-si-fa-cerignola' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' ||
+       (github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner))
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - name: Valida riferimento candidato
         id: riferimento
@@ -111,11 +120,11 @@ jobs:
             echo "::error::Snapshot candidato non identico ai file del commit"
             exit 1
           fi
-          for file in eventi.json esperienze.json telegram-eventi.json; do
+          for file in eventi.json esperienze.json telegram-eventi.json index.html; do
             install -m 0644 "pubblico/$file" "$work/input/$file"
           done
           install -m 0644 pubblico/.github/workflows/aggiorna-eventi.yml "$work/input/aggiorna-eventi.yml"
-          if ! docker run --rm --log-driver none --network none --read-only \
+          if docker run --rm --log-driver none --network none --read-only \
             --cap-drop ALL --security-opt no-new-privileges --pids-limit 256 \
             --memory 2g --cpus 2 --user 65534:65534 \
             --tmpfs /tmp:rw,nosuid,nodev,size=512m,mode=1777 \
@@ -128,17 +137,28 @@ jobs:
               cd /tmp/motore
               git -c init.defaultBranch=main init -q
               git add -f .
-              python scripts/verifica_segreti.py
-              cp /input/eventi.json /input/esperienze.json /input/telegram-eventi.json .
+              python scripts/verifica_segreti.py || exit 21
+              cp /input/eventi.json /input/esperienze.json /input/telegram-eventi.json /input/index.html .
               mkdir -p .github/workflows
               cp /input/aggiorna-eventi.yml .github/workflows/aggiorna-eventi.yml
-              python -m unittest discover -s . -p "test_*.py" -q
-              python -m unittest discover -s tests -p "test_*.py" -q
+              python -m unittest discover -s . -p "test_*.py" -q || exit 22
+              python -m unittest discover -s tests -p "test_*.py" -q || exit 23
+              test -f scripts/collaudo_temporale.py || exit 24
+              python scripts/collaudo_temporale.py || exit 25
             ' > "$log" 2>&1; then
-            echo "::error::Collaudo isolato non superato; nessun dettaglio riservato pubblicato"
+            echo "Controllo credenziali, due suite Python e matrice temporale superati sullo SHA $sha."
+          else
+            code=$?
+            case "$code" in
+              21) echo '::error::Controllo credenziali non superato' ;;
+              22) echo '::error::Prima suite Python non superata' ;;
+              23) echo '::error::Seconda suite Python non superata' ;;
+              24) echo '::error::Runner temporale non presente nel candidato' ;;
+              25) echo '::error::Matrice temporale non superata; consultare la diagnostica nel contesto privato' ;;
+              *) echo '::error::Ambiente di collaudo isolato non riuscito' ;;
+            esac
             exit 1
           fi
-          echo "Controllo credenziali e due suite Python superati sullo SHA $sha."
       - name: Controlli SEO dei dati pubblici
         working-directory: pubblico
         run: node tests/seo-integrity.cjs

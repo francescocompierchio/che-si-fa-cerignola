@@ -24,7 +24,7 @@ test("destinatario singolo: niente topic, niente dati evento",()=>{
   const token="test-token-"+"A".repeat(70);
   const m=message(token,1);
   assert.equal(m.token,token);assert.equal(m.topic,undefined);assert.equal(m.condition,undefined);
-  assert.equal(m.webpush.fcmOptions.link,"https://francescocompierchio.github.io/che-si-fa-cerignola/admin.html");
+  assert.equal(m.webpush.fcmOptions.link,"https://chesifacerignola.it/admin.html");
   assert.equal(m.notification.body,"Nuovo evento da approvare.");
   assert.throws(()=>message("a b",1));assert.throws(()=>message("",1));
 });
@@ -33,4 +33,19 @@ test("diagnostica limitata a codici noti, senza credenziali",()=>{
   assert.equal(safeDiagnostic({code:"messaging/authentication-error",message:"testo privato"}),"messaging/authentication-error");
   assert.equal(safeDiagnostic(new Error("invalid-recipient")),"invalid-recipient");
   assert.equal(safeDiagnostic({code:"token-segreto",message:"token-segreto"}),"causa-non-classificata");
+});
+
+test("stato vuoto RTDB: ripristino legacy e marker persistente",()=>{
+  const recipient="a".repeat(64), updatedAt=1796119200000;
+  const current=pendingHashes({one:true});
+  for(const previous of [{recipient,updatedAt},{recipient,updatedAt,pending:false}]){
+    assert.deepEqual(computeChanges(previous,recipient,[]),{first:false,newCount:0});
+    assert.deepEqual(computeChanges(previous,recipient,current),{first:false,newCount:1});
+  }
+  assert.deepEqual(computeChanges({recipient,updatedAt,pending:current},recipient,current),{first:false,newCount:0});
+  assert.deepEqual(computeChanges({recipient,updatedAt,pending:current},recipient,[]),{first:false,newCount:0});
+  for(const invalid of [{recipient},{recipient,updatedAt:0},{recipient,updatedAt,pending:null},{recipient,updatedAt,pending:true},{recipient,updatedAt,pending:{}},{recipient,updatedAt,pending:false,extra:true},{recipient,updatedAt,extra:true},{recipient,updatedAt,pending:["bad"]}]){
+    assert.throws(()=>computeChanges(invalid,recipient,current),/invalid-state/);
+  }
+  assert.throws(()=>computeChanges({recipient:"r",updatedAt},"r",current),/invalid-state/);
 });

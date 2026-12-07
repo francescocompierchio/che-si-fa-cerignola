@@ -660,7 +660,8 @@ class RevisioneAffidabilitaCompletaTests(unittest.TestCase):
         self.assertIsNotNone(motore.REGEX_TEMA_COERENTE.search(titolo))
         self.assertEqual(motore.classifica_categoria(titolo), "Musica & Concerti")
 
-    def test_eventi_jsonld_usano_url_individuale_e_indirizzo_strutturato(self):
+    @patch.object(motore, "oggi_dt", return_value=datetime(2026, 12, 5, 12))
+    def test_eventi_jsonld_usano_url_individuale_e_indirizzo_strutturato(self, _clock):
         html = """
         <html><head>
         <script type="application/ld+json">
@@ -725,7 +726,8 @@ class RevisioneAffidabilitaCompletaTests(unittest.TestCase):
         )
 
 
-    def test_url_evento_jsonld_accetta_www_e_host_base_dello_stesso_sito(self):
+    @patch.object(motore, "oggi_dt", return_value=datetime(2026, 12, 5, 12))
+    def test_url_evento_jsonld_accetta_www_e_host_base_dello_stesso_sito(self, _clock):
         html = """
         <html><head>
         <script type="application/ld+json">
@@ -790,7 +792,8 @@ class FontiUfficialiEIndirizziRegressionTests(unittest.TestCase):
             "teatromercadantecerignola.it",
         ))
 
-    def test_estrazione_sede_ufficiale_mercadante_senza_etichetta_luogo(self):
+    @patch.object(motore, "oggi_dt", return_value=datetime(2026, 12, 5, 12))
+    def test_estrazione_sede_ufficiale_mercadante_senza_etichetta_luogo(self, _clock):
         html = """
         <html><body><main>
           <h1>BREAKING BRECHT – Lo strano caso di Bertolt Brecht</h1>

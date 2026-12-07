@@ -1,0 +1,149 @@
+"""Perimetro verificabile per lo sviluppo interattivo autorizzato dal titolare.
+
+Eseguire la versione presente su origin/main, non quella del candidato.
+Controllo di percorso e integrità minima: non sostituisce la revisione del diff.
+"""
+import hashlib
+import json
+import os
+import re
+import subprocess
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
+
+ALLOWED = frozenset(["index.html","ui.css","ui.js","community.css","app-extras.js","side-panels.js","event-tools.js","event-page.js","pull-refresh.js","csf-icon-v2.svg","csf-icon-maskable-v2.svg","tests/browser-smoke.cjs"])
+
+# PR #182: verifica modalità, stato, percorsi e SHA dei blob prima/dopo.
+# git diff --raw --full-index --abbrev=40 -z --no-renames origin/main HEAD | sha256sum
+MIGRATION_BRANCH = "sviluppo/migrazione-dominio-20261203"
+MIGRATION_DIFF = "ed1251f5317880b8edeb64db6db8e49210eb6cf9559901c19d4c1de98cfc7d54"
+MIGRATION_SCRIPT_VERSIONS = {
+    "metrics.js?v=35": "metrics.js?v=34",
+    "community-auth-flow.js?v=2": "community-auth-flow.js?v=1",
+}
+
+MODERATION_BRANCH = "sviluppo/gestione-evidenza-20261205"
+# PR #195: eccezione una tantum, diff raw completo con blob esatti.
+MODERATION_RAW = (
+    b":100644 100644 6451af2178c7ce289a088e1b29168d1ffd7aa4d9 77dc179f3e2f43cfb148a2b08ae3ea8064ee6553 M\0admin.html\0"
+    b":000000 100644 0000000000000000000000000000000000000000 984c70c845608dedbd438beeb3f7e3a6ee47692f A\0docs/moderazione-eventi.fragment.json\0"
+    b":000000 100644 0000000000000000000000000000000000000000 a287d27d599422f5d6a2bf42fa7eadbefcf9e40e A\0docs/proposta-gestione-evidenza.md\0"
+    b":000000 100644 0000000000000000000000000000000000000000 b10866c588e402f790ed8a261a7e4bd772e72729 A\0event-moderation.js\0"
+    b":100644 100644 a69f95be8d6b94179229285d1ad9e187f4f779d4 60090b5f1496c1eb871a0ca905f59136d19dfc49 M\0index.html\0"
+    b":000000 100644 0000000000000000000000000000000000000000 07cb9a32cee4331baf7299fda3945ac72105f40e A\0tests/event-moderation-rules.cjs\0"
+    b":000000 100644 0000000000000000000000000000000000000000 be80b7e27702e985e6e3e9a15a0ead0d7c491a7e A\0tests/event-moderation.cjs\0"
+    b":100644 100644 23281ce23c46b5a599c3f12ff899da3ead1456b6 11518b262903405b1e22a855d9349c1d70512ff3 M\0tests/event-stats-rules.cjs\0"
+)
+MODERATION_SEO_BRANCH = "sviluppo/evidenza-seo-cache-20261205"
+MODERATION_SEO_RAW = (
+    b":100644 100644 b10866c588e402f790ed8a261a7e4bd772e72729 a45b69bd31be14763207ba927110004a05ee9549 M\0event-moderation.js\0"
+    b":100644 100644 8f5858fb37098152a19023b7919a1066e9cf2144 b64c0a58feaa6de31c7e8cf847b3e83468be6c76 M\0genera_feed_territoriali.js\0"
+    b":100644 100644 c307a417b70e19863df501e6d331c73d8be1712b 478e22473456bc6a23186dec79fbf8c097853b6f M\0genera_pagine_eventi.js\0"
+    b":100644 100644 4e0675413edf7d087b6c87e2f6613c16a3119273 f05a0059fd1e73401415d7c3f84811d11c432ef2 M\0sw.js\0"
+    b":100644 100644 05c4b39daf3c97f63a763907f847e8b8342b4ab9 2d6b19f5e666fefba3f6a0c6c2317fc87632625e M\0tests/browser-smoke.cjs\0"
+    b":100644 100644 be80b7e27702e985e6e3e9a15a0ead0d7c491a7e 6a2804f3c423a6a41d2b7ab52c4e208e12fec844 M\0tests/event-moderation.cjs\0"
+)
+
+
+def validate_raw(raw, branch=""):
+    """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
+    migration = branch == MIGRATION_BRANCH and hashlib.sha256(raw).hexdigest() == MIGRATION_DIFF
+    # PR #187: eccezione una tantum, limitata al singolo workflow e ai blob esatti.
+    counters = branch == "sviluppo/collaudo-soglia-online-20261203" and raw == (
+        b":100644 100644 1acf146d0c54198025a1f08028d1c23029b304e3 "
+        b"0855ef85853d59b53ddfabec31cafdb916b81682 M\0"
+        b".github/workflows/verifica-contatori-live.yml\0"
+    )
+    moderation = (branch, raw) in (
+        (MODERATION_BRANCH, MODERATION_RAW),
+        (MODERATION_SEO_BRANCH, MODERATION_SEO_RAW),
+    )
+    # PR #201 e #206: eccezioni separate e limitate ai due diff integrali revisionati.
+    event_operations = (branch, hashlib.sha256(raw).hexdigest()) in {
+        ("sviluppo/operazioni-eventi-github-20261207", "84edf26064f0ecb11207125467ab4622c8b8fc94822e01eac97b054dc3da1ab9"),
+        ("sviluppo/editoriale-trigger-main-20261207", "ab99fa9c1b0d1ce5c32fffc238a9d794db2b86c4ff45e3251a0f7ad69a532c03"),
+    }
+    fields = raw.split(b"\0")
+    if fields[-1] != b"":
+        raise ValueError("Diff Git non terminato")
+    changed = set()
+    fields = fields[:-1]
+    if len(fields) % 2:
+        raise ValueError("Formato diff Git inatteso")
+    for pos in range(0, len(fields), 2):
+        meta = fields[pos].decode("ascii").split()
+        path = fields[pos + 1].decode("utf-8")
+        if len(meta) != 5 or not meta[0].startswith(":"):
+            raise ValueError("Metadati Git inattesi")
+        old, new, _, _, status = meta
+        if ((path not in ALLOWED and not migration and not counters and not moderation and
+             not event_operations) or new != "100644" or
+                (status, old) not in {("M", ":100644"), ("A", ":000000")} or
+                path in changed):
+            raise ValueError("Modifica fuori perimetro: " + repr(path))
+        changed.add(path)
+    if not changed:
+        raise ValueError("Nessuna modifica di prodotto")
+    return changed
+
+class Scripts(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.external = []
+        self.protected = []
+    def handle_starttag(self, tag, attrs):
+        if tag != "script":
+            return
+        src = dict(attrs).get("src")
+        if not src:
+            return
+        u = urlsplit(src)
+        if u.scheme or u.netloc:
+            self.external.append(src)
+        elif u.path.lstrip("./") in {"metrics.js", "public-views.js", "quick-report.js",
+              "community-config.js", "community-auth-flow.js", "community-auth-callback.js", "community.js"}:
+            self.protected.append(src)
+
+def protected_values(html):
+    marker = re.search(r"(?m)^\s*const eventiEditoriali\s*=\s*", html)
+    if not marker:
+        raise ValueError("Archivio editoriale non trovato")
+    archive, _ = json.JSONDecoder().raw_decode(html[marker.end():])
+    if not isinstance(archive, list):
+        raise ValueError("Archivio editoriale non valido")
+    config = re.search(r"(?ms)^    const firebaseConfig = \{.*?^    \};", html)
+    if not config:
+        raise ValueError("Configurazione Firebase non trovata")
+    parser = Scripts()
+    parser.feed(html)
+    return archive, config.group(0), parser.external, parser.protected
+
+def validate_index(before, after, migration=False):
+    expected = protected_values(before)
+    archive, config, external, scripts = protected_values(after)
+    if migration:
+        scripts = [MIGRATION_SCRIPT_VERSIONS.get(src, src) for src in scripts]
+    if expected != (archive, config, external, scripts):
+        raise ValueError("Archivio editoriale, configurazione Firebase o script protetti modificati")
+
+def git(*args):
+    return subprocess.check_output(["git", *args])
+
+def main():
+    subprocess.run(["git", "merge-base", "--is-ancestor", "origin/main", "HEAD"], check=True)
+    raw = git("diff", "--raw", "--full-index", "--abbrev=40", "-z",
+              "--no-renames", "origin/main", "HEAD")
+    branch = os.environ.get("BRANCH", "")
+    changed = validate_raw(raw, branch)
+    migration = branch == MIGRATION_BRANCH and hashlib.sha256(raw).hexdigest() == MIGRATION_DIFF
+    if "index.html" in changed:
+        validate_index(git("show", "origin/main:index.html").decode("utf-8"),
+                       git("show", "HEAD:index.html").decode("utf-8"), migration=migration)
+    print("Perimetro sviluppo valido:", ", ".join(sorted(changed)))
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, UnicodeError, subprocess.CalledProcessError) as exc:
+        # Non stampare contenuti dei file o configurazioni.
+        raise SystemExit("Perimetro sviluppo non valido: " + str(exc))

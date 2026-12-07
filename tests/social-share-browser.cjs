@@ -1,5 +1,8 @@
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
+const { readFileSync } = require("node:fs");
+const manifest = require("../manifest.json");
+const cacheName = readFileSync("sw.js", "utf8").match(/const CACHE_NAME = "(chesifa-shell-v\d+)";/)[1];
 
 (async () => {
   const browser = await chromium.launch();
@@ -26,6 +29,37 @@ const assert = require("node:assert/strict");
     await page.route("**/*", route => route.request().url().startsWith("http://127.0.0.1:8765/") ? route.continue() : route.abort());
     await page.goto("http://127.0.0.1:8765/index.html");
     await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+    const schede = page.locator("#events-container details");
+    await schede.first().waitFor();
+    const totaleOnline = await schede.count();
+    const archiviSalvati = await page.evaluate(async () => Promise.all(
+      ["eventi.json", "esperienze.json"].map(async nome => {
+        const risposta = await caches.match(new URL(nome, location.href));
+        return Boolean(risposta && Array.isArray(await risposta.json()));
+      })
+    ));
+    assert.deepEqual(archiviSalvati, [true, true], "Il primo accesso prepara entrambi gli archivi per la modalità offline");
+    await page.context().setOffline(true);
+    try {
+      await page.reload();
+      await schede.first().waitFor();
+      assert.equal(await schede.count(), totaleOnline, "Il primo riavvio offline conserva eventi ed esperienze");
+    } finally {
+      await page.context().setOffline(false);
+    }
+    // Il vecchio link WhatsApp deve aprire la home anche sotto il service worker.
+    const legacy="http://127.0.0.1:8765/?installa=1&utm_source=whatsapp&utm_medium=social&utm_campaign=installa_app";
+    await page.goto(legacy);
+    await page.locator("#events-container details").first().waitFor();
+    assert.ok(await page.locator("#install-box").isHidden());
+    assert.equal(new URL(page.url()).searchParams.has("installa"),false);
+    assert.equal(new URL(page.url()).searchParams.get("utm_campaign"),"installa_app");
+    const cached=await page.evaluate(async name=>{const c=await caches.open(name);return (await c.keys()).map(x=>x.url);},cacheName);
+    assert.ok(cached.length>0,"Cache nuova attiva");
+    assert.ok(!cached.some(u=>new URL(u).searchParams.has("installa")),"Nessuna home separata per il link storico");
+    await page.reload();
+    assert.ok(await page.locator("#install-box").isHidden());
+
     await page.locator("#btn-segnala-evento").click();
     await page.locator("#seg-social").click();
     assert.ok(await page.locator("#seg-rapida").isVisible());
@@ -94,11 +128,11 @@ const assert = require("node:assert/strict");
     assert.equal(resolved.data.titolo,"Concerto");assert.equal(resolved.data.dataTesto,"21:00");assert.equal(resolved.type,"image/png");
     await Promise.all([
       page.waitForNavigation(),
-      page.evaluate(async ({source,text}) => {
+      page.evaluate(async ({source,text,action}) => {
         const form = document.createElement("form");
         form.method = "post";
         form.enctype = "multipart/form-data";
-        form.action = "index.html?ricevi-social=1";
+        form.action = action;
         for (const [name, value] of Object.entries({fonte:source, testo:text})) {
           const field = document.createElement("textarea");
           field.name = name;
@@ -122,7 +156,7 @@ const assert = require("node:assert/strict");
         form.append(attachment);
         document.body.append(form);
         form.submit();
-      }, {source,text})
+      }, {source,text,action:manifest.share_target.action})
     ]);
     await page.waitForFunction(() => document.querySelector("#quick-link").value.includes("/reel/AbCd1234/"));
     await page.waitForFunction(()=>!document.querySelector("#quick-invia").disabled&&document.querySelector("#quick-preview").offsetParent!==null);

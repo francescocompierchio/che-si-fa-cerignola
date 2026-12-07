@@ -1,19 +1,23 @@
-const CACHE_NAME = "chesifa-shell-v84";
+const CACHE_NAME = "chesifa-shell-v87";
 const BASE_PATH = new URL(self.registration.scope).pathname;
 const SHELL_FILES = [
   new URL("", self.registration.scope).href,
   new URL("index.html", self.registration.scope).href,
   new URL("manifest.json", self.registration.scope).href,
+  // La prima pagina richiede gli archivi prima che il worker abbia il controllo.
+  new URL("eventi.json", self.registration.scope).href,
+  new URL("esperienze.json", self.registration.scope).href,
   new URL("event-tools.js", self.registration.scope).href,
-  new URL("event-tools.js?v=44", self.registration.scope).href,
+  new URL("event-tools.js?v=45", self.registration.scope).href,
+  new URL("event-moderation.js?v=1", self.registration.scope).href,
   new URL("metrics.js", self.registration.scope).href,
-  new URL("metrics.js?v=34", self.registration.scope).href,
+  new URL("metrics.js?v=35", self.registration.scope).href,
   new URL("public-views.js", self.registration.scope).href,
-  new URL("public-views.js?v=31", self.registration.scope).href,
+  new URL("public-views.js?v=32", self.registration.scope).href,
   new URL("event-page.js", self.registration.scope).href,
-  new URL("event-page.js?v=69", self.registration.scope).href,
+  new URL("event-page.js?v=70", self.registration.scope).href,
   new URL("app-extras.js", self.registration.scope).href,
-  new URL("app-extras.js?v=3", self.registration.scope).href,
+  new URL("app-extras.js?v=4", self.registration.scope).href,
   new URL("side-panels.js?v=4", self.registration.scope).href,
   new URL("pull-refresh.js?v=3", self.registration.scope).href,
   new URL("quick-report.js?v=6", self.registration.scope).href,
@@ -31,6 +35,8 @@ function cacheKeyFor(request) {
   // I parametri di attribuzione non cambiano il contenuto della pagina.
   // Conserva invece parametri funzionali (per esempio admin o escludi).
   for(const p of ["utm_source","utm_medium","utm_campaign","utm_term","utm_content"])url.searchParams.delete(p);
+  // Il parametro storico di installazione non cambia la home.
+  if(isHomeRequest(request))url.searchParams.delete("installa");
   return new Request(url.toString(), { method: "GET" });
 }
 
@@ -59,7 +65,8 @@ async function paginaSalvata(cache,key,request){
 async function retePrima(request, key) {
   const cache = await caches.open(CACHE_NAME);
   try {
-    const response = await fetch(request);
+    // Navigazioni online: ricarica HTML dalla rete, conservando il fallback offline.
+    const response = await fetch(request, request.mode === "navigate" ? {cache:"reload"} : {});
     if (response && response.ok) {
       await salvaInCache(cache, key, response);
       return response;
@@ -95,7 +102,7 @@ async function cachePrima(request, key, event) {
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async cache => {
-      await cache.addAll(SHELL_FILES.slice(0,2));
+      await cache.addAll(SHELL_FILES.slice(0,2).map(url=>new Request(url,{cache:"reload"})));
       await Promise.allSettled(SHELL_FILES.slice(2).map(url=>cache.add(url)));
     })
   );
@@ -205,7 +212,7 @@ self.addEventListener("fetch", event => {
   const isPage = request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname === BASE_PATH;
 
   // I contatori devono usare codice coerente con la pagina appena pubblicata.
-  const isMetrics = [`${BASE_PATH}metrics.js`, `${BASE_PATH}public-views.js`, `${BASE_PATH}event-page.js`, `${BASE_PATH}pull-refresh.js`].includes(url.pathname);
+  const isMetrics = [`${BASE_PATH}metrics.js`, `${BASE_PATH}public-views.js`, `${BASE_PATH}event-page.js`, `${BASE_PATH}pull-refresh.js`, `${BASE_PATH}event-moderation.js`].includes(url.pathname);
   event.respondWith(
     isData || isPage || isMetrics
       ? retePrima(request, key)

@@ -2,8 +2,8 @@
   "name": "Che Si Fa Cerignola",
   "short_name": "Che Si Fa",
   "description": "Scopri eventi, discoteche, serate e weekend a Cerignola e dintorni.",
-  "start_url": "/che-si-fa-cerignola/",
-  "scope": "/che-si-fa-cerignola/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#004aad",
@@ -21,17 +21,17 @@
       "name": "Eventi a Cerignola",
       "short_name": "Cerignola",
       "description": "Agenda locale degli appuntamenti",
-      "url": "/che-si-fa-cerignola/eventi/cerignola.html"
+      "url": "/eventi/cerignola.html"
     },
     {
       "name": "Eventi del weekend",
       "short_name": "Weekend",
       "description": "Cosa fare nel fine settimana",
-      "url": "/che-si-fa-cerignola/eventi/weekend.html"
+      "url": "/eventi/weekend.html"
     }
   ],
   "share_target": {
-    "action": "/che-si-fa-cerignola/index.html?ricevi-social=1",
+    "action": "/index.html?ricevi-social=1",
     "method": "POST",
     "enctype": "multipart/form-data",
     "params": {
@@ -43,6 +43,6 @@
       ]
     }
   },
-  "id": "/che-si-fa-cerignola/",
+  "id": "/",
   "lang": "it"
 }
