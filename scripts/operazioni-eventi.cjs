@@ -102,13 +102,19 @@ function contentVersion(value){
   return hash(JSON.stringify(sort(value)));
 }
 function authorize(payload,env){
-  const pr=payload?.pull_request;
-  guard(env.GITHUB_EVENT_NAME==='pull_request_target'&&env.GITHUB_RUN_ATTEMPT==='1'&&
-    env.GITHUB_REPOSITORY===repo&&payload.repository?.id===repoId&&payload.action==='closed'&&
-    pr?.merged===true&&pr.base?.ref==='main'&&pr.base?.repo?.id===repoId&&pr.head?.repo?.id===repoId&&
-    pr.user?.id===ownerId&&pr.merged_by?.id===ownerId&&payload.sender?.id===ownerId&&
-    Number.isSafeInteger(pr.number)&&pr.number>0&&sha(pr.merge_commit_sha),'origine-non-autorizzata');
-  return {id:requestBranch(pr.head.ref),pr:pr.number,commit:pr.merge_commit_sha};
+  const commit=payload?.after;
+  guard(env.GITHUB_EVENT_NAME==='push'&&env.GITHUB_RUN_ATTEMPT==='1'&&env.GITHUB_REF==='refs/heads/main'&&
+    env.GITHUB_REPOSITORY===repo&&payload.repository?.id===repoId&&payload.ref==='refs/heads/main'&&
+    payload.sender?.id===ownerId&&payload.deleted===false&&payload.forced===false&&
+    sha(commit)&&env.GITHUB_SHA===commit&&Array.isArray(payload.commits)&&
+    payload.commits.length===1&&payload.commits[0]?.id===commit,'origine-non-autorizzata');
+  return commit;
+}
+function mergedRequest(pr,commit){
+  guard(pr?.merged===true&&pr.base?.ref==='main'&&pr.base?.repo?.id===repoId&&pr.head?.repo?.id===repoId&&
+    pr.user?.id===ownerId&&pr.merged_by?.id===ownerId&&Number.isSafeInteger(pr.number)&&pr.number>0&&
+    pr.merge_commit_sha===commit,'merge-non-autorizzato');
+  return {id:requestBranch(pr.head.ref),pr:pr.number,commit};
 }
 function requestBranch(ref){
   const match=typeof ref==='string'&&new RegExp(`^operazioni-eventi/(${uuid})$`).exec(ref);
@@ -177,6 +183,14 @@ async function http(fetcher,url,init={}){
 async function githubRequest(fetcher,env,route,accept='application/vnd.github+json'){
   guard(typeof env.GITHUB_TOKEN==='string'&&env.GITHUB_TOKEN.length>0,'configurazione-github-assente');
   return http(fetcher,`${github}/repos/${repo}/${route}`,{headers:{authorization:`Bearer ${env.GITHUB_TOKEN}`,accept,'x-github-api-version':'2022-11-28'}});
+}
+async function findMergedRequest(fetcher,env,commit){
+  const pulls=await (await githubRequest(fetcher,env,`commits/${commit}/pulls?per_page=10`)).json();
+  guard(Array.isArray(pulls),'risposta-pr-non-valida');
+  const candidates=pulls.filter(pr=>pr.merge_commit_sha===commit&&pr.base?.ref==='main');
+  guard(candidates.length===1&&Number.isSafeInteger(candidates[0].number)&&candidates[0].number>0,'merge-pr-non-univoco');
+  const pr=await (await githubRequest(fetcher,env,`pulls/${candidates[0].number}`)).json();
+  return mergedRequest(pr,commit);
 }
 async function githubSource(fetcher,env,job){
   const files=await (await githubRequest(fetcher,env,`pulls/${job.pr}/files?per_page=3`)).json();
@@ -294,7 +308,8 @@ async function apply(op,db,archive){
   return {status:await db.write(manual,id,previous,value),node:manual,id,value,event:value};
 }
 async function run(fetcher,env,payload){
-  const job=authorize(payload,env);
+  const commit=authorize(payload,env);
+  const job=await findMergedRequest(fetcher,env,commit);
   const op=await githubSource(fetcher,env,job);
   const archive=await publicEvents(fetcher);
   const token=await login(fetcher,env);
@@ -316,4 +331,4 @@ if(require.main===module){
     process.exitCode=1;
   });
 }
-module.exports={request,authorize,manifest,contentVersion,jpeg,apply,run,firebase};
+module.exports={request,authorize,mergedRequest,manifest,contentVersion,jpeg,apply,run,firebase};
