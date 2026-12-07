@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "fb07e203-114e-4683-8501-87f80c72606e",
+  "action": "modifica",
+  "target": "-P8FPIRQnMl9CO9PH8AZ",
+  "expected": "3a12e0fc055af58fda92c5ea96eddd9cef6df62ce75c56cd1f94a8eeff5e6d74",
+  "event": {
+    "titolo": "Baraonda – DJ Set dell’Immacolata",
+    "citta": "Cerignola",
+    "luogo": "Baraonda",
+    "dataInizio": "2026-12-08",
+    "dataFine": "2026-12-08",
+    "dataTesto": "Martedì 8 dicembre 2026 · ore 12:00",
+    "indirizzoMappa": "Via Aurelio Saffi 36, 71042 Cerignola (FG)",
+    "descrizione": "Festeggia l’Immacolata al Baraonda con musica e DJ set a partire dalle ore 12:00. In console John F e Marco Bellino.",
+    "costo": "Non comunicato",
+    "fonteUrl": "",
+    "categoria": "Locali & Serate",
+    "inEvidenza": true
+  }
+}
