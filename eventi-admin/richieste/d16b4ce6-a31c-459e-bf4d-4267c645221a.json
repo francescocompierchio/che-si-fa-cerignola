@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "d16b4ce6-a31c-459e-bf4d-4267c645221a",
+  "action": "togliEvidenza",
+  "event": {
+    "titolo": "Xmas in Plaza",
+    "citta": "Cerignola",
+    "luogo": "Caffè Plaza",
+    "dataInizio": "2026-12-24"
+  },
+  "expected": null
+}
