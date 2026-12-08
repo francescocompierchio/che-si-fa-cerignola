@@ -591,6 +591,42 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.locator("#quick-esito.report-success").waitFor({state:"visible"});
     assert.match(await page.locator("#quick-esito").textContent(),/Inviata con successo/);
     assert.ok(await page.evaluate(()=>{const calls=window.__quickTestPushes;dbGlobal=window.__quickTestDb;delete window.__quickTestDb;delete window.__quickTestPushes;return calls.length===2&&calls.every(x=>x.path==="segnalazioniDaApprovare"&&x.item.descrizione==="Evento isolato di prova presso Piazza Test, Cerignola."&&x.item.dataTesto==="Ore 21:30");}));
+    // Formati brevi, intervalli e sede nota: non inventare dati ambigui.
+    const extra=await page.evaluate(()=>{
+      const cities=["Cerignola","Foggia"],today="2032-01-02";
+      const full=completaBozzaLocandina("CONCERTO DI CAPODANNO\nPiazza Duomo\nCerignola\n3 GEN\n18:00 – 20:00",today,cities);
+      const short=completaBozzaLocandina("CONCERTO\n03/01\n21:30",today,cities);
+      const ambiguous=completaBozzaLocandina("CONCERTO\n03/01\n04/01\n21:30",today,cities);
+      const rows=[{luogo:"Sala Aurora",citta:"Cerignola"}];
+      const known=integraSedeNota({},"Sala Aurora",rows,cities);
+      const unknown=integraSedeNota({},"Sala Aurora",[...rows,{luogo:"Sala Aurora",citta:"Foggia"}],cities);
+      return {full,short,ambiguous,known,unknown};
+    });
+    assert.equal(extra.full.dataInizio,"2032-01-03");
+    assert.equal(extra.full.dataTesto,"18:00");
+    assert.equal(extra.short.dataInizio,"2032-01-03");
+    assert.equal(extra.ambiguous.dataInizio,"");
+    assert.deepEqual(extra.known,{luogo:"Sala Aurora",citta:"Cerignola"});
+    assert.deepEqual(extra.unknown,{});
+    // Il pulsante di invio immediato è un consenso esplicito; non inviare la bozza incompleta.
+    await page.evaluate(()=>{
+      window.__quickAutoDb=dbGlobal;window.__quickAutoRead=readQuickImage;
+      window.__quickAutoCompress=CsfQuick.compress;window.__quickAutoCount=0;
+      dbGlobal={ref:path=>({push:item=>{if(path!=="segnalazioniDaApprovare")throw Error("path");window.__quickAutoCount++;return Promise.resolve();}})};
+      CsfQuick.compress=async()=>"data:image/jpeg;base64,AAAA";
+      readQuickImage=async()=>({titolo:"Concerto sintetico",luogo:"Sala Aurora",citta:"Cerignola",dataInizio:"2032-01-03",dataTesto:""});
+    });
+    const autoPhoto={name:"locandina.png",mimeType:"image/png",buffer:Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR1sAAAAASUVORK5CYII=","base64")};
+    const choose=async()=>{const chooser=page.waitForEvent("filechooser");await page.locator("#quick-upload-send").click();await (await chooser).setFiles(autoPhoto);};
+    await choose();
+    await page.waitForFunction(()=>!quickBusy&&!quickDetails.hidden);
+    assert.deepEqual(await page.locator("#quick-fields [data-quick-field]:visible").evaluateAll(els=>els.map(x=>x.dataset.quickField)),["dataTesto"]);
+    assert.equal(await page.evaluate(()=>window.__quickAutoCount),0);
+    await page.evaluate(()=>{readQuickImage=async()=>({titolo:"Concerto sintetico",luogo:"Sala Aurora",citta:"Cerignola",dataInizio:"2032-01-03",dataTesto:"21:30"});});
+    await choose();
+    await page.locator("#quick-esito.report-success").waitFor({state:"visible"});
+    assert.equal(await page.evaluate(()=>window.__quickAutoCount),1);
+    await page.evaluate(()=>{dbGlobal=window.__quickAutoDb;readQuickImage=window.__quickAutoRead;CsfQuick.compress=window.__quickAutoCompress;delete window.__quickAutoDb;delete window.__quickAutoRead;delete window.__quickAutoCompress;delete window.__quickAutoCount;});
     await page.locator("#quick-indietro").click();
     await page.locator("#seg-gestore").click();
     assert.ok(await page.locator("#seg-contatto").evaluate(el=>el.required));
