@@ -116,6 +116,20 @@
     "fonteUrl": "https://www.cerignolaviva.it/notizie/cerignola-da-il-via-al-natale-l-8-dicembre-accensione-dell-albero-in-piazza-duomo/"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Trani",
+    "categoria": "Locali & Serate",
+    "titolo": "Aspettando il Natale al Teatro Mimesis: la tradizionale Tombolata alla tranese tra ra",
+    "dataTesto": "Mar 08 Dic 2026",
+    "dataInizio": "2026-12-08",
+    "dataFine": "2026-12-08",
+    "luogo": "Teatro Mimesis",
+    "indirizzoMappa": "Teatro Mimesis, Trani",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Domenica 8 dicembre, nello spazio di via Pietro Palagano, una serata di festa, convivialità e tradizione per inaugurare il periodo natalizio.",
+    "fonteUrl": "https://www.traniviva.it/notizie/aspettando-il-natale-al-teatro-mimesis-la-tradizionale-tombolata-alla-tranese-tra-racconti-poesie-e-canzoni/"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/339568_20261205_090027.jpg",
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
@@ -190,6 +204,7 @@
     "fonteUrl": "https://buzzeventmap.com/event/0bb95e31-22f1-4cdb-9bdb-8a725bd71962"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Locali & Serate",
@@ -201,8 +216,7 @@
     "indirizzoMappa": "SPRITZZERIA, Manfredonia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=2&eventid=199699",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=2&eventid=199699"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338131_20261126_115616.jpg",
@@ -220,6 +234,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338131.html"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Locali & Serate",
@@ -231,8 +246,7 @@
     "indirizzoMappa": "GOLD FASHION, Cerignola",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=5&eventid=199760",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=5&eventid=199760"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/339818_20261207_172937.jpg",
@@ -308,6 +322,20 @@
     "costo": "A pagamento",
     "descrizione": "Simona Molinari ad Andria con «La Donna è Mobile» La stagione artistica 2026/2027 di Spazio Duende prosegue con un nuovo appuntamento di rilievo: giovedì 10 dicembre 2026, alle ore 21:00 (porte alle 20:30), Simona Molina",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/339617.html"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Andria",
+    "categoria": "Attività diurne",
+    "titolo": "Arte, spiritualità e cammino: ad Andria un incontro dedicato a San Francesco d’Assisi",
+    "dataTesto": "Gio 10 Dic 2026",
+    "dataInizio": "2026-12-10",
+    "dataFine": "2026-12-10",
+    "luogo": "Chiesa",
+    "indirizzoMappa": "Chiesa, Andria",
+    "costo": "Gratuito",
+    "descrizione": "Giovedì 10 dicembre, l’evento organizzato dal Comitato Via Francigena del Sud presso la Chiesa del Sacro Cuore di Gesù",
+    "fonteUrl": "https://www.andriaviva.it/notizie/arte-spiritualita-e-cammino-ad-andria-un-incontro-dedicato-a-san-francesco-d-assisi/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/339175_20261203_081515.jpg",
@@ -533,6 +561,20 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
     "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=16&eventid=199916"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Trani",
+    "categoria": "Attività diurne",
+    "titolo": "Trani Film Festival, tre giorni di cinema a Palazzo San Giorgio: dal corto d’autore a",
+    "dataTesto": "Dal 11 Dic al 13 Dic 2026",
+    "dataInizio": "2026-12-11",
+    "dataFine": "2026-12-13",
+    "luogo": "bosco",
+    "indirizzoMappa": "bosco, Trani",
+    "costo": "Ingresso libero",
+    "descrizione": "Dall’11 al 13 dicembre la 28ª edizione si avvia alla conclusione tra concorsi, proiezioni, incontri internazionali e riconoscimenti",
+    "fonteUrl": "https://www.traniviva.it/notizie/trani-film-festival-tre-giorni-di-cinema-a-palazzo-san-giorgio-dal-corto-d-autore-ai-grandi-registi/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/339590_20261205_124439.jpg",

@@ -98,6 +98,25 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-01-05-laboratorio-di-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:trani-2026-12-08-aspettando-il-natale-al-teatro-mimesis-la-tradizionale
+ -tombolata-alla-tranese-tra-ra@chesifacerignola
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Aspettando il Natale al Teatro Mimesis: la tradizionale Tombolata a
+ lla tranese tra ra – Trani
+LOCATION:Teatro Mimesis\, Trani
+DESCRIPTION:Mar 08 Dic 2026\nDomenica 8 dicembre\, nello spazio di via Piet
+ ro Palagano\, una serata di festa\, convivialità e tradizione per inaugur
+ are il periodo natalizio.\nAccesso: Non specificato nella fonte\nVerifica 
+ variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/even
+ ti/trani-2026-12-08-aspettando-il-natale-al-teatro-mimesis-la-tradizionale
+ -tombolata-alla-tranese-tra-ra.html
+URL:https://chesifacerignola.it/eventi/trani-2026-12-08-aspettando-il-natal
+ e-al-teatro-mimesis-la-tradizionale-tombolata-alla-tranese-tra-ra.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:bisceglie-2026-12-08-bisceglie-open-day-e-presentazione-della-stagione-
  t-essere-teatro@chesifacerignola
 DTSTAMP:20261208T000000Z
