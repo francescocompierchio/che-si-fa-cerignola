@@ -1313,6 +1313,27 @@ URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-12-hermosa-dj-kii-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:lucera-2026-12-12-lucera-note-storie-e-liberta-mario-rosini-andrea-saba
+ tino@chesifacerignola
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Lucera | Note\, Storie e Libertà – Mario Rosini & Andrea Sabatin
+ o – Lucera
+LOCATION:Masseria Sant’Agapito\, c.da Santa Caterina di RipatettaLucera -
+  San Giusto\, Lucera
+DESCRIPTION:Sab 12 Dic 2026 · Ore 20:30\nSabato 12 dicembre 2026\, alle or
+ e 20.30\, la Masseria Sant’Agapito di Lucera ospita il concerto “Note\
+ , Storie e Libertà”\, con Mario Rosini alla voce e al pianoforte e Andr
+ ea Sabatino alla tromba. L’appuntamento\, inserito\nAccesso: Ingresso gr
+ atuito\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifa
+ cerignola.it/eventi/lucera-2026-12-12-lucera-note-storie-e-liberta-mario-r
+ osini-andrea-sabatino.html
+URL:https://chesifacerignola.it/eventi/lucera-2026-12-12-lucera-note-storie
+ -e-liberta-mario-rosini-andrea-sabatino.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-12-12-villaggio-di-babbo-natale@chesifacerignola
 DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20261212

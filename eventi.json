@@ -383,6 +383,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335514.html"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
     "categoria": "Locali & Serate",
@@ -394,10 +395,10 @@
     "indirizzoMappa": "COPA PAN PUB, Bisceglie",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=10&eventid=199819",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=10&eventid=199819"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -409,8 +410,7 @@
     "indirizzoMappa": "PAPONE 2.0, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=10&eventid=199852",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=10&eventid=199852"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338814_20261130_170011.jpg",
@@ -619,6 +619,21 @@
     "costo": "Consulta la biglietteria",
     "descrizione": "Serata in discoteca pubblicata in biglietteria. Verifica disponibilità e condizioni di ingresso.",
     "fonteUrl": "https://www.ticketsms.it/event/Hermosa-Dj-Kii--Don-Rafaelo-At-Vyon-Club-Bisceglie-Idol-Club-12-12-2026"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/339882_20261208_124233.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Lucera",
+    "categoria": "Musica & Concerti",
+    "titolo": "Lucera | Note, Storie e Libertà – Mario Rosini & Andrea Sabatino",
+    "dataTesto": "Sab 12 Dic 2026 · Ore 20:30",
+    "dataInizio": "2026-12-12",
+    "dataFine": "2026-12-12",
+    "luogo": "Masseria Sant’Agapito",
+    "indirizzoMappa": "Masseria Sant’Agapito, c.da Santa Caterina di RipatettaLucera - San Giusto, Lucera",
+    "costo": "Ingresso gratuito",
+    "descrizione": "Sabato 12 dicembre 2026, alle ore 20.30, la Masseria Sant’Agapito di Lucera ospita il concerto “Note, Storie e Libertà”, con Mario Rosini alla voce e al pianoforte e Andrea Sabatino alla tromba. L’appuntamento, inserito",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/339882.html"
   },
   {
     "locandinaUrl": "https://cdn-az.allevents.in/events8/banners/1184cce0fe75bfc5bedb2ee9355f06117154c08bf962ea4d9474dfbd14f7a66a-rimg-w1200-h1697-dce8e8d8-gmir?v=1795885795",
