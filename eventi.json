@@ -222,6 +222,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335514.html"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
     "categoria": "Locali & Serate",
@@ -233,10 +234,10 @@
     "indirizzoMappa": "COPA PAN PUB, Bisceglie",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=7&eventid=199819",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=7&eventid=199819"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -248,8 +249,7 @@
     "indirizzoMappa": "PAPONE 2.0, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=7&eventid=199852",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=7&eventid=199852"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338814_20261130_170011.jpg",
@@ -387,6 +387,7 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/pink-christmas-party-at-beauty-factory-manfredonia-11-dicembre-2026/"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -398,8 +399,7 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=11&eventid=199916",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=11&eventid=199916"
   },
   {
     "tipoContenuto": "evento",
