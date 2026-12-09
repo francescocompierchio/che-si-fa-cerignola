@@ -317,6 +317,19 @@ URL:https://chesifacerignola.it/eventi/lucera-2026-12-12-lucera-note-storie
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2026-12-12-the-peak@chesifacerignola
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:THE PEAK – Barletta
+LOCATION:Viale Regina Elena 100\, Barletta
+DESCRIPTION:Sab 12 Dic 2026 · Ore 23:59\nSerata in club.\nAccesso: Consult
+ a la biglietteria\nVerifica variazioni\, orari e fonte nella scheda.\nhttp
+ s://chesifacerignola.it/eventi/barletta-2026-12-12-the-peak.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-12-the-peak.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-12-12-villaggio-di-babbo-natale@chesifacerignola
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261212

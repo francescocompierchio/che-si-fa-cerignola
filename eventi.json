@@ -505,6 +505,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/339882.html"
   },
   {
+    "locandinaUrl": "https://images.xceed.me/events/banners/the-peak-barletta-xceed-square-dbaf.jpg?w=1920&h=1080&ar=16:9&fm=auto",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Locali & Serate",
+    "titolo": "THE PEAK",
+    "dataTesto": "Sab 12 Dic 2026 · Ore 23:59",
+    "dataInizio": "2026-12-12",
+    "dataFine": "2026-12-12",
+    "luogo": "Luma Club",
+    "indirizzoMappa": "Viale Regina Elena 100, Barletta",
+    "costo": "Consulta la biglietteria",
+    "descrizione": "Serata in club.",
+    "fonteUrl": "https://xceed.me/it/barletta/event/the-peak/255783"
+  },
+  {
     "locandinaUrl": "https://cdn-az.allevents.in/events8/banners/1184cce0fe75bfc5bedb2ee9355f06117154c08bf962ea4d9474dfbd14f7a66a-rimg-w1200-h1697-dce8e8d8-gmir?v=1795885795",
     "tipoContenuto": "evento",
     "citta": "Barletta",
