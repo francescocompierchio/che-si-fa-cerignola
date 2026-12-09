@@ -1034,6 +1034,25 @@ URL:https://chesifacerignola.it/eventi/foggia-2026-12-11-foggia-riusi-amo-d
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:foggia-2026-12-11-foggia-saverio-di-jorio-presenta-custodire-la-terra@c
+ hesifacerignola
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Foggia | Saverio di Jorio presenta Custodire la Terra – Foggia
+LOCATION:Fondazione dei Monti Uniti di Foggia\, Via Arpi\, 152\, Foggia
+DESCRIPTION:Ven 11 Dic 2026\nSaverio di Jorio presenta il libro Custodire l
+ a Terra\, dedicato alla terra come patrimonio da conoscere\, rispettare e 
+ custodire. L’incontro si terrà venerdì 11 dicembre 2026 alle ore 18 ne
+ lla Sala “Rosa del Vento” della\nAccesso: Ingresso libero\nVerifica va
+ riazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi
+ /foggia-2026-12-11-foggia-saverio-di-jorio-presenta-custodire-la-terra.htm
+ l
+URL:https://chesifacerignola.it/eventi/foggia-2026-12-11-foggia-saverio-di-
+ jorio-presenta-custodire-la-terra.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:manfredonia-2026-12-11-manfredonia-paladini-di-francia-spada-avete-voi-
  spada-avete-io@chesifacerignola
 DTSTAMP:20261209T000000Z
