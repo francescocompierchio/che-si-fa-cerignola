@@ -1165,6 +1165,22 @@ URL:https://chesifacerignola.it/eventi/barletta-2026-12-12-classic-saturday
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:bisceglie-2026-12-12-harmonia-con-fedele@chesifacerignola
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Harmonia con Fedele – Bisceglie
+LOCATION:Divine Club\, Bisceglie\, BT\, Italia
+DESCRIPTION:Sab 12 Dic 2026 · Ore 23:00\nSerata pubblicata sul calendario 
+ Nightz. Verifica condizioni di ingresso e disponibilità con il locale.\nA
+ ccesso: Consulta la fonte\nVerifica variazioni\, orari e fonte nella sched
+ a.\nhttps://chesifacerignola.it/eventi/bisceglie-2026-12-12-harmonia-con-f
+ edele.html
+URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-12-harmonia-con-fe
+ dele.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:bisceglie-2026-12-12-hermosa-dj-kii-don-rafaelo-at-vyon-club@chesifacer
  ignola
 DTSTAMP:20261209T000000Z
