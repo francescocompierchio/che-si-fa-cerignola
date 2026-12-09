@@ -73,7 +73,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338682.html"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Locali & Serate",
@@ -85,7 +84,8 @@
     "indirizzoMappa": "GOLD FASHION, Cerignola",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=5&eventid=199760"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=3&eventid=199760",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/339818_20261207_172937.jpg",
