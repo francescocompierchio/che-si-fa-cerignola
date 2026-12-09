@@ -1163,6 +1163,22 @@ URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-12-hermosa-dj-kii-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:bisceglie-2026-12-12-hermosa-puro-perreo@chesifacerignola
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Hermosa – Puro Perreo – Bisceglie
+LOCATION:Vyon Club\, Via Copenaghen 2\, Bisceglie\, BT\, Italia
+DESCRIPTION:Sab 12 Dic 2026 · Ore 23:00\nSerata pubblicata sul calendario 
+ Nightz. Verifica condizioni di ingresso e disponibilità con il locale.\nA
+ ccesso: Consulta la fonte\nVerifica variazioni\, orari e fonte nella sched
+ a.\nhttps://chesifacerignola.it/eventi/bisceglie-2026-12-12-hermosa-puro-p
+ erreo.html
+URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-12-hermosa-puro-pe
+ rreo.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:lucera-2026-12-12-lucera-note-storie-e-liberta-mario-rosini-andrea-saba
  tino@chesifacerignola
 DTSTAMP:20261209T000000Z
@@ -1459,6 +1475,22 @@ DESCRIPTION:Sab 19 Dic 2026 · Ore 22:00\nSabato 19 dicembre 2026 torna a M
  ro-e-cyrox.html
 URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-19-marechia-xmas
  -night-2026-dj-set-con-ambro-e-cyrox.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bisceglie-2026-12-19-meravigliosamente-vintage@chesifacerignola
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Meravigliosamente Vintage – Bisceglie
+LOCATION:Divine Club\, Bisceglie\, BT\, Italia
+DESCRIPTION:Sab 19 Dic 2026 · Ore 23:00\nSerata pubblicata sul calendario 
+ Nightz. Verifica condizioni di ingresso e disponibilità con il locale.\nA
+ ccesso: Consulta la fonte\nVerifica variazioni\, orari e fonte nella sched
+ a.\nhttps://chesifacerignola.it/eventi/bisceglie-2026-12-19-meravigliosame
+ nte-vintage.html
+URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-19-meravigliosamen
+ te-vintage.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
