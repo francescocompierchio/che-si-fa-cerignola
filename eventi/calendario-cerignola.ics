@@ -47,6 +47,23 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-09-serata-quiz-il-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-10-cerignola-e-ora-di-crescere@chesifacerignola
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Cerignola | È ora di crescere! – Cerignola
+LOCATION:Cercat Cerignola
+DESCRIPTION:Gio 10 Dic 2026 · Ore 17:30\nGiovedì 10 dicembre 2026\, dalle
+  ore 17.30\, presso il Cercat di Cerignola\, in via Urbe angolo via La Spe
+ zia\, si svolge “È ora di crescere!”\, il secondo evento di dissemina
+ zione e promozione del progetto Spazio Aperto\, riv\nAccesso: Ingresso lib
+ ero\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacer
+ ignola.it/eventi/cerignola-2026-12-10-cerignola-e-ora-di-crescere.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-10-cerignola-e-ora
+ -di-crescere.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-11-la-porticina-dell-elfo-laboratorio-a-torre-alemann
  a@chesifacerignola
 DTSTAMP:20261209T000000Z
@@ -116,6 +133,24 @@ DESCRIPTION:Dom 13 Dic 2026\nCerignola\, al Teatro Mercadante il Concerto d
  ro-mercadante-il-concerto-di-scambio-culturale-corea-italia.html
 URL:https://chesifacerignola.it/eventi/cerignola-2026-12-13-cerignola-al-te
  atro-mercadante-il-concerto-di-scambio-culturale-corea-italia.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-13-natale-al-borgo-antico-il-presepe-vivente-nei-vico
+ li-di-cerignola@chesifacerignola
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261218
+SUMMARY:Natale al Borgo Antico\, il Presepe Vivente nei vicoli di Cerignola
+  – Cerignola
+LOCATION:Borgo Antico\, Cerignola
+DESCRIPTION:Dal 13 Dic al 17 Dic 2026\nNatale al Borgo Antico\, il Presepe 
+ Vivente nei vicoli di Cerignola presso Borgo Antico (Cerignola).\nAccesso:
+  Gratuito\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://ches
+ ifacerignola.it/eventi/cerignola-2026-12-13-natale-al-borgo-antico-il-pres
+ epe-vivente-nei-vicoli-di-cerignola.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-13-natale-al-borgo
+ -antico-il-presepe-vivente-nei-vicoli-di-cerignola.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

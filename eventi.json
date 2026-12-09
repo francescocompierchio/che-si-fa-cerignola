@@ -148,6 +148,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/339455.html"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340057_20261209_105938.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Attività diurne",
+    "titolo": "Cerignola | È ora di crescere!",
+    "dataTesto": "Gio 10 Dic 2026 · Ore 17:30",
+    "dataInizio": "2026-12-10",
+    "dataFine": "2026-12-10",
+    "luogo": "Cercat Cerignola",
+    "indirizzoMappa": "Cercat Cerignola",
+    "costo": "Ingresso libero",
+    "descrizione": "Giovedì 10 dicembre 2026, dalle ore 17.30, presso il Cercat di Cerignola, in via Urbe angolo via La Spezia, si svolge “È ora di crescere!”, il secondo evento di disseminazione e promozione del progetto Spazio Aperto, riv",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340057.html"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/339617_20261205_184119.jpg",
     "tipoContenuto": "evento",
     "citta": "Andria",
@@ -342,6 +357,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332980.html"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340070_20261209_111119.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Attività diurne",
+    "titolo": "Foggia | Riusi-AMO, Doni-AMO, Aiuti-AMO: Un aiuto per Gaza",
+    "dataTesto": "Dal 11 Dic al 13 Dic 2026",
+    "dataInizio": "2026-12-11",
+    "dataFine": "2026-12-13",
+    "luogo": "Centro Diocesano Oratori dell’Arcidiocesi di Foggia-Bovino Foggia",
+    "indirizzoMappa": "Centro Diocesano Oratori dell’Arcidiocesi di Foggia-Bovino Foggia",
+    "costo": "Ingresso gratuito",
+    "descrizione": "Riusi-AMO, Doni-AMO, Aiuti-AMO: Un aiuto per Gaza si svolgerà l’11, 12 e 13 dicembre 2026 presso il Centro Diocesano Oratori dell’Arcidiocesi di Foggia-Bovino, in Via Oberdan 7 a Foggia. L’iniziativa di solidarietà, sost",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340070.html"
+  },
+  {
     "locandinaUrl": "https://images.xceed.me/events/banners/habibi-with-octave-one-live-venerdi-11-dicembre-2026-barletta-xceed-square-b7aa.jpg?w=1920&h=1080&ar=16:9&fm=auto",
     "tipoContenuto": "evento",
     "citta": "Barletta",
@@ -530,6 +560,20 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Mercatini straordinari del consorzio La Cicogna, dalle 07:00 alle 14:30 lungo il perimetro della Villa Comunale.",
     "fonteUrl": "https://puglia.piazzainfesta.it/cerignola/mercatini-straordinari-de-la-cicogna-137665"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Natale al Borgo Antico, il Presepe Vivente nei vicoli di Cerignola",
+    "dataTesto": "Dal 13 Dic al 17 Dic 2026",
+    "dataInizio": "2026-12-13",
+    "dataFine": "2026-12-17",
+    "luogo": "Borgo Antico",
+    "indirizzoMappa": "Borgo Antico, Cerignola",
+    "costo": "Gratuito",
+    "descrizione": "Natale al Borgo Antico, il Presepe Vivente nei vicoli di Cerignola presso Borgo Antico (Cerignola).",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/natale-al-borgo-antico-il-presepe-vivente-nei-vicoli-di-cerignola/"
   },
   {
     "locandinaUrl": "https://images.xceed.me/events/banners/domenica-13-dicembre-indie-italy-at-atrio22-barletta-xceed-square-08b0.jpg?w=1920&h=1080&ar=16:9&fm=auto",
