@@ -211,6 +211,16 @@ async function verificaStaseraCerignola(browser, errors) {
       "Tab prosegue dalla data selezionata");
     assert.equal(await page.locator('[data-smart-filter="TONIGHT"]').getAttribute("aria-pressed"), "false");
     assert.deepEqual(await page.locator("#events-container details h3").allTextContents(), ["Laboratorio di domani"]);
+    // Il filtro Domani rapido sostituisce Gratis e rispetta la città.
+    const quickTomorrow=page.locator('[data-smart-filter="TOMORROW"]');
+    assert.equal(await page.locator('[data-smart-filter="FREE"]').count(),0);
+    await quickTomorrow.click();
+    assert.equal(await quickTomorrow.getAttribute("aria-pressed"),"true");
+    assert.equal(await page.locator("#csf-events-title").innerText(),"Cosa fare domani");
+    assert.match(await page.locator("#csf-options-status").innerText(),/Domani/);
+    assert.deepEqual(await page.locator("#events-container details h3").allTextContents(), ["Laboratorio di domani"]);
+    await quickTomorrow.click();
+    assert.equal(await quickTomorrow.getAttribute("aria-pressed"),"false");
     await page.locator("#quick-weekend").click();
     const lunedi = agenda.locator(".agenda-date-btn").nth(3);
     assert.match(await lunedi.innerText(), /1 evento/, "Il conteggio include anche i giorni fuori dal weekend attivo");
@@ -577,6 +587,12 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.locator("#csf-discovery-options").evaluate(el=>el.open=false);
     const capodannoRapido=page.locator("#csf-new-year-shortcut");
     assert.ok(await capodannoRapido.isVisible(),"Capodanno accessibile direttamente dalla home");
+    const shortcutsLayout=await page.evaluate(()=>{
+      const a=document.querySelector("#csf-discovery-options").getBoundingClientRect();
+      const b=document.querySelector("#csf-new-year-shortcut").getBoundingClientRect();
+      return {a:{top:a.top,right:a.right,height:a.height},b:{top:b.top,left:b.left,height:b.height}};
+    });
+    assert.ok(Math.abs(shortcutsLayout.a.top-shortcutsLayout.b.top)<2&&shortcutsLayout.a.right<=shortcutsLayout.b.left&&shortcutsLayout.a.height>=44&&shortcutsLayout.b.height>=44,"Data e Capodanno affiancati");
     await capodannoRapido.click();
     assert.equal(await capodannoRapido.getAttribute("aria-pressed"),"true");
     assert.equal(await page.locator("#agenda-new-year").getAttribute("aria-pressed"),"true");

@@ -53,8 +53,10 @@ const profiles = [
           await target.locator(".details-body").waitFor({ state: "visible" });
           await target.locator("img[src]").evaluateAll(images => Promise.allSettled(images.map(img => img.decode())));
           await capture("event-open", target);
-          await page.evaluate(() => window.scrollTo(0, 0));
+          await target.evaluate(el => { el.open = false; });
+          await page.evaluate(() => window.scrollTo({top:0,left:0,behavior:"instant"}));
           const filter = page.locator('[data-smart-filter="NIGHT"]');
+          await filter.scrollIntoViewIfNeeded();
           await filter.click();
           await page.locator("#events-container").waitFor();
           await page.locator(".smart-filters").scrollIntoViewIfNeeded();
@@ -69,4 +71,4 @@ const profiles = [
     fs.writeFileSync(path.join(out, "report.json"), JSON.stringify(report, null, 2));
     await browser.close();
   }
-})().catch(err => { console.error("Visual capture failed:", err.name); process.exitCode = 1; });
+})().catch(err => { console.error("Visual capture failed:", err.name, String(err.message).slice(0,1800)); process.exitCode = 1; });
