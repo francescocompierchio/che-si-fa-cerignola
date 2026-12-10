@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "a71d5ef2-cc46-4e51-95bd-4960b01e1933",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Blue Tango Night – Tango argentino",
+    "citta": "Manfredonia",
+    "categoria": "Locali & Serate",
+    "luogo": "Café des Artistes",
+    "dataInizio": "2026-12-10",
+    "dataFine": "2026-12-10",
+    "dataTesto": "Ore 20:00 / 20:30 (orario da confermare)",
+    "indirizzoMappa": "Corso Manfredi 204, Manfredonia",
+    "descrizione": "Serata di tango argentino organizzata con Mat Tango Studio ASD. La descrizione pubblica indica le 20:00, mentre il calendario riporta le 20:30: confermare con il locale.",
+    "costo": "Ingresso libero, su prenotazione",
+    "fonteUrl": "https://manfredoniaeventi.com/evento/blue-tango-night-serata-di-tango-argentino-cafe-des-artistes-manfredonia-10-dicembre-2026/",
+    "inEvidenza": false
+  }
+}
