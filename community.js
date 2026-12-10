@@ -13,37 +13,49 @@
     for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
     return n;
   };
-  const root=$("aside",null,{id:"csfc","aria-label":"Community"});
-  const toggle=$("button","Community",{id:"csfc-toggle",type:"button","aria-expanded":"false","aria-controls":"csfc-panel"});
+  const root=$("aside",null,{id:"csfc","aria-label":"Chat Live"});
+  const toggle=$("button","Chat Live",{id:"csfc-toggle",type:"button","aria-expanded":"false","aria-controls":"csfc-panel"});
   const panel=$("section",null,{id:"csfc-panel",hidden:"",role:"region","aria-labelledby":"csfc-title"});
-  const title=$("h2","Che Si Fa Community",{id:"csfc-title"});
-  const close=$("button","Chiudi",{type:"button","aria-label":"Chiudi community"});
-  const header=$("header");header.append(title,close);
+  const title=$("h2","Chat Live",{id:"csfc-title"});
+  const connection=$("span","Connessione…",{id:"csfc-connection","aria-live":"polite"});
+  const heading=$("div",null,{class:"csfc-heading"});heading.append(title,connection);
+  const close=$("button","×",{type:"button","aria-label":"Chiudi community"});
+  const header=$("header");header.append(heading);
   const status=$("div","",{id:"csfc-status",role:"status"});
-  const info=$("small",guestMode?"Accesso ospite senza email. Non condividere dati personali.":"Il tuo indirizzo Google completo sarà visibile agli iscritti quando pubblichi un messaggio. Non condividere altri dati personali.",{id:"csfc-email-notice"});
+  const info=$("small",guestMode?"Chat moderata. Gli abusi possono comportare la sospensione dell’accesso.":"Il tuo indirizzo Google completo sarà visibile agli iscritti quando pubblichi un messaggio. Non condividere altri dati personali.",{id:"csfc-email-notice"});
   const feed=$("div",null,{id:"csfc-feed",role:"log","aria-label":"Conversazione pubblica"});
   const older=$("button","Carica messaggi precedenti",{type:"button",hidden:"",id:"csfc-older"});
-  const rulesNotice=$("small","Community riservata ai maggiorenni. ",{id:"csfc-rules-notice"});
-  const privacy=$("a","Regole e informativa privacy",{href:"community-privacy.html",target:"_blank",rel:"noopener noreferrer"});rulesNotice.append(privacy);
+  const rulesNotice=$("small","18+ · ",{id:"csfc-rules-notice"});
+  const privacy=$("a","Privacy e regole",{href:"community-privacy.html",target:"_blank",rel:"noopener noreferrer"});rulesNotice.append(privacy);
   const login=$("button","Accedi con Google",{id:"csfc-admin-login",type:"button",class:"csfc-primary"});
   login.hidden=guestMode&&!adminEntry;
   const browserHint=$("small","L’accesso si apre nella stessa pagina e torna direttamente alla Community.",{hidden:""});
   const logout=$("button","Esci",{type:"button",hidden:"",class:"csfc-logout"});
   const actions=$("div",null,{class:"csfc-header-actions"});actions.append(logout,close);header.append(actions);
   const identity=$("small","",{id:"csfc-identity"});
-  const msg=$("textarea",null,{required:"",maxlength:"300",rows:"3",placeholder:"Scrivi un messaggio sugli eventi…","aria-label":"Messaggio"});
-  const send=$("button","Invia messaggio",{type:"submit",class:"csfc-primary"});
-  const form=$("form",null,{hidden:""});form.append(identity,msg,send);
+  const msg=$("textarea",null,{required:"",maxlength:"300",rows:"1",placeholder:"Scrivi un messaggio…","aria-label":"Messaggio"});
+  const send=$("button","Invia",{type:"submit",class:"csfc-primary","aria-label":"Invia messaggio"});
+  const form=$("form",null,{hidden:""});const composer=$("div",null,{class:"csfc-composer"});composer.append(msg,send);form.append(identity,composer);
   const mod=$("div",null,{id:"csfc-moderation",hidden:"","aria-label":"Segnalazioni"});
-  panel.append(header,info,status,older,feed,rulesNotice,login,browserHint,form,mod);
+  const note=$("div",null,{class:"csfc-note"});note.append(info,rulesNotice);
+  panel.append(header,note,older,feed,status,login,browserHint,form,mod);
   root.append(toggle,panel);document.body.append(root);
   let app,auth,db,user,authUnsub,off=[],generation=0,opening=false,moderator=false,blocked=false;
   let authInit,persistenceLimited=false;
   const stop=()=>{generation++;for(const f of off.splice(0))f();feed.replaceChildren();older.hidden=true;mod.replaceChildren();if(db)db.goOffline();};
-  const error=()=>{status.textContent="Community temporaneamente non disponibile. Nessun messaggio è stato pubblicato automaticamente.";};
+  const error=()=>{status.textContent="Chat non disponibile. Riprova.";connection.textContent="Non connessa";connection.setAttribute("data-connected","false");};
   const listen=(q,cb)=>{q.on("value",cb,error);const cancel=()=>{q.off("value",cb);const i=off.indexOf(cancel);if(i>=0)off.splice(i,1);};off.push(cancel);return cancel;};
   function button(label,fn){const n=$("button",label,{type:"button"});n.addEventListener("click",async()=>{n.disabled=true;try{await fn();}catch{error();}finally{n.disabled=false;}});return n;}
   function safeText(v){return typeof v==="string"?v:"";}
+  // Solo presentazione: il codice originale resta invariato per identità, ban e storico.
+  const animals="Alce Cane Gatto Panda Volpe Orso Koala Geco Tasso Lupo Riccio Gufo Corvo Cervo Falco Delfino Lontra Pinguino Polpo Tigre Leone Kiwi Lama Camaleonte Capibara Lemure Squalo Drago Goku Pupazzo Scorbiatto Folletto Robot Ninja Pirata Mago Yeti Dinosauro Scoiattolo Coniglio Criceto Procione Coyote Fenice Grifone Unicorno Tapiro PandaRosso Bisonte Tricheco Pellicano Pappagallo Iguana Rospo Axolotl Marmotta Suricato Gabbiano Canguro Tucano Coccodrillo Ranocchio Astronauta Samurai".split(" ");
+  const traits="Cosmico Sprint Pop Turbo Magico Saggio Allegro Gentile Curioso Solare Lunare Stellare Segreto Rapido Calmo Ribelle Nobile Mitico Elettrico Galattico Agile Sognatore Viaggiatore Notturno Brillante Fortunato Creativo Spaziale Zen Rock Funky Jazz Disco Vintage Pixel Glitch Rocket Flash Misterioso Coraggioso Felice Sorridente Saltellante Volante Cantante Ballerino Esploratore Avventuroso Goloso Frizzante Croccante Morbido Piumato Pacifico Sportivo Sprintoso Scattante Leggero Vivace Sveglio Tranquillo Sonoro Colorato Fantastico".split(" ");
+  const colors="Blu Verde Oro Argento Corallo Ambra Indaco Viola Rame Rubino Smeraldo Perla Turchese Grafite Acqua Cobalto Zaffiro Ametista Ocra Avorio Menta Lime Mango Cielo".split(" ");
+  function friendlyName(nick){
+    const m=/^Ospite ([0-9a-f]{12}|[0-9a-f]{16})$/.exec(safeText(nick));if(!m)return safeText(nick);
+    const h=m[1];let n=2166136261;for(const ch of h){n=Math.imul(n^ch.charCodeAt(0),16777619)>>>0;}
+    return animals[n%animals.length]+" "+traits[Math.floor(n/animals.length)%traits.length]+" "+colors[Math.floor(n/(animals.length*traits.length))%colors.length];
+  }
   function checkText(t){return t.length>0&&t.length<=300&&!/(https?:|www\.|[\w.+-]+@[\w.-]+\.[a-z]{2,}|\d[\d\s-]{7,}\d)/i.test(t);}
   function identityFromEmail(u){
     if(!u?.emailVerified||typeof u.email!=="string"||u.email.length>254||! /^[A-Za-z0-9._+%-]+@[A-Za-z0-9.-]+$/.test(u.email))return null;
@@ -91,9 +103,9 @@
   async function refresh(){
     stop();const g=generation;moderator=false;blocked=false;
     const signed=!!user;
-    guestActive=false;liveActive=false;liveAlias=null;legacyAlias=null;lastSend=0;
+    guestActive=false;liveActive=false;liveAlias=null;legacyAlias=null;lastSend=0;connection.textContent="Connessione…";connection.setAttribute("data-connected","false");
     login.hidden=(guestMode&&!adminEntry)||(signed&&!user.isAnonymous);login.textContent=guestMode&&adminEntry?"Accesso amministratore":"Accedi con Google";login.disabled=false;rulesNotice.hidden=false;logout.hidden=!signed||!!user.isAnonymous;form.hidden=true;mod.hidden=true;browserHint.hidden=login.hidden||signed;
-    info.textContent=guestMode?"Accesso ospite senza email. I messaggi vengono moderati; usa la chat senza condividere dati personali.":"Il tuo indirizzo Google completo sarà visibile agli iscritti quando pubblichi un messaggio. Non condividere altri dati personali.";
+    info.textContent=guestMode?"Chat moderata. Gli abusi possono comportare la sospensione dell’accesso.":"Il tuo indirizzo Google completo sarà visibile agli iscritti quando pubblichi un messaggio. Non condividere altri dati personali.";
     if(!signed){status.textContent=guestMode?(adminEntry?"Accedi con il tuo account Google autorizzato.":"Accesso ospite non disponibile. Riapri la Community per riprovare."):"Accedi con Google per leggere e partecipare.";return;}
     db.goOnline();status.textContent="Connessione…";
     try{
@@ -113,40 +125,38 @@
         try{const hash=await window.crypto.subtle.digest("SHA-256",new TextEncoder().encode("csfc-guest:"+user.uid));legacyAlias=Array.from(new Uint8Array(hash).slice(0,6),n=>n.toString(16).padStart(2,"0")).join("");}catch{}
         if(g!==generation||panel.hidden)return;
       }
-      identity.textContent=guestActive?(moderator?"Amministratore · scrivi con alias automatico.":"Scrivi come ospite con alias automatico."):("Scrivi come "+verified.email+" (visibile agli iscritti).");
+      identity.textContent=guestActive?(moderator?"Modalità amministratore":liveAlias?"Tu: "+friendlyName("Ospite "+liveAlias):"Il tuo nome sarà assegnato automaticamente."):("Scrivi come "+verified.email+" (visibile agli iscritti).");
       if(!guestActive)info.textContent="Il tuo indirizzo Google completo sarà visibile agli iscritti quando pubblichi un messaggio. Non condividere altri dati personali.";
-      status.textContent=liveActive?"Chat pubblica in tempo reale · rispetta le regole.":persistenceLimited?"Accesso riuscito. Il browser potrebbe non conservare la sessione.":"Controllo automatico prima della pubblicazione.";form.hidden=false;send.disabled=false;
+      status.textContent=liveActive?"":persistenceLimited?"Accesso riuscito. Il browser potrebbe non conservare la sessione.":"Controllo automatico prima della pubblicazione.";form.hidden=false;send.disabled=false;
       const feedPath=guestActive?"guestPublished":"published";
+      listen(db.ref(".info/connected"),s=>{if(g!==generation||panel.hidden)return;const connected=s.val()===true;connection.textContent=connected?(liveActive?"● In diretta":"● Connessa"):"Riconnessione…";connection.setAttribute("data-connected",String(connected));});
       // Pagine limitate e ascoltate in tempo reale: nessun azzeramento alla chiusura dell'app.
       const pages=new Map(),bounds=new Map(),pageSizes=new Map(),pageSubs=new Map();let desiredPages=1;
       function renderFeed(scrollBottom){
         const all=new Map();for(const page of pages.values())for(const [id,value] of page)all.set(id,value);
         const rows=[...all].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
         const previousHeight=feed.scrollHeight,previousTop=feed.scrollTop;
+        const nearBottom=previousHeight-previousTop-(feed.clientHeight||0)<100;
         feed.replaceChildren();
         const lastPage=Math.max(0,...pages.keys());
         older.hidden=(pageSizes.get(lastPage)||0)<40||!liveActive||pages.size<desiredPages;
         if(!rows.length){feed.append($("div","Inizia la conversazione! Quali eventi consigli?",{class:"csfc-empty"}));return;}
         for(const [key,v] of rows){
           const a=$("article"),h=$("div",null,{class:"csfc-row"});
-          h.append($("strong",safeText(v.nick)),button("Segnala",async()=>{
-            if(!confirm("Segnalare questo messaggio alla moderazione?"))return;
-            await db.ref("reports/"+user.uid).set({messageId:key,createdAt:firebase.database.ServerValue.TIMESTAMP,state:"pending"});
-            status.textContent="Segnalazione inviata.";
-          }));
+          h.append($("strong",friendlyName(v.nick)));
           a.classList.add("csfc-bubble");
           if(!guestActive&&v.nick===verified?.email)a.classList.add("csfc-bubble-own");
           const own=guestActive&&((liveAlias&&v.nick==="Ospite "+liveAlias)||(legacyAlias&&v.nick==="Ospite "+legacyAlias));
           if(own)a.classList.add("csfc-bubble-own");
-          if(guestActive&&(moderator||own)){
-            h.append(button(own?"Elimina":"Rimuovi",async()=>{if(!confirm("Rimuovere il messaggio?"))return;await db.ref().update({["guestPublished/"+key]:null,["authors/"+key]:null});}));
+          if(guestActive&&moderator){
+            h.append(button("Elimina",async()=>{if(!confirm("Rimuovere il messaggio?"))return;await db.ref().update({["guestPublished/"+key]:null,["authors/"+key]:null});}));
           }
-          if(moderator&&guestActive)h.append(button("Blocca autore",async()=>{if(!confirm("Bloccare l’autore e rimuovere il messaggio?"))return;const author=(await db.ref("authors/"+key).once("value")).val();if(typeof author!=="string"||!author)throw Error("missing author");await db.ref().update({["bans/"+author]:true,["guestPublished/"+key]:null,["authors/"+key]:null});}));
+          if(moderator&&guestActive)h.append(button("Blocca utente",async()=>{if(!confirm("Bloccare l’autore e rimuovere il messaggio?"))return;const author=(await db.ref("authors/"+key).once("value")).val();if(typeof author!=="string"||!author)throw Error("missing author");await db.ref().update({["bans/"+author]:true,["guestPublished/"+key]:null,["authors/"+key]:null});}));
           a.append(h,$("p",safeText(v.text)));
           if(Number.isFinite(v.createdAt)){const date=new Date(v.createdAt);if(!Number.isNaN(date.getTime()))a.append($("time",date.toLocaleString("it-IT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"}),{datetime:date.toISOString()}));}
           feed.append(a);
         }
-        if(scrollBottom)feed.scrollTop=feed.scrollHeight;else feed.scrollTop=Math.max(0,previousTop+feed.scrollHeight-previousHeight);
+        if(scrollBottom&&nearBottom)feed.scrollTop=feed.scrollHeight;else feed.scrollTop=Math.max(0,previousTop+feed.scrollHeight-previousHeight);
       }
       function subscribePage(index,before){
         const prior=pageSubs.get(index);if(prior&&prior.before===before)return;
@@ -183,7 +193,7 @@
             const a=$("article");a.append($("p","Messaggio segnalato: "+safeText(v.messageId)));
             const details=$("p","Caricamento del contenuto segnalato…");a.append(details);
             Promise.all([db.ref("published/"+v.messageId).once("value"),guestMode?db.ref("guestPublished/"+v.messageId).once("value"):Promise.resolve(null)]).then(([legacy,guest])=>{
-              const m=guest?.val()||legacy.val();details.textContent=m?safeText(m.nick)+": "+safeText(m.text):"Messaggio già rimosso.";
+              const m=guest?.val()||legacy.val();details.textContent=m?friendlyName(m.nick)+": "+safeText(m.text):"Messaggio già rimosso.";
             }).catch(()=>{details.textContent="Contenuto non disponibile.";});
             a.append(button("Rimuovi messaggio",async()=>{if(!confirm("Rimuovere questo messaggio?"))return;const ch={};ch["published/"+v.messageId]=null;if(guestMode)ch["guestPublished/"+v.messageId]=null;ch["authors/"+v.messageId]=null;ch["reports/"+uid+"/state"]="resolved";await db.ref().update(ch);}),button("Sospendi autore e rimuovi",async()=>{
               if(!confirm("Sospendere l'autore e rimuovere il messaggio?"))return;
@@ -217,7 +227,7 @@
         const id=db.ref("guestPublished").push().key,ts=firebase.database.ServerValue.TIMESTAMP,changes={};
         changes["guestPublished/"+id]={nick:"Ospite "+liveAlias,text:t,createdAt:ts};changes["authors/"+id]=user.uid;changes["liveReview/"+id]=true;changes["liveRate/"+user.uid]={messageId:id,createdAt:ts};
         if(!previousAlias){changes["liveAliases/"+user.uid]=liveAlias;changes["liveAliasOwners/"+liveAlias]=user.uid;}
-        await db.ref().update(changes);lastSend=Date.now();msg.value="";status.textContent="Messaggio pubblicato nella chat.";identity.textContent=(moderator?"Amministratore · ":"")+"Ospite "+liveAlias;
+        await db.ref().update(changes);lastSend=Date.now();msg.value="";status.textContent="";identity.textContent=(moderator?"Amministratore · ":"Tu: ")+friendlyName("Ospite "+liveAlias);feed.scrollTop=feed.scrollHeight;
       }catch{liveAlias=previousAlias;status.textContent="Invio non riuscito: attendi qualche secondo e riprova.";}
       finally{send.disabled=false;}return;
     }
