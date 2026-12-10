@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "0388e981-9ef3-4400-8d01-a0331ba8c858",
+  "action": "inserisci",
+  "event": {
+    "titolo": "New Year's Eve – Capodanno 2027 al Divine Club",
+    "citta": "Bisceglie",
+    "categoria": "Locali & Serate",
+    "luogo": "Divine Club – Invernale",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "dataTesto": "Ore 21:30–04:00 del 1° gennaio",
+    "indirizzoMappa": "Viale Ponte Lama 9, Bisceglie (BT)",
+    "descrizione": "Veglione di San Silvestro con musica elettronica e house al Divine Club Invernale. Prenotazione obbligatoria.",
+    "costo": "Da 16,50 € secondo la biglietteria",
+    "fonteUrl": "https://www.ticketsms.it/it/event/New-Years-Eve-Capodanno-2027-Bisceglie-Divine-Club-Invernale-31-12-2026",
+    "inEvidenza": false
+  }
+}
