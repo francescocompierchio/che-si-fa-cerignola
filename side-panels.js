@@ -10,7 +10,7 @@
  const mk=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
  const menu={
  left:[["city","⌖ Eventi per comune"],["popular","↗ Più aperti"],["tonight","☾ Dove andare stasera"],["next","▦ Prossimi 7 giorni"],["places","⌖ Luoghi e indicazioni"],["surprise","🎲 Sorprendimi"]],
- right:[["recommend","✦ Consigliati per te"],["news","◉ Novità dall'ultimo controllo"],["recent","◷ Visti di recente"],["saved","☆ La mia agenda"],["prefs","⚙ Le mie preferenze"],["report","＋ Segnala un evento"]]
+ right:[["recommend","✦ Consigliati per te"],["news","◉ Novità dall'ultimo controllo"],["recent","◷ Visti di recente"],["saved","☆ La mia agenda"],["prefs","⚙ Le mie preferenze"],["radio","♫ Radio e musica"],["report","＋ Segnala un evento"]]
  };
  function busy(){return !!document.querySelector("dialog[open],.modal-backdrop.open,.venues-drawer.open")||!!$("csfc-panel")?.getClientRects().length&&getComputedStyle($("csfc-panel")).visibility!=="hidden"&&!$("csfc-panel").hidden;}
  function reset(){queryRicerca="";$("search-input").value="";impostaModalitaRapida("ALL");}
@@ -46,6 +46,13 @@
   if(action==="surprise"){close();reset();$("surprise-me").click();return;}
   if(action==="saved"){close();reset();$("dock-saved").click();return;}
   if(action==="report"){close();$("btn-segnala-evento").click();return;}
+  if(action==="radio"){
+   host.append(mk("p","Ascolta le dirette aggiornate sui siti ufficiali. Le emittenti gestiscono la riproduzione; non trasmettiamo i loro brani dentro Che Si Fa."));
+   for(const [label,url,desc] of [["Radio Italia","https://www.radioitalia.it/","Hit e musica italiana"],["m2o","https://www.m2o.it/webradio/","Dance, house e musica da serata"]]){
+    const link=mk("a","", "csf-side-radio-link");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.append(mk("strong",label+" ↗"),mk("small",desc+" · sito ufficiale"));host.append(link);
+   }
+   return;
+  }
   if(action==="city"||action==="places"){
    host.append(mk("p",action==="city"?"Scegli il comune, senza condividere la tua posizione.":"Scegli un comune e apri il navigatore per raggiungere la sede."));
    const results=mk("div","","csf-side-results");
