@@ -1389,6 +1389,20 @@ main{max-width:820px}
 #events-container details.is-featured [data-csf-event-stats]{color:#e1e9f8}
 #events-container .csf-poster-stage{margin:0 0 13px;border-radius:16px;background:#081526;border:1px solid #ffffff24;display:grid;place-items:center;overflow:hidden}
 #events-container .csf-poster-stage[hidden]{display:none}
+#events-container .csf-gallery-stage{min-width:0;width:100%;display:block}
+#events-container .csf-gallery-track{display:flex;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;min-width:0}
+#events-container .csf-gallery-track::-webkit-scrollbar{display:none}
+#events-container .csf-gallery-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;place-items:center}
+#events-container .csf-gallery-stage .csf-gallery-slide .event-poster{width:100%;height:auto;max-height:min(67vh,620px);object-fit:contain}
+#events-container .csf-gallery-caption{color:#f3d9a0;background:#081526;font-size:.72rem;display:block;text-align:center;padding:5px 4px;line-height:1.35}
+#events-container .csf-gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 8px 8px;color:#f3d9a0;font-size:.8rem}
+#events-container .csf-gallery-controls button{font:inherit;font-size:1.2rem;line-height:1;min-width:44px;min-height:44px;border:1px solid #ffffff36;border-radius:10px;background:#ffffff14;color:#fff;cursor:pointer}
+#events-container .csf-gallery-controls button:disabled{opacity:.35}
+#events-container .csf-gallery-controls button:focus-visible,#events-container .csf-gallery-track:focus-visible{outline:2px solid #ffe09a;outline-offset:-3px}
+#events-container details:not([open]) .csf-gallery-slide:not(:first-child),#events-container details:not([open]) .csf-gallery-controls{display:none}
+#events-container details:not([open]) .csf-gallery-track{overflow:hidden}
+#events-container details:not([open]) .csf-gallery-stage .event-poster{max-height:230px;aspect-ratio:3/4}
+
 #events-container .csf-poster-stage .event-poster{width:100%;height:clamp(190px,52vw,280px);max-width:100%;max-height:none;object-fit:contain;display:block;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent}
 #events-container details[open] .csf-poster-stage .event-poster{height:auto;max-height:min(75vh,720px);width:auto;max-width:100%}
 #events-container .favorite-toggle{top:14px;right:14px;width:44px;height:44px;border-radius:14px;box-shadow:none}
@@ -2472,7 +2486,25 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     "descrizione": "SHADOW & GOLD — Gran Galà di Capodanno di ADE Rooftop & Luxury Space. In consolle Lady Vale, DJ, vocal producer e live vocal performer. Menù: ANTIPASTI — assiette norcina e casearia, salumi stagionati e formaggi d'alpeggio accompagnati da pane profumato; tentacolo di polpo sous vide su vellutata di patate francesi. PRIMI — strozzapreti in emulsione di pistacchio tostato e guanciale crispy; linguine trafilate al bronzo, estratto di polpo e doppia composizione di pomodorini confit. SECONDO — roast-beef rosé in cottura low & slow, velouté di verdure di stagione. Frutta esotica e dessert con i lievitati della tradizione. A mezzanotte lenticchie e cotechino in cottura lenta augurale. Beverage: selezione di vini e bollicine in abbinamento. Info e prenotazioni: +39 392 754 1248 · +39 349 786 1865. Prezzo e orario di ingresso non riportati nelle locandine; chiedere direttamente ad ADE. Evento comunicato direttamente dal locale.",
     "fonteUrl": "https://www.instagram.com/ade_rooftopluxuryspace/",
     "locandinaUrl": "https://chesifacerignola.it/locandine/ade-shadow-gold-2026-12-31.webp",
-    "inEvidenza": true
+    "inEvidenza": true,
+    "locandineExtra": [
+      {
+        "url": "https://chesifacerignola.it/locandine/ade-shadow-gold-02.avif",
+        "label": "Gran Galà"
+      },
+      {
+        "url": "https://chesifacerignola.it/locandine/ade-shadow-gold-03.avif",
+        "label": "Lady Vale in consolle"
+      },
+      {
+        "url": "https://chesifacerignola.it/locandine/ade-shadow-gold-04.avif",
+        "label": "Menu del cenone"
+      },
+      {
+        "url": "https://chesifacerignola.it/locandine/ade-shadow-gold-05.avif",
+        "label": "Info e prenotazioni"
+      }
+    ]
   },
   {
     "tipoContenuto": "evento",
@@ -4891,7 +4923,38 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
           }
           const stage = document.createElement("div");
           stage.className = "csf-poster-stage";
-          stage.appendChild(poster);
+          const immaginiExtra=(Array.isArray(ev.locandineExtra)?ev.locandineExtra:[]).slice(0,9).flatMap(item=>{
+            try{
+              const u=new URL(String(item.url||""),APP_URL),root=new URL("locandine/",APP_URL);
+              if(u.origin!==root.origin||!u.pathname.startsWith(root.pathname)||!/^[a-zA-Z0-9_-]+\.(?:avif|webp|png|jpe?g)$/i.test(u.pathname.slice(root.pathname.length)))return [];
+              return [{url:"locandine/"+u.pathname.slice(root.pathname.length),label:String(item.label||"Locandina").slice(0,80)}];
+            }catch(_){return [];}
+          });
+          if(!immaginiExtra.length)stage.appendChild(poster);
+          else{
+            stage.classList.add("csf-gallery-stage");
+            const track=document.createElement("div");track.className="csf-gallery-track";track.setAttribute("role","region");track.setAttribute("aria-label","Galleria locandine di "+ev.titolo);
+            const first=document.createElement("div");first.className="csf-gallery-slide";first.append(poster);track.append(first);
+            const pics=[];
+            for(const item of immaginiExtra){
+              const slide=document.createElement("div");slide.className="csf-gallery-slide";
+              const img=document.createElement("img");img.className="event-poster";img.alt=item.label;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";
+              slide.append(img);track.append(slide);pics.push([img,item.url]);
+            }
+            const total=pics.length+1,caption=document.createElement("span");caption.className="csf-gallery-caption";
+            const controls=document.createElement("div");controls.className="csf-gallery-controls";
+            const prev=document.createElement("button"),next=document.createElement("button"),counter=document.createElement("span");
+            prev.type=next.type="button";prev.textContent="‹";next.textContent="›";prev.setAttribute("aria-label","Locandina precedente");next.setAttribute("aria-label","Locandina successiva");counter.setAttribute("aria-live","polite");
+            controls.append(prev,counter,next);stage.append(track,caption,controls);
+            const show=()=>{const i=Math.max(0,Math.min(total-1,Math.round(track.scrollLeft/(track.clientWidth||1))));counter.textContent=(i+1)+" / "+total;prev.disabled=i===0;next.disabled=i===total-1;};
+            const move=delta=>{const i=Math.round(track.scrollLeft/(track.clientWidth||1));track.scrollTo({left:Math.max(0,Math.min(total-1,i+delta))*track.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};
+            for(const [btn,delta] of [[prev,-1],[next,1]])btn.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();move(delta);});
+            track.addEventListener("scroll",show,{passive:true});
+            track.addEventListener("click",e=>{if(details.open){e.preventDefault();e.stopPropagation();}});
+            track.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();e.stopPropagation();move(e.key==="ArrowLeft"?-1:1);}});
+            const statoGalleria=()=>{caption.textContent=details.open?"Scorri lateralmente · "+total+" locandine":total+" locandine · Apri";track.tabIndex=details.open?0:-1;if(details.open){for(const [img,src] of pics)if(!img.hasAttribute("src"))img.src=src;}else track.scrollLeft=0;show();};
+            details.addEventListener("toggle",statoGalleria);statoGalleria();
+          }
           summary.insertBefore(stage, title);
           poster.onerror = () => { stage.hidden = true; };
           const caricaLocandina = () => {
