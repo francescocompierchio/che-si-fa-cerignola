@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "c7d26247-5908-4a64-9fb0-bc91bc79a403",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Circo Città di Roma – spettacoli delle feste",
+    "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Circo Città di Roma",
+    "dataInizio": "2027-01-06",
+    "dataFine": "2027-01-10",
+    "dataTesto": "6–10 gennaio · ogni giorno alle 17:00 e 19:30",
+    "indirizzoMappa": "Viale Carlo Alberto Dalla Chiesa, Cerignola (FG)",
+    "descrizione": "Due spettacoli al giorno dal 6 al 10 gennaio, alle 17:00 e 19:30. Acrobazia, giocoleria e K-pop tribute. Durata circa due ore. Il 7 gennaio Family Day con tariffa promozionale in poltrona di 8 € + 1 € di commissione online. Verificare prezzi e disponibilità in biglietteria.",
+    "costo": "Family Day 7 gennaio: 9 € totali online; altre date da 10 €",
+    "fonteUrl": "https://bigliettoprenotato.it/evento/circo-citta-di-roma-a-cerignola/",
+    "inEvidenza": false
+  }
+}
