@@ -66,6 +66,14 @@ const schemaOf=(record)=>{
  const page=genera([record],[],"2026-11-24")["eventi/"+u.id(record)+".html"];
  return [...page.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map(m=>JSON.parse(m[1])).find(x=>x["@type"]==="Event");
 };
+const prefissoSeo={...ev,titolo:"Cerignola | Concerto in piazza"};
+const paginaPrefisso=genera([prefissoSeo],[],"2026-11-24");
+const pathPrefisso="eventi/"+u.id(prefissoSeo)+".html";
+assert.ok(paginaPrefisso[pathPrefisso].includes("<h1>Concerto in piazza</h1>"));
+assert.ok(paginaPrefisso[pathPrefisso].includes("<title>Concerto in piazza a Cerignola</title>"));
+assert.ok(paginaPrefisso[pathPrefisso].includes('data-title="Cerignola | Concerto in piazza"'));
+assert.ok(paginaPrefisso["sitemap.xml"].includes(pathPrefisso));
+assert.equal(schemaOf(prefissoSeo).name,"Concerto in piazza");
 const paid={...ev,costo:"85 € a persona",prenotazioniUrl:"https://example.org/ticket",dataTesto:"Ore 20:30"};
 assert.equal(schemaOf(paid).offers.price,"85");
 assert.deepEqual(schemaOf({...paid,locandinaUrl:legacy+poster}).image,[base+poster]);
