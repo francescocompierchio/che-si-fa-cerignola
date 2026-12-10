@@ -60,7 +60,19 @@ const cacheName = readFileSync("sw.js", "utf8").match(/const CACHE_NAME = "(ches
     await page.reload();
     assert.ok(await page.locator("#install-box").isHidden());
 
+    // Un link pubblico di condivisione non attiva la pubblicazione.
+    const condiviso="http://127.0.0.1:8765/?utm_source=whatsapp&utm_medium=social&utm_campaign=condivisione_eventi";
+    await page.goto(condiviso);
+    await schede.first().waitFor();
+    assert.ok(await page.locator("#modal-segnala").isHidden());
+    assert.equal(await page.locator("#modal-segnala").evaluate(el=>el.hidden),true);
+    assert.equal(new URL(page.url()).searchParams.get("utm_campaign"),"condivisione_eventi");
+    await page.reload();
+    await schede.first().waitFor();
+    assert.ok(await page.locator("#modal-segnala").isHidden());
+
     await page.locator("#btn-segnala-evento").click();
+    assert.ok(await page.locator("#modal-segnala").isVisible());
     await page.locator("#seg-social").click();
     assert.ok(await page.locator("#seg-rapida").isVisible());
     assert.ok(await page.locator("#form-segnalazione-pubblica").isHidden());
