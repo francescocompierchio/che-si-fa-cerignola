@@ -3410,7 +3410,8 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       titoloSerate.textContent = vicina ? "Stasera nei dintorni" : "Stasera a Cerignola";
       riepilogoSerate.toggleAttribute("data-nearby", Boolean(vicina));
       weekendAlternativo.hidden = serate.length > 0;
-      tutteSerate.hidden = serate.length <= 2;
+      // Il link apre il filtro serale completo: rimane disponibile anche con una o due anteprime.
+      tutteSerate.hidden = serate.length === 0;
       riepilogoSerate.hidden = false;
       for (const evento of proposte) {
         const li = document.createElement("li");
