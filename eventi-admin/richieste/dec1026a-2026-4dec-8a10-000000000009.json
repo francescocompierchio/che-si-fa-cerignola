@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "dec1026a-2026-4dec-8a10-000000000009",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Margherita & Margarita – DJ set Aleandro Piscopo",
+    "citta": "Foggia",
+    "luogo": "Papille In Slow",
+    "dataInizio": "2026-12-30",
+    "dataTesto": "Dalle 20:00",
+    "indirizzoMappa": "Viale Manfredi, Slow Park, Foggia",
+    "descrizione": "Pizza, cocktail e DJ set con Aleandro Piscopo e Maui Tiki Bar. Format del mercoledì annunciato il 3 e il 5 dicembre. Info 379 3436584.",
+    "costo": "Non comunicato",
+    "fonteUrl": "https://www.restaurants10.com/IT/Foggia/810507928822576/Papille-In-Slow",
+    "categoria": "Locali & Serate",
+    "dataFine": "2026-12-30",
+    "inEvidenza": false
+  }
+}
