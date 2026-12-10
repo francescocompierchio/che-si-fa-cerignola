@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "dec1026b-2026-4dec-8a10-000000000014",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Cenone di San Silvestro e DJ set",
+    "citta": "Bisceglie",
+    "luogo": "Meduza",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "dataTesto": "Ore 20:30",
+    "indirizzoMappa": "Via Porto 27, Bisceglie",
+    "descrizione": "Cena e DJ set per il brindisi di mezzanotte. Info 352 0818232.",
+    "costo": "Prezzo su richiesta",
+    "fonteUrl": "https://2night.it/8ddcba-/capodanno-2026-meduza-bisceglie.html",
+    "categoria": "Locali & Serate",
+    "inEvidenza": false
+  }
+}

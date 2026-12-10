@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "dec1026b-2026-4dec-8a10-000000000012",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Billionaire Night – Capodanno",
+    "citta": "Trani",
+    "luogo": "Gota",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "dataTesto": "Ore 21:00",
+    "indirizzoMappa": "Lungomare Cristoforo Colombo 17/25, Trani",
+    "descrizione": "Serata di San Silvestro con Karaparty di Mack e Pierpi. Info 380 7635356.",
+    "costo": "Non comunicato",
+    "fonteUrl": "https://2night.it/8ddcba-/capodanno-2026-gota-trani.html",
+    "categoria": "Locali & Serate",
+    "inEvidenza": false
+  }
+}

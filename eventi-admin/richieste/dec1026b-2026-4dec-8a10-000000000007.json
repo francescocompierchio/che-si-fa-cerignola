@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "dec1026b-2026-4dec-8a10-000000000007",
+  "action": "inserisci",
+  "event": {
+    "titolo": "The Musicomio – karaoke e paella",
+    "citta": "Andria",
+    "luogo": "Qué Tal? Tapas & Drinks",
+    "dataInizio": "2026-12-10",
+    "dataFine": "2026-12-10",
+    "dataTesto": "In serata",
+    "indirizzoMappa": "Piazza Balilla 9-10, Andria",
+    "descrizione": "Karaoke e cucina spagnola. Prenotazione consigliata: 389 0969333.",
+    "costo": "Non comunicato",
+    "fonteUrl": "https://2night.it/743a3e-/eventi-serate-locali-bat-barletta-andria-trani-weekend.html",
+    "categoria": "Locali & Serate",
+    "inEvidenza": false
+  }
+}
