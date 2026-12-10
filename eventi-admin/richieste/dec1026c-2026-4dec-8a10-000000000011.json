@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "dec1026c-2026-4dec-8a10-000000000011",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Black & White Party – Capodanno 2027",
+    "citta": "Barletta",
+    "luogo": "Atrio22",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "dataTesto": "Ore 21:00",
+    "indirizzoMappa": "Via Leonardo da Vinci 15, Barletta",
+    "descrizione": "Cena spettacolo con Erica Campanella e Next Band, DJ set Michele Lamanuzzi, Domenico Roselli ed Elenoire. Info 328 6214600.",
+    "costo": "Non comunicato",
+    "fonteUrl": "https://2night.it/8ddcba-/capodanno-2026-atrio-22.html",
+    "categoria": "Locali & Serate",
+    "inEvidenza": false
+  }
+}
