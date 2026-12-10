@@ -528,7 +528,32 @@ async function verificaStaseraCerignola(browser, errors) {
       const map=new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));
       return [...document.querySelectorAll("#events-container details")].map(el=>map.get(el.dataset.eventKey)).filter(ev=>ev&&ev.tipoContenuto!=="esperienza");
     });
-    assert.ok(ordinati.every((ev,i)=>i===0||Number(!!ordinati[i-1].inEvidenza)>Number(!!ev.inEvidenza)||(!!ordinati[i-1].inEvidenza===!!ev.inEvidenza&&ordinati[i-1].dataInizio<=ev.dataInizio)),"Prima evidenza, poi cronologia");
+    assert.ok(ordinati.every((ev,i)=>i===0||ordinati[i-1].dataInizio<=ev.dataInizio),"La cronologia precede l'evidenza");
+    const esitoOrdine=await page.evaluate(()=>{
+      const fixture=(titolo,citta,dataInizio,inEvidenza=false,tipoContenuto="evento")=>({titolo,citta,dataInizio,inEvidenza,tipoContenuto});
+      const items=[
+        fixture("Z Foggia","Foggia","2032-01-03",true),
+        fixture("A Barletta","Barletta","2032-01-03"),
+        fixture("Z Cerignola","Cerignola","2032-01-03"),
+        fixture("A Orta Nova","Orta Nova","2032-01-03"),
+        fixture("Z Stornara","Stornara","2032-01-03"),
+        fixture("Prima data","Foggia","2032-01-02"),
+        fixture("In evidenza","Cerignola","2032-01-03",true),
+        fixture("Domani","Cerignola","2032-01-04",true),
+        fixture("Sconosciuto","Località sconosciuta","2032-01-03"),
+        fixture("Esperienza","Cerignola","2032-01-01",true,"esperienza")
+      ];
+      return {ordine:items.sort(ordinaEventiAgenda).map(ev=>ev.titolo),
+        alias:distanzaAgenda("Canosa")===distanzaAgenda("Canosa di Puglia"),
+        tutti:[...CINTURA_25_KM,...CINTURA_50_KM].every(c=>distanzaAgenda(c)<Number.MAX_SAFE_INTEGER)};
+    });
+    assert.deepEqual(esitoOrdine.ordine,["Prima data","In evidenza","Z Cerignola","Z Stornara","A Orta Nova","A Barletta","Z Foggia","Sconosciuto","Domani","Esperienza"]);
+    assert.ok(esitoOrdine.alias&&esitoOrdine.tutti,"Distanze presenti per le località supportate");
+    assert.ok(await page.evaluate(()=>{
+      const map=new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));
+      const visibili=[...document.querySelectorAll("#events-container details")].map(el=>map.get(el.dataset.eventKey)).filter(Boolean);
+      return visibili.every((ev,i)=>i===0||ordinaEventiAgenda(visibili[i-1],ev)<=0);
+    }),"La UI rispetta la stessa regola di ordinamento");
     await page.locator("#csf-surprise-more").click();
     assert.ok(await page.locator("#events-container details[open]").count()>0);
     await page.locator("#search-input").fill("Cosa fare nel weekend a Cerignola?");

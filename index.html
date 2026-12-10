@@ -2288,6 +2288,23 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       return 3;
     }
 
+    // Distanza in linea d'aria tra i centri abitati, indipendente dalla posizione dell'utente.
+    // Coordinate: geocoding-comuni (blob 0ba9b28982a6bb15818e817c9eda6d1588210c1a), © OpenStreetMap contributors
+    // https://github.com/marcolardera/geocoding-comuni ; https://www.openstreetmap.org/copyright
+    // Monticchio: riferimento ai laghi, https://segretiditalia.it/luoghi/laghi-di-monticchio/
+    const DISTANZE_CERIGNOLA_KM = new Map(Object.entries({"cerignola":0,"stornara":11.312,"stornarella":14.231,"san ferdinando di puglia":14.878,"orta nova":17.371,"trinitapoli":18.849,"canosa di puglia":14.902,"ordona":23.44,"carapelle":20.515,"margherita di savoia":24.201,"lavello":26.022,"ascoli satriano":29.011,"zapponeta":21.887,"castelluccio dei sauri":35.399,"barletta":32.958,"candela":35.166,"minervino murge":24.935,"foggia":36.955,"melfi":36.198,"venosa":34.486,"deliceto":43.21,"rapolla":37.408,"andria":33.35,"barile":40.199,"palazzo san gervasio":37.7,"rocchetta sant antonio":40.8,"sant agata di puglia":45.231,"manfredonia":40.112,"rionero in vulture":42.308,"trani":43.189,"bovino":46.708,"lacedonia":46.377,"spinazzola":36.464,"monteverde":42.558,"montemilone":26.75,"atella":47.595,"troia":50.255,"accadia":48.97,"aquilonia":47.166,"lucera":54.141,"bisceglie":50.345,"monticchio":44.469,"canosa":14.902,"san ferdinando":14.878}));
+    function distanzaAgenda(citta) {
+      return DISTANZE_CERIGNOLA_KM.get(CsfEventTools.norm(citta)) ?? Number.MAX_SAFE_INTEGER;
+    }
+    function ordinaEventiAgenda(a,b) {
+      const tipoA=a.tipoContenuto==="esperienza"?1:0, tipoB=b.tipoContenuto==="esperienza"?1:0;
+      return tipoA-tipoB ||
+        (a.dataInizio||"9999-12-31").localeCompare(b.dataInizio||"9999-12-31") ||
+        distanzaAgenda(a.citta)-distanzaAgenda(b.citta) ||
+        Number(!!b.inEvidenza)-Number(!!a.inEvidenza) ||
+        (a.titolo||"").localeCompare(b.titolo||"","it");
+    }
+
     function getDataLocaleOggi() {
       return new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
     }
@@ -3432,17 +3449,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 
       tuttiEventiAttivi = (typeof CsfEventModeration!=="undefined"?CsfEventModeration.applica(uniti,moderazioneEventi):uniti)
         .filter(ev => ev && ev.dataFine && ev.dataFine >= oggi && !isCategoriaCulturaleEsclusa(ev))
-        .sort((a, b) => {
-          const tipoA = a.tipoContenuto === "esperienza" ? 1 : 0;
-          const tipoB = b.tipoContenuto === "esperienza" ? 1 : 0;
-          if (tipoA !== tipoB) return tipoA - tipoB;
-          const evA = a.inEvidenza ? 1 : 0;
-          const evB = b.inEvidenza ? 1 : 0;
-          if (evA !== evB) return evB - evA;
-          const cmpData = (a.dataInizio || "").localeCompare(b.dataInizio || "");
-          if (cmpData !== 0) return cmpData;
-          return getFasciaCerchioCerignola(a.citta) - getFasciaCerchioCerignola(b.citta);
-        });
+        .sort(ordinaEventiAgenda);
 
       costruisciFiltri(tuttiEventiAttivi);
 
@@ -4303,14 +4310,8 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         const [nyStart,nyEnd]=dateCapodanno();
         filtrati = dataSelezionata===nyStart&&fineDataSelezionata===nyEnd?eventiCapodanno(filtrati,nyStart,nyEnd):filtrati.filter(ev => CsfEventTools.overlaps(ev,dataSelezionata,fineDataSelezionata||dataSelezionata));
       }
-      // Eventi in evidenza, poi cronologia; esperienze senza data sempre in fondo.
-      filtrati.sort((a,b)=>{
-        const x=a.tipoContenuto==="esperienza"?1:0,y=b.tipoContenuto==="esperienza"?1:0;
-        return x-y||Number(!!b.inEvidenza)-Number(!!a.inEvidenza)||
-          (a.dataInizio||"9999-12-31").localeCompare(b.dataInizio||"9999-12-31")||
-          getFasciaCerchioCerignola(a.citta)-getFasciaCerchioCerignola(b.citta)||
-          (a.titolo||"").localeCompare(b.titolo||"","it");
-      });
+      // Cronologia, poi distanza da Cerignola; evidenza a parità di data e distanza.
+      filtrati.sort(ordinaEventiAgenda);
       const numeroEsperienze = filtrati.filter(ev => ev.tipoContenuto === "esperienza").length;
       const numeroEventi = filtrati.length - numeroEsperienze;
       renderSerateCerignola(filtrati);
