@@ -41,7 +41,7 @@
   let authInit,persistenceLimited=false;
   const stop=()=>{generation++;for(const f of off.splice(0))f();feed.replaceChildren();older.hidden=true;mod.replaceChildren();if(db)db.goOffline();};
   const error=()=>{status.textContent="Community temporaneamente non disponibile. Nessun messaggio è stato pubblicato automaticamente.";};
-  const listen=(q,cb)=>{q.on("value",cb,error);off.push(()=>q.off("value",cb));};
+  const listen=(q,cb)=>{q.on("value",cb,error);const cancel=()=>{q.off("value",cb);const i=off.indexOf(cancel);if(i>=0)off.splice(i,1);};off.push(cancel);return cancel;};
   function button(label,fn){const n=$("button",label,{type:"button"});n.addEventListener("click",async()=>{n.disabled=true;try{await fn();}catch{error();}finally{n.disabled=false;}});return n;}
   function safeText(v){return typeof v==="string"?v:"";}
   function checkText(t){return t.length>0&&t.length<=300&&!/(https?:|www\.|[\w.+-]+@[\w.-]+\.[a-z]{2,}|\d[\d\s-]{7,}\d)/i.test(t);}
@@ -118,14 +118,14 @@
       status.textContent=liveActive?"Chat pubblica in tempo reale · rispetta le regole.":persistenceLimited?"Accesso riuscito. Il browser potrebbe non conservare la sessione.":"Controllo automatico prima della pubblicazione.";form.hidden=false;send.disabled=false;
       const feedPath=guestActive?"guestPublished":"published";
       // Pagine limitate e ascoltate in tempo reale: nessun azzeramento alla chiusura dell'app.
-      const pages=new Map(),bounds=new Map(),pageSizes=new Map();
+      const pages=new Map(),bounds=new Map(),pageSizes=new Map(),pageSubs=new Map();let desiredPages=1;
       function renderFeed(scrollBottom){
         const all=new Map();for(const page of pages.values())for(const [id,value] of page)all.set(id,value);
         const rows=[...all].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
         const previousHeight=feed.scrollHeight,previousTop=feed.scrollTop;
         feed.replaceChildren();
         const lastPage=Math.max(0,...pages.keys());
-        older.hidden=(pageSizes.get(lastPage)||0)<40||!liveActive;
+        older.hidden=(pageSizes.get(lastPage)||0)<40||!liveActive||pages.size<desiredPages;
         if(!rows.length){feed.append($("div","Inizia la conversazione! Quali eventi consigli?",{class:"csfc-empty"}));return;}
         for(const [key,v] of rows){
           const a=$("article"),h=$("div",null,{class:"csfc-row"});
@@ -149,10 +149,22 @@
         if(scrollBottom)feed.scrollTop=feed.scrollHeight;else feed.scrollTop=Math.max(0,previousTop+feed.scrollHeight-previousHeight);
       }
       function subscribePage(index,before){
+        const prior=pageSubs.get(index);if(prior&&prior.before===before)return;
+        if(prior)prior.cancel?.();
+        const sub={before,cancel:null};pageSubs.set(index,sub);
         let query=db.ref(feedPath).orderByKey();if(before)query=query.endBefore(before);query=query.limitToLast(40);
-        listen(query,snap=>{if(g!==generation||panel.hidden)return;const page=new Map();if(snap.exists())snap.forEach(child=>page.set(child.key,child.val()));pages.set(index,page);pageSizes.set(index,page.size);bounds.set(index,page.keys().next().value);renderFeed(index===0&&(!before&&pages.size===1));});
+        sub.cancel=listen(query,snap=>{
+          if(g!==generation||panel.hidden||pageSubs.get(index)!==sub)return;
+          const page=new Map();if(snap.exists())snap.forEach(child=>{page.set(child.key,child.val());});
+          pages.set(index,page);pageSizes.set(index,page.size);const cursor=page.keys().next().value;bounds.set(index,cursor);
+          if(index+1<desiredPages){
+            if(cursor&&page.size===40)subscribePage(index+1,cursor);
+            else{for(const i of [...pageSubs.keys()])if(i>index){pageSubs.get(i).cancel?.();pageSubs.delete(i);pages.delete(i);bounds.delete(i);pageSizes.delete(i);}desiredPages=index+1;}
+          }
+          renderFeed(index===0&&(!before&&desiredPages===1));
+        });
       }
-      older.onclick=()=>{const index=Math.max(0,...pages.keys());const before=bounds.get(index);if(!before||older.hidden)return;older.hidden=true;subscribePage(index+1,before);};
+      older.onclick=()=>{const index=desiredPages-1;const before=bounds.get(index);if(!before||older.hidden)return;older.hidden=true;desiredPages++;subscribePage(index+1,before);};
       subscribePage(0,null);
       listen(db.ref("submissions/"+user.uid),s=>{
         const v=s.val();if(liveActive){if(v?.state==="pending")status.textContent="Chat live attiva. Un invio precedente è ancora in verifica.";return;}send.disabled=v?.state==="pending";

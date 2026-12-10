@@ -199,3 +199,51 @@ for(const adminEntry of [false,true])test(adminEntry?"UI admin: collegamento dir
   assert.deepEqual(JSON.parse(JSON.stringify(writes[0].value)),{guest:true,text:"Ci vediamo stasera?",createdAt:123,state:"pending"});
   await toggle.onclick();await toggle.onclick();assert.equal(signins,1);assert.equal(navigations,0);assert.equal(login.hidden,true);
 });
+
+test("chat live: pubblicazione atomica visibile a due utenti, identità, storico, anti-abuso e rimozione",{skip:process.env.CSFC_EMULATOR!=="1"},async()=>{
+  assert.match(process.env.FIREBASE_DATABASE_EMULATOR_HOST||"",/^127\.0\.0\.1:\d+$/);
+  const {initializeTestEnvironment,assertSucceeds,assertFails}=require("@firebase/rules-unit-testing");
+  const {ref,set,get,update,query,orderByKey,limitToLast,endBefore,serverTimestamp}=require("firebase/database");
+  const [host,port]=process.env.FIREBASE_DATABASE_EMULATOR_HOST.split(":");
+  const env=await initializeTestEnvironment({projectId:"demo-csf-community",database:{host,port:Number(port),rules}});
+  const claims={firebase:{sign_in_provider:"anonymous"}};
+  const alice=env.authenticatedContext("live-a",claims).database(),bob=env.authenticatedContext("live-b",claims).database();
+  const mod=env.authenticatedContext("moderator",{email:"mod@example.com",email_verified:true,firebase:{sign_in_provider:"google.com"}}).database();
+  const outsider=env.unauthenticatedContext().database();
+  const id="a".repeat(20),id2="b".repeat(20),id3="c".repeat(20),alias="1".repeat(16),alias2="2".repeat(16);
+  function payload(uid,mid,code,text="Ci vediamo stasera?",register=true){
+    const ts=serverTimestamp(),value={["guestPublished/"+mid]:{nick:"Ospite "+code,text,createdAt:ts},["authors/"+mid]:uid,["liveReview/"+mid]:true,["liveRate/"+uid]:{messageId:mid,createdAt:ts}};
+    if(register){value["liveAliases/"+uid]=code;value["liveAliasOwners/"+code]=uid;}return value;
+  }
+  const feed=d=>query(ref(d,"guestPublished"),orderByKey(),limitToLast(40));
+  try{
+    await env.withSecurityRulesDisabled(async ctx=>{await set(ref(ctx.database()),{settings:{open:true,guestOpen:true,liveOpen:false},moderators:{moderator:true}});});
+    await assertFails(update(ref(alice),payload("live-a",id,alias)));
+    await env.withSecurityRulesDisabled(async ctx=>{await set(ref(ctx.database(),"settings/liveOpen"),true);});
+    const incomplete=payload("live-a",id,alias);delete incomplete["liveReview/"+id];
+    await assertFails(update(ref(alice),incomplete));
+    await assertFails(update(ref(alice),payload("live-a",id,alias,"Sei uno stronzo")));
+    await assertFails(update(ref(alice),payload("live-a",id,alias,"scrivi a test@example.com")));
+    await assertSucceeds(update(ref(alice),payload("live-a",id,alias)));
+    const publicMsg=(await assertSucceeds(get(feed(bob)))).val()[id];
+    assert.equal(publicMsg.text,"Ci vediamo stasera?");
+    assert.equal(publicMsg.nick,"Ospite "+alias);
+    assert.deepEqual(Object.keys(publicMsg).sort(),["createdAt","nick","text"]);
+    await assertFails(get(feed(outsider)));await assertFails(get(ref(bob,"authors/"+id)));
+    await assertFails(get(ref(bob,"liveAliasOwners/"+alias)));await assertFails(get(ref(bob,"liveReview/"+id)));
+    await assertFails(update(ref(bob),payload("live-b",id2,alias)));
+    await assertFails(update(ref(alice),payload("live-a",id3,alias,"Ancora",false)));
+    await assertSucceeds(update(ref(bob),payload("live-b",id2,alias2,"Buonasera")));
+    assert.equal(Object.keys((await get(feed(alice))).val()).length,2);
+    const previous=await assertSucceeds(get(query(ref(alice,"guestPublished"),orderByKey(),endBefore(id2),limitToLast(40))));
+    assert.ok(previous.val()[id]);
+    await assertFails(set(ref(bob,"guestPublished/"+id+"/text"),"Alterato"));
+    await assertFails(update(ref(bob),{["guestPublished/"+id]:null,["authors/"+id]:null}));
+    await assertFails(set(ref(alice,"guestPublished/"+id),null));
+    await assertSucceeds(update(ref(alice),{["guestPublished/"+id]:null,["authors/"+id]:null}));
+    assert.equal((await get(feed(bob))).val()[id],undefined);
+    await assertSucceeds(update(ref(mod),{["guestPublished/"+id2]:null,["authors/"+id2]:null}));
+    await env.withSecurityRulesDisabled(async ctx=>{await set(ref(ctx.database(),"bans/live-b"),true);});
+    await assertFails(update(ref(bob),payload("live-b",id3,alias2,"Ciao",false)));
+  }finally{await env.cleanup();}
+});
