@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   collaudo:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -36,7 +36,7 @@ jobs:
   pubblica:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'francescocompierchio/che-si-fa-cerignola'
     needs: collaudo
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:
       contents: write
