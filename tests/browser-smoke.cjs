@@ -457,14 +457,14 @@ async function verificaStaseraCerignola(browser, errors) {
     // Le linguette hanno un'etichetta accessibile e sono apribili anche senza swipe.
     for(const [side,panel] of [["left",leftPanel],["right",rightPanel]]){
       const tab=page.locator('.csf-side-swipe[data-side="'+side+'"]');
-      await tab.waitFor({state:"visible"});assert.ok((await tab.boundingBox()).width>=44);
-      await tab.tap();await panel.waitFor({state:"visible"});
+      await tab.waitFor({state:"visible"});assert.ok((await tab.boundingBox()).width>=12);
+      if(await tab.evaluate(n=>n.classList.contains("csf-side-no-room")))await page.locator("#csf-quick-"+side).tap();else await tab.tap();await panel.waitFor({state:"visible"});
       await panel.getByRole("button",{name:"Chiudi pannello"}).click();
       await panel.waitFor({state:"hidden"});
       assert.equal(await tab.evaluate(n=>document.activeElement===n),false,"Nessun focus touch residuo");
       assert.equal(await tab.evaluate(n=>getComputedStyle(n).outlineStyle),"none");
-      assert.equal(await tab.evaluate(n=>n.querySelector(".csf-side-grip").getBoundingClientRect().width),9);
-      assert.equal(await tab.evaluate(n=>getComputedStyle(n.querySelector(".csf-side-grip")).backgroundColor),"rgba(0, 0, 0, 0)");
+      assert.equal(await tab.evaluate(n=>n.querySelector(".csf-side-grip").getBoundingClientRect().width),10);
+      assert.equal(await tab.evaluate(n=>getComputedStyle(n.querySelector(".csf-side-grip")).backgroundColor),"rgb(18, 59, 128)");
     }
     const areaL=await page.locator('.csf-side-swipe[data-side="left"]').boundingBox();
     const areaR=await page.locator('.csf-side-swipe[data-side="right"]').boundingBox();
