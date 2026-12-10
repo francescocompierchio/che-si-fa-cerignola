@@ -113,7 +113,6 @@
   d.addEventListener("cancel",e=>{e.preventDefault();close();});
   d.addEventListener("close",()=>{if(!d.open)release(d);});
   $("csf-open-"+side)?.addEventListener("click",e=>open(side,e.currentTarget));
-  $("csf-quick-"+side)?.addEventListener("click",e=>open(side,e.currentTarget));
  }
  // Linguette visibili, con area tattile da 44px e apertura anche con un singolo tocco.
 
@@ -155,11 +154,11 @@
    }
    let pos=findFree(width),compact=pos===null;
    if(compact)pos=findFree(12);
-   // Anche quando il bordo è interamente occupato, lascia un indicatore visivo
-   // senza intercettare altri controlli; i comandi in alto restano azionabili.
+   // Se non c’è spazio, riserva soltanto i 12px al bordo per il tocco della freccia.
+   // Nessuna riga aggiuntiva in home, nessun bersaglio largo sovrapposto ai comandi.
    tab.classList.toggle("csf-side-compact",compact);
-   tab.classList.toggle("csf-side-no-room",pos===null);
-   tab.tabIndex=pos===null?-1:0;
+   tab.classList.remove("csf-side-no-room");
+   tab.tabIndex=0;
    tab.style.top=(pos??Math.max(margin,Math.min(base,h-height-margin)))+"px";
   }
  }
