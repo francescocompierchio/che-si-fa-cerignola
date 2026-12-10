@@ -1,5 +1,6 @@
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
+const { readFile } = require("node:fs/promises");
 
 async function verificaModerazionePagina(browser) {
   const genera = require("../genera_pagine_eventi.js");
@@ -135,6 +136,24 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.ok(await scheda.evaluate(el => el.open && document.activeElement === el.querySelector("summary")));
     assert.equal(await scheda.getByRole("link", {name: "Pagina dell’evento"}).count(), 0,
       "Le schede prive di URL canonico non espongono collegamenti");
+    const scarica = page.waitForEvent("download");
+    await scheda.getByRole("button", {name: "Aggiungi al calendario"}).click();
+    const ics = await scarica;
+    assert.equal(ics.suggestedFilename(), "cena-musicale.ics");
+    const orariICS = testo => testo.split("\r\n").filter(riga => /^DT(?:START|END)/.test(riga));
+    assert.deepEqual(orariICS(await readFile(await ics.path(), "utf8")), ["DTSTART:20320102T200000Z"]);
+
+    const casiCalendario = [
+      {inizio:"2032-01-03", testo:"Dalle 18:00 alle 22:00", atteso:["DTSTART:20320103T170000Z","DTEND:20320103T210000Z"]},
+      {inizio:"2032-07-03", testo:"23.30 – 02:00", atteso:["DTSTART:20320703T213000Z","DTEND:20320704T000000Z"]},
+      {inizio:"2032-10-31", testo:"Ore 02:30", atteso:["DTSTART;VALUE=DATE:20321031","DTEND;VALUE=DATE:20321101"]},
+      {inizio:"2032-03-28", testo:"Ore 02:30", atteso:["DTSTART;VALUE=DATE:20320328","DTEND;VALUE=DATE:20320329"]},
+      {inizio:"2032-01-03", testo:"Ore 18:00 da confermare", atteso:["DTSTART;VALUE=DATE:20320103","DTEND;VALUE=DATE:20320104"]},
+      {inizio:"2032-01-03", fine:"2032-01-05", testo:"Dalle 18:00 alle 22:00", atteso:["DTSTART;VALUE=DATE:20320103","DTEND;VALUE=DATE:20320106"]}
+    ];
+    const calendari = await page.evaluate(casi => casi.map(({inizio, fine, testo}) =>
+      creaTestoICS({titolo:"Evento di prova", dataInizio:inizio, dataFine:fine||inizio, dataTesto:testo})), casiCalendario);
+    assert.deepEqual(calendari.map(orariICS), casiCalendario.map(caso => caso.atteso));
 
     await section.getByRole("button", {name: "Tutte le serate"}).click();
     assert.deepEqual(await page.locator("#events-container details h3").allTextContents(),
@@ -146,8 +165,14 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.match(await pulsanteDomani.innerText(), /1 evento/,
       "L’agenda conta gli eventi di domani anche partendo da Stasera filtrato per Cerignola");
     assert.match(await pulsanteDomani.innerText(), /Domani/i);
-    await pulsanteDomani.click();
+    await pulsanteDomani.focus();
+    await page.keyboard.press("Enter");
     assert.equal(await pulsanteDomani.getAttribute("aria-pressed"), "true");
+    assert.ok(await pulsanteDomani.evaluate(el => document.activeElement === el),
+      "La data selezionata conserva il focus dopo l’aggiornamento dell’agenda");
+    await page.keyboard.press("Tab");
+    assert.ok(await agenda.locator(".agenda-date-btn").nth(2).evaluate(el => document.activeElement === el),
+      "Tab prosegue dalla data selezionata");
     assert.equal(await page.locator('[data-smart-filter="TONIGHT"]').getAttribute("aria-pressed"), "false");
     assert.deepEqual(await page.locator("#events-container details h3").allTextContents(), ["Laboratorio di domani"]);
     await page.locator("#quick-weekend").click();
@@ -156,6 +181,12 @@ async function verificaStaseraCerignola(browser, errors) {
     await lunedi.click();
     assert.equal(await page.locator("#quick-weekend").getAttribute("aria-pressed"), "false");
     assert.deepEqual(await page.locator("#events-container details h3").allTextContents(), ["Evento di lunedì"]);
+    const pulisci = agenda.getByRole("button", {name:"Tutte le date"});
+    await pulisci.focus();
+    await page.keyboard.press("Enter");
+    assert.ok(await pulisci.isHidden());
+    assert.ok(await lunedi.evaluate(el => document.activeElement === el),
+      "Il focus torna alla data quando il pulsante Tutte le date scompare");
     await agenda.locator("summary").click();
     await page.locator("#quick-all").click();
     await page.locator("#search-input").fill("Karaoke");
