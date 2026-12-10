@@ -91,7 +91,7 @@
     guestActive=false;
     login.hidden=signed&&!user.isAnonymous;login.textContent=guestMode?"Accesso amministratore":"Accedi con Google";login.disabled=false;rulesNotice.hidden=false;logout.hidden=!signed||!!user.isAnonymous;form.hidden=true;mod.hidden=true;browserHint.hidden=signed;
     info.textContent=guestMode?"Accesso ospite senza email. I messaggi vengono moderati; usa la chat senza condividere dati personali.":"Il tuo indirizzo Google completo sarà visibile agli iscritti quando pubblichi un messaggio. Non condividere altri dati personali.";
-    if(!signed){status.textContent=guestMode?"Accesso ospite non disponibile. Riapri la Community per riprovare.":"Accedi con Google per leggere e partecipare.";return;}
+    if(!signed){login.textContent="Accedi con Google";status.textContent=guestMode?"Accesso ospite non disponibile. Riapri la Community per riprovare oppure accedi con Google.":"Accedi con Google per leggere e partecipare.";return;}
     db.goOnline();status.textContent="Connessione…";
     try{
       const [m,b,c,guest]=await Promise.all([db.ref("moderators/"+user.uid).once("value"),db.ref("bans/"+user.uid).once("value"),db.ref("settings/open").once("value"),guestMode?db.ref("settings/guestOpen").once("value"):Promise.resolve(null)]);
