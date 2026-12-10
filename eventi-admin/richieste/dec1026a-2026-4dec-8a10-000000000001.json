@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "dec1026a-2026-4dec-8a10-000000000001",
+  "action": "inserisci",
+  "event": {
+    "titolo": "The Voices On Air – musica e quiz al Musa",
+    "citta": "Canosa di Puglia",
+    "luogo": "Musa",
+    "dataInizio": "2026-12-16",
+    "dataTesto": "In serata, orario non comunicato",
+    "indirizzoMappa": "Corso San Sabino, Canosa di Puglia",
+    "descrizione": "Format musicale con Babi e Riccardo, richieste e dediche di brani e quiz musicali interattivi. Appuntamento del mercoledì annunciato dagli organizzatori.",
+    "costo": "Non comunicato",
+    "fonteUrl": "https://canosaweb.it/notizie/canosa-tutto-pronto-per-lesordio-del-format-the-voices-on-air/",
+    "categoria": "Locali & Serate",
+    "dataFine": "2026-12-16",
+    "inEvidenza": false
+  }
+}
