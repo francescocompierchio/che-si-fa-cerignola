@@ -15,10 +15,10 @@
     };
     window.csfFeedIniziale = Promise.all([window.csfFeedPubblico("eventi.json"),window.csfFeedPubblico("esperienze.json")]);
   </script>
-  <script src="app-extras.js?v=4"></script>
+  <script src="app-extras.js?v=5"></script>
   <script src="quick-report.js?v=6"></script>
   <script src="event-page.js?v=70" defer></script>
-  <script src="metrics.js?v=35"></script>
+  <script src="metrics.js?v=36"></script>
 
   <meta charset="UTF-8" />
   <script>
@@ -72,7 +72,9 @@
   <meta property="og:title" content="Che Si Fa Cerignola" />
   <meta property="og:description" content="Scopri eventi, serate, attività serali e diurne, famiglie ed escursioni a Cerignola e nel raggio di 50 km." />
   <meta property="og:url" content="https://chesifacerignola.it/" />
-  <meta property="og:image" content="https://chesifacerignola.it/1795175413227~3.jpg" />
+  <meta property="og:image" content="https://chesifacerignola.it/csf-share-v2.jpg" />
+  <meta property="og:image:alt" content="Che Si Fa Cerignola – chesifacerignola.it" />
+  <meta name="twitter:image" content="https://chesifacerignola.it/csf-share-v2.jpg" />
 
   <style>
     :root {
@@ -1256,18 +1258,24 @@ html[data-csf-theme="dark"] .agenda-more input{color-scheme:dark}
 .csf-side-results{margin-top:15px}
 .csf-side-results button{display:grid;gap:3px}
 .csf-side-results small{color:#e3eaf9;font-size:.73rem}
+.csf-side-radio-link{display:grid;gap:3px;padding:12px;border:1px solid #ffffff36;border-radius:12px;color:#fff;text-decoration:none;background:#ffffff16;min-height:44px}.csf-side-radio-link:focus-visible{outline:2px solid #ffe09a;outline-offset:2px}
 .csf-side-close{min-width:44px;text-align:center!important}
 .csf-side-footer{border:0;background:none;color:var(--accent);font:inherit;font-weight:600;min-height:30px;cursor:pointer;padding:0}
 html.csf-side-open{overflow:hidden}
-.csf-side-swipe{display:none}
+.csf-side-swipe,.csf-side-quick{display:none}
 @media(max-width:900px) and (pointer:coarse){
  .csf-side-swipe{display:flex;align-items:center;justify-content:center;position:fixed;top:48%;height:48px;width:44px;left:0;z-index:160;touch-action:pan-y;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
  .csf-side-swipe[data-side="right"]{left:auto;right:0}
- .csf-side-grip{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:9px;height:26px;position:absolute;left:1px;top:11px;font-size:18px;font-weight:900;line-height:1;background:transparent;color:var(--accent);border:0;border-radius:4px;box-shadow:none;text-shadow:0 0 .45px currentColor;opacity:1;pointer-events:none}
+ .csf-side-grip{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:10px;height:30px;position:absolute;left:1px;top:9px;font-size:19px;font-weight:900;line-height:1;background:#123b80;color:#ffe09a;border:1px solid #d5b360;border-radius:5px;box-shadow:0 1px 5px #102b6140;opacity:1;pointer-events:none}
  .csf-side-swipe[data-side="right"] .csf-side-grip{left:auto;right:1px}
+ .csf-side-quick{display:flex;justify-content:center;gap:12px;margin:2px 0 8px}
+ .csf-side-quick button{min-height:44px;background:transparent;border:0;color:var(--accent);font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;padding:4px 8px}
+ .csf-side-quick button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
  .csf-side-swipe:focus{outline:none}
  .csf-side-swipe:focus-visible .csf-side-grip{outline:2px solid #e4bd5b;outline-offset:2px}
  .csf-side-swipe:active .csf-side-grip{opacity:1}
+ .csf-side-swipe.csf-side-compact{width:12px}
+ .csf-side-swipe.csf-side-no-room{pointer-events:none}
  html.csf-side-open .csf-side-swipe,body:has(.modal-backdrop.open,.venues-drawer.open,#csfc-panel:not([hidden])) .csf-side-swipe{visibility:hidden;pointer-events:none}
  @media(max-height:500px){.csf-side-swipe{top:43%}}
 }
@@ -1576,8 +1584,26 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
   .mobile-dock{padding:4px;gap:4px}
   .mobile-dock .dock-btn{min-height:44px}
 }
+.nav-share-btn {
+  background: linear-gradient(160deg,#245da7,#164181);
+  box-shadow: inset 0 1px 0 #ffffff35,0 5px 11px #16418126;
+}
+@media (min-width: 601px){
+  .discovery-actions { grid-template-columns: repeat(4,minmax(0,1fr)) 44px; }
+}
+@media (max-width: 600px){
+  .discovery-actions #quick-publish { display: none; }
+}
+ .weekend-plan ol { padding-left:1.55rem; margin:.6rem 0; }
+ .weekend-plan li { padding:.28rem 0; }
+ .weekend-plan li small { display:block; color:var(--muted); line-height:1.4; }
+ .weekend-plan-actions { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.5rem; }
+ .weekend-plan-actions .discovery-btn { padding-inline:.65rem; border:1px solid var(--border); }
+@media (prefers-reduced-motion: reduce){
+  .discovery-btn,.smart-filter-btn,.dock-btn,.csf-tonight button { transition:none; }
+}
 </style>
-  <link rel="stylesheet" href="community.css?v=8">
+  <link rel="stylesheet" href="community.css?v=10">
 </head>
 <body>
 
@@ -1620,9 +1646,10 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
   </header>
 
   <main>
-    <div class="csf-search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input type="search" id="search-input" class="search-box" placeholder="Cerca eventi..." aria-label="Cerca evento o attività" /><div id="csf-community-slot" hidden></div></div>
+    <div class="csf-side-quick" aria-label="Menu laterali"><button type="button" id="csf-quick-left">› Scopri il territorio</button><button type="button" id="csf-quick-right">Il tuo spazio ‹</button></div>
+    <div class="csf-search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input type="search" id="search-input" class="search-box" placeholder="Cerca eventi, locali o chiedi cosa fare" aria-label="Cerca evento o attività" /><div id="csf-community-slot" hidden></div></div>
 
-    <section class="discovery-toolbar" aria-label="Strumenti per esplorare"><div class="discovery-actions"><button type="button" class="discovery-btn active" id="quick-all" aria-pressed="true">✨ Tutti</button><button type="button" class="discovery-btn" id="quick-weekend" aria-pressed="false">🌿 Weekend</button><button type="button" class="discovery-btn" id="quick-favorites" aria-pressed="false">☆ Salvati <span class="count" id="favorites-count">0</span></button><button type="button" class="discovery-btn" id="surprise-me" aria-label="Sorprendimi" title="Sorprendimi">🎲</button></div></section>
+    <section class="discovery-toolbar" aria-label="Strumenti per esplorare"><div class="discovery-actions"><button type="button" class="discovery-btn active" id="quick-all" aria-pressed="true">Esplora</button><button type="button" class="discovery-btn" id="quick-weekend" aria-pressed="false">Weekend</button><button type="button" class="discovery-btn" id="quick-favorites" aria-pressed="false">☆ Salvati <span class="count" id="favorites-count">0</span></button><button type="button" class="discovery-btn desktop-submit" id="quick-publish">Pubblica</button><button type="button" class="discovery-btn" id="surprise-me" aria-label="Sorprendimi" title="Sorprendimi">🎲</button></div></section>
     <section id="csf-tonight" class="csf-tonight" aria-labelledby="csf-tonight-title" hidden>
       <div class="csf-tonight-head">
         <h2 id="csf-tonight-title">Stasera a Cerignola</h2>
@@ -1632,8 +1659,33 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       <ul id="csf-tonight-list" class="csf-tonight-list" hidden></ul>
       <button type="button" id="csf-tonight-weekend" hidden>Vedi il weekend</button>
     </section>
+    <section id="csf-tendenze" class="csf-tonight" aria-labelledby="csf-tendenze-title" hidden>
+      <h2 id="csf-tendenze-title">In tendenza</h2>
+      <ul id="csf-tendenze-lista" class="csf-tonight-list"></ul>
+    </section>
     <section id="saved-plan-share" class="saved-plan-share" hidden><div><strong>Il tuo piano è pronto?</strong><span>Condividi in un messaggio tutti gli eventi e le idee che hai salvato</span></div><button type="button" id="btn-share-saved-plan" class="discovery-btn active">↗ Condividi il mio piano</button></section>
+    <section id="csf-preferenze-personali" class="csf-tonight" aria-labelledby="csf-preferenze-title" hidden>
+      <h2 id="csf-preferenze-title">Preferenze e seguiti</h2>
+      <p><label><input id="csf-attiva-consigli" type="checkbox"> Usa i miei salvati e seguiti per i suggerimenti</label></p>
+      <p id="csf-avvisi-seguiti"><label><input id="csf-attiva-avvisi-seguiti" type="checkbox"> Avvisami dei nuovi eventi dei miei seguiti</label><br><span>Gli avvisi si aggiornano quando apri o usi l’agenda.</span></p>
+      <p>Le scelte restano su questo dispositivo.</p>
+      <ul id="csf-seguiti" class="csf-tonight-list"></ul>
+    </section>
+    <section id="csf-consigli-personali" class="csf-tonight" aria-labelledby="csf-consigli-title" hidden>
+      <h2 id="csf-consigli-title">Potrebbero piacerti</h2>
+      <ul id="csf-consigli" class="csf-tonight-list"></ul>
+    </section>
     <section id="weekend-share" class="saved-plan-share" hidden><div><strong>Organizza il weekend con gli amici</strong><span>Condividi una selezione aggiornata delle proposte del fine settimana.</span></div><button type="button" id="btn-share-weekend" class="discovery-btn active">↗ Condividi weekend</button></section>
+    <section id="csf-weekend-plan" class="csf-tonight weekend-plan" aria-labelledby="csf-weekend-plan-title" hidden>
+      <h2 id="csf-weekend-plan-title">Un programma per il weekend</h2>
+      <ol id="csf-weekend-stops"></ol>
+      <p>Tra tappe in locali diversi lasciamo almeno 35 minuti. Verifica il tragitto prima di partire.</p>
+      <div class="weekend-plan-actions">
+        <button type="button" id="csf-save-weekend-plan" class="discovery-btn">Salva le tappe</button>
+        <button type="button" id="csf-share-weekend-plan" class="discovery-btn">Condividi il programma</button>
+      </div>
+    </section>
+
     <div class="smart-filters" aria-label="Filtri intelligenti">
       
       <div class="smart-filters-row">
@@ -1668,7 +1720,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     </div></details>
     <button type="button" id="csf-new-year-shortcut" class="csf-new-year-shortcut" aria-pressed="false" hidden><span>🎆 Capodanno <span id="csf-new-year-year"></span></span><small id="csf-new-year-count"></small></button>
     </div>
-    <div class="csf-events-heading"><div><small>La tua prossima uscita</small><h2 id="csf-events-title">Eventi da scoprire</h2></div></div>
+    <div class="csf-events-heading"><div><h2 id="csf-events-title">Eventi da scoprire</h2></div></div>
     <div id="events-container"></div>
   </main>
 
@@ -1731,7 +1783,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       </div>
       <a href="privacy.html">Informativa privacy</a>
     </section>
-    <p>Gestisci un locale o organizzi eventi? Invia il tuo appuntamento per la pubblicazione gratuita.</p>
+    <p>Organizzi un evento? Invia la locandina.</p>
     <div class="footer-actions">
       <button type="button" class="btn btn-map" id="btn-segnala-evento">
         Pubblica un evento
@@ -1747,9 +1799,9 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 
     <div class="author-card" id="author-signature">
       <p class="author-eyebrow">Ideato e sviluppato da</p>
-      <p class="author-name">Francesco Compierchio <span>· Cerignola</span></p>
+      <p class="author-name">Francesco Compierchio <span>· Founder</span></p>
       <p class="author-desc">
-        Un progetto indipendente e gratuito, nato per valorizzare Cerignola, il territorio e la sua comunità.
+        Una piattaforma digitale indipendente, nata per connettere persone, attività ed eventi, valorizzando il territorio e le sue opportunità.
       </p>
       <a class="btn-author-ig" id="btn-author-ig" href="https://www.instagram.com/francesco_c_92/" target="_blank" rel="noopener noreferrer">
         Instagram · @francesco_c_92
@@ -1776,7 +1828,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
   </footer>
 
 
-  <nav class="mobile-dock" aria-label="Navigazione rapida"><button type="button" class="dock-btn active" id="dock-home"><span>⌂</span><span>Esplora</span></button><button type="button" class="dock-btn" id="dock-weekend"><span>🌿</span><span>Weekend</span></button><button type="button" class="dock-btn" id="dock-saved"><span>☆</span><span>Salvati</span></button><button type="button" class="dock-btn" id="dock-suggest"><span>＋</span><span>Pubblica</span></button></nav><div class="toast-message" id="app-toast" role="status" aria-live="polite"></div>
+  <nav class="mobile-dock" aria-label="Navigazione rapida"><button type="button" class="dock-btn active" id="dock-home"><span>⌂</span><span>Esplora</span></button><button type="button" class="dock-btn" id="dock-weekend"><span aria-hidden="true">▦</span><span>Weekend</span></button><button type="button" class="dock-btn" id="dock-saved"><span>☆</span><span>Salvati</span></button><button type="button" class="dock-btn" id="dock-suggest"><span>＋</span><span>Pubblica</span></button></nav><div class="toast-message" id="app-toast" role="status" aria-live="polite"></div>
   <!-- MODALE SEGNALAZIONE EVENTI, SERATE, ATTIVITÀ E LUOGHI -->
   <div class="modal-backdrop" id="modal-segnala" role="dialog" aria-modal="true" aria-labelledby="modal-segnala-title">
     <div class="modal-box">
@@ -1910,7 +1962,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     </div>
   </div>
 
-  <script src="event-tools.js?v=45"></script>
+  <script src="event-tools.js?v=47"></script>
   <script src="event-moderation.js?v=1"></script>
   <!-- SDK Firebase -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -2927,6 +2979,58 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     "descrizione": "Laboratorio creativo dedicato alla decorazione del panettone artigianale, accompagnato da un aperitivo. Verifica accesso e disponibilità presso il locale.",
     "costo": "Consulta la fonte",
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/panettone-lab-laboratorio-di-decorazione-del-panettone-artigianale-e-aperitivo-minami-restaurant-lounge-manfredonia-3-dicembre-2026/"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Bari",
+    "categoria": "Musica & Concerti",
+    "luogo": "Piazza della Libertà",
+    "indirizzoMappa": "Piazza della Libertà, Bari, Italia",
+    "fonteUrl": "https://jtf-taranto.regione.puglia.it/web/press-regione/-/-segui-le-stelle.-festeggia-in-puglia-presentata-la-campagna-regionale-e-il-programma-delle-feste-negli-otto-capoluoghi-della-regione",
+    "inEvidenza": false,
+    "titolo": "Capodanno 2027 in piazza a Bari – programma in aggiornamento",
+    "dataTesto": "Gio 31 Dic 2026 · Orario da annunciare",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2027-01-01",
+    "costo": "Concerto pubblico in piazza · Modalità di accesso da annunciare",
+    "descrizione": "Il concerto di San Silvestro in Piazza della Libertà è inserito nel programma istituzionale «Segui le stelle. Festeggia in Puglia», presentato dalla Regione Puglia il 24 novembre 2026. Data e piazza confermate dal calendario regionale; cast, orario, modalità di ingresso e programma dettagliato non risultano ancora annunciati al 10 dicembre 2026. L'immagine è la locandina generale ufficiale di Natale a Bari 2026/27, non quella specifica del concertone.",
+    "locandinaUrl": "https://www.nataleabari.it/wp-content/uploads/2026/12/Social-Natale-a-Bari_hero-verticale-scaled.png"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Bari",
+    "categoria": "Musica & Concerti",
+    "luogo": "Villaggio di Natale – Piazza Giuseppe Garibaldi",
+    "indirizzoMappa": "Piazza Giuseppe Garibaldi, Bari, Italia",
+    "fonteUrl": "https://www.nataleabari.it/eventi/antonio-losacco-band-music-live/",
+    "inEvidenza": false,
+    "titolo": "Antonio Losacco Band – Music Live di Capodanno",
+    "dataTesto": "Ven 1 Gen 2027 · dalle 19:00 alle 20:00",
+    "dataInizio": "2027-01-01",
+    "dataFine": "2027-01-01",
+    "costo": "Accesso secondo il programma del Villaggio · Prezzo non indicato",
+    "descrizione": "Concerto dal vivo di Antonio Losacco Band nel Villaggio di Natale in Piazza Giuseppe Garibaldi, dalle 19:00 alle 20:00 del primo gennaio. Data, luogo e orario pubblicati nel calendario ufficiale Natale a Bari 2026. Evento distinto dal concertone di San Silvestro. L'immagine è la locandina generale ufficiale della rassegna, non una locandina dedicata al gruppo.",
+    "locandinaUrl": "https://www.nataleabari.it/wp-content/uploads/2026/12/Social-Natale-a-Bari_hero-verticale-scaled.png"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Orta Nova",
+    "categoria": "Musica & Concerti",
+    "luogo": "Piazza Pietro Nenni e corso cittadino",
+    "indirizzoMappa": "Piazza Pietro Nenni, Orta Nova",
+    "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/la-notte-piu-lunga-che-ci-sia-194769",
+    "inEvidenza": false,
+    "titolo": "La notte più lunga che ci sia",
+    "dataTesto": "Sab 12 Dic 2026 · Orario del concerto da verificare",
+    "dataInizio": "2026-12-12",
+    "dataFine": "2026-12-12",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Serata di Natale in Piazza Pietro Nenni e nel centro di Orta Nova, con stand e il concerto Christmas di Antonino.",
+    "locandinaUrl": "https://puglia.piazzainfesta.it/locandina/33554",
+    "organizzatore": "Pro Loco di Orta Nova e Comune di Orta Nova",
+    "artisti": [
+      "Antonino"
+    ]
   }
 ];
     let tuttiEventiAttivi = [];
@@ -2959,6 +3063,131 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     const PREFERITI_KEY = "csf_eventi_preferiti_v1";
     let preferiti = new Set();
     try { preferiti = new Set(JSON.parse(localStorage.getItem(PREFERITI_KEY) || "[]")); } catch (e) {}
+    const SEGUITI_KEY = "csf_seguiti_v1";
+    const CONSIGLI_KEY = "csf_consigli_consentiti_v1";
+    const AVVISI_SEGUITI_KEY = "csf_avvisi_seguiti_v1";
+    let consigliaDaSalvati = false, avvisiSeguiti = false;
+    try {
+      consigliaDaSalvati = localStorage.getItem(CONSIGLI_KEY) === "1";
+      avvisiSeguiti = localStorage.getItem(AVVISI_SEGUITI_KEY) === "1";
+    } catch {}
+    const seguitiValidi = leggiListaLocale(SEGUITI_KEY)
+      .filter(x=>x && typeof x.chiave==="string" && typeof x.nome==="string").slice(0,100);
+    const seguiti = new Map(seguitiValidi.map(x=>[x.chiave,x]));
+    const opzioneConsigli = document.getElementById("csf-attiva-consigli");
+    opzioneConsigli.checked = consigliaDaSalvati;
+    opzioneConsigli.addEventListener("change",()=>{
+      try {
+        localStorage.setItem(CONSIGLI_KEY,opzioneConsigli.checked?"1":"0");
+        consigliaDaSalvati=opzioneConsigli.checked;
+      } catch {
+        opzioneConsigli.checked=consigliaDaSalvati;
+        mostraToast("Preferenza non salvata sul dispositivo");
+      }
+    });
+    const opzioneAvvisiSeguiti = document.getElementById("csf-attiva-avvisi-seguiti");
+    opzioneAvvisiSeguiti.addEventListener("change",async()=>{
+      const attiva=opzioneAvvisiSeguiti.checked;
+      opzioneAvvisiSeguiti.disabled=true;
+      try {
+        if(attiva){
+          if(!supportoNotificheCorrente().supportato)throw new Error("Avvisi non disponibili in questo browser");
+          const permesso=Notification.permission==="default"?await Notification.requestPermission():Notification.permission;
+          if(permesso!=="granted")throw new Error("Consenti le notifiche nel browser per ricevere gli avvisi");
+          if(archivioAutomaticoCaricato)salvaBaselineEventi();
+          else localStorage.setItem(BASELINE_IN_ATTESA_KEY,"1");
+        }
+        localStorage.setItem(AVVISI_SEGUITI_KEY,attiva?"1":"0");
+        avvisiSeguiti=attiva;
+      } catch(errore) {
+        mostraToast(errore.message||"Avvisi non modificati");
+      } finally {
+        renderPreferenzePersonali();
+      }
+    });
+    function seguitiEvento(ev) {
+      if(ev.tipoContenuto==="esperienza")return [];
+      const artisti = Array.isArray(ev.artisti) ? ev.artisti.slice(0,6) : [];
+      const entita = [["locale",ev.luogo],["organizzatore",ev.organizzatore],...artisti.map(nome=>["artista",nome])];
+      return entita.flatMap(([tipo,nome])=>{
+        if(typeof nome!=="string"||nome.trim().length<3||nome.length>100)return [];
+        if(tipo==="locale"&&/^(?:via|viale|piazza|centro|aula|strada|chiesa)\b/i.test(nome))return [];
+        const chiave=[tipo,normalizzaRicerca(nome),tipo==="locale"?comuneAgenda(ev.citta):""].join("|");
+        return [{chiave,nome,tipo}];
+      });
+    }
+    function cambiaSeguito(entita) {
+      const lista=[...seguiti.values()].filter(x=>x.chiave!==entita.chiave);
+      if(!seguiti.has(entita.chiave)){
+        if(lista.length>=100){mostraToast("Hai raggiunto 100 seguiti");return;}
+        lista.push(entita);
+      }
+      if(!salvaListaLocale(SEGUITI_KEY,lista)){mostraToast("Preferenza non salvata sul dispositivo");return;}
+      if(seguiti.has(entita.chiave))seguiti.delete(entita.chiave);
+      else seguiti.set(entita.chiave,entita);
+      renderPreferenzePersonali();
+      renderConsigliPersonali(tuttiEventiAttivi);
+      for(const pulsante of document.querySelectorAll("button[data-csf-seguito]")){
+        if(pulsante.dataset.csfSeguito===entita.chiave)statoPulsanteSegui(pulsante,entita);
+      }
+    }
+    function statoPulsanteSegui(pulsante,entita) {
+      const attivo=seguiti.has(entita.chiave);
+      pulsante.textContent=(attivo?"Segui già ":"Segui ")+entita.nome;
+      pulsante.setAttribute("aria-pressed",String(attivo));
+    }
+    function renderPreferenzePersonali() {
+      const sezione=document.getElementById("csf-preferenze-personali");
+      sezione.hidden=modalitaRapida!=="FAVORITES";
+      if(sezione.hidden)return;
+      document.getElementById("csf-avvisi-seguiti").hidden=!seguiti.size&&!avvisiSeguiti;
+      opzioneAvvisiSeguiti.checked=avvisiSeguiti;
+      opzioneAvvisiSeguiti.disabled=false;
+      const lista=document.getElementById("csf-seguiti");
+      lista.replaceChildren(...[...seguiti.values()].map(entita=>{
+        const riga=document.createElement("li"), pulsante=document.createElement("button");
+        pulsante.type="button";
+        pulsante.textContent="Smetti di seguire "+entita.nome;
+        pulsante.addEventListener("click",()=>cambiaSeguito(entita));
+        riga.append(pulsante);
+        return riga;
+      }));
+    }
+    function renderConsigliPersonali(eventi) {
+      const sezione=document.getElementById("csf-consigli-personali");
+      sezione.hidden=true;
+      if(!consigliaDaSalvati||modalitaRapida!=="ALL"||filtroAttivo!=="ALL"||filtroSmart!=="ALL"||
+        dataSelezionata||queryRicerca.trim()||location.hash.startsWith("#evento="))return;
+      const salvati=eventi.filter(ev=>preferiti.has(chiaveEvento(ev)));
+      const categorie=new Set(salvati.map(ev=>ev.categoria).filter(Boolean));
+      const comuni=new Set(salvati.map(ev=>comuneAgenda(ev.citta)));
+      const fine=spostaGiorniISO(oggi,7);
+      const punteggio=ev=>5*Number(seguitiEvento(ev).some(x=>seguiti.has(x.chiave)))+
+        2*Number(categorie.has(ev.categoria))+Number(comuni.has(comuneAgenda(ev.citta)));
+      const consigli=eventi.filter(ev=>ev.tipoContenuto!=="esperienza"&&
+          CsfEventTools.overlaps(ev,oggi,fine)&&!preferiti.has(chiaveEvento(ev)))
+        .map(ev=>({ev,peso:punteggio(ev)})).filter(x=>x.peso>=2)
+        .sort((a,b)=>a.ev.citta===b.ev.citta?b.peso-a.peso:
+          Number(b.ev.citta==="Cerignola")-Number(a.ev.citta==="Cerignola")||b.peso-a.peso)
+        .slice(0,2);
+      if(!consigli.length)return;
+      document.getElementById("csf-consigli").replaceChildren(...consigli.map(({ev})=>{
+        const riga=document.createElement("li"), pulsante=document.createElement("button");
+        pulsante.type="button";
+        pulsante.textContent=ev.titolo+" · "+ev.citta;
+        pulsante.addEventListener("click",()=>{
+          const scheda=[...container.querySelectorAll("details[data-event-key]")].find(el=>el.dataset.eventKey===chiaveEvento(ev));
+          if(!scheda)return;
+          scheda.open=true;
+          scheda.querySelector("summary").focus({preventScroll:true});
+          scheda.scrollIntoView({block:"start"});
+        });
+        riga.append(pulsante);
+        return riga;
+      }));
+      sezione.hidden=false;
+    }
+
     function chiaveEvento(ev){return [ev.tipoContenuto||"evento",ev.titolo||"",ev.citta||"",ev.dataInizio||"",ev.luogo||""].join("|").toLowerCase();}
 
     const NOTIFICHE_ATTIVE_KEY = "csf_notifiche_attive_v1";
@@ -2996,7 +3225,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         .filter(ev => ev && ev.tipoContenuto !== "esperienza" && ev.dataInizio)
         .filter(ev => /^\d{4}-\d{2}-\d{2}$/.test(String(ev.dataInizio)))
         .filter(ev => String(ev.dataFine || ev.dataInizio) >= oggi)
-        .map(ev => ({ chiave: chiaveEvento(ev), titolo: ev.titolo || "Evento", dataInizio: ev.dataInizio, dataFine: ev.dataFine || ev.dataInizio }));
+        .map(ev => ({ chiave: chiaveEvento(ev), titolo: ev.titolo || "Evento", seguito:seguitiEvento(ev).some(x=>seguiti.has(x.chiave)) }));
     }
     function valutaSupportoNotifiche(contesto) {
       const c = contesto || {};
@@ -3019,8 +3248,8 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
           typeof ServiceWorkerRegistration.prototype.showNotification === "function"
       });
     }
-    async function mostraNotificaDispositivo(titolo, corpo, tag) {
-      if (!notificheAttive || typeof Notification === "undefined" || Notification.permission !== "granted") return false;
+    async function mostraNotificaDispositivo(titolo, corpo, tag, abilitata=notificheAttive) {
+      if (!abilitata || typeof Notification === "undefined" || Notification.permission !== "granted") return false;
       const opzioni = {
         body: corpo,
         icon: new URL("1795175413227~4.jpg", APP_URL).href,
@@ -3160,7 +3389,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       localStorage.removeItem(BASELINE_IN_ATTESA_KEY);
     }
     async function controllaNuoviEventi() {
-      if (!archivioAutomaticoCaricato || !notificheAttive || typeof Notification === "undefined" || Notification.permission !== "granted") return;
+      if (!archivioAutomaticoCaricato || !(notificheAttive || avvisiSeguiti) || typeof Notification === "undefined" || Notification.permission !== "granted") return;
       const attuali = eventiAutomaticiFuturi();
       const chiaviAttuali = attuali.map(ev => ev.chiave);
       if (localStorage.getItem(BASELINE_IN_ATTESA_KEY) === "1" || localStorage.getItem(EVENTI_NOTIFICATI_KEY) === null) {
@@ -3169,10 +3398,11 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         return;
       }
       const viste = new Set(leggiListaLocale(EVENTI_NOTIFICATI_KEY));
-      const nuovi = attuali.filter(ev => !viste.has(ev.chiave));
+      const nuovi = attuali.filter(ev => !viste.has(ev.chiave) && (notificheAttive || ev.seguito));
       salvaListaLocale(EVENTI_NOTIFICATI_KEY, [...viste, ...chiaviAttuali].slice(-1500));
       if (nuovi.length) {
-        await mostraNotificaDispositivo("Nuovi eventi da scoprire", riepilogoNuoviEventi(nuovi), "nuovi-eventi-" + oggi);
+        await mostraNotificaDispositivo(notificheAttive?"Nuovi eventi da scoprire":"Novità dai seguiti",
+          riepilogoNuoviEventi(nuovi),"nuovi-eventi-"+oggi,notificheAttive||avvisiSeguiti);
       }
     }
     async function gestisciAttivazioneNotifiche() {
@@ -3224,6 +3454,64 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       if(!testo){mostraToast("Nessun appuntamento del weekend da condividere");return;}
       window.CsfMetrics?.action?.("csf_weekend_share");
       condividiContenuto("Weekend · Che Si Fa Cerignola",testo,CsfEventTools.weekendShareUrl(pagineEventoPubbliche,APP_URL));
+    });
+
+    const sezionePianoWeekend = document.getElementById("csf-weekend-plan");
+    const listaTappeWeekend = document.getElementById("csf-weekend-stops");
+    const salvaTappeWeekend = document.getElementById("csf-save-weekend-plan");
+    const PIANO_WEEKEND_KEY = "csf_piano_weekend_v1";
+    let programmaWeekend = [];
+    function renderPianoWeekend(eventi) {
+      programmaWeekend = [];
+      sezionePianoWeekend.hidden = true;
+      if (modalitaRapida === "WEEKEND") {
+        const orologio = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",hour:"numeric",minute:"numeric",hourCycle:"h23"});
+        const [ore,minuti] = orologio.format(new Date()).split(":").map(Number);
+        programmaWeekend = CsfEventTools.tappeWeekend(eventi,oggi,ore*60+minuti);
+      } else if (modalitaRapida === "FAVORITES") {
+        const mappa = new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));
+        programmaWeekend = leggiListaLocale(PIANO_WEEKEND_KEY).slice(0,4)
+          .filter(tappa=>tappa && typeof tappa.label==="string" && mappa.has(tappa.chiave) && preferiti.has(tappa.chiave))
+          .map(({chiave,label})=>({ev:mappa.get(chiave),label}));
+      }
+      if (programmaWeekend.length < 2) return;
+      document.getElementById("csf-weekend-plan-title").textContent=modalitaRapida==="FAVORITES"?
+        "Il tuo programma salvato":"Un programma per il weekend";
+      const tappe = programmaWeekend.map(({ev,label})=>{
+        const riga=document.createElement("li"), titolo=document.createElement("strong"), info=document.createElement("small");
+        titolo.textContent=label+" · "+ev.titolo;
+        info.textContent=testoDataEvento(ev)+" · "+ev.luogo+", "+ev.citta;
+        riga.append(titolo,info);
+        return riga;
+      });
+      listaTappeWeekend.replaceChildren(...tappe);
+      const salvato=leggiListaLocale(PIANO_WEEKEND_KEY);
+      const tuttoSalvato=programmaWeekend.length===salvato.length&&programmaWeekend.every(({ev},i)=>
+        chiaveEvento(ev)===salvato[i]?.chiave&&preferiti.has(chiaveEvento(ev)));
+      salvaTappeWeekend.hidden=modalitaRapida==="FAVORITES";
+      salvaTappeWeekend.disabled=tuttoSalvato;
+      salvaTappeWeekend.textContent=tuttoSalvato?"Tappe già nei Salvati":"Salva le tappe";
+      sezionePianoWeekend.hidden=false;
+    }
+    salvaTappeWeekend.addEventListener("click",()=>{
+      const elenco=programmaWeekend.map(({ev,label})=>({chiave:chiaveEvento(ev),label}));
+      if(!salvaListaLocale(PIANO_WEEKEND_KEY,elenco)){
+        mostraToast("Programma non salvato sul dispositivo");
+        return;
+      }
+      for(const {ev} of programmaWeekend)preferiti.add(chiaveEvento(ev));
+      salvaPreferiti();
+      salvaTappeWeekend.disabled=true;
+      salvaTappeWeekend.textContent="Tappe già nei Salvati";
+      mostraToast("Programma aggiunto ai Salvati");
+    });
+    document.getElementById("csf-share-weekend-plan").addEventListener("click",()=>{
+      if(!programmaWeekend.length)return;
+      const righe=programmaWeekend.map(({ev,label})=>
+        label+" · "+ev.titolo+"\n"+testoDataEvento(ev)+" · "+ev.luogo+", "+ev.citta+"\n"+
+          CsfEventTools.shareUrl(ev,pagineEventoPubbliche,APP_URL));
+      condividiContenuto("Piano del weekend · Che Si Fa Cerignola",righe.join("\n\n"),
+        CsfEventTools.weekendShareUrl(pagineEventoPubbliche,APP_URL));
     });
 
     function piegaRigaICS(riga){let parti=[],corrente="",byteCount=0;for(const carattere of String(riga)){const byteSize=new TextEncoder().encode(carattere).length;if(byteCount+byteSize>73){parti.push(corrente);corrente=" "+carattere;byteCount=1+byteSize;}else{corrente+=carattere;byteCount+=byteSize;}}parti.push(corrente);return parti.join("\r\n");}
@@ -3432,7 +3720,9 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     document.getElementById("dock-home").addEventListener("click",()=>document.getElementById("btn-home").click());
     document.getElementById("dock-weekend").addEventListener("click",()=>{impostaModalitaRapida("WEEKEND");document.getElementById("events-container").scrollIntoView({behavior:"smooth"});});
     document.getElementById("dock-saved").addEventListener("click",()=>{impostaModalitaRapida("FAVORITES");document.getElementById("events-container").scrollIntoView({behavior:"smooth"});});
-    document.getElementById("dock-suggest").addEventListener("click",()=>document.getElementById("btn-segnala-evento").click());
+    for (const id of ["dock-suggest","quick-publish"]) {
+      document.getElementById(id).addEventListener("click",()=>document.getElementById("btn-segnala-evento").click());
+    }
     document.getElementById("csf-surprise-more").addEventListener("click",()=>document.getElementById("surprise-me").click());
     document.getElementById("surprise-me").addEventListener("click",()=>{const a=[...document.querySelectorAll("#events-container details")];if(!a.length){mostraToast("Nessuna proposta con questi filtri");return;}const map=new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));const interessi=new Set(tuttiEventiAttivi.filter(ev=>preferiti.has(chiaveEvento(ev))).map(ev=>ev.categoria));const candidati=a.map(el=>{const ev=map.get(el.dataset.eventKey)||{};return {el,locale:ev.citta==="Cerignola",imminente:entroSetteGiorni(ev),categoria:ev.categoria};});const c=(CsfExtras.propostaPonderata?.(candidati,interessi)||candidati[0]).el;c.open=true;c.scrollIntoView({behavior:"smooth",block:"center"});mostraToast("Ecco una proposta da scoprire!");});
     aggiornaContatorePreferiti();
@@ -3477,20 +3767,23 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       const serateDiOggi = eventi.filter(ev => serataMovida(ev) && CsfEventTools.tonight(ev, oggi));
       const serate = serateDiOggi.filter(ev => getFasciaCerchioCerignola(ev.citta) === 0);
       if (!serate.length && !archivioAutomaticoCaricato) return;
-
-      const vicina = serate.length ? null : serateDiOggi
+      const prossimeLocali = !serate.length ? eventi
+        .filter(ev => comuneAgenda(ev.citta) === "cerignola" && serataMovida(ev) &&
+          ev.dataInizio > oggi && ev.dataInizio <= spostaGiorniISO(oggi, 3) && isSafeHttpUrl(ev.fonteUrl))
+        .slice(0, 2) : [];
+      const vicina = serate.length || prossimeLocali.length ? null : serateDiOggi
         .map(evento => ({evento, fascia: getFasciaCerchioCerignola(evento.citta)}))
         .filter(({evento, fascia}) => fascia > 0 && fascia <= 2 && isSafeHttpUrl(evento.fonteUrl))
         .sort((a, b) => interesseVetrina(a.evento) - interesseVetrina(b.evento) ||
           a.fascia - b.fascia ||
           distanzaAgenda(a.evento.citta) - distanzaAgenda(b.evento.citta) ||
           CsfEventTools.quality(b.evento) - CsfEventTools.quality(a.evento))[0]?.evento;
-      const proposte = vicina ? [vicina] : serate.slice(0, 2);
+      const proposte = prossimeLocali.length ? prossimeLocali : vicina ? [vicina] : serate.slice(0, 2);
 
       listaSerate.replaceChildren();
       listaSerate.hidden = !proposte.length;
       nessunaSerata.hidden = proposte.length > 0;
-      titoloSerate.textContent = vicina ? "Stasera nei dintorni" : "Stasera a Cerignola";
+      titoloSerate.textContent = prossimeLocali.length ? "Prossime serate a Cerignola" : vicina ? "Stasera nei dintorni" : "Stasera a Cerignola";
       riepilogoSerate.toggleAttribute("data-nearby", Boolean(vicina));
       weekendAlternativo.hidden = serate.length > 0;
       // Il link apre il filtro serale completo: rimane disponibile anche con una o due anteprime.
@@ -3507,7 +3800,8 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         nome.textContent = vicina && evento.titolo.startsWith(prefisso) ?
           evento.titolo.slice(prefisso.length).trim() || evento.titolo : evento.titolo;
         const info = document.createElement("small");
-        info.textContent = [vicina ? evento.citta : "", evento.luogo, evento.dataTesto].filter(Boolean).join(" · ");
+        const data = vicina ? evento.dataTesto : testoDataEvento(evento);
+        info.textContent = [vicina ? evento.citta : "", evento.luogo, data].filter(Boolean).join(" · ");
         const freccia = document.createElement("span");
         freccia.setAttribute("aria-hidden", "true");
         freccia.textContent = "›";
@@ -3540,6 +3834,46 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       const tB = (evB.titolo || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
       return tA.length >= 8 && tB.length >= 8 && (tA === tB || tA.includes(tB) || tB.includes(tA));
     }
+
+    const contenitoreTendenze = document.getElementById("csf-tendenze");
+    let rilevazioneTendenze;
+    function mostraSchedaAgenda(evento) {
+      const chiave = chiaveEvento(evento);
+      const scheda = [...container.querySelectorAll("details[data-event-key]")].find(el => el.dataset.eventKey === chiave);
+      if (!scheda) return;
+      scheda.open = true;
+      scheda.querySelector("summary").focus({preventScroll:true});
+      scheda.scrollIntoView({block:"start"});
+    }
+    function renderTendenze(eventi) {
+      contenitoreTendenze.hidden = true;
+      if (!rilevazioneTendenze || modalitaRapida !== "ALL" || filtroAttivo !== "ALL" ||
+          filtroSmart !== "ALL" || dataSelezionata || queryRicerca.trim() || location.hash.startsWith("#evento=")) return;
+      const eta = Date.now() - Date.parse(rilevazioneTendenze.rilevataIl);
+      if (!(eta >= 0 && eta <= 52 * 3600000)) return;
+      const mappa = new Map(eventi.map(ev=>[CsfEventTools.id(ev),ev]));
+      const lista = rilevazioneTendenze.ids.map(id=>mappa.get(id)).filter(ev=>ev && ev.tipoContenuto!=="esperienza");
+      if (!lista.length) return;
+      document.getElementById("csf-tendenze-lista").replaceChildren(...lista.map(evento=>{
+        const riga = document.createElement("li"), pulsante = document.createElement("button");
+        pulsante.type = "button";
+        pulsante.className = "csf-tonight-event";
+        pulsante.textContent = evento.titolo+" · "+evento.citta;
+        pulsante.addEventListener("click",()=>mostraSchedaAgenda(evento));
+        riga.append(pulsante);
+        return riga;
+      }));
+      contenitoreTendenze.hidden = false;
+    }
+    fetch("eventi/tendenze.json",{cache:"no-cache"}).then(r=>r.ok?r.text():null).then(testo=>{
+      if(!testo||testo.length>4096)return;
+      const dati=JSON.parse(testo);
+      if(!Array.isArray(dati.ids)||dati.ids.length>4||
+        !dati.ids.every(id=>typeof id==="string"&&/^[a-z0-9-]{1,180}$/.test(id))||
+        new Set(dati.ids).size!==dati.ids.length)return;
+      rilevazioneTendenze=dati;
+      renderTendenze(tuttiEventiAttivi);
+    }).catch(()=>{});
 
     function recordEventoValido(ev) {
       return ev && typeof ev==="object" && ["titolo","citta","luogo","dataInizio","dataFine"].every(k=>typeof ev[k]==="string"&&ev[k].trim()) && /^\d{4}-\d{2}-\d{2}$/.test(ev.dataInizio) && /^\d{4}-\d{2}-\d{2}$/.test(ev.dataFine) && !Number.isNaN(Date.parse(ev.dataInizio)) && !Number.isNaN(Date.parse(ev.dataFine)) && new Date(ev.dataInizio).toISOString().slice(0,10)===ev.dataInizio && new Date(ev.dataFine).toISOString().slice(0,10)===ev.dataFine && ev.dataInizio<=ev.dataFine && ["categoria","descrizione","costo","adattoA","tipoEsperienza","fonteUrl","locandinaUrl","dataTesto","indirizzoMappa"].every(k=>ev[k]==null||typeof ev[k]==="string");
@@ -3581,7 +3915,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 
     function mostraOnline(valore) {
       const pill = document.getElementById("live-pill");
-      const valido=Number.isSafeInteger(valore)&&valore>=3;
+      const valido=Number.isSafeInteger(valore)&&valore>=2;
       document.getElementById("online-users-count").textContent=valido?valore.toLocaleString("it-IT"):"";
       pill.style.display=valido?"inline-flex":"none";
     }
@@ -4360,7 +4694,8 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       osservatoreLocandine?.disconnect();
       const schedeAperte = new Set([...container.querySelectorAll("details[open][data-event-key]")].map(el=>el.dataset.eventKey));
       container.innerHTML = "";
-      const intento=CsfExtras.interpretaRicerca?.(queryRicerca)||{modo:"",parole:normalizzaRicerca(queryRicerca).split(/\s+/).filter(Boolean)};
+      const comuniRicerca=[...new Set(["Cerignola",...tuttiEventiAttivi.map(ev=>ev.citta)])];
+      const intento=CsfExtras.interpretaRicerca?.(queryRicerca,comuniRicerca)||{modo:"",parole:normalizzaRicerca(queryRicerca).split(/\s+/).filter(Boolean)};
       const candidatiAgenda = tuttiEventiAttivi.filter(ev => {
         const cittaEv = (ev.citta || "").toLowerCase().trim();
         const fascia = getFasciaCerchioCerignola(cittaEv);
@@ -4387,7 +4722,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         }
         if (queryRicerca.trim() !== "") {
           if(CsfExtras.corrispondeRicerca&&CsfEventTools.discoteca){
-            if(!CsfExtras.corrispondeRicerca(ev,intento,oggi,CsfEventTools))return false;
+            if(!CsfExtras.corrispondeRicerca(ev,intento,oggi,CsfEventTools,{comune:comuneAgenda,distanza:distanzaAgenda}))return false;
           }else{
             const testoCompleto=normalizzaRicerca([ev.titolo,ev.citta,ev.luogo,ev.descrizione,ev.categoria].join(" "));
             if(!intento.parole.every(parola=>testoCompleto.includes(parola)))return false;
@@ -4423,10 +4758,19 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       // Una data selezionata è il riferimento comune anche per gli eventi già in corso.
       const inizioWeekend=CsfEventTools.weekend(oggi)[0];
       const giornoRiferimento=dataSelezionata || (filtroSmart==="TOMORROW"?spostaGiorniISO(oggi,1):([modalitaRapida,filtroSmart,filtroAttivo].includes("WEEKEND")&&inizioWeekend>oggi?inizioWeekend:oggi));
-      filtrati.sort((a,b)=> (["TONIGHT","TOMORROW"].includes(filtroSmart) ? Number(comuneAgenda(b.citta)==="cerignola")-Number(comuneAgenda(a.citta)==="cerignola") || prioritaMovida(a)-prioritaMovida(b) || (comuneAgenda(a.citta)==="cerignola" ? 0 : interesseVetrina(a)-interesseVetrina(b)) : 0) || ordinaEventiAgenda(a,b,giornoRiferimento));
+      const esplorazione = ["ALL","WEEKEND"].includes(modalitaRapida) && filtroAttivo === "ALL" &&
+        ["ALL","NIGHT"].includes(filtroSmart) && !dataSelezionata && !queryRicerca.trim();
+      const ultimaDataPrioritaria = spostaGiorniISO(giornoRiferimento, 3);
+      const localeImminente = ev => ev.tipoContenuto !== "esperienza" &&
+        comuneAgenda(ev.citta) === "cerignola" && giornoAgenda(ev,giornoRiferimento) <= ultimaDataPrioritaria;
+      filtrati.sort((a,b)=> (esplorazione ? Number(localeImminente(b))-Number(localeImminente(a)) : 0) || (["TONIGHT","TOMORROW"].includes(filtroSmart) ? Number(comuneAgenda(b.citta)==="cerignola")-Number(comuneAgenda(a.citta)==="cerignola") || prioritaMovida(a)-prioritaMovida(b) || (comuneAgenda(a.citta)==="cerignola" ? 0 : interesseVetrina(a)-interesseVetrina(b)) : 0) || ordinaEventiAgenda(a,b,giornoRiferimento));
       const numeroEsperienze = filtrati.filter(ev => ev.tipoContenuto === "esperienza").length;
       const numeroEventi = filtrati.length - numeroEsperienze;
       renderSerateCerignola(filtrati);
+      renderPianoWeekend(filtrati);
+      renderPreferenzePersonali();
+      renderConsigliPersonali(filtrati);
+      renderTendenze(filtrati);
       const optionsStatus = document.getElementById("csf-options-status");
       if(optionsStatus){
         const dateLabel = fineDataSelezionata ? "Capodanno" : dataSelezionata ? new Date(dataSelezionata+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"}) : filtroSmart==="TOMORROW" ? "Domani" : filtroSmart==="TONIGHT" ? "Stasera" : "Tutte le date";
@@ -4463,7 +4807,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 
         const summary = document.createElement("summary");
         summary.addEventListener("click",e=>{if(!details.open&&!e.target.closest("button,a"))suggerisciInstallazioneDopoUtilizzo();});
-        const favoriteBtn=document.createElement("button");favoriteBtn.type="button";favoriteBtn.className="favorite-toggle";favoriteBtn.dataset.favoriteKey=chiaveEvento(ev);favoriteBtn.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const k=chiaveEvento(ev);if(preferiti.has(k)){preferiti.delete(k);mostraToast("Rimosso dai salvati");}else{preferiti.add(k);window.CsfMetrics?.record("csf_event_save",ev);mostraToast("Aggiunto ai salvati");}salvaPreferiti();aggiornaComandiRapidi();if(modalitaRapida==="FAVORITES")renderEventi();});
+        const favoriteBtn=document.createElement("button");favoriteBtn.type="button";favoriteBtn.className="favorite-toggle";favoriteBtn.dataset.favoriteKey=chiaveEvento(ev);favoriteBtn.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const k=chiaveEvento(ev);if(preferiti.has(k)){preferiti.delete(k);mostraToast("Rimosso dai salvati");}else{preferiti.add(k);window.CsfMetrics?.record("csf_event_save",ev);mostraToast("Aggiunto ai salvati");}salvaPreferiti();aggiornaComandiRapidi();if(modalitaRapida==="FAVORITES")renderEventi();else renderConsigliPersonali(tuttiEventiAttivi);});
         const metaTop = document.createElement("div");
         metaTop.className = "meta-top";
 
@@ -4611,6 +4955,15 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
           collegaPaginaPubblica(pagina);
           actions.appendChild(pagina);
         }
+        for(const entita of seguitiEvento(ev)){
+          const pulsante=document.createElement("button");
+          pulsante.type="button";
+          pulsante.className="btn btn-soft";
+          pulsante.dataset.csfSeguito=entita.chiave;
+          statoPulsanteSegui(pulsante,entita);
+          pulsante.addEventListener("click",()=>cambiaSeguito(entita));
+          actions.append(pulsante);
+        }
         body.appendChild(actions);
         details.append(summary, body);
         details.appendChild(favoriteBtn);
@@ -4701,13 +5054,13 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       });
     }
   </script>
-  <script src="community-config.js?v=2"></script>
+  <script src="community-config.js?v=4"></script>
   <script src="community-auth-flow.js?v=2"></script>
-  <script src="community.js?v=10"></script>
+  <script src="community.js?v=16"></script>
   <script>
     (()=>{const slot=document.getElementById("csf-community-slot"),root=document.getElementById("csfc"),toggle=document.getElementById("csfc-toggle");if(slot&&root&&toggle){root.classList.add("csf-community-docked");slot.hidden=false;slot.appendChild(toggle);}})();
   </script>
-  <script src="side-panels.js?v=4"></script>
+  <script src="side-panels.js?v=6"></script>
   <script src="pull-refresh.js?v=3"></script>
 </body>
 </html>

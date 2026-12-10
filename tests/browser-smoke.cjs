@@ -2,6 +2,39 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const { readFile } = require("node:fs/promises");
 
+async function verificaAnalytics(browser) {
+  const site="https://chesifacerignola.it/";
+  const html='<html><head><script src="/metrics.js"></script></head><body><a class="csf-hero-kicker">Agenda degli eventi</a><section id="csf-consent" hidden><p>Statistiche</p><button id="csf-consent-yes">Consenti</button><button id="csf-consent-no">Rifiuta</button></section><button id="csf-consent-settings">Preferenze</button></body></html>';
+  for(const [choice,excluded,expected] of [["",false,0],["yes",false,1],["no",false,0],["yes",true,0]]){
+    const page=await browser.newPage({serviceWorkers:"block"});
+    let requests=0;
+    try{
+      await page.addInitScript(({choice,excluded})=>{
+        if(choice)localStorage.setItem("csf_statistiche_consent_v1",choice);
+        if(excluded)localStorage.setItem("csf_escludi_visite","1");
+      },{choice,excluded});
+      await page.route("**/*",route=>route.abort());
+      await page.route(site,route=>route.fulfill({contentType:"text/html",body:html}));
+      await page.route(site+"metrics.js",route=>route.fulfill({path:"metrics.js"}));
+      await page.route("https://www.googletagmanager.com/gtag/js?*",route=>{requests++;return route.fulfill({contentType:"application/javascript",body:"/* tag simulato; nessun invio reale */"});});
+      await page.goto(site);
+      await page.waitForLoadState("load");
+      assert.equal(requests,expected,"GA4 solo dopo consenso sul dominio ufficiale");
+      assert.equal(await page.evaluate(()=>window["ga-disable-G-M2QBFBHQXQ"]),expected===0);
+      assert.ok(await page.locator("#csf-consent").isHidden());
+      if(!choice&&!excluded){
+        await page.locator("#csf-consent-shortcut").click();
+        assert.ok(await page.locator("#csf-consent").isVisible());
+      }else assert.equal(await page.locator("#csf-consent-shortcut").count(),0);
+      if(expected){
+        assert.equal(await page.evaluate(()=>window.dataLayer.filter(x=>x[0]==="config"&&x[1]==="G-M2QBFBHQXQ").length),1);
+        await page.evaluate(()=>window.dispatchEvent(new Event("online")));
+        assert.equal(requests,1);
+      }
+    }finally{await page.close();}
+  }
+}
+
 async function verificaModerazionePagina(browser) {
   const genera = require("../genera_pagine_eventi.js");
   const moderazione = require("../event-moderation.js");
@@ -76,6 +109,68 @@ async function verificaAnteprimeLocandine(browser) {
     assert.ok(requests.some(entry=>entry.url===remote));
     assert.ok(requests.every(entry=>!entry.referer),"Nessun referrer alle fonti esterne");
     console.log("OK locandine chiuse: eventi ordinari, mobile, desktop, caricamento allo scroll e recupero immagine non disponibile.");
+  } finally { await page.close(); }
+}
+
+async function verificaPianoESeguiti(browser, errors) {
+  const origine="http://127.0.0.1:8765/";
+  const oggi="2032-01-02", sabato="2032-01-03";
+  const evento=(titolo,luogo,dataTesto)=>({
+    titolo,luogo,dataTesto,citta:"Cerignola",categoria:"Locali & Serate",dataInizio:sabato,dataFine:sabato
+  });
+  const programma=[
+    evento("Apericena test","Locale Alfa","Ore 18:30–20:00"),
+    evento("Cena spettacolo test","Locale Beta","Ore 21:00–22:00"),
+    evento("DJ set test","Locale Beta","Ore 23:00–23:59"),
+    {...evento("Karaoke test","Locale Gamma","Ore 22:00"),dataInizio:"2032-01-06",dataFine:"2032-01-06"}
+  ];
+  const page=await browser.newPage({viewport:{width:393,height:852},serviceWorkers:"block"});
+  try {
+    page.on("pageerror", e=>errors.push(e.message));
+    await page.route("**/*",route=>route.request().url().startsWith(origine)?route.continue():route.abort());
+    await page.route(origine+"eventi.json",route=>route.fulfill({json:programma}));
+    const {id}=require("../event-tools.js");
+    let rilevataIl=oggi+"T17:00:00+01:00";
+    await page.route(origine+"eventi/tendenze.json",route=>route.fulfill({
+      json:{rilevataIl,ids:[id(programma[2])]}
+    }));
+    await page.clock.setFixedTime(new Date(oggi+"T18:00:00+01:00"));
+    await page.goto(origine);
+    const consigli=page.locator("#csf-consigli-personali");
+    assert.ok(await consigli.isHidden());
+    const tendenze=page.locator("#csf-tendenze");
+    await tendenze.getByRole("button",{name:"DJ set test · Cerignola"}).click();
+    assert.ok(await page.locator("#events-container details",{hasText:"DJ set test"}).evaluate(el=>el.open));
+    rilevataIl="2031-12-29T05:00:00Z";
+    const risposta=page.waitForResponse(origine+"eventi/tendenze.json");
+    await page.reload();
+    await risposta;
+    assert.ok(await tendenze.isHidden(),"Una rilevazione scaduta non viene mostrata");
+    await page.locator("#dock-weekend").click();
+    const piano=page.locator("#csf-weekend-plan");
+    await piano.waitFor();
+    assert.deepEqual(await piano.locator("li strong").allTextContents(),
+      ["Aperitivo · Apericena test","Cena · Cena spettacolo test","DJ set · DJ set test"]);
+    await piano.getByRole("button",{name:"Salva le tappe"}).click();
+    assert.ok(await piano.getByRole("button",{name:"Tappe già nei Salvati"}).isDisabled());
+    await page.locator("#dock-saved").click();
+    await piano.getByRole("heading",{name:"Il tuo programma salvato"}).waitFor();
+    assert.equal(await piano.locator("li").count(),3);
+    await page.locator("#csf-attiva-consigli").check();
+    const scheda=page.locator("#events-container details",{hasText:"Cena spettacolo test"});
+    await scheda.locator("summary").click();
+    await scheda.getByRole("button",{name:"Segui Locale Beta",exact:true}).click();
+    assert.ok(await page.getByRole("button",{name:"Smetti di seguire Locale Beta",exact:true}).isVisible());
+    await page.reload();
+    await consigli.waitFor();
+    assert.match(await consigli.innerText(),/Karaoke test/);
+    await page.locator("#dock-saved").click();
+    await page.locator("#csf-attiva-consigli").uncheck();
+    await page.getByRole("button",{name:"Smetti di seguire Locale Beta",exact:true}).click();
+    assert.equal(await page.locator("#csf-seguiti li").count(),0);
+    await page.locator("#dock-home").click();
+    assert.ok(await consigli.isHidden());
+    console.log("OK programma Weekend e preferenze: tappe compatibili, salvataggi, seguiti e consenso persistenti.");
   } finally { await page.close(); }
 }
 
@@ -362,14 +457,35 @@ async function verificaStaseraCerignola(browser, errors) {
     // Le linguette hanno un'etichetta accessibile e sono apribili anche senza swipe.
     for(const [side,panel] of [["left",leftPanel],["right",rightPanel]]){
       const tab=page.locator('.csf-side-swipe[data-side="'+side+'"]');
-      await tab.waitFor({state:"visible"});assert.ok((await tab.boundingBox()).width>=44);
-      await tab.tap();await panel.waitFor({state:"visible"});
+      await tab.waitFor({state:"visible"});assert.ok((await tab.boundingBox()).width>=12);
+      if(await tab.evaluate(n=>n.classList.contains("csf-side-no-room")))await page.locator("#csf-quick-"+side).tap();else await tab.tap();await panel.waitFor({state:"visible"});
       await panel.getByRole("button",{name:"Chiudi pannello"}).click();
       await panel.waitFor({state:"hidden"});
       assert.equal(await tab.evaluate(n=>document.activeElement===n),false,"Nessun focus touch residuo");
       assert.equal(await tab.evaluate(n=>getComputedStyle(n).outlineStyle),"none");
-      assert.equal(await tab.evaluate(n=>n.querySelector(".csf-side-grip").getBoundingClientRect().width),9);
-      assert.equal(await tab.evaluate(n=>getComputedStyle(n.querySelector(".csf-side-grip")).backgroundColor),"rgba(0, 0, 0, 0)");
+      assert.equal(await tab.evaluate(n=>n.querySelector(".csf-side-grip").getBoundingClientRect().width),10);
+      assert.equal(await tab.evaluate(n=>getComputedStyle(n.querySelector(".csf-side-grip")).backgroundColor),"rgb(18, 59, 128)");
+    }
+    // La home deve sempre esporre gli indicatori, anche quando il bordo è occupato.
+    for(const [width,height] of [[320,568],[393,852],[430,740]]){
+      await page.setViewportSize({width,height});
+      await page.evaluate(()=>window.scrollTo(0,0));
+      for(const side of ["left","right"]){
+        await page.locator('.csf-side-swipe[data-side="'+side+'"]').waitFor({state:"visible"});
+        await page.locator("#csf-quick-"+side).waitFor({state:"visible"});
+      }
+    }
+    await page.setViewportSize({width:393,height:852});
+    await page.locator("#csf-quick-right").tap();
+    await rightPanel.locator('[data-side-action="radio"]').click();
+    assert.equal(await rightPanel.locator('a[href="https://www.radioitalia.it/"]').getAttribute("target"),"_blank");
+    assert.equal(await rightPanel.locator('a[href="https://www.m2o.it/webradio/"]').getAttribute("rel"),"noopener noreferrer");
+    await rightPanel.getByRole("button",{name:"Chiudi pannello"}).click();
+    // Se i bordi in alto sono occupati, collauda comunque il trascinamento reale
+    // in una zona libera senza rinunciare al test della visibilità nella home.
+    if(await page.locator(".csf-side-swipe.csf-side-no-room").count()){
+      await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+      await page.waitForFunction(()=>!document.querySelector(".csf-side-swipe.csf-side-no-room"));
     }
     const areaL=await page.locator('.csf-side-swipe[data-side="left"]').boundingBox();
     const areaR=await page.locator('.csf-side-swipe[data-side="right"]').boundingBox();
@@ -405,12 +521,12 @@ async function verificaStaseraCerignola(browser, errors) {
       await page.locator("#csfc-toggle").click();
       const panel=page.locator("#csfc-panel");
       await panel.waitFor({state:"visible"});
-      const login=panel.getByRole("button",{name:"Accedi con Google"});
+      const login=panel.locator("#csfc-admin-login");
       assert.equal(await panel.locator("#csfc-consent").count(),0,"Nessuna casella obbligatoria");
       assert.equal(await panel.locator("#csfc-share-email").count(),0,"Nessuna scelta nickname o email");
-      assert.ok(await panel.locator("#csfc-email-notice").isVisible(),"Visibilità indirizzo comunicata prima della partecipazione");
+      assert.ok(await panel.locator("#csfc-email-notice").isVisible(),"Informazioni sulla partecipazione visibili");
       assert.ok(await panel.locator("#csfc-rules-notice a").isVisible(),"Informativa accessibile");
-      await login.click({trial:true});
+      assert.ok(await login.isHidden(),"Nessun accesso amministratore visibile nella Community ordinaria");
       const bounds=await panel.evaluate(el=>{const p=el.getBoundingClientRect(),d=document.querySelector(".mobile-dock").getBoundingClientRect();return {top:p.top,bottom:p.bottom,left:p.left,right:p.right,dock:d.top,width:document.documentElement.clientWidth};});
       assert.ok(bounds.top>=0&&bounds.left>=0&&bounds.right<=bounds.width+1&&bounds.bottom<=bounds.dock,"Community sopra il dock: "+JSON.stringify(bounds));
       await panel.getByRole("button",{name:"Chiudi community"}).click();
@@ -453,11 +569,11 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.locator("#close-install-drawer").click();
     assert.ok(await page.locator("#btn-apk-alternativo").isVisible(),"APK sempre recuperabile anche da WebView");
     assert.equal(await page.locator("#btn-apk-alternativo").getAttribute("href"),"app-release.apk");
-    // La presenza reale continua a essere rilevata: il badge compare solo da tre connessioni.
+    // La presenza reale continua a essere rilevata: il badge compare da due connessioni.
     for(const n of [null,0,1,2,3,7,2,null]){
       await page.evaluate(v=>mostraOnline(v),n);
-      assert.equal(await page.locator("#live-pill").isVisible(),Number.isInteger(n)&&n>=3,"Soglia online "+n);
-      if(n>=3)assert.equal(await page.locator("#online-users-count").textContent(),String(n));
+      assert.equal(await page.locator("#live-pill").isVisible(),Number.isInteger(n)&&n>=2,"Soglia online "+n);
+      if(n>=2)assert.equal(await page.locator("#online-users-count").textContent(),String(n));
     }
     // Simula valori pubblici senza contattare Firebase: tutti i badge devono stare sulla stessa riga.
     const conteggioOriginale = await page.locator("#event-counter").textContent();
@@ -567,6 +683,11 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.locator("#csf-discovery-options").evaluate(el=>el.open=true);
     assert.ok(await page.locator("#events-container details").filter({hasText:"Regiohotel Manfredi"}).count(),"Cenoni e pranzi di Capodanno");
     assert.ok(await page.locator("#events-container details").filter({hasText:"Capodanno in Piazza"}).count(),"Include feste in piazza");
+    for(const title of ["Capodanno 2027 in piazza a Bari","Antonio Losacco Band – Music Live di Capodanno"]){
+      const card=page.locator("#events-container details").filter({hasText:title});
+      assert.equal(await card.count(),1,"Bari: "+title);
+    }
+    assert.ok(await page.evaluate(()=>tuttiEventiAttivi.filter(ev=>ev.citta==="Bari").length===2&&tuttiEventiAttivi.filter(ev=>ev.citta==="Bari").every(ev=>ev.locandinaUrl==="https://www.nataleabari.it/wp-content/uploads/2026/12/Social-Natale-a-Bari_hero-verticale-scaled.png"&&eventoCapodanno(ev,...dateCapodanno()))),"Bari: due concerti pubblici e grafica ufficiale della rassegna");
     assert.ok(await page.locator("#events-container details").filter({hasText:"Capodanno al Curci"}).count(),"Include spettacoli specifici di Capodanno");
     for(const titolo of ["Cenerentola 301","Mario Schifano e gli altri","Christmas Wonderland"]){
       assert.equal(await page.locator("#events-container details").filter({hasText:titolo}).count(),0,"Esclude intervalli generici: "+titolo);
@@ -595,8 +716,10 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.ok(await page.evaluate(()=>{
       const map=new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));
       const rows=[...document.querySelectorAll("#events-container details")].map(el=>map.get(el.dataset.eventKey)).filter(ev=>ev&&ev.tipoContenuto!=="esperienza");
-      return rows.every((ev,i)=>i===0||giornoAgenda(rows[i-1])<=giornoAgenda(ev));
-    }),"La cronologia delle date disponibili precede l'evidenza");
+      const prioritaria=ev=>comuneAgenda(ev.citta)==="cerignola"&&giornoAgenda(ev)<=spostaGiorniISO(oggi,3);
+      return rows.every((ev,i)=>i===0||Number(prioritaria(rows[i-1]))>Number(prioritaria(ev))||
+        (prioritaria(rows[i-1])===prioritaria(ev)&&giornoAgenda(rows[i-1])<=giornoAgenda(ev)));
+    }),"In Esplora gli eventi imminenti di Cerignola precedono le altre date");
     assert.ok(ordinati.length>0);
     const esitoOrdine=await page.evaluate(()=>{
       const fixture=(titolo,citta,dataInizio,inEvidenza=false,tipoContenuto="evento")=>({titolo,citta,dataInizio,inEvidenza,tipoContenuto});
@@ -939,7 +1062,9 @@ async function verificaStaseraCerignola(browser, errors) {
     await social.locator("#csf-consent-no").click();
     await social.waitForFunction(()=>localStorage.getItem("csf_statistiche_consent_v1")==="no" && !window.CsfMetrics?.allowed());
     await social.close();
+    await verificaPianoESeguiti(browser, errors);
     await verificaStaseraCerignola(browser, errors);
+    await verificaAnalytics(browser);
     await verificaModerazionePagina(browser);
     await verificaAnteprimeLocandine(browser);
     assert.deepEqual(errors,[]);

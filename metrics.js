@@ -43,12 +43,29 @@ function csfEventStatsClient({request,allowed,visible,now=Date.now,notify=()=>{}
   }
   return {read,record};
 }
-if(typeof module==="object"&&module.exports){module.exports={csfEventStatsKey,csfEventStatsData,csfEventStatsClient};}else (function(){
+// Somma di secondi visibili, senza identificativi di sessione salvati.
+function csfVisibleDuration({clock,allowed,visible,write}){
+ let since=null,first=true,buffer=0;
+ function step(nextVisible=visible()){
+  const t=clock();
+  if(!allowed()){since=null;buffer=0;return;}
+  if(since!==null){buffer+=Math.min(60000,Math.max(0,t-since));}
+  since=nextVisible?t:null;
+  const seconds=Math.min(60,Math.floor(buffer/1000));
+  if(seconds<1)return;
+  buffer-=seconds*1000;const openings=first?1:0;first=false;
+  // Invio al massimo una volta: nessun retry ambiguo, nessun identificativo.
+  try{Promise.resolve(write(seconds,openings)).catch(()=>{});}catch{}
+ }
+ return {step};
+}
+if(typeof module==="object"&&module.exports){module.exports={csfEventStatsKey,csfEventStatsData,csfEventStatsClient,csfVisibleDuration};}else (function(){
  const id="G-M2QBFBHQXQ",key="csf_statistiche_consent_v1";
  const basePath = location.hostname==="chesifacerignola.it" ? "/" :
    location.hostname==="francescocompierchio.github.io"&&location.pathname.startsWith("/che-si-fa-cerignola/") ? "/che-si-fa-cerignola/" : "";
  const sitePage = basePath ? location.pathname.slice(basePath.length) : null;
- let choice="";try{choice=localStorage.getItem(key)||"";}catch(_){}
+ let choice="";try{const saved=localStorage.getItem(key);choice=saved==="yes"||saved==="no"?saved:"";}catch(_){}
+ window["ga-disable-"+id]=true;
  function excluded(){try{const q=new URLSearchParams(location.search);return localStorage.getItem("csf_escludi_visite")==="1"||!!localStorage.getItem("csf_admin_pin")||q.get("admin")==="1"||q.get("escludi")==="1";}catch(_){return true;}}
  function allowed(){return choice==="yes"&&!excluded();}
  function aggregateAllowed(){return choice!=="no"&&!excluded();}
@@ -63,15 +80,28 @@ if(typeof module==="object"&&module.exports){module.exports={csfEventStatsKey,cs
    window.__csfCfStarted=true;
    document.body.appendChild(beacon);
  }
+ let gaConfigured=false,gaLoading=false,gaLoaded=false;
  function start(){
-   if(!allowed()||window.__csfGaStarted)return;
-   window.__csfGaStarted=true;window["ga-disable-"+id]=false;
-   window.dataLayer=window.dataLayer||[];
-   window.gtag=function(){window.dataLayer.push(arguments);};
-   window.gtag("consent","default",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
-   window.gtag("js",new Date());window.gtag("config",id,{allow_google_signals:false,allow_ad_personalization_signals:false});
-   const script=document.createElement("script");script.async=true;script.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(script);
+   // Il dominio pubblico è l'unico ambiente in cui trasmettere dati reali.
+   if(!basePath||!allowed()||gaLoading||gaLoaded)return;
+   window["ga-disable-"+id]=false;
+   if(!gaConfigured){
+     window.dataLayer=window.dataLayer||[];
+     window.gtag=function(){window.dataLayer.push(arguments);};
+     window.gtag("consent","default",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+     window.gtag("js",new Date());
+     window.gtag("config",id,{allow_google_signals:false,allow_ad_personalization_signals:false});
+     gaConfigured=true;window.__csfGaStarted=true;
+   }
+   gaLoading=true;
+   const script=document.createElement("script");
+   script.async=true;script.src="https://www.googletagmanager.com/gtag/js?id="+id;
+   script.onload=()=>{gaLoading=false;gaLoaded=true;};
+   script.onerror=()=>{gaLoading=false;script.remove();};
+   document.head.appendChild(script);
  }
+ // Ritenta dopo un ritorno della connessione, senza duplicare la configurazione.
+ window.addEventListener?.("online",start);
  const actions=new Set(["csf_event_open","csf_event_share","csf_event_map","csf_event_source","csf_event_save","csf_event_calendar"]);
  const appActions=new Set(["csf_app_share","csf_weekend_reminder","csf_report_open","csf_report_sent","csf_filter_used","csf_search_used","csf_install_guide","csf_install_prompt","csf_install_accepted","csf_pwa_installed","csf_standalone_open","csf_apk_download","csf_weekend_share","csf_install_link","csf_calendar_subscribe","csf_install_entry"]);
  // Interruttore prudenziale: attivare soltanto dopo collaudo del Firebase reale.
@@ -147,20 +177,51 @@ if(typeof module==="object"&&module.exports){module.exports={csfEventStatsKey,cs
    const eventPage=document.getElementById("csf-event-page");
    if(eventPage?.dataset?.title){const ev={titolo:eventPage.dataset.title,citta:eventPage.dataset.city,dataInizio:eventPage.dataset.date};const target=eventPage.querySelector("img")||eventPage.querySelector("h1");if(target){const holder=document.createElement("div");target.after(holder);attachStats(ev,holder,eventPage);if(target.tagName==="IMG")observePoster(ev,target);}}
    const banner=document.getElementById("csf-consent");
+   // Avvia indipendentemente dal pannello: una pagina senza widget non interrompe
+   // una scelta già espressa. Non inviare dati GA4 se il consenso è assente.
+   startAggregate();
+   start();
+   // Misurazione privata della pagina in primo piano: nessun timer mostrato.
+   if(sitePage===""||sitePage==="index.html"){
+     const duration=csfVisibleDuration({clock:()=>performance.now(),allowed:aggregateAllowed,visible:()=>!document.hidden,write:(seconds,openings)=>fetch("https://chesifa-cerignola-default-rtdb.europe-west1.firebasedatabase.app/statisticheDurata.json",{method:"PATCH",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({seconds:{".sv":{increment:seconds}},openings:{".sv":{increment:openings}}})})});
+     duration.step();
+     setInterval(()=>duration.step(),30000);
+     document.addEventListener("visibilitychange",()=>duration.step());
+     window.addEventListener("pagehide",()=>duration.step(false));
+     window.addEventListener("pageshow",()=>duration.step());
+   }
+   if(sitePage!==null&&/^(?:index\.html|eventi\/.*)?$/.test(sitePage)){
+     const views=document.createElement("script");views.src=basePath+"public-views.js?v=32";views.async=true;document.body.appendChild(views);
+   }
    if(!banner)return;
    // Nessun banner automatico. Le statistiche dettagliate richiedono consenso esplicito.
    banner.hidden=true;
    const info=banner.querySelector("p");
-   if(info)info.textContent="I contatori pubblici Firebase e Cloudflare Web Analytics misurano aperture e connessioni in forma aggregata, senza cookie statistici aggiuntivi. Puoi rifiutare tutte le statistiche oppure consentire anche quelle dettagliate di Google Analytics. Il rifiuto non limita le funzionalità.";
+   if(info)info.textContent="I contatori pubblici Firebase e Cloudflare Web Analytics misurano aperture, connessioni e tempo in primo piano in forma aggregata, senza cookie statistici aggiuntivi. Puoi rifiutare tutte le statistiche oppure consentire anche quelle dettagliate di Google Analytics. Il rifiuto non limita le funzionalità.";
    document.getElementById("csf-consent-yes").textContent="Consenti anche statistiche dettagliate";
    document.getElementById("csf-consent-no").textContent="Rifiuta tutte le statistiche";
    document.getElementById("csf-consent-yes").addEventListener("click",()=>decide("yes"));
    document.getElementById("csf-consent-no").addEventListener("click",()=>decide("no"));
-   document.getElementById("csf-consent-settings").addEventListener("click",()=>{banner.hidden=false;banner.scrollIntoView({block:"center"});});
-   startAggregate();
-   start();
-   if(sitePage!==null&&/^(?:index\.html|eventi\/.*)?$/.test(sitePage)){
-     const views=document.createElement("script");views.src=basePath+"public-views.js?v=32";views.async=true;document.body.appendChild(views);
+   const openPreferences=()=>{
+     banner.hidden=false;
+     banner.tabIndex=-1;
+     banner.focus({preventScroll:true});
+     banner.scrollIntoView({block:"center"});
+   };
+   document.getElementById("csf-consent-settings")?.addEventListener("click",openPreferences);
+   // Collegamento discreto nella riga già presente dell'intestazione: non è
+   // un popup e non ricompare a chi ha già espresso una scelta (sì o no).
+   const kicker=document.querySelector?.(".csf-hero-kicker");
+   if(kicker&&!choice&&!excluded()){
+     const row=document.createElement("div");
+     row.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap";
+     const shortcut=document.createElement("button");
+     shortcut.type="button";shortcut.id="csf-consent-shortcut";
+     shortcut.textContent="Preferenze statistiche";
+     shortcut.setAttribute("aria-controls","csf-consent");
+     shortcut.style.cssText="font:inherit;font-size:.72rem;color:#f5d894;background:none;border:0;padding:4px 0;min-height:24px;text-decoration:underline;cursor:pointer";
+     shortcut.addEventListener("click",openPreferences);
+     kicker.before(row);row.append(kicker,shortcut);
    }
  });
 })();

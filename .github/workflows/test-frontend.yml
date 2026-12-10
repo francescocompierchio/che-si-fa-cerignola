@@ -290,7 +290,7 @@ jobs:
           assert.ok(!html.includes('src="https://www.googletagmanager.com/gtag/js'));
           assert.ok(metrics.includes('choice==="yes"'));
           assert.ok(html.includes('window.CsfMetrics?.aggregateAllowed()'));
-          assert.ok(html.includes('src="metrics.js?v=35"'));
+          assert.ok(html.includes('src="metrics.js?v=36"'));
           assert.ok(metrics.includes("public-views.js?v=32"));
           assert.ok(!html.includes("visualizzazioni (incl. storico)"));
           assert.ok(!html.includes('id="visits-pill"'));
@@ -301,8 +301,8 @@ jobs:
           for (const [choice,admin,host,path,expected] of [["",false,"chesifacerignola.it","/",1],["no",false,"chesifacerignola.it","/",0],["yes",true,"chesifacerignola.it","/",0],["yes",false,"chesifacerignola.it","/eventi/weekend.html",1],["",false,"francescocompierchio.github.io","/che-si-fa-cerignola/",1],["no",false,"francescocompierchio.github.io","/che-si-fa-cerignola/",0],["yes",true,"francescocompierchio.github.io","/che-si-fa-cerignola/",0],["",false,"example.org","/che-si-fa-cerignola/",0],["",false,"francescocompierchio.github.io","/other/",0],["yes",false,"francescocompierchio.github.io","/che-si-fa-cerignola/eventi/weekend.html",1]]) {
             const inserted=[], els={}, fake=()=>({addEventListener(){},querySelector(){return null;},setAttribute(k,v){this[k]=v;}});
             const document={getElementById:id=>els[id]??=fake(),createElement:fake,body:{appendChild:s=>inserted.push(s)},head:{appendChild:s=>inserted.push(s)},addEventListener:(n,cb)=>cb()};
-            const window={};
-            vm.runInNewContext(metrics,{window,document,URLSearchParams,location:{search:"",hostname:host,pathname:path},localStorage:{getItem:k=>k==="csf_statistiche_consent_v1"?choice:k==="csf_escludi_visite"&&admin?"1":null}});
+            const window={addEventListener(){}};
+            vm.runInNewContext(metrics,{window,document,URLSearchParams,performance:{now:()=>0},setInterval:()=>0,location:{search:"",hostname:host,pathname:path},localStorage:{getItem:k=>k==="csf_statistiche_consent_v1"?choice:k==="csf_escludi_visite"&&admin?"1":null}});
             const beacons=inserted.filter(s=>s.src==="https://static.cloudflareinsights.com/beacon.min.js");
             assert.equal(beacons.length,expected);
             assert.equal(window.CsfMetrics.aggregateAllowed(),choice!=="no"&&!admin);
@@ -335,6 +335,26 @@ jobs:
           assert.ok(u.corrispondeRicerca(party,intent,"2026-11-25",tools));
           assert.ok(!u.corrispondeRicerca({...party,citta:"Barletta"},intent,"2026-11-25",tools));
           assert.ok(!u.corrispondeRicerca({...party,dataInizio:"2026-11-27",dataFine:"2026-11-27"},intent,"2026-11-25",tools));
+          const cerca=(query,ev)=>u.corrispondeRicerca(ev,u.interpretaRicerca(query,["Cerignola","Trani"]),"2026-11-25",tools,{distanza:c=>c==="Cerignola"?0:43});
+          const locale={...party,titolo:"DJ set, apericena con musica dal vivo",citta:"Cerignola",costo:"18 €",dataTesto:"Ore 21:00"};
+          assert.ok(cerca("Quali discoteche sono disponibili entro 25 km?",locale));
+          assert.ok(!cerca("Quali discoteche sono disponibili entro 25 km?",party));
+          assert.ok(cerca("Dove posso andare con gli amici spendendo meno di 20 euro?",locale));
+          for(const costo of ["Non indicato","20 €","da 8 €","15–22 €"]) {
+            assert.ok(!cerca("Dove posso andare con gli amici spendendo meno di 20 euro?",{...locale,costo}));
+          }
+          assert.ok(cerca("Dove posso fare un aperitivo con musica?",locale));
+          assert.ok(cerca("Cosa fanno sabato sera?",locale));
+          assert.ok(cerca("Quali locali organizzano karoke?",{...locale,titolo:"Karaoke al bar"}));
+          assert.ok(!cerca("Dove posso andare a Trani il sabato sera?",{...locale,descrizione:"Ospiti provenienti da Trani"}));
+          const primo={...locale,titolo:"Apericena nel centro",luogo:"Sala 1",dataTesto:"Ore 18:30–20:00"};
+          const secondo={...locale,titolo:"Cena con spettacolo",luogo:"Sala 2",dataTesto:"Ore 21:00–22:30"};
+          const terzo={...locale,titolo:"DJ set",luogo:"Sala 2",dataTesto:"Ore 23:00–02:00",dataFine:"2026-11-29"};
+          assert.deepEqual(tools.tappeWeekend([primo,secondo,terzo],"2026-11-25").map(t=>t.label),["Aperitivo","Cena","DJ set"]);
+          assert.equal(tools.tappeWeekend([primo,{...secondo,dataTesto:"Ore 20:15"}],"2026-11-25").length,0);
+          assert.equal(tools.tappeWeekend([{...primo,dataTesto:"Ore 18:30"},secondo],"2026-11-25").length,0);
+          assert.equal(tools.tappeWeekend([primo,{...secondo,citta:"Foggia"}],"2026-11-25").length,0);
+          assert.equal(tools.tappeWeekend([primo,secondo],"2026-11-28",20*60).length,0);
           assert.ok(!tools.vitaNotturna({...party,categoria:"Teatro & Spettacoli",titolo:"Spettacolo",luogo:"Teatro"}));
           assert.ok(tools.prioritaScoperta({...party,citta:"Cerignola"},"2026-11-25",0)<tools.prioritaScoperta(party,"2026-11-25",2));
           assert.equal(u.parsePoster("SABATO 28 NOVEMBRE 2026 START ORE 21:00").date,"2026-11-28");

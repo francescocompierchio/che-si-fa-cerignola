@@ -1,4 +1,4 @@
-"""Moderazione preventiva Community. Nessun contenuto o token nei log.
+"""Moderazione Community: coda precedente e revisione successiva della chat live. Nessun contenuto o token nei log.
 Esecuzione locale del modello; accesso esclusivo al progetto Community.
 """
 import argparse
@@ -151,18 +151,11 @@ def classify(nick,message,judge=ask,language_check=italian_only):
     if HOSTILITY_HINT.search(clean(message)):prompts=prompts+(RESPECT,)
     return "approved" if all(judge(prompt,nick,message) for prompt in prompts) else "rejected"
 
-def public_alias(record):
-    prefix=record.get("nick")
-    domain=record.get("domain")
-    if not isinstance(prefix,str) or not isinstance(domain,str):return None
-    if not re.fullmatch(r"[A-Za-z0-9._+%-]{1,3}",prefix) or not re.fullmatch(r"[A-Za-z0-9.-]{1,100}",domain):return None
-    if "email" in record or "shareEmail" in record:
-        email=record.get("email")
-        if record.get("shareEmail") is not True or not isinstance(email,str) or len(email)>254:return None
-        if not re.fullmatch(r"[A-Za-z0-9._+%-]+@[A-Za-z0-9.-]+",email):return None
-        local,actual_domain=email.rsplit("@",1)
-        if local[:3]!=prefix or actual_domain!=domain:return None
-        return email
+def public_alias(record,uid=None):
+    if record.get("guest") is True:
+        if set(record)!={"guest","text","createdAt","state"} or not isinstance(uid,str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}",uid):return None
+        return "Ospite "+hashlib.sha256(("csfc-guest:"+uid).encode()).hexdigest()[:12]
+    # Le vecchie richieste Google rimangono riservate, anche se in coda.
     return None
 
 def message_id(uid,submission):
@@ -171,7 +164,7 @@ def message_id(uid,submission):
     for _ in range(8):
         prefix=ALPHABET[ts%64]+prefix
         ts//=64
-    digest=hashlib.sha256(json.dumps([uid,submission["createdAt"],submission["nick"],submission["text"]],ensure_ascii=False).encode()).digest()
+    digest=hashlib.sha256(json.dumps([uid,submission["createdAt"],submission.get("nick","guest"),submission["text"]],ensure_ascii=False).encode()).digest()
     number=int.from_bytes(digest[:9],"big")
     suffix=""
     for _ in range(12):
@@ -196,17 +189,61 @@ def apply_decisions(root, decisions, now):
     for uid,original,decision in decisions:
         current=(root.get("submissions") or {}).get(uid)
         if current!=original or current.get("state")!="pending":continue
-        if (root.get("bans") or {}).get(uid) is True or not public_alias(current):decision="rejected"
+        alias=public_alias(current,uid)
+        guest=current.get("guest") is True
+        if (root.get("bans") or {}).get(uid) is True or not alias or (guest and root.get("settings",{}).get("guestOpen") is not True):decision="rejected"
         if decision=="approved":
             mid=message_id(uid,current)
-            if mid in (root.get("published") or {}) or mid in (root.get("authors") or {}):
+            if mid in (root.get("published") or {}) or mid in (root.get("guestPublished") or {}) or mid in (root.get("authors") or {}):
                 continue
-            root.setdefault("published",{})[mid]={"nick":public_alias(current),"text":current["text"],"createdAt":now}
+            root.setdefault("guestPublished" if guest else "published",{})[mid]={"nick":alias,"text":current["text"],"createdAt":now}
             root.setdefault("authors",{})[mid]=uid
         elif decision!="rejected":continue
         current["state"]=decision
         count+=1
     return count
+
+def pending_live(root):
+    if not isinstance(root,dict):return []
+    review=root.get("liveReview") or {}
+    if not isinstance(review,dict):return []
+    feed=root.get("guestPublished") or {}
+    authors=root.get("authors") or {}
+    return [(mid,feed.get(mid),authors.get(mid)) for mid,marker in sorted(review.items()) if marker is True][:LIMIT]
+
+def apply_live_decisions(root,decisions):
+    review=root.get("liveReview") or {}
+    count=0
+    for mid,original,author,decision in decisions:
+        if review.get(mid) is not True:continue
+        current=(root.get("guestPublished") or {}).get(mid)
+        current_author=(root.get("authors") or {}).get(mid)
+        if current!=original or current_author!=author:continue
+        if current is None or decision=="rejected" or (root.get("bans") or {}).get(author) is True:
+            (root.get("guestPublished") or {}).pop(mid,None)
+            (root.get("authors") or {}).pop(mid,None)
+        elif decision!="approved":continue
+        review.pop(mid,None);count+=1
+    return count
+
+def enable_live(session):
+    # Attiva una sola volta dopo l'installazione delle regole candidate. Un
+    # eventuale false esplicito del gestore rimane un interruttore di emergenza.
+    endpoint=URL+"/settings/liveOpen.json"
+    r=session.get(endpoint,headers={"X-Firebase-ETag":"true"},timeout=15)
+    if r.status_code!=200:raise RuntimeError("live_flag_read")
+    value=r.json()
+    if value is True:return
+    if value is False:return
+    if value is not None or not r.headers.get("ETag"):raise RuntimeError("live_flag_read")
+    for path in ("settings/open","settings/guestOpen"):
+        check=session.get(URL+"/"+path+".json",timeout=15)
+        if check.status_code!=200 or check.json() is not True:raise RuntimeError("live_not_open")
+    write=session.put(endpoint,headers={"If-Match":r.headers["ETag"]},json=True,timeout=15)
+    if write.status_code!=200:raise RuntimeError("live_flag_write")
+    check=session.get(endpoint,timeout=15)
+    if check.status_code!=200 or check.json() is not True:raise RuntimeError("live_flag_verify")
+    print("Chat live: flag attivato e verificato.",file=__import__("sys").stderr)
 
 def client():
     import google.auth.transport.requests
@@ -247,13 +284,14 @@ def identity_rules(session,install=False):
     # Rifiuta ogni configurazione sconosciuta. Mai sovrascrivere regole modificate altrove.
     folder=Path(__file__).resolve().parent.parent
     candidate=json.loads((folder/"community-database.rules.json").read_text())
-    previous=json.loads((folder/"docs/community-database.rules.previous.json").read_text())
+    versions=("community-database.rules.previous.json","community-database.rules.before-private-chat.json")
+    previous=[json.loads((folder/"docs"/name).read_text()) for name in versions]
     endpoint=URL+"/.settings/rules.json"
     response=session.get(endpoint,timeout=30)
     if response.status_code!=200:raise RuntimeError("rules_read")
     current=response.json()
     if current==candidate:return
-    if not install or current!=previous:raise RuntimeError("rules_mismatch")
+    if not install or current not in previous:raise RuntimeError("rules_mismatch")
     response=session.put(endpoint,json=candidate,timeout=30)
     if response.status_code!=200:raise RuntimeError("rules_write")
     response=session.get(endpoint,timeout=30)
@@ -266,7 +304,10 @@ def probe_once(session):
     if opened.json() is not True:return "closed"
     result=session.get(URL+"/submissions.json",params={"orderBy":json.dumps("state"),"equalTo":json.dumps("pending"),"limitToFirst":"1"},timeout=15)
     if result.status_code!=200:raise RuntimeError("queue_read_"+str(result.status_code))
-    return "yes" if result.json() else "no"
+    if result.json():return "yes"
+    live=session.get(URL+"/liveReview.json",params={"orderBy":json.dumps("$key"),"limitToFirst":"1"},timeout=15)
+    if live.status_code!=200:raise RuntimeError("live_queue_read")
+    return "yes" if live.json() else "no"
 
 def watch_queue(probe, sleep=time.sleep, monotonic=time.monotonic):
     """Cinque controlli al massimo, a intervalli di 60 secondi."""
@@ -282,19 +323,26 @@ def watch_queue(probe, sleep=time.sleep, monotonic=time.monotonic):
 def run(session):
     identity_rules(session)
     root,_=snapshot(session)
-    items=pending(root)
-    if not items:print("Community: nessun invio da verificare.");return
-    decisions=[]
+    items=pending(root);live_items=pending_live(root)
+    if not items and not live_items:print("Community: nessun invio da verificare.");return
+    if items and live_items:items=items[:LIMIT//2];live_items=live_items[:LIMIT//2]
+    decisions=[];live_decisions=[]
     for uid,record in items:
         if (root.get("bans") or {}).get(uid) is True:
             decision="rejected"
         else:
-            decision=classify("Utente",record.get("text")) if public_alias(record) else "rejected"
+            decision=classify("Utente",record.get("text")) if public_alias(record,uid) else "rejected"
         decisions.append((uid,record.copy(),decision))
+    for mid,record,author in live_items:
+        if not isinstance(record,dict) or not isinstance(author,str) or (root.get("bans") or {}).get(author) is True:
+            decision="rejected"
+        else:
+            decision=classify("Utente",record.get("text"))
+        live_decisions.append((mid,record.copy() if isinstance(record,dict) else record,author,decision))
     # ETag impedisce di sovrascrivere utenti/ruoli/ban o pubblicazioni cambiati durante l'analisi.
     for _ in range(5):
         latest,etag=snapshot(session)
-        count=apply_decisions(latest,decisions,int(time.time()*1000))
+        count=apply_decisions(latest,decisions,int(time.time()*1000))+apply_live_decisions(latest,live_decisions)
         if not count:print("Community: nessun invio ancora applicabile.");return
         response=session.put(URL+"/.json",headers={"If-Match":etag},json=latest,timeout=30)
         if response.status_code==200:
@@ -320,18 +368,28 @@ def self_test():
     assert classify("Mario","Ci vediamo stasera?",lambda *_:True,lambda _:True)=="approved"
     assert classify("Mario","Ci vediamo stasera?",lambda *_:False,lambda _:True)=="rejected"
     base={"nick":"Mar","domain":"gmail.com","email":"Mario@gmail.com","shareEmail":True,"text":"Buonasera","createdAt":1700000000000,"state":"pending"}
-    assert public_alias(base)=="Mario@gmail.com"
+    assert public_alias(base,"a") is None
+    guest={"guest":True,"text":"Buonasera","createdAt":1700000000000,"state":"pending"}
+    assert re.fullmatch(r"Ospite [0-9a-f]{12}",public_alias(guest,"guest1"))
+    assert public_alias(guest,"guest1")!=public_alias(guest,"guest2")
+    assert public_alias(dict(guest,email="a@example.com"),"guest1") is None
+    guestroot={"settings":{"open":True,"guestOpen":True},"submissions":{"guest1":guest.copy()}}
+    assert apply_decisions(guestroot,[("guest1",guest,"approved")],1700000001000)==1
+    assert not guestroot.get("published") and len(guestroot["guestPublished"])==1
+    assert next(iter(guestroot["guestPublished"].values()))["nick"]==public_alias(guest,"guest1")
+    closed={"settings":{"open":True},"submissions":{"guest1":guest.copy()}}
+    assert apply_decisions(closed,[("guest1",guest,"approved")],1700000001000)==1 and not closed.get("guestPublished")
     assert public_alias({k:v for k,v in base.items() if k not in ("email","shareEmail")}) is None
     assert public_alias({"nick":"Mario"}) is None
-    assert public_alias(dict(base,email="Mario@gmail.com",shareEmail=True))=="Mario@gmail.com"
+    assert public_alias(dict(base,email="Mario@gmail.com",shareEmail=True)) is None
     assert public_alias(dict(base,shareEmail=False)) is None
     assert public_alias({k:v for k,v in base.items() if k!="shareEmail"}) is None
     assert public_alias(dict(base,email="Other@gmail.com",shareEmail=True)) is None
     root={"settings":{"open":True},"submissions":{"a":base.copy()},"moderators":{"owner":True}}
     assert len(message_id("a",base))==20
     assert apply_decisions(root,[("a",base,"approved")],1700000001000)==1
-    assert root["moderators"]=={"owner":True} and len(root["published"])==1
-    assert next(iter(root["published"].values()))["nick"]=="Mario@gmail.com"
+    assert root["moderators"]=={"owner":True} and not root.get("published")
+    assert root["submissions"]["a"]["state"]=="rejected"
     assert apply_decisions(root,[("a",base,"approved")],1700000001000)==0
     root={"settings":{"open":False},"submissions":{"a":base.copy()}}
     assert apply_decisions(root,[("a",base,"approved")],1700000001000)==0
@@ -347,6 +405,14 @@ def self_test():
         assert preliminary("Mario",value)=="reject", "evasione non bloccata"
     for value in ["Ci vediamo a Cerignola?","Il concerto è annullato.","Il biglietto costa 15 euro.","Il programma è disponibile.","Ci sono posti a sedere?","A che ora si parte?"]:
         assert preliminary("Mario",value)=="check","falso positivo deterministico"
+    a="a"*20;b="b"*20
+    record={"nick":"Ospite "+"a"*16,"text":"Ciao","createdAt":1700000000000}
+    live={"guestPublished":{a:record.copy(),b:record.copy()},"authors":{a:"a",b:"b"},"liveReview":{a:True,b:True}}
+    assert len(pending_live(live))==2
+    assert apply_live_decisions(live,[(a,record,"a","approved"),(b,record,"b","rejected")])==2
+    assert live["guestPublished"]=={a:record} and live["authors"]=={a:"a"} and not live["liveReview"]
+    live["liveReview"][a]=True
+    assert apply_live_decisions(live,[(a,dict(record,text="Altro"),"a","rejected")])==0
     print("Test deterministici: superati.")
 
 def model_test():
@@ -374,11 +440,13 @@ def model_test():
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("mode",choices=["self-test","model-test","probe","watch","run"])
+    p.add_argument("mode",choices=["self-test","model-test","probe","watch","run","enable-live"])
     a=p.parse_args()
     try:
         if a.mode=="self-test":self_test()
         elif a.mode=="model-test":model_test()
+        elif a.mode=="enable-live":
+            session=client();identity_rules(session,install=True);enable_live(session)
         elif a.mode in ("probe","watch"):
             session=client()
             identity_rules(session,install=True)
@@ -388,7 +456,7 @@ if __name__=="__main__":
     except Exception as exc:
         import sys
         # Mostra soltanto codici interni previsti; mai eccezioni arbitrarie, payload, UID o token.
-        known={"missing_configuration","invalid_json","wrong_project","invalid_token_endpoint","invalid_service_account","google_token_failed","google_token_invalid_grant","google_token_invalid_client","google_token_unauthorized_client","google_token_invalid_scope","google_token_access_denied","google_token_temporarily_unavailable","rules_read","rules_mismatch","rules_write","rules_verify","database_read","database_write","missing_etag","database_size_limit","unexpected_database","concurrent_updates","model_quality_gate"}
+        known={"missing_configuration","invalid_json","wrong_project","invalid_token_endpoint","invalid_service_account","google_token_failed","google_token_invalid_grant","google_token_invalid_client","google_token_unauthorized_client","google_token_invalid_scope","google_token_access_denied","google_token_temporarily_unavailable","rules_read","rules_mismatch","rules_write","rules_verify","database_read","database_write","missing_etag","database_size_limit","unexpected_database","concurrent_updates","model_quality_gate","live_flag_read","live_not_open","live_flag_write","live_flag_verify","live_queue_read"}
         code=str(exc) if type(exc) is RuntimeError else ""
         allowed=code in known or bool(re.fullmatch(r"(?:settings_read|queue_read)_[1-5][0-9]{2}",code))
         print("Community: operazione interrotta in sicurezza. Diagnostica: "+(code if allowed else "internal_or_network_error"),file=sys.stderr)

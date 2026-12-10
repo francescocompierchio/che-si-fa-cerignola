@@ -1,4 +1,4 @@
-const CACHE_NAME = "chesifa-shell-v88";
+const CACHE_NAME = "chesifa-shell-v100";
 const BASE_PATH = new URL(self.registration.scope).pathname;
 const SHELL_FILES = [
   new URL("", self.registration.scope).href,
@@ -8,7 +8,7 @@ const SHELL_FILES = [
   new URL("eventi.json", self.registration.scope).href,
   new URL("esperienze.json", self.registration.scope).href,
   new URL("event-tools.js", self.registration.scope).href,
-  new URL("event-tools.js?v=45", self.registration.scope).href,
+  new URL("event-tools.js?v=47", self.registration.scope).href,
   new URL("event-moderation.js?v=1", self.registration.scope).href,
   new URL("metrics.js", self.registration.scope).href,
   new URL("metrics.js?v=35", self.registration.scope).href,
@@ -17,8 +17,8 @@ const SHELL_FILES = [
   new URL("event-page.js", self.registration.scope).href,
   new URL("event-page.js?v=70", self.registration.scope).href,
   new URL("app-extras.js", self.registration.scope).href,
-  new URL("app-extras.js?v=4", self.registration.scope).href,
-  new URL("side-panels.js?v=4", self.registration.scope).href,
+  new URL("app-extras.js?v=5", self.registration.scope).href,
+  new URL("side-panels.js?v=6", self.registration.scope).href,
   new URL("pull-refresh.js?v=3", self.registration.scope).href,
   new URL("quick-report.js?v=6", self.registration.scope).href,
   new URL("1795175413227~4.jpg", self.registration.scope).href

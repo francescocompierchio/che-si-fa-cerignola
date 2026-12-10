@@ -11,6 +11,20 @@ const profiles = [
   ["tablet", { viewport: { width: 768, height: 1024 }, hasTouch: true, deviceScaleFactor: 1 }],
   ["desktop", { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }]
 ];
+
+function chatFixture(admin){
+  return '<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/community.css"><style>body{margin:0;background:#f4f6fb;font:16px system-ui}#csfc-toggle{position:fixed;top:15px;left:auto;right:15px;transform:none;width:auto;height:44px}</style><script>'+ 
+  'window.firebase=('+function(admin){
+    const alias="0123456789abcdef";
+    const user={uid:admin?"moderator":"guest1",isAnonymous:!admin,emailVerified:admin,email:admin?"mod@example.com":undefined};
+    const now=Date.now();
+    const rows=[["a",{nick:"Ospite 1111111111111111",text:"Ciao a tutti! Cosa si fa stasera a Cerignola?",createdAt:now-120000}],["b",{nick:"Ospite 2222222222222222",text:"Ho visto una serata con musica dal vivo!",createdAt:now-90000}],["c",{nick:"Ospite "+alias,text:"Bella idea, qualcuno viene?",createdAt:now-60000}],["d",{nick:"Ospite 333333333333",text:"Ci vediamo alle nove 🎵",createdAt:now-30000}]];
+    const auth={currentUser:user,setPersistence:async()=>{},onAuthStateChanged:f=>{f(user);return()=>{};}};
+    const db={goOnline(){},goOffline(){},ref(path){return {once:async()=>({val:()=>["settings/open","settings/guestOpen","settings/liveOpen"].includes(path)?true:path==="moderators/"+user.uid?admin:path==="liveAliases/"+user.uid?alias:null}),orderByKey(){return this},orderByChild(){return this},limitToLast(){return this},equalTo(){return this},limitToFirst(){return this},on(_type,fn){fn(path==="guestPublished"?{exists:()=>true,forEach:f=>rows.forEach(([key,value])=>f({key,val:()=>value}))}:{exists:()=>false,val:()=>path===".info/connected"?true:null});},off(){}}}};
+    return {initializeApp:()=>({auth:()=>auth,database:()=>db}),auth:{Auth:{Persistence:{LOCAL:"local"}}}};
+  }.toString()+')('+JSON.stringify(admin)+');</script><script src="/community-config.js"></script><script src="/community.js" defer></script></html>';
+}
+
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch();
@@ -53,20 +67,45 @@ const profiles = [
           await target.locator(".details-body").waitFor({ state: "visible" });
           await target.locator("img[src]").evaluateAll(images => Promise.allSettled(images.map(img => img.decode())));
           await capture("event-open", target);
-          await page.evaluate(() => window.scrollTo(0, 0));
+          await target.evaluate(el => { el.open = false; });
+          await page.evaluate(() => window.scrollTo({top:0,left:0,behavior:"instant"}));
           const filter = page.locator('[data-smart-filter="NIGHT"]');
+          await filter.scrollIntoViewIfNeeded();
           await filter.click();
           await page.locator("#events-container").waitFor();
           await page.locator(".smart-filters").scrollIntoViewIfNeeded();
           await capture("filters");
+          if(name==="android"||name==="desktop"){
+            const admin=theme==="dark";
+            await page.emulateMedia({colorScheme:theme});
+            const route=origin+"/chat-preview";
+            await page.route(route,r=>r.fulfill({contentType:"text/html",body:chatFixture(admin)}));
+            await page.goto(route);
+            await page.locator("#csfc-toggle").click();
+            await page.locator("#csfc-feed .csfc-bubble").first().waitFor();
+            assert.equal(await page.locator("#csfc-toggle").textContent(),"Chat Live");
+            assert.match(await page.locator("#csfc-connection").textContent(),/In diretta/);
+            const names=await page.locator("#csfc-feed strong").allTextContents();
+            assert.ok(names.length===4&&names.every(n=>!/\d|^Ospite /.test(n)),"Pseudonimi leggibili");
+            assert.equal(await page.getByRole("button",{name:"Segnala",exact:true}).count(),0);
+            assert.equal(await page.getByRole("button",{name:"Elimina",exact:true}).count(),admin?4:1);
+            if(!admin)assert.equal(await page.locator("#csfc-feed .csfc-bubble-own").getByRole("button",{name:"Elimina",exact:true}).count(),1);
+            assert.equal(await page.getByRole("button",{name:"Blocca utente",exact:true}).count(),admin?4:0);
+            assert.ok(await page.locator("#csfc-rules-notice a").isVisible());
+            assert.ok(await page.getByRole("button",{name:"Invia messaggio"}).isVisible());
+            assert.equal(await page.locator("#csfc-feed .csfc-bubble-own").count(),1);
+            await capture("chat",page.locator("#csfc-panel"));
+            await page.unroute(route);
+          }
+
           if (errors.length) report.issues.push({ profile: prefix, check: "page-errors", count: errors.length });
           errors.length = 0;
         }
       } finally { await context.close(); }
     }
-    assert.equal(report.screenshots.length, profiles.length * 2 * 4);
+    assert.equal(report.screenshots.length, profiles.length * 2 * 4 + 4);
   } finally {
     fs.writeFileSync(path.join(out, "report.json"), JSON.stringify(report, null, 2));
     await browser.close();
   }
-})().catch(err => { console.error("Visual capture failed:", err.name); process.exitCode = 1; });
+})().catch(err => { console.error("Visual capture failed:", err.name, String(err.message).slice(0,1800)); process.exitCode = 1; });

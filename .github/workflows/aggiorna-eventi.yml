@@ -221,6 +221,24 @@ jobs:
           node tests/feed-territoriali.cjs
           node genera_feed_territoriali.js
 
+      - name: Copia la selezione delle tendenze verificata
+        env:
+          GH_TOKEN: ${{ secrets.CSF_MOTORE_TOKEN }}
+          GIT_TERMINAL_PROMPT: '0'
+          GIT_CONFIG_COUNT: '2'
+          GIT_CONFIG_KEY_0: credential.helper
+          GIT_CONFIG_VALUE_0: ''
+          GIT_CONFIG_KEY_1: credential.helper
+          GIT_CONFIG_VALUE_1: '!gh auth git-credential'
+        run: |
+          set -euo pipefail
+          rilevazione="$(mktemp)"
+          trap 'rm -f "$rilevazione"' EXIT
+          if git -C .motore-privato fetch --quiet --depth=1 origin statistiche-aggregate 2>/dev/null &&
+             git -C .motore-privato show FETCH_HEAD:statistiche/tendenze.json > "$rilevazione" 2>/dev/null; then
+            node scripts/tendenze.cjs "$rilevazione" eventi/tendenze.json || true
+          fi
+
       - name: Salva modifiche su GitHub se ci sono novità
         id: salva
         run: |

@@ -82,6 +82,23 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-11-la-porticina-de
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-11-natale-in-biblioteca-il-filo-condiviso@chesifaceri
+ gnola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Natale in Biblioteca: Il filo condiviso – Cerignola
+LOCATION:Biblioteca di Comunità\, Via Cesare Battisti n. 13 - 71042 Cerign
+ ola FG
+DESCRIPTION:Ven 11 Dic 2026\ndal 11 Dicembre 2026 alle 16:30 al 11 Dicembre
+  2026 alle 18:30\nAccesso: Gratuito\nVerifica variazioni\, orari e fonte n
+ ella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12-11-nata
+ le-in-biblioteca-il-filo-condiviso.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-11-natale-in-bibli
+ oteca-il-filo-condiviso.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-12-m-bid-m-bid-2-winter-edition-con-rosario-didonna@c
  hesifacerignola
 DTSTAMP:20261210T000000Z
@@ -658,23 +675,6 @@ URL:https://chesifacerignola.it/eventi/foggia-2026-06-27-un-posto-a-tavola-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:foggia-2026-11-14-organizzare-solidarieta-resistere-al-genocidio@chesif
- acerignola
-DTSTAMP:20261210T000000Z
-DTSTART;VALUE=DATE:20261114
-DTEND;VALUE=DATE:20261213
-SUMMARY:Organizzare Solidarietà – Resistere al Genocidio – Foggia
-LOCATION:Parco Naturale Regionale Litorale di Ugento Bari AncheCinema\, Fog
- gia
-DESCRIPTION:Dal 14 Nov al 12 Dic 2026\nGli spettacoli e i concerti da non p
- erdere.\nAccesso: Ingresso libero\nVerifica variazioni\, orari e fonte nel
- la scheda.\nhttps://chesifacerignola.it/eventi/foggia-2026-11-14-organizza
- re-solidarieta-resistere-al-genocidio.html
-URL:https://chesifacerignola.it/eventi/foggia-2026-11-14-organizzare-solida
- rieta-resistere-al-genocidio.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:foggia-2026-11-25-foggia-mario-schifano-e-gli-altri@chesifacerignola
 DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261125
@@ -689,6 +689,24 @@ DESCRIPTION:Dal 25 Nov al 07 Gen 2027\nLa Contemporanea Galleria d’Arte d
  a.it/eventi/foggia-2026-11-25-foggia-mario-schifano-e-gli-altri.html
 URL:https://chesifacerignola.it/eventi/foggia-2026-11-25-foggia-mario-schif
  ano-e-gli-altri.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:orta-nova-2026-12-04-natale-ortese@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20270107
+SUMMARY:Natale Ortese – Orta Nova
+LOCATION:Piazza Pietro Nenni e centro urbano di Orta Nova\, Orta Nova\, Pug
+ lia
+DESCRIPTION:Dal 04 Dic al 06 Gen 2027 · Ore 18:00\nDal 4 dicembre al 6 gen
+ naio Orta Nova ospita il Natale Ortese\, il calendario di appuntamenti pro
+ mosso dal Comune di Orta Nova e organizzato dalla Pro Loco di Orta Nova in
+ sieme alle associazioni del territorio. L'apertura\nAccesso: Non specifica
+ to nella fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps:/
+ /chesifacerignola.it/eventi/orta-nova-2026-12-04-natale-ortese.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-04-natale-ortese.h
+ tml
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -893,6 +911,40 @@ URL:https://chesifacerignola.it/eventi/barletta-2026-12-11-habibi-with-octa
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:orta-nova-2026-12-11-concorso-il-presepe@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Concorso "Il Presepe" – Orta Nova
+LOCATION:Palazzo Gesuitico\, Orta Nova\, Puglia
+DESCRIPTION:Ven 11 Dic 2026 · Ore 18:30\nIl Palazzo Gesuitico di Orta Nova
+  ospita le opere del Concorso "Il Presepe": presepi originali e fatti a ma
+ no\, realizzati da chi partecipa e messi in mostra per tutto il periodo de
+ lle feste. L'esposizione apre il 7 dicem\nAccesso: Non specificato nella f
+ onte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesiface
+ rignola.it/eventi/orta-nova-2026-12-11-concorso-il-presepe.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-11-concorso-il-pre
+ sepe.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:orta-nova-2026-12-11-mercatini-di-natale@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261214
+SUMMARY:Mercatini di Natale – Orta Nova
+LOCATION:Piazza P. Nenni\, Orta Nova\, Puglia
+DESCRIPTION:Dal 11 Dic al 13 Dic 2026\nDall'11 al 13 dicembre 2026 Orta Nov
+ a ospita i Mercatini di Natale in Piazza P. Nenni\, nel tratto compreso tr
+ a via Papa Giovanni XXIII e via Purgatorio. L'iniziativa è promossa dalla
+  Pro Loco di Orta Nova\, che ha richies\nAccesso: Non specificato nella fo
+ nte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacer
+ ignola.it/eventi/orta-nova-2026-12-11-mercatini-di-natale.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-11-mercatini-di-na
+ tale.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:canosa-di-puglia-2026-12-11-sagra-della-sfogliatella-3-edizione@chesifa
  cerignola
 DTSTAMP:20261210T000000Z
@@ -900,12 +952,12 @@ DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261214
 SUMMARY:Sagra della Sfogliatella – 3ª edizione – Canosa di Puglia
 LOCATION:Piazza Vittorio Veneto\, Canosa di Puglia
-DESCRIPTION:Dall'11 al 13 Dic 2026\nTerza edizione della sagra del dolce na
- talizio canosino\, con degustazioni\, musica e animazione. Date annunciate
-  dalla Pro Loco\; verificare orari e programma definitivo.\nAccesso: Non s
- pecificato nella fonte\nVerifica variazioni\, orari e fonte nella scheda.\
- nhttps://chesifacerignola.it/eventi/canosa-di-puglia-2026-12-11-sagra-dell
- a-sfogliatella-3-edizione.html
+DESCRIPTION:Dall'11 al 13 Dic 2026 · Inaugurazione ven alle 18:00\n3ª edi
+ zione della sagra con mercatini\, spettacoli e concerti. Sabato alle 20:30
+  Ceralacca Band\, domenica alle 20:30 Street Swing Band. Programma complet
+ o sul sito del Comune.\nAccesso: Non specificato nella fonte\nVerifica var
+ iazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/
+ canosa-di-puglia-2026-12-11-sagra-della-sfogliatella-3-edizione.html
 URL:https://chesifacerignola.it/eventi/canosa-di-puglia-2026-12-11-sagra-de
  lla-sfogliatella-3-edizione.html
 TRANSP:TRANSPARENT
@@ -984,10 +1036,10 @@ LOCATION:Centro Diocesano Oratori dell’Arcidiocesi di Foggia-Bovino Foggi
 DESCRIPTION:Dal 11 Dic al 13 Dic 2026\nRiusi-AMO\, Doni-AMO\, Aiuti-AMO: Un
   aiuto per Gaza si svolgerà l’11\, 12 e 13 dicembre 2026 presso il Cent
  ro Diocesano Oratori dell’Arcidiocesi di Foggia-Bovino\, in Via Oberdan 
- 7 a Foggia. L’iniziativa di solidarietà\, sost\nAccesso: Ingresso gratu
- ito\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacer
- ignola.it/eventi/foggia-2026-12-11-foggia-riusi-amo-doni-amo-aiuti-amo-un-
- aiuto-per-gaza.html
+ 7 a Foggia. L’iniziativa di solidarietà\, sost\nAccesso: Non specificat
+ o nella fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://
+ chesifacerignola.it/eventi/foggia-2026-12-11-foggia-riusi-amo-doni-amo-aiu
+ ti-amo-un-aiuto-per-gaza.html
 URL:https://chesifacerignola.it/eventi/foggia-2026-12-11-foggia-riusi-amo-d
  oni-amo-aiuti-amo-un-aiuto-per-gaza.html
 TRANSP:TRANSPARENT
@@ -1023,10 +1075,10 @@ LOCATION:Teatro Comunale Lucio Dalla\, Via della Crocie\, Manfredonia
 DESCRIPTION:Ven 11 Dic 2026\nPaladini di Francia. Spada avete voi\, spada a
  vete io! torna al Teatro Comunale Lucio Dalla per una matinée destinata a
  lle scuole. Il Teatro Koreja propone una storia tragicomica ispirata ai pa
- ladini di Carlo Magno\, tra g\nAccesso: Ingresso gratuito\nVerifica variaz
- ioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/man
- fredonia-2026-12-11-manfredonia-paladini-di-francia-spada-avete-voi-spada-
- avete-io.html
+ ladini di Carlo Magno\, tra g\nAccesso: Non specificato nella fonte\nVerif
+ ica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/
+ eventi/manfredonia-2026-12-11-manfredonia-paladini-di-francia-spada-avete-
+ voi-spada-avete-io.html
 URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-11-manfredonia-p
  aladini-di-francia-spada-avete-voi-spada-avete-io.html
 TRANSP:TRANSPARENT
@@ -1068,22 +1120,19 @@ URL:https://chesifacerignola.it/eventi/barletta-2026-12-11-serata-quiz-il-c
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:trani-2026-12-11-trani-film-festival-da-domani-a-palazzo-san-giorgio-la
- -tre-giorni-conclusiva-della-2@chesifacerignola
+UID:trani-2026-12-11-trani-film-festival-28-edizione@chesifacerignola
 DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261214
-SUMMARY:Trani Film Festival\, da domani a Palazzo San Giorgio la tre giorni
-  conclusiva della 2 – Trani
-LOCATION:bosco\, Trani
-DESCRIPTION:Dal 11 Dic al 13 Dic 2026\nDall’11 al 13 dicembre proiezioni 
- ad ingresso libero\, premi e incontri internazionali con protagonisti Andr
- ea Ferrante\, Roberta Torre ed Edoardo Winspeare\nAccesso: Ingresso libero
- \nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerign
- ola.it/eventi/trani-2026-12-11-trani-film-festival-da-domani-a-palazzo-san
- -giorgio-la-tre-giorni-conclusiva-della-2.html
+SUMMARY:Trani Film Festival – 28ª edizione – Trani
+LOCATION:Palazzo San Giorgio\, Trani
+DESCRIPTION:Dall’11 al 13 dicembre 2026\nTre giornate di proiezioni\, con
+ corsi\, premi e incontri di cinema a Palazzo San Giorgio.\nAccesso: Ingres
+ so libero\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://ches
+ ifacerignola.it/eventi/trani-2026-12-11-trani-film-festival-28-edizione.ht
+ ml
 URL:https://chesifacerignola.it/eventi/trani-2026-12-11-trani-film-festival
- -da-domani-a-palazzo-san-giorgio-la-tre-giorni-conclusiva-della-2.html
+ -28-edizione.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1102,6 +1151,59 @@ DESCRIPTION:Ven 11 Dic 2026\nHaT in the Garret" è un progetto di Giuseppe
  -2026-12-11-trani-hat-in-the-garret-live-feel-the-music-festival.html
 URL:https://chesifacerignola.it/eventi/trani-2026-12-11-trani-hat-in-the-ga
  rret-live-feel-the-music-festival.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:orta-nova-2026-12-12-la-notte-piu-lunga-che-ci-sia@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:La notte più lunga che ci sia – Orta Nova
+LOCATION:Piazza Pietro Nenni\, Orta Nova
+DESCRIPTION:Sab 12 Dic 2026 · Orario del concerto da verificare\nSerata di
+  Natale in Piazza Pietro Nenni e nel centro di Orta Nova\, con stand e il 
+ concerto Christmas di Antonino.\nAccesso: Non specificato nella fonte\nVer
+ ifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.i
+ t/eventi/orta-nova-2026-12-12-la-notte-piu-lunga-che-ci-sia.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-12-la-notte-piu-lu
+ nga-che-ci-sia.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:orta-nova-2026-12-12-concorso-il-presepe@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Concorso "Il Presepe" – Orta Nova
+LOCATION:Palazzo Gesuitico\, Orta Nova\, Puglia
+DESCRIPTION:Sab 12 Dic 2026 · Ore 18:30\nIl Palazzo Gesuitico di Orta Nova
+  ospita le opere del Concorso "Il Presepe": presepi originali e fatti a ma
+ no\, realizzati da chi partecipa e messi in mostra per tutto il periodo de
+ lle feste. L'esposizione apre il 7 dicem\nAccesso: Non specificato nella f
+ onte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesiface
+ rignola.it/eventi/orta-nova-2026-12-12-concorso-il-presepe.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-12-concorso-il-pre
+ sepe.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:canosa-di-puglia-2026-12-12-villaggio-di-babbo-natale@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Villaggio di Babbo Natale – Canosa di Puglia
+LOCATION:Via Alcide De Gasperi\, 76012 Canosa di Puglia BT\, Italia\, Via A
+ lcide De Gasperi\, 84\, 76012 Canosa di Puglia BT\, Italia\, 76012\, Barle
+ tta\, BT
+DESCRIPTION:Sab 12 Dic 2026 · Ore 18:00\nVillaggio di Babbo Natale. Serata
+  indimenticabile per grandi e piccini: tra stand ricchi di bontà\, labora
+ tori creativi\, spettacoli e suggestive LED\, avremo anche l'occasione di 
+ incontrare dal vivo Babbo Natale e i suoi e\nAccesso: Non specificato nell
+ a fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesif
+ acerignola.it/eventi/canosa-di-puglia-2026-12-12-villaggio-di-babbo-natale
+ .html
+URL:https://chesifacerignola.it/eventi/canosa-di-puglia-2026-12-12-villaggi
+ o-di-babbo-natale.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1185,10 +1287,10 @@ LOCATION:Masseria Sant’Agapito\, c.da Santa Caterina di RipatettaLucera -
 DESCRIPTION:Sab 12 Dic 2026 · Ore 20:30\nSabato 12 dicembre 2026\, alle or
  e 20.30\, la Masseria Sant’Agapito di Lucera ospita il concerto “Note\
  , Storie e Libertà”\, con Mario Rosini alla voce e al pianoforte e Andr
- ea Sabatino alla tromba. L’appuntamento\, inserito\nAccesso: Ingresso gr
- atuito\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifa
- cerignola.it/eventi/lucera-2026-12-12-lucera-note-storie-e-liberta-mario-r
- osini-andrea-sabatino.html
+ ea Sabatino alla tromba. L’appuntamento\, inserito\nAccesso: Non specifi
+ cato nella fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps
+ ://chesifacerignola.it/eventi/lucera-2026-12-12-lucera-note-storie-e-liber
+ ta-mario-rosini-andrea-sabatino.html
 URL:https://chesifacerignola.it/eventi/lucera-2026-12-12-lucera-note-storie
  -e-liberta-mario-rosini-andrea-sabatino.html
 TRANSP:TRANSPARENT
@@ -1225,22 +1327,20 @@ URL:https://chesifacerignola.it/eventi/trani-2026-12-12-trani-si-accende-co
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:barletta-2026-12-12-villaggio-di-babbo-natale@chesifacerignola
+UID:orta-nova-2026-12-13-concorso-il-presepe@chesifacerignola
 DTSTAMP:20261210T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-SUMMARY:Villaggio di Babbo Natale – Barletta
-LOCATION:Via Alcide De Gasperi\, 76012 Canosa di Puglia BT\, Italia\, Via A
- lcide De Gasperi\, 84\, 76012 Canosa di Puglia BT\, Italia\, 76012\, Barle
- tta\, BT
-DESCRIPTION:Sab 12 Dic 2026 · Ore 18:00\nVillaggio di Babbo Natale. Serata
-  indimenticabile per grandi e piccini: tra stand ricchi di bontà\, labora
- tori creativi\, spettacoli e suggestive LED\, avremo anche l'occasione di 
- incontrare dal vivo Babbo Natale e i suoi e\nAccesso: Non specificato nell
- a fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesif
- acerignola.it/eventi/barletta-2026-12-12-villaggio-di-babbo-natale.html
-URL:https://chesifacerignola.it/eventi/barletta-2026-12-12-villaggio-di-bab
- bo-natale.html
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Concorso "Il Presepe" – Orta Nova
+LOCATION:Palazzo Gesuitico\, Orta Nova\, Puglia
+DESCRIPTION:Dom 13 Dic 2026 · Ore 18:30\nIl Palazzo Gesuitico di Orta Nova
+  ospita le opere del Concorso "Il Presepe": presepi originali e fatti a ma
+ no\, realizzati da chi partecipa e messi in mostra per tutto il periodo de
+ lle feste. L'esposizione apre il 7 dicem\nAccesso: Non specificato nella f
+ onte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesiface
+ rignola.it/eventi/orta-nova-2026-12-13-concorso-il-presepe.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-13-concorso-il-pre
+ sepe.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1449,6 +1549,23 @@ URL:https://chesifacerignola.it/eventi/foggia-2026-12-18-foggia-victoria-st
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:orta-nova-2026-12-19-concorso-il-presepe@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Concorso "Il Presepe" – Orta Nova
+LOCATION:Palazzo Gesuitico\, Orta Nova\, Puglia
+DESCRIPTION:Sab 19 Dic 2026 · Ore 18:30\nIl Palazzo Gesuitico di Orta Nova
+  ospita le opere del Concorso "Il Presepe": presepi originali e fatti a ma
+ no\, realizzati da chi partecipa e messi in mostra per tutto il periodo de
+ lle feste. L'esposizione apre il 7 dicem\nAccesso: Non specificato nella f
+ onte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesiface
+ rignola.it/eventi/orta-nova-2026-12-19-concorso-il-presepe.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-19-concorso-il-pre
+ sepe.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:zapponeta-2026-12-19-presepe-vivente-di-zapponeta@chesifacerignola
 DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261219
@@ -1597,6 +1714,23 @@ DESCRIPTION:Dom 20 Dic 2026\nConcerto di Natale presso Auditorium Michele D
  o-di-puglia-2026-12-20-concerto-di-natale.html
 URL:https://chesifacerignola.it/eventi/san-ferdinando-di-puglia-2026-12-20-
  concerto-di-natale.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:orta-nova-2026-12-20-concorso-il-presepe@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Concorso "Il Presepe" – Orta Nova
+LOCATION:Palazzo Gesuitico\, Orta Nova\, Puglia
+DESCRIPTION:Dom 20 Dic 2026 · Ore 18:30\nIl Palazzo Gesuitico di Orta Nova
+  ospita le opere del Concorso "Il Presepe": presepi originali e fatti a ma
+ no\, realizzati da chi partecipa e messi in mostra per tutto il periodo de
+ lle feste. L'esposizione apre il 7 dicem\nAccesso: Non specificato nella f
+ onte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesiface
+ rignola.it/eventi/orta-nova-2026-12-20-concorso-il-presepe.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-20-concorso-il-pre
+ sepe.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1764,6 +1898,40 @@ URL:https://chesifacerignola.it/eventi/barletta-2026-12-27-christmasongs-no
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:orta-nova-2026-12-28-concorso-il-presepe@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Concorso "Il Presepe" – Orta Nova
+LOCATION:Palazzo Gesuitico\, Orta Nova\, Puglia
+DESCRIPTION:Lun 28 Dic 2026 · Ore 18:30\nIl Palazzo Gesuitico di Orta Nova
+  ospita le opere del Concorso "Il Presepe": presepi originali e fatti a ma
+ no\, realizzati da chi partecipa e messi in mostra per tutto il periodo de
+ lle feste. L'esposizione apre il 7 dicem\nAccesso: Non specificato nella f
+ onte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesiface
+ rignola.it/eventi/orta-nova-2026-12-28-concorso-il-presepe.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-28-concorso-il-pre
+ sepe.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:orta-nova-2026-12-29-concorso-il-presepe@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Concorso "Il Presepe" – Orta Nova
+LOCATION:Palazzo Gesuitico\, Orta Nova\, Puglia
+DESCRIPTION:Mar 29 Dic 2026 · Ore 18:30\nIl Palazzo Gesuitico di Orta Nova
+  ospita le opere del Concorso "Il Presepe": presepi originali e fatti a ma
+ no\, realizzati da chi partecipa e messi in mostra per tutto il periodo de
+ lle feste. L'esposizione apre il 7 dicem\nAccesso: Non specificato nella f
+ onte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesiface
+ rignola.it/eventi/orta-nova-2026-12-29-concorso-il-presepe.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-29-concorso-il-pre
+ sepe.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-12-29-barletta-concerto-sinfonico-di-capodanno-emilia-di-
  pasquale@chesifacerignola
 DTSTAMP:20261210T000000Z
@@ -1781,6 +1949,29 @@ DESCRIPTION:Mar 29 Dic 2026\nConcerto sinfonico di Capodanno inaugura la 43
  html
 URL:https://chesifacerignola.it/eventi/barletta-2026-12-29-barletta-concert
  o-sinfonico-di-capodanno-emilia-di-pasquale.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bari-2026-12-31-capodanno-2027-in-piazza-a-bari-programma-in-aggiorname
+ nto@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270102
+SUMMARY:Capodanno 2027 in piazza a Bari – programma in aggiornamento – 
+ Bari
+LOCATION:Piazza della Libertà\, Bari\, Italia
+DESCRIPTION:Gio 31 Dic 2026 · Orario da annunciare\nIl concerto di San Sil
+ vestro in Piazza della Libertà è inserito nel programma istituzionale «
+ Segui le stelle. Festeggia in Puglia»\, presentato dalla Regione Puglia i
+ l 24 novembre 2026. Data e piazza confermate dal calendario regionale\; ca
+ st\, orario\, modalità di ingresso e programma dettagliato non risultano 
+ ancora annunciati al 10 dicembre 2026. L'immagine è la locandina generale
+  ufficiale di…\nAccesso: Concerto pubblico in piazza · Modalità di acc
+ esso da annunciare\nVerifica variazioni\, orari e fonte nella scheda.\nhtt
+ ps://chesifacerignola.it/eventi/bari-2026-12-31-capodanno-2027-in-piazza-a
+ -bari-programma-in-aggiornamento.html
+URL:https://chesifacerignola.it/eventi/bari-2026-12-31-capodanno-2027-in-pi
+ azza-a-bari-programma-in-aggiornamento.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1963,6 +2154,27 @@ URL:https://chesifacerignola.it/eventi/barletta-2026-12-31-luma-new-year-s-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:bari-2027-01-01-antonio-losacco-band-music-live-di-capodanno@chesifacer
+ ignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Antonio Losacco Band – Music Live di Capodanno – Bari
+LOCATION:Piazza Giuseppe Garibaldi\, Bari\, Italia
+DESCRIPTION:Ven 1 Gen 2027 · dalle 19:00 alle 20:00\nConcerto dal vivo di 
+ Antonio Losacco Band nel Villaggio di Natale in Piazza Giuseppe Garibaldi\
+ , dalle 19:00 alle 20:00 del primo gennaio. Data\, luogo e orario pubblica
+ ti nel calendario ufficiale Natale a Bari 2026. Evento distinto dal concer
+ tone di San Silvestro. L'immagine è la locandina generale ufficiale della
+  rassegna\, non una locandina dedicata al gruppo.\nAccesso: Accesso second
+ o il programma del Villaggio · Prezzo non indicato\nVerifica variazioni\,
+  orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/bari-2027
+ -01-01-antonio-losacco-band-music-live-di-capodanno.html
+URL:https://chesifacerignola.it/eventi/bari-2027-01-01-antonio-losacco-band
+ -music-live-di-capodanno.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:foggia-2027-01-01-pranzo-di-capodanno-posta-bassi@chesifacerignola
 DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270101
@@ -2053,6 +2265,23 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2027-01-05-pigiama-party
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:orta-nova-2027-01-06-concorso-il-presepe@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Concorso "Il Presepe" – Orta Nova
+LOCATION:Palazzo Gesuitico\, Orta Nova\, Puglia
+DESCRIPTION:Mer 06 Gen 2027 · Ore 18:30\nIl Palazzo Gesuitico di Orta Nova
+  ospita le opere del Concorso "Il Presepe": presepi originali e fatti a ma
+ no\, realizzati da chi partecipa e messi in mostra per tutto il periodo de
+ lle feste. L'esposizione apre il 7 dicem\nAccesso: Non specificato nella f
+ onte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesiface
+ rignola.it/eventi/orta-nova-2027-01-06-concorso-il-presepe.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2027-01-06-concorso-il-pre
+ sepe.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2027-01-08-barletta-a-casa-tutti-bene-anna-galiena-e-fabio-tro
  iano@chesifacerignola
 DTSTAMP:20261210T000000Z
@@ -2101,9 +2330,10 @@ LOCATION:Teatro Comunale Lucio Dalla\, Via della Crocie\, Manfredonia
 DESCRIPTION:Mer 13 Gen 2027\nLa bambola e la bambina è lo spettacolo propo
  sto da Giallo Mare Minimal Teatro e La Luna nel Letto nella sezione “Le 
  mattine del teatro”. L’appuntamento è rivolto alle scuole e utilizza 
- il linguaggio scenico per accompag\nAccesso: Ingresso gratuito\nVerifica v
- ariazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/event
- i/manfredonia-2027-01-13-manfredonia-la-bambola-e-la-bambina.html
+ il linguaggio scenico per accompag\nAccesso: Non specificato nella fonte\n
+ Verifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignol
+ a.it/eventi/manfredonia-2027-01-13-manfredonia-la-bambola-e-la-bambina.htm
+ l
 URL:https://chesifacerignola.it/eventi/manfredonia-2027-01-13-manfredonia-l
  a-bambola-e-la-bambina.html
 TRANSP:TRANSPARENT
