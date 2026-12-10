@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "dec1026c-2026-4dec-8a10-000000000010",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Dinner Show con Mario Grilli",
+    "citta": "Bisceglie",
+    "luogo": "GH",
+    "dataInizio": "2026-12-12",
+    "dataFine": "2026-12-12",
+    "dataTesto": "Ore 21:00",
+    "indirizzoMappa": "Via Cristoforo Colombo 16, Bisceglie",
+    "descrizione": "Cena con spettacolo musicale e DJ set. Info 080 3921426.",
+    "costo": "Non comunicato",
+    "fonteUrl": "https://2night.it/743a3e-/eventi-serate-locali-bat-barletta-andria-trani-weekend.html",
+    "categoria": "Locali & Serate",
+    "inEvidenza": false
+  }
+}
