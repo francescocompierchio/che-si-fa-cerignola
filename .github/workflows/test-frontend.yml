@@ -62,6 +62,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: Verifica aggiornamento cache dei dati
+        run: node tests/sw-data-cache.cjs
       - name: Verifica integrità SEO e aggiornamento archivio
         run: node tests/seo-integrity.cjs
       - name: Verifica sintassi JavaScript e controlli interattivi

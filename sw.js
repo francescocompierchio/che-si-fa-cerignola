@@ -1,4 +1,4 @@
-const CACHE_NAME = "chesifa-shell-v105";
+const CACHE_NAME = "chesifa-shell-v106";
 const BASE_PATH = new URL(self.registration.scope).pathname;
 const SHELL_FILES = [
   new URL("", self.registration.scope).href,
@@ -24,11 +24,18 @@ const SHELL_FILES = [
   new URL("1795175413227~4.jpg", self.registration.scope).href
 ];
 
+// Gli indici e gli shard cambiano indipendentemente dal rilascio del frontend.
+function isMutableData(path) {
+  const relative = path.startsWith(BASE_PATH) ? path.slice(BASE_PATH.length) : "";
+  return ["eventi.json","esperienze.json","sitemap.xml","eventi/tendenze.json","audio/playlist-v2.json","territori/manifest.json"].includes(relative) ||
+    /^territori\/[a-z0-9-]+-\d{4}\.json$/.test(relative);
+}
+
 function cacheKeyFor(request) {
   const url = new URL(request.url);
   // Il frontend aggiunge un timestamp a eventi.json: usa una chiave stabile
   // per non creare una voce di cache nuova a ogni visita.
-  if ([`${BASE_PATH}eventi.json`, `${BASE_PATH}esperienze.json`, `${BASE_PATH}sitemap.xml`].includes(url.pathname)) {
+  if (isMutableData(url.pathname)) {
     url.search = "";
     url.hash = "";
   }
@@ -66,7 +73,7 @@ async function retePrima(request, key) {
   const cache = await caches.open(CACHE_NAME);
   try {
     // Navigazioni online: ricarica HTML dalla rete, conservando il fallback offline.
-    const response = await fetch(request, request.mode === "navigate" ? {cache:"reload"} : {});
+    const response = await fetch(request, request.mode === "navigate" || isMutableData(new URL(request.url).pathname) ? {cache:"reload"} : {});
     if (response && response.ok) {
       await salvaInCache(cache, key, response);
       return response;
@@ -208,7 +215,7 @@ self.addEventListener("fetch", event => {
   if(/\.(apk|mp3)$/i.test(url.pathname)||request.headers.has("range"))return;
 
   const key = cacheKeyFor(request);
-  const isData = [`${BASE_PATH}eventi.json`, `${BASE_PATH}esperienze.json`, `${BASE_PATH}sitemap.xml`].includes(url.pathname);
+  const isData = isMutableData(url.pathname);
   const isPage = request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname === BASE_PATH;
 
   // I contatori devono usare codice coerente con la pagina appena pubblicata.
