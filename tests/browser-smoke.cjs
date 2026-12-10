@@ -600,6 +600,11 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.locator("#csf-discovery-options").evaluate(el=>el.open=true);
     assert.ok(await page.locator("#events-container details").filter({hasText:"Regiohotel Manfredi"}).count(),"Cenoni e pranzi di Capodanno");
     assert.ok(await page.locator("#events-container details").filter({hasText:"Capodanno in Piazza"}).count(),"Include feste in piazza");
+    for(const title of ["Capodanno 2027 in piazza a Bari","Antonio Losacco Band – Music Live di Capodanno"]){
+      const card=page.locator("#events-container details").filter({hasText:title});
+      assert.equal(await card.count(),1,"Bari: "+title);
+    }
+    assert.ok(await page.evaluate(()=>tuttiEventiAttivi.filter(ev=>ev.citta==="Bari").length===2&&tuttiEventiAttivi.filter(ev=>ev.citta==="Bari").every(ev=>ev.locandinaUrl==="https://www.nataleabari.it/wp-content/uploads/2026/12/Social-Natale-a-Bari_hero-verticale-scaled.png"&&eventoCapodanno(ev,...dateCapodanno()))),"Bari: due concerti pubblici e grafica ufficiale della rassegna");
     assert.ok(await page.locator("#events-container details").filter({hasText:"Capodanno al Curci"}).count(),"Include spettacoli specifici di Capodanno");
     for(const titolo of ["Cenerentola 301","Mario Schifano e gli altri","Christmas Wonderland"]){
       assert.equal(await page.locator("#events-container details").filter({hasText:titolo}).count(),0,"Esclude intervalli generici: "+titolo);
