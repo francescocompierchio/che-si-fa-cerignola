@@ -61,11 +61,27 @@ function chatFixture(admin){
           await target.scrollIntoViewIfNeeded();
           await target.locator("summary").scrollIntoViewIfNeeded();
           // Local posters may be lazy loaded; external requests remain blocked.
-          await target.locator("img[src]").evaluateAll(images => Promise.allSettled(images.map(img => img.decode())));
+          await target.locator("img[src]").evaluateAll(async images => {
+            // Una locandina lazy fuori dal viewport può non iniziare mai il download.
+            // Solo nel collaudo, forza il caricamento e limita la decodifica a 5 s.
+            for (const img of images) img.loading = "eager";
+            let timer;
+            try {
+              await Promise.race([Promise.allSettled(images.map(img => img.decode())), new Promise(resolve => { timer = setTimeout(resolve, 5000); })]);
+            } finally { clearTimeout(timer); }
+          });
           await capture("event-closed", target);
           await target.evaluate(el => { el.open = true; });
           await target.locator(".details-body").waitFor({ state: "visible" });
-          await target.locator("img[src]").evaluateAll(images => Promise.allSettled(images.map(img => img.decode())));
+          await target.locator("img[src]").evaluateAll(async images => {
+            // Una locandina lazy fuori dal viewport può non iniziare mai il download.
+            // Solo nel collaudo, forza il caricamento e limita la decodifica a 5 s.
+            for (const img of images) img.loading = "eager";
+            let timer;
+            try {
+              await Promise.race([Promise.allSettled(images.map(img => img.decode())), new Promise(resolve => { timer = setTimeout(resolve, 5000); })]);
+            } finally { clearTimeout(timer); }
+          });
           await capture("event-open", target);
           await target.evaluate(el => { el.open = false; });
           await page.evaluate(() => window.scrollTo({top:0,left:0,behavior:"instant"}));
