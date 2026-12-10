@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "dec1026a-2026-4dec-8a10-000000000005",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Gran Galà di Capodanno – Acquolina",
+    "citta": "Foggia",
+    "luogo": "Mirage Village – Acquolina",
+    "dataInizio": "2026-12-31",
+    "dataTesto": "Cenone e dopocena, orario non comunicato",
+    "indirizzoMappa": "Via Camporeale 48, Foggia",
+    "descrizione": "Cena spettacolo di San Silvestro con guest chef Leonardo Cici. Info 320 0203517, 328 6215376, 331 4114663.",
+    "costo": "95 € entro il 23 dicembre, poi 105 €; menu bambini 30 €, poi 35 €",
+    "fonteUrl": "https://www.ngos1.com/IT/Foggia/1068090296686920/Enjoy-Events-(Eventi)",
+    "categoria": "Locali & Serate",
+    "dataFine": "2026-12-31",
+    "inEvidenza": false
+  }
+}
