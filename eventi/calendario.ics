@@ -82,6 +82,23 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-11-la-porticina-de
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-11-natale-in-biblioteca-il-filo-condiviso@chesifaceri
+ gnola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Natale in Biblioteca: Il filo condiviso – Cerignola
+LOCATION:Biblioteca di Comunità\, Via Cesare Battisti n. 13 - 71042 Cerign
+ ola FG
+DESCRIPTION:Ven 11 Dic 2026\ndal 11 Dicembre 2026 alle 16:30 al 11 Dicembre
+  2026 alle 18:30\nAccesso: Gratuito\nVerifica variazioni\, orari e fonte n
+ ella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12-11-nata
+ le-in-biblioteca-il-filo-condiviso.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-11-natale-in-bibli
+ oteca-il-filo-condiviso.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-12-m-bid-m-bid-2-winter-edition-con-rosario-didonna@c
  hesifacerignola
 DTSTAMP:20261210T000000Z

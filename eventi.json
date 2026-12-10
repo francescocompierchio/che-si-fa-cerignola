@@ -239,6 +239,20 @@
   },
   {
     "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Attività diurne",
+    "titolo": "Natale in Biblioteca: Il filo condiviso",
+    "dataTesto": "Ven 11 Dic 2026",
+    "dataInizio": "2026-12-11",
+    "dataFine": "2026-12-11",
+    "luogo": "Biblioteca di Comunità",
+    "indirizzoMappa": "Biblioteca di Comunità, Via Cesare Battisti n. 13 - 71042 Cerignola FG",
+    "costo": "Gratuito",
+    "descrizione": "dal 11 Dicembre 2026 alle 16:30 al 11 Dicembre 2026 alle 18:30",
+    "fonteUrl": "https://comune.cerignola.fg.it/vivere-il-comune/eventi/natale-in-biblioteca-il-filo-condiviso/"
+  },
+  {
+    "tipoContenuto": "evento",
     "citta": "Canosa di Puglia",
     "categoria": "Sagre & Food",
     "titolo": "Sagra della Sfogliatella – 3ª edizione",
