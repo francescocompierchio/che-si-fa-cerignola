@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "a71d5ef2-cc46-4e51-95bd-4960b01e1923",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Cenone di San Silvestro – Momò Masseria Urbana",
+    "citta": "Trani",
+    "categoria": "Locali & Serate",
+    "luogo": "Momò Masseria Urbana",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "dataTesto": "Ore 21:00",
+    "indirizzoMappa": "Piazza Gradenigo 5, Trani",
+    "descrizione": "Cenone con musica dal vivo di Rosemary Nicassio e Pasquale Buongiovanni.",
+    "costo": "",
+    "fonteUrl": "https://2night.it/5e0f64-/capodanno-2026-momo-masseria-urbana.html",
+    "inEvidenza": false
+  }
+}
