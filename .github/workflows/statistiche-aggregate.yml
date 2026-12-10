@@ -1,0 +1,71 @@
+name: Statistiche aggregate private
+on:
+  pull_request:
+    branches: [main]
+    paths: ['scripts/statistiche-aggregate.cjs','tests/statistiche-aggregate.cjs','.github/workflows/statistiche-aggregate.yml']
+  push:
+    branches: [main]
+    paths: ['scripts/statistiche-aggregate.cjs','tests/statistiche-aggregate.cjs','.github/workflows/statistiche-aggregate.yml']
+  schedule:
+    - cron: '12 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: csf-statistiche-private-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/statistiche-aggregate.cjs
+  report:
+    needs: test
+    if: github.repository == 'francescocompierchio/che-si-fa-cerignola' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: francescocompierchio/che-si-fa-motore
+          ref: statistiche-aggregate
+          token: ${{ secrets.CSF_MOTORE_TOKEN }}
+          path: .private-report
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock --ignore-scripts firebase-admin@13.6.0
+      - name: Leggi soltanto i contatori e scrivi report privato
+        env:
+          EVENT_STATS_FIREBASE_SERVICE_ACCOUNT: ${{ secrets.EVENT_STATS_FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/statistiche-aggregate.cjs .private-report
+      - name: Salva solo il report nel ramo privato
+        working-directory: .private-report
+        env:
+          GH_TOKEN: ${{ secrets.CSF_MOTORE_TOKEN }}
+          GIT_TERMINAL_PROMPT: '0'
+          GIT_CONFIG_COUNT: '2'
+          GIT_CONFIG_KEY_0: credential.helper
+          GIT_CONFIG_VALUE_0: ''
+          GIT_CONFIG_KEY_1: credential.helper
+          GIT_CONFIG_VALUE_1: '!gh auth git-credential'
+        run: |
+          set -euo pipefail
+          git config user.name "CheSiFa Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -- statistiche/storico.json statistiche/dashboard.md
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "Rilevazione aggregata giornaliera"
+          git push --quiet origin HEAD:refs/heads/statistiche-aggregate
+          echo "Report privato aggiornato."
