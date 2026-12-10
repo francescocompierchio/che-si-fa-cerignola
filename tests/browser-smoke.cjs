@@ -98,6 +98,8 @@ async function verificaStaseraCerignola(browser, errors) {
     {...evento("Concerto a Foggia", "Foggia", domani), fonteUrl: "https://example.test/foggia"},
     {...evento("Serata a Orta Nova", "Orta Nova", domani), fonteUrl: "https://example.test/orta-nova"},
     evento("Appuntamento senza fonte", "Stornara", domani),
+    {...evento("Concerto da camera", "Stornara", domani, ora, "Musica & Concerti"),luogo:"Auditorium",fonteUrl:"https://example.test/concerto"},
+    {...evento("Simona Molinari – La Donna è Mobile", "Andria", domenica, ora, "Musica & Concerti"),luogo:"Spazio Duende",fonteUrl:"https://example.test/arte"},
     {...evento("Evento fuori zona", "Napoli", domani), fonteUrl: "https://example.test/napoli"},
     evento("Evento di domenica", "Foggia", domenica, "Ore 10:00", "Famiglie & Bambini"),
     evento("Laboratorio di domani", "Cerignola", domani, "Ore 15:00", "Famiglie & Bambini"),
@@ -197,7 +199,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.clock.setFixedTime(new Date(domani + "T00:01:00+01:00"));
     await page.evaluate(() => window.csfRefreshContent());
     assert.deepEqual(await anteprime.locator("strong").allTextContents(), ["Serata a Orta Nova"],
-      "Al cambio di data, privilegia una serata con fonte nella fascia più vicina");
+      "Al cambio di data, privilegia una vera serata di locale con fonte, non il concerto da camera più vicino");
     assert.ok(await page.getByRole("region", {name: "Stasera nei dintorni", exact: true}).isVisible());
     assert.equal(await section.getByText("Stasera a Cerignola", {exact: true}).count(), 0);
     assert.match(await anteprime.first().innerText(), /Orta Nova.*Ore 21:00/s);
@@ -222,7 +224,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.locator("#quick-all").click();
     await page.clock.setFixedTime(new Date(domenica + "T00:01:00+01:00"));
     await page.evaluate(() => window.csfRefreshContent());
-    assert.equal(await anteprime.count(), 0);
+    assert.equal(await anteprime.count(), 0,"Un concerto artistico non riempie la vetrina movida in assenza di serate");
     assert.match(await section.innerText(), /Nessuna serata in agenda in città/);
     assert.ok(await section.getByRole("button", {name: "Vedi il weekend"}).isVisible());
     console.log("OK Stasera a Cerignola: selezione, viewport, dettagli, filtri, data italiana, dintorni e weekend.");
@@ -396,8 +398,8 @@ async function verificaStaseraCerignola(browser, errors) {
       const ev=map.get(el.dataset.eventKey);
       const precedenti=Array.from(el.parentElement.querySelectorAll("details")).slice(0,Array.from(el.parentElement.querySelectorAll("details")).indexOf(el)).map(d=>map.get(d.dataset.eventKey)).filter(Boolean);
       return precedenti.every(x=>ordinaEventiAgenda(x,ev)<=0&&
-        (giornoAgenda(x)!==giornoAgenda(ev)||distanzaAgenda(x.citta)!==distanzaAgenda(ev.citta)||!!x.inEvidenza));
-    }),"Acquolina precede gli eventi ordinari della stessa giornata e distanza");
+        (giornoAgenda(x)!==giornoAgenda(ev)||distanzaAgenda(x.citta)!==distanzaAgenda(ev.citta)||prioritaMovida(x)<prioritaMovida(ev)||!!x.inEvidenza));
+    }),"Acquolina precede gli eventi ordinari a parità di data, distanza e priorità movida");
     await page.clock.setFixedTime(new Date("2026-11-25T12:27:00+01:00"));
     await page.reload();
     const serata=page.locator("#events-container details").filter({hasText:"Serataccia Italiana – Carlito's"});
@@ -567,6 +569,22 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.ok(esitoOrdine.alias&&esitoOrdine.tutti,"Distanze presenti per le località supportate");
     assert.ok(esitoOrdine.inCorso);
     assert.equal(esitoOrdine.ordineInCorso,"Oggi a Cerignola","Un evento di lunga durata fuori città non scavalca Cerignola oggi");
+    const movida=await page.evaluate(()=>{
+      const fixture=(titolo,citta,categoria,luogo,dataInizio="2032-01-03",dataTesto="Ore 21:00",inEvidenza=false)=>({titolo,citta,categoria,luogo,dataInizio,dataFine:dataInizio,dataTesto,inEvidenza});
+      const items=[
+        fixture("A mostra","Cerignola","Attività diurne","Museo","2032-01-03","Ore 21:00",true),
+        fixture("Z DJ set","Cerignola","Locali & Serate","ADE rooftop"),
+        fixture("Karaoke","Stornara","Locali & Serate","Pub"),
+        fixture("A teatro","Stornara","Teatro & Spettacoli","Teatro"),
+        fixture("A ieri","Foggia","Attività diurne","Piazza","2032-01-02"),
+        fixture("A concerto","Andria","Musica & Concerti","Spazio Duende"),
+        fixture("Z live music","Andria","Musica & Concerti","Pub"),
+        fixture("Pranzo","Cerignola","Locali & Serate","Ristorante","2032-01-03","Ore 13:00")
+      ];
+      return {order:items.sort(ordinaEventiAgenda).map(e=>e.titolo),vetrina:items.filter(serataMovida).map(e=>e.titolo)};
+    });
+    assert.deepEqual(movida.order,["A ieri","Z DJ set","A mostra","Pranzo","Karaoke","A teatro","Z live music","A concerto"]);
+    assert.deepEqual(movida.vetrina,["Z DJ set","Karaoke","Z live music"]);
     assert.ok(await page.evaluate(()=>{
       const map=new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));
       const visibili=[...document.querySelectorAll("#events-container details")].map(el=>map.get(el.dataset.eventKey)).filter(Boolean);
