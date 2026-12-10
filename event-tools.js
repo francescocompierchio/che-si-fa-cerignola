@@ -2,6 +2,14 @@
 function strumenti(){
  const norm=v=>String(v??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
  const slug=v=>norm(v).replace(/ /g,"-");
+ // Solo presentazione: chiavi, permalink e deduplicazione conservano il titolo originale.
+ function titoloVisibile(ev){
+   const titolo=String(ev?.titolo??"");
+   const separatore=titolo.indexOf("|");
+   if(separatore<0||!norm(ev?.citta))return titolo;
+   const resto=titolo.slice(separatore+1).trim();
+   return resto&&norm(titolo.slice(0,separatore))===norm(ev.citta)?resto:titolo;
+ }
  const key=ev=>[ev.tipoContenuto||"evento",ev.titolo||"",ev.citta||"",ev.dataInizio||"",ev.luogo||""].join("|").toLowerCase();
  // Normalizza i riferimenti alle locandine locali già salvati prima della migrazione.
  function publicAsset(value){
@@ -176,7 +184,7 @@ function strumenti(){
    if(fascia<=1)return 4;
    return 5;
  }
- return {norm,slug,key,id,publicAsset,overlaps,weekend,duplicate,dedup,quality,evening,tonight,appEventUrl,shareUrl,weekendShareUrl,weekendDigest,tappeWeekend,discoteca,vitaNotturna,statoTemporale,prioritaScoperta};
+ return {norm,slug,titoloVisibile,key,id,publicAsset,overlaps,weekend,duplicate,dedup,quality,evening,tonight,appEventUrl,shareUrl,weekendShareUrl,weekendDigest,tappeWeekend,discoteca,vitaNotturna,statoTemporale,prioritaScoperta};
 }
 const CsfEventTools = strumenti();
 if (typeof module !== "undefined" && module.exports) module.exports=CsfEventTools;

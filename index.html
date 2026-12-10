@@ -1974,7 +1974,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     </div>
   </div>
 
-  <script src="event-tools.js?v=48"></script>
+  <script src="event-tools.js?v=49"></script>
   <script src="event-moderation.js?v=1"></script>
   <!-- SDK Firebase -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -3221,7 +3221,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       document.getElementById("csf-consigli").replaceChildren(...consigli.map(({ev})=>{
         const riga=document.createElement("li"), pulsante=document.createElement("button");
         pulsante.type="button";
-        pulsante.textContent=ev.titolo+" · "+ev.citta;
+        pulsante.textContent=CsfEventTools.titoloVisibile(ev)+" · "+ev.citta;
         pulsante.addEventListener("click",()=>{
           const scheda=[...container.querySelectorAll("details[data-event-key]")].find(el=>el.dataset.eventKey===chiaveEvento(ev));
           if(!scheda)return;
@@ -3526,7 +3526,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         "Il tuo programma salvato":"Un programma per il weekend";
       const tappe = programmaWeekend.map(({ev,label})=>{
         const riga=document.createElement("li"), titolo=document.createElement("strong"), info=document.createElement("small");
-        titolo.textContent=label+" · "+ev.titolo;
+        titolo.textContent=label+" · "+CsfEventTools.titoloVisibile(ev);
         info.textContent=testoDataEvento(ev)+" · "+ev.luogo+", "+ev.citta;
         riga.append(titolo,info);
         return riga;
@@ -3905,7 +3905,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         const riga = document.createElement("li"), pulsante = document.createElement("button");
         pulsante.type = "button";
         pulsante.className = "csf-tonight-event";
-        pulsante.textContent = evento.titolo+" · "+evento.citta;
+        pulsante.textContent = CsfEventTools.titoloVisibile(evento)+" · "+evento.citta;
         pulsante.addEventListener("click",()=>mostraSchedaAgenda(evento));
         riga.append(pulsante);
         return riga;
@@ -4894,7 +4894,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         }
 
         const title = document.createElement("h3");
-        title.textContent = ev.titolo;
+        title.textContent = CsfEventTools.titoloVisibile(ev);
 
         const info = document.createElement("p");
         info.className = "summary-info";
