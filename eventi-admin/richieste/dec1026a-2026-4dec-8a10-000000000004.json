@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "dec1026a-2026-4dec-8a10-000000000004",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Cena spettacolo con Antonio Di Pierro",
+    "citta": "Foggia",
+    "luogo": "Acquolina Food Drink Eventi",
+    "dataInizio": "2026-12-12",
+    "dataTesto": "In serata, orario non comunicato",
+    "indirizzoMappa": "Via Camporeale 48, Foggia",
+    "descrizione": "Cena cantata con Antonio Di Pierro, DJ Sebastian Ianno e Paolo Mascolo, percussioni live di Diego Pellicano. Annuncio Enjoy Events dell’8 dicembre.",
+    "costo": "Non comunicato",
+    "fonteUrl": "https://www.ngos1.com/IT/Foggia/1068090296686920/Enjoy-Events-(Eventi)",
+    "categoria": "Locali & Serate",
+    "dataFine": "2026-12-12",
+    "inEvidenza": false
+  }
+}
