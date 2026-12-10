@@ -1268,7 +1268,7 @@ html.csf-side-open{overflow:hidden}
  .csf-side-swipe:focus{outline:none}
  .csf-side-swipe:focus-visible .csf-side-grip{outline:2px solid #e4bd5b;outline-offset:2px}
  .csf-side-swipe:active .csf-side-grip{opacity:1}
- html.csf-side-open .csf-side-swipe,body:has(.modal-backdrop.open,.venues-drawer.open,#csfc-panel:not([hidden])) .csf-side-swipe{visibility:hidden;pointer-events:none}
+ .csf-side-swipe.csf-side-no-room,html.csf-side-open .csf-side-swipe,body:has(.modal-backdrop.open,.venues-drawer.open,#csfc-panel:not([hidden])) .csf-side-swipe{visibility:hidden;pointer-events:none}
  @media(max-height:500px){.csf-side-swipe{top:43%}}
 }
 /* Community: solo browser mobile, lascia invariata la PWA installata. */
@@ -1538,6 +1538,44 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
   }
   .csf-tonight { margin-bottom: 8px; }
 }
+
+/* Home compatta: priorità all’agenda, comandi espliciti e target touch >=44px. */
+@media(max-width:600px){
+  .top-nav{padding:4px 11px}
+  .top-nav-inner{row-gap:0}
+  .top-nav .home-btn,.top-nav .nav-share-btn,.top-nav .theme-toggle{min-height:44px}
+  .nav-shortcuts{gap:8px}
+  .nav-shortcuts .nav-tool{min-height:44px;padding:3px 4px;gap:6px;border-color:transparent;background:transparent;box-shadow:none;border-radius:9px}
+  .nav-shortcuts .nav-tool svg{width:17px;height:17px;flex-basis:17px}
+  .nav-shortcuts .nav-tool-copy strong{font-size:.77rem}
+  .nav-shortcuts .nav-tool:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .hero{padding:8px 13px 8px;margin-bottom:7px;border-radius:0 0 20px 20px}
+  .hero .csf-hero-kicker{margin-bottom:3px;font-size:.58rem}
+  .hero h1{font-size:clamp(1.48rem,6.6vw,1.96rem);margin-bottom:3px;line-height:1.04}
+  .hero p{font-size:.75rem;line-height:1.25;margin:0}
+  .hero .stats-row{margin-top:5px}
+  .hero .stats-row>span{padding-block:3px}
+  .csf-search-wrap{margin-bottom:6px}
+  .csf-search-wrap .search-box,#csf-community-slot #csfc-toggle{min-height:44px;height:44px}
+  .smart-filters{margin-bottom:5px;padding:0}
+  .smart-filters-row{gap:5px;padding:1px 2px 3px}
+  .smart-filter-btn{min-width:60px;min-height:46px;padding:3px 8px;gap:2px;border-radius:10px;font-size:.69rem}
+  .smart-filter-btn .csf-category-icon svg{width:19px;height:19px}
+  .csf-home-options{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:6px;align-items:start;margin-bottom:6px}
+  .csf-home-options:has(#csf-new-year-shortcut[hidden]),.csf-home-options:has(.csf-discovery-options[open]){grid-template-columns:minmax(0,1fr)}
+  .csf-home-options .csf-discovery-options,.csf-home-options .csf-new-year-shortcut{margin:0;min-width:0}
+  .csf-home-options .csf-discovery-options>summary{min-height:44px;padding:4px 6px;gap:5px}
+  .csf-home-options .csf-options-icon{width:23px;height:23px;border-radius:6px}
+  .csf-home-options .csf-options-icon svg{width:16px;height:16px}
+  .csf-home-options .csf-options-copy strong{font-size:.76rem}
+  .csf-home-options .csf-options-copy small{font-size:.61rem;margin-top:1px}
+  .csf-home-options .csf-new-year-shortcut:not([hidden]){min-height:44px;padding:4px 7px;gap:2px;flex-wrap:wrap;justify-content:center;text-align:center;font-size:.75rem}
+  .csf-home-options .csf-new-year-shortcut small{font-size:.64rem;line-height:1}
+  .csf-events-heading{margin:2px 0 6px}
+  .csf-events-heading h2{font-size:1.18rem}
+  .mobile-dock{padding:4px;gap:4px}
+  .mobile-dock .dock-btn{min-height:44px}
+}
 </style>
   <link rel="stylesheet" href="community.css?v=8">
 </head>
@@ -1567,7 +1605,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     <div class="hero-inner">
       <a class="csf-hero-kicker" href="eventi/cerignola.html" aria-label="Agenda degli eventi a Cerignola">Agenda degli eventi</a>
       <h1>Che Si Fa Cerignola</h1>
-      <p>Serate, musica, food, famiglie e natura. Scopri cosa fare a Cerignola e nei dintorni, fino a 50 km.</p>
+      <p>Eventi, serate e idee per uscire a Cerignola e dintorni · fino a 50 km.</p>
       <div class="stats-row">
         <span class="counter" id="event-counter" title="Eventi in programma">Caricamento…</span>
         <span class="live-pill" id="live-pill" style="display:none;">
@@ -1597,11 +1635,11 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     <section id="saved-plan-share" class="saved-plan-share" hidden><div><strong>Il tuo piano è pronto?</strong><span>Condividi in un messaggio tutti gli eventi e le idee che hai salvato</span></div><button type="button" id="btn-share-saved-plan" class="discovery-btn active">↗ Condividi il mio piano</button></section>
     <section id="weekend-share" class="saved-plan-share" hidden><div><strong>Organizza il weekend con gli amici</strong><span>Condividi una selezione aggiornata delle proposte del fine settimana.</span></div><button type="button" id="btn-share-weekend" class="discovery-btn active">↗ Condividi weekend</button></section>
     <div class="smart-filters" aria-label="Filtri intelligenti">
-      <span class="smart-filters-label">Cosa ti va di fare?</span>
+      
       <div class="smart-filters-row">
         <button type="button" class="smart-filter-btn" data-smart-filter="NIGHT" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.1A8.8 8.8 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z"/><path d="M17 3v4m-2-2h4"/></svg></span><span>Serate</span></button>
         <button type="button" class="smart-filter-btn" data-smart-filter="TONIGHT" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.8 6.2 6.7.8-5 4.7 1.4 6.6-5.9-3.4-5.9 3.4 1.4-6.6-5-4.7 6.7-.8Z"/></svg></span><span>Stasera</span></button>
-        <button type="button" class="smart-filter-btn" data-smart-filter="FREE" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h9l9 9-8 8-10-10Z"/><circle cx="7.5" cy="8" r="1"/></svg></span><span>Gratis</span></button>
+        <button type="button" class="smart-filter-btn" data-smart-filter="TOMORROW" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-9 5h5m-2.5-2.5L17 15l-2.5 2.5"/></svg></span><span>Domani</span></button>
         <button type="button" class="smart-filter-btn" data-smart-filter="FAMILY" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="6" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2 20v-3a6 6 0 0 1 12 0v3M15 13a5 5 0 0 1 7 4v3"/></svg></span><span>Famiglie</span></button>
         <button type="button" class="smart-filter-btn" data-smart-filter="NATURE" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 19 7-12 5 8 3-5 5 9ZM9 7l2 3M5 22h14"/></svg></span><span>Natura</span></button>
         <button type="button" class="smart-filter-btn" data-smart-filter="NEXT7" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h3m3 0h3"/></svg></span><span>7 giorni</span></button>
@@ -1610,6 +1648,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         <button type="button" class="smart-filter-btn" data-smart-filter="CULTURE" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 9-5 9 5ZM5 11v7m5-7v7m4-7v7m5-7v7M3 21h18"/></svg></span><span>Cultura</span></button>
       </div>
     </div>
+    <div class="csf-home-options">
     <details id="csf-discovery-options" class="csf-discovery-options"><summary><span class="csf-options-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="17" r="2" fill="currentColor"/></svg></span><span class="csf-options-copy"><strong>Quando e dove</strong><small id="csf-options-status">Tutte le date · Tutte le zone</small></span><span class="csf-options-chevron" aria-hidden="true">⌄</span></summary><div class="csf-options-body">
     <section class="agenda-panel" aria-label="Agenda degli eventi e date future">
       <div class="agenda-heading"><div><strong>Agenda rapida</strong><span> · prossimi 7 giorni</span></div><button type="button" id="clear-selected-date" class="agenda-clear" hidden>Tutte le date</button></div>
@@ -1628,6 +1667,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     <button type="button" class="discovery-btn" id="csf-surprise-more">Sorprendimi</button>
     </div></details>
     <button type="button" id="csf-new-year-shortcut" class="csf-new-year-shortcut" aria-pressed="false" hidden><span>🎆 Capodanno <span id="csf-new-year-year"></span></span><small id="csf-new-year-count"></small></button>
+    </div>
     <div class="csf-events-heading"><div><small>La tua prossima uscita</small><h2 id="csf-events-title">Eventi da scoprire</h2></div></div>
     <div id="events-container"></div>
   </main>
@@ -2322,7 +2362,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     function prioritaMovida(ev) { return serataMovida(ev)?0:1; }
     function interesseVetrina(ev) {
       const t=CsfEventTools.norm([ev.titolo,ev.descrizione].join(" "));
-      return /\b(?:dj set|karaoke|jam session|party|discoteca|musica dal vivo|live|dinner show|cena spettacolo|tributo|cover band|ballo|tango)\b/.test(t)?0:1;
+      return /\b(?:dj set|karaoke|jam session|party|discoteca|musica dal vivo|live|dinner show|cena spettacolo|tributo|cover band)\b/.test(t)?0:/\b(?:quiz|ballo|tango)\b/.test(t)?1:2;
     }
     // Mostra sempre la data strutturata quando il testo riporta soltanto l'ora.
     function testoDataEvento(ev) {
@@ -3363,7 +3403,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     function preparaDataFutura(){
       // Elimina i filtri temporali incompatibili, ma conserva ricerca e città/categoria.
       if(modalitaRapida==="WEEKEND")modalitaRapida="ALL";
-      if(["NEXT7","TONIGHT"].includes(filtroSmart))filtroSmart="ALL";
+      if(["NEXT7","TONIGHT","TOMORROW"].includes(filtroSmart))filtroSmart="ALL";
       if(filtroAttivo==="OGGI"){filtroAttivo="ALL";document.querySelectorAll(".filter-btn").forEach((b,i)=>b.classList.toggle("active",i===0));}
       aggiornaComandiRapidi();
     }
@@ -3441,8 +3481,8 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       const vicina = serate.length ? null : serateDiOggi
         .map(evento => ({evento, fascia: getFasciaCerchioCerignola(evento.citta)}))
         .filter(({evento, fascia}) => fascia > 0 && fascia <= 2 && isSafeHttpUrl(evento.fonteUrl))
-        .sort((a, b) => a.fascia - b.fascia ||
-          interesseVetrina(a.evento) - interesseVetrina(b.evento) ||
+        .sort((a, b) => interesseVetrina(a.evento) - interesseVetrina(b.evento) ||
+          a.fascia - b.fascia ||
           distanzaAgenda(a.evento.citta) - distanzaAgenda(b.evento.citta) ||
           CsfEventTools.quality(b.evento) - CsfEventTools.quality(a.evento))[0]?.evento;
       const proposte = vicina ? [vicina] : serate.slice(0, 2);
@@ -4327,7 +4367,6 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 
         if (modalitaRapida === "FAVORITES" && !preferiti.has(chiaveEvento(ev))) return false;
         const categoriaSmart=(ev.categoria||"").toLowerCase(),targetSmart=(ev.adattoA||"").toLowerCase(),tipoSmart=(ev.tipoEsperienza||"").toLowerCase(),testoSmart=(ev.titolo+" "+ev.descrizione).toLowerCase();
-        if(filtroSmart==="FREE"&&!/gratis|gratuit|ingresso libero|free/i.test(ev.costo||""))return false;
         if(filtroSmart==="FAMILY"&&!(/famigl|bambin|ragazz|famiglie|children/i.test(categoriaSmart+" "+targetSmart+" "+testoSmart)))return false;
         if(filtroSmart==="NATURE"&&!eventoNatura(ev))return false;
         const contestoOccasione=normalizzaRicerca([ev.categoria,ev.adattoA,ev.tipoEsperienza,ev.titolo,ev.descrizione,ev.luogo].join(" "));
@@ -4362,6 +4401,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         WEEKEND: eWeekend,
         NEXT7: entroSetteGiorni,
         TONIGHT: ev=>CsfEventTools.tonight(ev,oggi),
+        TOMORROW: ev=>CsfEventTools.overlaps(ev,spostaGiorniISO(oggi,1),spostaGiorniISO(oggi,1)),
         OGGI: ev=>ev.tipoContenuto!=="esperienza"&&oggi>=ev.dataInizio&&oggi<=ev.dataFine
       };
       const periodi = [modalitaRapida, filtroSmart, filtroAttivo].map(modo=>filtraPerPeriodo[modo]).filter(Boolean);
@@ -4382,19 +4422,19 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       }
       // Una data selezionata è il riferimento comune anche per gli eventi già in corso.
       const inizioWeekend=CsfEventTools.weekend(oggi)[0];
-      const giornoRiferimento=dataSelezionata || ([modalitaRapida,filtroSmart,filtroAttivo].includes("WEEKEND")&&inizioWeekend>oggi?inizioWeekend:oggi);
-      filtrati.sort((a,b)=>ordinaEventiAgenda(a,b,giornoRiferimento));
+      const giornoRiferimento=dataSelezionata || (filtroSmart==="TOMORROW"?spostaGiorniISO(oggi,1):([modalitaRapida,filtroSmart,filtroAttivo].includes("WEEKEND")&&inizioWeekend>oggi?inizioWeekend:oggi));
+      filtrati.sort((a,b)=> (["TONIGHT","TOMORROW"].includes(filtroSmart) ? Number(comuneAgenda(b.citta)==="cerignola")-Number(comuneAgenda(a.citta)==="cerignola") || prioritaMovida(a)-prioritaMovida(b) || (comuneAgenda(a.citta)==="cerignola" ? 0 : interesseVetrina(a)-interesseVetrina(b)) : 0) || ordinaEventiAgenda(a,b,giornoRiferimento));
       const numeroEsperienze = filtrati.filter(ev => ev.tipoContenuto === "esperienza").length;
       const numeroEventi = filtrati.length - numeroEsperienze;
       renderSerateCerignola(filtrati);
       const optionsStatus = document.getElementById("csf-options-status");
       if(optionsStatus){
-        const dateLabel = fineDataSelezionata ? "Capodanno" : dataSelezionata ? new Date(dataSelezionata+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"}) : "Tutte le date";
+        const dateLabel = fineDataSelezionata ? "Capodanno" : dataSelezionata ? new Date(dataSelezionata+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"}) : filtroSmart==="TOMORROW" ? "Domani" : filtroSmart==="TONIGHT" ? "Stasera" : "Tutte le date";
         const areaLabel = filtroAttivo.startsWith("CITY:") || filtroAttivo.startsWith("CAT:") ? filtroAttivo.slice(filtroAttivo.indexOf(":")+1) : ({OGGI:"Oggi",ENTRO_25_KM:"Entro 25 km",RAGGIO_50_KM:"Entro 50 km"}[filtroAttivo] || "Tutte le zone");
         optionsStatus.textContent = dateLabel + " · " + areaLabel;
       }
       const heading = document.getElementById("csf-events-title");
-      if (heading) heading.textContent = modalitaRapida === "FAVORITES" ? "I tuoi salvati" : modalitaRapida === "WEEKEND" ? "Il tuo weekend" : filtroSmart === "TONIGHT" ? "Cosa fare stasera" : filtroSmart === "NIGHT" ? "Serate e movida" : "Eventi da scoprire";
+      if (heading) heading.textContent = modalitaRapida === "FAVORITES" ? "I tuoi salvati" : modalitaRapida === "WEEKEND" ? "Il tuo weekend" : filtroSmart === "TONIGHT" ? "Cosa fare stasera" : filtroSmart === "TOMORROW" ? "Cosa fare domani" : filtroSmart === "NIGHT" ? "Serate e movida" : "Eventi da scoprire";
       counterBadge.textContent = `${numeroEventi} ${numeroEventi === 1 ? "evento" : "eventi"}`;
       counterBadge.setAttribute("aria-label", `${numeroEventi} ${numeroEventi === 1 ? "evento in programma" : "eventi in programma"}`);
 
@@ -4667,7 +4707,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
   <script>
     (()=>{const slot=document.getElementById("csf-community-slot"),root=document.getElementById("csfc"),toggle=document.getElementById("csfc-toggle");if(slot&&root&&toggle){root.classList.add("csf-community-docked");slot.hidden=false;slot.appendChild(toggle);}})();
   </script>
-  <script src="side-panels.js?v=4"></script>
+  <script src="side-panels.js?v=5"></script>
   <script src="pull-refresh.js?v=3"></script>
 </body>
 </html>
