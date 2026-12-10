@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "dec1026b-2026-4dec-8a10-000000000004",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Into the Beats × Wood × Habitat",
+    "citta": "Foggia",
+    "luogo": "Replay Club",
+    "dataInizio": "2026-12-12",
+    "dataFine": "2026-12-12",
+    "dataTesto": "In serata; ingresso omaggio entro le 01:00",
+    "indirizzoMappa": "Via Trento 5/D, Foggia",
+    "descrizione": "DJ set con ELLE&KLINE, Alessio Di Nunzio e Gioele. Registrazione richiesta tramite il profilo del locale.",
+    "costo": "Ingresso gratuito entro le 01:00",
+    "fonteUrl": "https://www.nightclubs1.com/IT/Foggia/498814180140836/REPLAY-Club",
+    "categoria": "Locali & Serate",
+    "inEvidenza": false
+  }
+}
