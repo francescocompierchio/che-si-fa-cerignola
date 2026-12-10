@@ -256,7 +256,7 @@ jobs:
           const base="https://example.test/";
           const ev={titolo:"Il Sabato di ADE",citta:"Cerignola",luogo:"ADE",dataInizio:"2026-11-28",dataFine:"2026-11-28",categoria:"Locali & Serate"};
           const direct=base+"eventi/cerignola-2026-11-28-il-sabato-di-ade.html";
-          assert.equal(u.shareUrl(ev,new Set([direct]),base),direct);
+          assert.equal(u.shareUrl(ev,new Set([direct]),base),direct+"?apri=app");
           assert.equal(decodeURIComponent(u.shareUrl(ev,new Set(),base).split("#evento=")[1]),u.key(ev));
           assert.deepEqual(u.weekend("2026-11-24"),["2026-11-27","2026-11-29"]);
           assert.ok(u.overlaps({...ev,dataInizio:"2026-11-20",dataFine:"2026-12-01"},...u.weekend("2026-11-24")));
