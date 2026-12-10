@@ -115,7 +115,7 @@ async function verificaAnteprimeLocandine(browser) {
       return url===broken ? route.fulfill({status:404}) : route.fulfill({path:"locandine/baraonda-immacolata-2026-12-08.jpg",contentType:"image/jpeg"});
     });
     await page.clock.setFixedTime(new Date("2032-01-02T18:00:00+01:00"));
-    await page.goto(base);
+    await page.goto(base,{waitUntil:"domcontentloaded"});
     const card = n => page.locator("#events-container details").filter({has:page.getByRole("heading",{name:`Evento anteprima ${String(n).padStart(2,"0")}`,exact:true})});
     const poster = card(1).locator("summary img.event-poster");
     await card(1).locator("summary").scrollIntoViewIfNeeded();
