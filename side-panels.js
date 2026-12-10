@@ -106,6 +106,7 @@
   d.addEventListener("cancel",e=>{e.preventDefault();close();});
   d.addEventListener("close",()=>{if(!d.open)release(d);});
   $("csf-open-"+side)?.addEventListener("click",e=>open(side,e.currentTarget));
+  $("csf-quick-"+side)?.addEventListener("click",e=>open(side,e.currentTarget));
  }
  // Linguette visibili, con area tattile da 44px e apertura anche con un singolo tocco.
 
@@ -135,15 +136,24 @@
    if(r.width>0&&r.height>0&&r.bottom>0&&r.top<h&&(r.left<width||r.right>w-width))rects.push(r);
   }
   for(const tab of edgeTabs){
-   const left=tab.dataset.side==="left",x=left?0:w-width;
-   const blocked=rects.filter(r=>r.left<x+width&&r.right>x);
-   const free=y=>y>=margin&&y+height<=h-margin&&!blocked.some(r=>r.top<y+height+margin&&r.bottom>y-margin);
-   let pos=null;
-   for(let delta=0;delta<h&&pos===null;delta+=8){
-    for(const y of delta?[base-delta,base+delta]:[base])if(free(y)){pos=y;break;}
+   const left=tab.dataset.side==="left";
+   function findFree(hitWidth){
+    const x=left?0:w-hitWidth;
+    const blocked=rects.filter(r=>r.left<x+hitWidth&&r.right>x);
+    const free=y=>y>=margin&&y+height<=h-margin&&!blocked.some(r=>r.top<y+height+margin&&r.bottom>y-margin);
+    for(let delta=0;delta<h;delta+=8){
+     for(const y of delta?[base-delta,base+delta]:[base])if(free(y))return y;
+    }
+    return null;
    }
+   let pos=findFree(width),compact=pos===null;
+   if(compact)pos=findFree(12);
+   // Anche quando il bordo è interamente occupato, lascia un indicatore visivo
+   // senza intercettare altri controlli; i comandi in alto restano azionabili.
+   tab.classList.toggle("csf-side-compact",compact);
    tab.classList.toggle("csf-side-no-room",pos===null);
-   if(pos!==null)tab.style.top=pos+"px";
+   tab.tabIndex=pos===null?-1:0;
+   tab.style.top=(pos??Math.max(margin,Math.min(base,h-height-margin)))+"px";
   }
  }
  function scheduleEdgeTabs(){if(!edgeFrame)edgeFrame=requestAnimationFrame(placeEdgeTabs);}
