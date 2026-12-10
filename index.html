@@ -1268,7 +1268,7 @@ html.csf-side-open{overflow:hidden}
  .csf-side-swipe:focus{outline:none}
  .csf-side-swipe:focus-visible .csf-side-grip{outline:2px solid #e4bd5b;outline-offset:2px}
  .csf-side-swipe:active .csf-side-grip{opacity:1}
- html.csf-side-open .csf-side-swipe,body:has(.modal-backdrop.open,.venues-drawer.open,#csfc-panel:not([hidden])) .csf-side-swipe{visibility:hidden;pointer-events:none}
+ .csf-side-swipe.csf-side-no-room,html.csf-side-open .csf-side-swipe,body:has(.modal-backdrop.open,.venues-drawer.open,#csfc-panel:not([hidden])) .csf-side-swipe{visibility:hidden;pointer-events:none}
  @media(max-height:500px){.csf-side-swipe{top:43%}}
 }
 /* Community: solo browser mobile, lascia invariata la PWA installata. */
@@ -4707,7 +4707,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
   <script>
     (()=>{const slot=document.getElementById("csf-community-slot"),root=document.getElementById("csfc"),toggle=document.getElementById("csfc-toggle");if(slot&&root&&toggle){root.classList.add("csf-community-docked");slot.hidden=false;slot.appendChild(toggle);}})();
   </script>
-  <script src="side-panels.js?v=4"></script>
+  <script src="side-panels.js?v=5"></script>
   <script src="pull-refresh.js?v=3"></script>
 </body>
 </html>
