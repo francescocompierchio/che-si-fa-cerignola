@@ -3559,7 +3559,8 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         nome.textContent = vicina && evento.titolo.startsWith(prefisso) ?
           evento.titolo.slice(prefisso.length).trim() || evento.titolo : evento.titolo;
         const info = document.createElement("small");
-        info.textContent = [vicina ? evento.citta : "", evento.luogo, testoDataEvento(evento)].filter(Boolean).join(" · ");
+        const data = vicina ? evento.dataTesto : testoDataEvento(evento);
+        info.textContent = [vicina ? evento.citta : "", evento.luogo, data].filter(Boolean).join(" · ");
         const freccia = document.createElement("span");
         freccia.setAttribute("aria-hidden", "true");
         freccia.textContent = "›";
