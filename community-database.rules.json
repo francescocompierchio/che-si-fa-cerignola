@@ -64,7 +64,7 @@
       }
     },
     "published": {
-      ".read": "(auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && root.child('settings/open').val() == true && root.child('bans').child(auth.uid).val() != true) && query.orderByKey == true && query.limitToLast != null && query.limitToLast <= 40",
+      ".read": "(auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && root.child('moderators').child(auth.uid).val() == true) && query.orderByKey == true && query.limitToLast <= 40",
       "$id": {
         ".read": "(auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && root.child('moderators').child(auth.uid).val() == true)",
         ".write": "(auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && root.child('moderators').child(auth.uid).val() == true) && !newData.exists()",
