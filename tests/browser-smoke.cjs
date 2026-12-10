@@ -136,6 +136,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.keyboard.press("Enter");
     const scheda = page.locator("#events-container details").filter({has: page.getByRole("heading", {name: "Cena musicale", exact: true})});
     assert.ok(await scheda.evaluate(el => el.open && document.activeElement === el.querySelector("summary")));
+    assert.match(await scheda.locator(".summary-info b").innerText(),/2 gen 2032.*Ore 21:00/i,"Data strutturata visibile quando il testo contiene soltanto l'ora");
     assert.equal(await scheda.getByRole("link", {name: "Pagina dell’evento"}).count(), 0,
       "Le schede prive di URL canonico non espongono collegamenti");
     const scarica = page.waitForEvent("download");
@@ -227,6 +228,30 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.equal(await anteprime.count(), 0,"Un concerto artistico non riempie la vetrina movida in assenza di serate");
     assert.match(await section.innerText(), /Nessuna serata in agenda in città/);
     assert.ok(await section.getByRole("button", {name: "Vedi il weekend"}).isVisible());
+    await page.evaluate(()=>{
+      const fixture=(titolo,citta,categoria,inizio,fine,dataTesto)=>({titolo,citta,luogo:"Locale test",categoria,dataInizio:inizio,dataFine:fine,dataTesto,tipoContenuto:"evento"});
+      tuttiEventiAttivi.push(
+        fixture("Trani lungo","Trani","Attività diurne","2032-01-04","2032-01-07","Ore 10:00"),
+        fixture("Foggia lungo","Foggia","Attività diurne","2032-01-04","2032-01-07","Ore 10:00"),
+        fixture("Trani serata","Trani","Locali & Serate","2032-01-06","2032-01-06","Ore 21:30"),
+        fixture("Cerignola serata","Cerignola","Locali & Serate","2032-01-06","2032-01-06","Ore 21:30"),
+        fixture("Foggia serata","Foggia","Locali & Serate","2032-01-06","2032-01-06","Ore 21:00"));
+      impostaModalitaRapida("ALL");
+      selezionaData("2032-01-06");
+    });
+    assert.deepEqual(await page.locator("#events-container details h3").allTextContents(),["Cerignola serata","Foggia serata","Foggia lungo","Trani serata","Trani lungo"],"Giorno futuro: comuni contigui per distanza, movida prima delle altre attività");
+    const trani=page.locator("#events-container details").filter({has:page.getByRole("heading",{name:"Trani serata",exact:true})});
+    assert.match(await trani.locator(".summary-info b").innerText(),/6 gen 2032.*Ore 21:30/i);
+    const date=await page.evaluate(()=>[
+      testoDataEvento({dataInizio:"2032-01-06",dataFine:"2032-01-06",dataTesto:"Mar 6 Gen 2032 · Ore 21:30"}),
+      testoDataEvento({dataInizio:"2032-01-06",dataFine:"2032-01-07",dataTesto:"Ore 21:30"}),
+      testoDataEvento({dataInizio:"2032-01-06",dataFine:"2032-01-06",dataTesto:"Ore 21:30–04:00 del 7 gennaio"}),
+      testoDataEvento({tipoContenuto:"esperienza",dataTesto:"Sempre disponibile"})
+    ]);
+    assert.equal(date[0],"Mar 6 Gen 2032 · Ore 21:30");
+    assert.match(date[1],/Dal .*6 gen 2032 al .*7 gen 2032.*Ore 21:30/i);
+    assert.match(date[2],/6 gen 2032.*Ore 21:30–04:00 del 7 gennaio/i);
+    assert.equal(date[3],"Sempre disponibile");
     console.log("OK Stasera a Cerignola: selezione, viewport, dettagli, filtri, data italiana, dintorni e weekend.");
   } finally {
     await page.close();
