@@ -88,7 +88,8 @@ function chatFixture(admin){
             const names=await page.locator("#csfc-feed strong").allTextContents();
             assert.ok(names.length===4&&names.every(n=>!/\d|^Ospite /.test(n)),"Pseudonimi leggibili");
             assert.equal(await page.getByRole("button",{name:"Segnala",exact:true}).count(),0);
-            assert.equal(await page.getByRole("button",{name:"Elimina",exact:true}).count(),admin?4:0);
+            assert.equal(await page.getByRole("button",{name:"Elimina",exact:true}).count(),admin?4:1);
+            if(!admin)assert.equal(await page.locator("#csfc-feed .csfc-bubble-own").getByRole("button",{name:"Elimina",exact:true}).count(),1);
             assert.equal(await page.getByRole("button",{name:"Blocca utente",exact:true}).count(),admin?4:0);
             assert.ok(await page.locator("#csfc-rules-notice a").isVisible());
             assert.ok(await page.getByRole("button",{name:"Invia messaggio"}).isVisible());
