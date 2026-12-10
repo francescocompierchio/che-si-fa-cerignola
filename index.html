@@ -3160,7 +3160,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     function creaTestoPianoSalvati(salvati){
       const massimo=12;
       const righe=salvati.slice(0,massimo).map(ev=>{
-        const data=testoDataEvento(ev);
+        const data=ev.tipoContenuto==="esperienza"?(ev.dataTesto||"Idea per una gita"):(ev.dataTesto||ev.dataInizio||"Data da verificare");
         const luogo=[ev.luogo,ev.citta].filter(Boolean).join(", ");
         return "• "+(ev.titolo||"Proposta")+" — "+data+(luogo?" · "+luogo:"");
       });
@@ -3170,7 +3170,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     function condividiPianoSalvati(){
       const salvati=tuttiEventiAttivi.filter(ev=>preferiti.has(chiaveEvento(ev)));
       if(!salvati.length){mostraToast("Non hai ancora proposte salvate da condividere");return;}
-      condividiContenuto("Il mio piano · Che Si Fa Cerignola",creaTestoPianoSalvati(salvati),APP_URL);
+      condividiContenuto("Il mio piano · Che Si Fa Cerignola",creaTestoPianoSalvati(salvati.map(ev=>({...ev,dataTesto:testoDataEvento(ev)}))),APP_URL);
     }
     document.getElementById("btn-share-saved-plan").addEventListener("click",condividiPianoSalvati);
     document.getElementById("btn-share-weekend").addEventListener("click",()=>{
