@@ -2296,10 +2296,15 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     function distanzaAgenda(citta) {
       return DISTANZE_CERIGNOLA_KM.get(CsfEventTools.norm(citta)) ?? Number.MAX_SAFE_INTEGER;
     }
+    // Un evento in corso è disponibile oggi, anche se iniziato mesi fa.
+    function giornoAgenda(ev, giorno=oggi) {
+      const inizio=ev.dataInizio||"9999-12-31";
+      return inizio<giorno&&ev.dataFine>=giorno?giorno:inizio;
+    }
     function ordinaEventiAgenda(a,b) {
       const tipoA=a.tipoContenuto==="esperienza"?1:0, tipoB=b.tipoContenuto==="esperienza"?1:0;
       return tipoA-tipoB ||
-        (a.dataInizio||"9999-12-31").localeCompare(b.dataInizio||"9999-12-31") ||
+        giornoAgenda(a).localeCompare(giornoAgenda(b)) ||
         distanzaAgenda(a.citta)-distanzaAgenda(b.citta) ||
         Number(!!b.inEvidenza)-Number(!!a.inEvidenza) ||
         (a.titolo||"").localeCompare(b.titolo||"","it");
