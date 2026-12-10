@@ -10,7 +10,7 @@
  const mk=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
  const menu={
  left:[["city","⌖ Eventi per comune"],["popular","↗ Più aperti"],["tonight","☾ Dove andare stasera"],["next","▦ Prossimi 7 giorni"],["places","⌖ Luoghi e indicazioni"],["surprise","🎲 Sorprendimi"]],
- right:[["recommend","✦ Consigliati per te"],["news","◉ Novità dall'ultimo controllo"],["recent","◷ Visti di recente"],["saved","☆ La mia agenda"],["prefs","⚙ Le mie preferenze"],["report","＋ Segnala un evento"]]
+ right:[["recommend","✦ Consigliati per te"],["news","◉ Novità dall'ultimo controllo"],["recent","◷ Visti di recente"],["saved","☆ La mia agenda"],["prefs","⚙ Le mie preferenze"],["radio","♫ Radio e musica"],["report","＋ Segnala un evento"]]
  };
  function busy(){return !!document.querySelector("dialog[open],.modal-backdrop.open,.venues-drawer.open")||!!$("csfc-panel")?.getClientRects().length&&getComputedStyle($("csfc-panel")).visibility!=="hidden"&&!$("csfc-panel").hidden;}
  function reset(){queryRicerca="";$("search-input").value="";impostaModalitaRapida("ALL");}
@@ -46,6 +46,13 @@
   if(action==="surprise"){close();reset();$("surprise-me").click();return;}
   if(action==="saved"){close();reset();$("dock-saved").click();return;}
   if(action==="report"){close();$("btn-segnala-evento").click();return;}
+  if(action==="radio"){
+   host.append(mk("p","Ascolta le dirette aggiornate sui siti ufficiali. Le emittenti gestiscono la riproduzione; non trasmettiamo i loro brani dentro Che Si Fa."));
+   for(const [label,url,desc] of [["Radio Italia","https://www.radioitalia.it/","Hit e musica italiana"],["m2o","https://www.m2o.it/webradio/","Dance, house e musica da serata"]]){
+    const link=mk("a","", "csf-side-radio-link");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.append(mk("strong",label+" ↗"),mk("small",desc+" · sito ufficiale"));host.append(link);
+   }
+   return;
+  }
   if(action==="city"||action==="places"){
    host.append(mk("p",action==="city"?"Scegli il comune, senza condividere la tua posizione.":"Scegli un comune e apri il navigatore per raggiungere la sede."));
    const results=mk("div","","csf-side-results");
@@ -106,6 +113,7 @@
   d.addEventListener("cancel",e=>{e.preventDefault();close();});
   d.addEventListener("close",()=>{if(!d.open)release(d);});
   $("csf-open-"+side)?.addEventListener("click",e=>open(side,e.currentTarget));
+  $("csf-quick-"+side)?.addEventListener("click",e=>open(side,e.currentTarget));
  }
  // Linguette visibili, con area tattile da 44px e apertura anche con un singolo tocco.
 
@@ -135,15 +143,24 @@
    if(r.width>0&&r.height>0&&r.bottom>0&&r.top<h&&(r.left<width||r.right>w-width))rects.push(r);
   }
   for(const tab of edgeTabs){
-   const left=tab.dataset.side==="left",x=left?0:w-width;
-   const blocked=rects.filter(r=>r.left<x+width&&r.right>x);
-   const free=y=>y>=margin&&y+height<=h-margin&&!blocked.some(r=>r.top<y+height+margin&&r.bottom>y-margin);
-   let pos=null;
-   for(let delta=0;delta<h&&pos===null;delta+=8){
-    for(const y of delta?[base-delta,base+delta]:[base])if(free(y)){pos=y;break;}
+   const left=tab.dataset.side==="left";
+   function findFree(hitWidth){
+    const x=left?0:w-hitWidth;
+    const blocked=rects.filter(r=>r.left<x+hitWidth&&r.right>x);
+    const free=y=>y>=margin&&y+height<=h-margin&&!blocked.some(r=>r.top<y+height+margin&&r.bottom>y-margin);
+    for(let delta=0;delta<h;delta+=8){
+     for(const y of delta?[base-delta,base+delta]:[base])if(free(y))return y;
+    }
+    return null;
    }
+   let pos=findFree(width),compact=pos===null;
+   if(compact)pos=findFree(12);
+   // Anche quando il bordo è interamente occupato, lascia un indicatore visivo
+   // senza intercettare altri controlli; i comandi in alto restano azionabili.
+   tab.classList.toggle("csf-side-compact",compact);
    tab.classList.toggle("csf-side-no-room",pos===null);
-   if(pos!==null)tab.style.top=pos+"px";
+   tab.tabIndex=pos===null?-1:0;
+   tab.style.top=(pos??Math.max(margin,Math.min(base,h-height-margin)))+"px";
   }
  }
  function scheduleEdgeTabs(){if(!edgeFrame)edgeFrame=requestAnimationFrame(placeEdgeTabs);}
