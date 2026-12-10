@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "dec1026b-2026-4dec-8a10-000000000013",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Hawaiian Show – cenone e DJ set",
+    "citta": "Bisceglie",
+    "luogo": "Wide Bistrot",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "dataTesto": "In serata",
+    "indirizzoMappa": "Largo Misericordia 1, Bisceglie",
+    "descrizione": "Cena spettacolo con Mario Grilli e DJ set Umberto Sestino. Dress code bianco. Info 388 7527320.",
+    "costo": "60 €",
+    "fonteUrl": "https://2night.it/8ddcba-/capodanno-2026-wide-bistrot.html",
+    "categoria": "Locali & Serate",
+    "inEvidenza": false
+  }
+}
