@@ -301,7 +301,7 @@ jobs:
           for (const [choice,admin,host,path,expected] of [["",false,"chesifacerignola.it","/",1],["no",false,"chesifacerignola.it","/",0],["yes",true,"chesifacerignola.it","/",0],["yes",false,"chesifacerignola.it","/eventi/weekend.html",1],["",false,"francescocompierchio.github.io","/che-si-fa-cerignola/",1],["no",false,"francescocompierchio.github.io","/che-si-fa-cerignola/",0],["yes",true,"francescocompierchio.github.io","/che-si-fa-cerignola/",0],["",false,"example.org","/che-si-fa-cerignola/",0],["",false,"francescocompierchio.github.io","/other/",0],["yes",false,"francescocompierchio.github.io","/che-si-fa-cerignola/eventi/weekend.html",1]]) {
             const inserted=[], els={}, fake=()=>({addEventListener(){},querySelector(){return null;},setAttribute(k,v){this[k]=v;}});
             const document={getElementById:id=>els[id]??=fake(),createElement:fake,body:{appendChild:s=>inserted.push(s)},head:{appendChild:s=>inserted.push(s)},addEventListener:(n,cb)=>cb()};
-            const window={};
+            const window={addEventListener(){}};
             vm.runInNewContext(metrics,{window,document,URLSearchParams,performance:{now:()=>0},setInterval:()=>0,location:{search:"",hostname:host,pathname:path},localStorage:{getItem:k=>k==="csf_statistiche_consent_v1"?choice:k==="csf_escludi_visite"&&admin?"1":null}});
             const beacons=inserted.filter(s=>s.src==="https://static.cloudflareinsights.com/beacon.min.js");
             assert.equal(beacons.length,expected);
