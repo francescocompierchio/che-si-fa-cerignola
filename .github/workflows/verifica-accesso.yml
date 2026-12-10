@@ -9,7 +9,7 @@ permissions:
 jobs:
   verifica:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,17 +24,30 @@ jobs:
           tools="$(grep -oE 'event-tools\.js\?v=[0-9]+' index.html | head -n1)"
           social="$(sed -nE 's@.*<meta property="og:image" content="https://chesifacerignola\.it/([a-zA-Z0-9._~-]+)".*@\1@p' index.html | head -n1)"
           test -n "$asset" && test -n "$community" && test -n "$tools" && test -n "$social" && test -f "$social"
-          for n in $(seq 1 16); do
-            if curl -fsSL --max-time 12 "${base}?verifica=${GITHUB_SHA}" -o /tmp/csf-home.html && grep -Fq "$asset" /tmp/csf-home.html && grep -Fq "$community" /tmp/csf-home.html && grep -Fq "$tools" /tmp/csf-home.html && grep -Fq "$social" /tmp/csf-home.html && grep -Fq 'Che Si Fa Cerignola' /tmp/csf-home.html; then
+          shared='?utm_source=link_copiato&utm_medium=social&utm_campaign=condivisione_eventi'
+          # Verifica i byte effettivi: le versioni degli script non bastano a
+          # distinguere due homepage che differiscono solo nel markup.
+          for n in $(seq 1 18); do
+            if curl -fsSL --max-time 8 -H 'Cache-Control: no-cache' "${base}?verifica=${GITHUB_SHA}" -o /tmp/csf-home.html &&
+               cmp -s index.html /tmp/csf-home.html &&
+               curl -fsSL --max-time 8 -H 'Cache-Control: no-cache' "${base}${shared}" -o /tmp/csf-shared.html &&
+               cmp -s index.html /tmp/csf-shared.html &&
+               curl -fsSL --max-time 8 -H 'Cache-Control: no-cache' "${base}sw.js?verifica=${GITHUB_SHA}" -o /tmp/csf-sw.js &&
+               cmp -s sw.js /tmp/csf-sw.js; then
+              echo "Homepage e link condiviso identici al checkout; service worker identico."
+              sha256sum index.html /tmp/csf-home.html /tmp/csf-shared.html sw.js /tmp/csf-sw.js
               break
             fi
-            if [ "$n" -eq 16 ]; then echo "::error::Homepage aggiornata non raggiungibile"; exit 1; fi
-            sleep 10
+            if [ "$n" -eq 18 ]; then
+              echo "::error::Versione pubblica diversa dal commit verificato (o rilascio superato da un commit successivo)"
+              exit 1
+            fi
+            sleep 8
           done
           for path in index.html manifest.json sw.js "$asset" "$community" "$tools" eventi.json; do
             curl -fsSL --max-time 20 -o /dev/null -w "%{http_code} %{size_download} %{url_effective}\n" "${base}${path}"
           done
           curl -fsSL --max-time 20 "${base}${social}" -o /tmp/csf-share.jpg
           cmp -- "$social" /tmp/csf-share.jpg
-          echo "Homepage, risorse e immagine social pubblica identica al JPEG verificato" >> "$GITHUB_STEP_SUMMARY"
+          echo "Homepage normale e condivisa e service worker verificati byte per byte; risorse e immagine social raggiungibili" >> "$GITHUB_STEP_SUMMARY"
           echo "Immagine social pubblica verificata: $social"
