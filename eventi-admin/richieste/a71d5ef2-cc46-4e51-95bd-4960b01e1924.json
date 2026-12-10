@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "a71d5ef2-cc46-4e51-95bd-4960b01e1924",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Capodanno al Labosan Sushi Bar",
+    "citta": "Trani",
+    "categoria": "Locali & Serate",
+    "luogo": "Labosan Sushi Bar",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "dataTesto": "Ore 21:00",
+    "indirizzoMappa": "Via San Giorgio 48, Trani",
+    "descrizione": "Cena di San Silvestro, musica e brindisi. Possibilità di abbinare un soggiorno presso La Galante Wellness Rooms.",
+    "costo": "",
+    "fonteUrl": "https://2night.it/5e0f64-/capodanno-2026-labo-san-trani.html",
+    "inEvidenza": false
+  }
+}
