@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "dec1026b-2026-4dec-8a10-000000000002",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Gran cenone di San Silvestro con DJ Armando Distefano",
+    "citta": "Canosa di Puglia",
+    "luogo": "Twins’ Risto Show",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "dataTesto": "In serata",
+    "indirizzoMappa": "Via Lavello 42, Canosa di Puglia",
+    "descrizione": "Cena di gala e DJ set. Prenotazione richiesta: 0883 662100 – 349 5779723.",
+    "costo": "120 €",
+    "fonteUrl": "https://2night.it/8ddcba-/capodanno-2026-twins-canosa.html",
+    "categoria": "Locali & Serate",
+    "inEvidenza": false
+  }
+}
