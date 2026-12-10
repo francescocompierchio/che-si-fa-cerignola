@@ -167,7 +167,7 @@ test("ospiti: coda con UID, feed isolato, nessuna email, ban e ruoli",{skip:proc
   }finally{await env.cleanup();}
 });
 
-for(const adminEntry of [false,true])test(adminEntry?"UI admin: collegamento diretto, Google visibile e nessuna elevazione di ruolo":"UI ospite: accesso automatico senza Google, invio minimo e sessione conservata",async()=>{
+for(const [adminEntry,liveMode] of [[false,false],[true,false],[false,true]])test(liveMode?"UI chat live: pubblicazione diretta atomica senza attesa":adminEntry?"UI admin: collegamento diretto, Google visibile e nessuna elevazione di ruolo":"UI ospite: accesso automatico senza Google, invio minimo e sessione conservata",async()=>{
   const nodes=[],writes=[];
   class El{
     constructor(tag){this.tag=tag;this.hidden=false;this.children=[];nodes.push(this);}
@@ -178,9 +178,9 @@ for(const adminEntry of [false,true])test(adminEntry?"UI admin: collegamento dir
   }
   let callback,signins=0,navigations=0;
   const auth={currentUser:adminEntry?{uid:"guest1",isAnonymous:true}:null,setPersistence:async()=>{},onAuthStateChanged:f=>{callback=f;f(auth.currentUser);return()=>{}},signInAnonymously:async()=>{signins++;auth.currentUser={uid:"guest1",isAnonymous:true};callback(auth.currentUser);return {user:auth.currentUser}}};
-  const db={goOffline(){},goOnline(){},ref:path=>({once:async()=>({val:()=>["settings/open","settings/guestOpen"].includes(path)}),orderByKey(){return this},limitToLast(){return this},on(_type,fn){fn({exists:()=>false,val:()=>null})},off(){},set:async value=>writes.push({path,value})})};
+  const db={goOffline(){},goOnline(){},ref:path=>({once:async()=>({val:()=>["settings/open","settings/guestOpen"].includes(path)||(liveMode&&path==="settings/liveOpen")?true:null}),push:()=>({key:"x".repeat(20)}),update:async value=>writes.push({path,value}),orderByKey(){return this},limitToLast(){return this},on(_type,fn){fn({exists:()=>false,val:()=>null})},off(){},set:async value=>writes.push({path,value})})};
   const firebase={initializeApp:()=>({auth:()=>auth,database:()=>db}),auth:{Auth:{Persistence:{LOCAL:"local"}}},database:{ServerValue:{TIMESTAMP:123}}};
-  const window={firebase,CsfCommunityOIDC:{start:()=>{if(!adminEntry)throw Error("accesso Google non richiesto");return "https://accounts.google.com/test";}}},document={createElement:t=>new El(t),body:new El("body"),head:new El("head"),addEventListener(){}};
+  const window={firebase,crypto:{getRandomValues:a=>a.fill(1)},CsfCommunityOIDC:{start:()=>{if(!adminEntry)throw Error("accesso Google non richiesto");return "https://accounts.google.com/test";}}},document={createElement:t=>new El(t),body:new El("body"),head:new El("head"),addEventListener(){}};
   const location={search:adminEntry?"?community=admin":"",href:"https://chesifacerignola.it/?community=admin",assign:()=>navigations++};
   vm.runInNewContext(read("community-config.js"),{window});
   window.CSF_COMMUNITY_CONFIG.guestMode=true;
@@ -195,8 +195,9 @@ for(const adminEntry of [false,true])test(adminEntry?"UI admin: collegamento dir
   }
   await toggle.onclick();assert.equal(signins,1);assert.equal(form.hidden,false);assert.equal(login.hidden,true);login.onclick();assert.equal(navigations,0);
   input.value="Ci vediamo stasera?";await form.onsubmit({preventDefault(){}});
-  assert.equal(writes.length,1);assert.equal(writes[0].path,"submissions/guest1");
-  assert.deepEqual(JSON.parse(JSON.stringify(writes[0].value)),{guest:true,text:"Ci vediamo stasera?",createdAt:123,state:"pending"});
+  assert.equal(writes.length,1);
+  if(liveMode){const id="x".repeat(20),alias="01".repeat(8),v=JSON.parse(JSON.stringify(writes[0].value));assert.equal(writes[0].path,undefined);assert.deepEqual(v["guestPublished/"+id],{nick:"Ospite "+alias,text:"Ci vediamo stasera?",createdAt:123});assert.equal(v["authors/"+id],"guest1");assert.equal(v["liveReview/"+id],true);assert.equal(v["liveAliasOwners/"+alias],"guest1");assert.deepEqual(v["liveRate/guest1"],{messageId:id,createdAt:123});assert.ok(!Object.keys(v).some(k=>k.startsWith("submissions/")));}
+  else{assert.equal(writes[0].path,"submissions/guest1");assert.deepEqual(JSON.parse(JSON.stringify(writes[0].value)),{guest:true,text:"Ci vediamo stasera?",createdAt:123,state:"pending"});}
   await toggle.onclick();await toggle.onclick();assert.equal(signins,1);assert.equal(navigations,0);assert.equal(login.hidden,true);
 });
 
