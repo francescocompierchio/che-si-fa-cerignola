@@ -868,7 +868,7 @@
     #modal-segnala .seg-dichiarazione { display:flex; align-items:flex-start; gap:9px; font-size:.8rem; margin:8px 0 12px; }
     #modal-segnala .seg-dichiarazione input { flex:0 0 20px; width:20px; height:20px; margin:0; }
     #modal-segnala details[open] summary { margin-bottom:10px; }
-    #modal-segnala [hidden] { display:none!important; }
+    #modal-segnala[hidden], #modal-segnala [hidden] { display:none!important; }
     #seg-rapida .quick-photo{display:flex;align-items:center;justify-content:center;min-height:62px;border:1px dashed var(--accent);border-radius:14px;background:var(--card);color:var(--accent);font-weight:750;cursor:pointer;text-align:center;padding:12px}
     #seg-rapida .quick-photo:focus-within{outline:2px solid var(--accent);outline-offset:2px}
     #seg-rapida .quick-photo input{position:absolute;width:1px;height:1px;opacity:0}
@@ -1842,7 +1842,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 
   <nav class="mobile-dock" aria-label="Navigazione rapida"><button type="button" class="dock-btn active" id="dock-home"><span>⌂</span><span>Esplora</span></button><button type="button" class="dock-btn" id="dock-weekend"><span aria-hidden="true">▦</span><span>Weekend</span></button><button type="button" class="dock-btn" id="dock-saved"><span>☆</span><span>Salvati</span></button><button type="button" class="dock-btn" id="dock-suggest"><span>＋</span><span>Pubblica</span></button></nav><div class="toast-message" id="app-toast" role="status" aria-live="polite"></div>
   <!-- MODALE SEGNALAZIONE EVENTI, SERATE, ATTIVITÀ E LUOGHI -->
-  <div class="modal-backdrop" id="modal-segnala" role="dialog" aria-modal="true" aria-labelledby="modal-segnala-title">
+  <div class="modal-backdrop" id="modal-segnala" hidden role="dialog" aria-modal="true" aria-labelledby="modal-segnala-title">
     <div class="modal-box">
       <div class="modal-head">
         <h2 id="modal-segnala-title">Pubblica il tuo evento</h2>
@@ -4099,6 +4099,10 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 
     // MODALE SEGNALAZIONE EVENTI, SERATE, ATTIVITÀ E LUOGHI
     const modalSegnala = document.getElementById("modal-segnala");
+    function mostraModuloPubblicazione(aperto) {
+      modalSegnala.hidden = !aperto;
+      modalSegnala.classList.toggle("open", aperto);
+    }
     const segTipoSelect = document.getElementById("seg-tipo");
     const segCategoriaSelect = document.getElementById("seg-categoria");
     const segDataInput = document.getElementById("seg-data");
@@ -4487,7 +4491,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 
     async function importaBozzaSocial(){
       if(urlParams.get("segnalaSocial")!=="1")return;
-      modalSegnala.classList.add("open");
+      mostraModuloPubblicazione(true);
       aggiornaCampiTipoSegnalazione();
       apriRapida();
       const token=urlParams.get("bozza")||"", timestamp=Number(urlParams.get("t"));
@@ -4516,7 +4520,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     document.getElementById("seg-community").addEventListener("click",()=>{
       const toggle=document.getElementById("csfc-toggle");
       if(!toggle){mostraToast("Community non disponibile: riprova.");return;}
-      modalSegnala.classList.remove("open");
+      mostraModuloPubblicazione(false);
       if(toggle.getAttribute("aria-expanded")!=="true")toggle.click();
     });
 
@@ -4525,18 +4529,18 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       aggiornaCampiTipoSegnalazione();
       segScelta.hidden=false;segForm.hidden=true;quickForm.hidden=true;
       document.getElementById("seg-autorizzato").checked=false;
-      modalSegnala.classList.add("open");
+      mostraModuloPubblicazione(true);
       if(soloGestori){apriModuloSegnalazione(false);return;}
       modalSegnala.querySelector(".modal-box").scrollTop=0;
       document.getElementById("seg-gestore").focus({preventScroll:true});
     });
 
     document.getElementById("btn-chiudi-modale").addEventListener("click", () => {
-      modalSegnala.classList.remove("open");
+      mostraModuloPubblicazione(false);
     });
 
     modalSegnala.addEventListener("click", e => {
-      if (e.target === modalSegnala) modalSegnala.classList.remove("open");
+      if (e.target === modalSegnala) mostraModuloPubblicazione(false);
     });
 
 
@@ -4617,7 +4621,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         e.target.reset();posterCondiviso=null;posterProfessionale="";posterAutoValues={};posterRead.hidden=true;document.getElementById("seg-poster-preview").hidden=true;document.getElementById("seg-poster-preview").removeAttribute("src");segStatus.hidden=true;posterText.value="";posterText.hidden=true;posterApply.hidden=true;posterStatus.textContent="";
         segShowFields("closed");
         aggiornaCampiTipoSegnalazione();
-        modalSegnala.classList.remove("open");
+        mostraModuloPubblicazione(false);
         alert("Inviata con successo! Richiesta ricevuta. Pubblicazione e promozione sono soggette a verifica.");
       } catch (err) {
         reportMessage(segEsito,CsfQuick.sendError(err,navigator.onLine!==false),true);
