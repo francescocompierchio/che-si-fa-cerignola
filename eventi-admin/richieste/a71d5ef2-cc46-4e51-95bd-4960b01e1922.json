@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "a71d5ef2-cc46-4e51-95bd-4960b01e1922",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Sagra della Sfegghjète e Mercatini di Natale",
+    "citta": "Canosa di Puglia",
+    "categoria": "Sagre & Food",
+    "luogo": "Piazza Vittorio Veneto e Villa Comunale Aldo Moro",
+    "dataInizio": "2026-12-11",
+    "dataFine": "2026-12-13",
+    "dataTesto": "Ore 18:00 ogni giorno",
+    "indirizzoMappa": "Piazza Vittorio Veneto, Canosa di Puglia",
+    "descrizione": "Sagra della sfogliatella canosina, mercatini e spettacoli: venerdì Voicexstrings, sabato Ceralacca Band, domenica Street Swing Band.",
+    "costo": "",
+    "fonteUrl": "https://comune.canosa.bt.it/it/news/tornano-a-canosa-la-sagra-della-sfegghjete-e-i-mercatini-di-natale-l11-12-e-13-dicembre?type=2",
+    "inEvidenza": false
+  }
+}
