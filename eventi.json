@@ -29,6 +29,22 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/336684.html"
   },
   {
+    "organizzatore": "Pro Loco di Orta Nova",
+    "locandinaUrl": "https://puglia.piazzainfesta.it/locandina/25591",
+    "tipoContenuto": "evento",
+    "citta": "Orta Nova",
+    "categoria": "Attività diurne",
+    "titolo": "Natale Ortese",
+    "dataTesto": "Dal 04 Dic al 06 Gen 2027 · Ore 18:00",
+    "dataInizio": "2026-12-04",
+    "dataFine": "2027-01-06",
+    "luogo": "Piazza Pietro Nenni e centro urbano di Orta Nova",
+    "indirizzoMappa": "Piazza Pietro Nenni e centro urbano di Orta Nova, Orta Nova, Puglia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Dal 4 dicembre al 6 gennaio Orta Nova ospita il Natale Ortese, il calendario di appuntamenti promosso dal Comune di Orta Nova e organizzato dalla Pro Loco di Orta Nova insieme alle associazioni del territorio. L'apertura",
+    "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/natale-ortese-169996"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/337424_20261122_105729.jpg",
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
@@ -238,6 +254,37 @@
     "fonteUrl": "https://comune.cerignola.fg.it/vivere-il-comune/eventi/natale-in-biblioteca-il-filo-condiviso/"
   },
   {
+    "organizzatore": "Pro Loco Orta Nova APS",
+    "tipoContenuto": "evento",
+    "citta": "Orta Nova",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Concorso \"Il Presepe\"",
+    "dataTesto": "Ven 11 Dic 2026 · Ore 18:30",
+    "dataInizio": "2026-12-11",
+    "dataFine": "2026-12-11",
+    "luogo": "Palazzo Gesuitico",
+    "indirizzoMappa": "Palazzo Gesuitico, Orta Nova, Puglia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Il Palazzo Gesuitico di Orta Nova ospita le opere del Concorso \"Il Presepe\": presepi originali e fatti a mano, realizzati da chi partecipa e messi in mostra per tutto il periodo delle feste. L'esposizione apre il 7 dicem",
+    "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/concorso-il-presepe-170003"
+  },
+  {
+    "organizzatore": "Pro Loco Orta Nova",
+    "locandinaUrl": "https://puglia.piazzainfesta.it/locandina/25602",
+    "tipoContenuto": "evento",
+    "citta": "Orta Nova",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Mercatini di Natale",
+    "dataTesto": "Dal 11 Dic al 13 Dic 2026",
+    "dataInizio": "2026-12-11",
+    "dataFine": "2026-12-13",
+    "luogo": "Piazza P. Nenni",
+    "indirizzoMappa": "Piazza P. Nenni, Orta Nova, Puglia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Dall'11 al 13 dicembre 2026 Orta Nova ospita i Mercatini di Natale in Piazza P. Nenni, nel tratto compreso tra via Papa Giovanni XXIII e via Purgatorio. L'iniziativa è promossa dalla Pro Loco di Orta Nova, che ha richies",
+    "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/mercatini-di-natale-170007"
+  },
+  {
     "tipoContenuto": "evento",
     "citta": "Canosa di Puglia",
     "categoria": "Sagre & Food",
@@ -358,6 +405,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335515.html"
   },
   {
+    "organizzatore": "Antonella Tomasone - Beauty Factory",
     "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/b241d9bb62daf0624b0f1fa0105be4302f9652d2-1672x941.png?w=1200&h=630&fit=crop&q=80",
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
@@ -420,6 +468,7 @@
     "artisti": [
       "Rosario DiDonna"
     ],
+    "organizzatore": "ms management solution",
     "prenotazioniUrl": "https://www.eventbrite.com/e/mbid-mbid-2-winter-edition-tickets-2005797313760",
     "locandinaUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199073037%2F3022813896009%2F1%2Foriginal.20261202-171543?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.51&fp-y=0.728&s=9185495480e98126e2ef661243df50a7",
     "tipoContenuto": "evento",
@@ -437,10 +486,41 @@
     "raccoltaAutomatica": true
   },
   {
+    "organizzatore": "Pro Loco Orta Nova APS",
+    "tipoContenuto": "evento",
+    "citta": "Orta Nova",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Concorso \"Il Presepe\"",
+    "dataTesto": "Sab 12 Dic 2026 · Ore 18:30",
+    "dataInizio": "2026-12-12",
+    "dataFine": "2026-12-12",
+    "luogo": "Palazzo Gesuitico",
+    "indirizzoMappa": "Palazzo Gesuitico, Orta Nova, Puglia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Il Palazzo Gesuitico di Orta Nova ospita le opere del Concorso \"Il Presepe\": presepi originali e fatti a mano, realizzati da chi partecipa e messi in mostra per tutto il periodo delle feste. L'esposizione apre il 7 dicem",
+    "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/concorso-il-presepe-170003"
+  },
+  {
+    "organizzatore": "Pro Loco Orta Nova",
+    "locandinaUrl": "https://puglia.piazzainfesta.it/locandina/33554",
+    "tipoContenuto": "evento",
+    "citta": "Orta Nova",
+    "categoria": "Locali & Serate",
+    "titolo": "La notte più lunga che ci sia",
+    "dataTesto": "Sab 12 Dic 2026",
+    "dataInizio": "2026-12-12",
+    "dataFine": "2026-12-12",
+    "luogo": "Piazza Nenni",
+    "indirizzoMappa": "Piazza Nenni, Orta Nova, Puglia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Il 12 dicembre 2026 Orta Nova ospita \"La notte più lunga che ci sia\", la festa di Natale che si svolge in Piazza Nenni e lungo il corso cittadino. Durante la serata sono allestiti gli stand natalizi e restano aperti i ne",
+    "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/la-notte-piu-lunga-che-ci-sia-194769"
+  },
+  {
     "locandinaUrl": "https://cdn-az.allevents.in/events8/banners/1184cce0fe75bfc5bedb2ee9355f06117154c08bf962ea4d9474dfbd14f7a66a-rimg-w1200-h1697-dce8e8d8-gmir?v=1795885795",
     "tipoContenuto": "evento",
     "citta": "Canosa di Puglia",
-    "categoria": "Locali & Serate",
+    "categoria": "Famiglie & Bambini",
     "titolo": "Villaggio di Babbo Natale",
     "dataTesto": "Sab 12 Dic 2026 · Ore 18:00",
     "dataInizio": "2026-12-12",
@@ -611,6 +691,21 @@
     "fonteUrl": "https://www.cerignolaviva.it/notizie/natale-al-borgo-antico-il-presepe-vivente-nei-vicoli-di-cerignola/"
   },
   {
+    "organizzatore": "Pro Loco Orta Nova APS",
+    "tipoContenuto": "evento",
+    "citta": "Orta Nova",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Concorso \"Il Presepe\"",
+    "dataTesto": "Dom 13 Dic 2026 · Ore 18:30",
+    "dataInizio": "2026-12-13",
+    "dataFine": "2026-12-13",
+    "luogo": "Palazzo Gesuitico",
+    "indirizzoMappa": "Palazzo Gesuitico, Orta Nova, Puglia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Il Palazzo Gesuitico di Orta Nova ospita le opere del Concorso \"Il Presepe\": presepi originali e fatti a mano, realizzati da chi partecipa e messi in mostra per tutto il periodo delle feste. L'esposizione apre il 7 dicem",
+    "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/concorso-il-presepe-170003"
+  },
+  {
     "locandinaUrl": "https://images.xceed.me/events/banners/domenica-13-dicembre-indie-italy-at-atrio22-barletta-xceed-square-08b0.jpg?w=1920&h=1080&ar=16:9&fm=auto",
     "tipoContenuto": "evento",
     "citta": "Barletta",
@@ -715,6 +810,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331487.html"
   },
   {
+    "organizzatore": "Tartaruga Bar & Games",
     "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/74d6a1601e3df109e628e7268c804ee429ca5cf2-1672x941.png?w=1200&h=630&fit=crop&q=80",
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
@@ -834,6 +930,21 @@
     "fonteUrl": "https://xceed.me/it/barletta/event/habibi-with-benja-venerdi-18-dicembre-2026/249791"
   },
   {
+    "organizzatore": "Pro Loco Orta Nova APS",
+    "tipoContenuto": "evento",
+    "citta": "Orta Nova",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Concorso \"Il Presepe\"",
+    "dataTesto": "Sab 19 Dic 2026 · Ore 18:30",
+    "dataInizio": "2026-12-19",
+    "dataFine": "2026-12-19",
+    "luogo": "Palazzo Gesuitico",
+    "indirizzoMappa": "Palazzo Gesuitico, Orta Nova, Puglia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Il Palazzo Gesuitico di Orta Nova ospita le opere del Concorso \"Il Presepe\": presepi originali e fatti a mano, realizzati da chi partecipa e messi in mostra per tutto il periodo delle feste. L'esposizione apre il 7 dicem",
+    "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/concorso-il-presepe-170003"
+  },
+  {
     "tipoContenuto": "evento",
     "citta": "Zapponeta",
     "categoria": "Famiglie & Bambini",
@@ -862,6 +973,7 @@
     "fonteUrl": "https://www.csvfoggia.it/capitanata-escursioni-con-daunia-tur-aps/"
   },
   {
+    "organizzatore": "Caribe Dance Academy e ASD Universo Manfredonia",
     "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/c46077385db521eca45b9ce479edbba682bdc885-1600x900.png?w=1200&h=630&fit=crop&q=80",
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
@@ -892,6 +1004,7 @@
     "fonteUrl": "https://xceed.me/it/barletta/event/classic-saturday-sabato-19-dicembre-2026/255598"
   },
   {
+    "organizzatore": "Marechià",
     "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/8b2046e7a2723a8127b3ec9bf5741654ac36330d-1672x941.png?w=1200&h=630&fit=crop&q=80",
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
@@ -922,6 +1035,7 @@
     "fonteUrl": "https://nightoutz.it/eventi/meravigliosamente-vintage/"
   },
   {
+    "organizzatore": "Experience_Official",
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Musica & Concerti",
@@ -964,6 +1078,21 @@
     "fonteUrl": "https://buzzeventmap.com/event/17359e65-3333-4650-9026-016e6b9f1203"
   },
   {
+    "organizzatore": "Pro Loco Orta Nova APS",
+    "tipoContenuto": "evento",
+    "citta": "Orta Nova",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Concorso \"Il Presepe\"",
+    "dataTesto": "Dom 20 Dic 2026 · Ore 18:30",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "luogo": "Palazzo Gesuitico",
+    "indirizzoMappa": "Palazzo Gesuitico, Orta Nova, Puglia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Il Palazzo Gesuitico di Orta Nova ospita le opere del Concorso \"Il Presepe\": presepi originali e fatti a mano, realizzati da chi partecipa e messi in mostra per tutto il periodo delle feste. L'esposizione apre il 7 dicem",
+    "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/concorso-il-presepe-170003"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338994_20261202_070105.jpg",
     "tipoContenuto": "evento",
     "citta": "Castelluccio dei Sauri",
@@ -979,6 +1108,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338994.html"
   },
   {
+    "organizzatore": "Sabor Diferente Academy ASD",
     "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/3154819f10871852812aa8c259f14dfa84ed464f-1600x900.png?w=1200&h=630&fit=crop&q=80",
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
@@ -1128,6 +1258,36 @@
     "fonteUrl": "https://www.cerignolaviva.it/notizie/torre-alemanna-accende-il-natale-di-borgo-liberta-un-mese-di-magie-e-sorprese/"
   },
   {
+    "organizzatore": "Pro Loco Orta Nova APS",
+    "tipoContenuto": "evento",
+    "citta": "Orta Nova",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Concorso \"Il Presepe\"",
+    "dataTesto": "Lun 28 Dic 2026 · Ore 18:30",
+    "dataInizio": "2026-12-28",
+    "dataFine": "2026-12-28",
+    "luogo": "Palazzo Gesuitico",
+    "indirizzoMappa": "Palazzo Gesuitico, Orta Nova, Puglia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Il Palazzo Gesuitico di Orta Nova ospita le opere del Concorso \"Il Presepe\": presepi originali e fatti a mano, realizzati da chi partecipa e messi in mostra per tutto il periodo delle feste. L'esposizione apre il 7 dicem",
+    "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/concorso-il-presepe-170003"
+  },
+  {
+    "organizzatore": "Pro Loco Orta Nova APS",
+    "tipoContenuto": "evento",
+    "citta": "Orta Nova",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Concorso \"Il Presepe\"",
+    "dataTesto": "Mar 29 Dic 2026 · Ore 18:30",
+    "dataInizio": "2026-12-29",
+    "dataFine": "2026-12-29",
+    "luogo": "Palazzo Gesuitico",
+    "indirizzoMappa": "Palazzo Gesuitico, Orta Nova, Puglia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Il Palazzo Gesuitico di Orta Nova ospita le opere del Concorso \"Il Presepe\": presepi originali e fatti a mano, realizzati da chi partecipa e messi in mostra per tutto il periodo delle feste. L'esposizione apre il 7 dicem",
+    "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/concorso-il-presepe-170003"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/331494_20260925_172652.jpg",
     "tipoContenuto": "evento",
     "citta": "Barletta",
@@ -1202,6 +1362,7 @@
     "fonteUrl": "https://europuglia.regione.puglia.it/web/press-regione/-/-segui-le-stelle.-festeggia-in-puglia-presentata-la-campagna-regionale-e-il-programma-delle-feste-negli-otto-capoluoghi-della-regione"
   },
   {
+    "organizzatore": "Villa Artemide",
     "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/7f71b1615aeaa3b651196bf275d17c36b4c7544b-1600x900.png?w=1200&h=630&fit=crop&q=80",
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
@@ -1217,6 +1378,7 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/cenone-di-capodanno-2027-villa-artemide-manfredonia-31-dicembre-2026/"
   },
   {
+    "organizzatore": "Maiorano Boutique Hotel",
     "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/f211465302b9ae46d0a5d2afd7268459c4e8393a-1600x900.png?w=1200&h=630&fit=crop&q=80",
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
@@ -1232,6 +1394,7 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/cenone-di-san-silvestro-2027-maiorano-boutique-hotel-manfredonia-31-dicembre-2026/"
   },
   {
+    "organizzatore": "Grill Event",
     "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/06320d345d5ad8e63e26af2d55b30da3cf41f0b6-1600x900.png?w=1200&h=630&fit=crop&q=80",
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
@@ -1395,6 +1558,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332990.html"
   },
   {
+    "organizzatore": "Comune di Manfredonia",
     "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/86ecd66c7ede5091ec44d7b64859c7e98e94f105-1672x941.png?w=1200&h=630&fit=crop&q=80",
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
@@ -1423,6 +1587,21 @@
     "costo": "Ingresso gratuito",
     "descrizione": "Laboratorio creativo dell’Epifania per bambini e famiglie.",
     "fonteUrl": "https://www.cerignolaviva.it/notizie/torre-alemanna-accende-il-natale-di-borgo-liberta-un-mese-di-magie-e-sorprese/"
+  },
+  {
+    "organizzatore": "Pro Loco Orta Nova APS",
+    "tipoContenuto": "evento",
+    "citta": "Orta Nova",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Concorso \"Il Presepe\"",
+    "dataTesto": "Mer 06 Gen 2027 · Ore 18:30",
+    "dataInizio": "2027-01-06",
+    "dataFine": "2027-01-06",
+    "luogo": "Palazzo Gesuitico",
+    "indirizzoMappa": "Palazzo Gesuitico, Orta Nova, Puglia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Il Palazzo Gesuitico di Orta Nova ospita le opere del Concorso \"Il Presepe\": presepi originali e fatti a mano, realizzati da chi partecipa e messi in mostra per tutto il periodo delle feste. L'esposizione apre il 7 dicem",
+    "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/concorso-il-presepe-170003"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/01/331471_20260925_172849.jpg",

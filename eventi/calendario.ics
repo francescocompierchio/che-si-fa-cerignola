@@ -692,6 +692,24 @@ URL:https://chesifacerignola.it/eventi/foggia-2026-11-25-foggia-mario-schif
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:orta-nova-2026-12-04-natale-ortese@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20270107
+SUMMARY:Natale Ortese – Orta Nova
+LOCATION:Piazza Pietro Nenni e centro urbano di Orta Nova\, Orta Nova\, Pug
+ lia
+DESCRIPTION:Dal 04 Dic al 06 Gen 2027 · Ore 18:00\nDal 4 dicembre al 6 gen
+ naio Orta Nova ospita il Natale Ortese\, il calendario di appuntamenti pro
+ mosso dal Comune di Orta Nova e organizzato dalla Pro Loco di Orta Nova in
+ sieme alle associazioni del territorio. L'apertura\nAccesso: Non specifica
+ to nella fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps:/
+ /chesifacerignola.it/eventi/orta-nova-2026-12-04-natale-ortese.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-04-natale-ortese.h
+ tml
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:bisceglie-2026-12-04-bisceglie-andra-da-casene-mbrougghie-e-guaie-nan-t
  e-nneisse-proprie-maie@chesifacerignola
 DTSTAMP:20261210T000000Z
@@ -890,6 +908,40 @@ DESCRIPTION:Ven 11 Dic 2026\nSerata in club pubblicata sul calendario Xceed
  ave-one-live.html
 URL:https://chesifacerignola.it/eventi/barletta-2026-12-11-habibi-with-octa
  ve-one-live.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:orta-nova-2026-12-11-concorso-il-presepe@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Concorso "Il Presepe" – Orta Nova
+LOCATION:Palazzo Gesuitico\, Orta Nova\, Puglia
+DESCRIPTION:Ven 11 Dic 2026 · Ore 18:30\nIl Palazzo Gesuitico di Orta Nova
+  ospita le opere del Concorso "Il Presepe": presepi originali e fatti a ma
+ no\, realizzati da chi partecipa e messi in mostra per tutto il periodo de
+ lle feste. L'esposizione apre il 7 dicem\nAccesso: Non specificato nella f
+ onte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesiface
+ rignola.it/eventi/orta-nova-2026-12-11-concorso-il-presepe.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-11-concorso-il-pre
+ sepe.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:orta-nova-2026-12-11-mercatini-di-natale@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261214
+SUMMARY:Mercatini di Natale – Orta Nova
+LOCATION:Piazza P. Nenni\, Orta Nova\, Puglia
+DESCRIPTION:Dal 11 Dic al 13 Dic 2026\nDall'11 al 13 dicembre 2026 Orta Nov
+ a ospita i Mercatini di Natale in Piazza P. Nenni\, nel tratto compreso tr
+ a via Papa Giovanni XXIII e via Purgatorio. L'iniziativa è promossa dalla
+  Pro Loco di Orta Nova\, che ha richies\nAccesso: Non specificato nella fo
+ nte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacer
+ ignola.it/eventi/orta-nova-2026-12-11-mercatini-di-natale.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-11-mercatini-di-na
+ tale.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1102,6 +1154,39 @@ URL:https://chesifacerignola.it/eventi/trani-2026-12-11-trani-hat-in-the-ga
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:orta-nova-2026-12-12-la-notte-piu-lunga-che-ci-sia@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:La notte più lunga che ci sia – Orta Nova
+LOCATION:Piazza Pietro Nenni\, Orta Nova
+DESCRIPTION:Sab 12 Dic 2026 · Orario del concerto da verificare\nSerata di
+  Natale in Piazza Pietro Nenni e nel centro di Orta Nova\, con stand e il 
+ concerto Christmas di Antonino.\nAccesso: Non specificato nella fonte\nVer
+ ifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.i
+ t/eventi/orta-nova-2026-12-12-la-notte-piu-lunga-che-ci-sia.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-12-la-notte-piu-lu
+ nga-che-ci-sia.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:orta-nova-2026-12-12-concorso-il-presepe@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Concorso "Il Presepe" – Orta Nova
+LOCATION:Palazzo Gesuitico\, Orta Nova\, Puglia
+DESCRIPTION:Sab 12 Dic 2026 · Ore 18:30\nIl Palazzo Gesuitico di Orta Nova
+  ospita le opere del Concorso "Il Presepe": presepi originali e fatti a ma
+ no\, realizzati da chi partecipa e messi in mostra per tutto il periodo de
+ lle feste. L'esposizione apre il 7 dicem\nAccesso: Non specificato nella f
+ onte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesiface
+ rignola.it/eventi/orta-nova-2026-12-12-concorso-il-presepe.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-12-concorso-il-pre
+ sepe.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:canosa-di-puglia-2026-12-12-villaggio-di-babbo-natale@chesifacerignola
 DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261212
@@ -1239,6 +1324,23 @@ DESCRIPTION:Sab 12 Dic 2026 · Ore 20:30\nAppuntamento sabato 12 dicembre a
  -concerto-dei-gospel-italian.html
 URL:https://chesifacerignola.it/eventi/trani-2026-12-12-trani-si-accende-co
  n-la-musica-gospel-in-piazza-duomo-il-concerto-dei-gospel-italian.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:orta-nova-2026-12-13-concorso-il-presepe@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Concorso "Il Presepe" – Orta Nova
+LOCATION:Palazzo Gesuitico\, Orta Nova\, Puglia
+DESCRIPTION:Dom 13 Dic 2026 · Ore 18:30\nIl Palazzo Gesuitico di Orta Nova
+  ospita le opere del Concorso "Il Presepe": presepi originali e fatti a ma
+ no\, realizzati da chi partecipa e messi in mostra per tutto il periodo de
+ lle feste. L'esposizione apre il 7 dicem\nAccesso: Non specificato nella f
+ onte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesiface
+ rignola.it/eventi/orta-nova-2026-12-13-concorso-il-presepe.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-13-concorso-il-pre
+ sepe.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1447,6 +1549,23 @@ URL:https://chesifacerignola.it/eventi/foggia-2026-12-18-foggia-victoria-st
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:orta-nova-2026-12-19-concorso-il-presepe@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Concorso "Il Presepe" – Orta Nova
+LOCATION:Palazzo Gesuitico\, Orta Nova\, Puglia
+DESCRIPTION:Sab 19 Dic 2026 · Ore 18:30\nIl Palazzo Gesuitico di Orta Nova
+  ospita le opere del Concorso "Il Presepe": presepi originali e fatti a ma
+ no\, realizzati da chi partecipa e messi in mostra per tutto il periodo de
+ lle feste. L'esposizione apre il 7 dicem\nAccesso: Non specificato nella f
+ onte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesiface
+ rignola.it/eventi/orta-nova-2026-12-19-concorso-il-presepe.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-19-concorso-il-pre
+ sepe.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:zapponeta-2026-12-19-presepe-vivente-di-zapponeta@chesifacerignola
 DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261219
@@ -1595,6 +1714,23 @@ DESCRIPTION:Dom 20 Dic 2026\nConcerto di Natale presso Auditorium Michele D
  o-di-puglia-2026-12-20-concerto-di-natale.html
 URL:https://chesifacerignola.it/eventi/san-ferdinando-di-puglia-2026-12-20-
  concerto-di-natale.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:orta-nova-2026-12-20-concorso-il-presepe@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Concorso "Il Presepe" – Orta Nova
+LOCATION:Palazzo Gesuitico\, Orta Nova\, Puglia
+DESCRIPTION:Dom 20 Dic 2026 · Ore 18:30\nIl Palazzo Gesuitico di Orta Nova
+  ospita le opere del Concorso "Il Presepe": presepi originali e fatti a ma
+ no\, realizzati da chi partecipa e messi in mostra per tutto il periodo de
+ lle feste. L'esposizione apre il 7 dicem\nAccesso: Non specificato nella f
+ onte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesiface
+ rignola.it/eventi/orta-nova-2026-12-20-concorso-il-presepe.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-20-concorso-il-pre
+ sepe.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1759,6 +1895,40 @@ DESCRIPTION:Dom 27 Dic 2026\nIl quartetto di sassofoni\, accompagnato dalla
  gs-note-di-natale-tra-swing-soul-e-colonne-sonore.html
 URL:https://chesifacerignola.it/eventi/barletta-2026-12-27-christmasongs-no
  te-di-natale-tra-swing-soul-e-colonne-sonore.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:orta-nova-2026-12-28-concorso-il-presepe@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Concorso "Il Presepe" – Orta Nova
+LOCATION:Palazzo Gesuitico\, Orta Nova\, Puglia
+DESCRIPTION:Lun 28 Dic 2026 · Ore 18:30\nIl Palazzo Gesuitico di Orta Nova
+  ospita le opere del Concorso "Il Presepe": presepi originali e fatti a ma
+ no\, realizzati da chi partecipa e messi in mostra per tutto il periodo de
+ lle feste. L'esposizione apre il 7 dicem\nAccesso: Non specificato nella f
+ onte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesiface
+ rignola.it/eventi/orta-nova-2026-12-28-concorso-il-presepe.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-28-concorso-il-pre
+ sepe.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:orta-nova-2026-12-29-concorso-il-presepe@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Concorso "Il Presepe" – Orta Nova
+LOCATION:Palazzo Gesuitico\, Orta Nova\, Puglia
+DESCRIPTION:Mar 29 Dic 2026 · Ore 18:30\nIl Palazzo Gesuitico di Orta Nova
+  ospita le opere del Concorso "Il Presepe": presepi originali e fatti a ma
+ no\, realizzati da chi partecipa e messi in mostra per tutto il periodo de
+ lle feste. L'esposizione apre il 7 dicem\nAccesso: Non specificato nella f
+ onte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesiface
+ rignola.it/eventi/orta-nova-2026-12-29-concorso-il-presepe.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-29-concorso-il-pre
+ sepe.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -2092,6 +2262,23 @@ DESCRIPTION:Mar 05 Gen 2027 · Ore 17:30\nMartedì 5 gennaio 2027\, alle or
  ampare-di-natale.html
 URL:https://chesifacerignola.it/eventi/manfredonia-2027-01-05-pigiama-party
  -aspettando-la-befana-le-lampare-di-natale.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:orta-nova-2027-01-06-concorso-il-presepe@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Concorso "Il Presepe" – Orta Nova
+LOCATION:Palazzo Gesuitico\, Orta Nova\, Puglia
+DESCRIPTION:Mer 06 Gen 2027 · Ore 18:30\nIl Palazzo Gesuitico di Orta Nova
+  ospita le opere del Concorso "Il Presepe": presepi originali e fatti a ma
+ no\, realizzati da chi partecipa e messi in mostra per tutto il periodo de
+ lle feste. L'esposizione apre il 7 dicem\nAccesso: Non specificato nella f
+ onte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesiface
+ rignola.it/eventi/orta-nova-2027-01-06-concorso-il-presepe.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2027-01-06-concorso-il-pre
+ sepe.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
