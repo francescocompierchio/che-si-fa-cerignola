@@ -103,30 +103,40 @@ async function verificaAnteprimeLocandine(browser) {
   const items = [fixture(1,remote),fixture(2,broken),...Array.from({length:28},(_,i)=>fixture(i+3)),
     fixture(31,remote.replace("locandina", "lontana"))];
   const requests = [];
+  let releaseRemote;
+  const pendingRemote = new Promise(resolve=>{releaseRemote=resolve;});
   try {
     await page.route("**/*", route=>route.request().url().startsWith(base) ? route.continue() : route.abort());
     await page.route(/\/eventi\.json(?:\?.*)?$/, route=>route.fulfill({json:items}));
-    await page.route("https://poster.example.test/**", route=>{
+    await page.route("https://poster.example.test/**", async route=>{
       const url = route.request().url();
       requests.push({url,referer:route.request().headers().referer});
+      if(url===remote)await pendingRemote;
       return url===broken ? route.fulfill({status:404}) : route.fulfill({path:"locandine/baraonda-immacolata-2026-12-08.jpg",contentType:"image/jpeg"});
     });
     await page.clock.setFixedTime(new Date("2032-01-02T18:00:00+01:00"));
     await page.goto(base);
     const card = n => page.locator("#events-container details").filter({has:page.getByRole("heading",{name:`Evento anteprima ${String(n).padStart(2,"0")}`,exact:true})});
     const poster = card(1).locator("summary img.event-poster");
-    await poster.scrollIntoViewIfNeeded();
+    await card(1).locator("summary").scrollIntoViewIfNeeded();
+    await card(1).locator("summary img[src]").waitFor({state:"attached"});
+    assert.ok(await card(1).locator(".csf-poster-stage").isHidden(),"Nessun riquadro mentre la rete è in attesa");
+    releaseRemote();
+    await poster.waitFor({state:"visible"});
     await card(1).locator("summary img[src]").evaluate(img=>img.decode());
     assert.equal(await card(1).evaluate(d=>d.open),false,"Anteprima visibile su una scheda ordinaria chiusa");
     assert.equal(await card(1).locator("img.event-poster").count(),1);
-    assert.ok(await poster.evaluate(img=>img.naturalWidth>0&&img.loading==="lazy"));
+    assert.ok(await poster.evaluate(img=>img.naturalWidth>0&&img.loading==="eager"));
     assert.equal(await card(31).locator("img").getAttribute("src"),null,"Locandina lontana senza richieste prima dello scroll");
     await card(2).locator("summary").scrollIntoViewIfNeeded();
-    await card(2).locator(".csf-poster-stage").waitFor({state:"hidden"});
+    await card(2).locator("summary img[src]").waitFor({state:"attached"});
+    await card(2).locator("img.event-poster").evaluate(img=>img.decode().catch(()=>{}));
+    assert.ok(await card(2).locator(".csf-poster-stage").isHidden(),"Errore immagine: nessun riquadro");
     assert.equal(await card(3).locator(".csf-poster-stage").count(),0,"Nessun riquadro senza locandina");
     await page.setViewportSize({width:1280,height:900});
     const last=card(31).locator("summary img");
-    await last.scrollIntoViewIfNeeded();
+    await card(31).locator("summary").scrollIntoViewIfNeeded();
+    await last.waitFor({state:"visible"});
     await card(31).locator("summary img[src]").evaluate(img=>img.decode());
     assert.equal(await card(31).evaluate(d=>d.open),false);
     assert.ok(requests.some(entry=>entry.url===remote));
@@ -404,7 +414,8 @@ async function verificaStaseraCerignola(browser, errors) {
     // Verifichiamo il rendering con un asset locale noto; la suite isolata sotto
     // verifica separatamente locandine remote, errori e caricamento lazy.
     const firstPreview=page.locator("#events-container details").filter({hasText:"Serataccia Italiana – Carlito's"}).locator(".csf-poster-stage");
-    await firstPreview.scrollIntoViewIfNeeded();
+    await firstPreview.locator("xpath=ancestor::summary").scrollIntoViewIfNeeded();
+    await firstPreview.waitFor({state:"visible"});
     await firstPreview.locator("img[src]").evaluate(img=>img.decode());
     const featured=firstPreview.locator("xpath=ancestor::details");
     assert.equal(await featured.locator("img.event-poster").count(),1);
