@@ -889,6 +889,27 @@ URL:https://chesifacerignola.it/eventi/barletta-2026-12-31-luma-new-year-s-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:bari-2027-01-01-antonio-losacco-band-music-live-di-capodanno@chesifacer
+ ignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Antonio Losacco Band – Music Live di Capodanno – Bari
+LOCATION:Piazza Giuseppe Garibaldi\, Bari\, Italia
+DESCRIPTION:Ven 1 Gen 2027 · dalle 19:00 alle 20:00\nConcerto dal vivo di 
+ Antonio Losacco Band nel Villaggio di Natale in Piazza Giuseppe Garibaldi\
+ , dalle 19:00 alle 20:00 del primo gennaio. Data\, luogo e orario pubblica
+ ti nel calendario ufficiale Natale a Bari 2026. Evento distinto dal concer
+ tone di San Silvestro. L'immagine è la locandina generale ufficiale della
+  rassegna\, non una locandina dedicata al gruppo.\nAccesso: Accesso second
+ o il programma del Villaggio · Prezzo non indicato\nVerifica variazioni\,
+  orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/bari-2027
+ -01-01-antonio-losacco-band-music-live-di-capodanno.html
+URL:https://chesifacerignola.it/eventi/bari-2027-01-01-antonio-losacco-band
+ -music-live-di-capodanno.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:manfredonia-2027-01-15-manfredonia-lisistrata-lella-costa@chesifacerign
  ola
 DTSTAMP:20261210T000000Z

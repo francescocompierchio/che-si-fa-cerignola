@@ -1809,16 +1809,16 @@ DTEND;VALUE=DATE:20270102
 SUMMARY:Capodanno 2027 in piazza a Bari – programma in aggiornamento – 
  Bari
 LOCATION:Piazza della Libertà\, Bari\, Italia
-DESCRIPTION:Gio 31 Dic 2026 · Programma\, sede definitiva e orario da conf
- ermare\nIl Comune sta organizzando l'appuntamento musicale pubblico di San
-  Silvestro. Piazza della Libertà è indicata come sede prevista dalle gui
- de locali\, ma il programma ufficiale\, gli artisti\, la sede definitiva e
-  gli orari non sono ancora comunicati. Scheda preliminare aggiornata al 10
-  dicembre 2026. Non sono annunciati cenoni o feste private. Fonti: BariTom
- orrow (4 dicembre) e Visita Bari (6…\nAccesso: Concerto pubblico previst
- o · accesso da confermare\nVerifica variazioni\, orari e fonte nella sche
- da.\nhttps://chesifacerignola.it/eventi/bari-2026-12-31-capodanno-2027-in-
- piazza-a-bari-programma-in-aggiornamento.html
+DESCRIPTION:Gio 31 Dic 2026 · Orario da annunciare\nIl concerto di San Sil
+ vestro in Piazza della Libertà è inserito nel programma istituzionale «
+ Segui le stelle. Festeggia in Puglia»\, presentato dalla Regione Puglia i
+ l 24 novembre 2026. Data e piazza confermate dal calendario regionale\; ca
+ st\, orario\, modalità di ingresso e programma dettagliato non risultano 
+ ancora annunciati al 10 dicembre 2026. L'immagine è la locandina generale
+  ufficiale di…\nAccesso: Concerto pubblico in piazza · Modalità di acc
+ esso da annunciare\nVerifica variazioni\, orari e fonte nella scheda.\nhtt
+ ps://chesifacerignola.it/eventi/bari-2026-12-31-capodanno-2027-in-piazza-a
+ -bari-programma-in-aggiornamento.html
 URL:https://chesifacerignola.it/eventi/bari-2026-12-31-capodanno-2027-in-pi
  azza-a-bari-programma-in-aggiornamento.html
 TRANSP:TRANSPARENT
@@ -2000,6 +2000,27 @@ DESCRIPTION:Gio 31 Dic 2026 · Ore 23:59\nSerata in club.\nAccesso: Consult
  l
 URL:https://chesifacerignola.it/eventi/barletta-2026-12-31-luma-new-year-s-
  eve.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bari-2027-01-01-antonio-losacco-band-music-live-di-capodanno@chesifacer
+ ignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Antonio Losacco Band – Music Live di Capodanno – Bari
+LOCATION:Piazza Giuseppe Garibaldi\, Bari\, Italia
+DESCRIPTION:Ven 1 Gen 2027 · dalle 19:00 alle 20:00\nConcerto dal vivo di 
+ Antonio Losacco Band nel Villaggio di Natale in Piazza Giuseppe Garibaldi\
+ , dalle 19:00 alle 20:00 del primo gennaio. Data\, luogo e orario pubblica
+ ti nel calendario ufficiale Natale a Bari 2026. Evento distinto dal concer
+ tone di San Silvestro. L'immagine è la locandina generale ufficiale della
+  rassegna\, non una locandina dedicata al gruppo.\nAccesso: Accesso second
+ o il programma del Villaggio · Prezzo non indicato\nVerifica variazioni\,
+  orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/bari-2027
+ -01-01-antonio-losacco-band-music-live-di-capodanno.html
+URL:https://chesifacerignola.it/eventi/bari-2027-01-01-antonio-losacco-band
+ -music-live-di-capodanno.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
