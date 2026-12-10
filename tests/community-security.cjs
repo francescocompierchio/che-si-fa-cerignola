@@ -80,6 +80,33 @@ test("regole effettive su emulatore: autorizzazioni, coda e segnalazioni",{skip:
     await assertSucceeds(set(ref(mod,"bans/reader"),true));
     await assertFails(get(query(ref(user,"published"),orderByKey(),limitToLast(40))));
     await assertFails(set(ref(user,"submissions/reader"),msg));
+    const anon=env.authenticatedContext("guest123",{firebase:{sign_in_provider:"anonymous"}}).database();
+    const anon2=env.authenticatedContext("guest456",{firebase:{sign_in_provider:"anonymous"}}).database();
+    const gm={guest:true,nick:"Ospite",text:"Buonasera",createdAt:serverTimestamp(),state:"pending"};
+    await assertFails(set(ref(anon,"submissions/guest123"),gm));
+    await env.withSecurityRulesDisabled(async ctx=>{await set(ref(ctx.database(),"settings/guestOpen"),true);});
+    await assertSucceeds(get(ref(guest,"settings/guestOpen")));
+    await assertFails(set(ref(guest,"settings/guestOpen"),false));
+    await assertFails(set(ref(guest,"submissions/guest123"),gm));
+    await assertFails(set(ref(anon,"submissions/guest456"),gm));
+    await assertFails(set(ref(anon,"submissions/guest123"),{...gm,email:"mario@example.com"}));
+    await assertFails(set(ref(anon,"submissions/guest123"),{...gm,ip:"127.0.0.1"}));
+    await assertFails(set(ref(anon,"submissions/guest123"),{...gm,nick:"Mario"}));
+    await assertFails(set(ref(anon,"submissions/guest123"),{...gm,state:"approved"}));
+    await assertFails(set(ref(anon,"moderators/guest123"),true));
+    await assertFails(set(ref(anon,"bans/guest456"),true));
+    await assertSucceeds(set(ref(anon,"submissions/guest123"),gm));
+    await assertFails(set(ref(anon,"submissions/guest123"),gm));
+    await assertFails(get(query(ref(anon,"published"),orderByKey(),limitToLast(40))));
+    await assertFails(get(ref(anon,"authors/"+id)));
+    await assertFails(set(ref(anon,"publishedGuests/"+id),{nick:"Ospite 0123456789",text:"spam",createdAt:serverTimestamp()}));
+    await env.withSecurityRulesDisabled(async ctx=>{await update(ref(ctx.database()),{["publishedGuests/"+id]:{nick:"Ospite 0123456789",text:"Buonasera",createdAt:serverTimestamp()},["authorsGuests/"+id]:"guest123"});});
+    await assertSucceeds(get(query(ref(anon2,"publishedGuests"),orderByKey(),limitToLast(40))));
+    await assertFails(get(ref(anon2,"authorsGuests/"+id)));
+    await assertSucceeds(set(ref(anon2,"reportsGuests/guest456"),{messageId:id,createdAt:serverTimestamp(),state:"pending"}));
+    await assertSucceeds(set(ref(mod,"bans/guest123"),true));
+    await assertFails(get(query(ref(anon,"publishedGuests"),orderByKey(),limitToLast(40))));
+    await assertSucceeds(update(ref(mod),{["publishedGuests/"+id]:null,["authorsGuests/"+id]:null}));
   }finally{await env.cleanup();}
 });
 
