@@ -1,0 +1,80 @@
+name: Ottimizza musica Italy
+on:
+  pull_request:
+    branches: [main]
+    paths: ['audio/ottimizza_italy.py','.github/workflows/ottimizza-audio.yml']
+  push:
+    branches: [main]
+    paths: ['audio/ottimizza_italy.py','.github/workflows/ottimizza-audio.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: csf-ottimizza-audio-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  collaudo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python3 audio/ottimizza_italy.py
+          python3 audio/ottimizza_italy.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/csf-audio-http.log 2>&1 &
+          for i in 1 2 3 4 5; do curl -fsS http://127.0.0.1:8765/index.html >/dev/null && break || sleep 1; done
+          node tests/music-compat.cjs
+  pubblica:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'francescocompierchio/che-si-fa-cerignola'
+    needs: collaudo
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Ricodifica e pubblica senza sovrascrivere modifiche concorrenti
+        id: audio
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python3 audio/ottimizza_italy.py
+          git add -- audio/italy-*-by-ende-dot-app.mp3 audio/playlist-v2.json audio/CREDITI.md
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "CSF audio"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Ottimizza i quattro MP3 Italy senza tagli"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git diff --quiet HEAD^ origin/main -- audio/; then
+              echo "::error::Playlist modificata durante il lavoro; nessuna sovrascrittura."
+              exit 1
+            fi
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::Pubblicazione audio non riuscita"
+          exit 1
+      - name: Richiede pubblicazione Pages
+        if: steps.audio.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
