@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "dec1026b-2026-4dec-8a10-000000000006",
+  "action": "inserisci",
+  "event": {
+    "titolo": "British Affair – Beatles vs Rolling Stones",
+    "citta": "Barletta",
+    "luogo": "Bohemian Rock House Cafè",
+    "dataInizio": "2026-12-11",
+    "dataFine": "2026-12-11",
+    "dataTesto": "In serata",
+    "indirizzoMappa": "Via Boccaccio 42/44, Barletta",
+    "descrizione": "Serata dedicata al rock britannico. Info 351 3797672.",
+    "costo": "Ingresso libero con consumazione obbligatoria",
+    "fonteUrl": "https://2night.it/743a3e-/eventi-serate-locali-bat-barletta-andria-trani-weekend.html",
+    "categoria": "Locali & Serate",
+    "inEvidenza": false
+  }
+}
