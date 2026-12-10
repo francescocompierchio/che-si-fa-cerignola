@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "a71d5ef2-cc46-4e51-95bd-4960b01e1913",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Mò s’ Cant e s’Abball! – GH",
+    "citta": "Bisceglie",
+    "categoria": "Locali & Serate",
+    "luogo": "GH",
+    "dataInizio": "2026-12-11",
+    "dataFine": "2026-12-11",
+    "dataTesto": "Ore 21:00",
+    "indirizzoMappa": "Via Cristoforo Colombo 16, Bisceglie",
+    "descrizione": "Serata di canto, musica e ballo con Rich.",
+    "costo": "",
+    "fonteUrl": "https://2night.it/743a3e-/eventi-serate-locali-bat-barletta-andria-trani-weekend.html",
+    "inEvidenza": false
+  }
+}
