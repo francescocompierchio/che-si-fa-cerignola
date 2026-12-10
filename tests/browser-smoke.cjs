@@ -466,6 +466,27 @@ async function verificaStaseraCerignola(browser, errors) {
       assert.equal(await tab.evaluate(n=>n.querySelector(".csf-side-grip").getBoundingClientRect().width),10);
       assert.equal(await tab.evaluate(n=>getComputedStyle(n.querySelector(".csf-side-grip")).backgroundColor),"rgb(18, 59, 128)");
     }
+    // La home deve sempre esporre gli indicatori, anche quando il bordo è occupato.
+    for(const [width,height] of [[320,568],[393,852],[430,740]]){
+      await page.setViewportSize({width,height});
+      await page.evaluate(()=>window.scrollTo(0,0));
+      for(const side of ["left","right"]){
+        await page.locator('.csf-side-swipe[data-side="'+side+'"]').waitFor({state:"visible"});
+        await page.locator("#csf-quick-"+side).waitFor({state:"visible"});
+      }
+    }
+    await page.setViewportSize({width:393,height:852});
+    await page.locator("#csf-quick-right").tap();
+    await rightPanel.locator('[data-side-action="radio"]').click();
+    assert.equal(await rightPanel.locator('a[href="https://www.radioitalia.it/"]').getAttribute("target"),"_blank");
+    assert.equal(await rightPanel.locator('a[href="https://www.m2o.it/webradio/"]').getAttribute("rel"),"noopener noreferrer");
+    await rightPanel.getByRole("button",{name:"Chiudi pannello"}).click();
+    // Se i bordi in alto sono occupati, collauda comunque il trascinamento reale
+    // in una zona libera senza rinunciare al test della visibilità nella home.
+    if(await page.locator(".csf-side-swipe.csf-side-no-room").count()){
+      await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+      await page.waitForFunction(()=>!document.querySelector(".csf-side-swipe.csf-side-no-room"));
+    }
     const areaL=await page.locator('.csf-side-swipe[data-side="left"]').boundingBox();
     const areaR=await page.locator('.csf-side-swipe[data-side="right"]').boundingBox();
     assert.ok(areaL&&areaR,"Fasce touch presenti sullo schermo");
