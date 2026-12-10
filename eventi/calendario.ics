@@ -137,6 +137,23 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-13-natale-al-borgo
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-16-serata-quiz-il-cervellone-gold-fashion@chesifaceri
+ gnola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Serata quiz Il Cervellone – GOLD FASHION – Cerignola
+LOCATION:GOLD FASHION\, Cerignola
+DESCRIPTION:Mer 16 Dic 2026\nQuiz dal vivo Il Cervellone. Orari e modalità
+  di accesso da verificare presso il locale.\nAccesso: Non specificato nell
+ a fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesif
+ acerignola.it/eventi/cerignola-2026-12-16-serata-quiz-il-cervellone-gold-f
+ ashion.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-16-serata-quiz-il-
+ cervellone-gold-fashion.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-17-biagio-izzo-finche-giudice-non-ci-separi@chesiface
  rignola
 DTSTAMP:20261210T000000Z
@@ -1212,6 +1229,25 @@ URL:https://chesifacerignola.it/eventi/foggia-2026-12-13-foggia-l-italia-de
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:andria-2026-12-13-un-natale-acido-e-cinquanta-sfumature-di-ansia-il-fes
+ tival-della-disperazione-va-ve@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Un Natale acido e cinquanta sfumature di ansia: il Festival della D
+ isperazione va «Ve – Andria
+LOCATION:Auditorium Riccardo Baglioni\, Andria
+DESCRIPTION:Dom 13 Dic 2026\nSabato 12 e domenica 13 dicembre ad Andria gli
+  ultimi due appuntamenti della programmazione invernale della kermesse\nAc
+ cesso: Non specificato nella fonte\nVerifica variazioni\, orari e fonte ne
+ lla scheda.\nhttps://chesifacerignola.it/eventi/andria-2026-12-13-un-natal
+ e-acido-e-cinquanta-sfumature-di-ansia-il-festival-della-disperazione-va-v
+ e.html
+URL:https://chesifacerignola.it/eventi/andria-2026-12-13-un-natale-acido-e-
+ cinquanta-sfumature-di-ansia-il-festival-della-disperazione-va-ve.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:foggia-2026-12-15-foggia-christmas-vocal-harmony-seiottavi@chesifacerig
  nola
 DTSTAMP:20261210T000000Z
@@ -1227,6 +1263,23 @@ DESCRIPTION:Mar 15 Dic 2026\nLa chiusura del secondo atto è affidata ai Se
  ia-2026-12-15-foggia-christmas-vocal-harmony-seiottavi.html
 URL:https://chesifacerignola.it/eventi/foggia-2026-12-15-foggia-christmas-v
  ocal-harmony-seiottavi.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:manfredonia-2026-12-15-serata-quiz-il-cervellone-spritzzeria@chesifacer
+ ignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Serata quiz Il Cervellone – SPRITZZERIA – Manfredonia
+LOCATION:SPRITZZERIA\, Manfredonia
+DESCRIPTION:Mar 15 Dic 2026\nQuiz dal vivo Il Cervellone. Orari e modalità
+  di accesso da verificare presso il locale.\nAccesso: Non specificato nell
+ a fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesif
+ acerignola.it/eventi/manfredonia-2026-12-15-serata-quiz-il-cervellone-spri
+ tzzeria.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-15-serata-quiz-i
+ l-cervellone-spritzzeria.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

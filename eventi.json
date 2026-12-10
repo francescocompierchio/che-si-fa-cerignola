@@ -591,6 +591,20 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340068.html"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Andria",
+    "categoria": "Attività diurne",
+    "titolo": "Un Natale acido e cinquanta sfumature di ansia: il Festival della Disperazione va «Ve",
+    "dataTesto": "Dom 13 Dic 2026",
+    "dataInizio": "2026-12-13",
+    "dataFine": "2026-12-13",
+    "luogo": "Auditorium Riccardo Baglioni",
+    "indirizzoMappa": "Auditorium Riccardo Baglioni, Andria",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Sabato 12 e domenica 13 dicembre ad Andria gli ultimi due appuntamenti della programmazione invernale della kermesse",
+    "fonteUrl": "https://www.andriaviva.it/notizie/un-natale-acido-e-cinquanta-sfumature-di-ansia-il-festival-della-disperazione-va-verso-la-fine/"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/330201_20260915_083447.jpg",
     "tipoContenuto": "evento",
     "citta": "Foggia",
@@ -604,6 +618,36 @@
     "costo": "A pagamento",
     "descrizione": "La chiusura del secondo atto è affidata ai SeiOttavi – Orchestra a cappella con il progetto natalizio “Christmas Vocal Harmony”. Il concerto accompagnerà il pubblico in un viaggio nel pop internazionale e nelle atmosfere",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/330209.html"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Locali & Serate",
+    "titolo": "Serata quiz Il Cervellone – SPRITZZERIA",
+    "dataTesto": "Mar 15 Dic 2026",
+    "dataInizio": "2026-12-15",
+    "dataFine": "2026-12-15",
+    "luogo": "SPRITZZERIA",
+    "indirizzoMappa": "SPRITZZERIA, Manfredonia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=17&eventid=200136",
+    "raccoltaAutomatica": true
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Locali & Serate",
+    "titolo": "Serata quiz Il Cervellone – GOLD FASHION",
+    "dataTesto": "Mer 16 Dic 2026",
+    "dataInizio": "2026-12-16",
+    "dataFine": "2026-12-16",
+    "luogo": "GOLD FASHION",
+    "indirizzoMappa": "GOLD FASHION, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=20&eventid=200199",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/331487_20260925_172454.jpg",

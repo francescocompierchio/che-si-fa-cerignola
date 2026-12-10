@@ -8,6 +8,23 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:cerignola-2026-12-16-serata-quiz-il-cervellone-gold-fashion@chesifaceri
+ gnola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Serata quiz Il Cervellone – GOLD FASHION – Cerignola
+LOCATION:GOLD FASHION\, Cerignola
+DESCRIPTION:Mer 16 Dic 2026\nQuiz dal vivo Il Cervellone. Orari e modalità
+  di accesso da verificare presso il locale.\nAccesso: Non specificato nell
+ a fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesif
+ acerignola.it/eventi/cerignola-2026-12-16-serata-quiz-il-cervellone-gold-f
+ ashion.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-16-serata-quiz-il-
+ cervellone-gold-fashion.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-17-candle-night-concerto-a-lume-di-candela@chesifacer
  ignola
 DTSTAMP:20261210T000000Z
@@ -399,6 +416,23 @@ DESCRIPTION:Dom 13 Dic 2026 · Ore 19:00\nLa XVII edizione di Musica Civica
  n-carlo-cottarelli-e-balletto-di.html
 URL:https://chesifacerignola.it/eventi/foggia-2026-12-13-foggia-l-italia-de
  l-futuro-e-la-derniere-danse-con-carlo-cottarelli-e-balletto-di.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:manfredonia-2026-12-15-serata-quiz-il-cervellone-spritzzeria@chesifacer
+ ignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Serata quiz Il Cervellone – SPRITZZERIA – Manfredonia
+LOCATION:SPRITZZERIA\, Manfredonia
+DESCRIPTION:Mar 15 Dic 2026\nQuiz dal vivo Il Cervellone. Orari e modalità
+  di accesso da verificare presso il locale.\nAccesso: Non specificato nell
+ a fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesif
+ acerignola.it/eventi/manfredonia-2026-12-15-serata-quiz-il-cervellone-spri
+ tzzeria.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-15-serata-quiz-i
+ l-cervellone-spritzzeria.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
