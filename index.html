@@ -1261,16 +1261,21 @@ html[data-csf-theme="dark"] .agenda-more input{color-scheme:dark}
 .csf-side-close{min-width:44px;text-align:center!important}
 .csf-side-footer{border:0;background:none;color:var(--accent);font:inherit;font-weight:600;min-height:30px;cursor:pointer;padding:0}
 html.csf-side-open{overflow:hidden}
-.csf-side-swipe{display:none}
+.csf-side-swipe,.csf-side-quick{display:none}
 @media(max-width:900px) and (pointer:coarse){
  .csf-side-swipe{display:flex;align-items:center;justify-content:center;position:fixed;top:48%;height:48px;width:44px;left:0;z-index:160;touch-action:pan-y;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
  .csf-side-swipe[data-side="right"]{left:auto;right:0}
- .csf-side-grip{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:9px;height:26px;position:absolute;left:1px;top:11px;font-size:18px;font-weight:900;line-height:1;background:transparent;color:var(--accent);border:0;border-radius:4px;box-shadow:none;text-shadow:0 0 .45px currentColor;opacity:1;pointer-events:none}
+ .csf-side-grip{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:10px;height:30px;position:absolute;left:1px;top:9px;font-size:19px;font-weight:900;line-height:1;background:#123b80;color:#ffe09a;border:1px solid #d5b360;border-radius:5px;box-shadow:0 1px 5px #102b6140;opacity:1;pointer-events:none}
  .csf-side-swipe[data-side="right"] .csf-side-grip{left:auto;right:1px}
+ .csf-side-quick{display:flex;justify-content:center;gap:12px;margin:2px 0 8px}
+ .csf-side-quick button{min-height:44px;background:transparent;border:0;color:var(--accent);font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;padding:4px 8px}
+ .csf-side-quick button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
  .csf-side-swipe:focus{outline:none}
  .csf-side-swipe:focus-visible .csf-side-grip{outline:2px solid #e4bd5b;outline-offset:2px}
  .csf-side-swipe:active .csf-side-grip{opacity:1}
- .csf-side-swipe.csf-side-no-room,html.csf-side-open .csf-side-swipe,body:has(.modal-backdrop.open,.venues-drawer.open,#csfc-panel:not([hidden])) .csf-side-swipe{visibility:hidden;pointer-events:none}
+ .csf-side-swipe.csf-side-compact{width:12px}
+ .csf-side-swipe.csf-side-no-room{pointer-events:none}
+ html.csf-side-open .csf-side-swipe,body:has(.modal-backdrop.open,.venues-drawer.open,#csfc-panel:not([hidden])) .csf-side-swipe{visibility:hidden;pointer-events:none}
  @media(max-height:500px){.csf-side-swipe{top:43%}}
 }
 /* Community: solo browser mobile, lascia invariata la PWA installata. */
@@ -1640,6 +1645,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
   </header>
 
   <main>
+    <div class="csf-side-quick" aria-label="Menu laterali"><button type="button" id="csf-quick-left">› Scopri il territorio</button><button type="button" id="csf-quick-right">Il tuo spazio ‹</button></div>
     <div class="csf-search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input type="search" id="search-input" class="search-box" placeholder="Cerca eventi, locali o chiedi cosa fare" aria-label="Cerca evento o attività" /><div id="csf-community-slot" hidden></div></div>
 
     <section class="discovery-toolbar" aria-label="Strumenti per esplorare"><div class="discovery-actions"><button type="button" class="discovery-btn active" id="quick-all" aria-pressed="true">Esplora</button><button type="button" class="discovery-btn" id="quick-weekend" aria-pressed="false">Weekend</button><button type="button" class="discovery-btn" id="quick-favorites" aria-pressed="false">☆ Salvati <span class="count" id="favorites-count">0</span></button><button type="button" class="discovery-btn desktop-submit" id="quick-publish">Pubblica</button><button type="button" class="discovery-btn" id="surprise-me" aria-label="Sorprendimi" title="Sorprendimi">🎲</button></div></section>
@@ -1792,9 +1798,9 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 
     <div class="author-card" id="author-signature">
       <p class="author-eyebrow">Ideato e sviluppato da</p>
-      <p class="author-name">Francesco Compierchio <span>· Cerignola</span></p>
+      <p class="author-name">Francesco Compierchio <span>· Founder</span></p>
       <p class="author-desc">
-        Un progetto indipendente e gratuito, nato per valorizzare Cerignola, il territorio e la sua comunità.
+        Una piattaforma digitale indipendente, nata per connettere persone, attività ed eventi, valorizzando il territorio e le sue opportunità.
       </p>
       <a class="btn-author-ig" id="btn-author-ig" href="https://www.instagram.com/francesco_c_92/" target="_blank" rel="noopener noreferrer">
         Instagram · @francesco_c_92
@@ -5053,7 +5059,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
   <script>
     (()=>{const slot=document.getElementById("csf-community-slot"),root=document.getElementById("csfc"),toggle=document.getElementById("csfc-toggle");if(slot&&root&&toggle){root.classList.add("csf-community-docked");slot.hidden=false;slot.appendChild(toggle);}})();
   </script>
-  <script src="side-panels.js?v=5"></script>
+  <script src="side-panels.js?v=6"></script>
   <script src="pull-refresh.js?v=3"></script>
 </body>
 </html>
