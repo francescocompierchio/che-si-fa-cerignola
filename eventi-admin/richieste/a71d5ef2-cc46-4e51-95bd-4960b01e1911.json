@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "a71d5ef2-cc46-4e51-95bd-4960b01e1911",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Gadjos Live – Saint Patrick",
+    "citta": "Barletta",
+    "categoria": "Locali & Serate",
+    "luogo": "Saint Patrick Irish Pub",
+    "dataInizio": "2026-12-11",
+    "dataFine": "2026-12-11",
+    "dataTesto": "Ore 21:30",
+    "indirizzoMappa": "Via Cialdini 17, Barletta",
+    "descrizione": "Concerto rock dei Gadjos con brani dagli anni Sessanta a oggi.",
+    "costo": "",
+    "fonteUrl": "https://2night.it/743a3e-/eventi-serate-locali-bat-barletta-andria-trani-weekend.html",
+    "inEvidenza": false
+  }
+}
