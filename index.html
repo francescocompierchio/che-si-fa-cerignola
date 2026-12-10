@@ -2318,11 +2318,30 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       const t=CsfEventTools.norm([ev.titolo,ev.descrizione].join(" "));
       return /\b(?:dj set|karaoke|jam session|party|discoteca|musica dal vivo|live|dinner show|cena spettacolo|tributo|cover band|ballo|tango)\b/.test(t)?0:1;
     }
-    function ordinaEventiAgenda(a,b) {
+    // Mostra sempre la data strutturata quando il testo riporta soltanto l'ora.
+    function testoDataEvento(ev) {
+      const testo=String(ev.dataTesto||"").trim();
+      if(ev.tipoContenuto==="esperienza") return testo||"Idea per una gita";
+      const inizio=ev.dataInizio,fine=ev.dataFine||inizio;
+      if(fine<inizio||!CsfEventTools.overlaps(ev,inizio,fine)) return testo||"Data da verificare";
+      const contieneData=/^(?:(?:dal?|da|il)\s+)?(?:(?:lun|mar|mer|gio|ven|sab|dom)[a-zà-ù.]*\s+)?\d{1,2}(?:°)?\s+(?:gen\w*|feb\w*|mar\w*|apr\w*|mag\w*|giu\w*|lug\w*|ago\w*|set\w*|ott\w*|nov\w*|dic\w*)\b/i.test(testo) ||
+        /^(?:(?:dal?|da|il)\s+)?(?:\d{4}-\d{2}-\d{2}|\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4})\b/i.test(testo);
+      if(contieneData) return testo;
+      const formato=new Intl.DateTimeFormat("it-IT",{timeZone:"Europe/Rome",weekday:"short",day:"numeric",month:"short",year:"numeric"});
+      const data=d=>formato.format(new Date(d+"T12:00:00Z")).replace(/^./,c=>c.toUpperCase());
+      const label=inizio===fine?data(inizio):"Dal "+data(inizio)+" al "+data(fine);
+      return testo?label+" · "+testo:label;
+    }
+    function comuneAgenda(citta) {
+      const nome=CsfEventTools.norm(citta);
+      return ({"canosa":"canosa di puglia","san ferdinando":"san ferdinando di puglia"})[nome]||nome;
+    }
+    function ordinaEventiAgenda(a,b,giorno=oggi) {
       const tipoA=a.tipoContenuto==="esperienza"?1:0, tipoB=b.tipoContenuto==="esperienza"?1:0;
       return tipoA-tipoB ||
-        giornoAgenda(a).localeCompare(giornoAgenda(b)) ||
+        giornoAgenda(a,giorno).localeCompare(giornoAgenda(b,giorno)) ||
         distanzaAgenda(a.citta)-distanzaAgenda(b.citta) ||
+        comuneAgenda(a.citta).localeCompare(comuneAgenda(b.citta),"it") ||
         prioritaMovida(a)-prioritaMovida(b) ||
         Number(!!b.inEvidenza)-Number(!!a.inEvidenza) ||
         (a.titolo||"").localeCompare(b.titolo||"","it");
@@ -3151,7 +3170,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     function condividiPianoSalvati(){
       const salvati=tuttiEventiAttivi.filter(ev=>preferiti.has(chiaveEvento(ev)));
       if(!salvati.length){mostraToast("Non hai ancora proposte salvate da condividere");return;}
-      condividiContenuto("Il mio piano · Che Si Fa Cerignola",creaTestoPianoSalvati(salvati),APP_URL);
+      condividiContenuto("Il mio piano · Che Si Fa Cerignola",creaTestoPianoSalvati(salvati.map(ev=>({...ev,dataTesto:testoDataEvento(ev)}))),APP_URL);
     }
     document.getElementById("btn-share-saved-plan").addEventListener("click",condividiPianoSalvati);
     document.getElementById("btn-share-weekend").addEventListener("click",()=>{
@@ -4337,8 +4356,10 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         const [nyStart,nyEnd]=dateCapodanno();
         filtrati = dataSelezionata===nyStart&&fineDataSelezionata===nyEnd?eventiCapodanno(filtrati,nyStart,nyEnd):filtrati.filter(ev => CsfEventTools.overlaps(ev,dataSelezionata,fineDataSelezionata||dataSelezionata));
       }
-      // Cronologia, distanza, movida del comune, evidenza e titolo.
-      filtrati.sort(ordinaEventiAgenda);
+      // Una data selezionata è il riferimento comune anche per gli eventi già in corso.
+      const inizioWeekend=CsfEventTools.weekend(oggi)[0];
+      const giornoRiferimento=dataSelezionata || ([modalitaRapida,filtroSmart,filtroAttivo].includes("WEEKEND")&&inizioWeekend>oggi?inizioWeekend:oggi);
+      filtrati.sort((a,b)=>ordinaEventiAgenda(a,b,giornoRiferimento));
       const numeroEsperienze = filtrati.filter(ev => ev.tipoContenuto === "esperienza").length;
       const numeroEventi = filtrati.length - numeroEsperienze;
       renderSerateCerignola(filtrati);
@@ -4411,7 +4432,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         const info = document.createElement("p");
         info.className = "summary-info";
         const boldDate = document.createElement("b");
-        boldDate.textContent = ev.dataTesto;
+        boldDate.textContent = testoDataEvento(ev);
         info.appendChild(boldDate);
         const place = document.createElement("span");
         place.className = "csf-event-place";
@@ -4493,7 +4514,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
             ev.titolo,
             ev.tipoContenuto === "esperienza"
               ? `🌿 *${ev.titolo}*\n📍 ${ev.luogo}\n${ev.dataTesto}\n\nScopri idee per il tempo libero su Che Si Fa Cerignola:`
-              : `📅 *${ev.titolo}*\n🗓 ${ev.dataTesto}\n📍 ${ev.luogo}\n\nTutti gli eventi su Che Si Fa Cerignola:`,
+              : `📅 *${ev.titolo}*\n🗓 ${testoDataEvento(ev)}\n📍 ${ev.luogo}\n\nTutti gli eventi su Che Si Fa Cerignola:`,
             CsfEventTools.shareUrl(ev,pagineEventoPubbliche,APP_URL)
           );
         });
