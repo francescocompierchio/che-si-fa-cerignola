@@ -17,7 +17,7 @@
   </script>
   <script src="app-extras.js?v=5"></script>
   <script src="quick-report.js?v=6"></script>
-  <script src="event-page.js?v=70" defer></script>
+  <script src="event-page.js?v=71" defer></script>
   <script src="metrics.js?v=36"></script>
 
   <meta charset="UTF-8" />
@@ -882,7 +882,8 @@
     #seg-rapida .quick-note{font-size:.75rem;color:var(--muted);line-height:1.45;margin:10px 0}
     #seg-rapida .quick-share-help{font-size:.78rem;color:var(--muted);line-height:1.4;margin:8px 0 0}
     #modal-segnala .seg-choice-note{margin:6px 0 14px;font-size:.78rem;color:var(--muted);line-height:1.4}
-    #modal-segnala .seg-link{border:0;background:transparent;color:var(--accent);font:inherit;font-size:.82rem;font-weight:650;min-height:44px;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+    #modal-segnala #seg-indietro[hidden]{display:none!important}
+#modal-segnala .seg-link{border:0;background:transparent;color:var(--accent);font:inherit;font-size:.82rem;font-weight:650;min-height:44px;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
     #modal-segnala .seg-other{border-top:1px solid var(--border);padding-top:6px;margin-top:8px;text-align:center}
     #modal-segnala .m-row > * { min-width:0; }
     .modal-head h2 {
@@ -1976,7 +1977,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     </div>
   </div>
 
-  <script src="event-tools.js?v=47"></script>
+  <script src="event-tools.js?v=48"></script>
   <script src="event-moderation.js?v=1"></script>
   <!-- SDK Firebase -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -1994,6 +1995,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     const ADMIN_FLAG_KEY = "csf_escludi_visite";
     const HIDE_INSTALL_KEY = "csf_nascondi_installa";
     const urlParams = new URLSearchParams(window.location.search);
+    const soloGestori = urlParams.get("pubblica")==="gestore" && urlParams.get("segnalaSocial")!=="1";
     if (urlParams.get("admin") === "1" || urlParams.get("escludi") === "1") {
       localStorage.setItem(ADMIN_FLAG_KEY, "1");
     }
@@ -4464,6 +4466,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       modalitaSocial=social;
       document.getElementById("btn-invia-segnalazione").textContent=social?"3. Invia evento":"Pubblica in evidenza";
       quickForm.hidden=true;segScelta.hidden=true;segForm.hidden=false;
+      document.getElementById("seg-indietro").hidden=soloGestori&&!social;
       segFonte.required=social;
       segContatto.required=!social;
       document.getElementById("seg-contatto-wrap").hidden=social;
@@ -4479,11 +4482,11 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         :"Pubblica direttamente dall’app in tre passaggi. Ti chiediamo solo i dati mancanti.";
       segShowFields(posterProfessionale?"missing":"closed");
       modalSegnala.querySelector(".modal-box").scrollTop=0;
-      document.getElementById("seg-indietro").focus({preventScroll:true});
+      document.getElementById(soloGestori&&!social?"btn-chiudi-modale":"seg-indietro").focus({preventScroll:true});
     }
     document.getElementById("seg-gestore").addEventListener("click",()=>apriModuloSegnalazione(false));
     document.getElementById("seg-social").addEventListener("click",apriRapida);
-    document.getElementById("seg-indietro").addEventListener("click",()=>{segForm.hidden=true;segScelta.hidden=false;modalSegnala.querySelector(".modal-box").scrollTop=0;document.getElementById("seg-gestore").focus({preventScroll:true});});
+    document.getElementById("seg-indietro").addEventListener("click",()=>{if(soloGestori)return;segForm.hidden=true;segScelta.hidden=false;modalSegnala.querySelector(".modal-box").scrollTop=0;document.getElementById("seg-gestore").focus({preventScroll:true});});
 
     async function importaBozzaSocial(){
       if(urlParams.get("segnalaSocial")!=="1")return;
@@ -4526,6 +4529,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       segScelta.hidden=false;segForm.hidden=true;quickForm.hidden=true;
       document.getElementById("seg-autorizzato").checked=false;
       modalSegnala.classList.add("open");
+      if(soloGestori){apriModuloSegnalazione(false);return;}
       modalSegnala.querySelector(".modal-box").scrollTop=0;
       document.getElementById("seg-gestore").focus({preventScroll:true});
     });
@@ -4740,6 +4744,16 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     let osservatoreLocandine;
     function renderEventi() {
       osservatoreLocandine?.disconnect();
+      if(linkEventoDaAprire){
+        const destinazione=tuttiEventiAttivi.find(ev=>CsfEventTools.key(ev)===linkEventoDaAprire);
+        if(destinazione){
+          modalitaRapida="ALL";filtroSmart="ALL";filtroAttivo="ALL";queryRicerca="";searchInput.value="";
+          const [inizio,fine]=dateCapodanno();
+          if(eventoCapodanno(destinazione,inizio,fine)){dataSelezionata=inizio;fineDataSelezionata=fine;}else{dataSelezionata="";fineDataSelezionata="";}
+          document.querySelectorAll(".filter-btn").forEach((b,i)=>b.classList.toggle("active",i===0));
+          aggiornaComandiRapidi();
+        }
+      }
       const schedeAperte = new Set([...container.querySelectorAll("details[open][data-event-key]")].map(el=>el.dataset.eventKey));
       container.innerHTML = "";
       const comuniRicerca=[...new Set(["Cerignola",...tuttiEventiAttivi.map(ev=>ev.citta)])];
@@ -4826,7 +4840,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         optionsStatus.textContent = dateLabel + " · " + areaLabel;
       }
       const heading = document.getElementById("csf-events-title");
-      if (heading) heading.textContent = modalitaRapida === "FAVORITES" ? "I tuoi salvati" : modalitaRapida === "WEEKEND" ? "Il tuo weekend" : filtroSmart === "TONIGHT" ? "Cosa fare stasera" : filtroSmart === "TOMORROW" ? "Cosa fare domani" : filtroSmart === "NIGHT" ? "Serate e movida" : "Eventi da scoprire";
+      if (heading) heading.textContent = modalitaRapida === "FAVORITES" ? "I tuoi salvati" : modalitaRapida === "WEEKEND" ? "Il tuo weekend" : filtroSmart === "TONIGHT" ? "Cosa fare stasera" : filtroSmart === "TOMORROW" ? "Cosa fare domani" : filtroSmart === "NIGHT" ? "Serate e movida" : fineDataSelezionata ? "Capodanno" : "Eventi da scoprire";
       counterBadge.textContent = `${numeroEventi} ${numeroEventi === 1 ? "evento" : "eventi"}`;
       counterBadge.setAttribute("aria-label", `${numeroEventi} ${numeroEventi === 1 ? "evento in programma" : "eventi in programma"}`);
 
@@ -5051,7 +5065,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         container.appendChild(details);
         if(linkEventoDaAprire && CsfEventTools.key(ev)===linkEventoDaAprire){
           linkEventoDaAprire=""; details.open=true;
-          requestAnimationFrame(()=>details.scrollIntoView({block:"start"}));
+          requestAnimationFrame(()=>{const actual=[...container.querySelectorAll("details[data-event-key]")].find(el=>el.dataset.eventKey===details.dataset.eventKey);if(actual){actual.open=true;actual.scrollIntoView({block:"start"});}});
         }
       });
       aggiornaContatorePreferiti();
@@ -5122,10 +5136,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     }
 
     // Il link per gestori apre il modulo, senza conferire autorizzazioni.
-    if(urlParams.get("pubblica")==="gestore" && urlParams.get("segnalaSocial")!=="1"){
-      document.getElementById("btn-segnala-evento").click();
-      apriModuloSegnalazione(false);
-    }
+    if(soloGestori){document.getElementById("btn-segnala-evento").click();}
     importaBozzaSocial();
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {

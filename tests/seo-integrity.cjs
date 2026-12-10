@@ -28,6 +28,8 @@ assert.equal(u.publicAsset(legacy+"other"),legacy+"other");
 assert.equal(u.weekendShareUrl(new Set([base+"eventi/weekend.html"]),base),base+"eventi/weekend.html");
 assert.equal(u.weekendShareUrl(new Set(),base),base+"?vista=weekend");
 const ev={titolo:"Serata di prova",citta:"Cerignola",categoria:"Locali & Serate",luogo:"Piazza",dataInizio:"2026-11-28",dataFine:"2026-11-28",fonteUrl:"https://example.org/evento"};
+assert.equal(u.shareUrl(ev,new Set([base+"eventi/"+u.id(ev)+".html"]),base),base+"eventi/"+u.id(ev)+".html?apri=app");
+assert.equal(u.shareUrl(ev,new Set(),base),base+"#evento="+encodeURIComponent(u.key(ev)));
 const second={...ev,titolo:"Serata due",dataInizio:"2026-11-29",dataFine:"2026-11-29"};
 const third={...ev,titolo:"Serata tre",citta:"Foggia"};
 const invalid={...ev,titolo:"Data impossibile",dataInizio:"2027-02-31",dataFine:"2027-02-31"};

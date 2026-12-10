@@ -424,13 +424,18 @@ document.addEventListener("DOMContentLoaded",()=>{
  }
  const card=document.getElementById("csf-event-page");
  if(!card)return;
- const ev={titolo:card.dataset.title,citta:card.dataset.city,dataInizio:card.dataset.date,categoria:card.dataset.category};
+ const ev={titolo:card.dataset.title,citta:card.dataset.city,dataInizio:card.dataset.date,categoria:card.dataset.category,luogo:card.dataset.venue};
+ const key=["evento",ev.titolo||"",ev.citta||"",ev.dataInizio||"",ev.luogo||""].join("|").toLowerCase();
+ const app=new URL("../",location.href);app.hash="evento="+encodeURIComponent(key);
+ for(const name of ["utm_source","utm_medium","utm_campaign"]){const val=new URLSearchParams(location.search).get(name);if(val)app.searchParams.set(name,val);}
+ if(new URLSearchParams(location.search).get("apri")==="app"){location.replace(app.href);return;}
+ const openApp=document.getElementById("csf-open-event-app");if(openApp)openApp.href=app.href;
  window.CsfMetrics?.record("csf_event_open",ev);
  card.querySelectorAll("[data-csf-action]").forEach(a=>a.addEventListener("click",()=>window.CsfMetrics?.record(a.dataset.csfAction,ev)));
  const share=document.getElementById("csf-share-event");
  if(share){share.hidden=false;share.addEventListener("click",async()=>{
    window.CsfMetrics?.record("csf_event_share",ev);
-   const url=document.querySelector('link[rel="canonical"]')?.href||location.href;
-   window.CsfShare.apri(ev.titolo,ev.titolo+" – "+ev.citta,url);
+   const url=new URL(document.querySelector('link[rel="canonical"]')?.href||location.href);url.searchParams.set("apri","app");
+   window.CsfShare.apri(ev.titolo,ev.titolo+" – "+ev.citta,url.href);
  });}
 });
