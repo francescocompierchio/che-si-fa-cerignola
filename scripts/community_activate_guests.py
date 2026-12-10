@@ -59,9 +59,8 @@ def run():
     if previous not in (None,False,True):raise RuntimeError("unknown_flag")
     etag=initial.headers.get("ETag")
     if not etag:raise RuntimeError("missing_etag")
-    admin=auth_client()
-    cfg=check_response(admin.get(CONFIG,timeout=20),"provider_read").json()
-    initial_enabled=enabled(cfg)
+    admin=None
+    initial_enabled=None
     # Solo la chiave pubblica di configurazione del progetto, mai una credenziale segreta.
     web=(ROOT/"community-config.js").read_text()
     if 'projectId: "che-si-fa-community"' not in web:raise RuntimeError("wrong_web_project")
@@ -73,13 +72,25 @@ def run():
     changed_flag=False
     changed_provider=False
     try:
-        if not initial_enabled:
-            toggle_provider(admin,True);changed_provider=True
-        for attempt in range(3):
-            r=requests.post(AUTH+"signUp",params=params,headers=headers,json={"returnSecureToken":True},timeout=20)
-            if r.status_code==200:break
-            if attempt==2:check_response(r,"anonymous_signup")
-            time.sleep(2)
+        def signup():
+            return requests.post(AUTH+"signUp",params=params,headers=headers,json={"returnSecureToken":True},timeout=20)
+        r=signup()
+        if r.status_code!=200:
+            try:reason=r.json().get("error",{}).get("message","")
+            except ValueError:reason=""
+            if r.status_code==400 and reason=="OPERATION_NOT_ALLOWED":
+                admin=auth_client()
+                config_response=admin.get(CONFIG,timeout=20)
+                if config_response.status_code==403:
+                    raise RuntimeError("anonymous_disabled_admin_permission_denied")
+                initial_enabled=enabled(check_response(config_response,"provider_read").json())
+                if not initial_enabled:
+                    toggle_provider(admin,True);changed_provider=True
+                for attempt in range(3):
+                    r=signup()
+                    if r.status_code==200:break
+                    if attempt<2:time.sleep(2)
+            check_response(r,"anonymous_signup")
         data=r.json();token=data.get("idToken");uid=data.get("localId")
         if not token or not isinstance(uid,str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}",uid):raise RuntimeError("anonymous_invalid")
         test_session(db,token,uid,previous is True)
