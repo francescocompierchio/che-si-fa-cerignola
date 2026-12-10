@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "33ce64dd-ff3d-40a0-b49f-54a2e5f670b0",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Futura – Reznik / Dirty Channels",
+    "citta": "Bisceglie",
+    "categoria": "Locali & Serate",
+    "luogo": "Divine Club – Invernale",
+    "dataInizio": "2026-12-25",
+    "dataFine": "2026-12-25",
+    "dataTesto": "Ore 21:30–04:00 del 26 dicembre",
+    "indirizzoMappa": "Viale Ponte Lama 9, Bisceglie (BT)",
+    "descrizione": "Serata di Natale al Divine Club con musica elettronica e clubbing, in consolle Reznik e Dirty Channels. Prenotazione richiesta.",
+    "costo": "Da 11,50 € secondo la biglietteria",
+    "fonteUrl": "https://www.ticketsms.it/it/event/Futura-Reznik--Dirty-Channels-Bisceglie-Divine-Club-Invernale-25-12-2026",
+    "inEvidenza": false
+  }
+}
