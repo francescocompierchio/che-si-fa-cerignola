@@ -74,32 +74,89 @@ function util(){
    if(params.get("segnala")!=="1")return null;
    return {luogo:clean("luogo",100),citta:clean("citta",60)};
  }
- function interpretaRicerca(query){
-   let q=String(query||"").toLocaleLowerCase("it").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[?!.,;:]/g," ").trim();
-   const richiesta=/^(?:cosa (?:fare|si fa)|che (?:si fa|fare)|dove (?:andare|uscire|ballare)|quali eventi(?: ci sono)?|ci sono eventi)\b/.test(q);
-   const tipo=/\b(?:discotec(?:a|he)|clubbing|club night|dj set|ballare)\b/.test(q)?"DISCO":/\b(?:serat[ae]|movida|vita notturna|locali)\b/.test(q)?"NIGHT":"";
+ function interpretaRicerca(query, comuni=[]){
+   const normalizza=v=>String(v||"").toLocaleLowerCase("it").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+   let q=normalizza(query).replace(/[?!;:]/g," ").trim();
+   const domanda=/^(?:cosa (?:fare|si fa|fanno|posso fare)|che (?:si fa|fare)|dove (?:andare|uscire|ballare|posso (?:andare|uscire|fare|ballare))|quali(?: eventi(?: ci sono)?)?|ci sono eventi)\b/;
+   const richiesta=domanda.test(q);
+   const tipo=/\b(?:discotec(?:a|he)|clubbing|club night|dj[ -]+set|ballare)\b/.test(q)?"DISCO":/\b(?:serat[ae]|movida|vita notturna|locali)\b/.test(q)?"NIGHT":"";
    const giorni=["domenica","lunedi","martedi","mercoledi","giovedi","venerdi","sabato"];
    const contesto=richiesta||!!tipo||/\b(?:a|ad|in)\s+\w+/.test(q)&&!/^il sabato di\b/.test(q)||/\b(?:sera|pomeriggio|mattina)\b/.test(q);
    const giorno=contesto?giorni.findIndex(d=>new RegExp("\\b"+d+"\\b").test(q)):-1;
-   const modo=/\b(?:stasera|questa sera)\b/.test(q)?"TONIGHT":/\b(?:domani)\b/.test(q)?"TOMORROW":/\b(?:oggi)\b/.test(q)?"TODAY":/\b(?:weekend|fine settimana|week end)\b/.test(q)?"WEEKEND":giorno>=0?"WEEKDAY":"";
-   const sera=modo==="WEEKDAY"&&/\bsera\b/.test(q);
-   q=q.replace(/^(?:cosa (?:fare|si fa)|che (?:si fa|fare)|dove (?:andare|uscire|ballare)|quali eventi(?: ci sono)?|ci sono eventi)\b\s*/,"");
+   const modo=/\b(?:stasera|questa sera)\b/.test(q)?"TONIGHT":/\bdomani\b/.test(q)?"TOMORROW":/\boggi\b/.test(q)?"TODAY":/\b(?:weekend|fine settimana|week end)\b/.test(q)?"WEEKEND":giorno>=0?"WEEKDAY":"";
+   const fascia=modo==="WEEKDAY"||modo==="TOMORROW"||modo==="TODAY"?q.match(/\b(sera|pomeriggio|mattina)\b/)?.[1]:"";
+   const limite=/\b(meno di|sotto|entro(?: i)?|fino a|max(?:imum)?|massimo)\s*(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:euro\b|€)/;
+   const raggio=/\b(?:entro(?: i)?|nel raggio di|a meno di|fino a)\s*(25|50)\s*(?:km|chilometri)\b/;
+   const budget=q.match(limite),distanza=q.match(raggio);
+   const amici=/\b(?:con (?:gli |i |le )?(?:amic[ieh]|amiche)|in compagnia)\b/;
+   const famiglia=/\b(?:con (?:i |le )?(?:bimb[ei]|bambin[ei]|figli)|in famiglia|per (?:i |le )?(?:bambin[ei]|bimb[ei]|famiglie))\b/;
+   const aperitivoMusicale=/\b(?:aperitiv[oi]|apericen[ae])\s+(?:con\s+)?music(?:a|ale)\b/;
+   const cenone=/\b(?:cenon[ei]|veglion[ei])\b/;
+   const karaoke=/\b(?:karaoke|karoke|karaokee)\b/;
+   const tema=famiglia.test(q)?"FAMILY":aperitivoMusicale.test(q)?"APERITIVO_MUSICA":cenone.test(q)?"CENONE":karaoke.test(q)?"KARAOKE":amici.test(q)?"AMICI":"";
+   q=q.replace(domanda,"").replace(limite," ").replace(raggio," ");
+   if(tema)q=q.replace(famiglia," ").replace(aperitivoMusicale," ").replace(cenone," ").replace(karaoke," ").replace(amici," ");
    if(modo)q=q.replace(/\b(?:stasera|questa sera|domani|oggi|weekend|fine settimana|week end)\b/g," ");
    if(giorno>=0)q=q.replace(new RegExp("\\b"+giorni[giorno]+"\\b","g")," ");
-   if(sera)q=q.replace(/\bsera\b/g," ");
-   if(tipo)q=q.replace(/\b(?:discotec(?:a|he)|clubbing|club night|dj set|ballare|serat[ae]|movida|vita notturna|locali)\b/g," ");
-   q=q.replace(/\b(?:a|ad|in|nel|nella|il|di|per|con|questo|questa|prossimo|prossima)\b/g," ");
-   if(richiesta)q=q.replace(/\b(?:eventi|evento|appuntamenti|appuntamento)\b/g," ");
-   const out={modo,parole:q.split(/\s+/).filter(Boolean)};
-   if(tipo)out.tipo=tipo;
+   if(fascia)q=q.replace(new RegExp("\\b"+fascia+"\\b","g")," ");
+   if(tipo)q=q.replace(/\b(?:discotec(?:a|he)|clubbing|club night|dj[ -]+set|ballare|serat[ae]|movida|vita notturna|locali)\b/g," ");
+   const area=[...comuni].sort((a,b)=>b.length-a.length).find(nome=>{
+     const pattern=normalizza(nome).replace(/[^a-z0-9]+/g,"[^a-z0-9]+");
+     return pattern&&new RegExp("\\b(?:(?:a|ad|in|nel comune di)\\s+"+pattern+"|^"+pattern+"$)\\b").test(q.trim());
+   });
+   if(area){
+     const nome=normalizza(area).replace(/[^a-z0-9]+/g,"[^a-z0-9]+");
+     q=q.replace(new RegExp("\\b"+nome+"\\b")," ");
+   }
+   q=q.replace(/\b(?:a|ad|in|nel|nella|al|alla|il|lo|i|le|gli|un|una|di|per|con|questo|questa|prossimo|prossima)\b/g," ");
+   if(richiesta||tema||budget||distanza)q=q.replace(/\b(?:eventi|evento|appuntamenti|appuntamento|organizzano|organizza|organizzati|disponibili|ci sono|sono|fanno|spendendo|spendere|vorrei|trovare)\b/g," ");
+   const out={modo,parole:q.match(/[a-z0-9]+/g)||[]};
+   if(tipo&&!(tipo==="NIGHT"&&tema))out.tipo=tipo;
    if(giorno>=0)out.giorno=giorno;
-   if(sera)out.sera=true;
+   if(fascia==="sera")out.sera=true;
+   else if(fascia)out.fascia=fascia;
+   if(tema)out.tema=tema;
+   if(area)out.comune=area;
+   if(distanza)out.raggio=Number(distanza[1]);
+   if(budget)out.budget={massimo:Number(budget[2].replace(",",".")),esclusivo:/^(?:meno di|sotto)$/.test(budget[1])};
    return out;
  }
- function corrispondeRicerca(ev,intento,oggi,tools){
+ function prezziCerti(costo){
+   const testo=String(costo||"").toLowerCase().trim();
+   if(/^\s*(?:ingresso (?:libero|gratuito)|gratis|gratuito|gratuita)\s*$/.test(testo))return [0];
+   if(/\b(?:da|sconto|commission\w*|prevendita|ridott\w*|a partire|consumazion\w*|contributo)\b/.test(testo))return [];
+   const prezzo=/^(?:€\s*)?(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:€|euro)\s*(?:a persona|cad\.)?$/;
+   const singolo=testo.match(prezzo)||testo.match(/^€\s*(\d{1,4}(?:[.,]\d{1,2})?)(?:\s+a persona)?$/);
+   const fascia=testo.match(/^(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:€|euro)?\s*[-–—]\s*(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:€|euro)(?:\s+a persona)?$/);
+   return (singolo?singolo.slice(1):fascia?fascia.slice(1):[]).map(v=>Number(v.replace(",",".")));
+ }
+ function parolaSimile(a,b){
+   if(a.length<5||b.length<5||Math.abs(a.length-b.length)>1)return false;
+   const [corta,lunga]=a.length<=b.length?[a,b]:[b,a];
+   let i=0;
+   while(i<corta.length&&corta[i]===lunga[i])i++;
+   if(i===corta.length)return lunga.length===corta.length+1;
+   if(corta.length!==lunga.length)return corta.slice(i)===lunga.slice(i+1);
+   return corta.slice(i+1)===lunga.slice(i+1)||
+     corta[i]===lunga[i+1]&&corta[i+1]===lunga[i]&&corta.slice(i+2)===lunga.slice(i+2);
+ }
+ function corrispondeRicerca(ev,intento,oggi,tools,geografia={}){
    const text=tools.norm([ev.titolo,ev.citta,ev.luogo,ev.descrizione,ev.categoria,ev.adattoA,ev.tipoEsperienza].join(" "));
+   const comune=geografia.comune||tools.norm;
+   if(intento.comune&&comune(ev.citta)!==comune(intento.comune))return false;
+   if(intento.raggio&&(!geografia.distanza||geografia.distanza(ev.citta)>intento.raggio))return false;
+   if(intento.budget){
+     const prezzi=prezziCerti(ev.costo);
+     const {massimo,esclusivo}=intento.budget;
+     if(!prezzi.length||!(esclusivo?Math.max(...prezzi)<massimo:Math.max(...prezzi)<=massimo))return false;
+   }
    if(intento.tipo==="DISCO"&&!tools.discoteca(ev))return false;
    if(intento.tipo==="NIGHT"&&!tools.vitaNotturna(ev))return false;
+   if(intento.tema==="KARAOKE"&&!/\bkaraoke\b/.test(text))return false;
+   if(intento.tema==="CENONE"&&!/\b(?:cenon[ei]|veglion[ei]|cena di (?:capodanno|san silvestro))\b/.test(text))return false;
+   if(intento.tema==="FAMILY"&&!/\b(?:famigli\w*|bambin\w*|bimb\w*|villaggio di babbo natale)\b/.test(text))return false;
+   if(intento.tema==="AMICI"&&!/\b(?:amic\w*|grupp\w*|dj|karaoke|quiz|concert\w*|sagr\w*|festival|aperitiv\w*|apericen\w*|serat\w*|pub|discotec\w*|live|degustazion\w*|trekking|mercatin\w*|passeggiat\w*)\b/.test(text))return false;
+   if(intento.tema==="APERITIVO_MUSICA"&&(!/\b(?:aperitiv[oi]|apericen[ae])\b/.test(text)||!/\b(?:music\w*|dj|live|jam session)\b/.test(text)))return false;
    const shift=n=>{const d=new Date(oggi+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
    const has=(start,end=start)=>tools.overlaps(ev,start,end);
    if(intento.modo==="TONIGHT"&&!tools.tonight(ev,oggi))return false;
@@ -108,7 +165,12 @@ function util(){
    if(intento.modo==="WEEKEND"){const [s,e]=tools.weekend(oggi);if(!has(oggi>s?oggi:s,e))return false;}
    if(intento.modo==="WEEKDAY"){const day=new Date(oggi+"T12:00:00Z").getUTCDay(),d=shift((intento.giorno-day+7)%7);if(!has(d))return false;}
    if(intento.sera&&!tools.evening(ev))return false;
-   return intento.parole.every(p=>text.includes(tools.norm(p)));
+   if(intento.fascia){
+     const orario=String(ev.dataTesto||"").match(/\b(?:ore\s+|dalle\s+)?([01]?\d|2[0-3])[:.]([0-5]\d)\b/i);
+     if(!orario||(intento.fascia==="mattina"?+orario[1]<5||+orario[1]>=12:+orario[1]<12||+orario[1]>=18))return false;
+   }
+   const tokens=text.split(" ");
+   return intento.parole.every(p=>tokens.some(t=>t.startsWith(p)||parolaSimile(p,t)));
  }
  return {parsePoster,socialUrl,socialLinkFromText,fridayCalendar,propostaPonderata,datiSegnalazione,interpretaRicerca,corrispondeRicerca};
 }
