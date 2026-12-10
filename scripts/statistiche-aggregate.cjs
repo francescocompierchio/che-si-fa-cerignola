@@ -6,7 +6,7 @@ const METRICS=["open","share","poster"];
 const valid=n=>Number.isSafeInteger(n)&&n>=0&&n<=Number.MAX_SAFE_INTEGER;
 const num=n=>valid(n)?n:null;
 const dateKey=now=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);
-function summarize(views,visits,registry,now=new Date()){
+function summarize(views,visits,registry,now=new Date(),duration=null){
  if(!valid(views)||!valid(visits)||!registry||typeof registry!=="object"||Array.isArray(registry))throw Error("Contatori non disponibili o non validi");
  const entries=Object.entries(registry);
  if(entries.length>20000)throw Error("Registro oltre il limite di sicurezza");
@@ -22,7 +22,8 @@ function summarize(views,visits,registry,now=new Date()){
   if(v.enabled===true)ranked.push(row);
  }
  const top=Object.fromEntries(METRICS.map(k=>[k,ranked.filter(r=>r[k]>0).sort((a,b)=>b[k]-a[k]||a.id.localeCompare(b.id)).slice(0,10).map(r=>({id:r.id,count:r[k]}))]));
- return {date:dateKey(now),capturedAt:now.toISOString(),views,visits,...totals,registered:entries.length,active:ranked.length,top};
+ const durationStats=duration&&valid(duration.seconds)&&valid(duration.openings)&&duration.openings>0?{durationSeconds:duration.seconds,durationOpenings:duration.openings}:{};
+ return {...durationStats,date:dateKey(now),capturedAt:now.toISOString(),views,visits,...totals,registered:entries.length,active:ranked.length,top};
 }
 function history(old,snapshot){
  if(!Array.isArray(old)||old.some(x=>!x||!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||!["views","visits",...METRICS].every(k=>valid(x[k]))))throw Error("Storico non valido: non sovrascrivere");
@@ -44,6 +45,7 @@ function dashboard(rows,snap){
   if(!snap.top[k].length)lines.push("Nessuna interazione rilevata.");
   else{lines.push("| Evento (ID pubblico) | Conteggio |","|---|---:|");for(const r of snap.top[k])lines.push("| "+r.id+" | "+fmt(r.count)+" |");}
  }
+ if(valid(snap.durationSeconds)&&valid(snap.durationOpenings)&&snap.durationOpenings>0){const mean=Math.round(snap.durationSeconds/snap.durationOpenings);lines.push("","## Durata di consultazione (privata)","","Tempo totale in primo piano: "+fmt(snap.durationSeconds)+" secondi · aperture campionate: "+fmt(snap.durationOpenings)+".","Media cumulativa stimata: "+Math.floor(mean/60)+" min "+mean%60+" s per apertura campionata.","Non sono persone uniche: nessun identificativo e nessuna durata per singola persona. Invii persi o schede sospese possono sottostimare i dati.");}else lines.push("","## Durata di consultazione (privata)","","Nessun campione disponibile: non stimare la durata.");
  lines.push("","## Altre misurazioni","","[Google Analytics GA4 — utenti consenzienti](https://analytics.google.com/analytics/web/#/p565298299/reports/intelligenthome) · [Tempo reale GA4](https://analytics.google.com/analytics/web/#/p565298299/realtime/overview) · [Cloudflare Web Analytics](https://dash.cloudflare.com/)","","Non sommare GA4 e Firebase: misurano popolazioni e metriche differenti. Non ricavare visitatori unici dai contatori.","");
  return lines.join("\n");
 }
@@ -56,8 +58,8 @@ async function main(){
  const app=initializeApp({credential:cert(credential),databaseURL:"https://chesifa-cerignola-default-rtdb.europe-west1.firebasedatabase.app"});
  try{
   const db=getDatabase(app);
-  const [v,h,e]=await Promise.all(["statistiche/visualizzazioniTotali","statistiche/visiteTotali","statisticheEventi"].map(p=>db.ref(p).get()));
-  const snap=summarize(v.val(),h.val(),e.val());
+  const [v,h,e,d]=await Promise.all(["statistiche/visualizzazioniTotali","statistiche/visiteTotali","statisticheEventi","statisticheDurata"].map(p=>db.ref(p).get()));
+  const snap=summarize(v.val(),h.val(),e.val(),new Date(),d.val());
   const dir=path.join(dest,"statistiche"),file=path.join(dir,"storico.json");
   const previous=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,"utf8")):[];
   const rows=history(previous,snap);

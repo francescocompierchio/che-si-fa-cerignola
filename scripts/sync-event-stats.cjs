@@ -24,6 +24,16 @@ const same=(a,b)=>JSON.stringify(canon(a))===JSON.stringify(canon(b));
    const confirmed=await db.getRulesJSON();
    if(!same(confirmed?.rules?.statisticheEventi,wanted))throw Error("Regole non confermate");
   }
+  // Solo nuovo nodo dedicato; nessun ampliamento dei permessi esistenti.
+  const durationWanted=JSON.parse(fs.readFileSync("duration-stats.rules.json","utf8")).rules.statisticheDurata;
+  const currentRules=await db.getRulesJSON();
+  if(![undefined,false,"false"].includes(currentRules.rules[".read"])||![undefined,false,"false"].includes(currentRules.rules[".write"]))throw Error("Durata: permessi superiori non compatibili con lettura privata");
+  if(currentRules.rules.statisticheDurata===undefined){
+    await db.setRules(JSON.stringify({...currentRules,rules:{...currentRules.rules,statisticheDurata:durationWanted}}));
+  }
+  const confirmedDuration=await db.getRulesJSON();
+  if(!same(confirmedDuration?.rules?.statisticheDurata,durationWanted))throw Error("Durata: regole non confermate");
+  console.log("Regole durata privata verificate.");
   const automatic=JSON.parse(fs.readFileSync("eventi.json","utf8"));
   const match=fs.readFileSync("index.html","utf8").match(/const eventiEditoriali = (\[[\s\S]*?\]);/);
   if(!Array.isArray(automatic)||!match)throw Error("Archivio non valido");

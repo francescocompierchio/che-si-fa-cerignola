@@ -18,7 +18,7 @@
   <script src="app-extras.js?v=4"></script>
   <script src="quick-report.js?v=6"></script>
   <script src="event-page.js?v=70" defer></script>
-  <script src="metrics.js?v=35"></script>
+  <script src="metrics.js?v=36"></script>
 
   <meta charset="UTF-8" />
   <script>
@@ -1577,7 +1577,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
   .mobile-dock .dock-btn{min-height:44px}
 }
 </style>
-  <link rel="stylesheet" href="community.css?v=9">
+  <link rel="stylesheet" href="community.css?v=10">
 </head>
 <body>
 
@@ -2927,7 +2927,22 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     "descrizione": "Laboratorio creativo dedicato alla decorazione del panettone artigianale, accompagnato da un aperitivo. Verifica accesso e disponibilità presso il locale.",
     "costo": "Consulta la fonte",
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/panettone-lab-laboratorio-di-decorazione-del-panettone-artigianale-e-aperitivo-minami-restaurant-lounge-manfredonia-3-dicembre-2026/"
-  }
+  },
+{
+  "tipoContenuto": "evento",
+  "citta": "Bari",
+  "categoria": "Musica & Concerti",
+  "luogo": "Piazza della Libertà (sede prevista, da confermare)",
+  "indirizzoMappa": "Piazza della Libertà, Bari, Italia",
+  "fonteUrl": "https://www.baritomorrow.it/capodanno-2027-a-bari-il-comune-prepara-il-concertone-del-31-dicembre/",
+  "inEvidenza": false,
+  "titolo": "Capodanno 2027 in piazza a Bari – programma in aggiornamento",
+  "dataTesto": "Gio 31 Dic 2026 · Programma, sede definitiva e orario da confermare",
+  "dataInizio": "2026-12-31",
+  "dataFine": "2027-01-01",
+  "costo": "Concerto pubblico previsto · accesso da confermare",
+  "descrizione": "Il Comune sta organizzando l'appuntamento musicale pubblico di San Silvestro. Piazza della Libertà è indicata come sede prevista dalle guide locali, ma il programma ufficiale, gli artisti, la sede definitiva e gli orari non sono ancora comunicati. Scheda preliminare aggiornata al 10 dicembre 2026. Non sono annunciati cenoni o feste private. Fonti: BariTomorrow (4 dicembre) e Visita Bari (6 dicembre). Verificare il programma del Comune prima di partire."
+}
 ];
     let tuttiEventiAttivi = [];
     let filtroAttivo = "ALL";
@@ -3581,7 +3596,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 
     function mostraOnline(valore) {
       const pill = document.getElementById("live-pill");
-      const valido=Number.isSafeInteger(valore)&&valore>=3;
+      const valido=Number.isSafeInteger(valore)&&valore>=2;
       document.getElementById("online-users-count").textContent=valido?valore.toLocaleString("it-IT"):"";
       pill.style.display=valido?"inline-flex":"none";
     }

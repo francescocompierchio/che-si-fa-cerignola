@@ -18,3 +18,17 @@ test("stesso giorno idempotente, differenze e reset",()=>{
  assert.ok(dashboard(c,b).includes("| 2026-12-11 | 10 | 5 | 0 | 0 | 0 |"));
  assert.ok(!JSON.stringify(c).includes('"top"'));
 });
+
+test("durata privata aggregata, nessun dato individuale",()=>{
+ const a=summarize(100,50,registry,new Date("2026-12-10T12:00:00Z"),{seconds:125,openings:2});
+ assert.equal(a.durationSeconds,125);assert.ok(dashboard([a],a).includes("1 min 3 s"));
+ assert.ok(dashboard([],summarize(100,50,registry)).includes("Nessun campione disponibile"));
+});
+test("timer conta solo primo piano, rispetta rifiuto ed esclusione, nessun ID",()=>{
+ const {csfVisibleDuration}=require("../metrics.js");
+ let now=0,visible=true,allowed=true,writes=[];
+ const d=csfVisibleDuration({clock:()=>now,allowed:()=>allowed,visible:()=>visible,write:(s,o)=>writes.push([s,o])});
+ d.step();now=30000;d.step();now=35000;visible=false;d.step();now=95000;d.step();visible=true;d.step();now=105000;d.step();
+ assert.deepEqual(writes,[[30,1],[5,0],[10,0]]);
+ allowed=false;now=120000;d.step();assert.equal(writes.length,3);
+});
