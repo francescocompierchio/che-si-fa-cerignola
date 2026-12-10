@@ -2,10 +2,10 @@ name: Statistiche aggregate private
 on:
   pull_request:
     branches: [main]
-    paths: ['scripts/statistiche-aggregate.cjs','tests/statistiche-aggregate.cjs','.github/workflows/statistiche-aggregate.yml']
+    paths: ['scripts/statistiche-aggregate.cjs','scripts/tendenze.cjs','tests/statistiche-aggregate.cjs','.github/workflows/statistiche-aggregate.yml']
   push:
     branches: [main]
-    paths: ['scripts/statistiche-aggregate.cjs','tests/statistiche-aggregate.cjs','.github/workflows/statistiche-aggregate.yml']
+    paths: ['scripts/statistiche-aggregate.cjs','scripts/tendenze.cjs','tests/statistiche-aggregate.cjs','.github/workflows/statistiche-aggregate.yml']
   schedule:
     - cron: '12 5 * * *'
   workflow_dispatch:
@@ -64,7 +64,7 @@ jobs:
           set -euo pipefail
           git config user.name "CheSiFa Bot"
           git config user.email "bot@users.noreply.github.com"
-          git add -- statistiche/storico.json statistiche/dashboard.md
+          git add -- statistiche/storico.json statistiche/dashboard.md statistiche/tendenze-stato.json statistiche/tendenze.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -qm "Rilevazione aggregata giornaliera"
           git push --quiet origin HEAD:refs/heads/statistiche-aggregate

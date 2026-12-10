@@ -1652,6 +1652,10 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       <ul id="csf-tonight-list" class="csf-tonight-list" hidden></ul>
       <button type="button" id="csf-tonight-weekend" hidden>Vedi il weekend</button>
     </section>
+    <section id="csf-tendenze" class="csf-tonight" aria-labelledby="csf-tendenze-title" hidden>
+      <h2 id="csf-tendenze-title">In tendenza</h2>
+      <ul id="csf-tendenze-lista" class="csf-tonight-list"></ul>
+    </section>
     <section id="saved-plan-share" class="saved-plan-share" hidden><div><strong>Il tuo piano è pronto?</strong><span>Condividi in un messaggio tutti gli eventi e le idee che hai salvato</span></div><button type="button" id="btn-share-saved-plan" class="discovery-btn active">↗ Condividi il mio piano</button></section>
     <section id="csf-preferenze-personali" class="csf-tonight" aria-labelledby="csf-preferenze-title" hidden>
       <h2 id="csf-preferenze-title">Preferenze e seguiti</h2>
@@ -3000,6 +3004,26 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     "costo": "Accesso secondo il programma del Villaggio · Prezzo non indicato",
     "descrizione": "Concerto dal vivo di Antonio Losacco Band nel Villaggio di Natale in Piazza Giuseppe Garibaldi, dalle 19:00 alle 20:00 del primo gennaio. Data, luogo e orario pubblicati nel calendario ufficiale Natale a Bari 2026. Evento distinto dal concertone di San Silvestro. L'immagine è la locandina generale ufficiale della rassegna, non una locandina dedicata al gruppo.",
     "locandinaUrl": "https://www.nataleabari.it/wp-content/uploads/2026/12/Social-Natale-a-Bari_hero-verticale-scaled.png"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Orta Nova",
+    "categoria": "Musica & Concerti",
+    "luogo": "Piazza Pietro Nenni e corso cittadino",
+    "indirizzoMappa": "Piazza Pietro Nenni, Orta Nova",
+    "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/la-notte-piu-lunga-che-ci-sia-194769",
+    "inEvidenza": false,
+    "titolo": "La notte più lunga che ci sia",
+    "dataTesto": "Sab 12 Dic 2026 · Orario del concerto da verificare",
+    "dataInizio": "2026-12-12",
+    "dataFine": "2026-12-12",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Serata di Natale in Piazza Pietro Nenni e nel centro di Orta Nova, con stand e il concerto Christmas di Antonino.",
+    "locandinaUrl": "https://puglia.piazzainfesta.it/locandina/33554",
+    "organizzatore": "Pro Loco di Orta Nova e Comune di Orta Nova",
+    "artisti": [
+      "Antonino"
+    ]
   }
 ];
     let tuttiEventiAttivi = [];
@@ -3428,15 +3452,24 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     const sezionePianoWeekend = document.getElementById("csf-weekend-plan");
     const listaTappeWeekend = document.getElementById("csf-weekend-stops");
     const salvaTappeWeekend = document.getElementById("csf-save-weekend-plan");
+    const PIANO_WEEKEND_KEY = "csf_piano_weekend_v1";
     let programmaWeekend = [];
     function renderPianoWeekend(eventi) {
       programmaWeekend = [];
       sezionePianoWeekend.hidden = true;
-      if (modalitaRapida !== "WEEKEND") return;
-      const orologio = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",hour:"numeric",minute:"numeric",hourCycle:"h23"});
-      const [ore,minuti] = orologio.format(new Date()).split(":").map(Number);
-      programmaWeekend = CsfEventTools.tappeWeekend(eventi,oggi,ore*60+minuti);
-      if (!programmaWeekend.length) return;
+      if (modalitaRapida === "WEEKEND") {
+        const orologio = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",hour:"numeric",minute:"numeric",hourCycle:"h23"});
+        const [ore,minuti] = orologio.format(new Date()).split(":").map(Number);
+        programmaWeekend = CsfEventTools.tappeWeekend(eventi,oggi,ore*60+minuti);
+      } else if (modalitaRapida === "FAVORITES") {
+        const mappa = new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));
+        programmaWeekend = leggiListaLocale(PIANO_WEEKEND_KEY).slice(0,4)
+          .filter(tappa=>tappa && typeof tappa.label==="string" && mappa.has(tappa.chiave) && preferiti.has(tappa.chiave))
+          .map(({chiave,label})=>({ev:mappa.get(chiave),label}));
+      }
+      if (programmaWeekend.length < 2) return;
+      document.getElementById("csf-weekend-plan-title").textContent=modalitaRapida==="FAVORITES"?
+        "Il tuo programma salvato":"Un programma per il weekend";
       const tappe = programmaWeekend.map(({ev,label})=>{
         const riga=document.createElement("li"), titolo=document.createElement("strong"), info=document.createElement("small");
         titolo.textContent=label+" · "+ev.titolo;
@@ -3445,12 +3478,20 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         return riga;
       });
       listaTappeWeekend.replaceChildren(...tappe);
-      const tuttoSalvato=programmaWeekend.every(({ev})=>preferiti.has(chiaveEvento(ev)));
+      const salvato=leggiListaLocale(PIANO_WEEKEND_KEY);
+      const tuttoSalvato=programmaWeekend.length===salvato.length&&programmaWeekend.every(({ev},i)=>
+        chiaveEvento(ev)===salvato[i]?.chiave&&preferiti.has(chiaveEvento(ev)));
+      salvaTappeWeekend.hidden=modalitaRapida==="FAVORITES";
       salvaTappeWeekend.disabled=tuttoSalvato;
       salvaTappeWeekend.textContent=tuttoSalvato?"Tappe già nei Salvati":"Salva le tappe";
       sezionePianoWeekend.hidden=false;
     }
     salvaTappeWeekend.addEventListener("click",()=>{
+      const elenco=programmaWeekend.map(({ev,label})=>({chiave:chiaveEvento(ev),label}));
+      if(!salvaListaLocale(PIANO_WEEKEND_KEY,elenco)){
+        mostraToast("Programma non salvato sul dispositivo");
+        return;
+      }
       for(const {ev} of programmaWeekend)preferiti.add(chiaveEvento(ev));
       salvaPreferiti();
       salvaTappeWeekend.disabled=true;
@@ -3786,6 +3827,46 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       const tB = (evB.titolo || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
       return tA.length >= 8 && tB.length >= 8 && (tA === tB || tA.includes(tB) || tB.includes(tA));
     }
+
+    const contenitoreTendenze = document.getElementById("csf-tendenze");
+    let rilevazioneTendenze;
+    function mostraSchedaAgenda(evento) {
+      const chiave = chiaveEvento(evento);
+      const scheda = [...container.querySelectorAll("details[data-event-key]")].find(el => el.dataset.eventKey === chiave);
+      if (!scheda) return;
+      scheda.open = true;
+      scheda.querySelector("summary").focus({preventScroll:true});
+      scheda.scrollIntoView({block:"start"});
+    }
+    function renderTendenze(eventi) {
+      contenitoreTendenze.hidden = true;
+      if (!rilevazioneTendenze || modalitaRapida !== "ALL" || filtroAttivo !== "ALL" ||
+          filtroSmart !== "ALL" || dataSelezionata || queryRicerca.trim() || location.hash.startsWith("#evento=")) return;
+      const eta = Date.now() - Date.parse(rilevazioneTendenze.rilevataIl);
+      if (!(eta >= 0 && eta <= 52 * 3600000)) return;
+      const mappa = new Map(eventi.map(ev=>[CsfEventTools.id(ev),ev]));
+      const lista = rilevazioneTendenze.ids.map(id=>mappa.get(id)).filter(ev=>ev && ev.tipoContenuto!=="esperienza");
+      if (!lista.length) return;
+      document.getElementById("csf-tendenze-lista").replaceChildren(...lista.map(evento=>{
+        const riga = document.createElement("li"), pulsante = document.createElement("button");
+        pulsante.type = "button";
+        pulsante.className = "csf-tonight-event";
+        pulsante.textContent = evento.titolo+" · "+evento.citta;
+        pulsante.addEventListener("click",()=>mostraSchedaAgenda(evento));
+        riga.append(pulsante);
+        return riga;
+      }));
+      contenitoreTendenze.hidden = false;
+    }
+    fetch("eventi/tendenze.json",{cache:"no-cache"}).then(r=>r.ok?r.text():null).then(testo=>{
+      if(!testo||testo.length>4096)return;
+      const dati=JSON.parse(testo);
+      if(!Array.isArray(dati.ids)||dati.ids.length>4||
+        !dati.ids.every(id=>typeof id==="string"&&/^[a-z0-9-]{1,180}$/.test(id))||
+        new Set(dati.ids).size!==dati.ids.length)return;
+      rilevazioneTendenze=dati;
+      renderTendenze(tuttiEventiAttivi);
+    }).catch(()=>{});
 
     function recordEventoValido(ev) {
       return ev && typeof ev==="object" && ["titolo","citta","luogo","dataInizio","dataFine"].every(k=>typeof ev[k]==="string"&&ev[k].trim()) && /^\d{4}-\d{2}-\d{2}$/.test(ev.dataInizio) && /^\d{4}-\d{2}-\d{2}$/.test(ev.dataFine) && !Number.isNaN(Date.parse(ev.dataInizio)) && !Number.isNaN(Date.parse(ev.dataFine)) && new Date(ev.dataInizio).toISOString().slice(0,10)===ev.dataInizio && new Date(ev.dataFine).toISOString().slice(0,10)===ev.dataFine && ev.dataInizio<=ev.dataFine && ["categoria","descrizione","costo","adattoA","tipoEsperienza","fonteUrl","locandinaUrl","dataTesto","indirizzoMappa"].every(k=>ev[k]==null||typeof ev[k]==="string");
@@ -4682,6 +4763,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       renderPianoWeekend(filtrati);
       renderPreferenzePersonali();
       renderConsigliPersonali(filtrati);
+      renderTendenze(filtrati);
       const optionsStatus = document.getElementById("csf-options-status");
       if(optionsStatus){
         const dateLabel = fineDataSelezionata ? "Capodanno" : dataSelezionata ? new Date(dataSelezionata+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"}) : filtroSmart==="TOMORROW" ? "Domani" : filtroSmart==="TONIGHT" ? "Stasera" : "Tutte le date";

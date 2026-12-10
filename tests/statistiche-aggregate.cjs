@@ -32,3 +32,16 @@ test("timer conta solo primo piano, rispetta rifiuto ed esclusione, nessun ID",(
  assert.deepEqual(writes,[[30,1],[5,0],[10,0]]);
  allowed=false;now=120000;d.step();assert.equal(writes.length,3);
 });
+
+test("tendenze: incrementi recenti, esposizioni minime, reset e output pubblico minimo",()=>{
+ const {osservazione,calcolaTendenze,convalidaPubblico}=require("../scripts/tendenze.cjs");
+ const record=(poster,open,share)=>({enabled:true,posterEnabled:true,poster:{count:poster},open:{count:open},share:{count:share}});
+ const prima=osservazione({osservato:record(30,8,2),storico:record(2000,600,80),reset:record(40,8,2),anomalo:record(100,80,0)},new Date("2026-12-10T05:00:00Z"));
+ const dopo=osservazione({osservato:record(45,12,4),storico:record(2020,602,82),reset:record(50,1,1),anomalo:record(120,380,1),nuovo:record(50,30,4)},new Date("2026-12-11T05:00:00Z"));
+ assert.deepEqual(calcolaTendenze(prima,dopo).ids,["osservato"]);
+ assert.deepEqual(calcolaTendenze(dopo,dopo).ids,[]);
+ assert.deepEqual(calcolaTendenze(null,dopo).ids,[]);
+ const pubblica=convalidaPubblico({...calcolaTendenze(prima,dopo),raw:prima.eventi},Date.parse(dopo.rilevataIl));
+ assert.deepEqual(pubblica,{rilevataIl:dopo.rilevataIl,ids:["osservato"]});
+ assert.equal(convalidaPubblico(pubblica,Date.parse("2026-12-14T05:00:00Z")),null);
+});
