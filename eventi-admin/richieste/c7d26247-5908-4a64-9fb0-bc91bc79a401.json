@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "c7d26247-5908-4a64-9fb0-bc91bc79a401",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Circo Città di Roma – spettacoli delle feste",
+    "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Circo Città di Roma",
+    "dataInizio": "2026-12-25",
+    "dataFine": "2026-12-29",
+    "dataTesto": "25–29 dicembre · 25 alle 19:30; 26–29 alle 17:00 e 19:30",
+    "indirizzoMappa": "Viale Carlo Alberto Dalla Chiesa, Cerignola (FG)",
+    "descrizione": "Debutto il 25 dicembre alle 19:30. Nei giorni 26, 27, 28 e 29 dicembre due spettacoli, alle 17:00 e alle 19:30. Acrobazia, giocoleria e K-pop tribute; durata circa due ore. Riposo 30 e 31 dicembre e 5 gennaio. Il programma riprende il 1° gennaio. Tariffa debutto in poltrona 7 € + 1 € di commissione online; altre date con prezzi differenziati. Verificare disponibilità in biglietteria.",
+    "costo": "Debutto 8 € totali online; altre date da 10 €",
+    "fonteUrl": "https://bigliettoprenotato.it/evento/circo-citta-di-roma-a-cerignola/",
+    "inEvidenza": false
+  }
+}
