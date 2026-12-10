@@ -633,8 +633,10 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.ok(await page.evaluate(()=>{
       const map=new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));
       const rows=[...document.querySelectorAll("#events-container details")].map(el=>map.get(el.dataset.eventKey)).filter(ev=>ev&&ev.tipoContenuto!=="esperienza");
-      return rows.every((ev,i)=>i===0||giornoAgenda(rows[i-1])<=giornoAgenda(ev));
-    }),"La cronologia delle date disponibili precede l'evidenza");
+      const prioritaria=ev=>comuneAgenda(ev.citta)==="cerignola"&&giornoAgenda(ev)<=spostaGiorniISO(oggi,3);
+      return rows.every((ev,i)=>i===0||Number(prioritaria(rows[i-1]))>Number(prioritaria(ev))||
+        (prioritaria(rows[i-1])===prioritaria(ev)&&giornoAgenda(rows[i-1])<=giornoAgenda(ev)));
+    }),"In Esplora gli eventi imminenti di Cerignola precedono le altre date");
     assert.ok(ordinati.length>0);
     const esitoOrdine=await page.evaluate(()=>{
       const fixture=(titolo,citta,dataInizio,inEvidenza=false,tipoContenuto="evento")=>({titolo,citta,dataInizio,inEvidenza,tipoContenuto});

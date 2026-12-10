@@ -27,6 +27,10 @@ function strumenti(){
  if(!a||!b||a.tipoContenuto==="esperienza"||b.tipoContenuto==="esperienza"||!norm(a.citta)||norm(a.citta)!==norm(b.citta)||!validDate(a.dataInizio)||a.dataInizio!==b.dataInizio||(a.dataFine||a.dataInizio)!==(b.dataFine||b.dataInizio))return false;
  const ta=norm(a.titolo),tb=norm(b.titolo);
  const la=norm(a.luogo),lb=norm(b.luogo);
+ const sagraCanosa=ev=>norm(ev.citta)==="canosa di puglia" &&
+   /\bsagra (?:della )?(?:sfogliatella|sfegghj[eè]te)\b/.test(norm(ev.titolo)) &&
+   /\b(?:piazza vittorio veneto|villa comunale aldo moro)\b/.test(norm(ev.luogo));
+ if(sagraCanosa(a)&&sagraCanosa(b))return true;
  const divineClub=norm(a.citta)==="bisceglie"&&[la,lb].every(l=>["divine club","divine club invernale","divinae follie"].includes(l));
  // Identità di biglietteria stabile: slug diversi, stesso ID, data e sede.
  const xceedId=ev=>{
