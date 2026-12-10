@@ -4,6 +4,8 @@
   const config=window.CSF_COMMUNITY_CONFIG;
   if(!config || config.enabled!==true || !config.firebase || !config.firebase.projectId ||
      !config.firebase.databaseURL || config.firebase.projectId==="chesifa-cerignola" || /chesifa-cerignola-default-rtdb/i.test(config.firebase.databaseURL)) return;
+  const guestMode=config.guestMode===true;
+  let guestActive=false;
   const $=(tag,text,attrs={})=>{
     const n=document.createElement(tag);
     if(text!==null)n.textContent=text;
@@ -17,11 +19,11 @@
   const close=$("button","Chiudi",{type:"button","aria-label":"Chiudi community"});
   const header=$("header");header.append(title,close);
   const status=$("div","",{id:"csfc-status",role:"status"});
-  const info=$("small","Il tuo indirizzo Google completo sarà visibile agli iscritti quando pubblichi un messaggio. Non condividere altri dati personali.",{id:"csfc-email-notice"});
+  const info=$("small",guestMode?"Accesso ospite senza email. Non condividere dati personali.":"Il tuo indirizzo Google completo sarà visibile agli iscritti quando pubblichi un messaggio. Non condividere altri dati personali.",{id:"csfc-email-notice"});
   const feed=$("div",null,{id:"csfc-feed",role:"log","aria-label":"Messaggi approvati"});
   const rulesNotice=$("small","Community riservata ai maggiorenni. ",{id:"csfc-rules-notice"});
   const privacy=$("a","Regole e informativa privacy",{href:"community-privacy.html",target:"_blank",rel:"noopener noreferrer"});rulesNotice.append(privacy);
-  const login=$("button","Accedi con Google",{type:"button",class:"csfc-primary"});
+  const login=$("button",guestMode?"Accesso amministratore":"Accedi con Google",{type:"button",class:"csfc-primary"});
   const browserHint=$("small","L’accesso si apre nella stessa pagina e torna direttamente alla Community.",{hidden:""});
   const logout=$("button","Esci",{type:"button",hidden:"",class:"csfc-logout"});
   const actions=$("div",null,{class:"csfc-header-actions"});actions.append(logout,close);header.append(actions);
@@ -52,7 +54,7 @@
     await new Promise((resolve,reject)=>{const s=$("script",null,{src:"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"});s.onload=resolve;s.onerror=reject;document.head.append(s);});
   }
   function beginGoogle(){
-    if(panel.hidden||user||login.disabled)return;
+    if(panel.hidden||(user&&!user.isAnonymous)||login.disabled)return;
     try{
       login.disabled=true;
       status.textContent="Apertura accesso Google…";
@@ -86,20 +88,25 @@
   async function refresh(){
     stop();const g=generation;moderator=false;blocked=false;
     const signed=!!user;
-    login.hidden=signed;login.disabled=false;rulesNotice.hidden=false;logout.hidden=!signed;form.hidden=true;mod.hidden=true;browserHint.hidden=signed;
-    if(!signed){status.textContent="Accedi con Google per leggere e partecipare.";return;}
+    guestActive=false;
+    login.hidden=signed&&!user.isAnonymous;login.textContent=guestMode?"Accesso amministratore":"Accedi con Google";login.disabled=false;rulesNotice.hidden=false;logout.hidden=!signed||!!user.isAnonymous;form.hidden=true;mod.hidden=true;browserHint.hidden=signed;
+    info.textContent=guestMode?"Accesso ospite senza email. I messaggi vengono moderati; usa la chat senza condividere dati personali.":"Il tuo indirizzo Google completo sarà visibile agli iscritti quando pubblichi un messaggio. Non condividere altri dati personali.";
+    if(!signed){status.textContent=guestMode?"Accesso ospite non disponibile. Riapri la Community per riprovare.":"Accedi con Google per leggere e partecipare.";return;}
     db.goOnline();status.textContent="Connessione…";
     try{
-      const [m,b,c]=await Promise.all([db.ref("moderators/"+user.uid).once("value"),db.ref("bans/"+user.uid).once("value"),db.ref("settings/open").once("value")]);
+      const [m,b,c,guest]=await Promise.all([db.ref("moderators/"+user.uid).once("value"),db.ref("bans/"+user.uid).once("value"),db.ref("settings/open").once("value"),guestMode?db.ref("settings/guestOpen").once("value"):Promise.resolve(null)]);
       if(g!==generation||panel.hidden)return;
-      moderator=m.val()===true;blocked=b.val()===true;
+      moderator=!user.isAnonymous&&user.emailVerified===true&&m.val()===true;blocked=b.val()===true;
+      guestActive=guestMode&&guest?.val()===true;
       if(c.val()!==true){status.textContent="Community non ancora aperta.";return;}
       if(blocked){status.textContent="Account sospeso dalla community.";return;}
       const verified=identityFromEmail(user);
-      if(!verified){status.textContent="Non è disponibile un indirizzo Google verificato compatibile.";return;}
-      identity.textContent="Scrivi come "+verified.email+" (visibile agli iscritti).";
+      if(!guestActive&&!verified){login.textContent="Accedi con Google";status.textContent="Accesso ospite non ancora aperto.";return;}
+      identity.textContent=guestActive?"Scrivi come ospite con alias automatico.":("Scrivi come "+verified.email+" (visibile agli iscritti).");
+      if(!guestActive)info.textContent="Il tuo indirizzo Google completo sarà visibile agli iscritti quando pubblichi un messaggio. Non condividere altri dati personali.";
       status.textContent=persistenceLimited?"Accesso riuscito. Il browser potrebbe non conservare la sessione.":"Controllo automatico prima della pubblicazione.";form.hidden=false;
-      listen(db.ref("published").orderByKey().limitToLast(40),snap=>{
+      const feedPath=guestActive?"guestPublished":"published";
+      listen(db.ref(feedPath).orderByKey().limitToLast(40),snap=>{
         feed.replaceChildren();
         if(!snap.exists()){feed.append($("div","Inizia la conversazione! Quali eventi consigli?",{class:"csfc-empty"}));return;}
         snap.forEach(child=>{
@@ -110,7 +117,10 @@
             status.textContent="Segnalazione inviata.";
           }));
           a.classList.add("csfc-bubble");
-          if(v.nick===verified.email)a.classList.add("csfc-bubble-own");
+          if(!guestActive&&v.nick===verified?.email)a.classList.add("csfc-bubble-own");
+          if(moderator&&guestActive){
+            h.append(button("Rimuovi",async()=>{if(!confirm("Rimuovere il messaggio?"))return;await db.ref().update({["guestPublished/"+child.key]:null,["authors/"+child.key]:null});}),button("Blocca autore",async()=>{if(!confirm("Bloccare l’autore e rimuovere il messaggio?"))return;const author=(await db.ref("authors/"+child.key).once("value")).val();if(typeof author!=="string"||!author)throw Error("missing author");await db.ref().update({["bans/"+author]:true,["guestPublished/"+child.key]:null,["authors/"+child.key]:null});}));
+          }
           a.append(h,$("p",safeText(v.text)));
           if(Number.isFinite(v.createdAt)){const date=new Date(v.createdAt);if(!Number.isNaN(date.getTime()))a.append($("time",date.toLocaleString("it-IT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"}),{datetime:date.toISOString()}));}
           feed.append(a);
@@ -133,14 +143,14 @@
           for(const [uid,v] of reports){
             const a=$("article");a.append($("p","Messaggio segnalato: "+safeText(v.messageId)));
             const details=$("p","Caricamento del contenuto segnalato…");a.append(details);
-            db.ref("published/"+v.messageId).once("value").then(s=>{
-              const m=s.val();details.textContent=m?safeText(m.nick)+": "+safeText(m.text):"Messaggio già rimosso.";
+            Promise.all([db.ref("published/"+v.messageId).once("value"),guestMode?db.ref("guestPublished/"+v.messageId).once("value"):Promise.resolve(null)]).then(([legacy,guest])=>{
+              const m=guest?.val()||legacy.val();details.textContent=m?safeText(m.nick)+": "+safeText(m.text):"Messaggio già rimosso.";
             }).catch(()=>{details.textContent="Contenuto non disponibile.";});
-            a.append(button("Rimuovi messaggio",async()=>{if(!confirm("Rimuovere questo messaggio?"))return;const ch={};ch["published/"+v.messageId]=null;ch["authors/"+v.messageId]=null;ch["reports/"+uid+"/state"]="resolved";await db.ref().update(ch);}),button("Sospendi autore e rimuovi",async()=>{
+            a.append(button("Rimuovi messaggio",async()=>{if(!confirm("Rimuovere questo messaggio?"))return;const ch={};ch["published/"+v.messageId]=null;if(guestMode)ch["guestPublished/"+v.messageId]=null;ch["authors/"+v.messageId]=null;ch["reports/"+uid+"/state"]="resolved";await db.ref().update(ch);}),button("Sospendi autore e rimuovi",async()=>{
               if(!confirm("Sospendere l'autore e rimuovere il messaggio?"))return;
               const author=(await db.ref("authors/"+v.messageId).once("value")).val();
               if(typeof author!=="string"||!author)throw Error("missing author");
-              const ch={};ch["bans/"+author]=true;ch["published/"+v.messageId]=null;ch["authors/"+v.messageId]=null;ch["reports/"+uid+"/state"]="resolved";await db.ref().update(ch);
+              const ch={};ch["bans/"+author]=true;ch["published/"+v.messageId]=null;if(guestMode)ch["guestPublished/"+v.messageId]=null;ch["authors/"+v.messageId]=null;ch["reports/"+uid+"/state"]="resolved";await db.ref().update(ch);
             }),button("Archivia",()=>db.ref("reports/"+uid+"/state").set("resolved")));mod.append(a);
           }
         };
@@ -148,17 +158,17 @@
       }
     }catch{if(g===generation)error();}
   }
-  async function open(){if(opening)return;opening=true;panel.hidden=false;toggle.setAttribute("aria-expanded","true");status.textContent="Caricamento…";try{await init();if(!panel.hidden)await refresh();}catch{error();}finally{opening=false;}}
+  async function open(){if(opening)return;opening=true;panel.hidden=false;toggle.setAttribute("aria-expanded","true");status.textContent="Caricamento…";try{await init();if(guestMode&&!auth.currentUser){try{const result=await auth.signInAnonymously();user=result.user;}catch{/* Il login amministratore resta utilizzabile se Anonymous non è attivo. */}}if(!panel.hidden)await refresh();}catch{error();}finally{opening=false;}}
   function shut(){panel.hidden=true;browserHint.hidden=true;toggle.setAttribute("aria-expanded","false");stop();toggle.focus();}
   toggle.onclick=()=>panel.hidden?open():shut();close.onclick=shut;
   panel.addEventListener("keydown",e=>{if(e.key==="Escape")shut();});
   login.onclick=beginGoogle;
-  logout.onclick=async()=>{try{await auth.signOut();}catch{error();}};
+  logout.onclick=async()=>{try{await auth.signOut();if(guestMode){const result=await auth.signInAnonymously();user=result.user;await refresh();}}catch{error();}};
   form.onsubmit=async e=>{
     e.preventDefault();if(!user||blocked)return;
-    const verified=identityFromEmail(user),t=msg.value.trim();if(!verified||!checkText(t)){status.textContent="Usa 1–300 caratteri per il messaggio, senza link o recapiti.";return;}
+    const verified=identityFromEmail(user),t=msg.value.trim();if((!guestActive&&!verified)||!checkText(t)){status.textContent="Usa 1–300 caratteri per il messaggio, senza link o recapiti.";return;}
     send.disabled=true;
-    const submission={nick:verified.nick,domain:verified.domain,email:verified.email,shareEmail:true,text:t,createdAt:firebase.database.ServerValue.TIMESTAMP,state:"pending"};
+    const submission=guestActive?{guest:true,text:t,createdAt:firebase.database.ServerValue.TIMESTAMP,state:"pending"}:{nick:verified.nick,domain:verified.domain,email:verified.email,shareEmail:true,text:t,createdAt:firebase.database.ServerValue.TIMESTAMP,state:"pending"};
     try{await db.ref("submissions/"+user.uid).set(submission);msg.value="";status.textContent="Messaggio ricevuto. In attesa del controllo.";}catch{send.disabled=false;status.textContent="Invio non riuscito. Riprova tra poco; il controllo potrebbe essere temporaneamente non disponibile.";}
   };
   // Il callback torna qui e riapre automaticamente il pannello.
