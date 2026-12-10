@@ -361,6 +361,24 @@ URL:https://chesifacerignola.it/eventi/barletta-2026-12-12-the-peak.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:trani-2026-12-12-trani-si-accende-con-la-musica-gospel-in-piazza-duomo-
+ il-concerto-dei-gospel-italian@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Trani si accende con la musica Gospel: in piazza Duomo il concerto 
+ dei Gospel Italian – Trani
+LOCATION:piazza Duomo\, Trani
+DESCRIPTION:Sab 12 Dic 2026 · Ore 20:30\nAppuntamento sabato 12 dicembre a
+ lle ore 20:30. Ingresso gratuito.\nAccesso: Ingresso gratuito\nVerifica va
+ riazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi
+ /trani-2026-12-12-trani-si-accende-con-la-musica-gospel-in-piazza-duomo-il
+ -concerto-dei-gospel-italian.html
+URL:https://chesifacerignola.it/eventi/trani-2026-12-12-trani-si-accende-co
+ n-la-musica-gospel-in-piazza-duomo-il-concerto-dei-gospel-italian.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-12-12-villaggio-di-babbo-natale@chesifacerignola
 DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261212
