@@ -1,4 +1,4 @@
-const CACHE_NAME = "chesifa-shell-v87";
+const CACHE_NAME = "chesifa-shell-v89";
 const BASE_PATH = new URL(self.registration.scope).pathname;
 const SHELL_FILES = [
   new URL("", self.registration.scope).href,
