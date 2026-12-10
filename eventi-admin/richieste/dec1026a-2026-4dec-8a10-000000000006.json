@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "dec1026a-2026-4dec-8a10-000000000006",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Despacito – serata reggaeton",
+    "citta": "Foggia",
+    "luogo": "Replay Club",
+    "dataInizio": "2026-12-26",
+    "dataTesto": "In serata, orario non comunicato",
+    "indirizzoMappa": "Via Trento 5/D, Foggia",
+    "descrizione": "Nuovo appuntamento Despacito annunciato dal club il 1 dicembre. Info 347 6126299.",
+    "costo": "Non comunicato",
+    "fonteUrl": "https://www.nightclubs1.com/IT/Foggia/498814180140836/REPLAY-Club",
+    "categoria": "Locali & Serate",
+    "dataFine": "2026-12-26",
+    "inEvidenza": false
+  }
+}
