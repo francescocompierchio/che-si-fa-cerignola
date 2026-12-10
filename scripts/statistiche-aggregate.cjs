@@ -2,6 +2,7 @@
 // Report privato: esclusivamente contatori numerici aggregati già esistenti.
 // Non legge utentiOnline, profili, segnalazioni, email, indirizzi IP o timestamp per evento.
 const fs=require("node:fs"),path=require("node:path");
+const {osservazione,calcolaTendenze}=require("./tendenze.cjs");
 const METRICS=["open","share","poster"];
 const valid=n=>Number.isSafeInteger(n)&&n>=0&&n<=Number.MAX_SAFE_INTEGER;
 const num=n=>valid(n)?n:null;
@@ -59,13 +60,23 @@ async function main(){
  try{
   const db=getDatabase(app);
   const [v,h,e,d]=await Promise.all(["statistiche/visualizzazioniTotali","statistiche/visiteTotali","statisticheEventi","statisticheDurata"].map(p=>db.ref(p).get()));
-  const snap=summarize(v.val(),h.val(),e.val(),new Date(),d.val());
+  const ora = new Date();
+  const snap=summarize(v.val(),h.val(),e.val(),ora,d.val());
   const dir=path.join(dest,"statistiche"),file=path.join(dir,"storico.json");
   const previous=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,"utf8")):[];
   const rows=history(previous,snap);
   fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(file,JSON.stringify(rows,null,2)+"\n");
   fs.writeFileSync(path.join(dir,"dashboard.md"),dashboard(rows,snap));
+  const snapshotFile = path.join(dir,"tendenze-stato.json");
+  const osservata = osservazione(e.val(),ora);
+  const stato = fs.existsSync(snapshotFile) ? JSON.parse(fs.readFileSync(snapshotFile,"utf8")) : null;
+  const ultima = stato?.ultima || null;
+  const stessaGiornata = ultima && dateKey(new Date(ultima.rilevataIl)) === snap.date;
+  const precedente = stessaGiornata ? stato.precedente : ultima;
+  const tendenze = calcolaTendenze(precedente,osservata);
+  fs.writeFileSync(snapshotFile,JSON.stringify({precedente,ultima:osservata},null,2)+"\n");
+  fs.writeFileSync(path.join(dir,"tendenze.json"),JSON.stringify(tendenze)+"\n");
  }finally{await deleteApp(app);}
 }
 module.exports={summarize,history,dashboard,diff};

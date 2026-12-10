@@ -129,10 +129,23 @@ async function verificaPianoESeguiti(browser, errors) {
     page.on("pageerror", e=>errors.push(e.message));
     await page.route("**/*",route=>route.request().url().startsWith(origine)?route.continue():route.abort());
     await page.route(origine+"eventi.json",route=>route.fulfill({json:programma}));
+    const {id}=require("../event-tools.js");
+    let rilevataIl=oggi+"T17:00:00+01:00";
+    await page.route(origine+"eventi/tendenze.json",route=>route.fulfill({
+      json:{rilevataIl,ids:[id(programma[2])]}
+    }));
     await page.clock.setFixedTime(new Date(oggi+"T18:00:00+01:00"));
     await page.goto(origine);
     const consigli=page.locator("#csf-consigli-personali");
     assert.ok(await consigli.isHidden());
+    const tendenze=page.locator("#csf-tendenze");
+    await tendenze.getByRole("button",{name:"DJ set test · Cerignola"}).click();
+    assert.ok(await page.locator("#events-container details",{hasText:"DJ set test"}).evaluate(el=>el.open));
+    rilevataIl="2031-12-29T05:00:00Z";
+    const risposta=page.waitForResponse(origine+"eventi/tendenze.json");
+    await page.reload();
+    await risposta;
+    assert.ok(await tendenze.isHidden(),"Una rilevazione scaduta non viene mostrata");
     await page.locator("#dock-weekend").click();
     const piano=page.locator("#csf-weekend-plan");
     await piano.waitFor();
@@ -141,6 +154,8 @@ async function verificaPianoESeguiti(browser, errors) {
     await piano.getByRole("button",{name:"Salva le tappe"}).click();
     assert.ok(await piano.getByRole("button",{name:"Tappe già nei Salvati"}).isDisabled());
     await page.locator("#dock-saved").click();
+    await piano.getByRole("heading",{name:"Il tuo programma salvato"}).waitFor();
+    assert.equal(await piano.locator("li").count(),3);
     await page.locator("#csf-attiva-consigli").check();
     const scheda=page.locator("#events-container details",{hasText:"Cena spettacolo test"});
     await scheda.locator("summary").click();
