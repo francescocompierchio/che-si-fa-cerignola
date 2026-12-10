@@ -4423,7 +4423,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       // Una data selezionata è il riferimento comune anche per gli eventi già in corso.
       const inizioWeekend=CsfEventTools.weekend(oggi)[0];
       const giornoRiferimento=dataSelezionata || (filtroSmart==="TOMORROW"?spostaGiorniISO(oggi,1):([modalitaRapida,filtroSmart,filtroAttivo].includes("WEEKEND")&&inizioWeekend>oggi?inizioWeekend:oggi));
-      filtrati.sort((a,b)=> (["TONIGHT","TOMORROW"].includes(filtroSmart) ? Number(comuneAgenda(b.citta)==="cerignola")-Number(comuneAgenda(a.citta)==="cerignola") || prioritaMovida(a)-prioritaMovida(b) || interesseVetrina(a)-interesseVetrina(b) : 0) || ordinaEventiAgenda(a,b,giornoRiferimento));
+      filtrati.sort((a,b)=> (["TONIGHT","TOMORROW"].includes(filtroSmart) ? Number(comuneAgenda(b.citta)==="cerignola")-Number(comuneAgenda(a.citta)==="cerignola") || prioritaMovida(a)-prioritaMovida(b) || (comuneAgenda(a.citta)==="cerignola" ? 0 : interesseVetrina(a)-interesseVetrina(b)) : 0) || ordinaEventiAgenda(a,b,giornoRiferimento));
       const numeroEsperienze = filtrati.filter(ev => ev.tipoContenuto === "esperienza").length;
       const numeroEventi = filtrati.length - numeroEsperienze;
       renderSerateCerignola(filtrati);
