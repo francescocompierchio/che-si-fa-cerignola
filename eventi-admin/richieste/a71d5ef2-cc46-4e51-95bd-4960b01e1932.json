@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "a71d5ef2-cc46-4e51-95bd-4960b01e1932",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Italianissima – Serata campana e Luna Nova live",
+    "citta": "Manfredonia",
+    "categoria": "Locali & Serate",
+    "luogo": "Maiorano Boutique Hotel",
+    "dataInizio": "2026-12-19",
+    "dataFine": "2026-12-19",
+    "dataTesto": "Ore 21:00",
+    "indirizzoMappa": "Viale Eunostides 20, Manfredonia",
+    "descrizione": "Specialità campane in cinque postazioni gastronomiche e musica dal vivo dei Luna Nova Band. Info e prenotazioni: 345 8704031.",
+    "costo": "35 € a persona",
+    "fonteUrl": "https://manfredoniaeventi.com/evento/italianissima-una-serata-campana-maiorano-boutique-hotel-manfredonia-19-dicembre-2026/",
+    "inEvidenza": false
+  }
+}
