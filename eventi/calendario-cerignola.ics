@@ -47,6 +47,24 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-10-cerignola-e-ora
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-11-bolle-di-puglia-experience-apericena-e-dj-set-a-to
+ rre-giulia@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Bolle di Puglia Experience – Apericena e DJ set a Torre Giulia 
+ – Cerignola
+LOCATION:Via Padula km 4\, Cerignola
+DESCRIPTION:Ven 11 Dic 2026 · Ore 18:00\nTalk e masterclass dalle 18:00. A
+ pericena alle 19:30\, con DJ set e musica dal vivo. Prenotazione obbligato
+ ria.\nAccesso: 30 €\nVerifica variazioni\, orari e fonte nella scheda.\n
+ https://chesifacerignola.it/eventi/cerignola-2026-12-11-bolle-di-puglia-ex
+ perience-apericena-e-dj-set-a-torre-giulia.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-11-bolle-di-puglia
+ -experience-apericena-e-dj-set-a-torre-giulia.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-11-la-porticina-dell-elfo-laboratorio-a-torre-alemann
  a@chesifacerignola
 DTSTAMP:20261210T000000Z
@@ -61,6 +79,24 @@ DESCRIPTION:Ven 11 Dic 2026\nLaboratorio creativo di Natale per bambini dai
  11-la-porticina-dell-elfo-laboratorio-a-torre-alemanna.html
 URL:https://chesifacerignola.it/eventi/cerignola-2026-12-11-la-porticina-de
  ll-elfo-laboratorio-a-torre-alemanna.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-12-m-bid-m-bid-2-winter-edition-con-rosario-didonna@c
+ hesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261214
+SUMMARY:M’bid M’bid 2 – Winter Edition con Rosario DiDonna – Cerign
+ ola
+LOCATION:Contrada Quarto\, Cerignola
+DESCRIPTION:Sab 12 Dic 2026 · 20:30–01:30\nCena spettacolo con Rosario D
+ iDonna. La serata inizia alle 20:30 di sabato e termina alle 01:30 di dome
+ nica.\nAccesso: 30 €\nVerifica variazioni\, orari e fonte nella scheda.\
+ nhttps://chesifacerignola.it/eventi/cerignola-2026-12-12-m-bid-m-bid-2-win
+ ter-edition-con-rosario-didonna.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-12-m-bid-m-bid-2-w
+ inter-edition-con-rosario-didonna.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

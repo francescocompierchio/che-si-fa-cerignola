@@ -207,6 +207,22 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338814.html"
   },
   {
+    "locandinaUrl": "https://www.istintoprimitivo.it/images/icagenda/thumbs/themes/ic_large_w900h600q100_cerignola-bolle-11dic26.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Locali & Serate",
+    "titolo": "Bolle di Puglia Experience – Apericena e DJ set a Torre Giulia",
+    "dataTesto": "Ven 11 Dic 2026 · Ore 18:00",
+    "dataInizio": "2026-12-11",
+    "dataFine": "2026-12-11",
+    "luogo": "Torre Giulia",
+    "indirizzoMappa": "Via Padula km 4, Cerignola",
+    "costo": "30 €",
+    "descrizione": "Talk e masterclass dalle 18:00. Apericena alle 19:30, con DJ set e musica dal vivo. Prenotazione obbligatoria.",
+    "fonteUrl": "https://www.istintoprimitivo.it/index.php/tutti-gli-eventi/2567-bolle-di-puglia-experience-v-edizione-cerignola/2026-12-11-18-00",
+    "raccoltaAutomatica": true
+  },
+  {
     "locandinaUrl": "https://cerignola.gocity.it/library/foto/2016/calendario_eventi_natale_insieme_a_torre_alemanna.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
@@ -399,6 +415,26 @@
     "costo": "Ingresso libero",
     "descrizione": "HaT in the Garret\" è un progetto di Giuseppe JimiRay Piazzolla che basa le sue fondamenta nel Blues, dalle radici a tutte le sue forme, attraverso i ritmi legati ancora all'Africa e integrati con il popolo di New Orleans",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/339590.html"
+  },
+  {
+    "artisti": [
+      "Rosario DiDonna"
+    ],
+    "prenotazioniUrl": "https://www.eventbrite.com/e/mbid-mbid-2-winter-edition-tickets-2005797313760",
+    "locandinaUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199073037%2F3022813896009%2F1%2Foriginal.20261202-171543?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.51&fp-y=0.728&s=9185495480e98126e2ef661243df50a7",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Locali & Serate",
+    "titolo": "M’bid M’bid 2 – Winter Edition con Rosario DiDonna",
+    "dataTesto": "Sab 12 Dic 2026 · 20:30–01:30",
+    "dataInizio": "2026-12-12",
+    "dataFine": "2026-12-13",
+    "luogo": "Villa Bautier",
+    "indirizzoMappa": "Contrada Quarto, Cerignola",
+    "costo": "30 €",
+    "descrizione": "Cena spettacolo con Rosario DiDonna. La serata inizia alle 20:30 di sabato e termina alle 01:30 di domenica.",
+    "fonteUrl": "https://www.eventbrite.com/e/mbid-mbid-2-winter-edition-tickets-2005797313760",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://images.xceed.me/events/banners/classic-saturday-sabato-12-dicembre-2026-barletta-xceed-square-8f0a.jpg?w=1920&h=1080&ar=16:9&fm=auto",
