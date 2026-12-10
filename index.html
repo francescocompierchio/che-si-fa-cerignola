@@ -1437,6 +1437,11 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 .csf-options-body .agenda-panel{box-shadow:none;margin:0 0 9px}
 .csf-options-body .csf-filter-label{font-size:.88rem}
 .csf-options-body .filters{margin-bottom:0}
+.csf-new-year-shortcut:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;margin:0 0 8px;padding:8px 12px;border:1px solid #d5b66d;border-radius:13px;background:var(--card);color:var(--text);font:inherit;font-size:.84rem;font-weight:750;cursor:pointer}
+.csf-new-year-shortcut small{font-size:.73rem;color:var(--muted);font-weight:650;text-align:right}
+.csf-new-year-shortcut[aria-pressed="true"]{background:#1746a2;color:#fff;border-color:#1746a2}
+.csf-new-year-shortcut[aria-pressed="true"] small{color:#fff}
+.csf-new-year-shortcut:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .csf-events-heading{margin-top:3px;margin-bottom:9px}
 .csf-events-heading small{font-size:.65rem;margin-bottom:2px}
 .csf-events-heading h2{font-size:1.36rem}
@@ -1622,6 +1627,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     <div class="filters" id="filters"></div>
     <button type="button" class="discovery-btn" id="csf-surprise-more">Sorprendimi</button>
     </div></details>
+    <button type="button" id="csf-new-year-shortcut" class="csf-new-year-shortcut" aria-pressed="false" hidden><span>🎆 Capodanno <span id="csf-new-year-year"></span></span><small id="csf-new-year-count"></small></button>
     <div class="csf-events-heading"><div><small>La tua prossima uscita</small><h2 id="csf-events-title">Eventi da scoprire</h2></div></div>
     <div id="events-container"></div>
   </main>
@@ -3312,6 +3318,23 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       const nyActive=dataSelezionata===nyStart&&fineDataSelezionata===nyEnd;
       const nyCount=eventiCapodanno(eventi,nyStart,nyEnd).length;
       if(ny){ny.setAttribute("aria-pressed",String(nyActive));ny.textContent="🎆 Capodanno · "+nyCount;ny.setAttribute("aria-label","Eventi di Capodanno: "+nyCount);}
+      const quick=document.getElementById("csf-new-year-shortcut");
+      if(quick){
+        const mese=Number(oggi.slice(5,7));
+        quick.hidden=!(mese>=11||oggi===nyEnd||nyActive);
+        const zona=tuttiEventiAttivi.filter(ev=>{
+          const citta=(ev.citta||"").toLowerCase().trim();
+          if(filtroAttivo.startsWith("CITY:"))return citta===filtroAttivo.slice(5).toLowerCase();
+          if(filtroAttivo==="ENTRO_25_KM")return getFasciaCerchioCerignola(citta)<=1;
+          if(filtroAttivo==="RAGGIO_50_KM")return getFasciaCerchioCerignola(citta)<=2;
+          return true;
+        });
+        const count=eventiCapodanno(zona,nyStart,nyEnd).length;
+        document.getElementById("csf-new-year-year").textContent=nyEnd.slice(0,4);
+        document.getElementById("csf-new-year-count").textContent=count+(count===1?" evento":" eventi");
+        quick.setAttribute("aria-pressed",String(nyActive));
+        quick.setAttribute("aria-label","Capodanno "+nyEnd.slice(0,4)+": "+count+(count===1?" evento":" eventi"));
+      }
       if(info){
         info.hidden=!dataSelezionata;
         if(dataSelezionata){
@@ -3356,6 +3379,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       if(filtroAttivo.startsWith("CAT:")){filtroAttivo="ALL";document.querySelectorAll(".filter-btn").forEach((b,i)=>b.classList.toggle("active",i===0));}
       selezionaData(inizio,fine);
     });
+    document.getElementById("csf-new-year-shortcut").addEventListener("click",()=>document.getElementById("agenda-new-year").click());
     function entroSetteGiorni(ev){
       return CsfEventTools.overlaps(ev,oggi,spostaGiorniISO(oggi,6));
     }
