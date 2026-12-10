@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "a71d5ef2-cc46-4e51-95bd-4960b01e1915",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Try Moon – MòSto Bene",
+    "citta": "Andria",
+    "categoria": "Locali & Serate",
+    "luogo": "MóSto Bene",
+    "dataInizio": "2026-12-13",
+    "dataFine": "2026-12-13",
+    "dataTesto": "Ore 19:00",
+    "indirizzoMappa": "Via Regina Margherita 41, Andria",
+    "descrizione": "Appuntamento domenicale di musica dal vivo con Try Moon.",
+    "costo": "",
+    "fonteUrl": "https://2night.it/743a3e-/eventi-serate-locali-bat-barletta-andria-trani-weekend.html",
+    "inEvidenza": false
+  }
+}
