@@ -125,6 +125,7 @@ jobs:
           META_IG_PROFILES: ${{ vars.META_IG_PROFILES }}
           META_FB_PAGE_IDS: ${{ vars.META_FB_PAGE_IDS }}
           META_IG_ACCESS_TOKEN: ${{ secrets.META_IG_ACCESS_TOKEN }}
+          META_IG_STORY_ACCOUNTS: ${{ secrets.META_IG_STORY_ACCOUNTS }}
           META_FB_ACCESS_TOKEN: ${{ secrets.META_FB_ACCESS_TOKEN }}
         run: |
           log="$(mktemp)"
