@@ -290,7 +290,7 @@ jobs:
           assert.ok(!html.includes('src="https://www.googletagmanager.com/gtag/js'));
           assert.ok(metrics.includes('choice==="yes"'));
           assert.ok(html.includes('window.CsfMetrics?.aggregateAllowed()'));
-          assert.ok(html.includes('src="metrics.js?v=35"'));
+          assert.ok(html.includes('src="metrics.js?v=36"'));
           assert.ok(metrics.includes("public-views.js?v=32"));
           assert.ok(!html.includes("visualizzazioni (incl. storico)"));
           assert.ok(!html.includes('id="visits-pill"'));
@@ -302,7 +302,7 @@ jobs:
             const inserted=[], els={}, fake=()=>({addEventListener(){},querySelector(){return null;},setAttribute(k,v){this[k]=v;}});
             const document={getElementById:id=>els[id]??=fake(),createElement:fake,body:{appendChild:s=>inserted.push(s)},head:{appendChild:s=>inserted.push(s)},addEventListener:(n,cb)=>cb()};
             const window={};
-            vm.runInNewContext(metrics,{window,document,URLSearchParams,location:{search:"",hostname:host,pathname:path},localStorage:{getItem:k=>k==="csf_statistiche_consent_v1"?choice:k==="csf_escludi_visite"&&admin?"1":null}});
+            vm.runInNewContext(metrics,{window,document,URLSearchParams,performance:{now:()=>0},setInterval:()=>0,location:{search:"",hostname:host,pathname:path},localStorage:{getItem:k=>k==="csf_statistiche_consent_v1"?choice:k==="csf_escludi_visite"&&admin?"1":null}});
             const beacons=inserted.filter(s=>s.src==="https://static.cloudflareinsights.com/beacon.min.js");
             assert.equal(beacons.length,expected);
             assert.equal(window.CsfMetrics.aggregateAllowed(),choice!=="no"&&!admin);
