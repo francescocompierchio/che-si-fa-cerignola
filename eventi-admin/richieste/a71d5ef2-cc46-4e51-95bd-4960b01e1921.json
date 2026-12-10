@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "a71d5ef2-cc46-4e51-95bd-4960b01e1921",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Inaugurazione del Villaggio di Babbo Natale",
+    "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "PalaDileo",
+    "dataInizio": "2026-12-12",
+    "dataFine": "2026-12-12",
+    "dataTesto": "Ore 20:00",
+    "indirizzoMappa": "Via dei Mandorli, Cerignola",
+    "descrizione": "Sei ambienti natalizi, giochi e laboratori per bambini. Dal 13 al 17 dicembre è previsto un trenino verso il Borgo Antico.",
+    "costo": "Gratuito",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/la-magia-del-natale-arriva-a-cerignola-al-paladileo-apre-il-villaggio-di-babbo-natale/",
+    "inEvidenza": false
+  }
+}
