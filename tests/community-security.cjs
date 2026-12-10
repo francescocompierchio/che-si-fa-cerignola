@@ -31,9 +31,9 @@ test("config Community separata e disattivazione sicura: nessun accesso DOM o Fi
 });
 test("modulo collegato senza modificare la logica eventi",()=>{
   const h=read("index.html");
-  assert.ok(h.includes('src="community-config.js?v=2"'));
-  assert.ok(h.includes('src="community.js?v=10"'));
-  assert.ok(h.indexOf('src="community-config.js?v=2"')<h.indexOf('src="community.js?v=10"'));
+  assert.ok(h.includes('src="community-config.js?v=3"'));
+  assert.ok(h.includes('src="community.js?v=11"'));
+  assert.ok(h.indexOf('src="community-config.js?v=3"')<h.indexOf('src="community.js?v=11"'));
 });
 test("regole effettive su emulatore: autorizzazioni, coda e segnalazioni",{skip:process.env.CSFC_EMULATOR!=="1"},async()=>{
   assert.match(process.env.FIREBASE_DATABASE_EMULATOR_HOST||"",/^127\.0\.0\.1:\d+$/);
@@ -183,6 +183,7 @@ test("UI ospite: accesso automatico senza Google, invio minimo e sessione conser
   const window={firebase,CsfCommunityOIDC:{start:()=>{throw Error("accesso Google non richiesto")}}},document={createElement:t=>new El(t),body:new El("body"),head:new El("head"),addEventListener(){}};
   const location={search:"",assign:()=>navigations++};
   vm.runInNewContext(read("community-config.js"),{window});
+  window.CSF_COMMUNITY_CONFIG.guestMode=true;
   vm.runInNewContext(read("community.js"),{window,document,firebase,location,URLSearchParams});
   const toggle=nodes.find(n=>n.id==="csfc-toggle"),form=nodes.find(n=>n.tag==="form"),input=nodes.find(n=>n.tag==="textarea");
   await toggle.onclick();assert.equal(signins,1);assert.equal(form.hidden,false);
