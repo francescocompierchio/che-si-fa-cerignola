@@ -153,3 +153,14 @@ state.feeds["eventi.json"]=[{titolo:"B"}];now+=300001;await env.aggiornaArchivio
 state.day="2026-11-25";env.aggiornaDataCorrente();assert.equal(env.read().oggi,"2026-11-25");
 console.log("OK: integrità sitemap, date reali, hub, aggiornamento archivio e protezione dai guasti di rete.");
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
+/* Anteprime social: immagine della locandina prima del brand, senza vecchi URL. */
+const shareBrand=base+"csf-share-v2.jpg";
+assert.ok(fs.existsSync("csf-share-v2.jpg"));
+assert.deepEqual(fs.readFileSync("csf-share-v2.jpg"),fs.readFileSync("1795175413227~3.jpg"));
+assert.ok(html.includes('property="og:image" content="'+shareBrand+'"'));
+const shareNoPoster=genera([ev],[],"2026-11-24")["eventi/"+u.id(ev)+".html"];
+assert.ok(shareNoPoster.includes('property="og:image" content="'+shareBrand+'"'));
+const sharePoster=genera([{...ev,locandinaUrl:base+poster}],[],"2026-11-24")["eventi/"+u.id(ev)+".html"];
+assert.ok(sharePoster.includes('property="og:image" content="'+base+poster+'"'));
+assert.ok(sharePoster.includes('name="twitter:image" content="'+base+poster+'"'));
