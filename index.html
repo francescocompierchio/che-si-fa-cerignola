@@ -3126,12 +3126,39 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       const inizio=String(ev.dataInizio||""),fine=String(ev.dataFine||inizio);
       if(!/^\d{4}-\d{2}-\d{2}$/.test(inizio)||!/^\d{4}-\d{2}-\d{2}$/.test(fine))throw new Error("Data evento non valida");
       if(fine<inizio)throw new Error("Intervallo evento non valido");
-      const esc=value=>String(value||"").replace(/\\/g,"\\\\").replace(/\r?\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;");
-      const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+      const esc=value=>String(value||"").replace(/\\/g,"\\\\").replace(/\r\n?|\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;");
+      const formatoUTC=data=>data.toISOString().replace(/[-:]|\.\d{3}/g,"");
+      const orari=["DTSTART;VALUE=DATE:"+inizio.replace(/-/g,""),"DTEND;VALUE=DATE:"+spostaGiorniISO(fine,1).replace(/-/g,"")];
+      const testoOrario=String(ev.dataTesto||"");
+      const fascia=testoOrario.match(/(?:^\s*|\b(?:dalle|ore|h|start(?:\s+ore)?)\s+|·\s*)([01]?\d|2[0-3])[:.]([0-5]\d)\b(?:\s*(?:alle|[–—-])\s*(?:ore\s+)?([01]?\d|2[0-3])[:.]([0-5]\d)\b)?/i);
+      if(inizio===fine&&fascia&&!/da (?:confermare|definire|verificare)|non (?:comunicato|indicato)/i.test(testoOrario)){
+        const formatoRoma=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+        const utc=(giorno,ore,minuti)=>{
+          const wall=giorno+"T"+ore.padStart(2,"0")+":"+minuti;
+          const istanti=["+01:00","+02:00"].map(offset=>new Date(wall+":00"+offset)).filter(data=>{
+            if(!Number.isFinite(data.getTime()))return false;
+            const p=Object.fromEntries(formatoRoma.formatToParts(data).map(({type,value})=>[type,value]));
+            return p.year+"-"+p.month+"-"+p.day+"T"+p.hour+":"+p.minute===wall;
+          });
+          // Un orario assente o ambiguo con il cambio d’ora non determina un istante preciso.
+          return istanti.length===1?formatoUTC(istanti[0]):"";
+        };
+        const partenza=utc(inizio,fascia[1],fascia[2]);
+        if(partenza){
+          orari.splice(0,orari.length,"DTSTART:"+partenza);
+          if(fascia[3]){
+            const minuto=(ore,minuti)=>Number(ore)*60+Number(minuti);
+            const start=minuto(fascia[1],fascia[2]),end=minuto(fascia[3],fascia[4]);
+            const arrivo=utc(end<start?spostaGiorniISO(fine,1):fine,fascia[3],fascia[4]);
+            if(arrivo>partenza)orari.push("DTEND:"+arrivo);
+          }
+        }
+      }
+      const stamp=formatoUTC(new Date());
       const uid=encodeURIComponent([ev.titolo,ev.citta,inizio,ev.luogo].join("|"))+"@chesifacerignola";
       const descr=esc((ev.descrizione||"")+(ev.costo?"\nCosto: "+ev.costo:""));
-      const fonte=isSafeHttpUrl(ev.fonteUrl)?String(ev.fonteUrl).trim():APP_URL;
-      const righe=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Che Si Fa Cerignola//IT","CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VEVENT","UID:"+uid,"DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+inizio.replace(/-/g,""),"DTEND;VALUE=DATE:"+spostaGiorniISO(fine,1).replace(/-/g,""),"SUMMARY:"+esc(ev.titolo||"Evento"),"DESCRIPTION:"+descr,"LOCATION:"+esc([ev.luogo,ev.citta].filter(Boolean).join(", ")),"URL:"+fonte,"STATUS:CONFIRMED","END:VEVENT","END:VCALENDAR"];
+      const fonte=isSafeHttpUrl(ev.fonteUrl)?new URL(ev.fonteUrl).href:APP_URL;
+      const righe=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Che Si Fa Cerignola//IT","CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VEVENT","UID:"+uid,"DTSTAMP:"+stamp,...orari,"SUMMARY:"+esc(ev.titolo||"Evento"),"DESCRIPTION:"+descr,"LOCATION:"+esc([ev.luogo,ev.citta].filter(Boolean).join(", ")),"URL:"+fonte,"STATUS:CONFIRMED","END:VEVENT","END:VCALENDAR"];
       return righe.map(piegaRigaICS).join("\r\n")+"\r\n";
     }
     function scaricaCalendarioICS(ev){
@@ -3212,7 +3239,10 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     }
     function renderAgendaRapida(eventi){
       const host=document.getElementById("agenda-date-buttons"),clear=document.getElementById("clear-selected-date");if(!host)return;
-      host.innerHTML="";if(clear)clear.hidden=!dataSelezionata;
+      const focusAttivo=document.activeElement;
+      const dataFocus=(host.contains(focusAttivo)||(focusAttivo===clear&&!dataSelezionata))?focusAttivo?.dataset.agendaDate:"";
+      host.innerHTML="";
+      if(clear){clear.hidden=!dataSelezionata;clear.dataset.agendaDate=dataSelezionata;}
       const picker=document.getElementById("agenda-future-date"),ny=document.getElementById("agenda-new-year"),info=document.getElementById("agenda-selected-info");
       const [nyStart,nyEnd]=dateCapodanno();
       if(picker){
@@ -3235,11 +3265,16 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         const data=spostaGiorniISO(oggi,offset),date=new Date(data+"T12:00:00"),count=contaEventiGiorno(data,eventi);
         const day=offset===0?"Oggi":offset===1?"Domani":date.toLocaleDateString("it-IT",{weekday:"short"}).replace(".","");
         const btn=document.createElement("button");btn.type="button";btn.className="agenda-date-btn"+(count===0?" empty":"")+(dataSelezionata===data?" active":"");btn.setAttribute("aria-pressed",String(dataSelezionata===data));btn.setAttribute("aria-label",day+" "+date.getDate()+" "+(count===1?"1 evento":count+" eventi")+" · "+date.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"}));
+        btn.dataset.agendaDate=data;
         const wd=document.createElement("span");wd.className="agenda-date-weekday";wd.textContent=day;
         const num=document.createElement("span");num.className="agenda-date-number";num.textContent=String(date.getDate());
         const total=document.createElement("span");total.className="agenda-date-count";total.textContent=count===1?"1 evento":count+" eventi";
         btn.append(wd,num,total);btn.addEventListener("click",()=>selezionaData(dataSelezionata===data&&!fineDataSelezionata?"":data));
         host.appendChild(btn);
+      }
+      if(dataFocus){
+        const prossimo=[...host.children].find(btn=>btn.dataset.agendaDate===dataFocus)||picker;
+        prossimo?.focus({preventScroll:true});
       }
     }
     document.getElementById("clear-selected-date").addEventListener("click",()=>selezionaData(""));
