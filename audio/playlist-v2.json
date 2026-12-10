@@ -1,0 +1,39 @@
+{
+  "tracks": [
+    {
+      "id": "USUAN1200054",
+      "title": "Groove Grove",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200054",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "USUAN1300033",
+      "title": "Clean Soul",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300033",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "USUAN1100757",
+      "title": "Windswept",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100757",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "USUAN2400001",
+      "title": "That Zen Moment",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2400001",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "USUAN1800019",
+      "title": "Dream Catcher",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800019",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ]
+}

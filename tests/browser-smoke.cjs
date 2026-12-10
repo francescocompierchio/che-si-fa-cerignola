@@ -35,6 +35,29 @@ async function verificaAnalytics(browser) {
   }
 }
 
+async function verificaLinkEventoNellApp(browser) {
+  const base="http://127.0.0.1:8765/",u=require("../event-tools.js"),genera=require("../genera_pagine_eventi.js");
+  const ev={tipoContenuto:"evento",titolo:"Gran Galà di Capodanno Test",citta:"Cerignola",luogo:"Locale test",categoria:"Locali & Serate",dataInizio:"2026-12-31",dataFine:"2027-01-01",descrizione:"Cenone di Capodanno",fonteUrl:"https://example.test/evento",inEvidenza:true};
+  const page=await browser.newPage({viewport:{width:393,height:852},serviceWorkers:"block",timezoneId:"Europe/Rome"});
+  const path="eventi/"+u.id(ev)+".html";
+  try{
+    await page.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
+    await page.route(/\/eventi\.json(?:\?.*)?$/,route=>route.fulfill({json:[ev]}));
+    await page.route(base+path+"?apri=app*",route=>route.fulfill({contentType:"text/html",body:genera([ev],[],"2026-12-10")[path].replaceAll("https://chesifacerignola.it/",base)}));
+    await page.clock.setFixedTime(new Date("2026-12-10T18:00:00+01:00"));
+    await page.goto(base+path+"?apri=app&utm_source=whatsapp");
+    await page.waitForURL(url=>url.pathname==="/"&&url.hash.startsWith("#evento="));
+    const card=page.locator("#events-container details").filter({has:page.getByRole("heading",{name:ev.titolo,exact:true})});
+    await card.waitFor();
+    assert.ok(await card.evaluate(d=>d.open),"Il link condiviso apre la scheda interattiva");
+    assert.ok(await card.evaluate(d=>d.classList.contains("is-featured")));
+    assert.equal(await page.locator("#csf-new-year-shortcut").getAttribute("aria-pressed"),"true");
+    assert.equal(await page.locator("#csf-events-title").textContent(),"Capodanno");
+    assert.equal(new URL(page.url()).searchParams.get("utm_source"),"whatsapp");
+    console.log("OK link pubblico con anteprima: apre la scheda nell’app, filtro Capodanno e tracciamento.");
+  }finally{await page.close();}
+}
+
 async function verificaModerazionePagina(browser) {
   const genera = require("../genera_pagine_eventi.js");
   const moderazione = require("../event-moderation.js");
@@ -1066,6 +1089,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await verificaStaseraCerignola(browser, errors);
     await verificaAnalytics(browser);
     await verificaModerazionePagina(browser);
+    await verificaLinkEventoNellApp(browser);
     await verificaAnteprimeLocandine(browser);
     assert.deepEqual(errors,[]);
     console.log("OK: avvio, ricerca, scheda, preferiti persistenti, weekend, modulo, consenso.");

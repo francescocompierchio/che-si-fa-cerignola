@@ -249,10 +249,11 @@ const cacheName = readFileSync("sw.js", "utf8").match(/const CACHE_NAME = "(ches
     assert.equal(await page.locator("#seg-autorizzato").isChecked(),false);
     assert.equal(await page.locator("#btn-segnala-wa-diretto").count(),0);
     assert.ok(await page.locator("#seg-dati-evento").isHidden());
-    await page.locator("#seg-indietro").click();
-    await page.locator("#seg-social").click();
-    assert.ok(await page.locator("#seg-rapida").isVisible());
-    assert.equal(await page.locator("#quick-wa").count(),1);
+    assert.ok(await page.locator("#seg-indietro").isHidden(),"Il link gestori non permette cambio modalità");
+    await page.locator("#btn-chiudi-modale").click();
+    await page.locator("#btn-segnala-evento").click();
+    assert.ok(await page.locator("#form-segnalazione-pubblica").isVisible());
+    assert.ok(await page.locator("#seg-indietro").isHidden());
     // Parametri locale non attribuiscono identità né precompilano dati.
     await page.goto("http://127.0.0.1:8765/?pubblica=gestore&locale=profilo-test");
     assert.ok(await page.locator("#form-segnalazione-pubblica").isVisible());

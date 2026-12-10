@@ -57,16 +57,24 @@
 })();
 
 
-// Sottofondo originale CSF: Oro al tramonto, aperitivo lounge completo.
-// Android conserva il sintetizzatore; iOS usa lo stesso brano prerenderizzato in MP3 locale.
+// CSF: playlist locale di registrazioni licenziate; nessun servizio a pagamento.
 (function(){
-  const Audio=window.AudioContext||window.webkitAudioContext;
   const key="csf_music_v1";
-  const nativeAudio=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)||!Audio;
-  const musicUrl=new URL("audio/oro-al-tramonto-v1.mp3",document.currentScript?.src||document.baseURI).href;
-  let media=null,mediaPending=false,mediaPlaying=false,mediaError=false,mediaAttempt=0;
-  let enabled=true,ctx=null,source=null,master=null,buffer=null,button=null,finished=false;
+  const root=new URL("audio/",document.currentScript?.src||document.baseURI);
+  const local=[
+    {id:"USUAN1200054",title:"Groove Grove",artist:"Kevin MacLeod",source:"https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200054"},
+    {id:"USUAN1300033",title:"Clean Soul",artist:"Kevin MacLeod",source:"https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300033"},
+    {id:"USUAN1100757",title:"Windswept",artist:"Kevin MacLeod",source:"https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100757"},
+    {id:"USUAN2400001",title:"That Zen Moment",artist:"Kevin MacLeod",source:"https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2400001"},
+    {id:"USUAN1800019",title:"Dream Catcher",artist:"Kevin MacLeod",source:"https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800019"}
+  ];
+  let tracks=local.slice(),index=0,media=null,button=null,credits=null,enabled=true,pending=false,playing=false,error=false,attempt=0,failed=0;
   try{enabled=localStorage.getItem(key)!=="off";}catch(_){}
+  const day=()=>Math.floor((Date.now()+new Date().getTimezoneOffset()*-60000)/86400000);
+  const license="https://creativecommons.org/licenses/by/4.0/";
+  function setOrder(list){const start=((day()%list.length)+list.length)%list.length;tracks=list.slice(start).concat(list.slice(0,start));index=0;}
+  setOrder(local);
+  // Conservata esclusivamente per il renderer archivistico del precedente brano originale.
   function composition(context){
     // "Oro al tramonto": 72 battute, 96 BPM, durata 3:00.
     // Forma completa: intro, tema, sviluppo, bridge, solo, ripresa e coda.
@@ -189,139 +197,75 @@
     }
     return out;
   }
-  function running(){return Boolean(enabled&&!document.hidden&&(nativeAudio?mediaPlaying&&media&&!media.paused:ctx?.state==="running"&&source));}
+  function running(){return Boolean(enabled&&!document.hidden&&playing&&media&&!media.paused);}
   function sessionePlayback(reset=false){
-    // Safari iOS: esplicita la categoria media, non ambient, prima del gesto play.
-    // Il browser decide comunque volume, routing e interruzioni.
-    if(!nativeAudio)return;
     try{const session=navigator.audioSession;if(session){if(reset)session.type="auto";session.type="playback";}}catch(_){}
+  }
+  function save(){try{localStorage.setItem(key,enabled?"on":"off");}catch(_){}}
+  function render(){
+    if(!button)return;
+    const active=running(),track=tracks[index];
+    button.setAttribute("aria-pressed",String(active));button.setAttribute("aria-label",active?"Disattiva musica di sottofondo":"Attiva musica di sottofondo");
+    button.dataset.musicState=active?"playing":!enabled?"off":pending?"loading":error?"error":"ready";
+    button.title=active?"Disattiva musica · "+track.title:error?"Riprova musica":"Attiva musica";
+    button.classList.toggle("music-playing",active);
+    const mark=button.querySelector(".csf-music-mark");if(mark)mark.textContent=active?"♫":"♪";
+    if(credits){credits.textContent=track.title+" — "+track.artist;credits.href=track.source;}
   }
   function ensureMedia(){
     if(media)return media;
-    media=document.createElement("audio");
-    media.id="csf-music-audio";
-    media.preload="none";media.hidden=true;media.loop=false;media.autoplay=false;
-    media.setAttribute("playsinline","");
-    media.src=musicUrl;
-    media.muted=false;
-    // La categoria va richiesta nuovamente dopo un’interruzione del processo audio iOS.
-    const element=media;
-    media.addEventListener("playing",()=>{
-      if(media!==element)return;
-      if(!enabled||document.hidden){media.pause();return;}
-      mediaPlaying=true;mediaError=false;render();
-    });
-    for(const ev of ["pause","waiting","stalled"])media.addEventListener(ev,()=>{if(media!==element)return;mediaPlaying=false;render();});
-    media.addEventListener("ended",()=>{if(media!==element)return;mediaPlaying=false;finished=true;render();});
-    media.addEventListener("error",()=>{if(media!==element)return;mediaPlaying=false;mediaPending=false;mediaError=true;render();});
-    document.body.append(media);
-    return media;
+    const el=document.createElement("audio");media=el;el.id="csf-music-audio";el.preload="none";el.hidden=true;el.loop=false;el.setAttribute("playsinline","");
+    el.volume=.16;
+    el.src=new URL(tracks[index].id+".mp3",root).href;
+    el.addEventListener("playing",()=>{if(media!==el)return;if(!enabled||document.hidden){el.pause();return;}playing=true;error=false;failed=0;render();});
+    for(const ev of ["pause","waiting","stalled"])el.addEventListener(ev,()=>{if(media===el){playing=false;render();}});
+    el.addEventListener("ended",()=>{if(media!==el)return;advance();if(enabled&&!document.hidden)play();});
+    el.addEventListener("error",()=>{if(media!==el)return;playing=false;pending=false;error=true;if(enabled&&!document.hidden&&++failed<tracks.length){advance();play();}else render();});
+    document.body.append(el);return el;
   }
-  function playNative(){
-    const a=ensureMedia();
-    if(mediaPlaying||mediaPending)return;
-    sessionePlayback(true);
-    if(a.error){mediaError=false;a.load();}
-    if(a.ended)a.currentTime=0;
-    const attempt=++mediaAttempt;
-    mediaPending=true;mediaError=false;
-    // Chiamata sincrona nel gesto reale: niente await/fetch prima di play().
+  function advance(){
+    ++attempt;pending=false;playing=false;error=false;index=(index+1)%tracks.length;
+    const el=ensureMedia();el.src=new URL(tracks[index].id+".mp3",root).href;render();
+  }
+  function play(){
+    if(!enabled||document.hidden||pending||running())return;
+    const el=ensureMedia();sessionePlayback(true);if(el.error)el.load();
+    const id=++attempt;pending=true;error=false;render();
+    try{Promise.resolve(el.play()).then(()=>{if(id!==attempt)return;pending=false;if(!enabled||document.hidden)el.pause();render();},()=>{if(id!==attempt)return;pending=false;playing=false;error=true;render();});}
+    catch(_){pending=false;playing=false;error=true;render();}
+  }
+  function pause(){++attempt;pending=false;playing=false;media?.pause();try{if(navigator.audioSession)navigator.audioSession.type="auto";}catch(_){}render();}
+  function toggle(){if(running()||pending){enabled=false;save();pause();}else{enabled=true;failed=0;save();play();}render();}
+  async function aggiornaPlaylist(){
     try{
-      Promise.resolve(a.play()).then(()=>{
-        if(attempt!==mediaAttempt)return;
-        mediaPending=false;
-        if(!enabled||document.hidden)a.pause();
-        render();
-      },()=>{
-        if(attempt!==mediaAttempt)return;
-        mediaPending=false;mediaPlaying=false;mediaError=true;render();
-      });
-    }catch(_){mediaPending=false;mediaPlaying=false;mediaError=true;render();}
-    render();
-  }
-  function render(){
-    if(!button)return;
-    const playing=running();
-    button.setAttribute("aria-pressed",String(playing));
-    button.setAttribute("aria-label",playing?"Disattiva musica di sottofondo":"Attiva musica di sottofondo");
-    button.title=playing?"Disattiva musica":mediaError?"Riprova musica":finished?"Riascolta Oro al tramonto":"Attiva musica";
-    button.dataset.musicState=playing?"playing":!enabled?"off":finished?"finished":mediaPending?"loading":mediaError?"error":"ready";
-    button.classList.toggle("music-playing",playing);
-    const mark=button.querySelector(".csf-music-mark");
-    if(mark)mark.textContent=playing?"♫":"♪";
-  }
-  function ready(){
-    if(!enabled||finished||document.hidden||!ctx||ctx.state!=="running"){render();return;}
-    if(!source){
-      buffer=buffer||composition(ctx);
-      master=ctx.createGain();master.gain.setValueAtTime(0,ctx.currentTime);
-      master.connect(ctx.destination);
-      source=ctx.createBufferSource();source.buffer=buffer;source.loop=false;source.connect(master);
-      source.onended=()=>{source=null;master?.disconnect();master=null;finished=true;pause();};
-      source.start();master.gain.linearRampToValueAtTime(.16,ctx.currentTime+.7);
-    }
-    render();
-  }
-  function play(allowCreate=true){
-    if(!enabled||finished||document.hidden)return;
-    if(nativeAudio){if(allowCreate||media)playNative();return;}
-    if(!Audio)return;
-    try{
-      if(!ctx){
-        if(!allowCreate)return;
-        ctx=new Audio();ctx.onstatechange=render;
-      }
-      if(ctx.state==="running"){ready();return;}
-      // resume può restare in attesa dell'interazione: riprova al primo gesto.
-      ctx.resume().then(ready).catch(()=>render());
-    }catch(_){render();}
-  }
-  function pause(){
-    if(nativeAudio){++mediaAttempt;mediaPending=false;mediaPlaying=false;media?.pause();try{if(navigator.audioSession)navigator.audioSession.type="auto";}catch(_){}render();return;}
-    if(ctx?.state==="running")ctx.suspend().catch(()=>{});
-    render();
-  }
-  function save(){try{localStorage.setItem(key,enabled?"on":"off");}catch(_){}}
-  function ricreaMedia(){
-    if(!nativeAudio||!media)return;
-    const old=media,position=old.ended?0:old.currentTime;
-    ++mediaAttempt;mediaPending=false;mediaPlaying=false;mediaError=false;
-    old.pause();old.remove();media=null;
-    const next=ensureMedia();
-    if(Number.isFinite(position)&&position>0)next.addEventListener("loadedmetadata",()=>{try{next.currentTime=Math.min(position,next.duration||position);}catch(_){}},{once:true});
-  }
-  function toggle(){
-    if(running()||mediaPending||(nativeAudio&&media&&!media.paused&&!media.ended)){enabled=false;save();pause();}
-    else{if(nativeAudio&&mediaError)ricreaMedia();finished=false;enabled=true;save();play();}
-    render();
+      const response=await fetch(new URL("playlist-v2.json",root),{cache:"no-cache"});if(!response.ok)return;
+      const data=await response.json();if(!Array.isArray(data.tracks))return;
+      const valid=data.tracks.slice(0,12).filter(t=>t&&/^(USUAN[0-9]{7}|CCM[0-9]{4,8})$/.test(t.id)&&typeof t.title==="string"&&typeof t.artist==="string"&&typeof t.source==="string"&&/^https:\/\/(?:incompetech\.com|ccmixter\.org)\//.test(t.source)&&t.license===license);
+      if(!valid.length||running()||pending||media?.currentTime>0)return;
+      setOrder(valid);if(media)media.src=new URL(tracks[0].id+".mp3",root).href;render();
+    }catch(_){}
   }
   function init(){
     button=document.getElementById("csf-music-toggle");
     if(!button&&document.querySelector("header")){
       button=document.createElement("button");button.id="csf-music-toggle";button.type="button";button.className="csf-music-toggle";
-      const mark=document.createElement("span");mark.className="csf-music-mark";mark.setAttribute("aria-hidden","true");mark.textContent="♪";button.append(mark);
-      document.querySelector("header").append(button);
+      const mark=document.createElement("span");mark.className="csf-music-mark";mark.setAttribute("aria-hidden","true");mark.textContent="♪";button.append(mark);document.querySelector("header").append(button);
     }
     if(!button)return;
-    if(nativeAudio){ensureMedia();if(enabled)sessionePlayback();}
-    const style=document.createElement("style");
-    style.textContent=".csf-music-toggle{display:inline-grid;place-items:center;min-width:44px;min-height:44px;flex:0 0 44px;border:1px solid var(--border,#dde3ec);border-radius:14px;background:var(--card,#fff);color:var(--accent,#1746a2);font-size:1.3rem;font-weight:800;cursor:pointer;line-height:1;vertical-align:middle}.csf-music-toggle.music-playing{background:var(--premium-selected,#e7efff);box-shadow:inset 0 1px 0 #ffffff50,0 2px 0 var(--depth-button-bottom,#d2ddeb),0 5px 9px var(--depth-ambient,#14213d18)}.csf-music-toggle:focus-visible{outline:3px solid var(--accent,#1746a2);outline-offset:3px}";
+    const style=document.createElement("style");style.textContent=".csf-music-toggle{display:inline-grid;place-items:center;min-width:44px;min-height:44px;flex:0 0 44px;border:1px solid var(--border,#dde3ec);border-radius:14px;background:var(--card,#fff);color:var(--accent,#1746a2);font-size:1.3rem;font-weight:800;cursor:pointer;line-height:1;vertical-align:middle}.csf-music-toggle.music-playing{background:var(--premium-selected,#e7efff)}.csf-music-toggle:focus-visible{outline:3px solid var(--accent,#1746a2);outline-offset:3px}.csf-music-credits{font-size:.72rem;text-align:center;margin:10px auto;color:inherit}.csf-music-credits a{color:inherit}";
     document.head.append(style);
+    const footer=document.querySelector("footer")||document.body;
+    const note=document.createElement("p");note.className="csf-music-credits";note.append("Musica: ");
+    credits=document.createElement("a");credits.target="_blank";credits.rel="noopener noreferrer";note.append(credits," · ");
+    const lic=document.createElement("a");lic.href=license;lic.textContent="CC BY 4.0";lic.rel="noopener noreferrer";lic.target="_blank";note.append(lic," · ");
+    const all=document.createElement("a");all.href=new URL("CREDITI.md",root).href;all.textContent="Crediti completi";note.append(all);footer.append(note);
+    ensureMedia();render();void aggiornaPlaylist();
     button.addEventListener("click",toggle);
-    const gesture=ev=>{
-      if(!ev.isTrusted||!enabled||finished||ev.target?.closest?.("#csf-music-toggle"))return;
-      if(!running())play();
-    };
-    document.addEventListener("pointerup",gesture,{capture:true,passive:true});
-    if(nativeAudio)document.addEventListener("touchend",gesture,{capture:true,passive:true});
-    document.addEventListener("click",gesture,{capture:true,passive:true});
-    document.addEventListener("keydown",gesture,{capture:true,passive:true});
-    document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();else if(enabled&&(ctx||media))play(false);});
-    window.addEventListener("pagehide",pause);
-    window.addEventListener("pageshow",()=>{if(enabled&&(ctx||media))play(false);});
-    render();
-    // Prova l'avvio immediato; i browser che vietano autoplay attendono il gesto.
-    if(enabled&&!nativeAudio){if(document.readyState==="complete")setTimeout(()=>play(),0);else window.addEventListener("load",()=>setTimeout(()=>play(),0),{once:true});}
+    const gesture=ev=>{if(ev.isTrusted&&enabled&&!ev.target?.closest?.("#csf-music-toggle")&&!running())play();};
+    for(const name of ["pointerup","touchend","click","keydown"])document.addEventListener(name,gesture,{capture:true,passive:true});
+    document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();else if(enabled)play();});
+    window.addEventListener("pagehide",pause);window.addEventListener("pageshow",()=>{if(enabled)play();});
+    if(enabled)play();
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
@@ -424,13 +368,18 @@ document.addEventListener("DOMContentLoaded",()=>{
  }
  const card=document.getElementById("csf-event-page");
  if(!card)return;
- const ev={titolo:card.dataset.title,citta:card.dataset.city,dataInizio:card.dataset.date,categoria:card.dataset.category};
+ const ev={titolo:card.dataset.title,citta:card.dataset.city,dataInizio:card.dataset.date,categoria:card.dataset.category,luogo:card.dataset.venue};
+ const key=["evento",ev.titolo||"",ev.citta||"",ev.dataInizio||"",ev.luogo||""].join("|").toLowerCase();
+ const app=new URL("../",location.href);app.hash="evento="+encodeURIComponent(key);
+ for(const name of ["utm_source","utm_medium","utm_campaign"]){const val=new URLSearchParams(location.search).get(name);if(val)app.searchParams.set(name,val);}
+ if(new URLSearchParams(location.search).get("apri")==="app"){location.replace(app.href);return;}
+ const openApp=document.getElementById("csf-open-event-app");if(openApp)openApp.href=app.href;
  window.CsfMetrics?.record("csf_event_open",ev);
  card.querySelectorAll("[data-csf-action]").forEach(a=>a.addEventListener("click",()=>window.CsfMetrics?.record(a.dataset.csfAction,ev)));
  const share=document.getElementById("csf-share-event");
  if(share){share.hidden=false;share.addEventListener("click",async()=>{
    window.CsfMetrics?.record("csf_event_share",ev);
-   const url=document.querySelector('link[rel="canonical"]')?.href||location.href;
-   window.CsfShare.apri(ev.titolo,ev.titolo+" – "+ev.citta,url);
+   const url=new URL(document.querySelector('link[rel="canonical"]')?.href||location.href);url.searchParams.set("apri","app");
+   window.CsfShare.apri(ev.titolo,ev.titolo+" – "+ev.citta,url.href);
  });}
 });
