@@ -151,7 +151,10 @@ def classify(nick,message,judge=ask,language_check=italian_only):
     if HOSTILITY_HINT.search(clean(message)):prompts=prompts+(RESPECT,)
     return "approved" if all(judge(prompt,nick,message) for prompt in prompts) else "rejected"
 
-def public_alias(record):
+def public_alias(record,uid=None):
+    if record.get("guest") is True:
+        if set(record)!={"guest","text","createdAt","state"} or not isinstance(uid,str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}",uid):return None
+        return "Ospite "+hashlib.sha256(("csfc-guest:"+uid).encode()).hexdigest()[:12]
     prefix=record.get("nick")
     domain=record.get("domain")
     if not isinstance(prefix,str) or not isinstance(domain,str):return None
@@ -171,7 +174,7 @@ def message_id(uid,submission):
     for _ in range(8):
         prefix=ALPHABET[ts%64]+prefix
         ts//=64
-    digest=hashlib.sha256(json.dumps([uid,submission["createdAt"],submission["nick"],submission["text"]],ensure_ascii=False).encode()).digest()
+    digest=hashlib.sha256(json.dumps([uid,submission["createdAt"],submission.get("nick","guest"),submission["text"]],ensure_ascii=False).encode()).digest()
     number=int.from_bytes(digest[:9],"big")
     suffix=""
     for _ in range(12):
@@ -196,12 +199,14 @@ def apply_decisions(root, decisions, now):
     for uid,original,decision in decisions:
         current=(root.get("submissions") or {}).get(uid)
         if current!=original or current.get("state")!="pending":continue
-        if (root.get("bans") or {}).get(uid) is True or not public_alias(current):decision="rejected"
+        alias=public_alias(current,uid)
+        guest=current.get("guest") is True
+        if (root.get("bans") or {}).get(uid) is True or not alias or (guest and root.get("settings",{}).get("guestOpen") is not True):decision="rejected"
         if decision=="approved":
             mid=message_id(uid,current)
-            if mid in (root.get("published") or {}) or mid in (root.get("authors") or {}):
+            if mid in (root.get("published") or {}) or mid in (root.get("guestPublished") or {}) or mid in (root.get("authors") or {}):
                 continue
-            root.setdefault("published",{})[mid]={"nick":public_alias(current),"text":current["text"],"createdAt":now}
+            root.setdefault("guestPublished" if guest else "published",{})[mid]={"nick":alias,"text":current["text"],"createdAt":now}
             root.setdefault("authors",{})[mid]=uid
         elif decision!="rejected":continue
         current["state"]=decision
@@ -289,7 +294,7 @@ def run(session):
         if (root.get("bans") or {}).get(uid) is True:
             decision="rejected"
         else:
-            decision=classify("Utente",record.get("text")) if public_alias(record) else "rejected"
+            decision=classify("Utente",record.get("text")) if public_alias(record,uid) else "rejected"
         decisions.append((uid,record.copy(),decision))
     # ETag impedisce di sovrascrivere utenti/ruoli/ban o pubblicazioni cambiati durante l'analisi.
     for _ in range(5):
@@ -321,6 +326,16 @@ def self_test():
     assert classify("Mario","Ci vediamo stasera?",lambda *_:False,lambda _:True)=="rejected"
     base={"nick":"Mar","domain":"gmail.com","email":"Mario@gmail.com","shareEmail":True,"text":"Buonasera","createdAt":1700000000000,"state":"pending"}
     assert public_alias(base)=="Mario@gmail.com"
+    guest={"guest":True,"text":"Buonasera","createdAt":1700000000000,"state":"pending"}
+    assert re.fullmatch(r"Ospite [0-9a-f]{12}",public_alias(guest,"guest1"))
+    assert public_alias(guest,"guest1")!=public_alias(guest,"guest2")
+    assert public_alias(dict(guest,email="a@example.com"),"guest1") is None
+    guestroot={"settings":{"open":True,"guestOpen":True},"submissions":{"guest1":guest.copy()}}
+    assert apply_decisions(guestroot,[("guest1",guest,"approved")],1700000001000)==1
+    assert not guestroot.get("published") and len(guestroot["guestPublished"])==1
+    assert next(iter(guestroot["guestPublished"].values()))["nick"]==public_alias(guest,"guest1")
+    closed={"settings":{"open":True},"submissions":{"guest1":guest.copy()}}
+    assert apply_decisions(closed,[("guest1",guest,"approved")],1700000001000)==1 and not closed.get("guestPublished")
     assert public_alias({k:v for k,v in base.items() if k not in ("email","shareEmail")}) is None
     assert public_alias({"nick":"Mario"}) is None
     assert public_alias(dict(base,email="Mario@gmail.com",shareEmail=True))=="Mario@gmail.com"
