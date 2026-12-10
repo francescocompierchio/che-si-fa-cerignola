@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: community-moderazione-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
+  group: ${{ github.event_name == 'pull_request' && format('community-ospiti-{0}', github.ref) || 'community-moderazione-production' }}
   cancel-in-progress: false
 jobs:
   test:
