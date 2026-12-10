@@ -57,15 +57,16 @@
 })();
 
 
-// Sottofondo originale CSF: Oro al tramonto, aperitivo lounge completo.
-// Android conserva il sintetizzatore; iOS usa lo stesso brano prerenderizzato in MP3 locale.
+// Selezione locale autorizzata CC BY 4.0: un brano iniziale diverso ogni giorno,
+// avanzamento automatico e lettore HTML audio per tutti i dispositivi.
+// Il sintetizzatore storico resta solo per la generazione del master originale.
 (function(){
-  const Audio=window.AudioContext||window.webkitAudioContext;
   const key="csf_music_v1";
-  const nativeAudio=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)||!Audio;
-  const musicUrl=new URL("audio/oro-al-tramonto-v1.mp3",document.currentScript?.src||document.baseURI).href;
+  const scriptBase=document.currentScript?.src||document.baseURI;
+  const tracks=[["USUAN1200054","Groove Grove"],["USUAN1300033","Clean Soul"],["USUAN1100757","Windswept"],["USUAN2400001","That Zen Moment"],["USUAN1800019","Dream Catcher"]];
+  let track=Math.floor(Date.now()/86400000)%tracks.length,failed=0;
   let media=null,mediaPending=false,mediaPlaying=false,mediaError=false,mediaAttempt=0;
-  let enabled=true,ctx=null,source=null,master=null,buffer=null,button=null,finished=false;
+  let enabled=true,button=null;
   try{enabled=localStorage.getItem(key)!=="off";}catch(_){}
   function composition(context){
     // "Oro al tramonto": 72 battute, 96 BPM, durata 3:00.
@@ -189,43 +190,49 @@
     }
     return out;
   }
-  function running(){return Boolean(enabled&&!document.hidden&&(nativeAudio?mediaPlaying&&media&&!media.paused:ctx?.state==="running"&&source));}
+  function running(){return Boolean(enabled&&!document.hidden&&mediaPlaying&&media&&!media.paused);}
   function sessionePlayback(reset=false){
-    // Safari iOS: esplicita la categoria media, non ambient, prima del gesto play.
-    // Il browser decide comunque volume, routing e interruzioni.
-    if(!nativeAudio)return;
     try{const session=navigator.audioSession;if(session){if(reset)session.type="auto";session.type="playback";}}catch(_){}
   }
+  function trackUrl(){return new URL("audio/"+tracks[track][0]+".mp3",scriptBase).href;}
   function ensureMedia(){
     if(media)return media;
     media=document.createElement("audio");
-    media.id="csf-music-audio";
-    media.preload="none";media.hidden=true;media.loop=false;media.autoplay=false;
+    media.id="csf-music-audio";media.preload="none";media.hidden=true;media.loop=false;media.autoplay=false;
     media.setAttribute("playsinline","");
-    media.src=musicUrl;
-    media.muted=false;
-    // La categoria va richiesta nuovamente dopo un’interruzione del processo audio iOS.
+    media.src=trackUrl();media.muted=false;media.volume=.20;
     const element=media;
     media.addEventListener("playing",()=>{
       if(media!==element)return;
       if(!enabled||document.hidden){media.pause();return;}
-      mediaPlaying=true;mediaError=false;render();
+      failed=0;mediaPlaying=true;mediaError=false;render();
     });
     for(const ev of ["pause","waiting","stalled"])media.addEventListener(ev,()=>{if(media!==element)return;mediaPlaying=false;render();});
-    media.addEventListener("ended",()=>{if(media!==element)return;mediaPlaying=false;finished=true;render();});
-    media.addEventListener("error",()=>{if(media!==element)return;mediaPlaying=false;mediaPending=false;mediaError=true;render();});
+    media.addEventListener("ended",()=>{
+      if(media!==element)return;
+      mediaPlaying=false;mediaPending=false;
+      track=(track+1)%tracks.length;
+      aChange(element);
+      if(enabled&&!document.hidden)playNative();
+    });
+    media.addEventListener("error",()=>{
+      if(media!==element)return;
+      ++mediaAttempt;mediaPlaying=false;mediaPending=false;mediaError=true;
+      if(enabled&&!document.hidden&&++failed<tracks.length){
+        track=(track+1)%tracks.length;aChange(element);playNative();
+      }else render();
+    });
     document.body.append(media);
     return media;
   }
+  function aChange(a){a.src=trackUrl();render();}
   function playNative(){
     const a=ensureMedia();
-    if(mediaPlaying||mediaPending)return;
+    if(mediaPlaying||mediaPending||!enabled||document.hidden)return;
     sessionePlayback(true);
     if(a.error){mediaError=false;a.load();}
     if(a.ended)a.currentTime=0;
-    const attempt=++mediaAttempt;
-    mediaPending=true;mediaError=false;
-    // Chiamata sincrona nel gesto reale: niente await/fetch prima di play().
+    const attempt=++mediaAttempt;mediaPending=true;mediaError=false;
     try{
       Promise.resolve(a.play()).then(()=>{
         if(attempt!==mediaAttempt)return;
@@ -241,58 +248,25 @@
   }
   function render(){
     if(!button)return;
-    const playing=running();
+    const playing=running(),name=tracks[track][1];
     button.setAttribute("aria-pressed",String(playing));
-    button.setAttribute("aria-label",playing?"Disattiva musica di sottofondo":"Attiva musica di sottofondo");
-    button.title=playing?"Disattiva musica":mediaError?"Riprova musica":finished?"Riascolta Oro al tramonto":"Attiva musica";
-    button.dataset.musicState=playing?"playing":!enabled?"off":finished?"finished":mediaPending?"loading":mediaError?"error":"ready";
+    button.setAttribute("aria-label",(playing?"Disattiva musica di sottofondo":"Attiva musica di sottofondo")+" · "+name+" · Kevin MacLeod, CC BY 4.0");
+    button.title=(playing?"In riproduzione: ":mediaError?"Riprova: ":"Ascolta: ")+name+" — Kevin MacLeod (CC BY 4.0)";
+    button.dataset.musicState=playing?"playing":!enabled?"off":mediaPending?"loading":mediaError?"error":"ready";
+    button.dataset.musicTrack=tracks[track][0];
     button.classList.toggle("music-playing",playing);
     const mark=button.querySelector(".csf-music-mark");
     if(mark)mark.textContent=playing?"♫":"♪";
   }
-  function ready(){
-    if(!enabled||finished||document.hidden||!ctx||ctx.state!=="running"){render();return;}
-    if(!source){
-      buffer=buffer||composition(ctx);
-      master=ctx.createGain();master.gain.setValueAtTime(0,ctx.currentTime);
-      master.connect(ctx.destination);
-      source=ctx.createBufferSource();source.buffer=buffer;source.loop=false;source.connect(master);
-      source.onended=()=>{source=null;master?.disconnect();master=null;finished=true;pause();};
-      source.start();master.gain.linearRampToValueAtTime(.16,ctx.currentTime+.7);
-    }
-    render();
-  }
-  function play(allowCreate=true){
-    if(!enabled||finished||document.hidden)return;
-    if(nativeAudio){if(allowCreate||media)playNative();return;}
-    if(!Audio)return;
-    try{
-      if(!ctx){
-        if(!allowCreate)return;
-        ctx=new Audio();ctx.onstatechange=render;
-      }
-      if(ctx.state==="running"){ready();return;}
-      // resume può restare in attesa dell'interazione: riprova al primo gesto.
-      ctx.resume().then(ready).catch(()=>render());
-    }catch(_){render();}
-  }
   function pause(){
-    if(nativeAudio){++mediaAttempt;mediaPending=false;mediaPlaying=false;media?.pause();try{if(navigator.audioSession)navigator.audioSession.type="auto";}catch(_){}render();return;}
-    if(ctx?.state==="running")ctx.suspend().catch(()=>{});
+    ++mediaAttempt;mediaPending=false;mediaPlaying=false;media?.pause();
+    try{if(navigator.audioSession)navigator.audioSession.type="auto";}catch(_){}
     render();
   }
   function save(){try{localStorage.setItem(key,enabled?"on":"off");}catch(_){}}
-  function ricreaMedia(){
-    if(!nativeAudio||!media)return;
-    const old=media,position=old.ended?0:old.currentTime;
-    ++mediaAttempt;mediaPending=false;mediaPlaying=false;mediaError=false;
-    old.pause();old.remove();media=null;
-    const next=ensureMedia();
-    if(Number.isFinite(position)&&position>0)next.addEventListener("loadedmetadata",()=>{try{next.currentTime=Math.min(position,next.duration||position);}catch(_){}},{once:true});
-  }
   function toggle(){
-    if(running()||mediaPending||(nativeAudio&&media&&!media.paused&&!media.ended)){enabled=false;save();pause();}
-    else{if(nativeAudio&&mediaError)ricreaMedia();finished=false;enabled=true;save();play();}
+    if(running()||mediaPending||(media&&!media.paused&&!media.ended)){enabled=false;save();pause();}
+    else{failed=0;enabled=true;save();playNative();}
     render();
   }
   function init(){
@@ -303,25 +277,24 @@
       document.querySelector("header").append(button);
     }
     if(!button)return;
-    if(nativeAudio){ensureMedia();if(enabled)sessionePlayback();}
+    ensureMedia();
     const style=document.createElement("style");
     style.textContent=".csf-music-toggle{display:inline-grid;place-items:center;min-width:44px;min-height:44px;flex:0 0 44px;border:1px solid var(--border,#dde3ec);border-radius:14px;background:var(--card,#fff);color:var(--accent,#1746a2);font-size:1.3rem;font-weight:800;cursor:pointer;line-height:1;vertical-align:middle}.csf-music-toggle.music-playing{background:var(--premium-selected,#e7efff);box-shadow:inset 0 1px 0 #ffffff50,0 2px 0 var(--depth-button-bottom,#d2ddeb),0 5px 9px var(--depth-ambient,#14213d18)}.csf-music-toggle:focus-visible{outline:3px solid var(--accent,#1746a2);outline-offset:3px}";
     document.head.append(style);
     button.addEventListener("click",toggle);
     const gesture=ev=>{
-      if(!ev.isTrusted||!enabled||finished||ev.target?.closest?.("#csf-music-toggle"))return;
-      if(!running())play();
+      if(!ev.isTrusted||!enabled||failed>=tracks.length||ev.target?.closest?.("#csf-music-toggle"))return;
+      if(!running())playNative();
     };
     document.addEventListener("pointerup",gesture,{capture:true,passive:true});
-    if(nativeAudio)document.addEventListener("touchend",gesture,{capture:true,passive:true});
+    document.addEventListener("touchend",gesture,{capture:true,passive:true});
     document.addEventListener("click",gesture,{capture:true,passive:true});
     document.addEventListener("keydown",gesture,{capture:true,passive:true});
-    document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();else if(enabled&&(ctx||media))play(false);});
+    document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();else if(enabled&&media)playNative();});
     window.addEventListener("pagehide",pause);
-    window.addEventListener("pageshow",()=>{if(enabled&&(ctx||media))play(false);});
+    window.addEventListener("pageshow",()=>{if(enabled&&media)playNative();});
     render();
-    // Prova l'avvio immediato; i browser che vietano autoplay attendono il gesto.
-    if(enabled&&!nativeAudio){if(document.readyState==="complete")setTimeout(()=>play(),0);else window.addEventListener("load",()=>setTimeout(()=>play(),0),{once:true});}
+    if(enabled&&document.readyState==="complete")playNative();
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
