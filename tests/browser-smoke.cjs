@@ -540,8 +540,15 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.match(await page.locator("#csf-options-status").textContent(),/31/);
     await page.locator("#clear-selected-date").click();
     await page.locator("#dock-weekend").click();
-    await page.locator("#agenda-new-year").click();
+    // L'accesso stagionale resta visibile anche con il pannello date chiuso.
+    await page.locator("#csf-discovery-options").evaluate(el=>el.open=false);
+    const capodannoRapido=page.locator("#csf-new-year-shortcut");
+    assert.ok(await capodannoRapido.isVisible(),"Capodanno accessibile direttamente dalla home");
+    await capodannoRapido.click();
+    assert.equal(await capodannoRapido.getAttribute("aria-pressed"),"true");
     assert.equal(await page.locator("#agenda-new-year").getAttribute("aria-pressed"),"true");
+    assert.equal(await page.locator("#csf-new-year-count").textContent(),await page.locator("#events-container details").count()+" eventi");
+    await page.locator("#csf-discovery-options").evaluate(el=>el.open=true);
     assert.ok(await page.locator("#events-container details").filter({hasText:"Regiohotel Manfredi"}).count(),"Cenoni e pranzi di Capodanno");
     assert.ok(await page.locator("#events-container details").filter({hasText:"Capodanno in Piazza"}).count(),"Include feste in piazza");
     assert.ok(await page.locator("#events-container details").filter({hasText:"Capodanno al Curci"}).count(),"Include spettacoli specifici di Capodanno");
@@ -557,6 +564,11 @@ async function verificaStaseraCerignola(browser, errors) {
       const [start,end]=dateCapodanno();
       return eventoCapodanno({titolo:"Veglione di San Silvestro",descrizione:"Cena con DJ set",dataInizio:start},start,end)&&eventoCapodanno({titolo:"Veglione di Capodanno",descrizione:"Concerto e brindisi",dataInizio:start,dataFine:end},start,end)&&eventoCapodanno({titolo:"Pranzo di Capodanno",dataInizio:end},start,end)&&eventoCapodanno({titolo:"NYE DJ Set",dataInizio:start},start,end)&&!eventoCapodanno({titolo:"Mostra natalizia",dataInizio:"2026-12-06",dataFine:end},start,end)&&!eventoCapodanno({titolo:"Capodanno",dataInizio:start,dataFine:"2027-01-07"},start,end);
     }),"Classificazione tematica e date precise");
+    await cityButton.click();
+    assert.ok(await page.locator("#events-container details").filter({hasText:"La Notte di Hermes"}).count(),"Hermes a Cerignola");
+    assert.ok(await page.locator("#events-container details").filter({hasText:"Menù di Capodanno – Ossobuco"}).count(),"Ossobuco a Cerignola");
+    assert.equal(await page.locator("#csf-new-year-count").textContent(),await page.locator("#events-container details").count()+" eventi");
+    await allFilter.click();
     await page.locator("#clear-selected-date").click();
     assert.equal(await page.locator("#agenda-date-buttons button").count(),7);
     assert.equal(await page.locator("#sort-events").count(),0,"Ordinamento manuale eliminato");
