@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "a71d5ef2-cc46-4e51-95bd-4960b01e1925",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Cenone con musica dal vivo – Happy Days",
+    "citta": "Bisceglie",
+    "categoria": "Locali & Serate",
+    "luogo": "Happy Days",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "dataTesto": "Ore 21:00",
+    "indirizzoMappa": "Via Sant'Andrea 207, Bisceglie",
+    "descrizione": "Cena a base di pesce con musica dal vivo e brindisi. Prenotazione richiesta.",
+    "costo": "110 € a persona",
+    "fonteUrl": "https://2night.it/8ddcba-/capodanno-2026-ristorante-happy-days-bisceglie.html",
+    "inEvidenza": false
+  }
+}
