@@ -1,0 +1,89 @@
+"""Ottimizza gli MP3 Italy autorizzati senza tagliare o cambiare i brani."""
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parent
+MANIFEST = ROOT / "playlist-v2.json"
+CREDITS = ROOT / "CREDITI.md"
+ENCODING = "mp3-128k-stereo-v1"
+LICENSE = "https://creativecommons.org/licenses/by/4.0/"
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def probe(path):
+    raw = subprocess.check_output([
+        "ffprobe", "-v", "error", "-select_streams", "a:0",
+        "-show_entries", "stream=codec_name,channels:format=duration",
+        "-of", "json", str(path)], timeout=30)
+    info = json.loads(raw)
+    stream = info["streams"][0]
+    return stream["codec_name"], stream["channels"], float(info["format"]["duration"])
+
+def main():
+    data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    tracks = data["tracks"]
+    if not tracks or len(tracks) > 12:
+        raise ValueError("Playlist inattesa")
+    seen = set()
+    before = after = 0
+    updates = []
+    with tempfile.TemporaryDirectory(dir=ROOT) as temp:
+        for track in tracks:
+            ident = track["id"]
+            if ident in seen or not re.fullmatch(r"italy-[a-z0-9-]{1,100}-by-ende-dot-app", ident):
+                raise ValueError("ID non autorizzato")
+            seen.add(ident)
+            if track.get("artist") != "Sascha Ende" or track.get("license") != LICENSE:
+                raise ValueError("Licenza/autore inattesi")
+            source = ROOT / (ident + ".mp3")
+            original_sha = digest(source)
+            if original_sha != track.get("sha256"):
+                raise ValueError("Hash originale diverso dal manifest: " + ident)
+            original = probe(source)
+            if original[0] != "mp3" or original[1] != 2 or not 100 <= original[2] <= 700:
+                raise ValueError("Formato o durata inattesi: " + ident)
+            before += source.stat().st_size
+            if track.get("encoding") == ENCODING:
+                after += source.stat().st_size
+                continue
+            if track.get("encoding"):
+                raise ValueError("Ricodifica precedente sconosciuta: " + ident)
+            dest = Path(temp) / source.name
+            subprocess.run([
+                "ffmpeg", "-v", "error", "-nostdin", "-y", "-i", str(source),
+                "-map", "0:a:0", "-vn", "-map_metadata", "0",
+                "-c:a", "libmp3lame", "-b:a", "128k", str(dest)],
+                check=True, timeout=120)
+            encoded = probe(dest)
+            if encoded[:2] != original[:2] or abs(encoded[2] - original[2]) > 0.15:
+                raise ValueError("Durata o canali modificati: " + ident)
+            if dest.stat().st_size >= source.stat().st_size * 0.75:
+                raise ValueError("Riduzione insufficiente: " + ident)
+            # Decodifica completa per escludere file corrotti o troncati.
+            subprocess.run(["ffmpeg", "-v", "error", "-xerror", "-nostdin", "-i", str(dest),
+                            "-map", "0:a:0", "-f", "null", "-"], check=True, timeout=90)
+            track.update(sha256=digest(dest), originalSha256=original_sha,
+                         encoding=ENCODING, durationSeconds=round(encoded[2], 3))
+            after += dest.stat().st_size
+            updates.append((source, dest))
+            print("OK", ident, original[2], source.stat().st_size, dest.stat().st_size)
+        if updates:
+            credits = CREDITS.read_text(encoding="utf-8")
+            old = "Brani completi forniti dal fondatore, non modificati."
+            new = "Brani completi forniti dal fondatore, ricodificati MP3 128 kbps stereo senza tagli."
+            if old not in credits and new not in credits:
+                raise ValueError("Crediti inattesi")
+            # Tutti i brani sono convalidati prima di sostituire i file.
+            for source, dest in updates:
+                dest.replace(source)
+            MANIFEST.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            CREDITS.write_text(credits.replace(old, new), encoding="utf-8")
+    print(f"Audio playlist: {before} -> {after} byte; {len(updates)} brani ricodificati.")
+
+if __name__ == "__main__":
+    main()
