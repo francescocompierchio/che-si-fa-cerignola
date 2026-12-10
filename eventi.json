@@ -14,20 +14,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/339171.html"
   },
   {
-    "tipoContenuto": "evento",
-    "citta": "Foggia",
-    "categoria": "Musica & Concerti",
-    "titolo": "Organizzare Solidarietà – Resistere al Genocidio",
-    "dataTesto": "Dal 14 Nov al 12 Dic 2026",
-    "dataInizio": "2026-11-14",
-    "dataFine": "2026-12-12",
-    "luogo": "Parco Naturale Regionale Litorale di Ugento Bari AncheCinema",
-    "indirizzoMappa": "Parco Naturale Regionale Litorale di Ugento Bari AncheCinema, Foggia",
-    "costo": "Ingresso libero",
-    "descrizione": "Gli spettacoli e i concerti da non perdere.",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/339817.html"
-  },
-  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/336684_20261114_185323.jpg",
     "tipoContenuto": "evento",
     "citta": "Foggia",
@@ -256,14 +242,14 @@
     "citta": "Canosa di Puglia",
     "categoria": "Sagre & Food",
     "titolo": "Sagra della Sfogliatella – 3ª edizione",
-    "dataTesto": "Dall'11 al 13 Dic 2026",
+    "dataTesto": "Dall'11 al 13 Dic 2026 · Inaugurazione ven alle 18:00",
     "dataInizio": "2026-12-11",
     "dataFine": "2026-12-13",
-    "luogo": "Villa Comunale Aldo Moro – Piazza Vittorio Veneto",
+    "luogo": "Piazza Vittorio Veneto e Villa Comunale Aldo Moro",
     "indirizzoMappa": "Piazza Vittorio Veneto, Canosa di Puglia",
     "costo": "Non specificato nella fonte",
-    "descrizione": "Terza edizione della sagra del dolce natalizio canosino, con degustazioni, musica e animazione. Date annunciate dalla Pro Loco; verificare orari e programma definitivo.",
-    "fonteUrl": "https://www.canosaviva.it/notizie/l-11-12-e-13-dicembre-la-3-edizione-della-sagra-della-sfogliatella-a-canosa/",
+    "descrizione": "3ª edizione della sagra con mercatini, spettacoli e concerti. Sabato alle 20:30 Ceralacca Band, domenica alle 20:30 Street Swing Band. Programma completo sul sito del Comune.",
+    "fonteUrl": "https://comune.canosa.bt.it/it/news/tornano-a-canosa-la-sagra-della-sfegghjete-e-i-mercatini-di-natale-l11-12-e-13-dicembre?type=2",
     "locandinaUrl": "https://glnbdtlftdlvofuhqmjo.supabase.co/storage/v1/object/public/il-borghista-backend/events/06a75296-b65c-488e-8b95-c097d35f4bba.webp"
   },
   {
@@ -405,15 +391,15 @@
     "tipoContenuto": "evento",
     "citta": "Trani",
     "categoria": "Attività diurne",
-    "titolo": "Trani Film Festival, da domani a Palazzo San Giorgio la tre giorni conclusiva della 2",
-    "dataTesto": "Dal 11 Dic al 13 Dic 2026",
+    "titolo": "Trani Film Festival – 28ª edizione",
+    "dataTesto": "Dall’11 al 13 dicembre 2026",
     "dataInizio": "2026-12-11",
     "dataFine": "2026-12-13",
-    "luogo": "bosco",
-    "indirizzoMappa": "bosco, Trani",
+    "luogo": "Palazzo San Giorgio",
+    "indirizzoMappa": "Palazzo San Giorgio, Trani",
     "costo": "Ingresso libero",
-    "descrizione": "Dall’11 al 13 dicembre proiezioni ad ingresso libero, premi e incontri internazionali con protagonisti Andrea Ferrante, Roberta Torre ed Edoardo Winspeare",
-    "fonteUrl": "https://www.traniviva.it/notizie/trani-film-festival-da-domani-a-palazzo-san-giorgio-la-tre-giorni-conclusiva-della-28-edizione/"
+    "descrizione": "Tre giornate di proiezioni, concorsi, premi e incontri di cinema a Palazzo San Giorgio.",
+    "fonteUrl": "https://www.traniviva.it/notizie/trani-film-festival-tre-giorni-di-cinema-a-palazzo-san-giorgio-dal-corto-d-autore-ai-grandi-registi/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/339590_20261205_124439.jpg",
@@ -449,6 +435,21 @@
     "descrizione": "Cena spettacolo con Rosario DiDonna. La serata inizia alle 20:30 di sabato e termina alle 01:30 di domenica.",
     "fonteUrl": "https://www.eventbrite.com/e/mbid-mbid-2-winter-edition-tickets-2005797313760",
     "raccoltaAutomatica": true
+  },
+  {
+    "locandinaUrl": "https://cdn-az.allevents.in/events8/banners/1184cce0fe75bfc5bedb2ee9355f06117154c08bf962ea4d9474dfbd14f7a66a-rimg-w1200-h1697-dce8e8d8-gmir?v=1795885795",
+    "tipoContenuto": "evento",
+    "citta": "Canosa di Puglia",
+    "categoria": "Locali & Serate",
+    "titolo": "Villaggio di Babbo Natale",
+    "dataTesto": "Sab 12 Dic 2026 · Ore 18:00",
+    "dataInizio": "2026-12-12",
+    "dataFine": "2026-12-12",
+    "luogo": "Via Alcide De Gasperi, 76012 Canosa di Puglia BT, Italia",
+    "indirizzoMappa": "Via Alcide De Gasperi, 76012 Canosa di Puglia BT, Italia, Via Alcide De Gasperi, 84, 76012 Canosa di Puglia BT, Italia, 76012, Barletta, BT",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Villaggio di Babbo Natale. Serata indimenticabile per grandi e piccini: tra stand ricchi di bontà, laboratori creativi, spettacoli e suggestive LED, avremo anche l'occasione di incontrare dal vivo Babbo Natale e i suoi e",
+    "fonteUrl": "https://buzzeventmap.com/event/0930f502-e563-47d0-9a7c-9d9045314bd7"
   },
   {
     "locandinaUrl": "https://images.xceed.me/events/banners/classic-saturday-sabato-12-dicembre-2026-barletta-xceed-square-8f0a.jpg?w=1920&h=1080&ar=16:9&fm=auto",
@@ -552,21 +553,6 @@
     "costo": "Ingresso gratuito",
     "descrizione": "Appuntamento sabato 12 dicembre alle ore 20:30. Ingresso gratuito.",
     "fonteUrl": "https://www.traniviva.it/notizie/trani-si-accende-con-la-musica-gospel-in-piazza-duomo-il-concerto-dei-gospel-italian/"
-  },
-  {
-    "locandinaUrl": "https://cdn-az.allevents.in/events8/banners/1184cce0fe75bfc5bedb2ee9355f06117154c08bf962ea4d9474dfbd14f7a66a-rimg-w1200-h1697-dce8e8d8-gmir?v=1795885795",
-    "tipoContenuto": "evento",
-    "citta": "Barletta",
-    "categoria": "Locali & Serate",
-    "titolo": "Villaggio di Babbo Natale",
-    "dataTesto": "Sab 12 Dic 2026 · Ore 18:00",
-    "dataInizio": "2026-12-12",
-    "dataFine": "2026-12-12",
-    "luogo": "Via Alcide De Gasperi, 76012 Canosa di Puglia BT, Italia",
-    "indirizzoMappa": "Via Alcide De Gasperi, 76012 Canosa di Puglia BT, Italia, Via Alcide De Gasperi, 84, 76012 Canosa di Puglia BT, Italia, 76012, Barletta, BT",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Villaggio di Babbo Natale. Serata indimenticabile per grandi e piccini: tra stand ricchi di bontà, laboratori creativi, spettacoli e suggestive LED, avremo anche l'occasione di incontrare dal vivo Babbo Natale e i suoi e",
-    "fonteUrl": "https://buzzeventmap.com/event/0930f502-e563-47d0-9a7c-9d9045314bd7"
   },
   {
     "tipoContenuto": "evento",

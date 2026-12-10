@@ -295,6 +295,26 @@ URL:https://chesifacerignola.it/eventi/trani-2026-12-11-trani-hat-in-the-ga
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:canosa-di-puglia-2026-12-12-villaggio-di-babbo-natale@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Villaggio di Babbo Natale – Canosa di Puglia
+LOCATION:Via Alcide De Gasperi\, 76012 Canosa di Puglia BT\, Italia\, Via A
+ lcide De Gasperi\, 84\, 76012 Canosa di Puglia BT\, Italia\, 76012\, Barle
+ tta\, BT
+DESCRIPTION:Sab 12 Dic 2026 · Ore 18:00\nVillaggio di Babbo Natale. Serata
+  indimenticabile per grandi e piccini: tra stand ricchi di bontà\, labora
+ tori creativi\, spettacoli e suggestive LED\, avremo anche l'occasione di 
+ incontrare dal vivo Babbo Natale e i suoi e\nAccesso: Non specificato nell
+ a fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesif
+ acerignola.it/eventi/canosa-di-puglia-2026-12-12-villaggio-di-babbo-natale
+ .html
+URL:https://chesifacerignola.it/eventi/canosa-di-puglia-2026-12-12-villaggi
+ o-di-babbo-natale.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-12-12-classic-saturday-sabato-12-dicembre-2026@chesifacer
  ignola
 DTSTAMP:20261210T000000Z
@@ -412,25 +432,6 @@ DESCRIPTION:Sab 12 Dic 2026 · Ore 20:30\nAppuntamento sabato 12 dicembre a
  -concerto-dei-gospel-italian.html
 URL:https://chesifacerignola.it/eventi/trani-2026-12-12-trani-si-accende-co
  n-la-musica-gospel-in-piazza-duomo-il-concerto-dei-gospel-italian.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:barletta-2026-12-12-villaggio-di-babbo-natale@chesifacerignola
-DTSTAMP:20261210T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-SUMMARY:Villaggio di Babbo Natale – Barletta
-LOCATION:Via Alcide De Gasperi\, 76012 Canosa di Puglia BT\, Italia\, Via A
- lcide De Gasperi\, 84\, 76012 Canosa di Puglia BT\, Italia\, 76012\, Barle
- tta\, BT
-DESCRIPTION:Sab 12 Dic 2026 · Ore 18:00\nVillaggio di Babbo Natale. Serata
-  indimenticabile per grandi e piccini: tra stand ricchi di bontà\, labora
- tori creativi\, spettacoli e suggestive LED\, avremo anche l'occasione di 
- incontrare dal vivo Babbo Natale e i suoi e\nAccesso: Non specificato nell
- a fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesif
- acerignola.it/eventi/barletta-2026-12-12-villaggio-di-babbo-natale.html
-URL:https://chesifacerignola.it/eventi/barletta-2026-12-12-villaggio-di-bab
- bo-natale.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

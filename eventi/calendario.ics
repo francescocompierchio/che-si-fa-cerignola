@@ -675,23 +675,6 @@ URL:https://chesifacerignola.it/eventi/foggia-2026-06-27-un-posto-a-tavola-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:foggia-2026-11-14-organizzare-solidarieta-resistere-al-genocidio@chesif
- acerignola
-DTSTAMP:20261210T000000Z
-DTSTART;VALUE=DATE:20261114
-DTEND;VALUE=DATE:20261213
-SUMMARY:Organizzare Solidarietà – Resistere al Genocidio – Foggia
-LOCATION:Parco Naturale Regionale Litorale di Ugento Bari AncheCinema\, Fog
- gia
-DESCRIPTION:Dal 14 Nov al 12 Dic 2026\nGli spettacoli e i concerti da non p
- erdere.\nAccesso: Ingresso libero\nVerifica variazioni\, orari e fonte nel
- la scheda.\nhttps://chesifacerignola.it/eventi/foggia-2026-11-14-organizza
- re-solidarieta-resistere-al-genocidio.html
-URL:https://chesifacerignola.it/eventi/foggia-2026-11-14-organizzare-solida
- rieta-resistere-al-genocidio.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:foggia-2026-11-25-foggia-mario-schifano-e-gli-altri@chesifacerignola
 DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261125
@@ -917,12 +900,12 @@ DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261214
 SUMMARY:Sagra della Sfogliatella – 3ª edizione – Canosa di Puglia
 LOCATION:Piazza Vittorio Veneto\, Canosa di Puglia
-DESCRIPTION:Dall'11 al 13 Dic 2026\nTerza edizione della sagra del dolce na
- talizio canosino\, con degustazioni\, musica e animazione. Date annunciate
-  dalla Pro Loco\; verificare orari e programma definitivo.\nAccesso: Non s
- pecificato nella fonte\nVerifica variazioni\, orari e fonte nella scheda.\
- nhttps://chesifacerignola.it/eventi/canosa-di-puglia-2026-12-11-sagra-dell
- a-sfogliatella-3-edizione.html
+DESCRIPTION:Dall'11 al 13 Dic 2026 · Inaugurazione ven alle 18:00\n3ª edi
+ zione della sagra con mercatini\, spettacoli e concerti. Sabato alle 20:30
+  Ceralacca Band\, domenica alle 20:30 Street Swing Band. Programma complet
+ o sul sito del Comune.\nAccesso: Non specificato nella fonte\nVerifica var
+ iazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/
+ canosa-di-puglia-2026-12-11-sagra-della-sfogliatella-3-edizione.html
 URL:https://chesifacerignola.it/eventi/canosa-di-puglia-2026-12-11-sagra-de
  lla-sfogliatella-3-edizione.html
 TRANSP:TRANSPARENT
@@ -1085,22 +1068,19 @@ URL:https://chesifacerignola.it/eventi/barletta-2026-12-11-serata-quiz-il-c
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:trani-2026-12-11-trani-film-festival-da-domani-a-palazzo-san-giorgio-la
- -tre-giorni-conclusiva-della-2@chesifacerignola
+UID:trani-2026-12-11-trani-film-festival-28-edizione@chesifacerignola
 DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261214
-SUMMARY:Trani Film Festival\, da domani a Palazzo San Giorgio la tre giorni
-  conclusiva della 2 – Trani
-LOCATION:bosco\, Trani
-DESCRIPTION:Dal 11 Dic al 13 Dic 2026\nDall’11 al 13 dicembre proiezioni 
- ad ingresso libero\, premi e incontri internazionali con protagonisti Andr
- ea Ferrante\, Roberta Torre ed Edoardo Winspeare\nAccesso: Ingresso libero
- \nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerign
- ola.it/eventi/trani-2026-12-11-trani-film-festival-da-domani-a-palazzo-san
- -giorgio-la-tre-giorni-conclusiva-della-2.html
+SUMMARY:Trani Film Festival – 28ª edizione – Trani
+LOCATION:Palazzo San Giorgio\, Trani
+DESCRIPTION:Dall’11 al 13 dicembre 2026\nTre giornate di proiezioni\, con
+ corsi\, premi e incontri di cinema a Palazzo San Giorgio.\nAccesso: Ingres
+ so libero\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://ches
+ ifacerignola.it/eventi/trani-2026-12-11-trani-film-festival-28-edizione.ht
+ ml
 URL:https://chesifacerignola.it/eventi/trani-2026-12-11-trani-film-festival
- -da-domani-a-palazzo-san-giorgio-la-tre-giorni-conclusiva-della-2.html
+ -28-edizione.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1119,6 +1099,26 @@ DESCRIPTION:Ven 11 Dic 2026\nHaT in the Garret" è un progetto di Giuseppe
  -2026-12-11-trani-hat-in-the-garret-live-feel-the-music-festival.html
 URL:https://chesifacerignola.it/eventi/trani-2026-12-11-trani-hat-in-the-ga
  rret-live-feel-the-music-festival.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:canosa-di-puglia-2026-12-12-villaggio-di-babbo-natale@chesifacerignola
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Villaggio di Babbo Natale – Canosa di Puglia
+LOCATION:Via Alcide De Gasperi\, 76012 Canosa di Puglia BT\, Italia\, Via A
+ lcide De Gasperi\, 84\, 76012 Canosa di Puglia BT\, Italia\, 76012\, Barle
+ tta\, BT
+DESCRIPTION:Sab 12 Dic 2026 · Ore 18:00\nVillaggio di Babbo Natale. Serata
+  indimenticabile per grandi e piccini: tra stand ricchi di bontà\, labora
+ tori creativi\, spettacoli e suggestive LED\, avremo anche l'occasione di 
+ incontrare dal vivo Babbo Natale e i suoi e\nAccesso: Non specificato nell
+ a fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesif
+ acerignola.it/eventi/canosa-di-puglia-2026-12-12-villaggio-di-babbo-natale
+ .html
+URL:https://chesifacerignola.it/eventi/canosa-di-puglia-2026-12-12-villaggi
+ o-di-babbo-natale.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1239,25 +1239,6 @@ DESCRIPTION:Sab 12 Dic 2026 · Ore 20:30\nAppuntamento sabato 12 dicembre a
  -concerto-dei-gospel-italian.html
 URL:https://chesifacerignola.it/eventi/trani-2026-12-12-trani-si-accende-co
  n-la-musica-gospel-in-piazza-duomo-il-concerto-dei-gospel-italian.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:barletta-2026-12-12-villaggio-di-babbo-natale@chesifacerignola
-DTSTAMP:20261210T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-SUMMARY:Villaggio di Babbo Natale – Barletta
-LOCATION:Via Alcide De Gasperi\, 76012 Canosa di Puglia BT\, Italia\, Via A
- lcide De Gasperi\, 84\, 76012 Canosa di Puglia BT\, Italia\, 76012\, Barle
- tta\, BT
-DESCRIPTION:Sab 12 Dic 2026 · Ore 18:00\nVillaggio di Babbo Natale. Serata
-  indimenticabile per grandi e piccini: tra stand ricchi di bontà\, labora
- tori creativi\, spettacoli e suggestive LED\, avremo anche l'occasione di 
- incontrare dal vivo Babbo Natale e i suoi e\nAccesso: Non specificato nell
- a fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesif
- acerignola.it/eventi/barletta-2026-12-12-villaggio-di-babbo-natale.html
-URL:https://chesifacerignola.it/eventi/barletta-2026-12-12-villaggio-di-bab
- bo-natale.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
