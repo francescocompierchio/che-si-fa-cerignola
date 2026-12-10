@@ -22,9 +22,10 @@ jobs:
           asset="$(grep -oE 'event-page\.js\?v=[0-9]+' index.html | head -n1)"
           community="$(grep -oE 'community\.css\?v=[0-9]+' index.html | head -n1)"
           tools="$(grep -oE 'event-tools\.js\?v=[0-9]+' index.html | head -n1)"
-          test -n "$asset" && test -n "$community" && test -n "$tools"
+          social="$(sed -nE 's@.*<meta property="og:image" content="https://chesifacerignola\.it/([a-zA-Z0-9._~-]+)".*@\1@p' index.html | head -n1)"
+          test -n "$asset" && test -n "$community" && test -n "$tools" && test -n "$social" && test -f "$social"
           for n in $(seq 1 16); do
-            if curl -fsSL --max-time 12 "${base}?verifica=${GITHUB_SHA}" -o /tmp/csf-home.html && grep -Fq "$asset" /tmp/csf-home.html && grep -Fq "$community" /tmp/csf-home.html && grep -Fq "$tools" /tmp/csf-home.html && grep -Fq 'Che Si Fa Cerignola' /tmp/csf-home.html; then
+            if curl -fsSL --max-time 12 "${base}?verifica=${GITHUB_SHA}" -o /tmp/csf-home.html && grep -Fq "$asset" /tmp/csf-home.html && grep -Fq "$community" /tmp/csf-home.html && grep -Fq "$tools" /tmp/csf-home.html && grep -Fq "$social" /tmp/csf-home.html && grep -Fq 'Che Si Fa Cerignola' /tmp/csf-home.html; then
               break
             fi
             if [ "$n" -eq 16 ]; then echo "::error::Homepage aggiornata non raggiungibile"; exit 1; fi
@@ -33,4 +34,7 @@ jobs:
           for path in index.html manifest.json sw.js "$asset" "$community" "$tools" eventi.json; do
             curl -fsSL --max-time 20 -o /dev/null -w "%{http_code} %{size_download} %{url_effective}\n" "${base}${path}"
           done
-          echo "Homepage e risorse raggiungibili" >> "$GITHUB_STEP_SUMMARY"
+          curl -fsSL --max-time 20 "${base}${social}" -o /tmp/csf-share.jpg
+          cmp -- "$social" /tmp/csf-share.jpg
+          echo "Homepage, risorse e immagine social pubblica identica al JPEG verificato" >> "$GITHUB_STEP_SUMMARY"
+          echo "Immagine social pubblica verificata: $social"
