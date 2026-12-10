@@ -973,7 +973,8 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.equal(await chrome.evaluate(()=>window.__waveOnTouch),"none","Onda anche su testo non interattivo, senza intercettare i tocchi");
     await chrome.waitForFunction(()=>!document.querySelector(".csf-liquid-wave"));
     await chrome.waitForFunction(()=>document.getElementById("csf-music-toggle")?.dataset.musicState==="playing");
-    assert.deepEqual(await chrome.evaluate(()=>window.__csfAudio),{duration:180,channels:2,loop:false},"Composizione stereo completa di tre minuti, senza loop");
+    await chrome.waitForFunction(()=>document.getElementById("csf-music-audio")?.duration>100);
+    assert.ok(await chrome.locator("#csf-music-audio").evaluate(a=>!a.paused&&!a.loop&&a.duration>100&&/\/audio\/italy-[a-z0-9-]+-by-ende-dot-app\.mp3$/.test(a.src)),"Playlist Italy: registrazioni complete, senza loop del singolo brano");
     await chrome.locator("#csf-music-toggle").click();
     assert.equal(await chrome.locator("#csf-music-toggle").getAttribute("aria-pressed"),"false");
     assert.equal(await chrome.evaluate(()=>localStorage.getItem("csf_music_v1")),"off");
