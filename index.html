@@ -1588,6 +1588,11 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 @media (max-width: 600px){
   .discovery-actions #quick-publish { display: none; }
 }
+ .weekend-plan ol { padding-left:1.55rem; margin:.6rem 0; }
+ .weekend-plan li { padding:.28rem 0; }
+ .weekend-plan li small { display:block; color:var(--muted); line-height:1.4; }
+ .weekend-plan-actions { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.5rem; }
+ .weekend-plan-actions .discovery-btn { padding-inline:.65rem; border:1px solid var(--border); }
 @media (prefers-reduced-motion: reduce){
   .discovery-btn,.smart-filter-btn,.dock-btn,.csf-tonight button { transition:none; }
 }
@@ -1648,7 +1653,28 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       <button type="button" id="csf-tonight-weekend" hidden>Vedi il weekend</button>
     </section>
     <section id="saved-plan-share" class="saved-plan-share" hidden><div><strong>Il tuo piano è pronto?</strong><span>Condividi in un messaggio tutti gli eventi e le idee che hai salvato</span></div><button type="button" id="btn-share-saved-plan" class="discovery-btn active">↗ Condividi il mio piano</button></section>
+    <section id="csf-preferenze-personali" class="csf-tonight" aria-labelledby="csf-preferenze-title" hidden>
+      <h2 id="csf-preferenze-title">Preferenze e seguiti</h2>
+      <p><label><input id="csf-attiva-consigli" type="checkbox"> Usa i miei salvati e seguiti per i suggerimenti</label></p>
+      <p id="csf-avvisi-seguiti"><label><input id="csf-attiva-avvisi-seguiti" type="checkbox"> Avvisami dei nuovi eventi dei miei seguiti</label><br><span>Gli avvisi si aggiornano quando apri o usi l’agenda.</span></p>
+      <p>Le scelte restano su questo dispositivo.</p>
+      <ul id="csf-seguiti" class="csf-tonight-list"></ul>
+    </section>
+    <section id="csf-consigli-personali" class="csf-tonight" aria-labelledby="csf-consigli-title" hidden>
+      <h2 id="csf-consigli-title">Potrebbero piacerti</h2>
+      <ul id="csf-consigli" class="csf-tonight-list"></ul>
+    </section>
     <section id="weekend-share" class="saved-plan-share" hidden><div><strong>Organizza il weekend con gli amici</strong><span>Condividi una selezione aggiornata delle proposte del fine settimana.</span></div><button type="button" id="btn-share-weekend" class="discovery-btn active">↗ Condividi weekend</button></section>
+    <section id="csf-weekend-plan" class="csf-tonight weekend-plan" aria-labelledby="csf-weekend-plan-title" hidden>
+      <h2 id="csf-weekend-plan-title">Un programma per il weekend</h2>
+      <ol id="csf-weekend-stops"></ol>
+      <p>Tra tappe in locali diversi lasciamo almeno 35 minuti. Verifica il tragitto prima di partire.</p>
+      <div class="weekend-plan-actions">
+        <button type="button" id="csf-save-weekend-plan" class="discovery-btn">Salva le tappe</button>
+        <button type="button" id="csf-share-weekend-plan" class="discovery-btn">Condividi il programma</button>
+      </div>
+    </section>
+
     <div class="smart-filters" aria-label="Filtri intelligenti">
       
       <div class="smart-filters-row">
@@ -1925,7 +1951,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     </div>
   </div>
 
-  <script src="event-tools.js?v=46"></script>
+  <script src="event-tools.js?v=47"></script>
   <script src="event-moderation.js?v=1"></script>
   <!-- SDK Firebase -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -3006,6 +3032,131 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     const PREFERITI_KEY = "csf_eventi_preferiti_v1";
     let preferiti = new Set();
     try { preferiti = new Set(JSON.parse(localStorage.getItem(PREFERITI_KEY) || "[]")); } catch (e) {}
+    const SEGUITI_KEY = "csf_seguiti_v1";
+    const CONSIGLI_KEY = "csf_consigli_consentiti_v1";
+    const AVVISI_SEGUITI_KEY = "csf_avvisi_seguiti_v1";
+    let consigliaDaSalvati = false, avvisiSeguiti = false;
+    try {
+      consigliaDaSalvati = localStorage.getItem(CONSIGLI_KEY) === "1";
+      avvisiSeguiti = localStorage.getItem(AVVISI_SEGUITI_KEY) === "1";
+    } catch {}
+    const seguitiValidi = leggiListaLocale(SEGUITI_KEY)
+      .filter(x=>x && typeof x.chiave==="string" && typeof x.nome==="string").slice(0,100);
+    const seguiti = new Map(seguitiValidi.map(x=>[x.chiave,x]));
+    const opzioneConsigli = document.getElementById("csf-attiva-consigli");
+    opzioneConsigli.checked = consigliaDaSalvati;
+    opzioneConsigli.addEventListener("change",()=>{
+      try {
+        localStorage.setItem(CONSIGLI_KEY,opzioneConsigli.checked?"1":"0");
+        consigliaDaSalvati=opzioneConsigli.checked;
+      } catch {
+        opzioneConsigli.checked=consigliaDaSalvati;
+        mostraToast("Preferenza non salvata sul dispositivo");
+      }
+    });
+    const opzioneAvvisiSeguiti = document.getElementById("csf-attiva-avvisi-seguiti");
+    opzioneAvvisiSeguiti.addEventListener("change",async()=>{
+      const attiva=opzioneAvvisiSeguiti.checked;
+      opzioneAvvisiSeguiti.disabled=true;
+      try {
+        if(attiva){
+          if(!supportoNotificheCorrente().supportato)throw new Error("Avvisi non disponibili in questo browser");
+          const permesso=Notification.permission==="default"?await Notification.requestPermission():Notification.permission;
+          if(permesso!=="granted")throw new Error("Consenti le notifiche nel browser per ricevere gli avvisi");
+          if(archivioAutomaticoCaricato)salvaBaselineEventi();
+          else localStorage.setItem(BASELINE_IN_ATTESA_KEY,"1");
+        }
+        localStorage.setItem(AVVISI_SEGUITI_KEY,attiva?"1":"0");
+        avvisiSeguiti=attiva;
+      } catch(errore) {
+        mostraToast(errore.message||"Avvisi non modificati");
+      } finally {
+        renderPreferenzePersonali();
+      }
+    });
+    function seguitiEvento(ev) {
+      if(ev.tipoContenuto==="esperienza")return [];
+      const artisti = Array.isArray(ev.artisti) ? ev.artisti.slice(0,6) : [];
+      const entita = [["locale",ev.luogo],["organizzatore",ev.organizzatore],...artisti.map(nome=>["artista",nome])];
+      return entita.flatMap(([tipo,nome])=>{
+        if(typeof nome!=="string"||nome.trim().length<3||nome.length>100)return [];
+        if(tipo==="locale"&&/^(?:via|viale|piazza|centro|aula|strada|chiesa)\b/i.test(nome))return [];
+        const chiave=[tipo,normalizzaRicerca(nome),tipo==="locale"?comuneAgenda(ev.citta):""].join("|");
+        return [{chiave,nome,tipo}];
+      });
+    }
+    function cambiaSeguito(entita) {
+      const lista=[...seguiti.values()].filter(x=>x.chiave!==entita.chiave);
+      if(!seguiti.has(entita.chiave)){
+        if(lista.length>=100){mostraToast("Hai raggiunto 100 seguiti");return;}
+        lista.push(entita);
+      }
+      if(!salvaListaLocale(SEGUITI_KEY,lista)){mostraToast("Preferenza non salvata sul dispositivo");return;}
+      if(seguiti.has(entita.chiave))seguiti.delete(entita.chiave);
+      else seguiti.set(entita.chiave,entita);
+      renderPreferenzePersonali();
+      renderConsigliPersonali(tuttiEventiAttivi);
+      for(const pulsante of document.querySelectorAll("button[data-csf-seguito]")){
+        if(pulsante.dataset.csfSeguito===entita.chiave)statoPulsanteSegui(pulsante,entita);
+      }
+    }
+    function statoPulsanteSegui(pulsante,entita) {
+      const attivo=seguiti.has(entita.chiave);
+      pulsante.textContent=(attivo?"Segui già ":"Segui ")+entita.nome;
+      pulsante.setAttribute("aria-pressed",String(attivo));
+    }
+    function renderPreferenzePersonali() {
+      const sezione=document.getElementById("csf-preferenze-personali");
+      sezione.hidden=modalitaRapida!=="FAVORITES";
+      if(sezione.hidden)return;
+      document.getElementById("csf-avvisi-seguiti").hidden=!seguiti.size&&!avvisiSeguiti;
+      opzioneAvvisiSeguiti.checked=avvisiSeguiti;
+      opzioneAvvisiSeguiti.disabled=false;
+      const lista=document.getElementById("csf-seguiti");
+      lista.replaceChildren(...[...seguiti.values()].map(entita=>{
+        const riga=document.createElement("li"), pulsante=document.createElement("button");
+        pulsante.type="button";
+        pulsante.textContent="Smetti di seguire "+entita.nome;
+        pulsante.addEventListener("click",()=>cambiaSeguito(entita));
+        riga.append(pulsante);
+        return riga;
+      }));
+    }
+    function renderConsigliPersonali(eventi) {
+      const sezione=document.getElementById("csf-consigli-personali");
+      sezione.hidden=true;
+      if(!consigliaDaSalvati||modalitaRapida!=="ALL"||filtroAttivo!=="ALL"||filtroSmart!=="ALL"||
+        dataSelezionata||queryRicerca.trim()||location.hash.startsWith("#evento="))return;
+      const salvati=eventi.filter(ev=>preferiti.has(chiaveEvento(ev)));
+      const categorie=new Set(salvati.map(ev=>ev.categoria).filter(Boolean));
+      const comuni=new Set(salvati.map(ev=>comuneAgenda(ev.citta)));
+      const fine=spostaGiorniISO(oggi,7);
+      const punteggio=ev=>5*Number(seguitiEvento(ev).some(x=>seguiti.has(x.chiave)))+
+        2*Number(categorie.has(ev.categoria))+Number(comuni.has(comuneAgenda(ev.citta)));
+      const consigli=eventi.filter(ev=>ev.tipoContenuto!=="esperienza"&&
+          CsfEventTools.overlaps(ev,oggi,fine)&&!preferiti.has(chiaveEvento(ev)))
+        .map(ev=>({ev,peso:punteggio(ev)})).filter(x=>x.peso>=2)
+        .sort((a,b)=>a.ev.citta===b.ev.citta?b.peso-a.peso:
+          Number(b.ev.citta==="Cerignola")-Number(a.ev.citta==="Cerignola")||b.peso-a.peso)
+        .slice(0,2);
+      if(!consigli.length)return;
+      document.getElementById("csf-consigli").replaceChildren(...consigli.map(({ev})=>{
+        const riga=document.createElement("li"), pulsante=document.createElement("button");
+        pulsante.type="button";
+        pulsante.textContent=ev.titolo+" · "+ev.citta;
+        pulsante.addEventListener("click",()=>{
+          const scheda=[...container.querySelectorAll("details[data-event-key]")].find(el=>el.dataset.eventKey===chiaveEvento(ev));
+          if(!scheda)return;
+          scheda.open=true;
+          scheda.querySelector("summary").focus({preventScroll:true});
+          scheda.scrollIntoView({block:"start"});
+        });
+        riga.append(pulsante);
+        return riga;
+      }));
+      sezione.hidden=false;
+    }
+
     function chiaveEvento(ev){return [ev.tipoContenuto||"evento",ev.titolo||"",ev.citta||"",ev.dataInizio||"",ev.luogo||""].join("|").toLowerCase();}
 
     const NOTIFICHE_ATTIVE_KEY = "csf_notifiche_attive_v1";
@@ -3043,7 +3194,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         .filter(ev => ev && ev.tipoContenuto !== "esperienza" && ev.dataInizio)
         .filter(ev => /^\d{4}-\d{2}-\d{2}$/.test(String(ev.dataInizio)))
         .filter(ev => String(ev.dataFine || ev.dataInizio) >= oggi)
-        .map(ev => ({ chiave: chiaveEvento(ev), titolo: ev.titolo || "Evento", dataInizio: ev.dataInizio, dataFine: ev.dataFine || ev.dataInizio }));
+        .map(ev => ({ chiave: chiaveEvento(ev), titolo: ev.titolo || "Evento", seguito:seguitiEvento(ev).some(x=>seguiti.has(x.chiave)) }));
     }
     function valutaSupportoNotifiche(contesto) {
       const c = contesto || {};
@@ -3066,8 +3217,8 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
           typeof ServiceWorkerRegistration.prototype.showNotification === "function"
       });
     }
-    async function mostraNotificaDispositivo(titolo, corpo, tag) {
-      if (!notificheAttive || typeof Notification === "undefined" || Notification.permission !== "granted") return false;
+    async function mostraNotificaDispositivo(titolo, corpo, tag, abilitata=notificheAttive) {
+      if (!abilitata || typeof Notification === "undefined" || Notification.permission !== "granted") return false;
       const opzioni = {
         body: corpo,
         icon: new URL("1795175413227~4.jpg", APP_URL).href,
@@ -3207,7 +3358,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       localStorage.removeItem(BASELINE_IN_ATTESA_KEY);
     }
     async function controllaNuoviEventi() {
-      if (!archivioAutomaticoCaricato || !notificheAttive || typeof Notification === "undefined" || Notification.permission !== "granted") return;
+      if (!archivioAutomaticoCaricato || !(notificheAttive || avvisiSeguiti) || typeof Notification === "undefined" || Notification.permission !== "granted") return;
       const attuali = eventiAutomaticiFuturi();
       const chiaviAttuali = attuali.map(ev => ev.chiave);
       if (localStorage.getItem(BASELINE_IN_ATTESA_KEY) === "1" || localStorage.getItem(EVENTI_NOTIFICATI_KEY) === null) {
@@ -3216,10 +3367,11 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         return;
       }
       const viste = new Set(leggiListaLocale(EVENTI_NOTIFICATI_KEY));
-      const nuovi = attuali.filter(ev => !viste.has(ev.chiave));
+      const nuovi = attuali.filter(ev => !viste.has(ev.chiave) && (notificheAttive || ev.seguito));
       salvaListaLocale(EVENTI_NOTIFICATI_KEY, [...viste, ...chiaviAttuali].slice(-1500));
       if (nuovi.length) {
-        await mostraNotificaDispositivo("Nuovi eventi da scoprire", riepilogoNuoviEventi(nuovi), "nuovi-eventi-" + oggi);
+        await mostraNotificaDispositivo(notificheAttive?"Nuovi eventi da scoprire":"Novità dai seguiti",
+          riepilogoNuoviEventi(nuovi),"nuovi-eventi-"+oggi,notificheAttive||avvisiSeguiti);
       }
     }
     async function gestisciAttivazioneNotifiche() {
@@ -3271,6 +3423,47 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       if(!testo){mostraToast("Nessun appuntamento del weekend da condividere");return;}
       window.CsfMetrics?.action?.("csf_weekend_share");
       condividiContenuto("Weekend · Che Si Fa Cerignola",testo,CsfEventTools.weekendShareUrl(pagineEventoPubbliche,APP_URL));
+    });
+
+    const sezionePianoWeekend = document.getElementById("csf-weekend-plan");
+    const listaTappeWeekend = document.getElementById("csf-weekend-stops");
+    const salvaTappeWeekend = document.getElementById("csf-save-weekend-plan");
+    let programmaWeekend = [];
+    function renderPianoWeekend(eventi) {
+      programmaWeekend = [];
+      sezionePianoWeekend.hidden = true;
+      if (modalitaRapida !== "WEEKEND") return;
+      const orologio = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",hour:"numeric",minute:"numeric",hourCycle:"h23"});
+      const [ore,minuti] = orologio.format(new Date()).split(":").map(Number);
+      programmaWeekend = CsfEventTools.tappeWeekend(eventi,oggi,ore*60+minuti);
+      if (!programmaWeekend.length) return;
+      const tappe = programmaWeekend.map(({ev,label})=>{
+        const riga=document.createElement("li"), titolo=document.createElement("strong"), info=document.createElement("small");
+        titolo.textContent=label+" · "+ev.titolo;
+        info.textContent=testoDataEvento(ev)+" · "+ev.luogo+", "+ev.citta;
+        riga.append(titolo,info);
+        return riga;
+      });
+      listaTappeWeekend.replaceChildren(...tappe);
+      const tuttoSalvato=programmaWeekend.every(({ev})=>preferiti.has(chiaveEvento(ev)));
+      salvaTappeWeekend.disabled=tuttoSalvato;
+      salvaTappeWeekend.textContent=tuttoSalvato?"Tappe già nei Salvati":"Salva le tappe";
+      sezionePianoWeekend.hidden=false;
+    }
+    salvaTappeWeekend.addEventListener("click",()=>{
+      for(const {ev} of programmaWeekend)preferiti.add(chiaveEvento(ev));
+      salvaPreferiti();
+      salvaTappeWeekend.disabled=true;
+      salvaTappeWeekend.textContent="Tappe già nei Salvati";
+      mostraToast("Programma aggiunto ai Salvati");
+    });
+    document.getElementById("csf-share-weekend-plan").addEventListener("click",()=>{
+      if(!programmaWeekend.length)return;
+      const righe=programmaWeekend.map(({ev,label})=>
+        label+" · "+ev.titolo+"\n"+testoDataEvento(ev)+" · "+ev.luogo+", "+ev.citta+"\n"+
+          CsfEventTools.shareUrl(ev,pagineEventoPubbliche,APP_URL));
+      condividiContenuto("Piano del weekend · Che Si Fa Cerignola",righe.join("\n\n"),
+        CsfEventTools.weekendShareUrl(pagineEventoPubbliche,APP_URL));
     });
 
     function piegaRigaICS(riga){let parti=[],corrente="",byteCount=0;for(const carattere of String(riga)){const byteSize=new TextEncoder().encode(carattere).length;if(byteCount+byteSize>73){parti.push(corrente);corrente=" "+carattere;byteCount=1+byteSize;}else{corrente+=carattere;byteCount+=byteSize;}}parti.push(corrente);return parti.join("\r\n");}
@@ -4486,6 +4679,9 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       const numeroEsperienze = filtrati.filter(ev => ev.tipoContenuto === "esperienza").length;
       const numeroEventi = filtrati.length - numeroEsperienze;
       renderSerateCerignola(filtrati);
+      renderPianoWeekend(filtrati);
+      renderPreferenzePersonali();
+      renderConsigliPersonali(filtrati);
       const optionsStatus = document.getElementById("csf-options-status");
       if(optionsStatus){
         const dateLabel = fineDataSelezionata ? "Capodanno" : dataSelezionata ? new Date(dataSelezionata+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"}) : filtroSmart==="TOMORROW" ? "Domani" : filtroSmart==="TONIGHT" ? "Stasera" : "Tutte le date";
@@ -4522,7 +4718,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 
         const summary = document.createElement("summary");
         summary.addEventListener("click",e=>{if(!details.open&&!e.target.closest("button,a"))suggerisciInstallazioneDopoUtilizzo();});
-        const favoriteBtn=document.createElement("button");favoriteBtn.type="button";favoriteBtn.className="favorite-toggle";favoriteBtn.dataset.favoriteKey=chiaveEvento(ev);favoriteBtn.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const k=chiaveEvento(ev);if(preferiti.has(k)){preferiti.delete(k);mostraToast("Rimosso dai salvati");}else{preferiti.add(k);window.CsfMetrics?.record("csf_event_save",ev);mostraToast("Aggiunto ai salvati");}salvaPreferiti();aggiornaComandiRapidi();if(modalitaRapida==="FAVORITES")renderEventi();});
+        const favoriteBtn=document.createElement("button");favoriteBtn.type="button";favoriteBtn.className="favorite-toggle";favoriteBtn.dataset.favoriteKey=chiaveEvento(ev);favoriteBtn.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const k=chiaveEvento(ev);if(preferiti.has(k)){preferiti.delete(k);mostraToast("Rimosso dai salvati");}else{preferiti.add(k);window.CsfMetrics?.record("csf_event_save",ev);mostraToast("Aggiunto ai salvati");}salvaPreferiti();aggiornaComandiRapidi();if(modalitaRapida==="FAVORITES")renderEventi();else renderConsigliPersonali(tuttiEventiAttivi);});
         const metaTop = document.createElement("div");
         metaTop.className = "meta-top";
 
@@ -4669,6 +4865,15 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
           pagina.dataset.csfPublicPage = "eventi/" + CsfEventTools.id(ev) + ".html";
           collegaPaginaPubblica(pagina);
           actions.appendChild(pagina);
+        }
+        for(const entita of seguitiEvento(ev)){
+          const pulsante=document.createElement("button");
+          pulsante.type="button";
+          pulsante.className="btn btn-soft";
+          pulsante.dataset.csfSeguito=entita.chiave;
+          statoPulsanteSegui(pulsante,entita);
+          pulsante.addEventListener("click",()=>cambiaSeguito(entita));
+          actions.append(pulsante);
         }
         body.appendChild(actions);
         details.append(summary, body);
