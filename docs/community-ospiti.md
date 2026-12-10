@@ -4,6 +4,6 @@ Candidato non attivo. Accesso senza email, password o azioni di login da parte d
 
 ## Attivazione dopo revisione indipendente
 - Verificare regole effettive e revisione del diff; non sovrascrivere regole sconosciute. Test emulatore e modello obbligatori. Il file previous contiene le regole del main di partenza, non certifica quelle live.
-- Aggiornare informativa privacy, definire eliminazione dei dati e trattamento degli UID; nessuna esposizione dello storico agli ospiti. Attivare Anonymous nel progetto separato che-si-fa-community senza passare a Blaze.
+- Verificare l'informativa privacy aggiornata nel candidato, definire eliminazione dei dati e trattamento degli UID; nessuna esposizione dello storico agli ospiti. Attivare Anonymous nel progetto separato che-si-fa-community senza passare a Blaze.
 - Rilasciare soltanto dopo tutti i controlli; tenere settings/guestOpen assente/false finché client, moderatore, regole e accesso admin non sono verificati. Il vecchio flusso Google rimane utilizzabile con guestOpen false. Impostare guestOpen true in console soltanto dopo prova completa e verifica privacy.
 - Collaudo reale: ospite da browser pulito, invio, moderazione, alias, visibilità, segnalazione, blocco e accesso amministratore Google; prova negativa su storico e ruoli. Disattivare guestOpen se emerge un problema.

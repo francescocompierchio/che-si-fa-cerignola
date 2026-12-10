@@ -19,7 +19,7 @@
   const close=$("button","Chiudi",{type:"button","aria-label":"Chiudi community"});
   const header=$("header");header.append(title,close);
   const status=$("div","",{id:"csfc-status",role:"status"});
-  const info=$("small","Il tuo indirizzo Google completo sarà visibile agli iscritti quando pubblichi un messaggio. Non condividere altri dati personali.",{id:"csfc-email-notice"});
+  const info=$("small",guestMode?"Accesso ospite senza email. Non condividere dati personali.":"Il tuo indirizzo Google completo sarà visibile agli iscritti quando pubblichi un messaggio. Non condividere altri dati personali.",{id:"csfc-email-notice"});
   const feed=$("div",null,{id:"csfc-feed",role:"log","aria-label":"Messaggi approvati"});
   const rulesNotice=$("small","Community riservata ai maggiorenni. ",{id:"csfc-rules-notice"});
   const privacy=$("a","Regole e informativa privacy",{href:"community-privacy.html",target:"_blank",rel:"noopener noreferrer"});rulesNotice.append(privacy);
