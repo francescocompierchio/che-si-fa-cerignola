@@ -47,7 +47,9 @@
   if(action==="saved"){close();reset();$("dock-saved").click();return;}
   if(action==="report"){close();$("btn-segnala-evento").click();return;}
   if(action==="radio"){
-   host.append(mk("p","Ascolta le dirette aggiornate sui siti ufficiali. Le emittenti gestiscono la riproduzione; non trasmettiamo i loro brani dentro Che Si Fa."));
+   host.append(mk("p","Il sottofondo dell’app alterna cinque registrazioni complete di Kevin MacLeod (Incompetech, CC BY 4.0, ricodificate a 96 kbps). Le hit recenti sono ascoltabili sulle dirette ufficiali esterne."));
+   const credit=mk("a","Crediti dei brani e licenza", "csf-side-radio-link");credit.href="https://chesifacerignola.it/audio/CREDITI.md";credit.target="_blank";credit.rel="noopener noreferrer";host.append(credit);
+   const lic=mk("a","Licenza CC BY 4.0", "csf-side-radio-link");lic.href="https://creativecommons.org/licenses/by/4.0/";lic.target="_blank";lic.rel="noopener noreferrer";host.append(lic);
    for(const [label,url,desc] of [["Radio Italia","https://www.radioitalia.it/","Hit e musica italiana"],["m2o","https://www.m2o.it/webradio/","Dance, house e musica da serata"]]){
     const link=mk("a","", "csf-side-radio-link");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.append(mk("strong",label+" ↗"),mk("small",desc+" · sito ufficiale"));host.append(link);
    }

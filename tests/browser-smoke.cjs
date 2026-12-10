@@ -950,7 +950,7 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.equal(await chrome.evaluate(()=>window.__waveOnTouch),"none","Onda anche su testo non interattivo, senza intercettare i tocchi");
     await chrome.waitForFunction(()=>!document.querySelector(".csf-liquid-wave"));
     await chrome.waitForFunction(()=>document.getElementById("csf-music-toggle")?.dataset.musicState==="playing");
-    assert.deepEqual(await chrome.evaluate(()=>window.__csfAudio),{duration:180,channels:2,loop:false},"Composizione stereo completa di tre minuti, senza loop");
+    assert.ok(await chrome.evaluate(()=>{const a=document.getElementById("csf-music-audio");return a&&!a.paused&&!a.loop&&/\/audio\/USUAN\d{7}\.mp3$/.test(a.src);}),"Lettore reale con brano CC BY completo, senza loop sul singolo brano");
     await chrome.locator("#csf-music-toggle").click();
     assert.equal(await chrome.locator("#csf-music-toggle").getAttribute("aria-pressed"),"false");
     assert.equal(await chrome.evaluate(()=>localStorage.getItem("csf_music_v1")),"off");
