@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "a71d5ef2-cc46-4e51-95bd-4960b01e1931",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Tombolata Night – Cena, musica e tombola",
+    "citta": "Manfredonia",
+    "categoria": "Locali & Serate",
+    "luogo": "Café des Artistes",
+    "dataInizio": "2026-12-12",
+    "dataFine": "2026-12-12",
+    "dataTesto": "Ore 21:00",
+    "indirizzoMappa": "Corso Manfredi 204, Manfredonia",
+    "descrizione": "Cena e tombola con intrattenimento musicale di Luigia Ilenia Ciociola ed Erny Totaro. Info e prenotazioni: 348 8810082.",
+    "costo": "30 € (cena e cartella)",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/tombolata-night-cena-musica-e-tombola-cafe-des-artistes-manfredonia-12-dicembre-2026/",
+    "inEvidenza": false
+  }
+}
