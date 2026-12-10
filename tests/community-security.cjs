@@ -32,8 +32,8 @@ test("config Community separata e disattivazione sicura: nessun accesso DOM o Fi
 test("modulo collegato senza modificare la logica eventi",()=>{
   const h=read("index.html");
   assert.ok(h.includes('src="community-config.js?v=4"'));
-  assert.ok(h.includes('src="community.js?v=12"'));
-  assert.ok(h.indexOf('src="community-config.js?v=4"')<h.indexOf('src="community.js?v=12"'));
+  assert.ok(h.includes('src="community.js?v=13"'));
+  assert.ok(h.indexOf('src="community-config.js?v=4"')<h.indexOf('src="community.js?v=13"'));
 });
 test("regole effettive su emulatore: autorizzazioni, coda e segnalazioni",{skip:process.env.CSFC_EMULATOR!=="1"},async()=>{
   assert.match(process.env.FIREBASE_DATABASE_EMULATOR_HOST||"",/^127\.0\.0\.1:\d+$/);
@@ -167,7 +167,7 @@ test("ospiti: coda con UID, feed isolato, nessuna email, ban e ruoli",{skip:proc
   }finally{await env.cleanup();}
 });
 
-test("UI ospite: accesso automatico senza Google, invio minimo e sessione conservata",async()=>{
+for(const adminEntry of [false,true])test(adminEntry?"UI admin: collegamento diretto, Google visibile e nessuna elevazione di ruolo":"UI ospite: accesso automatico senza Google, invio minimo e sessione conservata",async()=>{
   const nodes=[],writes=[];
   class El{
     constructor(tag){this.tag=tag;this.hidden=false;this.children=[];nodes.push(this);}
@@ -177,18 +177,25 @@ test("UI ospite: accesso automatico senza Google, invio minimo e sessione conser
     addEventListener(){}focus(){}
   }
   let callback,signins=0,navigations=0;
-  const auth={currentUser:null,setPersistence:async()=>{},onAuthStateChanged:f=>{callback=f;f(auth.currentUser);return()=>{}},signInAnonymously:async()=>{signins++;auth.currentUser={uid:"guest1",isAnonymous:true};callback(auth.currentUser);return {user:auth.currentUser}}};
+  const auth={currentUser:adminEntry?{uid:"guest1",isAnonymous:true}:null,setPersistence:async()=>{},onAuthStateChanged:f=>{callback=f;f(auth.currentUser);return()=>{}},signInAnonymously:async()=>{signins++;auth.currentUser={uid:"guest1",isAnonymous:true};callback(auth.currentUser);return {user:auth.currentUser}}};
   const db={goOffline(){},goOnline(){},ref:path=>({once:async()=>({val:()=>["settings/open","settings/guestOpen"].includes(path)}),orderByKey(){return this},limitToLast(){return this},on(_type,fn){fn({exists:()=>false,val:()=>null})},off(){},set:async value=>writes.push({path,value})})};
   const firebase={initializeApp:()=>({auth:()=>auth,database:()=>db}),auth:{Auth:{Persistence:{LOCAL:"local"}}},database:{ServerValue:{TIMESTAMP:123}}};
-  const window={firebase,CsfCommunityOIDC:{start:()=>{throw Error("accesso Google non richiesto")}}},document={createElement:t=>new El(t),body:new El("body"),head:new El("head"),addEventListener(){}};
-  const location={search:"",assign:()=>navigations++};
+  const window={firebase,CsfCommunityOIDC:{start:()=>{if(!adminEntry)throw Error("accesso Google non richiesto");return "https://accounts.google.com/test";}}},document={createElement:t=>new El(t),body:new El("body"),head:new El("head"),addEventListener(){}};
+  const location={search:adminEntry?"?community=admin":"",href:"https://chesifacerignola.it/?community=admin",assign:()=>navigations++};
   vm.runInNewContext(read("community-config.js"),{window});
   window.CSF_COMMUNITY_CONFIG.guestMode=true;
-  vm.runInNewContext(read("community.js"),{window,document,firebase,location,URLSearchParams});
+  vm.runInNewContext(read("community.js"),{window,document,firebase,location,URLSearchParams,URL,history:{replaceState(){}},localStorage:{}});
   const toggle=nodes.find(n=>n.id==="csfc-toggle"),form=nodes.find(n=>n.tag==="form"),input=nodes.find(n=>n.tag==="textarea");
-  await toggle.onclick();assert.equal(signins,1);assert.equal(form.hidden,false);
+  const login=nodes.find(n=>n.id==="csfc-admin-login");
+  if(adminEntry){
+    await new Promise(setImmediate);assert.equal(signins,0);assert.equal(form.hidden,false);assert.equal(login.hidden,false);assert.equal(login.textContent,"Accesso amministratore");
+    assert.equal(nodes.find(n=>n.id==="csfc-moderation").hidden,true,"Il link non conferisce privilegi");
+    login.onclick();assert.equal(navigations,1);
+    await toggle.onclick();await toggle.onclick();assert.equal(login.hidden,true,"Il link vale solo per la sessione del pannello");return;
+  }
+  await toggle.onclick();assert.equal(signins,1);assert.equal(form.hidden,false);assert.equal(login.hidden,true);login.onclick();assert.equal(navigations,0);
   input.value="Ci vediamo stasera?";await form.onsubmit({preventDefault(){}});
   assert.equal(writes.length,1);assert.equal(writes[0].path,"submissions/guest1");
   assert.deepEqual(JSON.parse(JSON.stringify(writes[0].value)),{guest:true,text:"Ci vediamo stasera?",createdAt:123,state:"pending"});
-  await toggle.onclick();await toggle.onclick();assert.equal(signins,1);assert.equal(navigations,0);
+  await toggle.onclick();await toggle.onclick();assert.equal(signins,1);assert.equal(navigations,0);assert.equal(login.hidden,true);
 });

@@ -438,12 +438,12 @@ async function verificaStaseraCerignola(browser, errors) {
       await page.locator("#csfc-toggle").click();
       const panel=page.locator("#csfc-panel");
       await panel.waitFor({state:"visible"});
-      const login=panel.getByRole("button",{name:"Accedi con Google"});
+      const login=panel.locator("#csfc-admin-login");
       assert.equal(await panel.locator("#csfc-consent").count(),0,"Nessuna casella obbligatoria");
       assert.equal(await panel.locator("#csfc-share-email").count(),0,"Nessuna scelta nickname o email");
-      assert.ok(await panel.locator("#csfc-email-notice").isVisible(),"Visibilità indirizzo comunicata prima della partecipazione");
+      assert.ok(await panel.locator("#csfc-email-notice").isVisible(),"Informazioni sulla partecipazione visibili");
       assert.ok(await panel.locator("#csfc-rules-notice a").isVisible(),"Informativa accessibile");
-      await login.click({trial:true});
+      assert.ok(await login.isHidden(),"Nessun accesso amministratore visibile nella Community ordinaria");
       const bounds=await panel.evaluate(el=>{const p=el.getBoundingClientRect(),d=document.querySelector(".mobile-dock").getBoundingClientRect();return {top:p.top,bottom:p.bottom,left:p.left,right:p.right,dock:d.top,width:document.documentElement.clientWidth};});
       assert.ok(bounds.top>=0&&bounds.left>=0&&bounds.right<=bounds.width+1&&bounds.bottom<=bounds.dock,"Community sopra il dock: "+JSON.stringify(bounds));
       await panel.getByRole("button",{name:"Chiudi community"}).click();
