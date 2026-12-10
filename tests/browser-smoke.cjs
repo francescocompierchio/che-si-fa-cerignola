@@ -245,9 +245,12 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.equal(await page.locator(".smart-filter-btn .csf-category-icon").count(),9);
     const previews=page.locator("#events-container .csf-poster-stage");
     assert.ok(await previews.count()>=5,"Anche le locandine oltre le prime quattro hanno un’anteprima");
-    const firstPreview=previews.first();
+    // L'ordine cronologico può portare una locandina remota al primo posto.
+    // Verifichiamo il rendering con un asset locale noto; la suite isolata sotto
+    // verifica separatamente locandine remote, errori e caricamento lazy.
+    const firstPreview=page.locator("#events-container details").filter({hasText:"Serataccia Italiana – Carlito's"}).locator(".csf-poster-stage");
     await firstPreview.scrollIntoViewIfNeeded();
-    await firstPreview.locator("img").evaluate(img=>img.decode());
+    await firstPreview.locator("img[src]").evaluate(img=>img.decode());
     const featured=firstPreview.locator("xpath=ancestor::details");
     assert.equal(await featured.locator("img.event-poster").count(),1);
     assert.ok(await firstPreview.locator("img").evaluate(img=>img.naturalWidth>0 && getComputedStyle(img).objectFit==="contain"));
@@ -388,7 +391,13 @@ async function verificaStaseraCerignola(browser, errors) {
       assert.ok(await el.evaluate(d=>d.classList.contains("is-featured")),titolo+" in evidenza");
       assert.ok(await el.locator("img.event-poster").count(),titolo+" locandina presente");
     }
-    assert.ok(await acq.evaluate(el=>Array.from(el.parentElement.querySelectorAll("details")).slice(0,Array.from(el.parentElement.querySelectorAll("details")).indexOf(el)).every(x=>x.classList.contains("is-featured"))),"Acquolina nel gruppo in evidenza");
+    assert.ok(await acq.evaluate(el=>{
+      const map=new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));
+      const ev=map.get(el.dataset.eventKey);
+      const precedenti=Array.from(el.parentElement.querySelectorAll("details")).slice(0,Array.from(el.parentElement.querySelectorAll("details")).indexOf(el)).map(d=>map.get(d.dataset.eventKey)).filter(Boolean);
+      return precedenti.every(x=>ordinaEventiAgenda(x,ev)<=0&&
+        (giornoAgenda(x)!==giornoAgenda(ev)||distanzaAgenda(x.citta)!==distanzaAgenda(ev.citta)||!!x.inEvidenza));
+    }),"Acquolina precede gli eventi ordinari della stessa giornata e distanza");
     await page.clock.setFixedTime(new Date("2026-11-25T12:27:00+01:00"));
     await page.reload();
     const serata=page.locator("#events-container details").filter({hasText:"Serataccia Italiana – Carlito's"});
@@ -528,7 +537,41 @@ async function verificaStaseraCerignola(browser, errors) {
       const map=new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));
       return [...document.querySelectorAll("#events-container details")].map(el=>map.get(el.dataset.eventKey)).filter(ev=>ev&&ev.tipoContenuto!=="esperienza");
     });
-    assert.ok(ordinati.every((ev,i)=>i===0||Number(!!ordinati[i-1].inEvidenza)>Number(!!ev.inEvidenza)||(!!ordinati[i-1].inEvidenza===!!ev.inEvidenza&&ordinati[i-1].dataInizio<=ev.dataInizio)),"Prima evidenza, poi cronologia");
+    assert.ok(await page.evaluate(()=>{
+      const map=new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));
+      const rows=[...document.querySelectorAll("#events-container details")].map(el=>map.get(el.dataset.eventKey)).filter(ev=>ev&&ev.tipoContenuto!=="esperienza");
+      return rows.every((ev,i)=>i===0||giornoAgenda(rows[i-1])<=giornoAgenda(ev));
+    }),"La cronologia delle date disponibili precede l'evidenza");
+    assert.ok(ordinati.length>0);
+    const esitoOrdine=await page.evaluate(()=>{
+      const fixture=(titolo,citta,dataInizio,inEvidenza=false,tipoContenuto="evento")=>({titolo,citta,dataInizio,inEvidenza,tipoContenuto});
+      const items=[
+        fixture("Z Foggia","Foggia","2032-01-03",true),
+        fixture("A Barletta","Barletta","2032-01-03"),
+        fixture("Z Cerignola","Cerignola","2032-01-03"),
+        fixture("A Orta Nova","Orta Nova","2032-01-03"),
+        fixture("Z Stornara","Stornara","2032-01-03"),
+        fixture("Prima data","Foggia","2032-01-02"),
+        fixture("In evidenza","Cerignola","2032-01-03",true),
+        fixture("Domani","Cerignola","2032-01-04",true),
+        fixture("Sconosciuto","Località sconosciuta","2032-01-03"),
+        fixture("Esperienza","Cerignola","2032-01-01",true,"esperienza")
+      ];
+      return {ordine:items.sort(ordinaEventiAgenda).map(ev=>ev.titolo),
+        inCorso:giornoAgenda({dataInizio:"2026-06-27",dataFine:"2032-01-03"},"2032-01-02")==="2032-01-02",
+        ordineInCorso:[{titolo:"Evento lungo",citta:"Foggia",dataInizio:"2026-06-27",dataFine:"2032-01-03"},{titolo:"Oggi a Cerignola",citta:"Cerignola",dataInizio:oggi,dataFine:oggi}].sort(ordinaEventiAgenda)[0].titolo,
+        alias:distanzaAgenda("Canosa")===distanzaAgenda("Canosa di Puglia"),
+        tutti:[...CINTURA_25_KM,...CINTURA_50_KM].every(c=>distanzaAgenda(c)<Number.MAX_SAFE_INTEGER)};
+    });
+    assert.deepEqual(esitoOrdine.ordine,["Prima data","In evidenza","Z Cerignola","Z Stornara","A Orta Nova","A Barletta","Z Foggia","Sconosciuto","Domani","Esperienza"]);
+    assert.ok(esitoOrdine.alias&&esitoOrdine.tutti,"Distanze presenti per le località supportate");
+    assert.ok(esitoOrdine.inCorso);
+    assert.equal(esitoOrdine.ordineInCorso,"Oggi a Cerignola","Un evento di lunga durata fuori città non scavalca Cerignola oggi");
+    assert.ok(await page.evaluate(()=>{
+      const map=new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));
+      const visibili=[...document.querySelectorAll("#events-container details")].map(el=>map.get(el.dataset.eventKey)).filter(Boolean);
+      return visibili.every((ev,i)=>i===0||ordinaEventiAgenda(visibili[i-1],ev)<=0);
+    }),"La UI rispetta la stessa regola di ordinamento");
     await page.locator("#csf-surprise-more").click();
     assert.ok(await page.locator("#events-container details[open]").count()>0);
     await page.locator("#search-input").fill("Cosa fare nel weekend a Cerignola?");
