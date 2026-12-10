@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "a71d5ef2-cc46-4e51-95bd-4960b01e1912",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Tributo a Tiziano Ferro – Senza Fretta",
+    "citta": "Trani",
+    "categoria": "Locali & Serate",
+    "luogo": "Senza Fretta",
+    "dataInizio": "2026-12-11",
+    "dataFine": "2026-12-11",
+    "dataTesto": "Ore 21:30",
+    "indirizzoMappa": "Via Barletta 114, Trani",
+    "descrizione": "Musica dal vivo con una tribute band dedicata al cantautore, accompagnata dalla proposta gastronomica del locale.",
+    "costo": "",
+    "fonteUrl": "https://2night.it/743a3e-/eventi-serate-locali-bat-barletta-andria-trani-weekend.html",
+    "inEvidenza": false
+  }
+}
