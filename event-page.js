@@ -62,12 +62,31 @@
   const key="csf_music_v1";
   const root=new URL("audio/",document.currentScript?.src||document.baseURI);
   const local=[
-    {id:"USUAN1200054",title:"Groove Grove",artist:"Kevin MacLeod",source:"https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200054"},
-    {id:"USUAN1300033",title:"Clean Soul",artist:"Kevin MacLeod",source:"https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300033"},
-    {id:"USUAN1100757",title:"Windswept",artist:"Kevin MacLeod",source:"https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100757"},
-    {id:"USUAN2400001",title:"That Zen Moment",artist:"Kevin MacLeod",source:"https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2400001"},
-    {id:"USUAN1800019",title:"Dream Catcher",artist:"Kevin MacLeod",source:"https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800019"}
-  ];
+  {
+    "id": "italy-sunset-aperitivo-by-ende-dot-app",
+    "title": "Italy - Sunset Aperitivo",
+    "artist": "Sascha Ende",
+    "source": "https://ende.app/en/song/13961-italy-sunset-aperitivo"
+  },
+  {
+    "id": "italy-under-the-lemon-trees-by-ende-dot-app",
+    "title": "Italy - Under the Lemon Trees",
+    "artist": "Sascha Ende",
+    "source": "https://ende.app/en/song/13959-italy-under-the-lemon-trees"
+  },
+  {
+    "id": "italy-dawn-over-rome-by-ende-dot-app",
+    "title": "Italy - Dawn over Rome",
+    "artist": "Sascha Ende",
+    "source": "https://ende.app/en/song/13965-italy-dawn-over-rome"
+  },
+  {
+    "id": "italy-dawn-over-rome-fpv-drone-video-edit-by-ende-dot-app",
+    "title": "Italy - Dawn over Rome [FPV Edit]",
+    "artist": "Sascha Ende",
+    "source": "https://ende.app/en/song/13966-italy-dawn-over-rome-fpv-drone-video-edit"
+  }
+];
   let tracks=local.slice(),index=0,media=null,button=null,credits=null,enabled=true,pending=false,playing=false,error=false,attempt=0,failed=0;
   try{enabled=localStorage.getItem(key)!=="off";}catch(_){}
   const day=()=>Math.floor((Date.now()+new Date().getTimezoneOffset()*-60000)/86400000);
@@ -240,7 +259,7 @@
     try{
       const response=await fetch(new URL("playlist-v2.json",root),{cache:"no-cache"});if(!response.ok)return;
       const data=await response.json();if(!Array.isArray(data.tracks))return;
-      const valid=data.tracks.slice(0,12).filter(t=>t&&/^(USUAN[0-9]{7}|CCM[0-9]{4,8})$/.test(t.id)&&typeof t.title==="string"&&typeof t.artist==="string"&&typeof t.source==="string"&&/^https:\/\/(?:incompetech\.com|ccmixter\.org)\//.test(t.source)&&t.license===license);
+      const valid=data.tracks.slice(0,12).filter(t=>t&&typeof t.title==="string"&&typeof t.artist==="string"&&t.license===license&&((/^italy-[a-z0-9-]{1,100}-by-ende-dot-app$/.test(t.id)&&/^https:\/\/ende\.app\/(?:en|it)\/song\/[0-9]+-[a-z0-9-]+$/.test(t.source)&&t.artist==="Sascha Ende")||(/^(USUAN[0-9]{7}|CCM[0-9]{4,8})$/.test(t.id)&&/^https:\/\/(?:incompetech\.com|ccmixter\.org)\//.test(t.source))));
       if(!valid.length||running()||pending||media?.currentTime>0)return;
       setOrder(valid);if(media)media.src=new URL(tracks[0].id+".mp3",root).href;render();
     }catch(_){}

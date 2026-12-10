@@ -1,6 +1,15 @@
 "use strict";
 const {chromium,webkit,devices}=require("playwright");
 const assert=require("node:assert/strict");
+const fs=require("node:fs"),crypto=require("node:crypto");
+const playlist=JSON.parse(fs.readFileSync("audio/playlist-v2.json","utf8"));
+assert.equal(playlist.tracks.length,4);
+for(const track of playlist.tracks){
+  const filename="audio/"+track.id+".mp3";
+  assert.ok(fs.existsSync(filename),"File musicale mancante: "+filename);
+  assert.equal(crypto.createHash("sha256").update(fs.readFileSync(filename)).digest("hex"),track.sha256,"Integrità del file: "+filename);
+}
+
 (async()=>{
   for(const [name,engine,options] of [["iPhone WebKit",webkit,devices["iPhone 13"]],["Android Chromium",chromium,devices["Pixel 7"]]]){
     const browser=await engine.launch();
@@ -21,7 +30,7 @@ const assert=require("node:assert/strict");
         assert.ok(await p.evaluate(()=>window.__audioSessionCalls.includes("playback")),"Richiede categoria playback");
         const audio=p.locator("#csf-music-audio");
         await p.waitForFunction(()=>{const a=document.querySelector("#csf-music-audio");return a&&!a.paused&&a.currentTime>.2&&a.duration>100&&a.duration<700;},null,{timeout:20000});
-        assert.match(await audio.getAttribute("src"),/\/audio\/USUAN[0-9]{7}\.mp3$/);
+        assert.match(await audio.getAttribute("src"),/\/audio\/italy-[a-z0-9-]+-by-ende-dot-app\.mp3$/);
         assert.ok(await audio.evaluate(a=>!a.muted&&a.volume>0));
       }
       const before=await p.locator("#csf-music-audio").getAttribute("src");
@@ -29,6 +38,7 @@ const assert=require("node:assert/strict");
       await p.waitForFunction(src=>document.getElementById("csf-music-audio").src!==src,before);
       await p.waitForFunction(()=>document.querySelector("#csf-music-toggle").dataset.musicState==="playing",null,{timeout:25000});
       assert.ok(await p.locator(".csf-music-credits").isVisible());
+      assert.match(await p.locator(".csf-music-credits").textContent(),/Sascha Ende/);
       await button.tap();
       await p.waitForFunction(()=>document.querySelector("#csf-music-toggle").dataset.musicState==="off");
       assert.equal(await p.evaluate(()=>localStorage.getItem("csf_music_v1")),"off");
