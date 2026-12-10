@@ -5,7 +5,8 @@
   if(!config || config.enabled!==true || !config.firebase || !config.firebase.projectId ||
      !config.firebase.databaseURL || config.firebase.projectId==="chesifa-cerignola" || /chesifa-cerignola-default-rtdb/i.test(config.firebase.databaseURL)) return;
   const guestMode=config.guestMode===true;
-  let guestActive=false;
+  const entry=typeof location!=="undefined"?new URLSearchParams(location.search).get("community"):null;
+  let adminEntry=entry==="admin",guestActive=false;
   const $=(tag,text,attrs={})=>{
     const n=document.createElement(tag);
     if(text!==null)n.textContent=text;
@@ -23,7 +24,8 @@
   const feed=$("div",null,{id:"csfc-feed",role:"log","aria-label":"Messaggi approvati"});
   const rulesNotice=$("small","Community riservata ai maggiorenni. ",{id:"csfc-rules-notice"});
   const privacy=$("a","Regole e informativa privacy",{href:"community-privacy.html",target:"_blank",rel:"noopener noreferrer"});rulesNotice.append(privacy);
-  const login=$("button","Accedi con Google",{type:"button",class:"csfc-primary"});
+  const login=$("button","Accedi con Google",{id:"csfc-admin-login",type:"button",class:"csfc-primary"});
+  login.hidden=guestMode&&!adminEntry;
   const browserHint=$("small","L’accesso si apre nella stessa pagina e torna direttamente alla Community.",{hidden:""});
   const logout=$("button","Esci",{type:"button",hidden:"",class:"csfc-logout"});
   const actions=$("div",null,{class:"csfc-header-actions"});actions.append(logout,close);header.append(actions);
@@ -54,7 +56,7 @@
     await new Promise((resolve,reject)=>{const s=$("script",null,{src:"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"});s.onload=resolve;s.onerror=reject;document.head.append(s);});
   }
   function beginGoogle(){
-    if(panel.hidden||(user&&!user.isAnonymous)||login.disabled)return;
+    if(panel.hidden||login.hidden||(guestMode&&!adminEntry)||(user&&!user.isAnonymous)||login.disabled)return;
     try{
       login.disabled=true;
       status.textContent="Apertura accesso Google…";
@@ -89,21 +91,21 @@
     stop();const g=generation;moderator=false;blocked=false;
     const signed=!!user;
     guestActive=false;
-    login.hidden=signed&&!user.isAnonymous;login.textContent="Accedi con Google";login.disabled=false;rulesNotice.hidden=false;logout.hidden=!signed||!!user.isAnonymous;form.hidden=true;mod.hidden=true;browserHint.hidden=signed;
+    login.hidden=(guestMode&&!adminEntry)||(signed&&!user.isAnonymous);login.textContent=guestMode&&adminEntry?"Accesso amministratore":"Accedi con Google";login.disabled=false;rulesNotice.hidden=false;logout.hidden=!signed||!!user.isAnonymous;form.hidden=true;mod.hidden=true;browserHint.hidden=login.hidden||signed;
     info.textContent=guestMode?"Accesso ospite senza email. I messaggi vengono moderati; usa la chat senza condividere dati personali.":"Il tuo indirizzo Google completo sarà visibile agli iscritti quando pubblichi un messaggio. Non condividere altri dati personali.";
-    if(!signed){login.textContent="Accedi con Google";status.textContent=guestMode?"Accesso ospite non disponibile. Riapri la Community per riprovare oppure accedi con Google.":"Accedi con Google per leggere e partecipare.";return;}
+    if(!signed){status.textContent=guestMode?(adminEntry?"Accedi con il tuo account Google autorizzato.":"Accesso ospite non disponibile. Riapri la Community per riprovare."):"Accedi con Google per leggere e partecipare.";return;}
     db.goOnline();status.textContent="Connessione…";
     try{
       const [m,b,c,guest]=await Promise.all([db.ref("moderators/"+user.uid).once("value"),db.ref("bans/"+user.uid).once("value"),db.ref("settings/open").once("value"),guestMode?db.ref("settings/guestOpen").once("value"):Promise.resolve(null)]);
       if(g!==generation||panel.hidden)return;
       moderator=!user.isAnonymous&&user.emailVerified===true&&m.val()===true;blocked=b.val()===true;
       guestActive=guestMode&&guest?.val()===true;
-      if(guestActive)login.textContent="Accesso amministratore";
+      if(guestActive&&adminEntry)login.textContent="Accesso amministratore";
       if(c.val()!==true){status.textContent="Community non ancora aperta.";return;}
       if(blocked){status.textContent="Account sospeso dalla community.";return;}
       const verified=identityFromEmail(user);
-      if(!guestActive&&!verified){login.textContent="Accedi con Google";status.textContent="Accesso ospite non ancora aperto.";return;}
-      identity.textContent=guestActive?"Scrivi come ospite con alias automatico.":("Scrivi come "+verified.email+" (visibile agli iscritti).");
+      if(!guestActive&&!verified){status.textContent="Accesso ospite non ancora aperto.";return;}
+      identity.textContent=guestActive?(moderator?"Amministratore · scrivi con alias automatico.":"Scrivi come ospite con alias automatico."):("Scrivi come "+verified.email+" (visibile agli iscritti).");
       if(!guestActive)info.textContent="Il tuo indirizzo Google completo sarà visibile agli iscritti quando pubblichi un messaggio. Non condividere altri dati personali.";
       status.textContent=persistenceLimited?"Accesso riuscito. Il browser potrebbe non conservare la sessione.":"Controllo automatico prima della pubblicazione.";form.hidden=false;
       const feedPath=guestActive?"guestPublished":"published";
@@ -159,8 +161,8 @@
       }
     }catch{if(g===generation)error();}
   }
-  async function open(){if(opening)return;opening=true;panel.hidden=false;toggle.setAttribute("aria-expanded","true");status.textContent="Caricamento…";try{await init();if(guestMode&&!auth.currentUser){try{const result=await auth.signInAnonymously();user=result.user;}catch{/* Il login amministratore resta utilizzabile se Anonymous non è attivo. */}}if(!panel.hidden)await refresh();}catch{error();}finally{opening=false;}}
-  function shut(){panel.hidden=true;browserHint.hidden=true;toggle.setAttribute("aria-expanded","false");stop();toggle.focus();}
+  async function open(){if(opening)return;opening=true;panel.hidden=false;toggle.setAttribute("aria-expanded","true");status.textContent="Caricamento…";try{await init();if(guestMode&&!adminEntry&&!auth.currentUser){try{const result=await auth.signInAnonymously();user=result.user;}catch{/* Il visitatore può riprovare; nessun login obbligatorio. */}}if(!panel.hidden)await refresh();}catch{error();}finally{opening=false;}}
+  function shut(){panel.hidden=true;adminEntry=false;login.hidden=guestMode;browserHint.hidden=true;toggle.setAttribute("aria-expanded","false");stop();toggle.focus();}
   toggle.onclick=()=>panel.hidden?open():shut();close.onclick=shut;
   panel.addEventListener("keydown",e=>{if(e.key==="Escape")shut();});
   login.onclick=beginGoogle;
@@ -173,7 +175,7 @@
     try{await db.ref("submissions/"+user.uid).set(submission);msg.value="";status.textContent="Messaggio ricevuto. In attesa del controllo.";}catch{send.disabled=false;status.textContent="Invio non riuscito. Riprova tra poco; il controllo potrebbe essere temporaneamente non disponibile.";}
   };
   // Il callback torna qui e riapre automaticamente il pannello.
-  if(typeof location!=="undefined"&&new URLSearchParams(location.search).get("community")==="1"){
+  if(entry==="1"||entry==="admin"){
     const u=new URL(location.href);u.searchParams.delete("community");history.replaceState(null,"",u.pathname+u.search+u.hash);open();
   }
   window.addEventListener?.("pageshow",()=>{login.disabled=false;if(!panel.hidden&&auth){user=auth.currentUser;refresh();}});
