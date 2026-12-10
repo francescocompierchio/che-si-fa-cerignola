@@ -43,7 +43,23 @@ function csfEventStatsClient({request,allowed,visible,now=Date.now,notify=()=>{}
   }
   return {read,record};
 }
-if(typeof module==="object"&&module.exports){module.exports={csfEventStatsKey,csfEventStatsData,csfEventStatsClient};}else (function(){
+// Somma di secondi visibili, senza identificativi di sessione salvati.
+function csfVisibleDuration({clock,allowed,visible,write}){
+ let since=null,first=true,buffer=0;
+ function step(nextVisible=visible()){
+  const t=clock();
+  if(!allowed()){since=null;buffer=0;return;}
+  if(since!==null){buffer+=Math.min(60000,Math.max(0,t-since));}
+  since=nextVisible?t:null;
+  const seconds=Math.min(60,Math.floor(buffer/1000));
+  if(seconds<1)return;
+  buffer-=seconds*1000;const openings=first?1:0;first=false;
+  // Invio al massimo una volta: nessun retry ambiguo, nessun identificativo.
+  try{Promise.resolve(write(seconds,openings)).catch(()=>{});}catch{}
+ }
+ return {step};
+}
+if(typeof module==="object"&&module.exports){module.exports={csfEventStatsKey,csfEventStatsData,csfEventStatsClient,csfVisibleDuration};}else (function(){
  const id="G-M2QBFBHQXQ",key="csf_statistiche_consent_v1";
  const basePath = location.hostname==="chesifacerignola.it" ? "/" :
    location.hostname==="francescocompierchio.github.io"&&location.pathname.startsWith("/che-si-fa-cerignola/") ? "/che-si-fa-cerignola/" : "";
@@ -165,6 +181,15 @@ if(typeof module==="object"&&module.exports){module.exports={csfEventStatsKey,cs
    // una scelta già espressa. Non inviare dati GA4 se il consenso è assente.
    startAggregate();
    start();
+   // Misurazione privata della pagina in primo piano: nessun timer mostrato.
+   if(sitePage===""||sitePage==="index.html"){
+     const duration=csfVisibleDuration({clock:()=>performance.now(),allowed:aggregateAllowed,visible:()=>!document.hidden,write:(seconds,openings)=>fetch("https://chesifa-cerignola-default-rtdb.europe-west1.firebasedatabase.app/statisticheDurata.json",{method:"PATCH",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({seconds:{".sv":{increment:seconds}},openings:{".sv":{increment:openings}}})})});
+     duration.step();
+     setInterval(()=>duration.step(),30000);
+     document.addEventListener("visibilitychange",()=>duration.step());
+     window.addEventListener("pagehide",()=>duration.step(false));
+     window.addEventListener("pageshow",()=>duration.step());
+   }
    if(sitePage!==null&&/^(?:index\.html|eventi\/.*)?$/.test(sitePage)){
      const views=document.createElement("script");views.src=basePath+"public-views.js?v=32";views.async=true;document.body.appendChild(views);
    }
@@ -172,7 +197,7 @@ if(typeof module==="object"&&module.exports){module.exports={csfEventStatsKey,cs
    // Nessun banner automatico. Le statistiche dettagliate richiedono consenso esplicito.
    banner.hidden=true;
    const info=banner.querySelector("p");
-   if(info)info.textContent="I contatori pubblici Firebase e Cloudflare Web Analytics misurano aperture e connessioni in forma aggregata, senza cookie statistici aggiuntivi. Puoi rifiutare tutte le statistiche oppure consentire anche quelle dettagliate di Google Analytics. Il rifiuto non limita le funzionalità.";
+   if(info)info.textContent="I contatori pubblici Firebase e Cloudflare Web Analytics misurano aperture, connessioni e tempo in primo piano in forma aggregata, senza cookie statistici aggiuntivi. Puoi rifiutare tutte le statistiche oppure consentire anche quelle dettagliate di Google Analytics. Il rifiuto non limita le funzionalità.";
    document.getElementById("csf-consent-yes").textContent="Consenti anche statistiche dettagliate";
    document.getElementById("csf-consent-no").textContent="Rifiuta tutte le statistiche";
    document.getElementById("csf-consent-yes").addEventListener("click",()=>decide("yes"));

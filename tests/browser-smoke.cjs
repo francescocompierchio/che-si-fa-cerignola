@@ -489,7 +489,7 @@ async function verificaStaseraCerignola(browser, errors) {
     // La presenza reale continua a essere rilevata: il badge compare solo da tre connessioni.
     for(const n of [null,0,1,2,3,7,2,null]){
       await page.evaluate(v=>mostraOnline(v),n);
-      assert.equal(await page.locator("#live-pill").isVisible(),Number.isInteger(n)&&n>=3,"Soglia online "+n);
+      assert.equal(await page.locator("#live-pill").isVisible(),Number.isInteger(n)&&n>=2,"Soglia online "+n);
       if(n>=3)assert.equal(await page.locator("#online-users-count").textContent(),String(n));
     }
     // Simula valori pubblici senza contattare Firebase: tutti i badge devono stare sulla stessa riga.

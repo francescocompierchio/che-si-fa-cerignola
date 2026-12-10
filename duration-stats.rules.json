@@ -1,0 +1,17 @@
+{
+  "rules": {
+    "statisticheDurata": {
+      ".read": false,
+      ".write": "newData.exists() && newData.hasChildren(['seconds','openings']) && newData.child('seconds').isNumber() && newData.child('openings').isNumber() && newData.child('seconds').val() > (data.exists() ? data.child('seconds').val() : 0) && newData.child('seconds').val() <= (data.exists() ? data.child('seconds').val() : 0) + 60 && newData.child('openings').val() >= (data.exists() ? data.child('openings').val() : 0) && newData.child('openings').val() <= (data.exists() ? data.child('openings').val() : 0) + 1",
+      "seconds": {
+        ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000000000 && newData.val() % 1 == 0"
+      },
+      "openings": {
+        ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000000 && newData.val() % 1 == 0"
+      },
+      "$other": {
+        ".validate": false
+      }
+    }
+  }
+}

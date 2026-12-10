@@ -14,7 +14,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ['eventi.json','index.html','scripts/sync-event-stats.cjs','event-stats.rules.json']
+    paths: ['eventi.json','index.html','scripts/sync-event-stats.cjs','event-stats.rules.json','duration-stats.rules.json']
 permissions:
   contents: read
 concurrency:
