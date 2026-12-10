@@ -17,13 +17,18 @@ const assert=require("node:assert/strict");
       assert.equal(await button.getAttribute("aria-pressed"),"false",name+" inizialmente spenta");
       await button.tap();
       await p.waitForFunction(()=>document.querySelector("#csf-music-toggle").dataset.musicState==="playing",null,{timeout:25000});
-      if(name.startsWith("iPhone")){
-        assert.ok(await p.evaluate(()=>window.__audioSessionCalls.includes("playback")),"iOS richiede categoria playback");
+      {
+        assert.ok(await p.evaluate(()=>window.__audioSessionCalls.includes("playback")),"Richiede categoria playback");
         const audio=p.locator("#csf-music-audio");
-        await p.waitForFunction(()=>{const a=document.querySelector("#csf-music-audio");return a&&!a.paused&&a.currentTime>.2&&a.duration>179&&a.duration<182;},null,{timeout:20000});
-        assert.ok((await audio.getAttribute("src")).endsWith("/audio/oro-al-tramonto-v1.mp3"));
+        await p.waitForFunction(()=>{const a=document.querySelector("#csf-music-audio");return a&&!a.paused&&a.currentTime>.2&&a.duration>100&&a.duration<700;},null,{timeout:20000});
+        assert.match(await audio.getAttribute("src"),/\/audio\/USUAN[0-9]{7}\.mp3$/);
         assert.ok(await audio.evaluate(a=>!a.muted&&a.volume>0));
-      }else assert.equal(await p.locator("#csf-music-audio").count(),0,"Android mantiene il motore originale");
+      }
+      const before=await p.locator("#csf-music-audio").getAttribute("src");
+      await p.evaluate(()=>document.getElementById("csf-music-audio").dispatchEvent(new Event("ended")));
+      await p.waitForFunction(src=>document.getElementById("csf-music-audio").src!==src,before);
+      await p.waitForFunction(()=>document.querySelector("#csf-music-toggle").dataset.musicState==="playing",null,{timeout:25000});
+      assert.ok(await p.locator(".csf-music-credits").isVisible());
       await button.tap();
       await p.waitForFunction(()=>document.querySelector("#csf-music-toggle").dataset.musicState==="off");
       assert.equal(await p.evaluate(()=>localStorage.getItem("csf_music_v1")),"off");
