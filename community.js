@@ -23,7 +23,7 @@
   const feed=$("div",null,{id:"csfc-feed",role:"log","aria-label":"Messaggi approvati"});
   const rulesNotice=$("small","Community riservata ai maggiorenni. ",{id:"csfc-rules-notice"});
   const privacy=$("a","Regole e informativa privacy",{href:"community-privacy.html",target:"_blank",rel:"noopener noreferrer"});rulesNotice.append(privacy);
-  const login=$("button",guestMode?"Accesso amministratore":"Accedi con Google",{type:"button",class:"csfc-primary"});
+  const login=$("button","Accedi con Google",{type:"button",class:"csfc-primary"});
   const browserHint=$("small","L’accesso si apre nella stessa pagina e torna direttamente alla Community.",{hidden:""});
   const logout=$("button","Esci",{type:"button",hidden:"",class:"csfc-logout"});
   const actions=$("div",null,{class:"csfc-header-actions"});actions.append(logout,close);header.append(actions);
@@ -89,15 +89,16 @@
     stop();const g=generation;moderator=false;blocked=false;
     const signed=!!user;
     guestActive=false;
-    login.hidden=signed&&!user.isAnonymous;login.textContent=guestMode?"Accesso amministratore":"Accedi con Google";login.disabled=false;rulesNotice.hidden=false;logout.hidden=!signed||!!user.isAnonymous;form.hidden=true;mod.hidden=true;browserHint.hidden=signed;
+    login.hidden=signed&&!user.isAnonymous;login.textContent="Accedi con Google";login.disabled=false;rulesNotice.hidden=false;logout.hidden=!signed||!!user.isAnonymous;form.hidden=true;mod.hidden=true;browserHint.hidden=signed;
     info.textContent=guestMode?"Accesso ospite senza email. I messaggi vengono moderati; usa la chat senza condividere dati personali.":"Il tuo indirizzo Google completo sarà visibile agli iscritti quando pubblichi un messaggio. Non condividere altri dati personali.";
-    if(!signed){status.textContent=guestMode?"Accesso ospite non disponibile. Riapri la Community per riprovare.":"Accedi con Google per leggere e partecipare.";return;}
+    if(!signed){login.textContent="Accedi con Google";status.textContent=guestMode?"Accesso ospite non disponibile. Riapri la Community per riprovare oppure accedi con Google.":"Accedi con Google per leggere e partecipare.";return;}
     db.goOnline();status.textContent="Connessione…";
     try{
       const [m,b,c,guest]=await Promise.all([db.ref("moderators/"+user.uid).once("value"),db.ref("bans/"+user.uid).once("value"),db.ref("settings/open").once("value"),guestMode?db.ref("settings/guestOpen").once("value"):Promise.resolve(null)]);
       if(g!==generation||panel.hidden)return;
       moderator=!user.isAnonymous&&user.emailVerified===true&&m.val()===true;blocked=b.val()===true;
       guestActive=guestMode&&guest?.val()===true;
+      if(guestActive)login.textContent="Accesso amministratore";
       if(c.val()!==true){status.textContent="Community non ancora aperta.";return;}
       if(blocked){status.textContent="Account sospeso dalla community.";return;}
       const verified=identityFromEmail(user);
