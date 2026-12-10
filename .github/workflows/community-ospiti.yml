@@ -1,0 +1,44 @@
+name: Community - attivazione ospiti
+on:
+  pull_request:
+    paths: ['scripts/community_activate_guests.py','.github/workflows/community-ospiti.yml','community-config.js']
+  push:
+    branches: [main]
+    paths: ['scripts/community_activate_guests.py','.github/workflows/community-ospiti.yml','community-config.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: community-moderazione-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/community_activate_guests.py --self-test
+  activate:
+    needs: test
+    if: github.repository == 'francescocompierchio/che-si-fa-cerignola' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.COMMUNITY_AUTOMOD_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install google-auth==2.40.3 requests==2.32.5
+      - name: Verifica regole live e attiva solo la modalità ospite
+        env:
+          COMMUNITY_FIREBASE_SERVICE_ACCOUNT: ${{ secrets.COMMUNITY_FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          grep -Eq 'guestMode: true' community-config.js
+          python scripts/community_activate_guests.py
