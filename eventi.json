@@ -164,7 +164,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335514.html"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
     "categoria": "Locali & Serate",
@@ -176,10 +175,10 @@
     "indirizzoMappa": "COPA PAN PUB, Bisceglie",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=199819"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=199819",
+    "raccoltaAutomatica": true
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -191,7 +190,8 @@
     "indirizzoMappa": "PAPONE 2.0, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=199852"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=199852",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338814_20261130_170011.jpg",
@@ -421,7 +421,6 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/pink-christmas-party-at-beauty-factory-manfredonia-11-dicembre-2026/"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -433,7 +432,8 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=11&eventid=199916"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=8&eventid=199916",
+    "raccoltaAutomatica": true
   },
   {
     "tipoContenuto": "evento",
@@ -448,6 +448,21 @@
     "costo": "Ingresso libero",
     "descrizione": "Tre giornate di proiezioni, concorsi, premi e incontri di cinema a Palazzo San Giorgio.",
     "fonteUrl": "https://www.traniviva.it/notizie/trani-film-festival-tre-giorni-di-cinema-a-palazzo-san-giorgio-dal-corto-d-autore-ai-grandi-registi/"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340396_20261210_201658.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Trani",
+    "categoria": "Attività diurne",
+    "titolo": "Trani | Cinema di Natale",
+    "dataTesto": "Ven 11 Dic 2026",
+    "dataInizio": "2026-12-11",
+    "dataFine": "2026-12-11",
+    "luogo": "Polo Museale di Trani",
+    "indirizzoMappa": "Polo Museale di Trani, Piazza Duomo, 8, Trani",
+    "costo": "A pagamento",
+    "descrizione": "Nell’ambito della XII edizione di Sere d’Incanto, la Fondazione S.E.C.A. propone Cinema di Natale, una rassegna cinematografica dedicata ad alcuni dei film più amati e rappresentativi del periodo natalizio. Gli appuntame",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340396.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/339590_20261205_124439.jpg",
