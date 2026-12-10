@@ -61,6 +61,9 @@ jobs:
             echo "::error::Secret COMMUNITY_FIREBASE_SERVICE_ACCOUNT non configurato."
             exit 1
           fi
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            python scripts/community_moderator.py enable-live
+          fi
           if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
             result="$(python scripts/community_moderator.py watch)"
           else
@@ -76,7 +79,7 @@ jobs:
         run: |
           pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install transformers==4.51.3 safetensors==0.5.3 lingua-language-detector==2.1.0
-      - name: Moderazione preventiva
+      - name: Moderazione coda e revisione chat live
         if: steps.probe.outputs.pending == 'yes'
         env:
           COMMUNITY_FIREBASE_SERVICE_ACCOUNT: ${{ secrets.COMMUNITY_FIREBASE_SERVICE_ACCOUNT }}

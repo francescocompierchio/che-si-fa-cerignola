@@ -8,6 +8,9 @@
       },
       "guestOpen": {
         ".read": "((auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true) || (auth != null && auth.token.firebase.sign_in_provider == 'anonymous'))"
+      },
+      "liveOpen": {
+        ".read": "((auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true) || (auth != null && auth.token.firebase.sign_in_provider == 'anonymous'))"
       }
     },
     "moderators": {
@@ -83,7 +86,7 @@
     "authors": {
       "$id": {
         ".read": "(auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && root.child('moderators').child(auth.uid).val() == true)",
-        ".write": "(auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && root.child('moderators').child(auth.uid).val() == true)",
+        ".write": "(auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && root.child('moderators').child(auth.uid).val() == true) || (((auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true) || (auth != null && auth.token.firebase.sign_in_provider == 'anonymous')) && root.child('settings/open').val() == true && root.child('settings/guestOpen').val() == true && root.child('settings/liveOpen').val() == true && root.child('bans').child(auth.uid).val() != true && !data.exists() && newData.exists() && newData.val() == auth.uid && !root.child('guestPublished').child($id).exists() && newData.parent().parent().child('guestPublished').child($id).exists() && newData.parent().parent().child('liveRate').child(auth.uid).child('messageId').val() == $id && newData.parent().parent().child('liveReview').child($id).val() == true) || (((auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true) || (auth != null && auth.token.firebase.sign_in_provider == 'anonymous')) && data.val() == auth.uid && root.child('guestPublished').child($id).exists() && !newData.exists() && !newData.parent().parent().child('guestPublished').child($id).exists())",
         ".validate": "newData.isString() && newData.val().length <= 128"
       }
     },
@@ -114,10 +117,10 @@
       ".read": "((auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true) || (auth != null && auth.token.firebase.sign_in_provider == 'anonymous')) && root.child('settings/open').val() == true && root.child('settings/guestOpen').val() == true && root.child('bans').child(auth.uid).val() != true && query.orderByKey == true && query.limitToLast != null && query.limitToLast <= 40",
       "$id": {
         ".read": "(auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && root.child('moderators').child(auth.uid).val() == true)",
-        ".write": "(auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && root.child('moderators').child(auth.uid).val() == true) && !newData.exists()",
+        ".write": "((auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && root.child('moderators').child(auth.uid).val() == true) && !newData.exists()) || (((auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true) || (auth != null && auth.token.firebase.sign_in_provider == 'anonymous')) && root.child('authors').child($id).val() == auth.uid && !newData.exists() && !newData.parent().parent().child('authors').child($id).exists()) || (((auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true) || (auth != null && auth.token.firebase.sign_in_provider == 'anonymous')) && root.child('settings/open').val() == true && root.child('settings/guestOpen').val() == true && root.child('settings/liveOpen').val() == true && root.child('bans').child(auth.uid).val() != true && !data.exists() && newData.exists() && root.child('liveRate').child(auth.uid).child('messageId').val() != $id && !root.child('authors').child($id).exists() && !root.child('liveReview').child($id).exists() && $id.matches(/^[A-Za-z0-9_-]{20}$/) && newData.child('nick').isString() && newData.parent().parent().child('liveAliases').child(auth.uid).isString() && newData.child('nick').val() == 'Ospite ' + newData.parent().parent().child('liveAliases').child(auth.uid).val() && newData.parent().parent().child('authors').child($id).val() == auth.uid && newData.parent().parent().child('liveRate').child(auth.uid).child('messageId').val() == $id && newData.parent().parent().child('liveRate').child(auth.uid).child('createdAt').val() == newData.child('createdAt').val() && newData.parent().parent().child('liveReview').child($id).val() == true && newData.child('createdAt').isNumber() && newData.child('createdAt').val() <= now && newData.child('createdAt').val() >= now - 10000 && newData.child('text').isString() && !newData.child('text').val().matches(/^ *$/) && !newData.child('text').val().matches(/(@|https?:|www[.]|t[.]me|wa[.]me|bit[.]ly|vaffanculo|coglion[ei]|stronz[oaie]|puttan[ae]|troi[ae]|fottiti|bestemmia|porco dio|dio cane|ricchione|frocio|ammazzati|cazzo|minchia)/i) && !newData.child('text').val() .matches(/[0-9][0-9 .()+-]{7,}[0-9]/))",
         ".validate": "newData.hasChildren(['nick','text','createdAt'])",
         "nick": {
-          ".validate": "newData.isString() && newData.val().matches(/^Ospite [0-9a-f]{12}$/)"
+          ".validate": "newData.isString() && newData.val().matches(/^Ospite ([0-9a-f]{12}|[0-9a-f]{16})$/)"
         },
         "text": {
           ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 300"
@@ -128,6 +131,43 @@
         "$other": {
           ".validate": false
         }
+      }
+    },
+    "liveAliases": {
+      "$uid": {
+        ".read": "((auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true) || (auth != null && auth.token.firebase.sign_in_provider == 'anonymous')) && auth.uid == $uid",
+        ".write": "((auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true) || (auth != null && auth.token.firebase.sign_in_provider == 'anonymous')) && root.child('settings/open').val() == true && root.child('settings/guestOpen').val() == true && root.child('settings/liveOpen').val() == true && root.child('bans').child(auth.uid).val() != true && auth.uid == $uid && !data.exists() && newData.exists() && newData.isString() && newData.parent().parent().child('liveAliasOwners').child(newData.val()).val() == $uid",
+        ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{16}$/)"
+      }
+    },
+    "liveAliasOwners": {
+      "$alias": {
+        ".read": false,
+        ".write": "((auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true) || (auth != null && auth.token.firebase.sign_in_provider == 'anonymous')) && root.child('settings/open').val() == true && root.child('settings/guestOpen').val() == true && root.child('settings/liveOpen').val() == true && root.child('bans').child(auth.uid).val() != true && !data.exists() && newData.exists() && newData.val() == auth.uid && newData.parent().parent().child('liveAliases').child(auth.uid).val() == $alias",
+        ".validate": "$alias.matches(/^[0-9a-f]{16}$/) && newData.isString() && newData.val().length <= 128"
+      }
+    },
+    "liveRate": {
+      "$uid": {
+        ".read": "((auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true) || (auth != null && auth.token.firebase.sign_in_provider == 'anonymous')) && auth.uid == $uid",
+        ".write": "((auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true) || (auth != null && auth.token.firebase.sign_in_provider == 'anonymous')) && root.child('settings/open').val() == true && root.child('settings/guestOpen').val() == true && root.child('settings/liveOpen').val() == true && root.child('bans').child(auth.uid).val() != true && auth.uid == $uid && newData.exists() && (!data.exists() || now >= data.child('createdAt').val() + 5000) && newData.child('messageId').isString() && !root.child('guestPublished').child(newData.child('messageId').val()).exists() && newData.parent().parent().child('guestPublished').child(newData.child('messageId').val()).child('createdAt').val() == newData.child('createdAt').val() && newData.parent().parent().child('authors').child(newData.child('messageId').val()).val() == auth.uid",
+        ".validate": "newData.hasChildren(['messageId','createdAt'])",
+        "messageId": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{20}$/)"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 10000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "liveReview": {
+      "$id": {
+        ".read": false,
+        ".write": "((auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true) || (auth != null && auth.token.firebase.sign_in_provider == 'anonymous')) && root.child('settings/open').val() == true && root.child('settings/guestOpen').val() == true && root.child('settings/liveOpen').val() == true && root.child('bans').child(auth.uid).val() != true && !data.exists() && newData.exists() && newData.val() == true && !root.child('guestPublished').child($id).exists() && newData.parent().parent().child('guestPublished').child($id).exists() && newData.parent().parent().child('authors').child($id).val() == auth.uid && newData.parent().parent().child('liveRate').child(auth.uid).child('messageId').val() == $id",
+        ".validate": "newData.val() == true"
       }
     }
   }

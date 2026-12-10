@@ -1,4 +1,4 @@
-"""Moderazione preventiva Community. Nessun contenuto o token nei log.
+"""Moderazione Community: coda precedente e revisione successiva della chat live. Nessun contenuto o token nei log.
 Esecuzione locale del modello; accesso esclusivo al progetto Community.
 """
 import argparse
@@ -213,6 +213,48 @@ def apply_decisions(root, decisions, now):
         count+=1
     return count
 
+def pending_live(root):
+    if not isinstance(root,dict):return []
+    review=root.get("liveReview") or {}
+    if not isinstance(review,dict):return []
+    feed=root.get("guestPublished") or {}
+    authors=root.get("authors") or {}
+    return [(mid,feed.get(mid),authors.get(mid)) for mid,marker in sorted(review.items()) if marker is True][:LIMIT]
+
+def apply_live_decisions(root,decisions):
+    review=root.get("liveReview") or {}
+    count=0
+    for mid,original,author,decision in decisions:
+        if review.get(mid) is not True:continue
+        current=(root.get("guestPublished") or {}).get(mid)
+        current_author=(root.get("authors") or {}).get(mid)
+        if current!=original or current_author!=author:continue
+        if current is None or decision=="rejected" or (root.get("bans") or {}).get(author) is True:
+            (root.get("guestPublished") or {}).pop(mid,None)
+            (root.get("authors") or {}).pop(mid,None)
+        elif decision!="approved":continue
+        review.pop(mid,None);count+=1
+    return count
+
+def enable_live(session):
+    # Attiva una sola volta dopo l'installazione delle regole candidate. Un
+    # eventuale false esplicito del gestore rimane un interruttore di emergenza.
+    endpoint=URL+"/settings/liveOpen.json"
+    r=session.get(endpoint,headers={"X-Firebase-ETag":"true"},timeout=15)
+    if r.status_code!=200:raise RuntimeError("live_flag_read")
+    value=r.json()
+    if value is True:return
+    if value is False:return
+    if value is not None or not r.headers.get("ETag"):raise RuntimeError("live_flag_read")
+    for path in ("settings/open","settings/guestOpen"):
+        check=session.get(URL+"/"+path+".json",timeout=15)
+        if check.status_code!=200 or check.json() is not True:raise RuntimeError("live_not_open")
+    write=session.put(endpoint,headers={"If-Match":r.headers["ETag"]},json=True,timeout=15)
+    if write.status_code!=200:raise RuntimeError("live_flag_write")
+    check=session.get(endpoint,timeout=15)
+    if check.status_code!=200 or check.json() is not True:raise RuntimeError("live_flag_verify")
+    print("Chat live: flag attivato e verificato.",file=__import__("sys").stderr)
+
 def client():
     import google.auth.transport.requests
     from google.oauth2 import service_account
@@ -271,7 +313,10 @@ def probe_once(session):
     if opened.json() is not True:return "closed"
     result=session.get(URL+"/submissions.json",params={"orderBy":json.dumps("state"),"equalTo":json.dumps("pending"),"limitToFirst":"1"},timeout=15)
     if result.status_code!=200:raise RuntimeError("queue_read_"+str(result.status_code))
-    return "yes" if result.json() else "no"
+    if result.json():return "yes"
+    live=session.get(URL+"/liveReview.json",params={"orderBy":json.dumps("$key"),"limitToFirst":"1"},timeout=15)
+    if live.status_code!=200:raise RuntimeError("live_queue_read")
+    return "yes" if live.json() else "no"
 
 def watch_queue(probe, sleep=time.sleep, monotonic=time.monotonic):
     """Cinque controlli al massimo, a intervalli di 60 secondi."""
@@ -287,19 +332,26 @@ def watch_queue(probe, sleep=time.sleep, monotonic=time.monotonic):
 def run(session):
     identity_rules(session)
     root,_=snapshot(session)
-    items=pending(root)
-    if not items:print("Community: nessun invio da verificare.");return
-    decisions=[]
+    items=pending(root);live_items=pending_live(root)
+    if not items and not live_items:print("Community: nessun invio da verificare.");return
+    if items and live_items:items=items[:LIMIT//2];live_items=live_items[:LIMIT//2]
+    decisions=[];live_decisions=[]
     for uid,record in items:
         if (root.get("bans") or {}).get(uid) is True:
             decision="rejected"
         else:
             decision=classify("Utente",record.get("text")) if public_alias(record,uid) else "rejected"
         decisions.append((uid,record.copy(),decision))
+    for mid,record,author in live_items:
+        if not isinstance(record,dict) or not isinstance(author,str) or (root.get("bans") or {}).get(author) is True:
+            decision="rejected"
+        else:
+            decision=classify("Utente",record.get("text"))
+        live_decisions.append((mid,record.copy() if isinstance(record,dict) else record,author,decision))
     # ETag impedisce di sovrascrivere utenti/ruoli/ban o pubblicazioni cambiati durante l'analisi.
     for _ in range(5):
         latest,etag=snapshot(session)
-        count=apply_decisions(latest,decisions,int(time.time()*1000))
+        count=apply_decisions(latest,decisions,int(time.time()*1000))+apply_live_decisions(latest,live_decisions)
         if not count:print("Community: nessun invio ancora applicabile.");return
         response=session.put(URL+"/.json",headers={"If-Match":etag},json=latest,timeout=30)
         if response.status_code==200:
@@ -362,6 +414,14 @@ def self_test():
         assert preliminary("Mario",value)=="reject", "evasione non bloccata"
     for value in ["Ci vediamo a Cerignola?","Il concerto è annullato.","Il biglietto costa 15 euro.","Il programma è disponibile.","Ci sono posti a sedere?","A che ora si parte?"]:
         assert preliminary("Mario",value)=="check","falso positivo deterministico"
+    a="a"*20;b="b"*20
+    record={"nick":"Ospite "+"a"*16,"text":"Ciao","createdAt":1700000000000}
+    live={"guestPublished":{a:record.copy(),b:record.copy()},"authors":{a:"a",b:"b"},"liveReview":{a:True,b:True}}
+    assert len(pending_live(live))==2
+    assert apply_live_decisions(live,[(a,record,"a","approved"),(b,record,"b","rejected")])==2
+    assert live["guestPublished"]=={a:record} and live["authors"]=={a:"a"} and not live["liveReview"]
+    live["liveReview"][a]=True
+    assert apply_live_decisions(live,[(a,dict(record,text="Altro"),"a","rejected")])==0
     print("Test deterministici: superati.")
 
 def model_test():
@@ -389,11 +449,13 @@ def model_test():
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("mode",choices=["self-test","model-test","probe","watch","run"])
+    p.add_argument("mode",choices=["self-test","model-test","probe","watch","run","enable-live"])
     a=p.parse_args()
     try:
         if a.mode=="self-test":self_test()
         elif a.mode=="model-test":model_test()
+        elif a.mode=="enable-live":
+            session=client();identity_rules(session,install=True);enable_live(session)
         elif a.mode in ("probe","watch"):
             session=client()
             identity_rules(session,install=True)
@@ -403,7 +465,7 @@ if __name__=="__main__":
     except Exception as exc:
         import sys
         # Mostra soltanto codici interni previsti; mai eccezioni arbitrarie, payload, UID o token.
-        known={"missing_configuration","invalid_json","wrong_project","invalid_token_endpoint","invalid_service_account","google_token_failed","google_token_invalid_grant","google_token_invalid_client","google_token_unauthorized_client","google_token_invalid_scope","google_token_access_denied","google_token_temporarily_unavailable","rules_read","rules_mismatch","rules_write","rules_verify","database_read","database_write","missing_etag","database_size_limit","unexpected_database","concurrent_updates","model_quality_gate"}
+        known={"missing_configuration","invalid_json","wrong_project","invalid_token_endpoint","invalid_service_account","google_token_failed","google_token_invalid_grant","google_token_invalid_client","google_token_unauthorized_client","google_token_invalid_scope","google_token_access_denied","google_token_temporarily_unavailable","rules_read","rules_mismatch","rules_write","rules_verify","database_read","database_write","missing_etag","database_size_limit","unexpected_database","concurrent_updates","model_quality_gate","live_flag_read","live_not_open","live_flag_write","live_flag_verify","live_queue_read"}
         code=str(exc) if type(exc) is RuntimeError else ""
         allowed=code in known or bool(re.fullmatch(r"(?:settings_read|queue_read)_[1-5][0-9]{2}",code))
         print("Community: operazione interrotta in sicurezza. Diagnostica: "+(code if allowed else "internal_or_network_error"),file=sys.stderr)
