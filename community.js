@@ -22,7 +22,7 @@
   const close=$("button","×",{type:"button","aria-label":"Chiudi community"});
   const header=$("header");header.append(heading);
   const status=$("div","",{id:"csfc-status",role:"status"});
-  const info=$("small",guestMode?"Chat moderata. Gli abusi possono comportare la sospensione dell’accesso.":"Il tuo indirizzo Google completo sarà visibile agli iscritti quando pubblichi un messaggio. Non condividere altri dati personali.",{id:"csfc-email-notice"});
+  const info=$("small","Chat moderata. Nella conversazione compare un nome di fantasia.",{id:"csfc-email-notice"});
   const feed=$("div",null,{id:"csfc-feed",role:"log","aria-label":"Conversazione pubblica"});
   const older=$("button","Carica messaggi precedenti",{type:"button",hidden:"",id:"csfc-older"});
   const rulesNotice=$("small","18+ · ",{id:"csfc-rules-notice"});
@@ -52,18 +52,12 @@
   const traits="Cosmico Sprint Pop Turbo Magico Saggio Allegro Gentile Curioso Solare Lunare Stellare Segreto Rapido Calmo Ribelle Nobile Mitico Elettrico Galattico Agile Sognatore Viaggiatore Notturno Brillante Fortunato Creativo Spaziale Zen Rock Funky Jazz Disco Vintage Pixel Glitch Rocket Flash Misterioso Coraggioso Felice Sorridente Saltellante Volante Cantante Ballerino Esploratore Avventuroso Goloso Frizzante Croccante Morbido Piumato Pacifico Sportivo Sprintoso Scattante Leggero Vivace Sveglio Tranquillo Sonoro Colorato Fantastico".split(" ");
   const colors="Blu Verde Oro Argento Corallo Ambra Indaco Viola Rame Rubino Smeraldo Perla Turchese Grafite Acqua Cobalto Zaffiro Ametista Ocra Avorio Menta Lime Mango Cielo".split(" ");
   function friendlyName(nick){
+    if(safeText(nick).includes("@"))return "Utente";
     const m=/^Ospite ([0-9a-f]{12}|[0-9a-f]{16})$/.exec(safeText(nick));if(!m)return safeText(nick);
     const h=m[1];let n=2166136261;for(const ch of h){n=Math.imul(n^ch.charCodeAt(0),16777619)>>>0;}
     return animals[n%animals.length]+" "+traits[Math.floor(n/animals.length)%traits.length]+" "+colors[Math.floor(n/(animals.length*traits.length))%colors.length];
   }
   function checkText(t){return t.length>0&&t.length<=300&&!/(https?:|www\.|[\w.+-]+@[\w.-]+\.[a-z]{2,}|\d[\d\s-]{7,}\d)/i.test(t);}
-  function identityFromEmail(u){
-    if(!u?.emailVerified||typeof u.email!=="string"||u.email.length>254||! /^[A-Za-z0-9._+%-]+@[A-Za-z0-9.-]+$/.test(u.email))return null;
-    const at=u.email.lastIndexOf("@");if(at<1)return null;
-    const nick=u.email.slice(0,at).slice(0,3),domain=u.email.slice(at+1);
-    if(!/^[A-Za-z0-9._+%-]{1,3}$/.test(nick)||! /^[A-Za-z0-9.-]{1,100}$/.test(domain))return null;
-    return {nick,domain,email:u.email};
-  }
   async function loadAuth(){
     if(window.firebase?.auth)return;
     await new Promise((resolve,reject)=>{const s=$("script",null,{src:"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"});s.onload=resolve;s.onerror=reject;document.head.append(s);});
@@ -105,7 +99,7 @@
     const signed=!!user;
     guestActive=false;liveActive=false;liveAlias=null;legacyAlias=null;lastSend=0;connection.textContent="Connessione…";connection.setAttribute("data-connected","false");
     login.hidden=(guestMode&&!adminEntry)||(signed&&!user.isAnonymous);login.textContent=guestMode&&adminEntry?"Accesso amministratore":"Accedi con Google";login.disabled=false;rulesNotice.hidden=false;logout.hidden=!signed||!!user.isAnonymous;form.hidden=true;mod.hidden=true;browserHint.hidden=login.hidden||signed;
-    info.textContent=guestMode?"Chat moderata. Gli abusi possono comportare la sospensione dell’accesso.":"Il tuo indirizzo Google completo sarà visibile agli iscritti quando pubblichi un messaggio. Non condividere altri dati personali.";
+    info.textContent="Chat moderata. Nella conversazione compare un nome di fantasia.";
     if(!signed){status.textContent=guestMode?(adminEntry?"Accedi con il tuo account Google autorizzato.":"Accesso ospite non disponibile. Riapri la Community per riprovare."):"Accedi con Google per leggere e partecipare.";return;}
     db.goOnline();status.textContent="Connessione…";
     try{
@@ -116,19 +110,17 @@
       if(guestActive&&adminEntry)login.textContent="Accesso amministratore";
       if(c.val()!==true){status.textContent="Community non ancora aperta.";return;}
       if(blocked){status.textContent="Account sospeso dalla community.";return;}
-      const verified=identityFromEmail(user);
-      if(!guestActive&&!verified){status.textContent="Accesso ospite non ancora aperto.";return;}
+      if(!guestActive){status.textContent="La chat non è disponibile al momento.";return;}
+      try{const hash=await window.crypto.subtle.digest("SHA-256",new TextEncoder().encode("csfc-guest:"+user.uid));legacyAlias=Array.from(new Uint8Array(hash).slice(0,6),n=>n.toString(16).padStart(2,"0")).join("");}catch{}
+      if(g!==generation||panel.hidden)return;
       if(liveActive){
         const [alias,rate]=await Promise.all([db.ref("liveAliases/"+user.uid).once("value"),db.ref("liveRate/"+user.uid).once("value")]);
         if(g!==generation||panel.hidden)return;
         liveAlias=/^[0-9a-f]{16}$/.test(alias.val()||"")?alias.val():null;lastSend=Number(rate.val()?.createdAt)||0;
-        try{const hash=await window.crypto.subtle.digest("SHA-256",new TextEncoder().encode("csfc-guest:"+user.uid));legacyAlias=Array.from(new Uint8Array(hash).slice(0,6),n=>n.toString(16).padStart(2,"0")).join("");}catch{}
-        if(g!==generation||panel.hidden)return;
       }
-      identity.textContent=guestActive?(moderator?"Modalità amministratore":liveAlias?"Tu: "+friendlyName("Ospite "+liveAlias):"Il tuo nome sarà assegnato automaticamente."):("Scrivi come "+verified.email+" (visibile agli iscritti).");
-      if(!guestActive)info.textContent="Il tuo indirizzo Google completo sarà visibile agli iscritti quando pubblichi un messaggio. Non condividere altri dati personali.";
+      identity.textContent=moderator?"Modalità amministratore":liveAlias?"Tu: "+friendlyName("Ospite "+liveAlias):"Il tuo nome sarà assegnato automaticamente.";
       status.textContent=liveActive?"":persistenceLimited?"Accesso riuscito. Il browser potrebbe non conservare la sessione.":"Controllo automatico prima della pubblicazione.";form.hidden=false;send.disabled=false;
-      const feedPath=guestActive?"guestPublished":"published";
+      const feedPath="guestPublished";
       listen(db.ref(".info/connected"),s=>{if(g!==generation||panel.hidden)return;const connected=s.val()===true;connection.textContent=connected?(liveActive?"● In diretta":"● Connessa"):"Riconnessione…";connection.setAttribute("data-connected",String(connected));});
       // Pagine limitate e ascoltate in tempo reale: nessun azzeramento alla chiusura dell'app.
       const pages=new Map(),bounds=new Map(),pageSizes=new Map(),pageSubs=new Map();let desiredPages=1;
@@ -145,10 +137,9 @@
           const a=$("article"),h=$("div",null,{class:"csfc-row"});
           h.append($("strong",friendlyName(v.nick)));
           a.classList.add("csfc-bubble");
-          if(!guestActive&&v.nick===verified?.email)a.classList.add("csfc-bubble-own");
           const own=guestActive&&((liveAlias&&v.nick==="Ospite "+liveAlias)||(legacyAlias&&v.nick==="Ospite "+legacyAlias));
           if(own)a.classList.add("csfc-bubble-own");
-          if(guestActive&&moderator){
+          if(own||moderator){
             h.append(button("Elimina",async()=>{if(!confirm("Rimuovere il messaggio?"))return;await db.ref().update({["guestPublished/"+key]:null,["authors/"+key]:null});}));
           }
           if(moderator&&guestActive)h.append(button("Blocca utente",async()=>{if(!confirm("Bloccare l’autore e rimuovere il messaggio?"))return;const author=(await db.ref("authors/"+key).once("value")).val();if(typeof author!=="string"||!author)throw Error("missing author");await db.ref().update({["bans/"+author]:true,["guestPublished/"+key]:null,["authors/"+key]:null});}));
@@ -214,8 +205,8 @@
   login.onclick=beginGoogle;
   logout.onclick=async()=>{try{await auth.signOut();if(guestMode){const result=await auth.signInAnonymously();user=result.user;await refresh();}}catch{error();}};
   form.onsubmit=async e=>{
-    e.preventDefault();if(!user||blocked)return;
-    const verified=identityFromEmail(user),t=msg.value.trim().replace(/\s+/g," ");if((!guestActive&&!verified)||!checkText(t)){status.textContent="Usa 1–300 caratteri per il messaggio, senza link o recapiti.";return;}
+    e.preventDefault();if(!user||!guestActive||blocked)return;
+    const t=msg.value.trim().replace(/\s+/g," ");if(!checkText(t)){status.textContent="Usa 1–300 caratteri per il messaggio, senza link o recapiti.";return;}
     if(liveActive){
       if(send.disabled)return;
       const folded=t.normalize("NFKD").toLowerCase().replace(/\p{M}/gu,"").replace(/[013457@$]/g,x=>({"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","@":"a","$":"s"})[x]).replace(/[^a-z]/g,"");
@@ -232,7 +223,7 @@
       finally{send.disabled=false;}return;
     }
     send.disabled=true;
-    const submission=guestActive?{guest:true,text:t,createdAt:firebase.database.ServerValue.TIMESTAMP,state:"pending"}:{nick:verified.nick,domain:verified.domain,email:verified.email,shareEmail:true,text:t,createdAt:firebase.database.ServerValue.TIMESTAMP,state:"pending"};
+    const submission={guest:true,text:t,createdAt:firebase.database.ServerValue.TIMESTAMP,state:"pending"};
     try{await db.ref("submissions/"+user.uid).set(submission);msg.value="";status.textContent="Messaggio ricevuto. In attesa del controllo.";}catch{send.disabled=false;status.textContent="Invio non riuscito. Riprova tra poco; il controllo potrebbe essere temporaneamente non disponibile.";}
   };
   // Il callback torna qui e riapre automaticamente il pannello.

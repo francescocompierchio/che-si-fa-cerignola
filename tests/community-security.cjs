@@ -32,8 +32,8 @@ test("config Community separata e disattivazione sicura: nessun accesso DOM o Fi
 test("modulo collegato senza modificare la logica eventi",()=>{
   const h=read("index.html");
   assert.ok(h.includes('src="community-config.js?v=4"'));
-  assert.ok(h.includes('src="community.js?v=15"'));
-  assert.ok(h.indexOf('src="community-config.js?v=4"')<h.indexOf('src="community.js?v=15"'));
+  assert.ok(h.includes('src="community.js?v=16"'));
+  assert.ok(h.indexOf('src="community-config.js?v=4"')<h.indexOf('src="community.js?v=16"'));
 });
 test("regole effettive su emulatore: autorizzazioni, coda e segnalazioni",{skip:process.env.CSFC_EMULATOR!=="1"},async()=>{
   assert.match(process.env.FIREBASE_DATABASE_EMULATOR_HOST||"",/^127\.0\.0\.1:\d+$/);
@@ -71,7 +71,8 @@ test("regole effettive su emulatore: autorizzazioni, coda e segnalazioni",{skip:
     const approved={["published/"+id]:{nick:"mario@example.com",text:msg.text,createdAt:serverTimestamp()},["authors/"+id]:"reader","submissions/reader/state":"approved"};
     await assertFails(update(ref(mod),approved));
     await env.withSecurityRulesDisabled(async ctx=>{await update(ref(ctx.database()),approved);});
-    await assertSucceeds(get(query(ref(user,"published"),orderByKey(),limitToLast(40))));
+    await assertFails(get(query(ref(user,"published"),orderByKey(),limitToLast(40))));
+    await assertSucceeds(get(query(ref(mod,"published"),orderByKey(),limitToLast(40))));
     await assertFails(get(query(ref(guest,"published"),orderByKey(),limitToLast(40))));
     await assertFails(get(ref(user,"authors/"+id)));
     await assertFails(set(ref(user,"submissions/reader"),msg));
@@ -129,7 +130,7 @@ test("sessione Community LOCAL: riapertura senza nuovo login",async()=>{
   assert.equal(login.hidden,true);
   assert.equal(el("csfc-consent"),undefined);
   assert.equal(el("csfc-share-email"),undefined);
-  assert.match(el("csfc-email-notice").textContent,/indirizzo Google completo/);
+  assert.match(el("csfc-email-notice").textContent,/nome di fantasia/);
   await el("csfc-toggle").onclick();await el("csfc-toggle").onclick();
   assert.equal(login.hidden,true);assert.equal(navigations,0);
 });
@@ -168,9 +169,9 @@ test("ospiti: coda con UID, feed isolato, nessuna email, ban e ruoli",{skip:proc
 });
 
 for(const [adminEntry,liveMode] of [[false,false],[true,false],[false,true]])test(liveMode?"UI chat live: pubblicazione diretta atomica senza attesa":adminEntry?"UI admin: collegamento diretto, Google visibile e nessuna elevazione di ruolo":"UI ospite: accesso automatico senza Google, invio minimo e sessione conservata",async()=>{
-  const nodes=[],writes=[];
+  const nodes=[],writes=[],listeners=new Map();
   class El{
-    constructor(tag){this.tag=tag;this.hidden=false;this.children=[];nodes.push(this);}
+    constructor(tag){this.tag=tag;this.hidden=false;this.children=[];this.classList={add(){}};nodes.push(this);}
     setAttribute(k,v){this[k]=v;if(k==="hidden")this.hidden=true;}
     append(...x){this.children.push(...x);}
     replaceChildren(...x){this.children=x;}
@@ -178,7 +179,7 @@ for(const [adminEntry,liveMode] of [[false,false],[true,false],[false,true]])tes
   }
   let callback,signins=0,navigations=0;
   const auth={currentUser:adminEntry?{uid:"guest1",isAnonymous:true}:null,setPersistence:async()=>{},onAuthStateChanged:f=>{callback=f;f(auth.currentUser);return()=>{}},signInAnonymously:async()=>{signins++;auth.currentUser={uid:"guest1",isAnonymous:true};callback(auth.currentUser);return {user:auth.currentUser}}};
-  const db={goOffline(){},goOnline(){},ref:path=>({once:async()=>({val:()=>["settings/open","settings/guestOpen"].includes(path)||(liveMode&&path==="settings/liveOpen")?true:null}),push:()=>({key:"x".repeat(20)}),update:async value=>writes.push({path,value}),orderByKey(){return this},limitToLast(){return this},on(_type,fn){fn({exists:()=>false,val:()=>null})},off(){},set:async value=>writes.push({path,value})})};
+  const db={goOffline(){},goOnline(){},ref:path=>({once:async()=>({val:()=>["settings/open","settings/guestOpen"].includes(path)||(liveMode&&path==="settings/liveOpen")?true:null}),push:()=>({key:"x".repeat(20)}),update:async value=>writes.push({path,value}),orderByKey(){return this},limitToLast(){return this},on(_type,fn){listeners.set(path,fn);fn({exists:()=>false,val:()=>null})},off(){},set:async value=>writes.push({path,value})})};
   const firebase={initializeApp:()=>({auth:()=>auth,database:()=>db}),auth:{Auth:{Persistence:{LOCAL:"local"}}},database:{ServerValue:{TIMESTAMP:123}}};
   const window={firebase,crypto:{getRandomValues:a=>a.fill(1)},CsfCommunityOIDC:{start:()=>{if(!adminEntry)throw Error("accesso Google non richiesto");return "https://accounts.google.com/test";}}},document={createElement:t=>new El(t),body:new El("body"),head:new El("head"),addEventListener(){}};
   const location={search:adminEntry?"?community=admin":"",href:"https://chesifacerignola.it/?community=admin",assign:()=>navigations++};
@@ -198,6 +199,16 @@ for(const [adminEntry,liveMode] of [[false,false],[true,false],[false,true]])tes
   assert.equal(writes.length,1);
   if(liveMode){const id="x".repeat(20),alias="01".repeat(8),v=JSON.parse(JSON.stringify(writes[0].value));assert.equal(writes[0].path,undefined);assert.deepEqual(v["guestPublished/"+id],{nick:"Ospite "+alias,text:"Ci vediamo stasera?",createdAt:123});assert.equal(v["authors/"+id],"guest1");assert.equal(v["liveReview/"+id],true);assert.equal(v["liveAliasOwners/"+alias],"guest1");assert.deepEqual(v["liveRate/guest1"],{messageId:id,createdAt:123});assert.ok(!Object.keys(v).some(k=>k.startsWith("submissions/")));}
   else{assert.equal(writes[0].path,"submissions/guest1");assert.deepEqual(JSON.parse(JSON.stringify(writes[0].value)),{guest:true,text:"Ci vediamo stasera?",createdAt:123,state:"pending"});}
+  if(liveMode){
+    const render= listeners.get("guestPublished");
+    render({exists:()=>true,forEach(fn){
+      fn({key:"a".repeat(20),val:()=>({nick:"Ospite "+"01".repeat(8),text:"Mio messaggio"})});
+      fn({key:"b".repeat(20),val:()=>({nick:"Ospite "+"02".repeat(8),text:"Altro messaggio"})});
+      fn({key:"c".repeat(20),val:()=>({nick:"storico@example.com",text:"Messaggio archiviato"})});
+    }});
+    assert.equal(nodes.filter(n=>n.tag==="button"&&n.textContent==="Elimina").length,1);
+    assert.ok(!nodes.some(n=>n.tag==="strong"&&n.textContent.includes("@")));
+  }
   await toggle.onclick();await toggle.onclick();assert.equal(signins,1);assert.equal(navigations,0);assert.equal(login.hidden,true);
 });
 

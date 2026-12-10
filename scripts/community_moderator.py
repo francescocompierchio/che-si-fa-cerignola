@@ -155,17 +155,7 @@ def public_alias(record,uid=None):
     if record.get("guest") is True:
         if set(record)!={"guest","text","createdAt","state"} or not isinstance(uid,str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}",uid):return None
         return "Ospite "+hashlib.sha256(("csfc-guest:"+uid).encode()).hexdigest()[:12]
-    prefix=record.get("nick")
-    domain=record.get("domain")
-    if not isinstance(prefix,str) or not isinstance(domain,str):return None
-    if not re.fullmatch(r"[A-Za-z0-9._+%-]{1,3}",prefix) or not re.fullmatch(r"[A-Za-z0-9.-]{1,100}",domain):return None
-    if "email" in record or "shareEmail" in record:
-        email=record.get("email")
-        if record.get("shareEmail") is not True or not isinstance(email,str) or len(email)>254:return None
-        if not re.fullmatch(r"[A-Za-z0-9._+%-]+@[A-Za-z0-9.-]+",email):return None
-        local,actual_domain=email.rsplit("@",1)
-        if local[:3]!=prefix or actual_domain!=domain:return None
-        return email
+    # Le vecchie richieste Google rimangono riservate, anche se in coda.
     return None
 
 def message_id(uid,submission):
@@ -294,13 +284,14 @@ def identity_rules(session,install=False):
     # Rifiuta ogni configurazione sconosciuta. Mai sovrascrivere regole modificate altrove.
     folder=Path(__file__).resolve().parent.parent
     candidate=json.loads((folder/"community-database.rules.json").read_text())
-    previous=json.loads((folder/"docs/community-database.rules.previous.json").read_text())
+    versions=("community-database.rules.previous.json","community-database.rules.before-private-chat.json")
+    previous=[json.loads((folder/"docs"/name).read_text()) for name in versions]
     endpoint=URL+"/.settings/rules.json"
     response=session.get(endpoint,timeout=30)
     if response.status_code!=200:raise RuntimeError("rules_read")
     current=response.json()
     if current==candidate:return
-    if not install or current!=previous:raise RuntimeError("rules_mismatch")
+    if not install or current not in previous:raise RuntimeError("rules_mismatch")
     response=session.put(endpoint,json=candidate,timeout=30)
     if response.status_code!=200:raise RuntimeError("rules_write")
     response=session.get(endpoint,timeout=30)
@@ -377,7 +368,7 @@ def self_test():
     assert classify("Mario","Ci vediamo stasera?",lambda *_:True,lambda _:True)=="approved"
     assert classify("Mario","Ci vediamo stasera?",lambda *_:False,lambda _:True)=="rejected"
     base={"nick":"Mar","domain":"gmail.com","email":"Mario@gmail.com","shareEmail":True,"text":"Buonasera","createdAt":1700000000000,"state":"pending"}
-    assert public_alias(base)=="Mario@gmail.com"
+    assert public_alias(base,"a") is None
     guest={"guest":True,"text":"Buonasera","createdAt":1700000000000,"state":"pending"}
     assert re.fullmatch(r"Ospite [0-9a-f]{12}",public_alias(guest,"guest1"))
     assert public_alias(guest,"guest1")!=public_alias(guest,"guest2")
@@ -390,15 +381,15 @@ def self_test():
     assert apply_decisions(closed,[("guest1",guest,"approved")],1700000001000)==1 and not closed.get("guestPublished")
     assert public_alias({k:v for k,v in base.items() if k not in ("email","shareEmail")}) is None
     assert public_alias({"nick":"Mario"}) is None
-    assert public_alias(dict(base,email="Mario@gmail.com",shareEmail=True))=="Mario@gmail.com"
+    assert public_alias(dict(base,email="Mario@gmail.com",shareEmail=True)) is None
     assert public_alias(dict(base,shareEmail=False)) is None
     assert public_alias({k:v for k,v in base.items() if k!="shareEmail"}) is None
     assert public_alias(dict(base,email="Other@gmail.com",shareEmail=True)) is None
     root={"settings":{"open":True},"submissions":{"a":base.copy()},"moderators":{"owner":True}}
     assert len(message_id("a",base))==20
     assert apply_decisions(root,[("a",base,"approved")],1700000001000)==1
-    assert root["moderators"]=={"owner":True} and len(root["published"])==1
-    assert next(iter(root["published"].values()))["nick"]=="Mario@gmail.com"
+    assert root["moderators"]=={"owner":True} and not root.get("published")
+    assert root["submissions"]["a"]["state"]=="rejected"
     assert apply_decisions(root,[("a",base,"approved")],1700000001000)==0
     root={"settings":{"open":False},"submissions":{"a":base.copy()}}
     assert apply_decisions(root,[("a",base,"approved")],1700000001000)==0
