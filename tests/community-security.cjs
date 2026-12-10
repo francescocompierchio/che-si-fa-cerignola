@@ -121,6 +121,7 @@ test("sessione Community LOCAL: riapertura senza nuovo login",async()=>{
   const window={firebase,CsfCommunityOIDC:{start:()=>"https://accounts.google.com/test"}},document={createElement:t=>new El(t),body:new El("body"),head:new El("head"),addEventListener(){}};
   const location={search:"",assign:()=>navigations++};
   vm.runInNewContext(read("community-config.js"),{window});
+  window.CSF_COMMUNITY_CONFIG.guestMode=false;
   vm.runInNewContext(read("community.js"),{window,document,firebase,location,URLSearchParams});
   const el=id=>nodes.find(n=>n.id===id),login=nodes.find(n=>n.textContent==="Accedi con Google");
   await el("csfc-toggle").onclick();
@@ -131,4 +132,62 @@ test("sessione Community LOCAL: riapertura senza nuovo login",async()=>{
   assert.match(el("csfc-email-notice").textContent,/indirizzo Google completo/);
   await el("csfc-toggle").onclick();await el("csfc-toggle").onclick();
   assert.equal(login.hidden,true);assert.equal(navigations,0);
+});
+
+test("ospiti: coda con UID, feed isolato, nessuna email, ban e ruoli",{skip:process.env.CSFC_EMULATOR!=="1"},async()=>{
+  assert.match(process.env.FIREBASE_DATABASE_EMULATOR_HOST||"",/^127\.0\.0\.1:\d+$/);
+  const {initializeTestEnvironment,assertSucceeds,assertFails}=require("@firebase/rules-unit-testing");
+  const {ref,set,get,query,orderByKey,limitToLast,serverTimestamp}=require("firebase/database");
+  const [host,port]=process.env.FIREBASE_DATABASE_EMULATOR_HOST.split(":");
+  const env=await initializeTestEnvironment({projectId:"demo-csf-community",database:{host,port:Number(port),rules}});
+  try{
+    const anon=env.authenticatedContext("guest1",{firebase:{sign_in_provider:"anonymous"}}).database();
+    const mod=env.authenticatedContext("moderator",{email:"mod@example.com",email_verified:true,firebase:{sign_in_provider:"google.com"}}).database();
+    const guest=env.unauthenticatedContext().database(),id="-1234567890123456789";
+    const msg={guest:true,text:"Ci vediamo stasera?",createdAt:serverTimestamp(),state:"pending"};
+    await env.withSecurityRulesDisabled(async ctx=>{await set(ref(ctx.database()),{settings:{open:true,guestOpen:false},moderators:{moderator:true},published:{[id]:{nick:"legacy@example.com",text:"Storico",createdAt:1}}});});
+    await assertFails(set(ref(anon,"submissions/guest1"),msg));
+    await env.withSecurityRulesDisabled(async ctx=>{await set(ref(ctx.database(),"settings/guestOpen"),true);});
+    await assertFails(set(ref(guest,"submissions/guest1"),msg));
+    await assertFails(set(ref(anon,"submissions/other"),msg));
+    await assertFails(set(ref(anon,"submissions/guest1"),{...msg,email:"fake@example.com"}));
+    await assertFails(set(ref(anon,"moderators/guest1"),true));
+    await assertFails(set(ref(anon,"guestPublished/"+id),{nick:"Ospite 0123456789ab",text:"spam",createdAt:1}));
+    await assertFails(get(query(ref(anon,"published"),orderByKey(),limitToLast(40))));
+    await assertSucceeds(set(ref(anon,"submissions/guest1"),msg));
+    await assertFails(set(ref(anon,"submissions/guest1"),msg));
+    await env.withSecurityRulesDisabled(async ctx=>{await set(ref(ctx.database(),"guestPublished/"+id),{nick:"Ospite 0123456789ab",text:"Ciao",createdAt:1});});
+    await assertSucceeds(get(query(ref(anon,"guestPublished"),orderByKey(),limitToLast(40))));
+    await assertFails(get(ref(anon,"guestPublished")));
+    await assertSucceeds(set(ref(anon,"reports/guest1"),{messageId:id,createdAt:serverTimestamp(),state:"pending"}));
+    await assertSucceeds(set(ref(mod,"bans/guest1"),true));
+    await assertFails(get(query(ref(anon,"guestPublished"),orderByKey(),limitToLast(40))));
+    await assertFails(set(ref(anon,"submissions/guest1"),msg));
+    await assertSucceeds(set(ref(mod,"guestPublished/"+id),null));
+  }finally{await env.cleanup();}
+});
+
+test("UI ospite: accesso automatico senza Google, invio minimo e sessione conservata",async()=>{
+  const nodes=[],writes=[];
+  class El{
+    constructor(tag){this.tag=tag;this.hidden=false;this.children=[];nodes.push(this);}
+    setAttribute(k,v){this[k]=v;if(k==="hidden")this.hidden=true;}
+    append(...x){this.children.push(...x);}
+    replaceChildren(...x){this.children=x;}
+    addEventListener(){}focus(){}
+  }
+  let callback,signins=0,navigations=0;
+  const auth={currentUser:null,setPersistence:async()=>{},onAuthStateChanged:f=>{callback=f;f(auth.currentUser);return()=>{}},signInAnonymously:async()=>{signins++;auth.currentUser={uid:"guest1",isAnonymous:true};callback(auth.currentUser);return {user:auth.currentUser}}};
+  const db={goOffline(){},goOnline(){},ref:path=>({once:async()=>({val:()=>["settings/open","settings/guestOpen"].includes(path)}),orderByKey(){return this},limitToLast(){return this},on(_type,fn){fn({exists:()=>false,val:()=>null})},off(){},set:async value=>writes.push({path,value})})};
+  const firebase={initializeApp:()=>({auth:()=>auth,database:()=>db}),auth:{Auth:{Persistence:{LOCAL:"local"}}},database:{ServerValue:{TIMESTAMP:123}}};
+  const window={firebase,CsfCommunityOIDC:{start:()=>{throw Error("accesso Google non richiesto")}}},document={createElement:t=>new El(t),body:new El("body"),head:new El("head"),addEventListener(){}};
+  const location={search:"",assign:()=>navigations++};
+  vm.runInNewContext(read("community-config.js"),{window});
+  vm.runInNewContext(read("community.js"),{window,document,firebase,location,URLSearchParams});
+  const toggle=nodes.find(n=>n.id==="csfc-toggle"),form=nodes.find(n=>n.tag==="form"),input=nodes.find(n=>n.tag==="textarea");
+  await toggle.onclick();assert.equal(signins,1);assert.equal(form.hidden,false);
+  input.value="Ci vediamo stasera?";await form.onsubmit({preventDefault(){}});
+  assert.equal(writes.length,1);assert.equal(writes[0].path,"submissions/guest1");
+  assert.deepEqual(JSON.parse(JSON.stringify(writes[0].value)),{guest:true,text:"Ci vediamo stasera?",createdAt:123,state:"pending"});
+  await toggle.onclick();await toggle.onclick();assert.equal(signins,1);assert.equal(navigations,0);
 });
