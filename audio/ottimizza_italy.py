@@ -18,11 +18,11 @@ def digest(path):
 def probe(path):
     raw = subprocess.check_output([
         "ffprobe", "-v", "error", "-select_streams", "a:0",
-        "-show_entries", "stream=codec_name,channels:format=duration",
+        "-show_entries", "stream=codec_name,channels,bit_rate:format=duration",
         "-of", "json", str(path)], timeout=30)
     info = json.loads(raw)
     stream = info["streams"][0]
-    return stream["codec_name"], stream["channels"], float(info["format"]["duration"])
+    return stream["codec_name"], stream["channels"], float(info["format"]["duration"]), int(stream.get("bit_rate") or 0)
 
 def main():
     data = json.loads(MANIFEST.read_text(encoding="utf-8"))
@@ -49,6 +49,8 @@ def main():
                 raise ValueError("Formato o durata inattesi: " + ident)
             before += source.stat().st_size
             if track.get("encoding") == ENCODING:
+                if original[3] != 128000:
+                    raise ValueError("Bitrate non coerente con il manifest: " + ident)
                 after += source.stat().st_size
                 continue
             if track.get("encoding"):
@@ -62,6 +64,8 @@ def main():
             encoded = probe(dest)
             if encoded[:2] != original[:2] or abs(encoded[2] - original[2]) > 0.15:
                 raise ValueError("Durata o canali modificati: " + ident)
+            if encoded[3] != 128000:
+                raise ValueError("Bitrate di uscita inatteso: " + ident)
             if dest.stat().st_size >= source.stat().st_size * 0.75:
                 raise ValueError("Riduzione insufficiente: " + ident)
             # Decodifica completa per escludere file corrotti o troncati.
