@@ -112,6 +112,53 @@ async function verificaAnteprimeLocandine(browser) {
   } finally { await page.close(); }
 }
 
+async function verificaPianoESeguiti(browser, errors) {
+  const origine="http://127.0.0.1:8765/";
+  const oggi="2032-01-02", sabato="2032-01-03";
+  const evento=(titolo,luogo,dataTesto)=>({
+    titolo,luogo,dataTesto,citta:"Cerignola",categoria:"Locali & Serate",dataInizio:sabato,dataFine:sabato
+  });
+  const programma=[
+    evento("Apericena test","Locale Alfa","Ore 18:30–20:00"),
+    evento("Cena spettacolo test","Locale Beta","Ore 21:00–22:00"),
+    evento("DJ set test","Locale Beta","Ore 23:00–23:59"),
+    {...evento("Karaoke test","Locale Gamma","Ore 22:00"),dataInizio:"2032-01-06",dataFine:"2032-01-06"}
+  ];
+  const page=await browser.newPage({viewport:{width:393,height:852},serviceWorkers:"block"});
+  try {
+    page.on("pageerror", e=>errors.push(e.message));
+    await page.route("**/*",route=>route.request().url().startsWith(origine)?route.continue():route.abort());
+    await page.route(origine+"eventi.json",route=>route.fulfill({json:programma}));
+    await page.clock.setFixedTime(new Date(oggi+"T18:00:00+01:00"));
+    await page.goto(origine);
+    const consigli=page.locator("#csf-consigli-personali");
+    assert.ok(await consigli.isHidden());
+    await page.locator("#dock-weekend").click();
+    const piano=page.locator("#csf-weekend-plan");
+    await piano.waitFor();
+    assert.deepEqual(await piano.locator("li strong").allTextContents(),
+      ["Aperitivo · Apericena test","Cena · Cena spettacolo test","DJ set · DJ set test"]);
+    await piano.getByRole("button",{name:"Salva le tappe"}).click();
+    assert.ok(await piano.getByRole("button",{name:"Tappe già nei Salvati"}).isDisabled());
+    await page.locator("#dock-saved").click();
+    await page.locator("#csf-attiva-consigli").check();
+    const scheda=page.locator("#events-container details",{hasText:"Cena spettacolo test"});
+    await scheda.locator("summary").click();
+    await scheda.getByRole("button",{name:"Segui Locale Beta",exact:true}).click();
+    assert.ok(await page.getByRole("button",{name:"Smetti di seguire Locale Beta",exact:true}).isVisible());
+    await page.reload();
+    await consigli.waitFor();
+    assert.match(await consigli.innerText(),/Karaoke test/);
+    await page.locator("#dock-saved").click();
+    await page.locator("#csf-attiva-consigli").uncheck();
+    await page.getByRole("button",{name:"Smetti di seguire Locale Beta",exact:true}).click();
+    assert.equal(await page.locator("#csf-seguiti li").count(),0);
+    await page.locator("#dock-home").click();
+    assert.ok(await consigli.isHidden());
+    console.log("OK programma Weekend e preferenze: tappe compatibili, salvataggi, seguiti e consenso persistenti.");
+  } finally { await page.close(); }
+}
+
 async function verificaStaseraCerignola(browser, errors) {
   const base = "http://127.0.0.1:8765/";
   const giorno = "2032-01-02";
@@ -979,6 +1026,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await social.locator("#csf-consent-no").click();
     await social.waitForFunction(()=>localStorage.getItem("csf_statistiche_consent_v1")==="no" && !window.CsfMetrics?.allowed());
     await social.close();
+    await verificaPianoESeguiti(browser, errors);
     await verificaStaseraCerignola(browser, errors);
     await verificaAnalytics(browser);
     await verificaModerazionePagina(browser);

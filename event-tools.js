@@ -93,6 +93,54 @@ function strumenti(){
    const lines=chosen.map(ev=>"• "+String(ev.titolo).replace(/\s+/g," ").slice(0,95)+" — "+fmt(ev.dataInizio)+ (ev.dataFine&&ev.dataFine!==ev.dataInizio?"–"+fmt(ev.dataFine):"")+" · "+ev.citta+" · "+String(ev.luogo).replace(/\s+/g," ").slice(0,70));
    return "CHE SI FA CERIGNOLA | Weekend "+fmt(start)+" – "+fmt(end)+"\n\n"+lines.join("\n")+(rows.length>chosen.length?"\n… e altri "+(rows.length-chosen.length)+" appuntamenti":"")+"\n\nConsulta il programma aggiornato, orari e fonti. Aggiungi l’app gratis al telefono.";
  }
+ // Per comporre un percorso servono orari documentati. Una durata
+ // assente è accettabile soltanto per l'ultima tappa.
+ function tappeWeekend(eventi, oggi, minutiAttuali=-1){
+   if(!validDate(oggi))return [];
+   const [start,end]=weekend(oggi), from=oggi>start?oggi:start;
+   const fasi=["Aperitivo","Cena","Dopocena","DJ set"];
+   const candidati=dedup(eventi.filter(ev=>overlaps(ev,from,end))).flatMap(ev=>{
+     if(!ev.luogo||!ev.citta||ev.dataInizio<from||ev.dataInizio>end)return [];
+     const orario=String(ev.dataTesto||"");
+     if(/\b(?:da (?:confermare|definire)|ogni giorno|ogni sera)\b/i.test(orario))return [];
+     const fascia=orario.match(/\b(?:ore\s+|dalle\s+|inizio\s+)?([01]?\d|2[0-3])[:.]([0-5]\d)(?:\s*(?:[–—-]|\balle\b)\s*(?:ore\s+)?([01]?\d|2[0-3])[:.]([0-5]\d))?\b/i);
+     if(!fascia)return [];
+     const inizio=+fascia[1]*60 + +fascia[2];
+     const fine=fascia[3]===undefined?null:+fascia[3]*60 + +fascia[4];
+     const finisceGiornoDopo=fine!==null&&fine<inizio&&inizio>=18*60&&fine<=6*60;
+     if(fine!==null&&fine<=inizio&&!finisceGiornoDopo)return [];
+     if(ev.dataFine!==ev.dataInizio&&!(finisceGiornoDopo&&Date.parse(ev.dataFine)-Date.parse(ev.dataInizio)===86400000))return [];
+     if(ev.dataInizio===oggi&&inizio<minutiAttuali)return [];
+     const tema=norm(ev.titolo);
+     let fase;
+     if(/\b(?:aperitiv[oi]|apericen[ae])\b/.test(tema))fase=0;
+     else if(/\b(?:cen[ae]|cenon[ei]|dinner)\b/.test(tema))fase=1;
+     else if(/\b(?:dj(?: set)?|disco|dancefloor|clubbing)\b/.test(tema)||discoteca(ev))fase=3;
+     else if(vitaNotturna(ev)||/\b(?:concert[oi]|live|karaoke|cover band|jam session)\b/.test(tema))fase=2;
+     else return [];
+     if(inizio<16*60&&!(fase>=2&&inizio<=4*60))return [];
+     return [{ev,fase,label:fasi[fase],inizio,fine:fine===null?null:fine+(finisceGiornoDopo?1440:0)}];
+   }).sort((a,b)=>a.ev.dataInizio.localeCompare(b.ev.dataInizio)||a.inizio-b.inizio);
+   const piani=[];
+   const punteggio=plan=>100*plan.length+plan.reduce((sum,t)=>sum+quality(t.ev),0);
+   for(const [i,tappa] of candidati.entries()){
+     let scelta=[tappa];
+     for(let j=0;j<i;j++){
+       const prima=candidati[j];
+       if(prima.fine===null||prima.fase>=tappa.fase||prima.ev.dataInizio!==tappa.ev.dataInizio||
+           norm(prima.ev.citta)!==norm(tappa.ev.citta))continue;
+       const stessaSede=norm(prima.ev.luogo)===norm(tappa.ev.luogo);
+       const attesa=tappa.inizio-prima.fine;
+       if(attesa<(stessaSede?0:35)||attesa>150)continue;
+       const piano=[...piani[j],tappa];
+       if(punteggio(piano)>punteggio(scelta))scelta=piano;
+     }
+     piani.push(scelta);
+   }
+   return piani.filter(p=>p.length>1).sort((a,b)=>
+     Number(norm(b[0].ev.citta)==="cerignola")-Number(norm(a[0].ev.citta)==="cerignola") ||
+     punteggio(b)-punteggio(a) || a[0].ev.dataInizio.localeCompare(b[0].ev.dataInizio))[0]||[];
+ }
  function discoteca(ev){
    if(ev.tipoContenuto==="esperienza")return false;
    const t=norm([ev.titolo,ev.luogo,ev.descrizione].join(" "));
@@ -127,7 +175,7 @@ function strumenti(){
    if(fascia<=1)return 4;
    return 5;
  }
- return {norm,slug,key,id,publicAsset,overlaps,weekend,duplicate,dedup,quality,evening,tonight,shareUrl,weekendShareUrl,weekendDigest,discoteca,vitaNotturna,statoTemporale,prioritaScoperta};
+ return {norm,slug,key,id,publicAsset,overlaps,weekend,duplicate,dedup,quality,evening,tonight,shareUrl,weekendShareUrl,weekendDigest,tappeWeekend,discoteca,vitaNotturna,statoTemporale,prioritaScoperta};
 }
 const CsfEventTools = strumenti();
 if (typeof module !== "undefined" && module.exports) module.exports=CsfEventTools;
