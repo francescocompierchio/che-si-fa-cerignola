@@ -2,6 +2,39 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const { readFile } = require("node:fs/promises");
 
+async function verificaAnalytics(browser) {
+  const site="https://chesifacerignola.it/";
+  const html='<html><head><script src="/metrics.js"></script></head><body><a class="csf-hero-kicker">Agenda degli eventi</a><section id="csf-consent" hidden><p>Statistiche</p><button id="csf-consent-yes">Consenti</button><button id="csf-consent-no">Rifiuta</button></section><button id="csf-consent-settings">Preferenze</button></body></html>';
+  for(const [choice,excluded,expected] of [["",false,0],["yes",false,1],["no",false,0],["yes",true,0]]){
+    const page=await browser.newPage({serviceWorkers:"block"});
+    let requests=0;
+    try{
+      await page.addInitScript(({choice,excluded})=>{
+        if(choice)localStorage.setItem("csf_statistiche_consent_v1",choice);
+        if(excluded)localStorage.setItem("csf_escludi_visite","1");
+      },{choice,excluded});
+      await page.route("**/*",route=>route.abort());
+      await page.route(site,route=>route.fulfill({contentType:"text/html",body:html}));
+      await page.route(site+"metrics.js",route=>route.fulfill({path:"metrics.js"}));
+      await page.route("https://www.googletagmanager.com/gtag/js?*",route=>{requests++;return route.fulfill({contentType:"application/javascript",body:"/* tag simulato; nessun invio reale */"});});
+      await page.goto(site);
+      await page.waitForLoadState("load");
+      assert.equal(requests,expected,"GA4 solo dopo consenso sul dominio ufficiale");
+      assert.equal(await page.evaluate(()=>window["ga-disable-G-M2QBFBHQXQ"]),expected===0);
+      assert.ok(await page.locator("#csf-consent").isHidden());
+      if(!choice&&!excluded){
+        await page.locator("#csf-consent-shortcut").click();
+        assert.ok(await page.locator("#csf-consent").isVisible());
+      }else assert.equal(await page.locator("#csf-consent-shortcut").count(),0);
+      if(expected){
+        assert.equal(await page.evaluate(()=>window.dataLayer.filter(x=>x[0]==="config"&&x[1]==="G-M2QBFBHQXQ").length),1);
+        await page.evaluate(()=>window.dispatchEvent(new Event("online")));
+        assert.equal(requests,1);
+      }
+    }finally{await page.close();}
+  }
+}
+
 async function verificaModerazionePagina(browser) {
   const genera = require("../genera_pagine_eventi.js");
   const moderazione = require("../event-moderation.js");
@@ -924,6 +957,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await social.waitForFunction(()=>localStorage.getItem("csf_statistiche_consent_v1")==="no" && !window.CsfMetrics?.allowed());
     await social.close();
     await verificaStaseraCerignola(browser, errors);
+    await verificaAnalytics(browser);
     await verificaModerazionePagina(browser);
     await verificaAnteprimeLocandine(browser);
     assert.deepEqual(errors,[]);
