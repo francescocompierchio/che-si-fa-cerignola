@@ -5,12 +5,13 @@ const tools=require("./event-tools.js");
 const moderazioneEventi=require("./event-moderation.js");
 const MAX_CHUNK=250000;
 const digest=s=>crypto.createHash("sha256").update(s).digest("hex");
-function build(automatici, editoriali, esperienze, oggi, maxBytes=MAX_CHUNK, moderazione=[]){
- if(![automatici,editoriali,esperienze].every(Array.isArray))throw Error("Archivio non valido");
+function build(automatici, editoriali, esperienze, oggi, maxBytes=MAX_CHUNK, moderazione=[],manuali=[]){
+ if(![automatici,editoriali,esperienze,manuali].every(Array.isArray))throw Error("Archivio non valido");
  if(!Number.isInteger(maxBytes)||maxBytes<100||maxBytes>MAX_CHUNK)throw Error("Budget non valido");
  const groups=new Map(), files={}, omitted={senzaComune:0,nonAttivi:0};
- for(const ev of moderazioneEventi.applica([...editoriali,...automatici,...esperienze],moderazione)){
+ for(const ev of moderazioneEventi.applica([...manuali,...editoriali,...automatici,...esperienze],moderazione)){
    if(!ev||typeof ev!=="object"||!ev.titolo||typeof ev.citta!=="string"||!tools.slug(ev.citta)){omitted.senzaComune++;continue;}
+   if(String(ev.categoria||"").toLowerCase().includes("cultura")){omitted.nonAttivi++;continue;}
    if(ev.tipoContenuto!=="esperienza"&&!tools.overlaps(ev,oggi,"9999-12-31")){omitted.nonAttivi++;continue;}
    const name=tools.norm(ev.citta), id=tools.slug(ev.citta);
    const group=groups.get(name)||{id,comune:ev.citta,eventi:[],esperienze:[],keys:new Set()};
@@ -53,13 +54,7 @@ function build(automatici, editoriali, esperienze, oggi, maxBytes=MAX_CHUNK, mod
  return files;
 }
 module.exports={build,MAX_CHUNK};
-if(require.main===module)void moderazioneEventi.conRegistro(moderazione=>{
- const html=fs.readFileSync("index.html","utf8");
- const match=html.match(/const eventiEditoriali = (\[[\s\S]*?\]);/);
- if(!match)throw Error("Archivio editoriale assente");
- const read=n=>JSON.parse(fs.readFileSync(n,"utf8"));
- const oggi=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
- const files=build(read("eventi.json"),JSON.parse(match[1]),read("esperienze.json"),oggi,MAX_CHUNK,moderazione);
+module.exports.scrivi=function(files){
  const out="territori";
  if(fs.existsSync(out)&&fs.lstatSync(out).isSymbolicLink())throw Error("Directory non valida");
  fs.mkdirSync(out,{recursive:true});
@@ -73,4 +68,5 @@ if(require.main===module)void moderazioneEventi.conRegistro(moderazione=>{
    fs.writeFileSync(tmp,content,{flag:"wx"});fs.renameSync(tmp,target);
  }
  console.log("Feed territoriali verificati:",JSON.parse(files["manifest.json"]).comuni.length);
-});
+};
+if(require.main===module)require("./scripts/genera-archivio-pubblico.cjs").main().catch(()=>{console.error("Archivio pubblico non aggiornato: verifica fallita.");process.exitCode=1;});

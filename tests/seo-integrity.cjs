@@ -199,3 +199,37 @@ assert.ok(shareNoPoster.includes('property="og:image" content="'+shareBrand+'"')
 const sharePoster=genera([{...ev,locandinaUrl:base+poster}],[],"2026-11-24")["eventi/"+u.id(ev)+".html"];
 assert.ok(sharePoster.includes('property="og:image" content="'+base+poster+'"'));
 assert.ok(sharePoster.includes('name="twitter:image" content="'+base+poster+'"'));
+
+/* Un unico snapshot pubblico alimenta i derivati, senza identificativi o dati della coda. */
+const archivioPubblico=require("../scripts/genera-archivio-pubblico.cjs");
+const manuale={...ev,titolo:"Evento manuale di prova",fonteUrl:"",locandinaUrl:"data:image/jpeg;base64,PRIVATO",contatto:"privato@example.test",uid:"identificativo-test"};
+const snapshot=archivioPubblico.proietta({"chiave-privata":manuale},"2026-11-24");
+assert.equal(snapshot.eventi.length,1);
+assert.ok(!JSON.stringify(snapshot).includes("privato"));
+assert.ok(!JSON.stringify(snapshot).includes("PRIVATO"));
+assert.ok(!JSON.stringify(snapshot).includes("identificativo-test"));
+const risultatoArchivio=archivioPubblico.prepara([ev],[],[],"2026-11-24",[],[],snapshot.eventi);
+const manualPath="eventi/"+u.id(manuale)+".html";
+assert.ok(risultatoArchivio.pagine[manualPath]);
+assert.ok(risultatoArchivio.pagine["sitemap.xml"].includes(base+manualPath));
+assert.ok(risultatoArchivio.pagine["eventi/index.html"].includes(manuale.titolo));
+assert.ok(risultatoArchivio.pagine["eventi/calendario-eventi.ics"]?.includes(manuale.titolo)||Object.entries(risultatoArchivio.pagine).some(([k,v])=>k.endsWith(".ics")&&v.includes(manuale.titolo)));
+assert.ok(!risultatoArchivio.pagine[manualPath].includes('data-csf-action="csf_event_source"'));
+assert.ok(JSON.parse(risultatoArchivio.feed["cerignola-0000.json"]).some(x=>x.titolo===manuale.titolo));
+assert.throws(()=>archivioPubblico.proietta([],"2026-11-24"));
+(async()=>{
+  const mock=async()=>new Response(JSON.stringify({"key":manuale}));
+  assert.equal((await archivioPubblico.leggiManuali("2026-11-24",mock)).eventi.length,1);
+  await assert.rejects(archivioPubblico.leggiManuali("2026-11-24",async()=>new Response("unavailable",{status:503})));
+})().catch(e=>{console.error(e);process.exitCode=1;});
+
+const m2={...manuale,titolo:"Evento manuale da nascondere"};
+const m3=archivioPubblico.proietta({a:manuale,b:m2},"2026-11-24").eventi;
+const mod=require("../event-moderation.js");
+const hidden={key:mod.chiave(m2),...mod.record(m2,"nascosto")};
+const canonico=archivioPubblico.prepara([ev,{...ev,titolo:"Non indicizzabile senza fonte",fonteUrl:""}],[],[],"2026-11-24",[],[hidden],m3);
+assert.equal(canonico.numeroEventi,2);
+assert.equal(JSON.parse(canonico.feed["manifest.json"]).comuni.reduce((n,x)=>n+x.eventi,0),canonico.numeroEventi);
+assert.ok(canonico.pagine["eventi/index.html"].includes("2 appuntamenti pubblicati"));
+assert.ok(!canonico.pagine["sitemap.xml"].includes(u.id(m2)));
+assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));

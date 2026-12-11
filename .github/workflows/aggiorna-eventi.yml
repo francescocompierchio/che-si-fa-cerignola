@@ -15,6 +15,7 @@ on:
       - "esperienze.json"
       - "genera_pagine_eventi.js"
       - "genera_feed_territoriali.js"
+      - "scripts/genera-archivio-pubblico.cjs"
       - "tests/feed-territoriali.cjs"
       - "event-tools.js"
       - "index.html"
@@ -214,13 +215,10 @@ jobs:
       - name: Verifica integrità SEO e aggiornamento archivio
         run: node tests/seo-integrity.cjs
 
-      - name: Genera pagine HTML e sitemap SEO
-        run: node genera_pagine_eventi.js
-
-      - name: Verifica e genera feed geografici selettivi
+      - name: Genera pagine, sitemap, calendari e feed da una sola rilevazione pubblica
         run: |
           node tests/feed-territoriali.cjs
-          node genera_feed_territoriali.js
+          node scripts/genera-archivio-pubblico.cjs
 
       - name: Copia la selezione delle tendenze verificata
         env:
