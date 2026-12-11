@@ -3813,19 +3813,30 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       if (!home) return;
 
       const serateDiOggi = eventi.filter(ev => serataMovida(ev) && CsfEventTools.tonight(ev, oggi));
-      const serate = serateDiOggi.filter(ev => getFasciaCerchioCerignola(ev.citta) === 0);
+      // Priorità di presentazione, non prova che un evento sia ancora in corso.
+      // Solo un orario di inizio esplicito, non un orario dedotto dalla descrizione.
+      const prioritaDopocena = ev => {
+        const testo = String(ev.dataTesto || "");
+        if (/da (?:confermare|definire|verificare)|non (?:comunicato|indicato)/i.test(testo)) return 1;
+        const ora = testo.match(/(?:^|\b(?:ore|dalle|start|inizio)\s+|·\s*)([01]?\d|2[0-3])[:.]([0-5]\d)\b/i);
+        return ora && Number(ora[1]) >= 22 ? 0 : 1;
+      };
+      const serate = serateDiOggi.filter(ev => getFasciaCerchioCerignola(ev.citta) === 0)
+        .sort((a, b) => prioritaDopocena(a) - prioritaDopocena(b));
       if (!serate.length && !archivioAutomaticoCaricato) return;
-      const prossimeLocali = !serate.length ? eventi
-        .filter(ev => comuneAgenda(ev.citta) === "cerignola" && serataMovida(ev) &&
-          ev.dataInizio > oggi && ev.dataInizio <= spostaGiorniISO(oggi, 3) && isSafeHttpUrl(ev.fonteUrl))
-        .slice(0, 2) : [];
-      const vicina = serate.length || prossimeLocali.length ? null : serateDiOggi
+      // Una proposta verificata di oggi non deve sparire dietro una di domani.
+      const vicina = serate.length ? null : serateDiOggi
         .map(evento => ({evento, fascia: getFasciaCerchioCerignola(evento.citta)}))
         .filter(({evento, fascia}) => fascia > 0 && fascia <= 2 && isSafeHttpUrl(evento.fonteUrl))
         .sort((a, b) => interesseVetrina(a.evento) - interesseVetrina(b.evento) ||
           a.fascia - b.fascia ||
+          prioritaDopocena(a.evento) - prioritaDopocena(b.evento) ||
           distanzaAgenda(a.evento.citta) - distanzaAgenda(b.evento.citta) ||
           CsfEventTools.quality(b.evento) - CsfEventTools.quality(a.evento))[0]?.evento;
+      const prossimeLocali = !serate.length && !vicina ? eventi
+        .filter(ev => comuneAgenda(ev.citta) === "cerignola" && serataMovida(ev) &&
+          ev.dataInizio > oggi && ev.dataInizio <= spostaGiorniISO(oggi, 3) && isSafeHttpUrl(ev.fonteUrl))
+        .slice(0, 2) : [];
       const proposte = prossimeLocali.length ? prossimeLocali : vicina ? [vicina] : serate.slice(0, 2);
 
       listaSerate.replaceChildren();
