@@ -63,28 +63,22 @@
   const root=new URL("audio/",document.currentScript?.src||document.baseURI);
   const local=[
   {
-    "id": "italy-sunset-aperitivo-by-ende-dot-app",
-    "title": "Italy - Sunset Aperitivo",
+    "id": "da-da-da-da-da-de-de-de-de-by-ende-dot-app",
+    "title": "Da-da-da-da-da De-de-de-de",
     "artist": "Sascha Ende",
-    "source": "https://ende.app/en/song/13961-italy-sunset-aperitivo"
+    "source": "https://ende.app/en/song/13892-da-da-da-da-da-de-de-de-de"
   },
   {
-    "id": "italy-under-the-lemon-trees-by-ende-dot-app",
-    "title": "Italy - Under the Lemon Trees",
+    "id": "deep-house-underscore-006-by-ende-dot-app",
+    "title": "Deep House Underscore 006",
     "artist": "Sascha Ende",
-    "source": "https://ende.app/en/song/13959-italy-under-the-lemon-trees"
+    "source": "https://ende.app/en/song/13947-deep-house-underscore-006"
   },
   {
-    "id": "italy-dawn-over-rome-by-ende-dot-app",
-    "title": "Italy - Dawn over Rome",
+    "id": "shut-the-fuck-up-by-ende-dot-app",
+    "title": "Shut The Fuck Up",
     "artist": "Sascha Ende",
-    "source": "https://ende.app/en/song/13965-italy-dawn-over-rome"
-  },
-  {
-    "id": "italy-dawn-over-rome-fpv-drone-video-edit-by-ende-dot-app",
-    "title": "Italy - Dawn over Rome [FPV Edit]",
-    "artist": "Sascha Ende",
-    "source": "https://ende.app/en/song/13966-italy-dawn-over-rome-fpv-drone-video-edit"
+    "source": "https://ende.app/en/song/13893-shut-the-fuck-up"
   }
 ];
   let tracks=local.slice(),index=0,media=null,button=null,credits=null,enabled=true,pending=false,playing=false,error=false,attempt=0,failed=0;
@@ -259,7 +253,7 @@
     try{
       const response=await fetch(new URL("playlist-v2.json",root),{cache:"no-cache"});if(!response.ok)return;
       const data=await response.json();if(!Array.isArray(data.tracks))return;
-      const valid=data.tracks.slice(0,12).filter(t=>t&&typeof t.title==="string"&&typeof t.artist==="string"&&t.license===license&&((/^italy-[a-z0-9-]{1,100}-by-ende-dot-app$/.test(t.id)&&/^https:\/\/ende\.app\/(?:en|it)\/song\/[0-9]+-[a-z0-9-]+$/.test(t.source)&&t.artist==="Sascha Ende")||(/^(USUAN[0-9]{7}|CCM[0-9]{4,8})$/.test(t.id)&&/^https:\/\/(?:incompetech\.com|ccmixter\.org)\//.test(t.source))));
+      const valid=data.tracks.slice(0,12).filter(t=>t&&t.license===license&&local.some(x=>x.id===t.id&&x.title===t.title&&x.artist===t.artist&&x.source===t.source));
       if(!valid.length||running()||pending||media?.currentTime>0)return;
       setOrder(valid);if(media)media.src=new URL(tracks[0].id+".mp3",root).href;render();
     }catch(_){}

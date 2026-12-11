@@ -1,4 +1,4 @@
-name: Ottimizza musica Italy
+name: Ottimizza musica di sottofondo
 on:
   pull_request:
     branches: [main]
@@ -53,11 +53,11 @@ jobs:
           set -euo pipefail
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
           python3 audio/ottimizza_italy.py
-          git add -- audio/italy-*-by-ende-dot-app.mp3 audio/playlist-v2.json audio/CREDITI.md
+          git add -- audio/*-by-ende-dot-app.mp3 audio/playlist-v2.json audio/CREDITI.md
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "CSF audio"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Ottimizza i quattro MP3 Italy senza tagli"
+          git commit -m "Ottimizza i brani senza tagli"
           for attempt in 1 2 3; do
             git fetch origin main
             if ! git diff --quiet HEAD^ origin/main -- audio/; then

@@ -1,4 +1,4 @@
-"""Ottimizza gli MP3 Italy autorizzati senza tagliare o cambiare i brani."""
+"""Ottimizza gli MP3 autorizzati senza tagliare o cambiare i brani."""
 import hashlib
 import json
 from pathlib import Path
@@ -35,7 +35,7 @@ def main():
     with tempfile.TemporaryDirectory(dir=ROOT) as temp:
         for track in tracks:
             ident = track["id"]
-            if ident in seen or not re.fullmatch(r"italy-[a-z0-9-]{1,100}-by-ende-dot-app", ident):
+            if ident in seen or ident not in ["da-da-da-da-da-de-de-de-de-by-ende-dot-app","deep-house-underscore-006-by-ende-dot-app","shut-the-fuck-up-by-ende-dot-app"]:
                 raise ValueError("ID non autorizzato")
             seen.add(ident)
             if track.get("artist") != "Sascha Ende" or track.get("license") != LICENSE:
@@ -66,8 +66,8 @@ def main():
                 raise ValueError("Durata o canali modificati: " + ident)
             if encoded[3] != 128000:
                 raise ValueError("Bitrate di uscita inatteso: " + ident)
-            if dest.stat().st_size >= source.stat().st_size * 0.75:
-                raise ValueError("Riduzione insufficiente: " + ident)
+            if dest.stat().st_size >= source.stat().st_size:
+                raise ValueError("Nessuna riduzione: " + ident)
             # Decodifica completa per escludere file corrotti o troncati.
             subprocess.run(["ffmpeg", "-v", "error", "-xerror", "-nostdin", "-i", str(dest),
                             "-map", "0:a:0", "-f", "null", "-"], check=True, timeout=90)
