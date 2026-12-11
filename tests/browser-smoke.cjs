@@ -420,6 +420,9 @@ async function verificaStaseraCerignola(browser, errors) {
 }
 
 (async () => {
+  const homeSource = await readFile("index.html", "utf8");
+  assert.match(homeSource, /<a href="eventi\/hub-capodanno\.html" data-csf-public-page="eventi\/hub-capodanno\.html"/);
+  assert.match(homeSource, /<link rel="icon" href="csf-icon-v2\.svg" type="image\/svg\+xml" sizes="any"/);
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({viewport:{width:393,height:852},isMobile:true,hasTouch:true,serviceWorkers:"block",timezoneId:"Europe/Rome",userAgent:"Mozilla/5.0 (Linux; Android 16; Pixel 9; wv) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36"});
