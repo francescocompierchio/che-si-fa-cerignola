@@ -199,16 +199,29 @@ if(typeof module==="object"&&module.exports){module.exports={csfEventStatsKey,cs
    const publicPage=sitePage!==null&&/^(?:index\.html|eventi\/.*)?$/.test(sitePage);
    const invite=publicPage&&!choice&&!excluded();
    banner.hidden=!invite;
+   // Solo presentazione: nessun overlay, pulsanti equivalenti e link informativa.
+   // Sulla home lascia sempre il campo ricerca prima dell'invito.
    if(invite){
      const main=document.querySelector("main");
-     if(main&&!main.contains(banner))main.prepend(banner);
-     banner.style.margin="0 0 12px";
-     banner.style.padding="12px";
+     if(main&&!main.contains(banner)){
+       const search=main.querySelector(".csf-search-wrap");
+       if(search)search.after(banner);else main.prepend(banner);
+     }
    }
+   Object.assign(banner.style,{margin:"6px 0 10px",padding:"8px 10px",border:"1px solid var(--border, #dde3ec)",borderRadius:"10px",boxShadow:"none",background:"var(--card, #fff)",color:"var(--text, #161b26)",fontSize:".78rem",lineHeight:"1.4"});
    const info=banner.querySelector("p");
-   if(info)info.textContent="Aiutaci a migliorare l’app: se acconsenti, Google Analytics usa cookie per misurare visitatori, ritorni e interazioni. Firebase e Cloudflare misurano già aperture e connessioni aggregate senza cookie statistici. Puoi rifiutare tutte le statistiche o continuare a navigare senza scegliere: nessuna funzione è limitata.";
-   document.getElementById("csf-consent-yes").textContent="Consenti anche statistiche dettagliate";
-   document.getElementById("csf-consent-no").textContent="Rifiuta tutte le statistiche";
+   if(info){
+     info.textContent="Utilizziamo cookie statistici facoltativi per migliorare il servizio.";
+     Object.assign(info.style,{margin:"0 0 6px",fontSize:"inherit",lineHeight:"inherit",color:"inherit"});
+   }
+   const yes=document.getElementById("csf-consent-yes"),no=document.getElementById("csf-consent-no");
+   yes.textContent="Accetta";
+   no.textContent="Rifiuta tutto";
+   for(const button of [yes,no])Object.assign(button.style,{background:"var(--bg, #f3f5f9)",color:"var(--text, #161b26)",border:"1px solid var(--border, #dde3ec)",borderRadius:"7px",fontSize:".78rem",fontWeight:"600",padding:"6px 10px",minHeight:"36px",minWidth:"0",flex:"1 1 0",whiteSpace:"normal",margin:"0"});
+   const actions=banner.querySelector(".footer-actions");
+   if(actions)Object.assign(actions.style,{display:"flex",gap:"6px",margin:"0",alignItems:"stretch"});
+   const privacy=banner.querySelector("a");
+   if(privacy)Object.assign(privacy.style,{display:"inline-block",fontSize:".72rem",marginTop:"3px",color:"inherit",textDecoration:"underline"});
    document.getElementById("csf-consent-yes").addEventListener("click",()=>decide("yes"));
    document.getElementById("csf-consent-no").addEventListener("click",()=>decide("no"));
    const openPreferences=()=>{

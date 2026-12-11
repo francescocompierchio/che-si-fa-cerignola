@@ -47,6 +47,12 @@ async function verificaAnalytics(browser) {
         await page.goto(site+path);
         assert.equal(requests,0);
         assert.ok(await page.locator("main #csf-consent").isVisible());
+        assert.equal(await page.locator("#csf-consent p").innerText(),"Utilizziamo cookie statistici facoltativi per migliorare il servizio.");
+        assert.ok((await page.locator("#csf-consent p").innerText()).length<=125);
+        assert.equal(await page.locator("#csf-consent-yes").innerText(),"Accetta");
+        assert.equal(await page.locator("#csf-consent-no").innerText(),"Rifiuta tutto");
+        const styles=await page.locator("#csf-consent").evaluate(el=>[...el.querySelectorAll("button")].map(b=>{const s=getComputedStyle(b);return [s.backgroundColor,s.color,s.fontWeight,s.minHeight]}));
+        assert.deepEqual(styles[0],styles[1],"Le scelte hanno pari evidenza");
         await Promise.all([page.waitForNavigation({waitUntil:"load"}),page.locator("#csf-consent-"+choice).click()]);
         assert.equal(requests,choice==="yes"?1:0);
         assert.equal(await page.evaluate(()=>localStorage.getItem("csf_statistiche_consent_v1")),choice);
