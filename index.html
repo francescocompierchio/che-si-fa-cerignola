@@ -1539,6 +1539,8 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 .csf-tonight[data-nearby] { padding-block: 7px; }
 .csf-tonight[data-nearby] h2 { font-size: .88rem; color: var(--muted); }
 .csf-tonight[data-nearby] .csf-tonight-list { margin-top: 0; }
+/* Mantiene il footer fuori dalla prima schermata mentre si carica l'agenda. */
+@media (max-width: 900px) { #events-container:empty { min-height: 100svh; } }
 #csf-surprise-more { display: none; }
 @media (min-width: 601px) {
   .csf-tonight:not([hidden]):has(.csf-tonight-event):has(#csf-tonight-weekend:not([hidden])) {
@@ -4779,9 +4781,13 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
         const categoriaSmart=(ev.categoria||"").toLowerCase(),targetSmart=(ev.adattoA||"").toLowerCase(),tipoSmart=(ev.tipoEsperienza||"").toLowerCase(),testoSmart=(ev.titolo+" "+ev.descrizione).toLowerCase();
         if(filtroSmart==="FAMILY"&&!(/famigl|bambin|ragazz|famiglie|children/i.test(categoriaSmart+" "+targetSmart+" "+testoSmart)))return false;
         if(filtroSmart==="NATURE"&&!eventoNatura(ev))return false;
-        const contestoOccasione=normalizzaRicerca([ev.categoria,ev.adattoA,ev.tipoEsperienza,ev.titolo,ev.descrizione,ev.luogo].join(" "));
-        if(filtroSmart==="COUPLE"&&!(/copp|romant|degustaz|cantin|agritur|panoram|passeggiat|ristor|teatro|cen|aperitiv|natura|borgo|benessere/.test(contestoOccasione)))return false;
-        if(filtroSmart==="FRIENDS"&&!(/amic|grupp|bowling|dj|live|karaoke|quiz|concert|sport|sagra|festival|aperitiv|serat|locale|birr|street food/.test(contestoOccasione)))return false;
+        if(filtroSmart==="COUPLE"||filtroSmart==="FRIENDS"){
+          const contestoOccasione=normalizzaRicerca([ev.categoria,ev.adattoA,ev.tipoEsperienza,ev.titolo,ev.descrizione,ev.luogo].join(" "));
+          const interessi=filtroSmart==="COUPLE"
+            ? /copp|romant|degustaz|cantin|agritur|panoram|passeggiat|ristor|teatro|cen|aperitiv|natura|borgo|benessere/
+            : /amic|grupp|bowling|dj|live|karaoke|quiz|concert|sport|sagra|festival|aperitiv|serat|locale|birr|street food/;
+          if(!interessi.test(contestoOccasione))return false;
+        }
         if(filtroSmart==="NIGHT"&&!(CsfEventTools.vitaNotturna?.(ev)??/locali|serat/.test(categoriaSmart)))return false;
         if(filtroSmart==="CULTURE"&&!(/teatro|spettacol|mostra|museo|storia|arte|archeolog|cultura|letter|libro|cinema|monument|castello|torre/.test(contestoOccasione)))return false;
         if (filtroAttivo === "ENTRO_25_KM" && fascia > 1) return false;
