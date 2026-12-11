@@ -287,6 +287,7 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/pink-christmas-party-at-beauty-factory-manfredonia-11-dicembre-2026/"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -298,8 +299,7 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=199916",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=199916"
   },
   {
     "tipoContenuto": "evento",
@@ -766,6 +766,20 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338815.html"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Attività diurne",
+    "titolo": "Gruppo di Lettura – Biblioteca di Comunità",
+    "dataTesto": "Ven 18 Dic 2026",
+    "dataInizio": "2026-12-18",
+    "dataFine": "2026-12-18",
+    "luogo": "Biblioteca di Comunità",
+    "indirizzoMappa": "Biblioteca di Comunità, Via Cesare Battisti n. 13 - 71042 Cerignola FG",
+    "costo": "Gratuito",
+    "descrizione": "📚 Secondo appuntamento del Gruppo di Lettura Giovani e Adulti!📚",
+    "fonteUrl": "https://comune.cerignola.fg.it/vivere-il-comune/eventi/gruppo-di-lettura-biblioteca-di-comunita/"
+  },
+  {
     "locandinaUrl": "https://cerignola.gocity.it/library/foto/2016/calendario_eventi_natale_insieme_a_torre_alemanna.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
@@ -1033,6 +1047,20 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Domenica 20 dicembre 2026, a partire dalle ore 20:00, Sabor Diferente Academy ASD presenta Noche de Gala – Christmas Edition, una serata dedicata alla musica, alla danza e alla convivialità delle feste natalizie.…",
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/noche-de-gala-christmas-edition-by-sabor-diferente-academy-manfredonia-20-dicembre-2026/"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Attività diurne",
+    "titolo": "Un Sabato da Favola – Biblioteca di Comunità",
+    "dataTesto": "Lun 21 Dic 2026",
+    "dataInizio": "2026-12-21",
+    "dataFine": "2026-12-21",
+    "luogo": "Biblioteca di Comunità",
+    "indirizzoMappa": "Biblioteca di Comunità, Via Cesare Battisti n. 13 - 71042 Cerignola FG",
+    "costo": "Gratuito",
+    "descrizione": "Sabato speciale alla Biblioteca di Comunità!",
+    "fonteUrl": "https://comune.cerignola.fg.it/vivere-il-comune/eventi/un-sabato-da-favola-biblioteca-di-comunita/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/331506_20260925_172631.jpg",

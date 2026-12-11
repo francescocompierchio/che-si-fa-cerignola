@@ -247,6 +247,23 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-17-candle-night-co
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-18-gruppo-di-lettura-biblioteca-di-comunita@chesiface
+ rignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Gruppo di Lettura – Biblioteca di Comunità – Cerignola
+LOCATION:Biblioteca di Comunità\, Via Cesare Battisti n. 13 - 71042 Cerign
+ ola FG
+DESCRIPTION:Ven 18 Dic 2026\n📚 Secondo appuntamento del Gruppo di Lettur
+ a Giovani e Adulti!📚\nAccesso: Gratuito\nVerifica variazioni\, orari e 
+ fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12-
+ 18-gruppo-di-lettura-biblioteca-di-comunita.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-18-gruppo-di-lettu
+ ra-biblioteca-di-comunita.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-18-laboratorio-di-argilla-torre-alemanna@chesifacerig
  nola
 DTSTAMP:20261211T000000Z
@@ -277,6 +294,23 @@ DESCRIPTION:Dom 20 Dic 2026 · Ore 07:00–14:30\nAppuntamento del Consorzi
  -12-20-mercatini-straordinari-la-cicogna.html
 URL:https://chesifacerignola.it/eventi/cerignola-2026-12-20-mercatini-strao
  rdinari-la-cicogna.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-21-un-sabato-da-favola-biblioteca-di-comunita@chesifa
+ cerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Un Sabato da Favola – Biblioteca di Comunità – Cerignola
+LOCATION:Biblioteca di Comunità\, Via Cesare Battisti n. 13 - 71042 Cerign
+ ola FG
+DESCRIPTION:Lun 21 Dic 2026\nSabato speciale alla Biblioteca di Comunità!\
+ nAccesso: Gratuito\nVerifica variazioni\, orari e fonte nella scheda.\nhtt
+ ps://chesifacerignola.it/eventi/cerignola-2026-12-21-un-sabato-da-favola-b
+ iblioteca-di-comunita.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-21-un-sabato-da-fa
+ vola-biblioteca-di-comunita.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
