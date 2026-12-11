@@ -3939,7 +3939,9 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       esperienzeDaJson=esperienzeDaJson.filter(recordEventoValido);
       // Stessa identità condivisa con SEO, calendario e feed territoriali.
       // Precedenza invariata: manuali approvati, editoriali, raccolta automatica.
-      const uniti = CsfEventTools.dedup([...eventiDaFirebase, ...eventiEditoriali, ...eventiDaJson, ...esperienzeDaJson]);
+      const editorialiSenzaDuplicati = eventiEditoriali.filter(ev=>!eventiDaFirebase.some(manuale=>sonoEventiDuplicatiClient(manuale,ev)));
+      const curati = [...eventiDaFirebase, ...editorialiSenzaDuplicati];
+      const uniti = CsfEventTools.dedup([...curati, ...eventiDaJson, ...esperienzeDaJson]);
 
       tuttiEventiAttivi = (typeof CsfEventModeration!=="undefined"?CsfEventModeration.applica(uniti,moderazioneEventi):uniti)
         .filter(ev => ev && ev.dataFine && ev.dataFine >= oggi && !isCategoriaCulturaleEsclusa(ev))
