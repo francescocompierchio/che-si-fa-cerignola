@@ -16,7 +16,7 @@ async function request(path){
   return pending ? await pending : undefined;
 }
 (async()=>{
-  for(const path of ["eventi.json","esperienze.json","territori/manifest.json","territori/cerignola-0000.json","eventi/tendenze.json","audio/playlist-v2.json"]){
+  for(const path of ["eventi/agenda.json","eventi.json","esperienze.json","territori/manifest.json","territori/cerignola-0000.json","eventi/tendenze.json","audio/playlist-v2.json"]){
     online=true;status=200;
     assert.equal(await (await request(path+"?t=1")).text(),"fresh",path);
     assert.equal(calls.at(-1).cache,"reload",path);

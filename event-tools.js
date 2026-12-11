@@ -31,16 +31,72 @@ function strumenti(){
      return url.href;
    } catch { return ""; }
  }
+ // Orari esclusivamente dal campo orario, senza interpretare i numeri nella descrizione.
+ function fasciaOraria(ev){
+   const t=String(ev.dataTesto||"").trim();
+   if(/\b(?:da (?:confermare|definire|verificare|annunciare)|non (?:comunicato|indicato)|indicativ[oa]|circa)\b/i.test(t))return null;
+   const m=t.match(/(?:^|·\s*|\b(?:ore|dalle|alle|inizio|start|h)\s*)([01]?\d|2[0-3])[:.]([0-5]\d)\b(?!\.\d)(?:\s*(?:alle|[–—-])\s*(?:ore\s+)?([01]?\d|2[0-3])[:.]([0-5]\d)\b)?/i);
+   if(m)return [m[1].padStart(2,"0")+":"+m[2],m[3]?m[3].padStart(2,"0")+":"+m[4]:""];
+   const ora=t.match(/\b(?:ore|dalle|inizio|start|h)\s*([01]?\d|2[0-3])(?=\s|$)/i);
+   return ora?[ora[1].padStart(2,"0")+":00",""]:null;
+ }
+ const roma=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+ function istanteRoma(giorno,ora){
+   const wall=giorno+"T"+ora;
+   const validi=["+01:00","+02:00"].map(offset=>wall+":00"+offset).filter(iso=>{
+     const d=new Date(iso);
+     if(!Number.isFinite(d.getTime()))return false;
+     const p=Object.fromEntries(roma.formatToParts(d).map(x=>[x.type,x.value]));
+     return p.year+"-"+p.month+"-"+p.day+"T"+p.hour+":"+p.minute===wall;
+   });
+   return validi.length===1?validi[0]:"";
+ }
+ function intervalloEvento(ev){
+   const fascia=fasciaOraria(ev),inizio=ev.dataInizio,fine=ev.dataFine||inizio;
+   if(!fascia||!validDate(inizio)||!validDate(fine))return null;
+   const [da,a]=fascia;
+   const domani=new Date(Date.parse(inizio)+86400000).toISOString().slice(0,10);
+   const oltreMezzanotte=a&&a<da;
+   if(fine!==inizio&&!(fine===domani&&oltreMezzanotte&&da>="18:00"&&a<="06:00"))return null;
+   const start=istanteRoma(inizio,da);
+   if(!start)return null;
+   const end=a&&a!==da?istanteRoma(oltreMezzanotte?domani:inizio,a):"";
+   const utc=s=>new Date(s).toISOString().replace(/[-:]|\.\d{3}/g,"");
+   return {start,end,ics:["DTSTART:"+utc(start),...(end?["DTEND:"+utc(end)]:[])]};
+ }
+ const formatoData=new Intl.DateTimeFormat("it-IT",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ function dataCompleta(ev){
+   const data=d=>formatoData.format(new Date(d+"T12:00:00Z"));
+   const da=ev.dataInizio,a=ev.dataFine||da;
+   const testo=String(ev.dataTesto||"").trim();
+   const separatore=/\boppure\b/i.test(testo)?" oppure ":" – ";
+   const giorni=data(da)+(da!==a?separatore+data(a):"");
+   // Conserva fasce, turni, note di incertezza e orari oltre mezzanotte.
+   const parti=testo.split(/\s*·\s*/);
+   if(/^(?:dal\s|dall['’]|il\s|(?:lun|mar|mer|gio|ven|sab|dom)\S*\s+\d|\d{1,2}\s*[–-]\s*\d{1,2}\s+[a-z]|\d{1,2}°?\s+[a-z]|\d{4}-\d\d-\d\d|\d{1,2}[/.]\d{1,2}[/.]\d{2,4})/i.test(parti[0])&&!/^dalle\b/i.test(parti[0])){
+     const ora=parti[0].search(/\b(?:ore|dalle|alle|inizio|start|h)\s*\d|\b\d{1,2}:\d\d\b|\borari(?:o)?\b/i);
+     if(ora<0)parti.shift();else parti[0]=parti[0].slice(ora);
+   }
+   const note=parti.filter(Boolean).join(" · ");
+   return giorni+(note?" · "+note:"")+(!fasciaOraria(ev)&&!/\borari(?:o)?\b|\b\d{1,2}:\d\d\b/i.test(note)?" · Orario non comunicato":"");
+ }
+ function incongruenzaGiorno(ev){
+   if(!validDate(ev.dataInizio)||ev.dataInizio!==(ev.dataFine||ev.dataInizio))return "";
+   const giorni=["domenica","lunedi","martedi","mercoledi","giovedi","venerdi","sabato"];
+   const titolo=norm(ev.titolo).split(" ");
+   const citati=giorni.filter(g=>titolo.includes(g));
+   const previsto=giorni[new Date(ev.dataInizio+"T12:00:00Z").getUTCDay()];
+   return citati.length&&!citati.includes(previsto)?citati.join("/")+" nel titolo, "+previsto+" nella data ("+ev.dataInizio+")":"";
+ }
+ function capodanno(ev,inizio,fine){
+   if(!ev||ev.tipoContenuto==="esperienza"||!validDate(ev.dataInizio)||ev.dataInizio<inizio||ev.dataInizio>fine)return false;
+   const ultimo=ev.dataFine||ev.dataInizio;
+   return ultimo>=ev.dataInizio&&ultimo<=fine&&/\b(?:capodanno|cenon[ei]|veglion[ei]|san silvestro|ultimo dell anno|fine anno|new year(?: s)?(?: eve| day)?|nye)\b/.test(norm([ev.titolo,ev.descrizione].join(" ")));
+ }
  function duplicate(a,b){
  if(!a||!b||a.tipoContenuto==="esperienza"||b.tipoContenuto==="esperienza"||!norm(a.citta)||norm(a.citta)!==norm(b.citta)||!validDate(a.dataInizio)||a.dataInizio!==b.dataInizio||(a.dataFine||a.dataInizio)!==(b.dataFine||b.dataInizio))return false;
  // Confronta soltanto l'orario d'inizio dichiarato; non dedurre l'ora da date o descrizioni.
- const start=ev=>{
-   const text=String(ev.dataTesto||"");
-   if(/\b(?:da confermare|da definire|indicativ[oa]|circa)\b/i.test(text))return null;
-   const m=text.match(/\b(?:ore|dalle|inizio(?:\s+ore)?|start(?:\s+ore)?|h)\s*([01]?\d|2[0-3])(?=[:.\s]|$)(?:[:.]([0-5]\d))?/i);
-   return m?Number(m[1])*60+Number(m[2]||0):null;
- };
- const sa=start(a),sb=start(b);
+ const sa=fasciaOraria(a)?.[0]??null,sb=fasciaOraria(b)?.[0]??null;
  if(sa!==null&&sb!==null&&sa!==sb)return false;
  const ta=norm(titoloVisibile(a)),tb=norm(titoloVisibile(b));
  const la=norm(a.luogo),lb=norm(b.luogo);
@@ -50,6 +106,18 @@ function strumenti(){
  if(gota&&sa!==null&&sa===sb&&[ta,tb].every(v=>/\bbillionaire night\b/.test(v))){
    const source=fonteNormalizzata(a.fonteUrl);
    if(source&&source===fonteNormalizzata(b.fonteUrl)&&source==="https://2night.it/8ddcba-/capodanno-2026-gota-trani.html")return true;
+ }
+ // Stessa sede, fonte specifica e ora. Rimuovi dal titolo soltanto il nome
+ // della sede e le formule equivalenti verificate, mai artisti o numeri di turno.
+ if(la&&la===lb&&sa!==null&&sa===sb){
+   if(ta&&ta===tb)return true;
+   const fonte=fonteNormalizzata(a.fonteUrl);
+   if(fonte&&fonte===fonteNormalizzata(b.fonteUrl)){
+     const programma=t=>(" "+t+" ").replace(" "+la+" "," ").trim()
+       .replace(/\bdi san silvestro\b|\banche di domenica\b/g,"").replace(/ +/g," ").trim();
+     const nome=programma(ta);
+     if(nome.length>=8&&nome===programma(tb))return true;
+   }
  }
  const sagraCanosa=ev=>norm(ev.citta)==="canosa di puglia" &&
    /\bsagra (?:della )?(?:sfogliatella|sfegghj[eè]te)\b/.test(norm(ev.titolo)) &&
@@ -200,7 +268,7 @@ function strumenti(){
    if(fascia<=1)return 4;
    return 5;
  }
- return {norm,slug,titoloVisibile,key,id,publicAsset,overlaps,weekend,duplicate,dedup,quality,evening,tonight,appEventUrl,shareUrl,weekendShareUrl,weekendDigest,tappeWeekend,discoteca,vitaNotturna,statoTemporale,prioritaScoperta};
+ return {norm,slug,titoloVisibile,fasciaOraria,intervalloEvento,dataCompleta,incongruenzaGiorno,capodanno,key,id,publicAsset,overlaps,weekend,duplicate,dedup,quality,evening,tonight,appEventUrl,shareUrl,weekendShareUrl,weekendDigest,tappeWeekend,discoteca,vitaNotturna,statoTemporale,prioritaScoperta};
 }
 const CsfEventTools = strumenti();
 if (typeof module !== "undefined" && module.exports) module.exports=CsfEventTools;

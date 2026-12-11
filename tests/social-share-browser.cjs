@@ -33,12 +33,12 @@ const cacheName = readFileSync("sw.js", "utf8").match(/const CACHE_NAME = "(ches
     await schede.first().waitFor();
     const totaleOnline = await schede.count();
     const archiviSalvati = await page.evaluate(async () => Promise.all(
-      ["eventi.json", "esperienze.json"].map(async nome => {
+      ["eventi/agenda.json", "eventi.json", "esperienze.json"].map(async nome => {
         const risposta = await caches.match(new URL(nome, location.href));
         return Boolean(risposta && Array.isArray(await risposta.json()));
       })
     ));
-    assert.deepEqual(archiviSalvati, [true, true], "Il primo accesso prepara entrambi gli archivi per la modalità offline");
+    assert.deepEqual(archiviSalvati, [true, true, true], "Il primo accesso prepara tutti gli archivi per la modalità offline");
     await page.context().setOffline(true);
     try {
       await page.reload();

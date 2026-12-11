@@ -1,14 +1,15 @@
-const CACHE_NAME = "chesifa-shell-v110";
+const CACHE_NAME = "chesifa-shell-v111";
 const BASE_PATH = new URL(self.registration.scope).pathname;
 const SHELL_FILES = [
   new URL("", self.registration.scope).href,
   new URL("index.html", self.registration.scope).href,
   new URL("manifest.json", self.registration.scope).href,
   // La prima pagina richiede gli archivi prima che il worker abbia il controllo.
+  new URL("eventi/agenda.json", self.registration.scope).href,
   new URL("eventi.json", self.registration.scope).href,
   new URL("esperienze.json", self.registration.scope).href,
   new URL("event-tools.js", self.registration.scope).href,
-  new URL("event-tools.js?v=49", self.registration.scope).href,
+  new URL("event-tools.js?v=50", self.registration.scope).href,
   new URL("event-moderation.js?v=1", self.registration.scope).href,
   new URL("metrics.js", self.registration.scope).href,
   new URL("metrics.js?v=35", self.registration.scope).href,
@@ -28,7 +29,7 @@ const SHELL_FILES = [
 // Gli indici e gli shard cambiano indipendentemente dal rilascio del frontend.
 function isMutableData(path) {
   const relative = path.startsWith(BASE_PATH) ? path.slice(BASE_PATH.length) : "";
-  return ["eventi.json","esperienze.json","sitemap.xml","eventi/tendenze.json","audio/playlist-v2.json","territori/manifest.json"].includes(relative) ||
+  return ["eventi/agenda.json","eventi.json","esperienze.json","sitemap.xml","eventi/tendenze.json","audio/playlist-v2.json","territori/manifest.json"].includes(relative) ||
     /^territori\/[a-z0-9-]+-\d{4}\.json$/.test(relative);
 }
 
