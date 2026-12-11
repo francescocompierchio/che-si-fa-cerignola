@@ -90,7 +90,7 @@ class SviluppoScope(unittest.TestCase):
         branch = scope.COMPACT_CONSENT_BRANCH
         self.assertEqual(scope.validate_raw(candidate, branch), {"metrics.js", "tests/browser-smoke.cjs"})
         for altered, ref in ((candidate, "sviluppo/altro"),
-                             (candidate.replace(b"258fba0ade7c85010871e1bf74467934f0b16bb7", b"ffffffffffffffffffffffffffffffffffffffff", 1), branch),
+                             (candidate.replace(b"08a15f0268b5782e6d742e3d2eca597a9861ab34", b"ffffffffffffffffffffffffffffffffffffffff", 1), branch),
                              (candidate + raw("index.html"), branch)):
             with self.assertRaises(ValueError):
                 scope.validate_raw(altered, ref)

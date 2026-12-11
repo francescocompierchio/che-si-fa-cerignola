@@ -61,8 +61,8 @@ AUDIENCE_RELEASE_RAW = (
 # PR #304: solo presentazione compatta dell'invito statistico.
 COMPACT_CONSENT_BRANCH = "sviluppo/statistiche-fascia-compatta-20261211"
 COMPACT_CONSENT_RAW = (
-    b":100644 100644 a4cfa8ebb33eb0f92292bf8759039ab845af5987 258fba0ade7c85010871e1bf74467934f0b16bb7 M\0metrics.js\0"
-    b":100644 100644 d2a4ba0140ae7bf338ff71ea039e87dc0bac265f d9a77c6a785fab3966163c04076fe94f1ff269f8 M\0tests/browser-smoke.cjs\0"
+    b":100644 100644 a4cfa8ebb33eb0f92292bf8759039ab845af5987 08a15f0268b5782e6d742e3d2eca597a9861ab34 M\0metrics.js\0"
+    b":100644 100644 d2a4ba0140ae7bf338ff71ea039e87dc0bac265f 2336e9046439bd293179b7164a5af02e2993fbbe M\0tests/browser-smoke.cjs\0"
 )
 
 def validate_raw(raw, branch=""):
