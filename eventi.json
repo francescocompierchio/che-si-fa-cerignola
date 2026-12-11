@@ -135,7 +135,7 @@
     "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/concorso-il-presepe-170003"
   },
   {
-    "organizzatore": "Pro Loco Orta Nova",
+    "organizzatore": "Pro Loco di Orta Nova",
     "locandinaUrl": "https://puglia.piazzainfesta.it/locandina/25602",
     "tipoContenuto": "evento",
     "citta": "Orta Nova",
@@ -147,7 +147,7 @@
     "luogo": "Piazza P. Nenni",
     "indirizzoMappa": "Piazza P. Nenni, Orta Nova, Puglia",
     "costo": "Non specificato nella fonte",
-    "descrizione": "Dall'11 al 13 dicembre 2026 Orta Nova ospita i Mercatini di Natale in Piazza P. Nenni, nel tratto compreso tra via Papa Giovanni XXIII e via Purgatorio. L'iniziativa è promossa dalla Pro Loco di Orta Nova, che ha…",
+    "descrizione": "Dall'11 al 13 dicembre 2026 Orta Nova ospita i Mercatini di Natale in Piazza P. Nenni, nel tratto compreso tra via Papa Giovanni XXIII e via Purgatorio. Tre giorni di stand con artigianato, creazioni handmade e…",
     "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/mercatini-di-natale-170007"
   },
   {
@@ -661,7 +661,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/330209.html"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Locali & Serate",
@@ -673,7 +672,8 @@
     "indirizzoMappa": "SPRITZZERIA, Manfredonia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=17&eventid=200136"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=12&eventid=200136",
+    "raccoltaAutomatica": true
   },
   {
     "tipoContenuto": "evento",
@@ -690,7 +690,6 @@
     "fonteUrl": "https://comune.cerignola.fg.it/vivere-il-comune/eventi/camper-europe-direct/"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Locali & Serate",
@@ -702,7 +701,8 @@
     "indirizzoMappa": "GOLD FASHION, Cerignola",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=20&eventid=200199"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=15&eventid=200199",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/331487_20260925_172454.jpg",
@@ -807,6 +807,20 @@
     "costo": "Ingresso gratuito",
     "descrizione": "Laboratorio per bambini dai 5 ai 12 anni per creare decorazioni di Natale.",
     "fonteUrl": "https://www.cerignolaviva.it/notizie/torre-alemanna-accende-il-natale-di-borgo-liberta-un-mese-di-magie-e-sorprese/"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Musica & Concerti",
+    "titolo": "Rocco Hunt protagonista del concerto finale de “La Notte Fantastica 2026” a Cerignola",
+    "dataTesto": "Ven 18 Dic 2026",
+    "dataInizio": "2026-12-18",
+    "dataFine": "2026-12-18",
+    "luogo": "pubblico un appuntamento all'insegna della musica e dello",
+    "indirizzoMappa": "pubblico un appuntamento all'insegna della musica e dello, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Rocco Hunt protagonista del concerto finale de “La Notte Fantastica 2026” a Cerignola presso pubblico un appuntamento all'insegna della musica e dello (Cerignola).",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/rocco-hunt-protagonista-del-concerto-finale-de-la-notte-fantastica-2026-a-cerignola/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/331470_20260925_172538.jpg",
