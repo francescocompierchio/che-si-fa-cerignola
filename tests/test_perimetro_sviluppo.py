@@ -85,6 +85,16 @@ class SviluppoScope(unittest.TestCase):
             with self.assertRaises(ValueError):
                 scope.validate_raw(altered, ref)
 
+    def test_compact_consent_exact_only(self):
+        candidate = scope.COMPACT_CONSENT_RAW
+        branch = scope.COMPACT_CONSENT_BRANCH
+        self.assertEqual(scope.validate_raw(candidate, branch), {"metrics.js", "tests/browser-smoke.cjs"})
+        for altered, ref in ((candidate, "sviluppo/altro"),
+                             (candidate.replace(b"258fba0ade7c85010871e1bf74467934f0b16bb7", b"ffffffffffffffffffffffffffffffffffffffff", 1), branch),
+                             (candidate + raw("index.html"), branch)):
+            with self.assertRaises(ValueError):
+                scope.validate_raw(altered, ref)
+
     def test_current_index_supported(self):
         html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
         scope.validate_index(html, html)
