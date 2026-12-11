@@ -10,7 +10,7 @@ X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:cerignola-2026-12-31-shadow-gold-gran-gala-di-capodanno-2027-ade@chesif
  acerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270102
 SUMMARY:Shadow & Gold – Gran Galà di Capodanno 2027 – ADE – Cerignol
@@ -33,7 +33,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-11-30-natale-in-biblioteca-calendario-delle-attivita@che
  sifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261224
 SUMMARY:Natale in Biblioteca – calendario delle attività – Cerignola
@@ -53,61 +53,9 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-11-30-natale-in-bibli
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2026-12-11-bolle-di-puglia-experience-apericena-e-dj-set-a-to
- rre-giulia@chesifacerignola
-DTSTAMP:20261211T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-SUMMARY:Bolle di Puglia Experience – Apericena e DJ set a Torre Giulia 
- – Cerignola
-LOCATION:Via Padula km 4\, Cerignola
-DESCRIPTION:Ven 11 Dic 2026 · Ore 18:00\nTalk e masterclass dalle 18:00. A
- pericena alle 19:30\, con DJ set e musica dal vivo. Prenotazione obbligato
- ria.\nAccesso: 30 €\nVerifica variazioni\, orari e fonte nella scheda.\n
- https://chesifacerignola.it/eventi/cerignola-2026-12-11-bolle-di-puglia-ex
- perience-apericena-e-dj-set-a-torre-giulia.html
-URL:https://chesifacerignola.it/eventi/cerignola-2026-12-11-bolle-di-puglia
- -experience-apericena-e-dj-set-a-torre-giulia.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:cerignola-2026-12-11-la-porticina-dell-elfo-laboratorio-a-torre-alemann
- a@chesifacerignola
-DTSTAMP:20261211T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-SUMMARY:La porticina dell’elfo – laboratorio a Torre Alemanna – Cerig
- nola
-LOCATION:SP95\, Borgo Libertà\, Cerignola (FG)
-DESCRIPTION:Ven 11 Dic 2026\nLaboratorio creativo di Natale per bambini dai
-  5 ai 12 anni.\nAccesso: Ingresso gratuito\nVerifica variazioni\, orari e 
- fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12-
- 11-la-porticina-dell-elfo-laboratorio-a-torre-alemanna.html
-URL:https://chesifacerignola.it/eventi/cerignola-2026-12-11-la-porticina-de
- ll-elfo-laboratorio-a-torre-alemanna.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:cerignola-2026-12-11-natale-in-biblioteca-il-filo-condiviso@chesifaceri
- gnola
-DTSTAMP:20261211T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-SUMMARY:Natale in Biblioteca: Il filo condiviso – Cerignola
-LOCATION:Biblioteca di Comunità\, Via Cesare Battisti n. 13 - 71042 Cerign
- ola FG
-DESCRIPTION:Ven 11 Dic 2026\ndal 11 Dicembre 2026 alle 16:30 al 11 Dicembre
-  2026 alle 18:30\nAccesso: Gratuito\nVerifica variazioni\, orari e fonte n
- ella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12-11-nata
- le-in-biblioteca-il-filo-condiviso.html
-URL:https://chesifacerignola.it/eventi/cerignola-2026-12-11-natale-in-bibli
- oteca-il-filo-condiviso.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:cerignola-2026-12-12-inaugurazione-del-villaggio-di-babbo-natale@chesif
  acerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:Inaugurazione del Villaggio di Babbo Natale – Cerignola
@@ -124,7 +72,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-12-m-bid-m-bid-2-winter-edition-con-rosario-didonna@c
  hesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261214
 SUMMARY:M’bid M’bid 2 – Winter Edition con Rosario DiDonna – Cerign
@@ -141,7 +89,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-13-mercatini-straordinari-la-cicogna@chesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Mercatini straordinari La Cicogna – Cerignola
@@ -159,7 +107,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-13-antiquariando-mercatino-dell-antiquariato-e-dell-u
  sato@chesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Antiquariando – mercatino dell'antiquariato e dell'usato – Ceri
@@ -179,7 +127,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-13-cerignola-al-teatro-mercadante-il-concerto-di-scam
  bio-culturale-corea-italia@chesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Cerignola\, al Teatro Mercadante il Concerto di Scambio Culturale C
@@ -197,7 +145,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-13-natale-al-borgo-antico-il-presepe-vivente-nei-vico
  li-di-cerignola@chesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261218
 SUMMARY:Natale al Borgo Antico\, il Presepe Vivente nei vicoli di Cerignola
@@ -214,7 +162,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-16-camper-europe-direct@chesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Camper Europe Direct – Cerignola
@@ -230,7 +178,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-16-serata-quiz-il-cervellone-gold-fashion@chesifaceri
  gnola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Serata quiz Il Cervellone – GOLD FASHION – Cerignola
@@ -247,7 +195,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-17-biagio-izzo-finche-giudice-non-ci-separi@chesiface
  rignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Biagio Izzo "finche Giudice Non Ci Separi" – Cerignola
@@ -265,7 +213,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-17-candle-night-concerto-a-lume-di-candela@chesifacer
  ignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Candle Night – Concerto a lume di candela – Cerignola
@@ -281,7 +229,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-18-gruppo-di-lettura-biblioteca-di-comunita@chesiface
  rignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Gruppo di Lettura – Biblioteca di Comunità – Cerignola
@@ -298,7 +246,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-18-laboratorio-di-argilla-torre-alemanna@chesifacerig
  nola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Laboratorio di argilla – Torre Alemanna – Cerignola
@@ -314,7 +262,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-18-rocco-hunt-protagonista-del-concerto-finale-de-la-
  notte-fantastica-2026-a-cerignola@chesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Rocco Hunt protagonista del concerto finale de “La Notte Fantasti
@@ -333,7 +281,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-20-mercatini-straordinari-la-cicogna@chesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:Mercatini straordinari La Cicogna – Cerignola
@@ -351,7 +299,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-21-un-sabato-da-favola-biblioteca-di-comunita@chesifa
  cerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Un Sabato da Favola – Biblioteca di Comunità – Cerignola
@@ -368,7 +316,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-23-luna-park-e-truccabimbi-torre-alemanna@chesifaceri
  gnola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Luna park e truccabimbi – Torre Alemanna – Cerignola
@@ -384,7 +332,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-24-xmas-in-plaza@chesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Xmas in Plaza – Cerignola
@@ -402,7 +350,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-25-circo-citta-di-roma-spettacoli-delle-feste@chesifa
  cerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261230
 SUMMARY:Circo Città di Roma – spettacoli delle feste – Cerignola
@@ -423,7 +371,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-25-menu-di-natale-ossobuco@chesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Menù di Natale – Ossobuco – Cerignola
@@ -443,7 +391,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-26-pranzo-di-santo-stefano-ossobuco@chesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Pranzo di Santo Stefano – Ossobuco – Cerignola
@@ -465,7 +413,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-28-laboratorio-di-angeli-natalizi-torre-alemanna@ches
  ifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Laboratorio di angeli natalizi – Torre Alemanna – Cerignola
@@ -481,7 +429,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-31-menu-di-capodanno-ossobuco-giorno-da-confermare@ch
  esifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270102
 SUMMARY:Menù di Capodanno – Ossobuco (giorno da confermare) – Cerignol
@@ -504,7 +452,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-31-la-notte-di-hermes-cenone-di-capodanno-2027@chesif
  acerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270102
 SUMMARY:La Notte di Hermes – Cenone di Capodanno 2027 – Cerignola
@@ -526,7 +474,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-31-viaggio-nella-valle-dell-ofanto-trekking-guidato@c
  hesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270103
 SUMMARY:Viaggio nella Valle dell'Ofanto – trekking guidato – Cerignola
@@ -545,7 +493,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-01-circo-citta-di-roma-spettacoli-delle-feste@chesifa
  cerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270105
 SUMMARY:Circo Città di Roma – spettacoli delle feste – Cerignola
@@ -564,7 +512,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-02-gran-gala-di-capodanno-ico-suoni-del-sud@chesiface
  rignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Gran Galà di Capodanno – ICO Suoni del Sud – Cerignola
@@ -581,7 +529,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-05-laboratorio-di-biscotti-e-pizza-a-7-sfoglie-torre-
  alemanna@chesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Laboratorio di biscotti e Pizza a 7 sfoglie – Torre Alemanna – 
@@ -599,7 +547,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-06-circo-citta-di-roma-spettacoli-delle-feste@chesifa
  cerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270111
 SUMMARY:Circo Città di Roma – spettacoli delle feste – Cerignola
@@ -619,7 +567,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-06-arrivo-della-befana-e-laboratorio-torre-alemanna@c
  hesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Arrivo della Befana e laboratorio – Torre Alemanna – Cerignola
@@ -635,7 +583,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-20-cerignola-basta-un-filo-di-rossetto-barbara-foria@
  chesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Cerignola | Basta un filo di rossetto – Barbara Foria – Cerigno
@@ -654,7 +602,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-29-cerignola-mio-sempre-mio-andrea-sergio-rubini@ches
  ifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:Cerignola | Mio\, sempre\, mio Andrea – Sergio Rubini – Cerigno
@@ -673,7 +621,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-02-02-cerignola-c-era-una-volta-l-africa-bottega-degli-a
  pocrifi@chesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270202
 DTEND;VALUE=DATE:20270203
 SUMMARY:Cerignola | C’era una volta l’Africa – Bottega degli Apocrifi
@@ -693,7 +641,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-02-14-cerimonia-di-conferimento-della-cittadinanza-onora
  ria-a-fra-giovanni@chesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:Cerimonia di conferimento della cittadinanza onoraria a Fra Giovann
@@ -713,7 +661,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-02-19-piano-urbanistico-generale-il-19-febbraio-l-ultimo
  -appuntamento-del-ciclo-di-incontr@chesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Piano Urbanistico Generale: il 19 febbraio l’ultimo appuntamento 
@@ -732,7 +680,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-02-23-cerignola-la-mandragola-massimo-venturiello-e-maur
  izio-micheli@chesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270223
 DTEND;VALUE=DATE:20270224
 SUMMARY:Cerignola | La Mandragola – Massimo Venturiello e Maurizio Michel
@@ -752,7 +700,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-03-05-cerignola-l-arrago-storia-di-una-baby-gang-teatri-
  di-bari@chesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Cerignola | L’Arrago. Storia di una baby gang – Teatri di Bari 
@@ -772,7 +720,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-03-16-cerignola-malinconico-moderatamente-felice-massimi
  liano-gallo@chesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270316
 DTEND;VALUE=DATE:20270317
 SUMMARY:Cerignola | Malinconico. Moderatamente felice – Massimiliano Gall
@@ -791,7 +739,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-03-31-il-sangue-mai-lavato@chesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:“Il sangue mai lavato” – Cerignola
@@ -807,7 +755,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-04-02-cerignola-ripetizioni-d-amore-ditemi-se-ho-capito-
  bene-angelo-mellone@chesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270402
 DTEND;VALUE=DATE:20270403
 SUMMARY:Cerignola | Ripetizioni d’amore: ditemi se ho capito bene! – An
@@ -827,7 +775,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-04-14-cerignola-come-il-brutto-anatroccolo-crest@chesifa
  cerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270414
 DTEND;VALUE=DATE:20270415
 SUMMARY:Cerignola | Come il brutto anatroccolo – Crest – Cerignola
@@ -845,7 +793,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-04-17-cerignola-kaos-la-vita-e-quantica-luca-perri@chesi
  facerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270417
 DTEND;VALUE=DATE:20270418
 SUMMARY:Cerignola | Kaos. La vita è quantica – Luca Perri – Cerignola
@@ -863,7 +811,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-05-06-cerignola-l-uomo-dal-fiore-in-bocca-gianni-ciardo-
  e-franco-ferrante@chesifacerignola
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270506
 DTEND;VALUE=DATE:20270507
 SUMMARY:Cerignola | L’uomo dal fiore in bocca – Gianni Ciardo e Franco 
@@ -883,7 +831,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-06-09-workshop-gratuito-5-minuti-e-inizio@chesifacerigno
  la
-DTSTAMP:20261211T000000Z
+DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270609
 DTEND;VALUE=DATE:20270610
 SUMMARY:Workshop gratuito “5 minuti e inizio” – Cerignola
