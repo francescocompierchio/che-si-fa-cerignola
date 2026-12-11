@@ -1397,7 +1397,8 @@ main{max-width:820px}
 #events-container .csf-gallery-controls button{font:inherit;font-size:1.2rem;line-height:1;min-width:44px;min-height:44px;border:1px solid #ffffff36;border-radius:10px;background:#ffffff14;color:#fff;cursor:pointer}
 #events-container .csf-gallery-controls button:disabled{opacity:.35}
 #events-container .csf-gallery-controls button:focus-visible,#events-container .csf-gallery-track:focus-visible{outline:2px solid #ffe09a;outline-offset:-3px}
-#events-container details:not([open]) .csf-gallery-slide:not(:first-child),#events-container details:not([open]) .csf-gallery-controls{display:none}
+#events-container .csf-gallery-slide[hidden],#events-container .csf-gallery-caption[hidden],#events-container .csf-gallery-controls[hidden]{display:none}
+#events-container details:not([open]) .csf-gallery-slide:not([hidden]) ~ .csf-gallery-slide,#events-container details:not([open]) .csf-gallery-controls{display:none}
 #events-container details:not([open]) .csf-gallery-track{overflow:hidden}
 #events-container details:not([open]) .csf-gallery-stage .event-poster{max-height:230px;aspect-ratio:3/4}
 
@@ -4926,9 +4927,9 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
           const poster = document.createElement("img");
           poster.className = ev.inEvidenza ? "event-poster event-poster-full" : "event-poster";
           poster.alt = "Locandina: " + ev.titolo;
-          poster.loading = "lazy";
+          // Lo scroll della scheda decide quando avviare il download: niente secondo lazy-load su un elemento nascosto.
+          poster.loading = "eager";
           poster.decoding = "async";
-          window.CsfMetrics?.observePoster?.(ev,poster);
           poster.referrerPolicy = "no-referrer";
           let imgSrc = locandina.trim();
           const url = new URL(imgSrc, APP_URL), base = new URL("locandine/", APP_URL);
@@ -4938,6 +4939,13 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
           }
           const stage = document.createElement("div");
           stage.className = "csf-poster-stage";
+          stage.hidden = true;
+          const mostraPoster = img => {
+            if (!img.complete || img.naturalWidth <= 0 || img.naturalHeight <= 0) return false;
+            stage.hidden = false;
+            window.CsfMetrics?.observePoster?.(ev,img);
+            return true;
+          };
           const immaginiExtra=(Array.isArray(ev.locandineExtra)?ev.locandineExtra:[]).slice(0,9).flatMap(item=>{
             try{
               const u=new URL(String(item.url||""),APP_URL),root=new URL("locandine/",APP_URL);
@@ -4945,41 +4953,60 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
               return [{url:"locandine/"+u.pathname.slice(root.pathname.length),label:String(item.label||"Locandina").slice(0,80)}];
             }catch(_){return [];}
           });
+          let caricaExtra = () => {};
+          let esitoPoster = () => { mostraPoster(poster); };
+          let errorePoster = () => { stage.hidden = true; };
           if(!immaginiExtra.length)stage.appendChild(poster);
           else{
             stage.classList.add("csf-gallery-stage");
             const track=document.createElement("div");track.className="csf-gallery-track";track.setAttribute("role","region");track.setAttribute("aria-label","Galleria locandine di "+ev.titolo);
-            const first=document.createElement("div");first.className="csf-gallery-slide";first.append(poster);track.append(first);
+            const first=document.createElement("div");first.className="csf-gallery-slide";first.hidden=true;first.append(poster);track.append(first);
             const pics=[];
             for(const item of immaginiExtra){
-              const slide=document.createElement("div");slide.className="csf-gallery-slide";
-              const img=document.createElement("img");img.className="event-poster";img.alt=item.label;img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";
-              slide.append(img);track.append(slide);pics.push([img,item.url]);
+              const slide=document.createElement("div");slide.className="csf-gallery-slide";slide.hidden=true;
+              const img=document.createElement("img");img.className="event-poster";img.alt=item.label;img.loading="eager";img.decoding="async";img.referrerPolicy="no-referrer";
+              slide.append(img);track.append(slide);pics.push([img,item.url,slide]);
             }
-            const total=pics.length+1,caption=document.createElement("span");caption.className="csf-gallery-caption";
+            const caption=document.createElement("span");caption.className="csf-gallery-caption";
             const controls=document.createElement("div");controls.className="csf-gallery-controls";
             const prev=document.createElement("button"),next=document.createElement("button"),counter=document.createElement("span");
             prev.type=next.type="button";prev.textContent="‹";next.textContent="›";prev.setAttribute("aria-label","Locandina precedente");next.setAttribute("aria-label","Locandina successiva");counter.setAttribute("aria-live","polite");
             controls.append(prev,counter,next);stage.append(track,caption,controls);
-            const show=()=>{const i=Math.max(0,Math.min(total-1,Math.round(track.scrollLeft/(track.clientWidth||1))));counter.textContent=(i+1)+" / "+total;prev.disabled=i===0;next.disabled=i===total-1;};
-            const move=delta=>{const i=Math.round(track.scrollLeft/(track.clientWidth||1));track.scrollTo({left:Math.max(0,Math.min(total-1,i+delta))*track.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};
+            const visibili=()=>Array.from(track.children).filter(el=>!el.hidden);
+            const show=()=>{const total=visibili().length,i=Math.max(0,Math.min(total-1,Math.round(track.scrollLeft/(track.clientWidth||1))));counter.textContent=(total?i+1:0)+" / "+total;prev.disabled=i===0;next.disabled=i>=total-1;controls.hidden=total<2;caption.hidden=total<2;caption.textContent=details.open?"Scorri lateralmente · "+total+" locandine":total+" locandine · Apri";};
+            const move=delta=>{const total=visibili().length,i=Math.round(track.scrollLeft/(track.clientWidth||1));track.scrollTo({left:Math.max(0,Math.min(total-1,i+delta))*track.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};
             for(const [btn,delta] of [[prev,-1],[next,1]])btn.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();move(delta);});
             track.addEventListener("scroll",show,{passive:true});
             track.addEventListener("click",e=>{if(details.open){e.preventDefault();e.stopPropagation();}});
             track.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();e.stopPropagation();move(e.key==="ArrowLeft"?-1:1);}});
-            const statoGalleria=()=>{caption.textContent=details.open?"Scorri lateralmente · "+total+" locandine":total+" locandine · Apri";track.tabIndex=details.open?0:-1;if(details.open){for(const [img,src] of pics)if(!img.hasAttribute("src"))img.src=src;}else track.scrollLeft=0;show();};
+            const aggiornaSlide=(img,slide)=>{
+              if(img.complete&&img.naturalWidth>0&&img.naturalHeight>0){slide.hidden=false;mostraPoster(img);}
+              else slide.hidden=true;
+              stage.hidden=!visibili().length;
+              show();
+            };
+            for(const [img,src,slide] of pics){
+              img.addEventListener("load",()=>aggiornaSlide(img,slide));
+              img.addEventListener("error",()=>{slide.hidden=true;stage.hidden=!visibili().length;show();});
+            }
+            caricaExtra=()=>{for(const [img,src] of pics)if(!img.hasAttribute("src"))img.src=src;};
+            esitoPoster=()=>aggiornaSlide(poster,first);
+            errorePoster=()=>{first.hidden=true;stage.hidden=!visibili().length;show();caricaExtra();};
+            const statoGalleria=()=>{track.tabIndex=details.open?0:-1;if(details.open)caricaExtra();else track.scrollLeft=0;show();};
             details.addEventListener("toggle",statoGalleria);statoGalleria();
           }
           summary.insertBefore(stage, title);
-          poster.onerror = () => { stage.hidden = true; };
+          poster.addEventListener("load", esitoPoster);
+          poster.addEventListener("error", errorePoster);
           const caricaLocandina = () => {
-            osservatore?.unobserve(stage);
+            osservatore?.unobserve(summary);
             if (!poster.hasAttribute("src")) poster.src = imgSrc;
+            if (details.open) caricaExtra();
           };
-          // La scheda aperta da un link può caricare la locandina prima dello scroll.
+          // Osserva la scheda visibile, non il riquadro immagine ancora nascosto.
           details.addEventListener("toggle", caricaLocandina);
-          caricamentiLocandine.set(stage, caricaLocandina);
-          if (osservatore && !details.open) osservatore.observe(stage);
+          caricamentiLocandine.set(summary, caricaLocandina);
+          if (osservatore && !details.open) osservatore.observe(summary);
           else caricaLocandina();
         }
 
