@@ -44,6 +44,13 @@ function strumenti(){
  if(sa!==null&&sb!==null&&sa!==sb)return false;
  const ta=norm(titoloVisibile(a)),tb=norm(titoloVisibile(b));
  const la=norm(a.luogo),lb=norm(b.luogo);
+ // Alias di sede documentati per Trani: confronto con la stessa fonte evento,
+ // titolo principale e orario esplicito identici, non con una pagina generica.
+ const gota=norm(a.citta)==="trani"&&[la,lb].every(l=>["gota","gota restaurant beach bar"].includes(l));
+ if(gota&&sa!==null&&sa===sb&&[ta,tb].every(v=>/\bbillionaire night\b/.test(v))){
+   const source=fonteNormalizzata(a.fonteUrl);
+   if(source&&source===fonteNormalizzata(b.fonteUrl)&&source==="https://2night.it/8ddcba-/capodanno-2026-gota-trani.html")return true;
+ }
  const sagraCanosa=ev=>norm(ev.citta)==="canosa di puglia" &&
    /\bsagra (?:della )?(?:sfogliatella|sfegghj[eè]te)\b/.test(norm(ev.titolo)) &&
    /\b(?:piazza vittorio veneto|villa comunale aldo moro)\b/.test(norm(ev.luogo));

@@ -253,6 +253,14 @@ function verificaIdentitaEventi() {
   assert.ok(u.duplicate(show,{...show,titolo:"Cerignola | Meduza"}));
   assert.ok(!u.duplicate(show,{...show,dataTesto:"Ore 20:00"}));
   assert.ok(u.duplicate(a,{...a,dataTesto:"Orario da confermare"}),"Non inventare l'orario mancante");
+  // Coppia reale rilevata nell'archivio pubblico dell'11 dicembre.
+  const gota={titolo:"Billionaire Night – Capodanno",citta:"Trani",luogo:"Gota",dataInizio:"2026-12-31",dataFine:"2026-12-31",dataTesto:"Ore 21:00",fonteUrl:"https://2night.it/8ddcba-/capodanno-2026-gota-trani.html"};
+  const esteso={...gota,titolo:"Billionaire Night – Capodanno 2027 al Gota",luogo:"Gota Restaurant & Beach Bar"};
+  assert.ok(u.duplicate(gota,esteso));
+  assert.deepEqual(u.dedup([gota,esteso]),[gota]);
+  assert.ok(!u.duplicate(gota,{...esteso,fonteUrl:"https://example.test/altro"}));
+  assert.ok(!u.duplicate(gota,{...esteso,dataTesto:"Ore 22:00"}));
+  assert.ok(!u.duplicate(gota,{...esteso,luogo:"Altro locale"}));
 }
 
 async function verificaStaseraCerignola(browser, errors) {
