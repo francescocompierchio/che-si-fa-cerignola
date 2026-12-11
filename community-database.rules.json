@@ -11,6 +11,10 @@
       },
       "liveOpen": {
         ".read": "((auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true) || (auth != null && auth.token.firebase.sign_in_provider == 'anonymous'))"
+      },
+      "creatorAliases": {
+        ".read": "((auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true) || (auth != null && auth.token.firebase.sign_in_provider == 'anonymous'))",
+        ".write": false
       }
     },
     "moderators": {

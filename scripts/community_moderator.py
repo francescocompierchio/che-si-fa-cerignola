@@ -284,7 +284,7 @@ def identity_rules(session,install=False):
     # Rifiuta ogni configurazione sconosciuta. Mai sovrascrivere regole modificate altrove.
     folder=Path(__file__).resolve().parent.parent
     candidate=json.loads((folder/"community-database.rules.json").read_text())
-    versions=("community-database.rules.previous.json","community-database.rules.before-private-chat.json")
+    versions=("community-database.rules.previous.json","community-database.rules.before-private-chat.json","community-database.rules.before-creator.json")
     previous=[json.loads((folder/"docs"/name).read_text()) for name in versions]
     endpoint=URL+"/.settings/rules.json"
     response=session.get(endpoint,timeout=30)
@@ -297,6 +297,68 @@ def identity_rules(session,install=False):
     response=session.get(endpoint,timeout=30)
     if response.status_code!=200 or response.json()!=candidate:raise RuntimeError("rules_verify")
     print("Regole identità Community aggiornate e verificate.",file=__import__("sys").stderr)
+
+def creator_metadata(root):
+    """Pin unico moderatore verificato al primo avvio. Mai trasferire il ruolo automaticamente."""
+    settings=root.setdefault("settings", {})
+    mods=root.get("moderators") or {}
+    active=[uid for uid,value in mods.items() if value is True and re.fullmatch(r"[A-Za-z0-9_-]{1,128}",uid)]
+    uid=settings.get("creatorUid")
+    if uid is None and len(active)==1:
+        uid=active[0]
+        settings["creatorUid"]=uid
+    aliases={}
+    if isinstance(uid,str) and uid in active:
+        live=root.setdefault("liveAliases",{})
+        owners=root.setdefault("liveAliasOwners",{})
+        code=live.get(uid)
+        if code is None:
+            # Registrazione una tantum, atomica con la mappa inversa; stesso formato delle regole live.
+            import secrets
+            code=secrets.token_hex(8)
+            while code in owners:code=secrets.token_hex(8)
+            live[uid]=code
+            owners[code]=uid
+        if isinstance(code,str) and re.fullmatch(r"[0-9a-f]{16}",code) and owners.get(code)==uid:
+            aliases[code]=True
+            aliases[hashlib.sha256(("csfc-guest:"+uid).encode()).hexdigest()[:12]]=True
+    if aliases:settings["creatorAliases"]=aliases
+    else:settings.pop("creatorAliases",None)
+
+def sync_creator(session):
+    # Letture circoscritte; la snapshot completa con ETag serve soltanto per una modifica effettiva.
+    def read(path):
+        response=session.get(URL+"/"+path+".json",timeout=15)
+        if response.status_code!=200:raise RuntimeError("creator_metadata_read")
+        return response.json()
+    mods=read("moderators") or {}
+    pinned=read("settings/creatorUid")
+    published=read("settings/creatorAliases") or {}
+    uid=pinned if isinstance(pinned,str) else None
+    if uid and mods.get(uid) is True and re.fullmatch(r"[A-Za-z0-9_-]{1,128}",uid):
+        code=read("liveAliases/"+uid)
+        if isinstance(code,str) and re.fullmatch(r"[0-9a-f]{16}",code) and read("liveAliasOwners/"+code)==uid:
+            expected={code:True,hashlib.sha256(("csfc-guest:"+uid).encode()).hexdigest()[:12]:True}
+            if published==expected:return
+    elif pinned is not None and not published:return
+    elif pinned is None and sum(v is True for v in mods.values())!=1 and not published:return
+    for _ in range(3):
+        root,etag=snapshot(session)
+        before=json.dumps(root,sort_keys=True)
+        creator_metadata(root)
+        if json.dumps(root,sort_keys=True)==before:return
+        response=session.put(URL+"/.json",headers={"If-Match":etag},json=root,timeout=30)
+        if response.status_code==200:
+            print("Community: identità pubblica creatore sincronizzata.",file=__import__("sys").stderr)
+            return
+        if response.status_code!=412:raise RuntimeError("creator_metadata_write")
+    raise RuntimeError("concurrent_updates")
+
+def sync_creator_safely(session):
+    try:sync_creator(session)
+    except Exception:
+        # Non interrompe mai la moderazione e non espone identità o contenuti.
+        print("Community: sincronizzazione creatore non confermata.",file=__import__("sys").stderr)
 
 def probe_once(session):
     opened=session.get(URL+"/settings/open.json",timeout=15)
@@ -351,6 +413,15 @@ def run(session):
     raise RuntimeError("concurrent_updates")
 
 def self_test():
+    owner={"settings":{},"moderators":{"owner":True}}
+    creator_metadata(owner)
+    code=owner["liveAliases"]["owner"]
+    assert owner["settings"]["creatorUid"]=="owner" and owner["liveAliasOwners"][code]=="owner"
+    assert owner["settings"]["creatorAliases"][code] is True and len(owner["settings"]["creatorAliases"])==2
+    before=json.dumps(owner,sort_keys=True);creator_metadata(owner);assert json.dumps(owner,sort_keys=True)==before
+    owner["moderators"]["other"]=True;creator_metadata(owner);assert owner["settings"]["creatorUid"]=="owner"
+    owner["moderators"]["owner"]=False;creator_metadata(owner);assert "creatorAliases" not in owner["settings"] and owner["settings"]["creatorUid"]=="owner"
+    ambiguous={"settings":{},"moderators":{"a":True,"b":True}};creator_metadata(ambiguous);assert "creatorUid" not in ambiguous["settings"]
     states=iter(["no","no","yes"])
     clock=[0]
     sleeps=[]
@@ -446,10 +517,11 @@ if __name__=="__main__":
         if a.mode=="self-test":self_test()
         elif a.mode=="model-test":model_test()
         elif a.mode=="enable-live":
-            session=client();identity_rules(session,install=True);enable_live(session)
+            session=client();identity_rules(session,install=True);enable_live(session);sync_creator_safely(session)
         elif a.mode in ("probe","watch"):
             session=client()
             identity_rules(session,install=True)
+            sync_creator_safely(session)
             result=watch_queue(lambda:probe_once(session)) if a.mode=="watch" else ("yes" if probe_once(session)=="yes" else "no")
             print("pending="+result)
         else:run(client())

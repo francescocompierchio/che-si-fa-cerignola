@@ -44,18 +44,25 @@
   let authInit,persistenceLimited=false;
   const stop=()=>{generation++;for(const f of off.splice(0))f();feed.replaceChildren();older.hidden=true;mod.replaceChildren();if(db)db.goOffline();};
   const error=()=>{status.textContent="Chat non disponibile. Riprova.";connection.textContent="Non connessa";connection.setAttribute("data-connected","false");};
-  const listen=(q,cb)=>{q.on("value",cb,error);const cancel=()=>{q.off("value",cb);const i=off.indexOf(cancel);if(i>=0)off.splice(i,1);};off.push(cancel);return cancel;};
+  const listen=(q,cb,onError=error)=>{q.on("value",cb,onError);const cancel=()=>{q.off("value",cb);const i=off.indexOf(cancel);if(i>=0)off.splice(i,1);};off.push(cancel);return cancel;};
   function button(label,fn){const n=$("button",label,{type:"button"});n.addEventListener("click",async()=>{n.disabled=true;try{await fn();}catch{error();}finally{n.disabled=false;}});return n;}
   function safeText(v){return typeof v==="string"?v:"";}
-  // Solo presentazione: il codice originale resta invariato per identità, ban e storico.
-  const animals="Alce Cane Gatto Panda Volpe Orso Koala Geco Tasso Lupo Riccio Gufo Corvo Cervo Falco Delfino Lontra Pinguino Polpo Tigre Leone Kiwi Lama Camaleonte Capibara Lemure Squalo Drago Goku Pupazzo Scorbiatto Folletto Robot Ninja Pirata Mago Yeti Dinosauro Scoiattolo Coniglio Criceto Procione Coyote Fenice Grifone Unicorno Tapiro PandaRosso Bisonte Tricheco Pellicano Pappagallo Iguana Rospo Axolotl Marmotta Suricato Gabbiano Canguro Tucano Coccodrillo Ranocchio Astronauta Samurai".split(" ");
-  const traits="Cosmico Sprint Pop Turbo Magico Saggio Allegro Gentile Curioso Solare Lunare Stellare Segreto Rapido Calmo Ribelle Nobile Mitico Elettrico Galattico Agile Sognatore Viaggiatore Notturno Brillante Fortunato Creativo Spaziale Zen Rock Funky Jazz Disco Vintage Pixel Glitch Rocket Flash Misterioso Coraggioso Felice Sorridente Saltellante Volante Cantante Ballerino Esploratore Avventuroso Goloso Frizzante Croccante Morbido Piumato Pacifico Sportivo Sprintoso Scattante Leggero Vivace Sveglio Tranquillo Sonoro Colorato Fantastico".split(" ");
-  const colors="Blu Verde Oro Argento Corallo Ambra Indaco Viola Rame Rubino Smeraldo Perla Turchese Grafite Acqua Cobalto Zaffiro Ametista Ocra Avorio Menta Lime Mango Cielo".split(" ");
+  // Solo presentazione: nessun cambiamento a identità, storico, ban o autorizzazioni.
+  const nickTitles="DJ|Capitan|Mastro|Boss|Super|Dottor|Professor|Sir|Zio|Don|Mister|Chef|Maestro|Baron|Conte|Re|Ninja|Agente|Coach|Bard|Turbo|Comandante|Cavaliere|Astronauta".split("|");
+  const nickNames="Pinguino|Gatto|Polpo|Capibara|Procione|Criceto|Panda|Koala|Lama|Geco|Riccio|Gabbiano|Tucano|Tasso|Gufo|Alce|Yeti|Drago|Ninja|Robot|Folletto|Pirata|Dinosauro|Coccodrillo|Ranocchio|Canguro|Scoiattolo|Coniglio|Tricheco|Suricato|Axolotl|Cane|Pupazzo|Goku|Orso|Lupo|Gorilla|Rospo|Camaleonte|Pappagallo|Tapiro|Bisonte|Cervo|Falco|Corvo|Delfino|Squalo|Leone|Tigre|Rinoceronte|Ippopotamo|GattoMiao|Tostapane|Panzerotto|Tramezzino|Biscotto|Cannolo|Cornetto|Calzino|Piumino|Popcorn|Cavatello|Tarallo|Pistacchio".split("|");
+  const nickTwists="in Ciabatte|in Pigiama|col Papillon|al Bar|in Discoteca|col Caffè|in Vacanza|sul Divano|in Tuta|col Gelato|in Vespa|col Cappello|coi Baffi|in Pizzeria|sulla Luna|col Kazoo|in Mongolfiera|col Ciuffo|in Fuga|in Ritardo|in Comitiva|al Karaoke|con la Pizza|col Tamburo|col Sax|in Pattini|col Mantello|col Monocolo|col Casco|in Missione|al Chiosco|col Megafono|in Infradito|col Pancione|sul Trampolino|col Biscotto|sul Monopattino|in Bermuda|in Vestaglia|in Festa|al Buffet|col Panino|in Motorino|col Ventaglio|in Pista|col Microfono|col Cravattino|in Salotto|al Jukebox|sul Tetto|col Palloncino|con le Cuffie|col Tutu|al Cinema|col Mestolo|in Bicicletta|col Frullato|in Marsupio|col Grembiule|sulla Nuvola|col Boomerang|sul Gommone|con la Tromba|col Corno".split("|");
+  let creatorAliases=new Set();
+  function aliasCode(nick){return /^Ospite ([0-9a-f]{12}|[0-9a-f]{16})$/.exec(safeText(nick))?.[1]||null;}
+  function isCreatorNick(nick){const code=aliasCode(nick);return !!code&&creatorAliases.has(code);}
   function friendlyName(nick){
-    if(safeText(nick).includes("@"))return "Utente";
-    const m=/^Ospite ([0-9a-f]{12}|[0-9a-f]{16})$/.exec(safeText(nick));if(!m)return safeText(nick);
-    const h=m[1];let n=2166136261;for(const ch of h){n=Math.imul(n^ch.charCodeAt(0),16777619)>>>0;}
-    return animals[n%animals.length]+" "+traits[Math.floor(n/animals.length)%traits.length]+" "+colors[Math.floor(n/(animals.length*traits.length))%colors.length];
+    const h=aliasCode(nick);if(!h)return "Utente";
+    let n=2166136261;for(const ch of h){n=Math.imul(n^ch.charCodeAt(0),16777619)>>>0;}
+    return nickTitles[n%nickTitles.length]+" "+nickNames[Math.floor(n/nickTitles.length)%nickNames.length]+" "+nickTwists[Math.floor(n/(nickTitles.length*nickNames.length))%nickTwists.length];
+  }
+  function displayName(nick){return isCreatorNick(nick)?"Che Si Fa Cerignola":friendlyName(nick);}
+  function updateIdentity(){
+    const creator=moderator&&((liveAlias&&creatorAliases.has(liveAlias))||(legacyAlias&&creatorAliases.has(legacyAlias)));
+    identity.textContent=creator?"Tu: Creatore":moderator?"Modalità amministratore":liveAlias?"Tu: "+friendlyName("Ospite "+liveAlias):"Il tuo nome sarà assegnato automaticamente.";
   }
   function checkText(t){return t.length>0&&t.length<=300&&!/(https?:|www\.|[\w.+-]+@[\w.-]+\.[a-z]{2,}|\d[\d\s-]{7,}\d)/i.test(t);}
   async function loadAuth(){
@@ -95,7 +102,7 @@
     return authInit;
   }
   async function refresh(){
-    stop();const g=generation;moderator=false;blocked=false;
+    stop();const g=generation;moderator=false;blocked=false;creatorAliases=new Set();
     const signed=!!user;
     guestActive=false;liveActive=false;liveAlias=null;legacyAlias=null;lastSend=0;connection.textContent="Connessione…";connection.setAttribute("data-connected","false");
     login.hidden=(guestMode&&!adminEntry)||(signed&&!user.isAnonymous);login.textContent=guestMode&&adminEntry?"Accesso amministratore":"Accedi con Google";login.disabled=false;rulesNotice.hidden=false;logout.hidden=!signed||!!user.isAnonymous;form.hidden=true;mod.hidden=true;browserHint.hidden=login.hidden||signed;
@@ -118,7 +125,7 @@
         if(g!==generation||panel.hidden)return;
         liveAlias=/^[0-9a-f]{16}$/.test(alias.val()||"")?alias.val():null;lastSend=Number(rate.val()?.createdAt)||0;
       }
-      identity.textContent=moderator?"Modalità amministratore":liveAlias?"Tu: "+friendlyName("Ospite "+liveAlias):"Il tuo nome sarà assegnato automaticamente.";
+      updateIdentity();
       status.textContent=liveActive?"":persistenceLimited?"Accesso riuscito. Il browser potrebbe non conservare la sessione.":"Controllo automatico prima della pubblicazione.";form.hidden=false;send.disabled=false;
       const feedPath="guestPublished";
       listen(db.ref(".info/connected"),s=>{if(g!==generation||panel.hidden)return;const connected=s.val()===true;connection.textContent=connected?(liveActive?"● In diretta":"● Connessa"):"Riconnessione…";connection.setAttribute("data-connected",String(connected));});
@@ -135,7 +142,8 @@
         if(!rows.length){feed.append($("div","Inizia la conversazione! Quali eventi consigli?",{class:"csfc-empty"}));return;}
         for(const [key,v] of rows){
           const a=$("article"),h=$("div",null,{class:"csfc-row"});
-          h.append($("strong",friendlyName(v.nick)));
+          h.append($("strong",displayName(v.nick)));
+          if(isCreatorNick(v.nick))h.append($("span","♛ Creatore",{class:"csfc-creator-badge","aria-label":"Creatore di Che Si Fa Cerignola"}));
           a.classList.add("csfc-bubble");
           const own=guestActive&&((liveAlias&&v.nick==="Ospite "+liveAlias)||(legacyAlias&&v.nick==="Ospite "+legacyAlias));
           if(own)a.classList.add("csfc-bubble-own");
@@ -167,6 +175,12 @@
       }
       older.onclick=()=>{const index=desiredPages-1;const before=bounds.get(index);if(!before||older.hidden)return;older.hidden=true;desiredPages++;subscribePage(index+1,before);};
       subscribePage(0,null);
+      // Identità del creatore verificata dal server; nessuna UID pubblicata.
+      listen(db.ref("settings/creatorAliases"),s=>{
+        if(g!==generation||panel.hidden)return;
+        creatorAliases=new Set(Object.entries(s.val()||{}).filter(([code,value])=>/^[0-9a-f]{12}$|^[0-9a-f]{16}$/.test(code)&&value===true).map(([code])=>code));
+        updateIdentity();renderFeed(false);
+      },()=>{creatorAliases=new Set();if(g===generation&&!panel.hidden){updateIdentity();renderFeed(false);}});
       listen(db.ref("submissions/"+user.uid),s=>{
         const v=s.val();if(liveActive){if(v?.state==="pending")status.textContent="Chat live attiva. Un invio precedente è ancora in verifica.";return;}send.disabled=v?.state==="pending";
         if(v?.state==="pending")status.textContent="Messaggio ricevuto. Il controllo può richiedere alcuni minuti o più se il servizio è occupato.";
@@ -184,7 +198,7 @@
             const a=$("article");a.append($("p","Messaggio segnalato: "+safeText(v.messageId)));
             const details=$("p","Caricamento del contenuto segnalato…");a.append(details);
             Promise.all([db.ref("published/"+v.messageId).once("value"),guestMode?db.ref("guestPublished/"+v.messageId).once("value"):Promise.resolve(null)]).then(([legacy,guest])=>{
-              const m=guest?.val()||legacy.val();details.textContent=m?friendlyName(m.nick)+": "+safeText(m.text):"Messaggio già rimosso.";
+              const m=guest?.val()||legacy.val();details.textContent=m?displayName(m.nick)+": "+safeText(m.text):"Messaggio già rimosso.";
             }).catch(()=>{details.textContent="Contenuto non disponibile.";});
             a.append(button("Rimuovi messaggio",async()=>{if(!confirm("Rimuovere questo messaggio?"))return;const ch={};ch["published/"+v.messageId]=null;if(guestMode)ch["guestPublished/"+v.messageId]=null;ch["authors/"+v.messageId]=null;ch["reports/"+uid+"/state"]="resolved";await db.ref().update(ch);}),button("Sospendi autore e rimuovi",async()=>{
               if(!confirm("Sospendere l'autore e rimuovere il messaggio?"))return;
@@ -218,7 +232,7 @@
         const id=db.ref("guestPublished").push().key,ts=firebase.database.ServerValue.TIMESTAMP,changes={};
         changes["guestPublished/"+id]={nick:"Ospite "+liveAlias,text:t,createdAt:ts};changes["authors/"+id]=user.uid;changes["liveReview/"+id]=true;changes["liveRate/"+user.uid]={messageId:id,createdAt:ts};
         if(!previousAlias){changes["liveAliases/"+user.uid]=liveAlias;changes["liveAliasOwners/"+liveAlias]=user.uid;}
-        await db.ref().update(changes);lastSend=Date.now();msg.value="";status.textContent="";identity.textContent=(moderator?"Amministratore · ":"Tu: ")+friendlyName("Ospite "+liveAlias);feed.scrollTop=feed.scrollHeight;
+        await db.ref().update(changes);lastSend=Date.now();msg.value="";status.textContent="";updateIdentity();feed.scrollTop=feed.scrollHeight;
       }catch{liveAlias=previousAlias;status.textContent="Invio non riuscito: attendi qualche secondo e riprova.";}
       finally{send.disabled=false;}return;
     }

@@ -32,8 +32,8 @@ test("config Community separata e disattivazione sicura: nessun accesso DOM o Fi
 test("modulo collegato senza modificare la logica eventi",()=>{
   const h=read("index.html");
   assert.ok(h.includes('src="community-config.js?v=4"'));
-  assert.ok(h.includes('src="community.js?v=16"'));
-  assert.ok(h.indexOf('src="community-config.js?v=4"')<h.indexOf('src="community.js?v=16"'));
+  assert.ok(h.includes('src="community.js?v=17"'));
+  assert.ok(h.indexOf('src="community-config.js?v=4"')<h.indexOf('src="community.js?v=17"'));
 });
 test("regole effettive su emulatore: autorizzazioni, coda e segnalazioni",{skip:process.env.CSFC_EMULATOR!=="1"},async()=>{
   assert.match(process.env.FIREBASE_DATABASE_EMULATOR_HOST||"",/^127\.0\.0\.1:\d+$/);
@@ -208,6 +208,12 @@ for(const [adminEntry,liveMode] of [[false,false],[true,false],[false,true]])tes
     }});
     assert.equal(nodes.filter(n=>n.tag==="button"&&n.textContent==="Elimina").length,1);
     assert.ok(!nodes.some(n=>n.tag==="strong"&&n.textContent.includes("@")));
+    assert.ok(nodes.some(n=>n.tag==="strong"&&/^(DJ|Capitan|Mastro|Boss|Super|Dottor|Professor|Sir|Zio|Don|Mister|Chef|Maestro|Baron|Conte|Re|Ninja|Agente|Coach|Bard|Turbo|Comandante|Cavaliere|Astronauta) /.test(n.textContent)));
+    const names=nodes.filter(n=>n.tag==="strong").map(n=>n.textContent);
+    listeners.get("settings/creatorAliases")({val:()=>({["02".repeat(8)]:true})});
+    assert.ok(nodes.some(n=>n.tag==="span"&&n.textContent==="♛ Creatore"));
+    assert.ok(nodes.some(n=>n.tag==="strong"&&n.textContent==="Che Si Fa Cerignola"));
+    assert.ok(!nodes.find(n=>n.id==="csfc-identity").textContent.includes("Creatore"),"L’utente normale non ottiene il ruolo");
   }
   await toggle.onclick();await toggle.onclick();assert.equal(signins,1);assert.equal(navigations,0);assert.equal(login.hidden,true);
 });
@@ -243,6 +249,12 @@ test("chat live: pubblicazione atomica visibile a due utenti, identità, storico
     assert.deepEqual(Object.keys(publicMsg).sort(),["createdAt","nick","text"]);
     await assertFails(get(feed(outsider)));await assertFails(get(ref(bob,"authors/"+id)));
     await assertFails(get(ref(bob,"liveAliasOwners/"+alias)));await assertFails(get(ref(bob,"liveReview/"+id)));
+    await env.withSecurityRulesDisabled(async ctx=>{await set(ref(ctx.database(),"settings/creatorAliases"),{[alias]:true});await set(ref(ctx.database(),"settings/creatorUid"),"owner");});
+    assert.equal((await assertSucceeds(get(ref(bob,"settings/creatorAliases")))).val()[alias],true);
+    await assertFails(get(ref(outsider,"settings/creatorAliases")));
+    await assertFails(get(ref(bob,"settings/creatorUid")));
+    await assertFails(set(ref(bob,"settings/creatorAliases/"+alias2),true));
+    await assertFails(set(ref(mod,"settings/creatorAliases/"+alias2),true));
     await assertFails(update(ref(bob),payload("live-b",id2,alias)));
     await assertFails(update(ref(alice),payload("live-a",id3,alias,"Ancora",false)));
     await assertSucceeds(update(ref(bob),payload("live-b",id2,alias2,"Buonasera")));
