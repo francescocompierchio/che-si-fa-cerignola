@@ -21,7 +21,7 @@ async function verificaAnalytics(browser) {
       await page.waitForLoadState("load");
       assert.equal(requests,expected,"GA4 solo dopo consenso sul dominio ufficiale");
       assert.equal(await page.evaluate(()=>window["ga-disable-G-M2QBFBHQXQ"]),expected===0);
-      assert.ok(await page.locator("#csf-consent").isHidden());
+      assert.equal(await page.locator("#csf-consent").isVisible(),!choice&&!excluded,"Invito visibile soltanto senza scelta sul dominio pubblico");
       if(!choice&&!excluded){
         await page.locator("#csf-consent-shortcut").click();
         assert.ok(await page.locator("#csf-consent").isVisible());
@@ -32,6 +32,33 @@ async function verificaAnalytics(browser) {
         assert.equal(requests,1);
       }
     }finally{await page.close();}
+  }
+  // Primo accesso diretto a una pagina SEO: nessun hit prima della scelta,
+  // consenso persistente dopo ricarica, rifiuto e revoca rispettati.
+  for(const path of ["","eventi/cerignola.html"]){
+    for(const choice of ["yes","no"]){
+      const page=await browser.newPage({serviceWorkers:"block"});
+      let requests=0;
+      try{
+        await page.route("**/*",route=>route.abort());
+        await page.route(site+path,route=>route.fulfill({contentType:"text/html",body:html.replace('<body>','<body><main></main>')}));
+        await page.route(site+"metrics.js",route=>route.fulfill({path:"metrics.js"}));
+        await page.route("https://www.googletagmanager.com/gtag/js?*",route=>{requests++;return route.fulfill({contentType:"application/javascript",body:"/* tag simulato; nessun invio reale */"});});
+        await page.goto(site+path);
+        assert.equal(requests,0);
+        assert.ok(await page.locator("main #csf-consent").isVisible());
+        await Promise.all([page.waitForNavigation({waitUntil:"load"}),page.locator("#csf-consent-"+choice).click()]);
+        assert.equal(requests,choice==="yes"?1:0);
+        assert.equal(await page.evaluate(()=>localStorage.getItem("csf_statistiche_consent_v1")),choice);
+        assert.ok(await page.locator("#csf-consent").isHidden());
+        if(choice==="yes"){
+          await page.locator("#csf-consent-settings").click();
+          await Promise.all([page.waitForNavigation({waitUntil:"load"}),page.locator("#csf-consent-no").click()]);
+          assert.equal(requests,1);
+          assert.equal(await page.evaluate(()=>window["ga-disable-G-M2QBFBHQXQ"]),true);
+        }
+      }finally{await page.close();}
+    }
   }
 }
 

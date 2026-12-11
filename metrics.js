@@ -194,10 +194,19 @@ if(typeof module==="object"&&module.exports){module.exports={csfEventStatsKey,cs
      const views=document.createElement("script");views.src=basePath+"public-views.js?v=32";views.async=true;document.body.appendChild(views);
    }
    if(!banner)return;
-   // Nessun banner automatico. Le statistiche dettagliate richiedono consenso esplicito.
-   banner.hidden=true;
+   // Invito non modale, soltanto su pagine pubbliche e senza una scelta precedente.
+   // GA4 resta disattivato finché non viene premuto il pulsante di consenso.
+   const publicPage=sitePage!==null&&/^(?:index\.html|eventi\/.*)?$/.test(sitePage);
+   const invite=publicPage&&!choice&&!excluded();
+   banner.hidden=!invite;
+   if(invite){
+     const main=document.querySelector("main");
+     if(main&&!main.contains(banner))main.prepend(banner);
+     banner.style.margin="0 0 12px";
+     banner.style.padding="12px";
+   }
    const info=banner.querySelector("p");
-   if(info)info.textContent="I contatori pubblici Firebase e Cloudflare Web Analytics misurano aperture, connessioni e tempo in primo piano in forma aggregata, senza cookie statistici aggiuntivi. Puoi rifiutare tutte le statistiche oppure consentire anche quelle dettagliate di Google Analytics. Il rifiuto non limita le funzionalità.";
+   if(info)info.textContent="Aiutaci a migliorare l’app: se acconsenti, Google Analytics usa cookie per misurare visitatori, ritorni e interazioni. Firebase e Cloudflare misurano già aperture e connessioni aggregate senza cookie statistici. Puoi rifiutare tutte le statistiche o continuare a navigare senza scegliere: nessuna funzione è limitata.";
    document.getElementById("csf-consent-yes").textContent="Consenti anche statistiche dettagliate";
    document.getElementById("csf-consent-no").textContent="Rifiuta tutte le statistiche";
    document.getElementById("csf-consent-yes").addEventListener("click",()=>decide("yes"));
@@ -209,8 +218,7 @@ if(typeof module==="object"&&module.exports){module.exports={csfEventStatsKey,cs
      banner.scrollIntoView({block:"center"});
    };
    document.getElementById("csf-consent-settings")?.addEventListener("click",openPreferences);
-   // Collegamento discreto nella riga già presente dell'intestazione: non è
-   // un popup e non ricompare a chi ha già espresso una scelta (sì o no).
+   // Collegamento discreto per ritrovare il pannello anche durante la navigazione.
    const kicker=document.querySelector?.(".csf-hero-kicker");
    if(kicker&&!choice&&!excluded()){
      const row=document.createElement("div");
