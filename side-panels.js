@@ -137,7 +137,16 @@
   const w=document.documentElement.clientWidth,h=innerHeight,base=Math.round(h*.48);
   const height=48,width=44,margin=4;
   const rects=[];
+  const visibleCards=new Map();
   for(const el of document.querySelectorAll("button:not(.csf-side-swipe),a[href],input,select,textarea,summary,[role=button],[contenteditable=true],.top-nav,.mobile-dock")){
+   const card=el.closest("#events-container > details");
+   if(card){
+    if(!visibleCards.has(card)){
+     const bounds=card.getBoundingClientRect();
+     visibleCards.set(card,bounds.bottom>0&&bounds.top<h);
+    }
+    if(!visibleCards.get(card))continue;
+   }
    const r=el.getBoundingClientRect();
    if(r.width>0&&r.height>0&&r.bottom>0&&r.top<h&&(r.left<width||r.right>w-width))rects.push(r);
   }
