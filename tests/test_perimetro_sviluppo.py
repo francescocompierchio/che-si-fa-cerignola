@@ -48,6 +48,32 @@ class SviluppoScope(unittest.TestCase):
                              (candidate + raw("admin.html"), branch)):
             with self.assertRaises(ValueError):
                 scope.validate_raw(altered, ref)
+
+    def test_seo_release_one_time_only(self):
+        candidate = (
+            b":000000 100644 0000000000000000000000000000000000000000 "
+            b"151368748c0acf65167bc9d3c01c6077fd98c80f A\0favicon.ico\0"
+            b":100644 100644 81340e02abe380049a6ab4795bad8bdea33324e2 "
+            b"547fc07d1a3f0eeb5b4aceb420787f5057875a83 M\0genera_pagine_eventi.js\0"
+            b":100644 100644 ec4c19e95d0b88d6cbc0a17200552048557a48b2 "
+            b"7d2ad566cb97a5b27cb70e4b7342bf8a5596550d M\0tests/seo-integrity.cjs\0"
+        )
+        branch = "sviluppo/seo-tecnico-cerignola-20261211"
+        self.assertEqual(scope.validate_raw(candidate, branch), {
+            "favicon.ico", "genera_pagine_eventi.js", "tests/seo-integrity.cjs",
+        })
+        variants = {
+            "ramo diverso": (candidate, "sviluppo/altro"),
+            "base diversa": (candidate.replace(b"81340e02", b"deadbeef", 1), branch),
+            "contenuto diverso": (candidate.replace(b"547fc07d", b"deadbeef", 1), branch),
+            "modalità diversa": (candidate.replace(b":000000 100644", b":000000 120000", 1), branch),
+            "file in più": (candidate + raw("index.html"), branch),
+            "file in meno": (candidate[candidate.index(b"favicon.ico\0") + len(b"favicon.ico\0"):], branch),
+        }
+        for label, (altered, ref) in variants.items():
+            with self.subTest(label=label), self.assertRaises(ValueError):
+                scope.validate_raw(altered, ref)
+
     def test_current_index_supported(self):
         html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
         scope.validate_index(html, html)

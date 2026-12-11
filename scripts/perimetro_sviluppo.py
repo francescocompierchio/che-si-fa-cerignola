@@ -44,6 +44,10 @@ MODERATION_SEO_RAW = (
     b":100644 100644 be80b7e27702e985e6e3e9a15a0ead0d7c491a7e 6a2804f3c423a6a41d2b7ab52c4e208e12fec844 M\0tests/event-moderation.cjs\0"
 )
 
+# PR #297: ramo e impronta del diff Git raw completo revisionato.
+SEO_RELEASE_BRANCH = "sviluppo/seo-tecnico-cerignola-20261211"
+SEO_RELEASE_DIFF = "ac1f7a2132d9e481944ecc9d954c8a5836fdbbc1a904f02bc148c6087cc86215"
+
 
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
@@ -63,6 +67,7 @@ def validate_raw(raw, branch=""):
         ("sviluppo/operazioni-eventi-github-20261207", "84edf26064f0ecb11207125467ab4622c8b8fc94822e01eac97b054dc3da1ab9"),
         ("sviluppo/editoriale-trigger-main-20261207", "ab99fa9c1b0d1ce5c32fffc238a9d794db2b86c4ff45e3251a0f7ad69a532c03"),
     }
+    seo_release = branch == SEO_RELEASE_BRANCH and hashlib.sha256(raw).hexdigest() == SEO_RELEASE_DIFF
     fields = raw.split(b"\0")
     if fields[-1] != b"":
         raise ValueError("Diff Git non terminato")
@@ -77,7 +82,7 @@ def validate_raw(raw, branch=""):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
         if ((path not in ALLOWED and not migration and not counters and not moderation and
-             not event_operations) or new != "100644" or
+             not event_operations and not seo_release) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
                 path in changed):
             raise ValueError("Modifica fuori perimetro: " + repr(path))
