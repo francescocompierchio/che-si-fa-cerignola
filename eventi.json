@@ -2167,6 +2167,20 @@
   },
   {
     "tipoContenuto": "evento",
+    "citta": "Canosa di Puglia",
+    "categoria": "Natura & Escursioni",
+    "titolo": "Trekking e passeggiate tra storie di cavalieri, principi, tesori millenari",
+    "dataTesto": "Mer 02 Giu 2027",
+    "dataInizio": "2027-06-02",
+    "dataFine": "2027-06-02",
+    "luogo": "Quando: dal 02/06 al 02/06",
+    "indirizzoMappa": "Quando: dal 02/06 al 02/06, Canosa di Puglia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Hai pensato di trascorrere la giornata del 2 Giugno p.v. in modo differente dal solito?",
+    "fonteUrl": "https://www.paesionline.it/italia/sport-e-outdoor-canosa_di_puglia/trekking_e_passeggiate_tra_storie_di_cavalieri_principi_tesori_millenari"
+  },
+  {
+    "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Attività diurne",
     "titolo": "Workshop gratuito “5 minuti e inizio”",
