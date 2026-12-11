@@ -80,7 +80,7 @@ jobs:
         run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
 
   prepara_candidato:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/fix/pubblica-playlist-club-20261211' && github.repository == 'francescocompierchio/che-si-fa-cerignola'
+    if: github.repository == 'francescocompierchio/che-si-fa-cerignola' && ((github.event_name == 'push' && github.ref == 'refs/heads/fix/pubblica-playlist-club-20261211') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'fix/pubblica-playlist-club-20261211'))
     needs: collaudo
     runs-on: ubuntu-24.04
     timeout-minutes: 8
@@ -89,7 +89,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
       - name: Prepara i soli MP3 ottimizzati sul ramo candidato
         shell: bash
@@ -97,7 +97,7 @@ jobs:
           set -euo pipefail
           branch=fix/pubblica-playlist-club-20261211
           git fetch origin "$branch"
-          test "$(git rev-parse "origin/$branch")" = "$GITHUB_SHA"
+          test "$(git rev-parse "origin/$branch")" = "$(git rev-parse HEAD)"
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
           python3 audio/ottimizza_italy.py
           git add -- audio/*-by-ende-dot-app.mp3 audio/playlist-v2.json audio/CREDITI.md
