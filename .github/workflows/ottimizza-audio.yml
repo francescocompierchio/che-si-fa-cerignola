@@ -1,7 +1,7 @@
 name: Ottimizza musica di sottofondo
 on:
   pull_request:
-    branches: [main]
+    branches: [main, fix/pubblica-playlist-club-20261211]
     paths: ['audio/ottimizza_italy.py','.github/workflows/ottimizza-audio.yml']
   push:
     branches: [main]
@@ -78,3 +78,31 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
+
+  prepara_candidato:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/fix/pubblica-playlist-club-20261211' && github.repository == 'francescocompierchio/che-si-fa-cerignola'
+    needs: collaudo
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Prepara i soli MP3 ottimizzati sul ramo candidato
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=fix/pubblica-playlist-club-20261211
+          git fetch origin "$branch"
+          test "$(git rev-parse "origin/$branch")" = "$GITHUB_SHA"
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python3 audio/ottimizza_italy.py
+          git add -- audio/*-by-ende-dot-app.mp3 audio/playlist-v2.json audio/CREDITI.md
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "CSF audio"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Prepara i tre MP3 Club ottimizzati e verificati"
+          git push origin "HEAD:refs/heads/$branch"
