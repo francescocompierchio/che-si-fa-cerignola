@@ -587,6 +587,21 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-03-16-cerignola-malin
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-03-31-il-sangue-mai-lavato@chesifacerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:“Il sangue mai lavato” – Cerignola
+LOCATION:Multisala Corso\, Cerignola
+DESCRIPTION:Mer 31 Mar 2027\nIngresso gratuito - prenotazione obbligatoria\
+ nAccesso: Ingresso gratuito\nVerifica variazioni\, orari e fonte nella sch
+ eda.\nhttps://chesifacerignola.it/eventi/cerignola-2027-03-31-il-sangue-ma
+ i-lavato.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-03-31-il-sangue-mai-l
+ avato.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-04-02-cerignola-ripetizioni-d-amore-ditemi-se-ho-capito-
  bene-angelo-mellone@chesifacerignola
 DTSTAMP:20261211T000000Z

@@ -1844,6 +1844,20 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335530.html"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Attività diurne",
+    "titolo": "“Il sangue mai lavato”",
+    "dataTesto": "Mer 31 Mar 2027",
+    "dataInizio": "2027-03-31",
+    "dataFine": "2027-03-31",
+    "luogo": "Multisala Corso",
+    "indirizzoMappa": "Multisala Corso, Cerignola",
+    "costo": "Ingresso gratuito",
+    "descrizione": "Ingresso gratuito - prenotazione obbligatoria",
+    "fonteUrl": "https://comune.cerignola.fg.it/vivere-il-comune/eventi/il-sangue-mai-lavato/"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/335502_20261103_164919.jpg",
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
