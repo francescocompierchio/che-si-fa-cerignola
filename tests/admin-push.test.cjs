@@ -1,7 +1,7 @@
 "use strict";
 const test=require("node:test");
 const assert=require("node:assert/strict");
-const {privateStateRules,pendingHashes,computeChanges,message,safeDiagnostic}=require("../scripts/admin-push.cjs");
+const {privateStateRules,pendingHashes,computeChanges,message,safeDiagnostic,checkSummary}=require("../scripts/admin-push.cjs");
 test("stato privato: nessuna concessione superiore o wildcard",()=>{
   assert.equal(privateStateRules({rules:{}}),true);
   assert.equal(privateStateRules({rules:{".read":false,adminPushState:{".read":false,".write":false}}}),true);
@@ -48,4 +48,13 @@ test("stato vuoto RTDB: ripristino legacy e marker persistente",()=>{
     assert.throws(()=>computeChanges(invalid,recipient,current),/invalid-state/);
   }
   assert.throws(()=>computeChanges({recipient:"r",updatedAt},"r",current),/invalid-state/);
+});
+
+test("diagnostica aggregata senza chiavi, contenuti o destinatario",()=>{
+  const current=pendingHashes({segnalazioneRiservata:true});
+  const output=checkSummary(current,{first:false,newCount:1});
+  assert.match(output,/Coda osservata: 1 richieste; nuove rispetto allo stato salvato: 1/);
+  assert.ok(!output.includes("segnalazioneRiservata"));
+  assert.ok(!output.includes(current[0]));
+  assert.match(checkSummary([],{first:true,newCount:0}),/inizializzazione: sì/);
 });
