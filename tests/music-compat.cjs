@@ -3,7 +3,7 @@ const {chromium,webkit,devices}=require("playwright");
 const assert=require("node:assert/strict");
 const fs=require("node:fs"),crypto=require("node:crypto");
 const playlist=JSON.parse(fs.readFileSync("audio/playlist-v2.json","utf8"));
-assert.equal(playlist.tracks.length,4);
+assert.deepEqual(playlist.tracks.map(t=>t.id),["da-da-da-da-da-de-de-de-de-by-ende-dot-app","deep-house-underscore-006-by-ende-dot-app","shut-the-fuck-up-by-ende-dot-app"]);
 for(const track of playlist.tracks){
   const filename="audio/"+track.id+".mp3";
   assert.ok(fs.existsSync(filename),"File musicale mancante: "+filename);
@@ -30,7 +30,8 @@ for(const track of playlist.tracks){
         assert.ok(await p.evaluate(()=>window.__audioSessionCalls.includes("playback")),"Richiede categoria playback");
         const audio=p.locator("#csf-music-audio");
         await p.waitForFunction(()=>{const a=document.querySelector("#csf-music-audio");return a&&!a.paused&&a.currentTime>.2&&a.duration>100&&a.duration<700;},null,{timeout:20000});
-        assert.match(await audio.getAttribute("src"),/\/audio\/italy-[a-z0-9-]+-by-ende-dot-app\.mp3$/);
+        const src=await audio.getAttribute("src");
+        assert.ok(playlist.tracks.some(t=>new URL(src,"http://127.0.0.1:8765/").pathname==="/audio/"+t.id+".mp3"));
         assert.ok(await audio.evaluate(a=>!a.muted&&a.volume>0));
       }
       const before=await p.locator("#csf-music-audio").getAttribute("src");
