@@ -28,7 +28,7 @@ assert.equal(new URL(manifest.id,base).href,base);
 assert.equal(new URL(manifest.share_target.action,base).href,base+"index.html?ricevi-social=1");
 assert.ok(manifest.shortcuts.every(({url})=>new URL(url,base).href.startsWith(base+"eventi/")));
 assert.ok(html.includes('rel="canonical" href="'+base+'"'));
-assert.ok(html.includes('rel="icon" href="/favicon.ico"'));
+assert.ok(html.includes('rel="icon" href="csf-icon-v2.svg"'));
 const favicon=fs.readFileSync("favicon.ico");
 assert.equal(favicon.readUInt16LE(2),1);
 assert.equal(favicon.readUInt16LE(4),2);
