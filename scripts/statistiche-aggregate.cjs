@@ -33,6 +33,28 @@ function history(old,snapshot){
 }
 const fmt=n=>n===null?"n.d.":n.toLocaleString("it-IT");
 function diff(a,b,k){return a&&b&&valid(a[k])&&valid(b[k])&&a[k]>=b[k]?a[k]-b[k]:null;}
+// Finestre basate su snapshot reali: mai inventare giorni mancanti o utenti unici.
+function intervalSummary(rows,snap,days){
+ const end=Date.parse(snap.capturedAt), target=end-days*86400000;
+ if(!Number.isFinite(end))return null;
+ const candidates=rows.filter(r=>Number.isFinite(Date.parse(r.capturedAt))&&Date.parse(r.capturedAt)<end&&Math.abs(Date.parse(r.capturedAt)-target)<=43200000)
+   .sort((a,b)=>Math.abs(Date.parse(a.capturedAt)-target)-Math.abs(Date.parse(b.capturedAt)-target));
+ const start=candidates[0];if(!start)return null;
+ const startMs=Date.parse(start.capturedAt);
+ const samples=[start,...rows.filter(r=>Date.parse(r.capturedAt)>startMs&&Date.parse(r.capturedAt)<end).sort((a,b)=>Date.parse(a.capturedAt)-Date.parse(b.capturedAt)),snap];
+ const keys=["views","visits",...METRICS,"durationSeconds","durationOpenings"];
+ const values=Object.fromEntries(keys.map(k=>[k,samples.slice(1).every((r,i)=>diff(r,samples[i],k)!==null)?diff(snap,start,k):null]));
+ return {from:start.capturedAt,to:snap.capturedAt,hours:Math.round((end-startMs)/3600000),values,samples:samples.length};
+}
+function measurementSection(rows,snap){
+ const lines=["","## Misurazione e confronto nel tempo","","Finestre di circa 24 ore, 7 e 30 giorni: occorre uno snapshot iniziale entro 12 ore dal limite. Le durate effettive sono indicate; nessuna estrapolazione. Reset o cali osservati rendono il relativo delta non disponibile.","","| Finestra | Ore effettive | Visualizzazioni | Aperture home | Dettagli | Clic Condividi | Locandine | Secondi in primo piano | Aperture campionate |","|---|---:|---:|---:|---:|---:|---:|---:|---:|"];
+ for(const days of [1,7,30]){
+  const w=intervalSummary(rows,snap,days);
+  lines.push("| "+(days===1?"24 ore":days+" giorni")+" | "+(w?[w.hours,...["views","visits",...METRICS,"durationSeconds","durationOpenings"].map(k=>w.values[k])].map(fmt).join(" | "):Array(8).fill("n.d.").join(" | "))+" |");
+ }
+ lines.push("","Le aperture home e le visualizzazioni hanno periodi di avvio diversi. I contatori di schede possono diminuire per rimozione di eventi: non sono un funnel di utenti. Le aperture campionate e il tempo in primo piano non definiscono sessioni o persone uniche; non dividere i delta della durata per i nuovi ingressi perché possono includere aperture già iniziate.","","### Qualità della misurazione","","- Installazioni, utenti unici e utenti di ritorno: non misurabili con questi contatori. Consultare solo gli aggregati GA4 con campione sufficiente.","- Nessun dato di identificazione aggiuntivo; nessuna modifica alle richieste di raccolta, ai consensi o ai permessi.");
+ return lines;
+}
 function dashboard(rows,snap){
  const prev=rows.filter(r=>r.date<snap.date).at(-1);
  const lines=["# Che Si Fa Cerignola — statistiche aggregate","","Aggiornato: "+snap.capturedAt+" (data Europe/Rome: "+snap.date+").","","Fonte: contatori numerici Firebase. Non sono utenti unici, sessioni o installazioni. I valori possono sottostimare la realtà; le ricariche contano come aperture.","","| Indicatore | Totale rilevato | Variazione dall'ultima rilevazione |","|---|---:|---:|"];
@@ -47,6 +69,7 @@ function dashboard(rows,snap){
   else{lines.push("| Evento (ID pubblico) | Conteggio |","|---|---:|");for(const r of snap.top[k])lines.push("| "+r.id+" | "+fmt(r.count)+" |");}
  }
  if(valid(snap.durationSeconds)&&valid(snap.durationOpenings)&&snap.durationOpenings>0){const mean=Math.round(snap.durationSeconds/snap.durationOpenings);lines.push("","## Durata di consultazione (privata)","","Tempo totale in primo piano: "+fmt(snap.durationSeconds)+" secondi · aperture campionate: "+fmt(snap.durationOpenings)+".","Media cumulativa stimata: "+Math.floor(mean/60)+" min "+mean%60+" s per apertura campionata.","Non sono persone uniche: nessun identificativo e nessuna durata per singola persona. Invii persi o schede sospese possono sottostimare i dati.");}else lines.push("","## Durata di consultazione (privata)","","Nessun campione disponibile: non stimare la durata.");
+ lines.push(...measurementSection(rows,snap));
  lines.push("","## Altre misurazioni","","[Google Analytics GA4 — utenti consenzienti](https://analytics.google.com/analytics/web/#/p565298299/reports/intelligenthome) · [Tempo reale GA4](https://analytics.google.com/analytics/web/#/p565298299/realtime/overview) · [Cloudflare Web Analytics](https://dash.cloudflare.com/)","","Non sommare GA4 e Firebase: misurano popolazioni e metriche differenti. Non ricavare visitatori unici dai contatori.","");
  return lines.join("\n");
 }
@@ -79,5 +102,5 @@ async function main(){
   fs.writeFileSync(path.join(dir,"tendenze.json"),JSON.stringify(tendenze)+"\n");
  }finally{await deleteApp(app);}
 }
-module.exports={summarize,history,dashboard,diff};
+module.exports={summarize,history,dashboard,diff,intervalSummary};
 if(require.main===module)main().catch(()=>{console.error("Rilevazione non completata: nessun valore da stimare.");process.exitCode=1;});
