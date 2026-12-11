@@ -49,6 +49,23 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-11-bolle-di-puglia
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-12-inaugurazione-del-villaggio-di-babbo-natale@chesif
+ acerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Inaugurazione del Villaggio di Babbo Natale – Cerignola
+LOCATION:Via dei Mandorli\, Cerignola
+DESCRIPTION:Ore 20:00\nSei ambienti natalizi\, giochi e laboratori per bamb
+ ini. Dal 13 al 17 dicembre è previsto un trenino verso il Borgo Antico.\n
+ Accesso: Gratuito\nVerifica variazioni\, orari e fonte nella scheda.\nhttp
+ s://chesifacerignola.it/eventi/cerignola-2026-12-12-inaugurazione-del-vill
+ aggio-di-babbo-natale.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-12-inaugurazione-d
+ el-villaggio-di-babbo-natale.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-12-m-bid-m-bid-2-winter-edition-con-rosario-didonna@c
  hesifacerignola
 DTSTAMP:20261211T000000Z
@@ -97,6 +114,23 @@ DESCRIPTION:Gio 17 Dic 2026 · Ore 19:30\nConcerto natalizio aperto al pubb
  2026-12-17-candle-night-concerto-a-lume-di-candela.html
 URL:https://chesifacerignola.it/eventi/cerignola-2026-12-17-candle-night-co
  ncerto-a-lume-di-candela.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-24-xmas-in-plaza@chesifacerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Xmas in Plaza – Cerignola
+LOCATION:Corso Scuola Agraria 8\, 71042 Cerignola (FG)
+DESCRIPTION:Giovedì 24 dicembre 2026 · evento diurno\, orario non comunic
+ ato\nAppuntamento diurno della Vigilia di Natale con Caffè Plaza. L’ora
+ rio di inizio non è indicato nella locandina. Il civico 8 è quello ripor
+ tato nell’annuncio.\nAccesso: Non comunicato\nVerifica variazioni\, orar
+ i e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026
+ -12-24-xmas-in-plaza.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-24-xmas-in-plaza.h
+ tml
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -172,6 +206,66 @@ DESCRIPTION:Dal 04 Dic al 06 Gen 2027 · Ore 18:00\nDal 4 dicembre al 6 gen
  cerignola.it/eventi/orta-nova-2026-12-04-natale-ortese.html
 URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-04-natale-ortese.h
  tml
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barletta-2026-12-11-gadjos-live-saint-patrick@chesifacerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Gadjos Live – Saint Patrick – Barletta
+LOCATION:Via Cialdini 17\, Barletta
+DESCRIPTION:Ore 21:30\nConcerto rock dei Gadjos con brani dagli anni Sessan
+ ta a oggi.\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://che
+ sifacerignola.it/eventi/barletta-2026-12-11-gadjos-live-saint-patrick.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-11-gadjos-live-sain
+ t-patrick.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:trani-2026-12-11-tributo-a-tiziano-ferro-senza-fretta@chesifacerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Tributo a Tiziano Ferro – Senza Fretta – Trani
+LOCATION:Via Barletta 114\, Trani
+DESCRIPTION:Ore 21:30\nMusica dal vivo con una tribute band dedicata al can
+ tautore\, accompagnata dalla proposta gastronomica del locale.\nVerifica v
+ ariazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/event
+ i/trani-2026-12-11-tributo-a-tiziano-ferro-senza-fretta.html
+URL:https://chesifacerignola.it/eventi/trani-2026-12-11-tributo-a-tiziano-f
+ erro-senza-fretta.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bisceglie-2026-12-11-mo-s-cant-e-s-abball-gh@chesifacerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Mò s’ Cant e s’Abball! – GH – Bisceglie
+LOCATION:Via Cristoforo Colombo 16\, Bisceglie
+DESCRIPTION:Ore 21:00\nSerata di canto\, musica e ballo con Rich.\nVerifica
+  variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eve
+ nti/bisceglie-2026-12-11-mo-s-cant-e-s-abball-gh.html
+URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-11-mo-s-cant-e-s-a
+ bball-gh.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:canosa-di-puglia-2026-12-11-sagra-della-sfegghjete-e-mercatini-di-natal
+ e@chesifacerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261214
+SUMMARY:Sagra della Sfegghjète e Mercatini di Natale – Canosa di Puglia
+LOCATION:Piazza Vittorio Veneto\, Canosa di Puglia
+DESCRIPTION:Ore 18:00 ogni giorno\nSagra della sfogliatella canosina\, merc
+ atini e spettacoli: venerdì Voicexstrings\, sabato Ceralacca Band\, domen
+ ica Street Swing Band.\nVerifica variazioni\, orari e fonte nella scheda.\
+ nhttps://chesifacerignola.it/eventi/canosa-di-puglia-2026-12-11-sagra-dell
+ a-sfegghjete-e-mercatini-di-natale.html
+URL:https://chesifacerignola.it/eventi/canosa-di-puglia-2026-12-11-sagra-de
+ lla-sfegghjete-e-mercatini-di-natale.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -281,6 +375,37 @@ DESCRIPTION:Ven 11 Dic 2026\nHaT in the Garret" è un progetto di Giuseppe
  -12-11-trani-hat-in-the-garret-live-feel-the-music-festival.html
 URL:https://chesifacerignola.it/eventi/trani-2026-12-11-trani-hat-in-the-ga
  rret-live-feel-the-music-festival.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:manfredonia-2026-12-12-tombolata-night-cena-musica-e-tombola@chesifacer
+ ignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Tombolata Night – Cena\, musica e tombola – Manfredonia
+LOCATION:Corso Manfredi 204\, Manfredonia
+DESCRIPTION:Ore 21:00\nCena e tombola con intrattenimento musicale di Luigi
+ a Ilenia Ciociola ed Erny Totaro. Info e prenotazioni: 348 8810082.\nAcces
+ so: 30 € (cena e cartella)\nVerifica variazioni\, orari e fonte nella sc
+ heda.\nhttps://chesifacerignola.it/eventi/manfredonia-2026-12-12-tombolata
+ -night-cena-musica-e-tombola.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-12-tombolata-nig
+ ht-cena-musica-e-tombola.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bisceglie-2026-12-12-dinner-show-con-mario-grilli@chesifacerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Dinner Show con Mario Grilli – Bisceglie
+LOCATION:Via Cristoforo Colombo 16\, Bisceglie
+DESCRIPTION:Ore 21:00\nCena con spettacolo\, musica dal vivo e DJ set.\nVer
+ ifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.i
+ t/eventi/bisceglie-2026-12-12-dinner-show-con-mario-grilli.html
+URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-12-dinner-show-con
+ -mario-grilli.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -441,6 +566,36 @@ URL:https://chesifacerignola.it/eventi/trani-2026-12-12-trani-si-accende-co
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:andria-2026-12-13-try-moon-mosto-bene@chesifacerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Try Moon – MòSto Bene – Andria
+LOCATION:Via Regina Margherita 41\, Andria
+DESCRIPTION:Ore 19:00\nAppuntamento domenicale di musica dal vivo con Try M
+ oon.\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesiface
+ rignola.it/eventi/andria-2026-12-13-try-moon-mosto-bene.html
+URL:https://chesifacerignola.it/eventi/andria-2026-12-13-try-moon-mosto-ben
+ e.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:andria-2026-12-13-mosto-bene-anche-di-domenica-try-moon@chesifacerignol
+ a
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:MòSto Bene anche di domenica – Try Moon – Andria
+LOCATION:Via Regina Margherita 41\, Andria
+DESCRIPTION:Ore 19:00\nMusica dal vivo con Try Moon. Info 379 1468588.\nAcc
+ esso: Non comunicato\nVerifica variazioni\, orari e fonte nella scheda.\nh
+ ttps://chesifacerignola.it/eventi/andria-2026-12-13-mosto-bene-anche-di-do
+ menica-try-moon.html
+URL:https://chesifacerignola.it/eventi/andria-2026-12-13-mosto-bene-anche-d
+ i-domenica-try-moon.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:orta-nova-2026-12-13-concorso-il-presepe@chesifacerignola
 DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261213
@@ -586,6 +741,23 @@ DESCRIPTION:Ven 18 Dic 2026 · Ore 20:30\nVenerdì 18 dicembre 2026\, alle
  html
 URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-18-la-tombolata-
  sociale-con-andrea-cubano-e-gianni-nenna-villa-artemide.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:manfredonia-2026-12-19-italianissima-serata-campana-e-luna-nova-live@ch
+ esifacerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Italianissima – Serata campana e Luna Nova live – Manfredonia
+LOCATION:Viale Eunostides 20\, Manfredonia
+DESCRIPTION:Ore 21:00\nSpecialità campane in cinque postazioni gastronomic
+ he e musica dal vivo dei Luna Nova Band. Info e prenotazioni: 345 8704031.
+ \nAccesso: 35 € a persona\nVerifica variazioni\, orari e fonte nella sch
+ eda.\nhttps://chesifacerignola.it/eventi/manfredonia-2026-12-19-italianiss
+ ima-serata-campana-e-luna-nova-live.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-19-italianissima
+ -serata-campana-e-luna-nova-live.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -775,6 +947,22 @@ URL:https://chesifacerignola.it/eventi/andria-2026-12-24-vigilia-in-musica-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:bisceglie-2026-12-25-futura-reznik-dirty-channels@chesifacerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Futura – Reznik / Dirty Channels – Bisceglie
+LOCATION:Viale Ponte Lama 9\, Bisceglie (BT)
+DESCRIPTION:Ore 21:30–04:00 del 26 dicembre\nSerata di Natale al Divine C
+ lub con musica elettronica e clubbing\, in consolle Reznik e Dirty Channel
+ s. Prenotazione richiesta.\nAccesso: Da 11\,50 € secondo la biglietteria
+ \nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerign
+ ola.it/eventi/bisceglie-2026-12-25-futura-reznik-dirty-channels.html
+URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-25-futura-reznik-d
+ irty-channels.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-12-25-deeza-dj-set@chesifacerignola
 DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261225
@@ -872,6 +1060,178 @@ DESCRIPTION:Mar 29 Dic 2026 · Ore 18:30\nIl Palazzo Gesuitico di Orta Nova
  nola.it/eventi/orta-nova-2026-12-29-concorso-il-presepe.html
 URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-29-concorso-il-pre
  sepe.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:trani-2026-12-31-cenone-di-san-silvestro-momo-masseria-urbana@chesiface
+ rignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Cenone di San Silvestro – Momò Masseria Urbana – Trani
+LOCATION:Piazza Gradenigo 5\, Trani
+DESCRIPTION:Ore 21:00\nCenone con musica dal vivo di Rosemary Nicassio e Pa
+ squale Buongiovanni.\nVerifica variazioni\, orari e fonte nella scheda.\nh
+ ttps://chesifacerignola.it/eventi/trani-2026-12-31-cenone-di-san-silvestro
+ -momo-masseria-urbana.html
+URL:https://chesifacerignola.it/eventi/trani-2026-12-31-cenone-di-san-silve
+ stro-momo-masseria-urbana.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:trani-2026-12-31-illumina-gran-gala-di-capodanno@chesifacerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:ILLUMINA – Gran Galà di Capodanno – Trani
+LOCATION:Contrada Santa Maria\, Trani
+DESCRIPTION:Ore 20:30\nCena spettacolo e aftershow con intrattenimento di K
+ ara Party.\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://che
+ sifacerignola.it/eventi/trani-2026-12-31-illumina-gran-gala-di-capodanno.h
+ tml
+URL:https://chesifacerignola.it/eventi/trani-2026-12-31-illumina-gran-gala-
+ di-capodanno.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bisceglie-2026-12-31-cenone-di-san-silvestro-con-musica-live-remi@chesi
+ facerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Cenone di San Silvestro con musica live – Remì – Bisceglie
+LOCATION:Via Giovanni Bovio 80\, Bisceglie
+DESCRIPTION:Ore 20:30\nCena di mare e terra accompagnata da musica dal vivo
+ . Prenotazione consigliata.\nAccesso: 90 € a persona\nVerifica variazion
+ i\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/bisceg
+ lie-2026-12-31-cenone-di-san-silvestro-con-musica-live-remi.html
+URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-31-cenone-di-san-s
+ ilvestro-con-musica-live-remi.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:trani-2026-12-31-billionaire-night-capodanno@chesifacerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Billionaire Night – Capodanno – Trani
+LOCATION:Lungomare Cristoforo Colombo 17/25\, Trani
+DESCRIPTION:Ore 21:00\nSerata di San Silvestro con Karaparty di Mack e Pier
+ pi. Info 380 7635356.\nAccesso: Non comunicato\nVerifica variazioni\, orar
+ i e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/trani-2026-12-
+ 31-billionaire-night-capodanno.html
+URL:https://chesifacerignola.it/eventi/trani-2026-12-31-billionaire-night-c
+ apodanno.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:trani-2026-12-31-capodanno-al-labosan-sushi-bar@chesifacerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Capodanno al Labosan Sushi Bar – Trani
+LOCATION:Via San Giorgio 48\, Trani
+DESCRIPTION:Ore 21:00\nCena di San Silvestro\, musica e brindisi. Possibili
+ tà di abbinare un soggiorno presso La Galante Wellness Rooms.\nVerifica v
+ ariazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/event
+ i/trani-2026-12-31-capodanno-al-labosan-sushi-bar.html
+URL:https://chesifacerignola.it/eventi/trani-2026-12-31-capodanno-al-labosa
+ n-sushi-bar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bisceglie-2026-12-31-cenone-con-musica-dal-vivo-happy-days@chesifacerig
+ nola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Cenone con musica dal vivo – Happy Days – Bisceglie
+LOCATION:Via Sant'Andrea 207\, Bisceglie
+DESCRIPTION:Ore 21:00\nCena a base di pesce con musica dal vivo e brindisi.
+  Prenotazione richiesta.\nAccesso: 110 € a persona\nVerifica variazioni\
+ , orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/biscegli
+ e-2026-12-31-cenone-con-musica-dal-vivo-happy-days.html
+URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-31-cenone-con-musi
+ ca-dal-vivo-happy-days.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bisceglie-2026-12-31-cenone-e-dj-set-meduza@chesifacerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Cenone e DJ set – Meduza – Bisceglie
+LOCATION:Via Porto 27\, Bisceglie
+DESCRIPTION:Ore 20:30\nCena di San Silvestro seguita da DJ set e brindisi d
+ i mezzanotte.\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://
+ chesifacerignola.it/eventi/bisceglie-2026-12-31-cenone-e-dj-set-meduza.htm
+ l
+URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-31-cenone-e-dj-set
+ -meduza.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bisceglie-2026-12-31-cenone-di-san-silvestro-e-dj-set@chesifacerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Cenone di San Silvestro e DJ set – Bisceglie
+LOCATION:Via Porto 27\, Bisceglie
+DESCRIPTION:Ore 20:30\nCena e DJ set per il brindisi di mezzanotte. Info 35
+ 2 0818232.\nAccesso: Prezzo su richiesta\nVerifica variazioni\, orari e fo
+ nte nella scheda.\nhttps://chesifacerignola.it/eventi/bisceglie-2026-12-31
+ -cenone-di-san-silvestro-e-dj-set.html
+URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-31-cenone-di-san-s
+ ilvestro-e-dj-set.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:trani-2026-12-31-billionaire-night-capodanno-2027-al-gota@chesifacerign
+ ola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Billionaire Night – Capodanno 2027 al Gota – Trani
+LOCATION:Lungomare Cristoforo Colombo 17/25\, Trani
+DESCRIPTION:Ore 21:00\nSerata di San Silvestro con Karaparty di Mack e Pier
+ pi.\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacer
+ ignola.it/eventi/trani-2026-12-31-billionaire-night-capodanno-2027-al-gota
+ .html
+URL:https://chesifacerignola.it/eventi/trani-2026-12-31-billionaire-night-c
+ apodanno-2027-al-gota.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bisceglie-2026-12-31-new-year-s-eve-capodanno-2027-al-divine-club@chesi
+ facerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:New Year's Eve – Capodanno 2027 al Divine Club – Bisceglie
+LOCATION:Viale Ponte Lama 9\, Bisceglie (BT)
+DESCRIPTION:Ore 21:30–04:00 del 1° gennaio\nVeglione di San Silvestro co
+ n musica elettronica e house al Divine Club Invernale. Prenotazione obblig
+ atoria.\nAccesso: Da 16\,50 € secondo la biglietteria\nVerifica variazio
+ ni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/bisce
+ glie-2026-12-31-new-year-s-eve-capodanno-2027-al-divine-club.html
+URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-31-new-year-s-eve-
+ capodanno-2027-al-divine-club.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barletta-2026-12-31-black-white-party-atrio-22@chesifacerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Black & White Party – Atrio 22 – Barletta
+LOCATION:Via Leonardo da Vinci 15\, Barletta
+DESCRIPTION:Ore 21:00\nDinner show con Erica Campanella e Next Band\; dopo 
+ cena DJ set di Michele Lamanuzzi\, Domenico Roselli ed Elenoire. Dress cod
+ e bianco e nero.\nVerifica variazioni\, orari e fonte nella scheda.\nhttps
+ ://chesifacerignola.it/eventi/barletta-2026-12-31-black-white-party-atrio-
+ 22.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-31-black-white-part
+ y-atrio-22.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

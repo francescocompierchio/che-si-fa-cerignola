@@ -105,6 +105,23 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-11-natale-in-bibli
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-12-inaugurazione-del-villaggio-di-babbo-natale@chesif
+ acerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Inaugurazione del Villaggio di Babbo Natale – Cerignola
+LOCATION:Via dei Mandorli\, Cerignola
+DESCRIPTION:Ore 20:00\nSei ambienti natalizi\, giochi e laboratori per bamb
+ ini. Dal 13 al 17 dicembre è previsto un trenino verso il Borgo Antico.\n
+ Accesso: Gratuito\nVerifica variazioni\, orari e fonte nella scheda.\nhttp
+ s://chesifacerignola.it/eventi/cerignola-2026-12-12-inaugurazione-del-vill
+ aggio-di-babbo-natale.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-12-inaugurazione-d
+ el-villaggio-di-babbo-natale.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-12-m-bid-m-bid-2-winter-edition-con-rosario-didonna@c
  hesifacerignola
 DTSTAMP:20261211T000000Z
@@ -366,6 +383,45 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-23-luna-park-e-tru
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-24-xmas-in-plaza@chesifacerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Xmas in Plaza – Cerignola
+LOCATION:Corso Scuola Agraria 8\, 71042 Cerignola (FG)
+DESCRIPTION:Giovedì 24 dicembre 2026 · evento diurno\, orario non comunic
+ ato\nAppuntamento diurno della Vigilia di Natale con Caffè Plaza. L’ora
+ rio di inizio non è indicato nella locandina. Il civico 8 è quello ripor
+ tato nell’annuncio.\nAccesso: Non comunicato\nVerifica variazioni\, orar
+ i e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026
+ -12-24-xmas-in-plaza.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-24-xmas-in-plaza.h
+ tml
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-25-circo-citta-di-roma-spettacoli-delle-feste@chesifa
+ cerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261230
+SUMMARY:Circo Città di Roma – spettacoli delle feste – Cerignola
+LOCATION:Viale Carlo Alberto Dalla Chiesa\, Cerignola (FG)
+DESCRIPTION:25–29 dicembre · 25 alle 19:30\; 26–29 alle 17:00 e 19:30\
+ nDebutto il 25 dicembre alle 19:30. Nei giorni 26\, 27\, 28 e 29 dicembre 
+ due spettacoli\, alle 17:00 e alle 19:30. Acrobazia\, giocoleria e K-pop t
+ ribute\; durata circa due ore. Riposo 30 e 31 dicembre e 5 gennaio. Il pro
+ gramma riprende il 1° gennaio. Tariffa debutto in poltrona 7 € + 1 € 
+ di commissione online\; altre date con prezzi differenziati. Verificare di
+ sponibilità in biglietteria.\nAccesso: Debutto 8 € totali online\; altr
+ e date da 10 €\nVerifica variazioni\, orari e fonte nella scheda.\nhttps
+ ://chesifacerignola.it/eventi/cerignola-2026-12-25-circo-citta-di-roma-spe
+ ttacoli-delle-feste.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-25-circo-citta-di-
+ roma-spettacoli-delle-feste.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-25-menu-di-natale-ossobuco@chesifacerignola
 DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261225
@@ -487,6 +543,25 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-31-viaggio-nella-v
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-01-01-circo-citta-di-roma-spettacoli-delle-feste@chesifa
+ cerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270105
+SUMMARY:Circo Città di Roma – spettacoli delle feste – Cerignola
+LOCATION:Viale Carlo Alberto Dalla Chiesa\, Cerignola (FG)
+DESCRIPTION:1–4 gennaio · ogni giorno alle 17:00 e 19:30\nDue spettacoli
+  al giorno dal 1° al 4 gennaio\, alle 17:00 e 19:30\, con acrobazia\, gio
+ coleria e K-pop tribute. Durata circa due ore. Riposo il 5 gennaio\; ripre
+ sa il 6 gennaio. Prezzi e disponibilità in biglietteria.\nAccesso: Poltro
+ na online: adulti 12 €\, bambini 10 € incluse commissioni\nVerifica va
+ riazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi
+ /cerignola-2027-01-01-circo-citta-di-roma-spettacoli-delle-feste.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-01-circo-citta-di-
+ roma-spettacoli-delle-feste.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-01-02-gran-gala-di-capodanno-ico-suoni-del-sud@chesiface
  rignola
 DTSTAMP:20261211T000000Z
@@ -519,6 +594,26 @@ DESCRIPTION:Mar 05 Gen 2027 · Ore 18:00\nLaboratorio creativo di biscotti
  7-sfoglie-torre-alemanna.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-01-05-laboratorio-di-
  biscotti-e-pizza-a-7-sfoglie-torre-alemanna.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-01-06-circo-citta-di-roma-spettacoli-delle-feste@chesifa
+ cerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270111
+SUMMARY:Circo Città di Roma – spettacoli delle feste – Cerignola
+LOCATION:Viale Carlo Alberto Dalla Chiesa\, Cerignola (FG)
+DESCRIPTION:6–10 gennaio · ogni giorno alle 17:00 e 19:30\nDue spettacol
+ i al giorno dal 6 al 10 gennaio\, alle 17:00 e 19:30. Acrobazia\, giocoler
+ ia e K-pop tribute. Durata circa due ore. Il 7 gennaio Family Day con tari
+ ffa promozionale in poltrona di 8 € + 1 € di commissione online. Verif
+ icare prezzi e disponibilità in biglietteria.\nAccesso: Family Day 7 genn
+ aio: 9 € totali online\; altre date da 10 €\nVerifica variazioni\, ora
+ ri e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-202
+ 7-01-06-circo-citta-di-roma-spettacoli-delle-feste.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-06-circo-citta-di-
+ roma-spettacoli-delle-feste.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
