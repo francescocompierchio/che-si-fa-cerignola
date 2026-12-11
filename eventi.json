@@ -287,7 +287,6 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/pink-christmas-party-at-beauty-factory-manfredonia-11-dicembre-2026/"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -299,7 +298,8 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=8&eventid=199916"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=199916",
+    "raccoltaAutomatica": true
   },
   {
     "tipoContenuto": "evento",
@@ -1677,6 +1677,34 @@
     "costo": "A pagamento",
     "descrizione": "Antigone di Jean Anouilh arriva al Teatro Comunale Lucio Dalla nella proposta di Roberto Latini, due volte Premio Ubu. Lo spettacolo costruisce un dispositivo teatrale contemporaneo intorno al conflitto tra legge e…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335521.html"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Attività diurne",
+    "titolo": "Cerimonia di conferimento della cittadinanza onoraria a Fra Giovanni",
+    "dataTesto": "Dom 14 Feb 2027",
+    "dataInizio": "2027-02-14",
+    "dataFine": "2027-02-14",
+    "luogo": "corso degli anni",
+    "indirizzoMappa": "corso degli anni, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Nato a Vieste il 5 febbraio 1933, fra Giovanni è stato ordinato Frate Minore cappuccino l’8 ottobre 1961. Il 21 maggio 1975 viene assegnato alla Fraternità di Cerignola in qualità di questuante. Da allora, Fra Giovanni h",
+    "fonteUrl": "https://comune.cerignola.fg.it/vivere-il-comune/eventi/cerimonia-di-conferimento-della-cittadinanza-onoraria-a-fra-giovanni/"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Attività diurne",
+    "titolo": "Piano Urbanistico Generale: il 19 febbraio l’ultimo appuntamento del ciclo di incontr",
+    "dataTesto": "Ven 19 Feb 2027",
+    "dataInizio": "2027-02-19",
+    "dataFine": "2027-02-19",
+    "luogo": "Palazzo di Città - Sede Municipale",
+    "indirizzoMappa": "Palazzo di Città - Sede Municipale, Piazza della Repubblica, 2, 71042 Cerignola FG",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "dal 19 Febbraio 2025 alle 16:00 al 19 Febbraio 2025",
+    "fonteUrl": "https://comune.cerignola.fg.it/vivere-il-comune/eventi/piano-urbanistico-generale-il-19-febbraio-lultimo-appuntamento-del-ciclo-di-incontri-il-futuro-della-citta-inizia-dal-dialogo/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/02/331611_20260928_111342.jpg",

@@ -527,6 +527,45 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-02-02-cerignola-c-era
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-02-14-cerimonia-di-conferimento-della-cittadinanza-onora
+ ria-a-fra-giovanni@chesifacerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:Cerimonia di conferimento della cittadinanza onoraria a Fra Giovann
+ i – Cerignola
+LOCATION:corso degli anni\, Cerignola
+DESCRIPTION:Dom 14 Feb 2027\nNato a Vieste il 5 febbraio 1933\, fra Giovann
+ i è stato ordinato Frate Minore cappuccino l’8 ottobre 1961. Il 21 magg
+ io 1975 viene assegnato alla Fraternità di Cerignola in qualità di quest
+ uante. Da allora\, Fra Giovanni h\nAccesso: Non specificato nella fonte\nV
+ erifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola
+ .it/eventi/cerignola-2027-02-14-cerimonia-di-conferimento-della-cittadinan
+ za-onoraria-a-fra-giovanni.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-02-14-cerimonia-di-co
+ nferimento-della-cittadinanza-onoraria-a-fra-giovanni.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-02-19-piano-urbanistico-generale-il-19-febbraio-l-ultimo
+ -appuntamento-del-ciclo-di-incontr@chesifacerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:Piano Urbanistico Generale: il 19 febbraio l’ultimo appuntamento 
+ del ciclo di incontr – Cerignola
+LOCATION:Palazzo di Città - Sede Municipale\, Piazza della Repubblica\, 2\
+ , 71042 Cerignola FG
+DESCRIPTION:Ven 19 Feb 2027\ndal 19 Febbraio 2025 alle 16:00 al 19 Febbraio
+  2025\nAccesso: Non specificato nella fonte\nVerifica variazioni\, orari e
+  fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2027-02
+ -19-piano-urbanistico-generale-il-19-febbraio-l-ultimo-appuntamento-del-ci
+ clo-di-incontr.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-02-19-piano-urbanisti
+ co-generale-il-19-febbraio-l-ultimo-appuntamento-del-ciclo-di-incontr.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-02-23-cerignola-la-mandragola-massimo-venturiello-e-maur
  izio-micheli@chesifacerignola
 DTSTAMP:20261211T000000Z
