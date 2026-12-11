@@ -7,7 +7,10 @@
       "source": "https://ende.app/en/song/13892-da-da-da-da-da-de-de-de-de",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "year": 2026,
-      "sha256": "36e94bb87dd596f8c2cae49c8025d2a5ba66bcae2809162a19278729e9ebcae2"
+      "sha256": "2c721270c7ecbb6926d2d4b05a43fab7913597b29abcbd77d98544d31831e765",
+      "originalSha256": "36e94bb87dd596f8c2cae49c8025d2a5ba66bcae2809162a19278729e9ebcae2",
+      "encoding": "mp3-128k-stereo-v1",
+      "durationSeconds": 197.232
     },
     {
       "id": "deep-house-underscore-006-by-ende-dot-app",
@@ -16,7 +19,10 @@
       "source": "https://ende.app/en/song/13947-deep-house-underscore-006",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "year": 2026,
-      "sha256": "c9e0f6038d2377a650da7602eb1199810dbcd96aad94714c85a27cb8648fd0de"
+      "sha256": "2bca0e4ac27ca82b9bd43b2061df675b91f768761a1f3e1e8cc46d21486a8320",
+      "originalSha256": "c9e0f6038d2377a650da7602eb1199810dbcd96aad94714c85a27cb8648fd0de",
+      "encoding": "mp3-128k-stereo-v1",
+      "durationSeconds": 219.24
     },
     {
       "id": "shut-the-fuck-up-by-ende-dot-app",
@@ -25,7 +31,10 @@
       "source": "https://ende.app/en/song/13893-shut-the-fuck-up",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "year": 2026,
-      "sha256": "d6042e81b024343230cd53940fab67c0fe75f3d606949b149a03f26574503adc"
+      "sha256": "0274a2e903390a3ea77da896c8f953cb32fdb4651b7f8f454006cf06bd91f100",
+      "originalSha256": "d6042e81b024343230cd53940fab67c0fe75f3d606949b149a03f26574503adc",
+      "encoding": "mp3-128k-stereo-v1",
+      "durationSeconds": 298.44
     }
   ]
 }
