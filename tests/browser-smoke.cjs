@@ -335,6 +335,29 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.locator("#search-input").fill("");
     await anteprime.first().waitFor();
 
+    // Le due anteprime danno precedenza agli inizi documentati dalle 22.
+    // Un orario da confermare non ottiene la stessa precedenza.
+    const tardive = [
+      evento("Apericena test", "Cerignola", giorno, "Ore 19:30"),
+      evento("Karaoke test", "Cerignola", giorno, "Ore 21:00"),
+      evento("DJ set tardivo test", "Cerignola", giorno, "Ore 22:30"),
+      evento("Party da verificare", "Cerignola", giorno, "Ore 23:00 da confermare")
+    ];
+    await page.evaluate(fixture => renderSerateCerignola(fixture), tardive);
+    assert.deepEqual(await anteprime.locator("strong").allTextContents(), ["DJ set tardivo test", "Apericena test"]);
+    // Una serata locale futura non deve nascondere la possibilità di uscire oggi.
+    const alternative = [
+      {...evento("Domani in città test", "Cerignola", domani), fonteUrl:"https://example.test/domani"},
+      {...evento("DJ set oggi test", "Orta Nova", giorno, "Ore 22:30"), fonteUrl:"https://example.test/oggi"}
+    ];
+    await page.evaluate(fixture => renderSerateCerignola(fixture), alternative);
+    assert.deepEqual(await anteprime.locator("strong").allTextContents(), ["DJ set oggi test"]);
+    assert.ok(await page.getByRole("region", {name: "Stasera nei dintorni", exact: true}).isVisible());
+    await page.evaluate(fixture => renderSerateCerignola(fixture), alternative.slice(0,1));
+    assert.deepEqual(await anteprime.locator("strong").allTextContents(), ["Domani in città test"]);
+    assert.ok(await page.getByRole("region", {name: "Prossime serate a Cerignola", exact: true}).isVisible());
+    await page.evaluate(() => renderSerateCerignola(tuttiEventiAttivi));
+
     await page.clock.setFixedTime(new Date(domani + "T00:01:00+01:00"));
     await page.evaluate(() => window.csfRefreshContent());
     assert.deepEqual(await anteprime.locator("strong").allTextContents(), ["Serata a Orta Nova"],
