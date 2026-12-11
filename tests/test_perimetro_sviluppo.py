@@ -74,6 +74,17 @@ class SviluppoScope(unittest.TestCase):
             with self.subTest(label=label), self.assertRaises(ValueError):
                 scope.validate_raw(altered, ref)
 
+    def test_audience_release_exact_only(self):
+        candidate = scope.AUDIENCE_RELEASE_RAW
+        branch = scope.AUDIENCE_RELEASE_BRANCH
+        self.assertEqual(scope.validate_raw(candidate, branch), {".github/workflows/test-frontend.yml", "metrics.js", "privacy.html", "tests/browser-smoke.cjs"})
+        for altered, ref in ((candidate, "sviluppo/altro"),
+                             (candidate.replace(b"c18a077bc2c0a5cfbb9a376344c51aa51390546c", b"ffffffffffffffffffffffffffffffffffffffff", 1), branch),
+                             (candidate + raw("index.html"), branch),
+                             (candidate.replace(b":100644 100644", b":100644 100755", 1), branch)):
+            with self.assertRaises(ValueError):
+                scope.validate_raw(altered, ref)
+
     def test_current_index_supported(self):
         html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
         scope.validate_index(html, html)
