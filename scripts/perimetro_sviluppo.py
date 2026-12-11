@@ -84,6 +84,9 @@ def validate_raw(raw, branch=""):
         ("sviluppo/editoriale-trigger-main-20261207", "ab99fa9c1b0d1ce5c32fffc238a9d794db2b86c4ff45e3251a0f7ad69a532c03"),
     }
     seo_release = branch == SEO_RELEASE_BRANCH and hashlib.sha256(raw).hexdigest() == SEO_RELEASE_DIFF
+    # PR #308, rilascio atomico dell'agenda e dei derivati revisionati.
+    agenda_release = (branch == "sviluppo/duplicato-gota-verificato-20261211" and
+                      hashlib.sha256(raw).hexdigest() == "edc2fe16629eac01afa577ee662d885982eac509ac8b8650932cc88cfdca92cc")
     audience_release = branch == AUDIENCE_RELEASE_BRANCH and raw == AUDIENCE_RELEASE_RAW
     compact_consent = branch == COMPACT_CONSENT_BRANCH and raw == COMPACT_CONSENT_RAW
     fields = raw.split(b"\0")
@@ -100,7 +103,7 @@ def validate_raw(raw, branch=""):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
         if ((path not in ALLOWED and not migration and not counters and not moderation and
-             not event_operations and not seo_release and not audience_release and not compact_consent) or new != "100644" or
+             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
                 path in changed):
             raise ValueError("Modifica fuori perimetro: " + repr(path))

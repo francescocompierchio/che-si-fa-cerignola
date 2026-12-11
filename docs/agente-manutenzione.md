@@ -116,3 +116,9 @@ Richiesta interattiva del titolare del 11 dicembre 2026: rendere visibile l'invi
 ## Eccezione puntuale per la fascia statistica compatta — PR #304
 
 Su richiesta del titolare, proposta di sola presentazione dell'invito facoltativo: testo breve, scelte equivalenti, nessun overlay, ricerca prima dell'invito. Autorizzazione limitata al ramo `sviluppo/statistiche-fascia-compatta-20261211` e ai blob esatti dei due file `metrics.js` e `tests/browser-smoke.cjs`. Nessuna modifica alla raccolta, ai consensi o ai permessi. Revisione indipendente del titolare e integrazione separata di questa policy; poi riallineare #304 e rieseguire tutti i collaudi sul candidato esatto, confrontare schermate, non integrare con gate fallito. Nessuna delega generale sulle metriche.
+
+## Revisione puntuale dell’agenda pubblica nella PR #308
+
+La proposta riguarda unicamente il ramo `sviluppo/duplicato-gota-verificato-20261211` e il diff Git raw integrale SHA-256 `edc2fe16629eac01afa577ee662d885982eac509ac8b8650932cc88cfdca92cc` del candidato `a61f00768dee4ab127fd70111ede9388a76c6d8f` rispetto alla base `2ceb985fc83f5015d3e51905a808c819c27988d3`. Copre il codice dell’agenda e i test, il service worker e i file pubblici rigenerati insieme. Una variazione di qualunque blob, percorso o modalità invalida la corrispondenza. Nessun permesso generale aggiuntivo per i file generati o per i generatori.
+
+Richiede revisione indipendente del titolare prima dell’integrazione di questa autorizzazione. Riallineare il candidato con main conservando l’impronta, rieseguire tutti i controlli sul commit aggiornato e confrontare il risultato visivo. Confermare la parità tra home, pagine statiche, hub, calendari e sitemap sul dominio dopo la pubblicazione.
