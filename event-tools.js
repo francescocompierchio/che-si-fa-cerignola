@@ -33,7 +33,16 @@ function strumenti(){
  }
  function duplicate(a,b){
  if(!a||!b||a.tipoContenuto==="esperienza"||b.tipoContenuto==="esperienza"||!norm(a.citta)||norm(a.citta)!==norm(b.citta)||!validDate(a.dataInizio)||a.dataInizio!==b.dataInizio||(a.dataFine||a.dataInizio)!==(b.dataFine||b.dataInizio))return false;
- const ta=norm(a.titolo),tb=norm(b.titolo);
+ // Confronta soltanto l'orario d'inizio dichiarato; non dedurre l'ora da date o descrizioni.
+ const start=ev=>{
+   const text=String(ev.dataTesto||"");
+   if(/\b(?:da confermare|da definire|indicativ[oa]|circa)\b/i.test(text))return null;
+   const m=text.match(/\b(?:ore|dalle|inizio(?:\s+ore)?|start(?:\s+ore)?|h)\s*([01]?\d|2[0-3])(?=[:.\s]|$)(?:[:.]([0-5]\d))?/i);
+   return m?Number(m[1])*60+Number(m[2]||0):null;
+ };
+ const sa=start(a),sb=start(b);
+ if(sa!==null&&sb!==null&&sa!==sb)return false;
+ const ta=norm(titoloVisibile(a)),tb=norm(titoloVisibile(b));
  const la=norm(a.luogo),lb=norm(b.luogo);
  const sagraCanosa=ev=>norm(ev.citta)==="canosa di puglia" &&
    /\bsagra (?:della )?(?:sfogliatella|sfegghj[eè]te)\b/.test(norm(ev.titolo)) &&
