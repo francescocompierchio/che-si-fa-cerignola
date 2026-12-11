@@ -45,3 +45,17 @@ test("tendenze: incrementi recenti, esposizioni minime, reset e output pubblico 
  assert.deepEqual(pubblica,{rilevataIl:dopo.rilevataIl,ids:["osservato"]});
  assert.equal(convalidaPubblico(pubblica,Date.parse("2026-12-14T05:00:00Z")),null);
 });
+
+test("finestre reali, campioni mancanti e reset intermedi",()=>{
+ const {intervalSummary}=require("../scripts/statistiche-aggregate.cjs");
+ const make=(day,views,seconds,openings)=>summarize(views,views,registry,new Date("2026-12-"+day+"T06:00:00Z"),{seconds,openings});
+ const a=make("04",100,500,10),b=make("10",140,800,15),c=make("11",150,900,17);
+ assert.equal(intervalSummary([a,b,c],c,1).values.views,10);
+ assert.equal(intervalSummary([a,b,c],c,7).values.durationSeconds,400);
+ assert.equal(intervalSummary([a,b,c],c,30),null);
+ assert.equal(intervalSummary([a,make("10",80,800,15),c],c,7).values.views,null);
+ assert.equal(intervalSummary([a,b,c],c,7).values.durationOpenings,7);
+ assert.match(dashboard([a,b,c],c),/\| 7 giorni \| 168 \| 50 \| 50 \| 0 \| 0 \| 0 \| 400 \| 7 \|/);
+ assert.match(dashboard([a,b,c],c),/Installazioni, utenti unici e utenti di ritorno: non misurabili/);
+ assert.equal(intervalSummary([a],c,1),null);
+});
