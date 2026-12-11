@@ -39,10 +39,13 @@ async function leggiManuali(oggi,request=fetch){
   return proietta(JSON.parse(Buffer.concat(chunks).toString("utf8")),oggi);
 }
 function prepara(automatici,editoriali,esperienze,oggi,precedenti,registro,manuali){
-  return {
-    pagine:genera(automatici,editoriali,oggi,precedenti,registro,manuali),
-    feed:territori.build(automatici,editoriali,esperienze,oggi,territori.MAX_CHUNK,registro,manuali)
-  };
+  let canonici;
+  const pagine=genera(automatici,editoriali,oggi,precedenti,registro,manuali,rows=>{canonici=rows;});
+  // Stessa selezione canonica per agenda, sitemap, calendario e feed;
+  // le esperienze senza data rimangono un contenuto distinto.
+  if(!Array.isArray(canonici))throw Error("Selezione canonica assente");
+  const feed=territori.build(canonici,[],esperienze,oggi,territori.MAX_CHUNK,registro);
+  return {pagine,feed,numeroEventi:canonici.length};
 }
 async function main(){
   const oggi=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
@@ -55,7 +58,7 @@ async function main(){
   const output=prepara(read("eventi.json"),editoriali,read("esperienze.json"),oggi,precedenti,registro,manuali.eventi);
   genera.scrivi(output.pagine,oggi);
   territori.scrivi(output.feed);
-  console.log("Eventi manuali pubblici idonei:",manuali.eventi.length,"; esclusi:",manuali.esclusi);
+  console.log("Eventi manuali pubblici idonei:",manuali.eventi.length,"; esclusi:",manuali.esclusi,"; schede canoniche:",output.numeroEventi);
 }
 module.exports={proietta,leggiManuali,prepara,main};
 if(require.main===module)main().catch(()=>{console.error("Archivio pubblico non aggiornato: verifica fallita.");process.exitCode=1;});

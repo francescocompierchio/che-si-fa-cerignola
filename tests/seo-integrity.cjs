@@ -222,3 +222,14 @@ assert.throws(()=>archivioPubblico.proietta([],"2026-11-24"));
   assert.equal((await archivioPubblico.leggiManuali("2026-11-24",mock)).eventi.length,1);
   await assert.rejects(archivioPubblico.leggiManuali("2026-11-24",async()=>new Response("unavailable",{status:503})));
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
+const m2={...manuale,titolo:"Evento manuale da nascondere"};
+const m3=archivioPubblico.proietta({a:manuale,b:m2},"2026-11-24").eventi;
+const mod=require("../event-moderation.js");
+const hidden={key:mod.chiave(m2),...mod.record(m2,"nascosto")};
+const canonico=archivioPubblico.prepara([ev,{...ev,titolo:"Non indicizzabile senza fonte",fonteUrl:""}],[],[],"2026-11-24",[],[hidden],m3);
+assert.equal(canonico.numeroEventi,2);
+assert.equal(JSON.parse(canonico.feed["manifest.json"]).comuni.reduce((n,x)=>n+x.eventi,0),canonico.numeroEventi);
+assert.ok(canonico.pagine["eventi/index.html"].includes("2 appuntamenti pubblicati"));
+assert.ok(!canonico.pagine["sitemap.xml"].includes(u.id(m2)));
+assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
