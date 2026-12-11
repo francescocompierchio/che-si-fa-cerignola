@@ -211,11 +211,11 @@ if(typeof module==="object"&&module.exports){module.exports={csfEventStatsKey,cs
    Object.assign(banner.style,{margin:"6px 0 10px",padding:"8px 10px",border:"1px solid var(--border, #dde3ec)",borderRadius:"10px",boxShadow:"none",background:"var(--card, #fff)",color:"var(--text, #161b26)",fontSize:".78rem",lineHeight:"1.4"});
    const info=banner.querySelector("p");
    if(info){
-     info.textContent="Cookie facoltativi Google Analytics per misurare visite e ritorni. Senza consenso, solo statistiche aggregate.";
+     info.textContent="Utilizziamo cookie statistici facoltativi per migliorare il servizio.";
      Object.assign(info.style,{margin:"0 0 6px",fontSize:"inherit",lineHeight:"inherit",color:"inherit"});
    }
    const yes=document.getElementById("csf-consent-yes"),no=document.getElementById("csf-consent-no");
-   yes.textContent="Accetta statistiche";
+   yes.textContent="Accetta";
    no.textContent="Rifiuta tutto";
    for(const button of [yes,no])Object.assign(button.style,{background:"var(--bg, #f3f5f9)",color:"var(--text, #161b26)",border:"1px solid var(--border, #dde3ec)",borderRadius:"7px",fontSize:".78rem",fontWeight:"600",padding:"6px 10px",minHeight:"36px",minWidth:"0",flex:"1 1 0",whiteSpace:"normal",margin:"0"});
    const actions=banner.querySelector(".footer-actions");
