@@ -900,6 +900,22 @@
     "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/concorso-il-presepe-170003"
   },
   {
+    "organizzatore": "Pro Loco Orta Nova",
+    "locandinaUrl": "https://puglia.piazzainfesta.it/locandina/40317",
+    "tipoContenuto": "evento",
+    "citta": "Orta Nova",
+    "categoria": "Attività diurne",
+    "titolo": "Grande Parata Natalizia",
+    "dataTesto": "Sab 19 Dic 2026 · Ore 19:30",
+    "dataInizio": "2026-12-19",
+    "dataFine": "2026-12-19",
+    "luogo": "Largo Ex Gesuitico",
+    "indirizzoMappa": "Largo Ex Gesuitico, Orta Nova, Puglia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "La Grande Parata Natalizia attraversa le strade di Orta Nova sabato 19 dicembre 2026, con partenza alle 19:30 da Largo Ex Gesuitico. Il corteo è animato dalle mascotte di Daniel Sound e dalle esibizioni degli allievi di…",
+    "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/grande-parata-natalizia-211151"
+  },
+  {
     "tipoContenuto": "evento",
     "citta": "Zapponeta",
     "categoria": "Famiglie & Bambini",

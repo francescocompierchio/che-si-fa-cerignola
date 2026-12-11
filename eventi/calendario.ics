@@ -1625,6 +1625,23 @@ URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-19-concorso-il-pre
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:orta-nova-2026-12-19-grande-parata-natalizia@chesifacerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Grande Parata Natalizia – Orta Nova
+LOCATION:Largo Ex Gesuitico\, Orta Nova\, Puglia
+DESCRIPTION:Sab 19 Dic 2026 · Ore 19:30\nLa Grande Parata Natalizia attrav
+ ersa le strade di Orta Nova sabato 19 dicembre 2026\, con partenza alle 19
+ :30 da Largo Ex Gesuitico. Il corteo è animato dalle mascotte di Daniel S
+ ound e dalle esibizioni degli allievi di…\nAccesso: Non specificato nell
+ a fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesif
+ acerignola.it/eventi/orta-nova-2026-12-19-grande-parata-natalizia.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-19-grande-parata-n
+ atalizia.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:zapponeta-2026-12-19-presepe-vivente-di-zapponeta@chesifacerignola
 DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261219
