@@ -1679,6 +1679,20 @@
     "fonteUrl": "https://www.bottegadegliapocrifi.it/stagione/lisistrata/"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Trani",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Luminarie natalizie a Trani, affidamento diretto da 89.500 euro alla “Illuminarie Gmg",
+    "dataTesto": "Lun 18 Gen 2027",
+    "dataInizio": "2027-01-18",
+    "dataFine": "2027-01-18",
+    "luogo": "via Cambio",
+    "indirizzoMappa": "via Cambio, Trani",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Dopo il ritiro delle due offerte giunte nella prima indagine di mercato, Palazzo di Città individua un terzo operatore tranese per il noleggio e la gestione degli addobbi fino al 18 gennaio 2027",
+    "fonteUrl": "https://www.traniviva.it/notizie/luminarie-natalizie-a-trani-affidamento-diretto-da-89-500-euro-alla-illuminarie-gmg-design-per-estrema-urgenza/"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/01/331609_20260928_111255.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
