@@ -7,6 +7,10 @@ on:
     paths: ['scripts/admin-push.cjs','tests/admin-push.test.cjs','admin-push-sw.js','admin.html','.github/workflows/admin-push.yml']
   schedule:
     - cron: '2/5 * * * *'
+  workflow_run:
+    workflows: ['Aggiorna Eventi Cerignola','Guardiano tecnico 15 minuti']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       send_test:
@@ -32,7 +36,14 @@ jobs:
           node-version: '22'
       - run: node --check admin-push-sw.js && node --test tests/admin-push.test.cjs
   send:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.ADMIN_PUSH_ENABLED == 'true'
+    # Nessun checkout dello SHA upstream, artefatto o cache proveniente da PR.
+    if: >-
+      github.ref == 'refs/heads/main' && vars.ADMIN_PUSH_ENABLED == 'true' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.conclusion == 'success' &&
+      contains(fromJSON('["schedule","workflow_dispatch","push"]'), github.event.workflow_run.event)))
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
