@@ -3887,13 +3887,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
     }
 
     function sonoEventiDuplicatiClient(evA, evB) {
-      const cA = (evA.citta || "").toLowerCase().trim();
-      const cB = (evB.citta || "").toLowerCase().trim();
-      if (cA !== cB) return false;
-      if ((evA.dataInizio || "") !== (evB.dataInizio || "")) return false;
-      const tA = (evA.titolo || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
-      const tB = (evB.titolo || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
-      return tA.length >= 8 && tB.length >= 8 && (tA === tB || tA.includes(tB) || tB.includes(tA));
+      return CsfEventTools.duplicate(evA,evB);
     }
 
     const contenitoreTendenze = document.getElementById("csf-tendenze");
@@ -3943,14 +3937,11 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       eventiDaFirebase=eventiDaFirebase.filter(recordEventoValido);
       eventiDaJson=eventiDaJson.filter(recordEventoValido);
       esperienzeDaJson=esperienzeDaJson.filter(recordEventoValido);
-      const editorialiSenzaDuplicati = eventiEditoriali.filter(
-        ev => !eventiDaFirebase.some(evFb => sonoEventiDuplicatiClient(evFb, ev))
-      );
+      // Stessa identità condivisa con SEO, calendario e feed territoriali.
+      // Precedenza invariata: manuali approvati, editoriali, raccolta automatica.
+      const editorialiSenzaDuplicati = eventiEditoriali.filter(ev=>!eventiDaFirebase.some(manuale=>sonoEventiDuplicatiClient(manuale,ev)));
       const curati = [...eventiDaFirebase, ...editorialiSenzaDuplicati];
-      const jsonSenzaDuplicati = eventiDaJson.filter(
-        evJson => !curati.some(evCurato => sonoEventiDuplicatiClient(evCurato, evJson))
-      );
-      const uniti = CsfEventTools.dedup([...curati, ...jsonSenzaDuplicati, ...esperienzeDaJson]);
+      const uniti = CsfEventTools.dedup([...curati, ...eventiDaJson, ...esperienzeDaJson]);
 
       tuttiEventiAttivi = (typeof CsfEventModeration!=="undefined"?CsfEventModeration.applica(uniti,moderazioneEventi):uniti)
         .filter(ev => ev && ev.dataFine && ev.dataFine >= oggi && !isCategoriaCulturaleEsclusa(ev))

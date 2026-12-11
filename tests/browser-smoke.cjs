@@ -240,6 +240,21 @@ async function verificaPianoESeguiti(browser, errors) {
   } finally { await page.close(); }
 }
 
+function verificaIdentitaEventi() {
+  const u=require("../event-tools.js");
+  const a={titolo:"Billionaire Night",citta:"Cerignola",luogo:"Locale prova",dataInizio:"2032-01-02",dataFine:"2032-01-02",dataTesto:"Ore 22:00"};
+  const b={...a,titolo:"Cerignola | Billionaire Night – DJ set"};
+  assert.ok(u.duplicate(a,b),"Prefisso del comune e titolo esteso: stesso evento");
+  assert.deepEqual(u.dedup([a,b]),[a],"Precedenza della prima fonte");
+  assert.ok(!u.duplicate(a,{...b,luogo:"Altro spazio"}),"Sedi distinte");
+  assert.ok(!u.duplicate(a,{...b,dataTesto:"Ore 23:30"}),"Due orari dichiarati differenti");
+  assert.ok(!u.duplicate(a,{...b,dataInizio:"2032-01-03",dataFine:"2032-01-03"}),"Due date distinte");
+  const show={...a,titolo:"Meduza"};
+  assert.ok(u.duplicate(show,{...show,titolo:"Cerignola | Meduza"}));
+  assert.ok(!u.duplicate(show,{...show,dataTesto:"Ore 20:00"}));
+  assert.ok(u.duplicate(a,{...a,dataTesto:"Orario da confermare"}),"Non inventare l'orario mancante");
+}
+
 async function verificaStaseraCerignola(browser, errors) {
   const base = "http://127.0.0.1:8765/";
   const giorno = "2032-01-02";
@@ -1158,6 +1173,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await social.waitForFunction(()=>localStorage.getItem("csf_statistiche_consent_v1")==="no" && !window.CsfMetrics?.allowed());
     await social.close();
     await verificaPianoESeguiti(browser, errors);
+    verificaIdentitaEventi();
     await verificaStaseraCerignola(browser, errors);
     await verificaAnalytics(browser);
     await verificaModerazionePagina(browser);
