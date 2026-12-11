@@ -196,6 +196,21 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-13-natale-al-borgo
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-16-camper-europe-direct@chesifacerignola
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Camper Europe Direct – Cerignola
+LOCATION:Piazza della Repubblica\, Cerignola
+DESCRIPTION:Mer 16 Dic 2026\nQuanto sono chiare le informazioni su questa p
+ agina?\nAccesso: Non specificato nella fonte\nVerifica variazioni\, orari 
+ e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-1
+ 2-16-camper-europe-direct.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-16-camper-europe-d
+ irect.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-16-serata-quiz-il-cervellone-gold-fashion@chesifaceri
  gnola
 DTSTAMP:20261211T000000Z

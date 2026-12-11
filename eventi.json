@@ -676,6 +676,20 @@
     "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=17&eventid=200136"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Attività diurne",
+    "titolo": "Camper Europe Direct",
+    "dataTesto": "Mer 16 Dic 2026",
+    "dataInizio": "2026-12-16",
+    "dataFine": "2026-12-16",
+    "luogo": "Piazza della Repubblica",
+    "indirizzoMappa": "Piazza della Repubblica, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Quanto sono chiare le informazioni su questa pagina?",
+    "fonteUrl": "https://comune.cerignola.fg.it/vivere-il-comune/eventi/camper-europe-direct/"
+  },
+  {
     "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Cerignola",
