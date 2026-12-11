@@ -49,6 +49,15 @@ SEO_RELEASE_BRANCH = "sviluppo/seo-tecnico-cerignola-20261211"
 SEO_RELEASE_DIFF = "ac1f7a2132d9e481944ecc9d954c8a5836fdbbc1a904f02bc148c6087cc86215"
 
 
+# PR #302: autorizzazione puntuale del solo invito facoltativo e test corrispondenti.
+AUDIENCE_RELEASE_BRANCH = "sviluppo/consenso-statistiche-visibile-20261211"
+AUDIENCE_RELEASE_RAW = (
+    b":100644 100644 e9ad0c16e2f50e7b8ff96c3c395cad4fcd025fdc c18a077bc2c0a5cfbb9a376344c51aa51390546c M\0.github/workflows/test-frontend.yml\0"
+    b":100644 100644 522758fd1ed7489a3b902eee71266df7a19884e0 a4cfa8ebb33eb0f92292bf8759039ab845af5987 M\0metrics.js\0"
+    b":100644 100644 454659b7bb6b9880d2f454c513f136e48e8f2d5c 56ff094f0b52a9485f87add678971cba0fd2a030 M\0privacy.html\0"
+    b":100644 100644 0ac02a756aa490a797ec0d06b349a93cd3cdb1ab d2a4ba0140ae7bf338ff71ea039e87dc0bac265f M\0tests/browser-smoke.cjs\0"
+)
+
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
     migration = branch == MIGRATION_BRANCH and hashlib.sha256(raw).hexdigest() == MIGRATION_DIFF
@@ -68,6 +77,7 @@ def validate_raw(raw, branch=""):
         ("sviluppo/editoriale-trigger-main-20261207", "ab99fa9c1b0d1ce5c32fffc238a9d794db2b86c4ff45e3251a0f7ad69a532c03"),
     }
     seo_release = branch == SEO_RELEASE_BRANCH and hashlib.sha256(raw).hexdigest() == SEO_RELEASE_DIFF
+    audience_release = branch == AUDIENCE_RELEASE_BRANCH and raw == AUDIENCE_RELEASE_RAW
     fields = raw.split(b"\0")
     if fields[-1] != b"":
         raise ValueError("Diff Git non terminato")
@@ -82,7 +92,7 @@ def validate_raw(raw, branch=""):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
         if ((path not in ALLOWED and not migration and not counters and not moderation and
-             not event_operations and not seo_release) or new != "100644" or
+             not event_operations and not seo_release and not audience_release) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
                 path in changed):
             raise ValueError("Modifica fuori perimetro: " + repr(path))
