@@ -145,6 +145,27 @@ class SviluppoScope(unittest.TestCase):
             with self.assertRaises(ValueError):
                 scope.validate_raw(data, ref)
 
+    def test_agenda_link_scope(self):
+        diff, branch = scope.AGENDA_LINK_RAW, scope.AGENDA_LINK_BRANCH
+        self.assertEqual(scope.validate_raw(diff, branch), {
+            "agenda-editoriale.js",
+            "agenda.css",
+            "event-page.js",
+            "eventi/calendari/index.html",
+            "eventi/weekend/index.html",
+            "tests/seo-integrity.cjs",
+        })
+        for data, ref in ((diff, "sviluppo/altro"),
+                          (diff.replace(b"957209e2d47ed197d30c5c4327f3649c26dfe452", b"0"*40), branch),
+                          (diff.replace(b"100644", b"100755", 1), branch),
+                          (diff + raw("ui.css"), branch),
+                          (diff.split(b"\0", 2)[-1], branch)):
+            with self.assertRaises(ValueError):
+                scope.validate_raw(data, ref)
+        for path in ("agenda-editoriale.js", "agenda.css", "eventi/weekend/index.html", "tests/seo-integrity.cjs"):
+            with self.assertRaises(ValueError):
+                scope.validate_raw(raw(path))
+
     def test_current_index_supported(self):
         html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
         scope.validate_index(html, html)

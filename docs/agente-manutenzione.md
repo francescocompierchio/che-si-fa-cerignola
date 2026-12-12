@@ -141,3 +141,10 @@ La revisione indipendente del titolare su questa autorizzazione è obbligatoria.
 L’autorizzazione è limitata al candidato 362ee9089d2e4acbe8fc4d544947ea0d57238dfb del ramo sviluppo/agenda-uniforme-20261212 e ai dieci percorsi, modalità e blob esatti di AGENDA_UI_RAW. Comprende modelli pubblici, azioni, 404, barra e conteggi, coda amministrativa di sola lettura, orari documentati, due rinvii del 12 dicembre e relativi test. Nessun cambiamento ai dati grezzi, musica, autenticazione, regole, workflow o spese. Nessun ampliamento permanente del perimetro ordinario.
 
 Occorre la revisione indipendente del titolare. Dopo il merge separato della proposta, riallineare il candidato a main con diff identico. Ripetere tutti i controlli previsti sul nuovo SHA, confrontare i rendering ed esaminare la prima rigenerazione e la pubblicazione, incluse le corrispondenze tra agenda, hub, calendari e sitemap. Restano valide tutte le altre protezioni e le condizioni del protocollo interattivo.
+
+
+## Proposta puntuale per la navigazione e gli orari della PR #323
+
+Il candidato `c688669c80daf7d13d6ef81e934af73e8f78facd` sul ramo `sviluppo/agenda-link-contrasto-orari-20261212` corregge l'accessibilità dei due URL storici con alias statici noindex, contrasto e stato visivo dell'audio, due orari discordanti e tre orari documentati. Il generatore è invariato. Si propone l'autorizzazione esclusivamente per i sei percorsi, modalità e blob esatti di AGENDA_LINK_RAW. Nessuna estensione permanente, nessuna modifica a workflow, credenziali, conteggi, musica automatica o protezioni GitHub.
+
+La presente proposta richiede revisione indipendente del titolare e integrazione separata. Dopo tale revisione riallineare il candidato con diff invariato, ripetere sullo SHA esatto il gate, entrambe le suite Python, SEO, browser, statistiche, audio, sicurezza e collaudo visivo. Verificare rendering, pubblicazione e coincidenza degli URL pubblici; non integrare con verifiche mancanti o fallite. Nessuna autorizzazione a ulteriori diff.
