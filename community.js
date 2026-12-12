@@ -43,7 +43,8 @@
   const safetyBody=$("div",null,{class:"csfc-safety-body"});
   const resetBlocks=button("Sblocca tutti e mostra i messaggi",async()=>{if(!confirm("Ripristinare la visualizzazione di tutti i messaggi su questo dispositivo?"))return;blockedAliases.clear();hiddenMessages.clear();saveSafety();renderSafety();status.textContent="Blocchi locali rimossi.";});
   const deleteLink=$("a","Richiedi cancellazione account e dati",{href:"community-privacy.html#cancellazione-account",target:"_blank",rel:"noopener noreferrer"});
-  safetyBody.append(deleteLink,resetBlocks);controls.append(safetyBody);note.append(controls);
+  const childSafetyLink=$("a","Sicurezza minori e segnalazioni",{href:"community-privacy.html#sicurezza-minori",target:"_blank",rel:"noopener noreferrer"});
+  safetyBody.append(deleteLink,resetBlocks,childSafetyLink);controls.append(safetyBody);note.append(controls);
   const acceptance=$("label",null,{id:"csfc-rules-acceptance",class:"csfc-acceptance"});
   const acceptCheck=$("input",null,{type:"checkbox",required:"","aria-label":"Confermo di avere almeno 18 anni e accetto le regole della chat"});
   acceptance.append(acceptCheck,document.createTextNode(" Ho almeno 18 anni e accetto le "),$("a","regole della chat",{href:"community-privacy.html#regole",target:"_blank",rel:"noopener noreferrer"}),document.createTextNode("."));
@@ -57,11 +58,11 @@
     const key="csfc_safety_v1:"+uid;
     if(safetyKey===key)return;
     safetyKey=key;acceptedRules=false;blockedAliases=new Set();hiddenMessages=new Set();
-    try{const v=JSON.parse(localStorage.getItem(key)||"{}");acceptedRules=v.accepted===true;blockedAliases=new Set((Array.isArray(v.aliases)?v.aliases:[]).filter(x=>typeof x==="string"&&/^[0-9a-f]{12}$|^[0-9a-f]{16}$/.test(x)));hiddenMessages=new Set((Array.isArray(v.messages)?v.messages:[]).filter(x=>typeof x==="string"&&/^[A-Za-z0-9_-]{20}$/.test(x)));}catch{}
+    try{const v=JSON.parse(localStorage.getItem(key)||"{}");acceptedRules=v.accepted===true&&v.rulesVersion===2;blockedAliases=new Set((Array.isArray(v.aliases)?v.aliases:[]).filter(x=>typeof x==="string"&&/^[0-9a-f]{12}$|^[0-9a-f]{16}$/.test(x)));hiddenMessages=new Set((Array.isArray(v.messages)?v.messages:[]).filter(x=>typeof x==="string"&&/^[A-Za-z0-9_-]{20}$/.test(x)));}catch{}
   }
-  function saveSafety(){if(!safetyKey)return;try{localStorage.setItem(safetyKey,JSON.stringify({accepted:acceptedRules,aliases:[...blockedAliases],messages:[...hiddenMessages]}));}catch{/* In memoria per la sessione. */}}
+  function saveSafety(){if(!safetyKey)return;try{localStorage.setItem(safetyKey,JSON.stringify({accepted:acceptedRules,rulesVersion:2,aliases:[...blockedAliases],messages:[...hiddenMessages]}));}catch{/* In memoria per la sessione. */}}
   function updateAcceptance(){acceptCheck.checked=acceptedRules;acceptance.hidden=acceptedRules;}
-  acceptCheck.addEventListener("change",()=>{if(!user)return;acceptedRules=acceptCheck.checked;saveSafety();updateAcceptance();});
+  acceptCheck.addEventListener("change",()=>{if(!user)return;acceptedRules=acceptCheck.checked;saveSafety();updateAcceptance();renderSafety();});
   async function reportMessage(id){
     if(!user||!guestActive||blocked)return;
     if(!confirm("Segnalare questo messaggio e il suo autore al moderatore?"))return;
@@ -69,11 +70,11 @@
     try{
       const current=(await db.ref("reports/"+uid).once("value")).val();
       if(user?.uid!==uid||panel.hidden)return;
-      if(current?.state==="pending"){status.textContent="Hai già una segnalazione in attesa. Puoi nascondere altri messaggi o bloccare gli autori.";return;}
+      if(current?.state==="pending"){status.textContent="Hai già una segnalazione in attesa. Per altre segnalazioni usa Sicurezza e dati → Sicurezza minori e segnalazioni. Puoi anche nascondere messaggi o bloccare gli autori.";return;}
       if(current&&Date.now()-Number(current.createdAt)<30000){status.textContent="Attendi 30 secondi tra le segnalazioni.";return;}
       await db.ref("reports/"+uid).set({messageId:id,createdAt:firebase.database.ServerValue.TIMESTAMP,state:"pending"});
       status.textContent="Segnalazione inviata al moderatore.";
-    }catch{status.textContent="Segnalazione non inviata. Riprova; puoi anche contattare il gestore da Privacy e regole.";}
+    }catch{status.textContent="Segnalazione non inviata. Riprova o contatta il gestore da Sicurezza e dati → Sicurezza minori e segnalazioni.";}
   }
   const stop=()=>{renderSafety=()=>{};generation++;for(const f of off.splice(0))f();feed.replaceChildren();older.hidden=true;mod.replaceChildren();if(db)db.goOffline();};
   const error=()=>{status.textContent="Chat non disponibile. Riprova.";connection.textContent="Non connessa";connection.setAttribute("data-connected","false");};
@@ -161,6 +162,7 @@
       updateIdentity();
       status.textContent=liveActive?"":persistenceLimited?"Accesso riuscito. Il browser potrebbe non conservare la sessione.":"Controllo automatico prima della pubblicazione.";form.hidden=false;send.disabled=false;
       const feedPath="guestPublished";
+      // I messaggi non vengono mostrati prima dell’accettazione delle regole aggiornate.
       listen(db.ref(".info/connected"),s=>{if(g!==generation||panel.hidden)return;const connected=s.val()===true;connection.textContent=connected?(liveActive?"● In diretta":"● Connessa"):"Riconnessione…";connection.setAttribute("data-connected",String(connected));});
       // Pagine limitate e ascoltate in tempo reale: nessun azzeramento alla chiusura dell'app.
       const pages=new Map(),bounds=new Map(),pageSizes=new Map(),pageSubs=new Map();let desiredPages=1;
@@ -170,6 +172,7 @@
         const previousHeight=feed.scrollHeight,previousTop=feed.scrollTop;
         const nearBottom=previousHeight-previousTop-(feed.clientHeight||0)<100;
         feed.replaceChildren();
+        if(!acceptedRules){older.hidden=true;feed.append($("div","Chat riservata ai maggiorenni. Accetta le regole per visualizzare e partecipare.",{class:"csfc-empty"}));return;}
         const lastPage=Math.max(0,...pages.keys());
         older.hidden=(pageSizes.get(lastPage)||0)<40||!liveActive||pages.size<desiredPages;
         if(!rows.length){feed.append($("div","Inizia la conversazione! Quali eventi consigli?",{class:"csfc-empty"}));return;}
