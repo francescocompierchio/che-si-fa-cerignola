@@ -615,6 +615,11 @@
           <p class="item-meta">Tutti gli eventi in evidenza, anche quelli editoriali. Le decisioni sono reversibili.</p>
           <p id="moderazione-status" role="status" aria-live="polite">Caricamento...</p>
           <button type="button" class="btn btn-soft btn-sm" id="moderazione-aggiorna">Aggiorna elenco</button>
+          <details id="controlli-agenda" hidden>
+            <summary style="padding:14px 0;cursor:pointer">Verifiche agenda</summary>
+            <p>Segnalazioni sull’ultima agenda pubblicata. Confronta le fonti prima di intervenire.</p>
+            <div id="controlli-elenco"></div>
+          </details>
           <div id="moderazione-lista"></div>
         </div>
         <div class="card">
@@ -680,6 +685,8 @@
   <!-- Firebase SDK -->
   <script src="app-extras.js?v=4"></script>
   <script src="quick-report.js?v=6"></script>
+  <script src="event-tools.js"></script>
+  <script src="agenda-verifiche.js?v=1"></script>
   <script src="event-moderation.js?v=1"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -1205,6 +1212,46 @@
     const modList=document.getElementById("moderazione-lista");
     let modEditoriali=[],modAutomatici=[],modRecords=[],modPronta=false,modArchivioPronto=false,modAdmin=false,modEpoca=0,modCallback=null;
     const modPending=new Set();
+    const controlli=document.getElementById("controlli-agenda"),elenco=document.getElementById("controlli-elenco");
+    let richiestaControlli=0;
+    async function aggiornaControlli(){
+      const richiesta=++richiestaControlli;
+      controlli.hidden=true;
+      elenco.replaceChildren();
+      if(!auth.currentUser||!modAdmin||!modPronta)return;
+      const valida=()=>richiesta===richiestaControlli&&auth.currentUser&&modAdmin&&modPronta;
+      try{
+        const r=await fetch("eventi/agenda.json",{cache:"no-store"});
+        if(!r.ok)throw Error();
+        const agenda=await r.json();
+        if(!valida())return;
+        const coda=verificheAgenda(agenda,CsfEventTools);
+        for(const {motivo,schede} of coda){
+          const box=document.createElement("div");box.className="item-card";
+          const titolo=document.createElement("strong");titolo.textContent=motivo;box.append(titolo);
+          for(const ev of schede){
+            const riga=document.createElement("p");
+            riga.textContent=[ev.titolo,ev.citta,ev.luogo,CsfEventTools.dataCompleta(ev)].join(" · ")+" ";
+            const link=(url,testo)=>{
+              const a=document.createElement("a");
+              a.href=url;a.textContent=testo;a.target="_blank";a.rel="noopener noreferrer";a.className="btn btn-soft";
+              riga.append(a," ");
+            };
+            link("eventi/"+CsfEventTools.id(ev)+".html","Scheda");
+            if(/^https?:\/\//i.test(ev.fonteUrl))link(ev.fonteUrl,"Fonte");
+            if(/^https?:\/\//i.test(ev.prenotazioniUrl))link(ev.prenotazioniUrl,"Biglietteria");
+            box.append(riga);
+          }
+          elenco.append(box);
+        }
+        controlli.querySelector("summary").textContent="Verifiche agenda ("+coda.length+")";
+      }catch{
+        if(!valida())return;
+        elenco.replaceChildren();
+        controlli.querySelector("summary").textContent="Verifiche non disponibili · aggiorna elenco";
+      }
+      controlli.hidden=false;
+    }
     function renderModerazione(){
       modList.replaceChildren();
       if(!auth.currentUser||!modAdmin||!modPronta||!modArchivioPronto)return;
@@ -1252,7 +1299,7 @@
         if(!Array.isArray(automatici))throw Error("Archivio automatico non valido");
         const editoriali=CsfEventModeration.estraiEditoriali(html);
         if(epoca!==modEpoca||!auth.currentUser)return;
-        modEditoriali=editoriali;modAutomatici=automatici;modArchivioPronto=true;renderModerazione();
+        modEditoriali=editoriali;modAutomatici=automatici;modArchivioPronto=true;renderModerazione();void aggiornaControlli();
         if(!modPronta)modStatus.textContent="Attesa autorizzazione del registro.";
       }catch(err){if(epoca===modEpoca)modStatus.textContent="Archivio non disponibile. Riprova con Aggiorna elenco.";}
     }
@@ -1260,7 +1307,7 @@
     auth.onAuthStateChanged(async user=>{
       modEpoca++;
       if(modCallback)modRef.off("value",modCallback);
-      modCallback=null;modPronta=false;modArchivioPronto=false;modAdmin=false;modRecords=[];modEditoriali=[];modAutomatici=[];modList.replaceChildren();
+      modCallback=null;modPronta=false;modArchivioPronto=false;modAdmin=false;modRecords=[];modEditoriali=[];modAutomatici=[];modList.replaceChildren();void aggiornaControlli();
       if(!user)return;
       if(typeof CsfEventModeration==="undefined"){modStatus.textContent="Modulo non disponibile. Ricarica la pagina.";return;}
       const epoca=modEpoca;
@@ -1273,11 +1320,11 @@
       modAdmin=true;
       modCallback=s=>{
         if(epoca!==modEpoca||auth.currentUser?.uid!==user.uid)return;
-        modRecords=CsfEventModeration.elenco(s.val());modPronta=true;renderModerazione();
+        modRecords=CsfEventModeration.elenco(s.val());modPronta=true;renderModerazione();if(modArchivioPronto)void aggiornaControlli();
       };
       modRef.on("value",modCallback,()=>{
         if(epoca!==modEpoca)return;
-        modPronta=false;modStatus.textContent="Registro non autorizzato o non disponibile. Nessuna modifica effettuata.";modList.replaceChildren();
+        modPronta=false;void aggiornaControlli();modStatus.textContent="Registro non autorizzato o non disponibile. Nessuna modifica effettuata.";modList.replaceChildren();
       });
       void caricaArchivioModerazione();
     });

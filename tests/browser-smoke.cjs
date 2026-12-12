@@ -284,6 +284,45 @@ async function verificaPianoESeguiti(browser, errors) {
   } finally { await page.close(); }
 }
 
+async function verificaAgendaPubblica(browser){
+  const genera=require("../genera_pagine_eventi.js"), tools=require("../event-tools.js");
+  const sito="https://chesifacerignola.it/";
+  const esempio={titolo:"Concerto in piazza",citta:"Cerignola",luogo:"Piazza di prova",categoria:"Musica & Concerti",
+    dataInizio:"2026-12-12",dataFine:"2026-12-12",dataTesto:"Ore 21:00",fonteUrl:"https://example.test/concerto"};
+  const files=genera([esempio],[],"2026-12-12");
+  const page=await browser.newPage({serviceWorkers:"block"});
+  try{
+    await page.route("**/*",route=>{
+      const url=new URL(route.request().url()),path=url.pathname.slice(1);
+      if(url.origin+"/"!==sito)return route.abort();
+      if(["event-page.js","agenda-ui.js","agenda.css","404.html"].includes(path))return route.fulfill({path});
+      if(files[path])return route.fulfill({contentType:"text/html",body:files[path]});
+      return route.abort();
+    });
+    for(const width of [320,390,1280]){
+      await page.setViewportSize({width,height:820});
+      await page.goto(sito+"eventi/index.html");
+      await page.evaluate(dark=>localStorage.setItem("csf_theme_v1",dark?"dark":"light"),width===390);
+      await page.reload();
+      assert.equal(await page.locator("html").getAttribute("data-csf-theme"),width===390?"dark":"light");
+      const save=page.locator(".cards [data-save]");
+      await save.click({timeout:3000});
+      assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem("csf_eventi_preferiti_v1"))),[tools.key(esempio)]);
+      assert.ok(await page.locator("[data-share]").isVisible());
+      for(const path of ["eventi/index.html","eventi/weekend.html","eventi/calendari.html","404.html","eventi/"+tools.id(esempio)+".html"]){
+        await page.goto(sito+path);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+" a "+width);
+        assert.ok(await page.locator(".actions :is(button,a):visible").evaluateAll(els=>els.every(el=>el.getBoundingClientRect().height>=44)));
+        if(path==="404.html")assert.equal(await page.locator("form").getAttribute("action"),"/");
+      }
+      const single=page.locator("article [data-save]");
+      assert.equal(await single.getAttribute("aria-pressed"),"true");
+      await single.click();
+    }
+    console.log("OK agenda, weekend, calendari, 404 e scheda a 320/390/1280 px, temi e preferiti.");
+  }finally{await page.close();}
+}
+
 async function verificaPrimoRendering(browser){
   const base="http://127.0.0.1:8765/",u=require("../event-tools.js");
   const campione=Array.from({length:173},(_,i)=>({
@@ -320,6 +359,9 @@ async function verificaPrimoRendering(browser){
     for(const [id,testo] of visti)assert.equal(Number(testo.match(/\d+/)[0]),id==="event-counter"?173:25);
     assert.equal(await page.locator("#csf-new-year-count").textContent(),"25 eventi");
     assert.deepEqual((await page.evaluate(()=>tuttiEventiAttivi.filter(e=>e.tipoContenuto!=="esperienza").map(e=>CsfEventTools.id(e)))).sort(),campione.map(u.id).sort());
+    await page.locator("#search-input").fill("Concerto 100");
+    await page.waitForFunction(()=>document.querySelector("#csf-result-count").textContent==="1 risultato",null,{timeout:4000});
+    assert.equal(await page.locator("#event-counter").textContent(),"173 eventi");
     console.log("OK primo rendering lento, conteggi definitivi prima e dopo Firebase.");
   }finally{completa();await page.close();}
 }
@@ -1282,6 +1324,7 @@ async function verificaStaseraCerignola(browser, errors) {
     verificaIdentitaEventi();
     await verificaPrimoRendering(browser);
     await verificaStaseraCerignola(browser, errors);
+    await verificaAgendaPubblica(browser);
     await verificaAnalytics(browser);
     await verificaModerazionePagina(browser);
     await verificaLinkEventoNellApp(browser);
