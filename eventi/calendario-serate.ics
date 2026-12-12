@@ -866,6 +866,23 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-18-la-tombolata-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2026-12-18-serata-quiz-il-cervellone-umami-pizza@chesifacerign
+ ola
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Serata quiz Il Cervellone – UMAMI PIZZA – Barletta
+LOCATION:UMAMI PIZZA\, Barletta
+DESCRIPTION:venerdì 18 dicembre 2026 · Orario non comunicato\nQuiz dal vi
+ vo Il Cervellone. Orari e modalità di accesso da verificare presso il loc
+ ale.\nAccesso: Non specificato nella fonte\nVerifica variazioni\, orari e 
+ fonte nella scheda.\nhttps://chesifacerignola.it/eventi/barletta-2026-12-1
+ 8-serata-quiz-il-cervellone-umami-pizza.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-18-serata-quiz-il-c
+ ervellone-umami-pizza.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:manfredonia-2026-12-19-italianissima-serata-campana-e-luna-nova-live@ch
  esifacerignola
 DTSTAMP:20261212T000000Z

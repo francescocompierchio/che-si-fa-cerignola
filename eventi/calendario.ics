@@ -840,25 +840,6 @@ URL:https://chesifacerignola.it/eventi/foggia-2026-12-20-grandapulia-71100-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:foggia-2026-06-27-un-posto-a-tavola-per-tutti-il-pranzo-di-natale-della
- -comunita-di-sant-egidio@chesifacerignola
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20260627
-DTEND;VALUE=DATE:20270101
-SUMMARY:Un posto a tavola per tutti: il pranzo di Natale della Comunità di
-  Sant’Egidio – Foggia
-LOCATION:via Arpi\, Foggia
-DESCRIPTION:sabato 27 giugno 2026 – giovedì 31 dicembre 2026 · Orario n
- on comunicato\nFoggia Chiesa di San Giovanni di Dio pranzo ingresso a paga
- mento Info. 0881.747103 (clicca per ingrandire )\nAccesso: A pagamento\nVe
- rifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.
- it/eventi/foggia-2026-06-27-un-posto-a-tavola-per-tutti-il-pranzo-di-natal
- e-della-comunita-di-sant-egidio.html
-URL:https://chesifacerignola.it/eventi/foggia-2026-06-27-un-posto-a-tavola-
- per-tutti-il-pranzo-di-natale-della-comunita-di-sant-egidio.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:foggia-2026-11-25-foggia-mario-schifano-e-gli-altri@chesifacerignola
 DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261125
@@ -1594,6 +1575,23 @@ DESCRIPTION:venerdì 18 dicembre 2026 · Ore 20:30\nVenerdì 18 dicembre 20
  rtemide.html
 URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-18-la-tombolata-
  sociale-con-andrea-cubano-e-gianni-nenna-villa-artemide.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barletta-2026-12-18-serata-quiz-il-cervellone-umami-pizza@chesifacerign
+ ola
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Serata quiz Il Cervellone – UMAMI PIZZA – Barletta
+LOCATION:UMAMI PIZZA\, Barletta
+DESCRIPTION:venerdì 18 dicembre 2026 · Orario non comunicato\nQuiz dal vi
+ vo Il Cervellone. Orari e modalità di accesso da verificare presso il loc
+ ale.\nAccesso: Non specificato nella fonte\nVerifica variazioni\, orari e 
+ fonte nella scheda.\nhttps://chesifacerignola.it/eventi/barletta-2026-12-1
+ 8-serata-quiz-il-cervellone-umami-pizza.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-18-serata-quiz-il-c
+ ervellone-umami-pizza.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
