@@ -129,3 +129,12 @@ html[data-csf-theme="light"] #csfc-panel{--chat-bg:#eaf0fa;--chat-ink:#142c4c;--
 #csfc-panel .csfc-composer textarea:focus-visible{outline:2px solid #719bea;outline-offset:1px}
 #csfc-panel .csfc-composer .csfc-primary{background:linear-gradient(145deg,#315fa1,#193c72);box-shadow:0 2px 5px #142b3522}
 @media(prefers-reduced-motion:no-preference){#csfc-panel .csfc-composer .csfc-primary:active{transform:scale(.97)}}
+
+/* Controlli di sicurezza discreti, raggiungibili anche da tastiera. */
+#csfc-panel .csfc-safety,#csfc-panel .csfc-message-actions{min-width:0;font-size:12px;color:inherit}
+#csfc-panel .csfc-safety summary,#csfc-panel .csfc-message-actions summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;list-style:none;padding:0 6px}
+#csfc-panel .csfc-message-actions summary{width:44px;justify-content:center;text-decoration:none;font-size:20px}
+#csfc-panel .csfc-safety-body{display:grid;gap:4px;padding:4px 0;overflow-wrap:anywhere}
+#csfc-panel .csfc-safety-body button{text-align:left;white-space:normal}
+#csfc-panel .csfc-safety summary:focus-visible,#csfc-panel .csfc-message-actions summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#csfc-panel .csfc-acceptance{flex:none;padding:5px 8px;line-height:1.35;color:inherit;overflow-wrap:anywhere}
