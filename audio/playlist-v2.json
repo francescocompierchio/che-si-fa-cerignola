@@ -23,18 +23,6 @@
       "originalSha256": "c9e0f6038d2377a650da7602eb1199810dbcd96aad94714c85a27cb8648fd0de",
       "encoding": "mp3-128k-stereo-v1",
       "durationSeconds": 219.24
-    },
-    {
-      "id": "shut-the-fuck-up-by-ende-dot-app",
-      "title": "Shut The Fuck Up",
-      "artist": "Sascha Ende",
-      "source": "https://ende.app/en/song/13893-shut-the-fuck-up",
-      "license": "https://creativecommons.org/licenses/by/4.0/",
-      "year": 2026,
-      "sha256": "0274a2e903390a3ea77da896c8f953cb32fdb4651b7f8f454006cf06bd91f100",
-      "originalSha256": "d6042e81b024343230cd53940fab67c0fe75f3d606949b149a03f26574503adc",
-      "encoding": "mp3-128k-stereo-v1",
-      "durationSeconds": 298.44
     }
   ]
 }
