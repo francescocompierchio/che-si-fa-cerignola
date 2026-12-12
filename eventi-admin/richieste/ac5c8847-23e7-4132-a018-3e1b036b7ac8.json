@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "ac5c8847-23e7-4132-a018-3e1b036b7ac8",
+  "action": "modifica",
+  "target": "gh-7222f28f64afc206d297197632140f550ad58442",
+  "expected": "03c018f37e20cb7cc8d96ea52eb8e2a8b7443eaa5ff0c7fc17fede0acac703af",
+  "event": {
+    "titolo": "Inaugurazione del Villaggio di Babbo Natale",
+    "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "PalaDileo",
+    "dataInizio": "2026-12-12",
+    "dataFine": "2026-12-12",
+    "dataTesto": "Taglio del nastro alle ore 20:30",
+    "indirizzoMappa": "Via dei Mandorli, Cerignola",
+    "descrizione": "Taglio del nastro alle 20:30 al Pala Dileo di via dei Mandorli. Dopo i saluti istituzionali si esibiranno i Sing Joy Gospel e i Kumanta e aprirà l’area food. Ingresso gratuito.",
+    "costo": "Gratuito",
+    "fonteUrl": "https://www.viverecerignola.it/2026/12/11/cerignola-accende-le-feste-al-via-il-villaggio-di-babbo-natale-al-pala-dileo-e-natale-al-borgo-nel-centro-storico/228733/",
+    "inEvidenza": false
+  }
+}
