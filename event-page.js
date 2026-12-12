@@ -57,6 +57,100 @@
 })();
 
 
+// CSF Signature: presentazione locale delle pagine pubbliche, senza modifiche SEO o dati.
+(function(){
+  function init(){
+    if(!/^\/eventi(?:\/|$)/.test(location.pathname)||!document.querySelector('link[rel="stylesheet"][href*="agenda.css"]'))return;
+    const root=document.documentElement;
+    if(root.classList.contains("csf-signature-static"))return;
+    root.classList.add("csf-signature-static");
+    const page=location.pathname.split("/").pop();
+    root.dataset.csfSignature=({"hub-capodanno.html":"celebration","weekend.html":"weekend","calendari.html":"calendar","hub-musica.html":"music","hub-famiglie.html":"family","hub-serate.html":"night"})[page]||"agenda";
+    const style=document.createElement("style");
+    style.textContent=`
+      html.csf-signature-static{--muted:#344760;--accent:#123e79}
+      html.csf-signature-static[data-csf-theme=dark]{--muted:#d5e0f0;--accent:#c0dcff}
+      html.csf-signature-static.csf-page-arrive main{animation:none!important}
+      html.csf-signature-static main,html.csf-signature-static footer{max-width:1120px}
+      html.csf-signature-static header{padding-inline:max(16px,calc(50% - 540px))}
+      html.csf-signature-static main>h1{padding:clamp(20px,4vw,36px);margin:14px 0 12px;border-radius:22px;border:1px solid #d5b66d66;background:radial-gradient(ellipse at 100% 0%,#285ea0,transparent 65%),linear-gradient(135deg,#0b182e,#15345c);color:#fff;font-size:clamp(1.7rem,4vw,2.7rem)}
+      html.csf-signature-static[data-csf-signature=celebration] main>h1{background:radial-gradient(ellipse at 100% 0%,#77531e,transparent 64%),linear-gradient(135deg,#0b182e,#243857);border-color:#d5b66d;color:#ffe4a0}
+      html.csf-signature-static[data-csf-signature=weekend] main>h1{background:radial-gradient(ellipse at 100% 0%,#245f93,transparent 65%),linear-gradient(135deg,#101d39,#283f73)}
+      html.csf-signature-static[data-csf-signature=calendar] main>h1{background:radial-gradient(ellipse at 100% 0%,#286e80,transparent 65%),linear-gradient(135deg,#0b182e,#173e5d)}
+      html.csf-signature-static[data-csf-signature=night] main>h1,html.csf-signature-static[data-csf-signature=music] main>h1{background:radial-gradient(ellipse at 100% 0%,#5a4297,transparent 65%),linear-gradient(135deg,#101b36,#302657)}
+      html.csf-signature-static .cards>li>a>strong{grid-area:1/2;color:var(--text);font-size:clamp(1.12rem,2.5vw,1.35rem);font-weight:850}
+      html.csf-signature-static .cards>li>a>.tag{grid-area:2/2;align-self:start;color:var(--accent);font-size:.84rem;font-weight:750}
+      html.csf-signature-static .cards .csf-quando{font-weight:600;line-height:1.5;color:var(--text)}
+      html.csf-signature-static .cards .muted{line-height:1.55}
+      html.csf-signature-static .date-tile{background:radial-gradient(ellipse at 110% 0%,hsl(var(--csf-tone,215) 55% 40%),transparent 65%),linear-gradient(145deg,hsl(var(--csf-tone,215) 58% 20%),#0b172b);gap:3px}
+      html.csf-signature-static .csf-tile-brand{font-size:.6rem;font-weight:850;letter-spacing:.07em;color:#f5d894}
+      html.csf-signature-static [data-csf-cover-tone=night]{--csf-tone:256}
+      html.csf-signature-static [data-csf-cover-tone=music]{--csf-tone:278}
+      html.csf-signature-static [data-csf-cover-tone=food]{--csf-tone:23}
+      html.csf-signature-static [data-csf-cover-tone=nature]{--csf-tone:158}
+      html.csf-signature-static [data-csf-cover-tone=family]{--csf-tone:335}
+      html.csf-signature-static [data-csf-cover-tone=sport]{--csf-tone:190}
+      html.csf-signature-static #csf-event-page{max-width:900px;margin-inline:auto}
+      html.csf-signature-static #csf-event-page h1{font-size:clamp(1.75rem,4vw,2.65rem);letter-spacing:-.04em}
+      html.csf-signature-static #csf-event-page>p{line-height:1.55}
+      html.csf-signature-static #csf-event-page>img{max-width:min(100%,520px)}
+      html.csf-signature-static #csf-event-page .csf-static-gallery-track{max-width:540px}
+      html.csf-signature-static .csf-signature-date{display:block;color:var(--text);font-size:1.08rem;font-weight:800}
+      html.csf-signature-static .csf-signature-time{display:block;color:var(--text);font-size:.93rem;margin-top:3px;font-weight:650}
+      html.csf-signature-static .csf-signature-access{padding:9px 12px;border-radius:12px;background:var(--tint);font-weight:750;color:var(--text)}
+      html.csf-signature-static .csf-signature-cover{position:relative;isolation:isolate;overflow:hidden;padding:clamp(14px,3vw,24px);margin:12px 0;border-radius:18px;border:1px solid #efd08b66;background:radial-gradient(ellipse at 110% 0%,hsl(var(--csf-tone,215) 55% 43%),transparent 60%),linear-gradient(145deg,hsl(var(--csf-tone,215) 60% 19%),#0b172b);color:white;display:grid;gap:6px;min-height:136px}
+      html.csf-signature-static .csf-signature-cover:before{content:"";position:absolute;inset:auto -12% -80% 56%;aspect-ratio:1;border:1px solid #efd08b66;border-radius:50%;box-shadow:0 0 0 18px #efd08b16,0 0 0 36px #efd08b0a;z-index:-1;pointer-events:none}
+      html.csf-signature-static .csf-signature-cover small{color:#f5d894;font-size:.72rem;letter-spacing:.08em;font-weight:850}
+      html.csf-signature-static .csf-signature-cover strong{font-size:clamp(1.2rem,4vw,1.8rem);line-height:1.2;overflow-wrap:anywhere;color:white}
+      html.csf-signature-static .csf-signature-cover span{color:#edf3ff;font-size:.88rem;font-weight:650}
+      html.csf-signature-static .csf-music-toggle.music-playing{background:#123d72;color:#fff;border:2px solid #efd08b}
+      html.csf-signature-static[data-csf-signature=calendar] main>section:has([data-csf-calendar]){border-left:4px solid #c69b46}
+      @media(min-width:950px){html.csf-signature-static .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}html.csf-signature-static .cards>li{min-width:0;margin:0}html.csf-signature-static .cards .actions{margin-top:auto}}
+      @media(prefers-reduced-motion:no-preference) and (hover:hover){html.csf-signature-static .cards>li{transition:border-color .15s,box-shadow .15s}html.csf-signature-static .cards>li:hover{border-color:#c69b46;box-shadow:0 8px 22px #132f5720}}
+    `;
+    document.head.append(style);
+    const tone=cat=>{const s=String(cat||"").toLowerCase();return /locali|serat/.test(s)?"night":/music|concert/.test(s)?"music":/sagr|food/.test(s)?"food":/natura|escursion/.test(s)?"nature":/famigli|bambin/.test(s)?"family":/sport/.test(s)?"sport":"default";};
+    for(const li of document.querySelectorAll(".cards>li")){
+      const tile=li.querySelector(".date-tile");
+      if(!tile)continue;
+      tile.dataset.csfCoverTone=tone(li.querySelector(".tag")?.textContent);
+      const brand=document.createElement("span");brand.className="csf-tile-brand";brand.textContent="CSF · AGENDA";tile.prepend(brand);
+    }
+    const card=document.getElementById("csf-event-page");
+    if(!card)return;
+    const h1=card.querySelector("h1"),quando=card.querySelector(".csf-quando strong");
+    if(quando){
+      const text=quando.textContent,sep=text.indexOf(" · ");
+      if(sep>=0){
+        const date=document.createElement("span"),time=document.createElement("span");
+        date.className="csf-signature-date";date.textContent=text.slice(0,sep);
+        time.className="csf-signature-time";time.textContent=text.slice(sep+3);
+        quando.replaceChildren(date,time);
+      }
+    }
+    if(!h1)return;
+    const paras=Array.from(card.children).filter(el=>el.tagName==="P");
+    const access=paras.find(el=>/^Accesso:\s*/.test(el.textContent));
+    if(access){access.classList.add("csf-signature-access");const anchor=paras.find(el=>el.classList.contains("csf-quando"));if(anchor){const place=anchor.nextElementSibling;(place&&place.tagName==="P"?place:anchor).after(access);}}
+    const gallery=card.querySelector(".csf-static-gallery"),images=gallery?Array.from(gallery.querySelectorAll("img")):Array.from(card.children).filter(el=>el.tagName==="IMG");
+    const cover=document.createElement("div");cover.className="csf-signature-cover";cover.dataset.csfCoverTone=tone(card.dataset.category);
+    cover.setAttribute("role","img");cover.setAttribute("aria-label","Copertina grafica generata per "+h1.textContent);
+    for(const [tag,value] of [["small","CSF · AGENDA"],["strong",card.dataset.category||"Evento"],["span",[card.dataset.city,card.dataset.date?.split("-").reverse().join("/")].filter(Boolean).join(" · ")]]){const el=document.createElement(tag);el.textContent=value;cover.append(el);}
+    cover.hidden=images.length>0;
+    (gallery||images[0]||card.querySelector(".csf-quando")||h1).before(cover);
+    if(images.length){
+      const failed=new Set();
+      function check(){if(failed.size===images.length){cover.hidden=false;if(gallery)gallery.hidden=true;else for(const img of images)img.hidden=true;}}
+      for(const img of images){
+        const fail=()=>{failed.add(img);check();};
+        img.addEventListener("error",fail,{once:true});
+        if(img.complete&&!img.naturalWidth)fail();
+      }
+    }
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+
 // CSF: playlist locale di registrazioni licenziate; nessun servizio a pagamento.
 (function(){
   const key="csf_music_v1";
