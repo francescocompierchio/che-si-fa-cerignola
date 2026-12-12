@@ -1545,7 +1545,7 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.ok(groupCities.length>=20,"Copertura territoriale con gruppi per comune");
     assert.ok(await chrome.evaluate(cities=>cities.every((c,i)=>!i||distanzaAgenda(cities[i-1])<=distanzaAgenda(c)),groupCities),"Distanza non decrescente");
     await chrome.locator("#venues-only-ig").check();
-    assert.equal(await chrome.locator(".venue-card a",{hasText:"Cerca profilo"}).count(),0);
+    assert.equal(await chrome.locator(".venue-card").count(),await chrome.locator(".venue-card a.btn-ig").count(),"Solo profili Instagram documentati");
     await chrome.locator("#venues-city").selectOption("orta nova");
     assert.ok(await chrome.locator(".venue-card").filter({hasText:"Broadway Music Pub"}).count());
     assert.equal(await chrome.locator(".venues-city-group").count(),1);
