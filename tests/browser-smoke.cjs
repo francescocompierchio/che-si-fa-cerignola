@@ -925,6 +925,15 @@ async function verificaStaseraCerignola(browser, errors) {
         tutti:[...CINTURA_25_KM,...CINTURA_50_KM].every(c=>distanzaAgenda(c)<Number.MAX_SAFE_INTEGER)};
     });
     assert.deepEqual(esitoOrdine.ordine,["Prima data","In evidenza","Z Cerignola","Z Stornara","A Orta Nova","A Barletta","Z Foggia","Sconosciuto","Domani","Esperienza"]);
+    const evidenzaGiornoSport=await page.evaluate(()=>{
+      const day="2032-01-03", fixture=(titolo,citta,dataInizio,inEvidenza=false,tipoContenuto="evento")=>({titolo,citta,categoria:"Sport",dataInizio,dataFine:dataInizio,inEvidenza,tipoContenuto});
+      const items=[fixture("Sport Cerignola","Cerignola",day),fixture("Gara nazionale","Foggia",day,true),
+        fixture("Sport domani","Cerignola","2032-01-04",true),fixture("Esperienza","Cerignola",day,true,"esperienza")];
+      return {esplicito:[...items].sort((a,b)=>ordinaEventiAgenda(a,b,day,true)).map(e=>e.titolo),
+        esplora:[...items].sort((a,b)=>ordinaEventiAgenda(a,b,day)).map(e=>e.titolo)};
+    });
+    assert.deepEqual(evidenzaGiornoSport.esplicito,["Gara nazionale","Sport Cerignola","Sport domani","Esperienza"]);
+    assert.deepEqual(evidenzaGiornoSport.esplora,["Sport Cerignola","Gara nazionale","Sport domani","Esperienza"]);
     assert.ok(esitoOrdine.alias&&esitoOrdine.tutti,"Distanze presenti per le località supportate");
     assert.ok(esitoOrdine.inCorso);
     assert.equal(esitoOrdine.ordineInCorso,"Oggi a Cerignola","Un evento di lunga durata fuori città non scavalca Cerignola oggi");
