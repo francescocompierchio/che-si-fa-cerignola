@@ -644,6 +644,36 @@
     "fonteUrl": "https://www.cerignolaviva.it/notizie/torre-alemanna-accende-il-natale-di-borgo-liberta-un-mese-di-magie-e-sorprese/"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Locali & Serate",
+    "titolo": "Serata quiz Il Cervellone – COPA PAN PUB",
+    "dataTesto": "Gio 17 Dic 2026",
+    "dataInizio": "2026-12-17",
+    "dataFine": "2026-12-17",
+    "luogo": "COPA PAN PUB",
+    "indirizzoMappa": "COPA PAN PUB, Bisceglie",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=16&eventid=200250",
+    "raccoltaAutomatica": true
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Locali & Serate",
+    "titolo": "Serata quiz Il Cervellone – PAPONE 2.0",
+    "dataTesto": "Gio 17 Dic 2026",
+    "dataInizio": "2026-12-17",
+    "dataFine": "2026-12-17",
+    "luogo": "PAPONE 2.0",
+    "indirizzoMappa": "PAPONE 2.0, Foggia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=16&eventid=200282",
+    "raccoltaAutomatica": true
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338815_20261130_170221.jpg",
     "tipoContenuto": "evento",
     "citta": "Trani",
