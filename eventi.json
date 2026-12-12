@@ -525,6 +525,34 @@
     "fonteUrl": "https://www.andriaviva.it/notizie/un-natale-acido-e-cinquanta-sfumature-di-ansia-il-festival-della-disperazione-va-verso-la-fine/"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Andria",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Dal Villaggio di Babbo Natale al Concerto in Cattedrale: entra nel vivo il Natale del",
+    "dataTesto": "Lun 14 Dic 2026",
+    "dataInizio": "2026-12-14",
+    "dataFine": "2026-12-14",
+    "luogo": "pubblico",
+    "indirizzoMappa": "pubblico, Andria",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Dall’atmosfera magica del plesso Montessori agli incontri orientativi per le famiglie andriesi: tutti gli appuntamenti dell'istituto fino al 22 dicembre",
+    "fonteUrl": "https://www.andriaviva.it/notizie/apre-le-porte-il-villaggio-di-babbo-natale-poi-gli-open-day-e-il-concerto-in-cattedrale-entra-nel-vivo-il-natale-dell-i-c-jannuzzi-mons-di-donna-di-andria/"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Andria",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Dal Villaggio di Babbo Natale al Concerto in Cattedrale: entra nel vivo il Natale del",
+    "dataTesto": "Mar 15 Dic 2026",
+    "dataInizio": "2026-12-15",
+    "dataFine": "2026-12-15",
+    "luogo": "pubblico",
+    "indirizzoMappa": "pubblico, Andria",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Dall’atmosfera magica del plesso Montessori agli incontri orientativi per le famiglie andriesi: tutti gli appuntamenti dell'istituto fino al 22 dicembre",
+    "fonteUrl": "https://www.andriaviva.it/notizie/apre-le-porte-il-villaggio-di-babbo-natale-poi-gli-open-day-e-il-concerto-in-cattedrale-entra-nel-vivo-il-natale-dell-i-c-jannuzzi-mons-di-donna-di-andria/"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/330201_20260915_083447.jpg",
     "tipoContenuto": "evento",
     "citta": "Foggia",
@@ -540,6 +568,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/330209.html"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Locali & Serate",
@@ -551,8 +580,7 @@
     "indirizzoMappa": "SPRITZZERIA, Manfredonia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=8&eventid=200136",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=8&eventid=200136"
   },
   {
     "tipoContenuto": "evento",
