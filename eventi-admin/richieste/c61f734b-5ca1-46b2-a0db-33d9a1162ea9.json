@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "c61f734b-5ca1-46b2-a0db-33d9a1162ea9",
+  "action": "evidenzia",
+  "event": {
+    "titolo": "Rocco Hunt protagonista del concerto finale de “La Notte Fantastica 2026” a Cerignola",
+    "citta": "Cerignola",
+    "luogo": "pubblico un appuntamento all'insegna della musica e dello",
+    "dataInizio": "2026-12-18"
+  },
+  "expected": null
+}
