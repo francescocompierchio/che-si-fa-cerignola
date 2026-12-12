@@ -5,6 +5,12 @@ function strumenti(){
  // Solo presentazione: chiavi, permalink e deduplicazione conservano il titolo originale.
  function titoloVisibile(ev){
    const titolo=String(ev?.titolo??"");
+   // Titolo dell'edizione documentato dall'organizzatore, senza cambiare chiave o permalink.
+   // https://www.soundiff.it/wp/ — programma del 13 dicembre 2026.
+   if(ev?.fonteUrl==="https://iltaccodibacco.it/puglia/eventi/340493.html"&&ev.citta==="Barletta"&&
+      ev.dataInizio==="2026-12-13"&&ev.dataFine===ev.dataInizio&&
+      titolo==="Barletta | Rosangela Onorato & SOUNDiff feat. Jazz in Bloom – Jazz Songs for Christma")
+     return "Rosangela Onorato & SOUNDiff feat. Jazz in Bloom – Jazz Songs for Christmas – From Carols to Swing";
    const separatore=titolo.indexOf("|");
    if(separatore<0||!norm(ev?.citta))return titolo;
    const resto=titolo.slice(separatore+1).trim();
