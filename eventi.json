@@ -77,7 +77,6 @@
     "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/mercatini-di-natale-170007"
   },
   {
-    "locandinaUrl": "https://glnbdtlftdlvofuhqmjo.supabase.co/storage/v1/object/public/il-borghista-backend/events/06a75296-b65c-488e-8b95-c097d35f4bba.webp",
     "tipoContenuto": "evento",
     "citta": "Canosa di Puglia",
     "categoria": "Sagre & Food",
@@ -89,7 +88,8 @@
     "indirizzoMappa": "Piazza Vittorio Veneto, Canosa di Puglia",
     "costo": "Non specificato nella fonte",
     "descrizione": "3ª edizione della sagra con mercatini, spettacoli e concerti. Sabato alle 20:30 Ceralacca Band, domenica alle 20:30 Street Swing Band. Programma completo sul sito del Comune.",
-    "fonteUrl": "https://comune.canosa.bt.it/it/news/tornano-a-canosa-la-sagra-della-sfegghjete-e-i-mercatini-di-natale-l11-12-e-13-dicembre?type=2"
+    "fonteUrl": "https://comune.canosa.bt.it/it/news/tornano-a-canosa-la-sagra-della-sfegghjete-e-i-mercatini-di-natale-l11-12-e-13-dicembre?type=2",
+    "locandinaUrl": "https://glnbdtlftdlvofuhqmjo.supabase.co/storage/v1/object/public/il-borghista-backend/events/06a75296-b65c-488e-8b95-c097d35f4bba.webp"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/331469_20260925_172416.jpg",
@@ -325,7 +325,7 @@
     "tipoContenuto": "evento",
     "citta": "Trani",
     "categoria": "Famiglie & Bambini",
-    "titolo": "Presepe Vivente a Trani, la Cooperativa Xiao Yan cerca comparse per la 21ª edizione:",
+    "titolo": "Presepe Vivente a Trani, la Cooperativa Xiao Yan cerca comparse per la 21ª edizione: ",
     "dataTesto": "Sab 12 Dic 2026",
     "dataInizio": "2026-12-12",
     "dataFine": "2026-12-12",
@@ -479,6 +479,20 @@
     "costo": "A pagamento",
     "descrizione": "Prosegue all’Auditorium GOS di Barletta la nona edizione di CHRISTMAS SONGS, la rassegna musicale organizzata da SOUNDiff e dedicata alle suggestive atmosfere del Natale. Domenica 13 dicembre 2026, alle 18.30, è in…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340493.html"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Musica & Concerti",
+    "titolo": "Dal 13 Dicembre i concerti di “Natale in Cassa Armonica”",
+    "dataTesto": "Dom 13 Dic 2026",
+    "dataInizio": "2026-12-13",
+    "dataFine": "2026-12-13",
+    "luogo": "Corso Vittorio Emanuele",
+    "indirizzoMappa": "Corso Vittorio Emanuele, Barletta",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Dal 13 Dicembre i concerti di “Natale in Cassa Armonica” presso Corso Vittorio Emanuele (Barletta).",
+    "fonteUrl": "https://www.barlettaviva.it/notizie/dal-13-dicembre-i-concerti-di-natale-in-cassa-armonica/"
   },
   {
     "locandinaUrl": "https://images.xceed.me/events/banners/domenica-13-dicembre-indie-italy-at-atrio22-barletta-xceed-square-08b0.jpg?w=1920&h=1080&ar=16:9&fm=auto",
