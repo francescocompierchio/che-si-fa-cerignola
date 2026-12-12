@@ -4,7 +4,6 @@ Brani completi forniti dal fondatore, ricodificati MP3 128 kbps stereo senza tag
 
 - Da-da-da-da-da De-de-de-de — Sascha Ende — https://ende.app/en/song/13892-da-da-da-da-da-de-de-de-de
 - Deep House Underscore 006 — Sascha Ende — https://ende.app/en/song/13947-deep-house-underscore-006
-- Shut The Fuck Up — Sascha Ende — https://ende.app/en/song/13893-shut-the-fuck-up
 
 ## Archivio precedente
 # Luxury Spa Lounge

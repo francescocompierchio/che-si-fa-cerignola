@@ -3,7 +3,11 @@ const {chromium,webkit,devices}=require("playwright");
 const assert=require("node:assert/strict");
 const fs=require("node:fs"),crypto=require("node:crypto");
 const playlist=JSON.parse(fs.readFileSync("audio/playlist-v2.json","utf8"));
-assert.deepEqual(playlist.tracks.map(t=>t.id),["da-da-da-da-da-de-de-de-de-by-ende-dot-app","deep-house-underscore-006-by-ende-dot-app","shut-the-fuck-up-by-ende-dot-app"]);
+assert.deepEqual(playlist.tracks.map(t=>t.id),["da-da-da-da-da-de-de-de-de-by-ende-dot-app","deep-house-underscore-006-by-ende-dot-app"]);
+assert.ok(playlist.tracks.every(t=>t.license==="https://creativecommons.org/licenses/by/4.0/"));
+const fallback=fs.readFileSync("event-page.js","utf8").match(/const local=(\[[\s\S]*?\]);/);
+assert.ok(fallback,"Playlist immediata presente");
+assert.deepEqual(JSON.parse(fallback[1]).map(t=>t.id),playlist.tracks.map(t=>t.id),"Fallback e manifest concordi");
 for(const track of playlist.tracks){
   const filename="audio/"+track.id+".mp3";
   assert.ok(fs.existsSync(filename),"File musicale mancante: "+filename);

@@ -167,12 +167,6 @@
     "title": "Deep House Underscore 006",
     "artist": "Sascha Ende",
     "source": "https://ende.app/en/song/13947-deep-house-underscore-006"
-  },
-  {
-    "id": "shut-the-fuck-up-by-ende-dot-app",
-    "title": "Shut The Fuck Up",
-    "artist": "Sascha Ende",
-    "source": "https://ende.app/en/song/13893-shut-the-fuck-up"
   }
 ];
   let tracks=local.slice(),index=0,media=null,button=null,credits=null,enabled=true,pending=false,playing=false,error=false,attempt=0,failed=0;
@@ -332,6 +326,7 @@
     const active=running(),track=tracks[index];
     button.setAttribute("aria-pressed",String(active));button.setAttribute("aria-label",active?"Disattiva musica di sottofondo":"Attiva musica di sottofondo");
     button.dataset.musicState=active?"playing":!enabled?"off":pending?"loading":blocked?"blocked":error?"error":"ready";
+    const stato=button.querySelector(".csf-music-status");if(stato)stato.textContent=active?"Musica attiva":!enabled?"Musica disattivata":pending?"Avvio musica":blocked?"Tocca per audio":error?"Riprova musica":"Attiva musica";
     button.title=active?"Disattiva musica · "+track.title:blocked?"Il browser richiede un tocco per avviare la musica":error?"Riprova musica":"Attiva musica";
     button.classList.toggle("music-playing",active);
     const mark=button.querySelector(".csf-music-mark");if(mark)mark.textContent=active?"♫":"♪";
@@ -375,7 +370,7 @@
     button=document.getElementById("csf-music-toggle");
     if(!button&&document.querySelector("header")){
       button=document.createElement("button");button.id="csf-music-toggle";button.type="button";button.className="csf-music-toggle";
-      const mark=document.createElement("span");mark.className="csf-music-mark";mark.setAttribute("aria-hidden","true");mark.textContent="♪";button.append(mark);document.querySelector("header").append(button);
+      const mark=document.createElement("span");mark.className="csf-music-mark";mark.setAttribute("aria-hidden","true");mark.textContent="♪";button.append(mark);const stato=document.createElement("span");stato.className="csf-music-status";stato.style.fontSize=".70rem";button.append(stato);document.querySelector("header").append(button);
     }
     if(!button)return;
     const style=document.createElement("style");style.textContent=".csf-music-toggle{display:inline-grid;place-items:center;min-width:44px;min-height:44px;flex:0 0 44px;border:1px solid var(--border,#dde3ec);border-radius:14px;background:var(--card,#fff);color:var(--accent,#1746a2);font-size:1.3rem;font-weight:800;cursor:pointer;line-height:1;vertical-align:middle}.csf-music-toggle.music-playing{background:var(--premium-selected,#e7efff)}.csf-music-toggle:focus-visible{outline:3px solid var(--accent,#1746a2);outline-offset:3px}.csf-music-credits{font-size:.72rem;text-align:center;margin:10px auto;color:inherit}.csf-music-credits a{color:inherit}";
