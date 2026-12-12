@@ -4183,7 +4183,12 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const scelta=pool.find(x=>(tiro-=peso(x.ev))<0)||pool[pool.length-1],ev=scelta.ev;
       ultimaSorpresa=scelta.el.dataset.eventKey;
       host.dataset.eventKey=ultimaSorpresa;next.disabled=primo.length<2;
-      const motivi=[ev.dataInizio===oggi?"oggi":entro(ev,7)?"nei prossimi 7 giorni":entro(ev,14)?"entro 14 giorni":"oltre 14 giorni: nessun evento più imminente con questi filtri",comuneAgenda(ev.citta)==="cerignola"?"a Cerignola":ev.citta+(vicino(ev)?" a circa "+Math.round(distanzaAgenda(ev.citta))+" km":""),gratis(ev)?"gratuito":noto(ev)?"con prezzo indicato":"prezzo da verificare",CsfEventTools.intervalloEvento(ev)?"con orario indicato":"orario da verificare"].filter(Boolean);
+      const periodo=ev.dataInizio===oggi?"oggi":ev.dataInizio<oggi?"in corso":entro(ev,7)?"nei prossimi 7 giorni":entro(ev,14)?"entro 14 giorni":"oltre 14 giorni";
+      const zona=comuneAgenda(ev.citta)==="cerignola"?"a Cerignola":ev.citta+" · "+etichettaDistanza(ev);
+      // Un programma su più giorni può indicare l'ora di una sola tappa.
+      const orario=CsfEventTools.intervalloEvento(ev)?"con orario indicato":
+        ev.dataFine>ev.dataInizio?"programma su più giorni":"orario da verificare";
+      const motivi=[periodo,zona,gratis(ev)?"gratuito":noto(ev)?"con prezzo indicato":"prezzo da verificare",orario];
       reason.textContent=contesto+CsfEventTools.titoloVisibile(ev)+" — "+motivi.join(", ")+". "+CsfEventTools.dataCompleta(ev)+" · "+ev.luogo;
       link.hidden=false;
       link.onclick=()=>{scelta.el.open=true;scelta.el.scrollIntoView({behavior:"smooth",block:"start"});};
@@ -4302,7 +4307,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       // Una proposta verificata di oggi non deve sparire dietro una di domani.
       const vicina = serate.length ? null : serateDiOggi
         .map(evento => ({evento, fascia: getFasciaCerchioCerignola(evento.citta)}))
-        .filter(({evento, fascia}) => fascia > 0 && fascia <= 2 && isSafeHttpUrl(evento.fonteUrl))
+        .filter(({evento, fascia}) => fascia > 0 && fascia <= 2 && distanzaAgenda(evento.citta)<=50 && isSafeHttpUrl(evento.fonteUrl))
         .sort((a, b) => interesseVetrina(a.evento) - interesseVetrina(b.evento) ||
           a.fascia - b.fascia ||
           prioritaDopocena(a.evento) - prioritaDopocena(b.evento) ||

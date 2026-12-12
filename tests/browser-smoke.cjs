@@ -742,6 +742,8 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.evaluate(fixture => renderSerateCerignola(fixture), alternative);
     assert.deepEqual(await anteprime.locator("strong").allTextContents(), ["DJ set oggi test"]);
     assert.ok(await page.getByRole("region", {name: "Stasera nei dintorni", exact: true}).isVisible());
+    await page.evaluate(fixture => renderSerateCerignola(fixture), [alternative[0],{...alternative[1],citta:"Bisceglie"}]);
+    assert.deepEqual(await anteprime.locator("strong").allTextContents(), ["Domani in città test"],"Una serata oltre 50 km non è nei dintorni");
     await page.evaluate(fixture => renderSerateCerignola(fixture), alternative.slice(0,1));
     assert.deepEqual(await anteprime.locator("strong").allTextContents(), ["Domani in città test"]);
     assert.ok(await page.getByRole("region", {name: "Prossime serate a Cerignola", exact: true}).isVisible());
@@ -1754,6 +1756,7 @@ async function verificaVillaggi(browser){
     {titolo:"Villaggio di Babbo Natale",citta:"Canosa di Puglia",luogo:"Via Alcide De Gasperi",dataTesto:"Ore 18:00"},
     {titolo:"Inaugurazione del Villaggio di Babbo Natale",citta:"Cerignola",luogo:"PalaDileo",dataTesto:"Taglio del nastro alle ore 20:30",costo:"Gratuito"}
   ].map(e=>({tipoContenuto:"evento",categoria:"Famiglie & Bambini",dataInizio:"2026-12-12",dataFine:"2026-12-12",descrizione:"Villaggio natalizio per le famiglie.",...e}));
+  elenco.push({...elenco[1],titolo:"Natale al Borgo Antico",luogo:"Via Chiesa Madre",dataInizio:"2026-12-13",dataFine:"2026-12-17",dataTesto:"Inaugurazione 13 dicembre ore 20:30",descrizione:"Presepe vivente nel Borgo Antico."});
   for(const width of [360,1280]){
     const p=await browser.newPage({viewport:{width,height:840},timezoneId:"Europe/Rome",serviceWorkers:"block"});
     try{
@@ -1778,6 +1781,12 @@ async function verificaVillaggi(browser){
         if(await cards.count()===2)assert.match(await cards.last().innerText(),/18:00/);
       }
       assert.match(await p.evaluate(()=>creaTestoICS(tuttiEventiAttivi.find(e=>e.citta==="Cerignola"))),/DTSTART:20261212T193000Z/);
+      await input.fill("Natale al Borgo Antico");
+      await p.waitForFunction(()=>document.querySelector("#csf-active-filters").textContent.includes("Natale al Borgo Antico"));
+      await p.evaluate(()=>proponiSorpresa());
+      const programma=await p.locator("#csf-surprise-reason").innerText();
+      assert.match(programma,/programma su più giorni.*Inaugurazione 13 dicembre ore 20:30/s);
+      assert.doesNotMatch(programma,/orario da verificare/);
       await input.fill("Risultatoassente");
       await p.locator(".empty-state").waitFor();
       await p.evaluate(()=>proponiSorpresa());
