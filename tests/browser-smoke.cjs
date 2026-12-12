@@ -1643,6 +1643,8 @@ async function verificaVillaggi(browser){
       await p.clock.setFixedTime(new Date("2026-12-12T14:15:00+01:00"));
       await p.route("**/*",r=>{
         const u=new URL(r.request().url());
+        if(u.origin==="https://chesifacerignola.it"&&["/event-page.js","/agenda.css","/agenda-ui.js"].includes(u.pathname))
+          return r.fulfill({path:u.pathname.slice(1)});
         if(u.origin!=="http://127.0.0.1:8765")return r.abort();
         if(u.pathname==="/eventi/agenda.json")return r.fulfill({json:elenco});
         if(u.pathname==="/esperienze.json")return r.fulfill({json:[]});
