@@ -96,10 +96,12 @@ async function verificaInstallazioneIphone(browser){
     assert.ok(await p.locator("#guide-ios").isVisible());
     assert.equal(await p.locator("#guide-ios ol li").count(),4);
     assert.ok(await p.locator("#guide-ios").getByText("Aggiungi alla schermata Home",{exact:true}).isVisible());
-    assert.ok(await p.locator("#guide-apk-option").isHidden());
+    assert.ok(await p.locator("#guide-play-option").isHidden());
+    assert.ok(await p.locator("#btn-play-footer").isHidden());
+    assert.equal(await p.locator('a[href$=".apk"]').count(),0);
     assert.ok(await p.locator("#guide-android").isHidden());
     await p.locator("#close-install-drawer").click();
-    console.log("OK guida iPhone in quattro passaggi, APK non mostrato.");
+    console.log("OK guida iPhone in quattro passaggi, nessun link APK o Store Android.");
   }finally{await p.close();}
 }
 
@@ -1097,10 +1099,11 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.ok(await page.locator("#btn-add-home").isVisible(),"WebView non nasconde installazione");
     await page.locator("#btn-add-home").click();
     assert.ok(await page.locator("#install-box").isVisible());
-    assert.ok(await page.locator("#btn-apk-drawer").isVisible());
+    assert.ok(await page.locator("#guide-play-option").isHidden(),"Nessun invito a scaricare su WebView");
+    assert.ok(await page.locator("#guide-installed").isVisible());
     await page.locator("#close-install-drawer").click();
-    assert.ok(await page.locator("#btn-apk-alternativo").isVisible(),"APK sempre recuperabile anche da WebView");
-    assert.equal(await page.locator("#btn-apk-alternativo").getAttribute("href"),"app-release.apk");
+    assert.ok(await page.locator("#btn-play-footer").isHidden(),"Nessun download nella WebView");
+    assert.equal(await page.locator('a[href$=".apk"]').count(),0);
     // La presenza reale continua a essere rilevata: il badge compare da due connessioni.
     for(const n of [null,0,1,2,3,7,2,null]){
       await page.evaluate(v=>mostraOnline(v),n);
@@ -1621,6 +1624,7 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.match(waShare,/^https:\/\/wa\.me\//);
     assert.ok(decodeURIComponent(waShare).includes("https://chesifacerignola.it/"),"Condivisione app: dominio ufficiale");
     assert.ok(!decodeURIComponent(waShare).includes("francescocompierchio.github.io"),"Nessun vecchio dominio nel messaggio");
+    assert.ok(!decodeURIComponent(waShare).includes(".apk"),"Nessun file APK nella condivisione");
     const migrationLinks=await chrome.evaluate(()=>{
       const old="https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/weekend.html?vista=weekend#evento=1";
       const foreign="https://francescocompierchio.github.io/altro/";
@@ -1641,7 +1645,10 @@ async function verificaStaseraCerignola(browser, errors) {
     await chrome.locator("#btn-add-home").click();
     assert.ok(await chrome.locator("#install-guide").isVisible());
     assert.ok(await chrome.locator("#btn-apk-top").isHidden(),"Nessun secondo pulsante di installazione");
-    assert.ok(await chrome.locator("#btn-apk-drawer").isVisible(),"Download APK nel pannello installazione");
+    assert.ok(await chrome.locator("#btn-play-drawer").isVisible(),"Google Play nel pannello installazione");
+    assert.equal(await chrome.locator("#btn-play-drawer").getAttribute("href"),"https://play.google.com/store/apps/details?id=com.francescocompierchio.chesifacerignola");
+    assert.equal(await chrome.locator("#btn-play-footer").getAttribute("href"),"https://play.google.com/store/apps/details?id=com.francescocompierchio.chesifacerignola");
+    assert.equal(await chrome.locator('a[href$=".apk"]').count(),0);
     await chrome.locator("#close-install-drawer").click();
     assert.ok(await chrome.locator("#install-box").isHidden());
     for(const width of [320,360,393,430]){
@@ -1711,7 +1718,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await chrome.locator("#btn-add-home").click();
     assert.ok(await chrome.locator("#guide-installed").isVisible());
     await chrome.locator("#close-install-drawer").click();
-    assert.ok(await chrome.locator("#btn-apk-alternativo").isVisible(),"Installazione PWA non nasconde il download APK");
+    assert.ok(await chrome.locator("#btn-play-footer").isVisible(),"Installazione PWA non nasconde il percorso Google Play");
     await chrome.close();
     const social=await browser.newPage({viewport:{width:393,height:852},isMobile:true,hasTouch:true,serviceWorkers:"block",userAgent:"Mozilla/5.0 (Linux; Android 16; Pixel 9; wv) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36 Instagram"});
     social.on("pageerror",e=>errors.push(e.message));
