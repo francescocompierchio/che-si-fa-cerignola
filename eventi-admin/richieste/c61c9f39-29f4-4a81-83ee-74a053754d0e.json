@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "c61c9f39-29f4-4a81-83ee-74a053754d0e",
+  "action": "inserisci",
+  "event": {
+    "titolo": "All Rightz Jam – AFU-RA live e DJ set",
+    "citta": "Foggia",
+    "luogo": "Gremium MC Foggia",
+    "dataInizio": "2026-12-12",
+    "dataFine": "2026-12-12",
+    "dataTesto": "DJ set dalle 17:00, live rap dalle 21:00",
+    "indirizzoMappa": "Via D'Arignano 3/B, Villaggio Artigiani, Foggia",
+    "descrizione": "Appuntamento hip-hop con DJ set pomeridiano, live rap serale con AFU-RA e Poeti del Quartiere, quindi DJ set fino a tarda notte. Il programma comprende anche graffiti dalle 12:00. Data e sede confermate dal calendario ufficiale dei Poeti del Quartiere.",
+    "costo": "Contributo associativo; importo non comunicato",
+    "fonteUrl": "https://www.poetidelquartiere.it/live-poeti-del-quartiere-hip-hop-italiano/",
+    "categoria": "Locali & Serate",
+    "inEvidenza": false
+  }
+}
