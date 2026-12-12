@@ -1680,6 +1680,8 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
 #events-container details:not([open]) summary:has(.csf-event-cover) :is([data-csf-event-stats],.toggle-hint){grid-column:2;margin:0}
 #events-container details[open] .csf-event-cover{max-width:180px;margin:0 0 12px}
 #events-container .summary-info b.csf-date-time{display:flex;flex-direction:column;gap:3px;padding:7px 8px;line-height:1.35;align-items:flex-start}
+#events-container .csf-series{display:grid;gap:6px;margin-block:8px;font-size:.85rem}
+#events-container .csf-series a{color:inherit;text-decoration:underline;padding:5px 0}
 #events-container .csf-card-time{font-weight:650;font-size:.79rem}
 #events-container .csf-card-city,#events-container .csf-card-cost,#events-container .csf-card-distance{color:var(--text);font-size:.78rem;line-height:1.35;font-weight:650}
 #events-container .csf-card-cost[data-free="true"]{font-weight:800;color:var(--today)}
@@ -1935,7 +1937,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     <p id="csf-search-context" hidden></p>
     <p id="csf-active-filters" aria-live="polite" hidden></p>
     <p id="csf-list-composition" class="agenda-selected-info"></p>
-    <div id="csf-surprise-result" class="agenda-selected-info" hidden><p id="csf-surprise-reason" role="status"></p><button type="button" class="btn btn-soft" id="csf-surprise-next">Un’altra proposta</button></div>
+    <div id="csf-surprise-result" class="agenda-selected-info" hidden><p id="csf-surprise-reason" role="status"></p><button type="button" class="btn btn-soft" id="csf-surprise-next">Un’altra proposta</button> <button type="button" class="btn btn-soft" id="csf-surprise-open" hidden>Vedi dettagli</button> <button type="button" class="btn btn-soft" id="csf-surprise-reset" hidden>Proponi ovunque</button></div>
     <div id="events-container"></div>
   </main>
 
@@ -2841,6 +2843,12 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     function interesseVetrina(ev) {
       const t=CsfEventTools.norm([ev.titolo,ev.descrizione].join(" "));
       return /\b(?:dj set|karaoke|jam session|party|discoteca|musica dal vivo|live|dinner show|cena spettacolo|tributo|cover band)\b/.test(t)?0:/\b(?:quiz|ballo|tango)\b/.test(t)?1:2;
+    }
+    function etichettaDistanza(ev){
+      const km=distanzaAgenda(ev.citta);
+      if(km===Number.MAX_SAFE_INTEGER)return comuneAgenda(ev.citta)==="bari"?"Fuori raggio · Bari":"Distanza da verificare";
+      const distanza=km>50&&km<51?km.toFixed(1).replace(".",","):Math.round(km);
+      return (km>50?"Fuori raggio · ":"")+"≈ "+distanza+" km da Cerignola (linea d’aria)";
     }
     function testoDataEvento(ev) {
       if(ev.tipoContenuto==="esperienza")return ev.dataTesto||"Idea per una gita";
@@ -4061,7 +4069,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         if(label)label.textContent=picker.value?"📅 "+new Date(picker.value+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"}):"📅 Altra data";
       }
       const nyActive=dataSelezionata===nyStart&&fineDataSelezionata===nyEnd;
-      const nyCount=eventiCapodanno(tuttiEventiAttivi.filter(ev=>{const citta=(ev.citta||"").toLowerCase().trim();if(filtroAttivo.startsWith("CITY:"))return citta===filtroAttivo.slice(5).toLowerCase();if(filtroAttivo==="ENTRO_25_KM")return getFasciaCerchioCerignola(citta)<=1;if(filtroAttivo==="RAGGIO_50_KM")return getFasciaCerchioCerignola(citta)<=2;return true;}),nyStart,nyEnd).length;
+      const nyCount=eventiCapodanno(tuttiEventiAttivi.filter(ev=>{const citta=(ev.citta||"").toLowerCase().trim();if(filtroAttivo.startsWith("CITY:"))return citta===filtroAttivo.slice(5).toLowerCase();if(filtroAttivo==="ENTRO_25_KM")return distanzaAgenda(citta)<=25;if(filtroAttivo==="RAGGIO_50_KM")return distanzaAgenda(citta)<=50;return true;}),nyStart,nyEnd).length;
       if(ny){ny.setAttribute("aria-pressed",String(nyActive));ny.textContent="🎆 Capodanno · "+nyCount;ny.setAttribute("aria-label","Eventi di Capodanno nella zona selezionata: "+nyCount);}
       const quick=document.getElementById("csf-new-year-shortcut");
       if(quick){
@@ -4142,26 +4150,44 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     }
     document.getElementById("csf-surprise-more").addEventListener("click",()=>document.getElementById("surprise-me").click());
     let ultimaSorpresa="";
+    document.getElementById("csf-surprise-reset").addEventListener("click",()=>{
+      queryRicerca="";searchInput.value="";
+      impostaModalitaRapida("ALL");
+      proponiSorpresa();
+    });
     function proponiSorpresa(){
       const host=document.getElementById("csf-surprise-result"),reason=document.getElementById("csf-surprise-reason"),next=document.getElementById("csf-surprise-next");
       const map=new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));
-      const candidati=[...document.querySelectorAll("#events-container details[data-event-key]")].map(el=>({el,ev:map.get(el.dataset.eventKey)})).filter(x=>x.ev);
-      host.hidden=false;next.disabled=candidati.length<2;
-      if(!candidati.length){reason.textContent="Nessuna proposta con questi filtri.";host.scrollIntoView({block:"center"});return;}
-      const pool=candidati.length>1?candidati.filter(x=>x.el.dataset.eventKey!==ultimaSorpresa):candidati;
-      const peso=ev=>1+(comuneAgenda(ev.citta)==="cerignola"?6:distanzaAgenda(ev.citta)<=25?3:0)+(entroSetteGiorni(ev)?5:0)+(/^(?:gratis|gratuit[oa]|ingresso (?:libero|gratuito))$/i.test(String(ev.costo||"").trim())?3:0)+(CsfEventTools.intervalloEvento(ev)?3:0)+(String(ev.costo||"").trim()?1:0);
+      const candidati=[...document.querySelectorAll("#events-container details[data-event-key]")].map(el=>({el,ev:map.get(el.dataset.eventKey)})).filter(x=>x.ev&&x.ev.tipoContenuto!=="esperienza"&&x.ev.dataFine>=oggi).filter(({ev})=>{
+        const orari=CsfEventTools.intervalloEvento(ev);
+        return !orari||Date.parse(orari.end||orari.start)>=Date.now();
+      });
+      const filtri=document.getElementById("csf-active-filters").textContent;
+      const contesto=filtri?filtri+". ":"";
+      document.getElementById("csf-surprise-reset").hidden=!filtri;
+      delete host.dataset.eventKey;
+      host.hidden=false;next.disabled=true;
+      const link=document.getElementById("csf-surprise-open");link.hidden=true;
+      if(!candidati.length){reason.textContent=contesto+(filtri?"Nessun appuntamento disponibile con questi filtri.":"Nessun appuntamento disponibile al momento.");host.scrollIntoView({block:"nearest"});return;}
+      const entro=(ev,giorni)=>CsfEventTools.overlaps(ev,oggi,spostaGiorniISO(oggi,giorni));
+      const vicino=ev=>comuneAgenda(ev.citta)==="cerignola"||distanzaAgenda(ev.citta)<=25;
+      const gratis=ev=>/^(?:gratis|gratuit[oa]|ingresso (?:libero|gratuito))$/i.test(String(ev.costo||"").trim());
+      const noto=ev=>gratis(ev)||/\b\d+(?:[.,]\d+)?\s*(?:€|euro)\b|\d+\s*€/i.test(String(ev.costo||""));
+      // Prima un insieme temporalmente ragionevole; il caso lontano è solo fallback dichiarato.
+      const tiers=[x=>entro(x.ev,2)&&vicino(x.ev),x=>entro(x.ev,7)&&vicino(x.ev),x=>entro(x.ev,14)&&vicino(x.ev),x=>entro(x.ev,14),()=>true];
+      const primo=tiers.map(fn=>candidati.filter(fn)).find(a=>a.length)||candidati;
+      // Non ripetere una proposta finché esiste una alternativa nel gruppo migliore.
+      const pool=primo.length>1?primo.filter(x=>x.el.dataset.eventKey!==ultimaSorpresa):primo;
+      const peso=ev=>1+(comuneAgenda(ev.citta)==="cerignola"?8:vicino(ev)?4:0)+(entro(ev,7)?5:0)+(noto(ev)?4:0)+(gratis(ev)?2:0)+(CsfEventTools.intervalloEvento(ev)?5:0);
       let tiro=Math.random()*pool.reduce((a,x)=>a+peso(x.ev),0);
       const scelta=pool.find(x=>(tiro-=peso(x.ev))<0)||pool[pool.length-1],ev=scelta.ev;
       ultimaSorpresa=scelta.el.dataset.eventKey;
-      const motivi=[comuneAgenda(ev.citta)==="cerignola"?"a Cerignola":distanzaAgenda(ev.citta)<=25?"nei dintorni":"",entroSetteGiorni(ev)?"nei prossimi 7 giorni":"",/^(?:gratis|gratuit[oa]|ingresso (?:libero|gratuito))$/i.test(String(ev.costo||"").trim())?"gratuito":"",CsfEventTools.intervalloEvento(ev)?"con orario indicato":""].filter(Boolean);
-      reason.textContent=CsfEventTools.titoloVisibile(ev)+" — "+(motivi.length?"Scelto perché "+motivi.join(", ")+".":"Una proposta compatibile con i tuoi filtri.");
-      scelta.el.open=true;
-      const inline=document.createElement("button");inline.type="button";inline.className="btn btn-soft";inline.textContent="Un’altra proposta";inline.dataset.surpriseInline="true";
-      document.querySelectorAll("[data-surprise-inline]").forEach(x=>x.remove());
-      const nota=document.createElement("p");nota.dataset.surpriseInline="true";nota.textContent=reason.textContent;
-      scelta.el.querySelector(".details-body")?.prepend(nota,inline);
-      inline.addEventListener("click",proponiSorpresa);
-      scelta.el.scrollIntoView({behavior:"smooth",block:"start"});
+      host.dataset.eventKey=ultimaSorpresa;next.disabled=primo.length<2;
+      const motivi=[ev.dataInizio===oggi?"oggi":entro(ev,7)?"nei prossimi 7 giorni":entro(ev,14)?"entro 14 giorni":"oltre 14 giorni: nessun evento più imminente con questi filtri",comuneAgenda(ev.citta)==="cerignola"?"a Cerignola":ev.citta+(vicino(ev)?" a circa "+Math.round(distanzaAgenda(ev.citta))+" km":""),gratis(ev)?"gratuito":noto(ev)?"con prezzo indicato":"prezzo da verificare",CsfEventTools.intervalloEvento(ev)?"con orario indicato":"orario da verificare"].filter(Boolean);
+      reason.textContent=contesto+CsfEventTools.titoloVisibile(ev)+" — "+motivi.join(", ")+". "+CsfEventTools.dataCompleta(ev)+" · "+ev.luogo;
+      link.hidden=false;
+      link.onclick=()=>{scelta.el.open=true;scelta.el.scrollIntoView({behavior:"smooth",block:"start"});};
+      host.scrollIntoView({block:"nearest"});
     }
     document.getElementById("surprise-me").addEventListener("click",proponiSorpresa);
     document.getElementById("csf-surprise-next").addEventListener("click",proponiSorpresa);
@@ -4187,7 +4213,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       add("p",testoDataEvento(ev));add("p",[ev.luogo,ev.citta].filter(Boolean).join(" · "));
       add("p","Prezzo / accesso: "+(ev.costo||"non comunicato"));
       const km=distanzaAgenda(ev.citta);
-      if(km>0&&km<Number.MAX_SAFE_INTEGER)add("p","≈ "+Math.round(km)+" km da Cerignola (linea d’aria)");
+      if(km>0)add("p",etichettaDistanza(ev));
       add("p","Scelta tra gli eventi compatibili: prima gli appuntamenti in programma con orario indicato e più vicini.");
     }
     function calcolaDecisione(){
@@ -5250,8 +5276,8 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
           if(!interessi.test(contestoOccasione))return false;
         }
         if(filtroSmart==="NIGHT"&&!(CsfEventTools.vitaNotturna?.(ev)??/locali|serat/.test(categoriaSmart)))return false;
-        if (filtroAttivo === "ENTRO_25_KM" && fascia > 1) return false;
-        if (filtroAttivo === "RAGGIO_50_KM" && fascia > 2) return false;
+        if (filtroAttivo === "ENTRO_25_KM" && distanzaAgenda(ev.citta)>25) return false;
+        if (filtroAttivo === "RAGGIO_50_KM" && distanzaAgenda(ev.citta)>50) return false;
         if (filtroAttivo.startsWith("CITY:")) {
           const cittaRichiesta = filtroAttivo.replace("CITY:", "").toLowerCase();
           if (cittaEv !== cittaRichiesta) return false;
@@ -5283,14 +5309,6 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const periodi = [modalitaRapida, filtroSmart, filtroAttivo, filtroOggi?"OGGI":"ALL"].map(modo=>filtraPerPeriodo[modo]).filter(Boolean);
       let filtrati = periodi.length ? candidatiAgenda.filter(ev=>periodi.every(include=>include(ev))) : candidatiAgenda;
 
-      // Un titolo esatto non deve essere confuso con parole isolate in altre schede.
-      // Le domande in linguaggio naturale e i filtri espliciti mantengono il comportamento precedente.
-      if(queryRicerca.trim()&&!intento.modo&&!intento.tipo){
-        const normalizzaTitolo=v=>normalizzaRicerca(v).replace(/[^a-z0-9]+/g," ").trim();
-        const q=normalizzaTitolo(queryRicerca);
-        const esatti=q?filtrati.filter(ev=>normalizzaTitolo(ev.titolo)===q&&(!dataSelezionata||CsfEventTools.overlaps(ev,dataSelezionata,fineDataSelezionata||dataSelezionata))):[];
-        if(esatti.length)filtrati=esatti;
-      }
       renderAgendaRapida(periodi.length ? candidatiAgenda : filtrati);
       if (dataSelezionata) {
         const [nyStart,nyEnd]=dateCapodanno();
@@ -5309,6 +5327,18 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const primaEvidenza = filtroAttivo==="CAT:Sport" ||
         Boolean(dataSelezionata&&(!fineDataSelezionata||fineDataSelezionata===dataSelezionata));
       filtrati.sort((a,b)=> (esplorazione ? Number(localeImminente(b))-Number(localeImminente(a)) : 0) || (["TONIGHT","TOMORROW"].includes(filtroSmart) ? Number(comuneAgenda(b.citta)==="cerignola")-Number(comuneAgenda(a.citta)==="cerignola") || prioritaMovida(a)-prioritaMovida(b) || (comuneAgenda(a.citta)==="cerignola" ? 0 : interesseVetrina(a)-interesseVetrina(b)) : 0) || ordinaEventiAgenda(a,b,giornoRiferimento,primaEvidenza));
+      if(queryRicerca.trim()){
+        // Un titolo esatto migliora il punteggio senza escludere altre città o repliche.
+        const q=CsfEventTools.norm(queryRicerca);
+        const punteggi=new Map(filtrati.map(ev=>{
+          const titolo=CsfEventTools.norm(CsfEventTools.titoloVisibile(ev));
+          const parole=titolo.split(" ");
+          const punti=Number(titolo===q)*4+intento.parole.filter(p=>parole.some(t=>t.startsWith(p))).length;
+          return [ev,punti];
+        }));
+        filtrati.sort((a,b)=>giornoAgenda(a,giornoRiferimento).localeCompare(giornoAgenda(b,giornoRiferimento))||
+          distanzaAgenda(a.citta)-distanzaAgenda(b.citta)||punteggi.get(b)-punteggi.get(a));
+      }
       const numeroEventi = tuttiEventiAttivi.filter(ev => ev.tipoContenuto !== "esperienza").length;
       const esiti = document.getElementById("csf-result-count");
       esiti.hidden = modalitaRapida==="ALL" && filtroAttivo==="ALL" && filtroSmart==="ALL" && !filtroFamiglie&&!filtroGratis&&!filtroOggi && !dataSelezionata && !queryRicerca.trim();
@@ -5380,7 +5410,14 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         });
       }, {rootMargin:"200px 0px"}) : null;
       osservatoreLocandine = osservatore;
-      filtrati.forEach(ev => {
+      const serie=new Map();
+      for(const ev of filtrati){
+        const id=CsfEventTools.serie?.(ev)||CsfEventTools.key(ev);
+        if(!serie.has(id))serie.set(id,[]);
+        serie.get(id).push(ev);
+      }
+      serie.forEach(date => {
+        const ev=date.find(e=>CsfEventTools.key(e)===linkEventoDaAprire)||date[0];
         const isToday = ev.tipoContenuto !== "esperienza" && oggi >= ev.dataInizio && oggi <= ev.dataFine;
         const details = document.createElement("details");
         details.dataset.eventKey = chiaveEvento(ev);
@@ -5432,6 +5469,19 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
           boldDate.append(giorno,ora);
         }else boldDate.textContent=dataCompleta;
         info.appendChild(boldDate);
+        if(date.length>1){
+          const altre=document.createElement("span");
+          altre.className="csf-series";
+          altre.append("Altre date");
+          for(const data of date.filter(x=>x!==ev)){
+            const link=document.createElement("a");
+            link.href="eventi/"+CsfEventTools.id(data)+".html";
+            link.textContent=testoDataEvento(data)+(data.costo&&data.costo!==ev.costo?" · "+data.costo:"");
+            link.addEventListener("click",e=>e.stopPropagation());
+            altre.append(link);
+          }
+          info.append(altre);
+        }
         const place = document.createElement("span");
         place.className = "csf-event-place";
         place.textContent = ev.luogo || ev.citta || "";
@@ -5440,12 +5490,12 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         if(ev.citta)info.append(voceCard("csf-card-city",ev.citta));
         if(ev.tipoContenuto!=="esperienza"){
           const costo=String(ev.costo||"").trim(),gratis=/^(?:gratis|gratuit[oa]|ingresso (?:libero|gratuito))$/i.test(costo);
-          const prezzo=voceCard("csf-card-cost",gratis?"Gratis":/(?:€|\beuro\b)/i.test(costo)?"Prezzo / accesso: "+costo:"Prezzo da verificare"+(costo&&!/^(?:non specificato(?: nella fonte)?|non comunicato|non indicato|consulta la fonte)$/i.test(costo)?" · "+costo:""));
+          const prezzo=voceCard("csf-card-cost",gratis?"Gratis":/^(?:a pagamento|ingresso a pagamento)$/i.test(costo)?"A pagamento · importo da verificare":/(?:€|\beuro\b)/i.test(costo)?"Prezzo / accesso: "+costo:"Prezzo da verificare"+(costo&&!/^(?:non specificato(?: nella fonte)?|non comunicato|non indicato|consulta la fonte)$/i.test(costo)?" · "+costo:""));
           if(gratis)prezzo.dataset.free="true";
           info.append(prezzo);
         }
         const km=distanzaAgenda(ev.citta);
-        if(km>0&&km<Number.MAX_SAFE_INTEGER)info.append(voceCard("csf-card-distance","≈ "+Math.round(km)+" km da Cerignola (linea d’aria)"));
+        if(km>0)info.append(voceCard("csf-card-distance",etichettaDistanza(ev)));
         if (ev.tipoContenuto === "esperienza" && ev.adattoA) info.append(` · ${ev.adattoA}`);
 
         const hint = document.createElement("span");
