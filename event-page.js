@@ -181,12 +181,6 @@
   const root=new URL("audio/",document.currentScript?.src||document.baseURI);
   const local=[
   {
-    "id": "da-da-da-da-da-de-de-de-de-by-ende-dot-app",
-    "title": "Da-da-da-da-da De-de-de-de",
-    "artist": "Sascha Ende",
-    "source": "https://ende.app/en/song/13892-da-da-da-da-da-de-de-de-de"
-  },
-  {
     "id": "deep-house-underscore-006-by-ende-dot-app",
     "title": "Deep House Underscore 006",
     "artist": "Sascha Ende",
