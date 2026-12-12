@@ -283,10 +283,10 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
     for(const k of ["sitemap.xml","eventi/index.html","eventi/hub-serate.html","eventi/hub-capodanno.html","eventi/calendario.ics"])
       assert.ok(!pagine[k].replace(/\r\n /g,"").includes(path(b)));
   }
-  for(const [e,label,utc] of [[gota,"giovedì 31 dicembre 2026 · Ore 21:00","20261231T200000Z"],[meduza,"giovedì 31 dicembre 2026 · Ore 20:30","20261231T193000Z"],[villaggio,"sabato 12 dicembre 2026 · Ore 20:00","20261212T190000Z"]]){
+  for(const [e,label,utc] of [[gota,"giovedì 31 dicembre 2026 · Ore 21:00","20261231T200000Z"],[meduza,"giovedì 31 dicembre 2026 · Ore 20:30","20261231T193000Z"],[villaggio,"sabato 12 dicembre 2026 · Taglio del nastro alle ore 20:30","20261212T193000Z"]]){
     assert.ok(pagine[path(e)].includes('<p class="csf-quando"><strong>'+label+'</strong></p>'));
-    assert.ok(pagine["eventi/index.html"].includes(label+" · "+e.luogo));
-    assert.equal(schemaOf(e).startDate,e.dataInizio+"T"+e.dataTesto.slice(4)+":00+01:00");
+    assert.ok(pagine["eventi/index.html"].includes("<span>"+label.replace(" · ","</span><span>")+"</span><span>"+e.luogo+"</span>"),"Data, ora e luogo devono restare completi anche quando separati visivamente");
+    assert.equal(schemaOf(e).startDate,e.dataInizio+"T"+(e===villaggio?"20:30":e.dataTesto.slice(4))+":00+01:00");
     assert.ok(pagine["eventi/calendario.ics"].includes("DTSTART:"+utc));
   }
   assert.match(u.dataCompleta({...ev,dataTesto:"Sab 28 Nov 2026"}),/sabato 28 novembre 2026 · Orario non comunicato/);
@@ -319,15 +319,68 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
     assert.equal(riconcilia([a,{...b,dataTesto:"Ore 18:15"}]).rinvii.size,0);
     const out=archivioPubblico.prepara([b,a],[],[],"2026-12-12",[],[],[]).pagine;
     const righe=JSON.parse(out["eventi/agenda.json"]);
-    assert.equal(righe.length,1);
-    assert.equal(u.id(righe[0]),u.id(a));
+    assert.equal(righe.length,p.conflitto?0:1);
+    if(!p.conflitto)assert.equal(u.id(righe[0]),u.id(a));
     assert.ok(out["eventi/"+u.id(b)+".html"].includes('content="0;url='+base+"eventi/"+u.id(a)+'.html"'));
     if(p.conflitto){
-      assert.equal(u.fasciaOraria(righe[0]),null);
-      assert.ok(verifica(righe,u).some(x=>x.motivo.includes("Orari da verificare")));
+      const sospeso=riconcilia([a,b]).rettifiche.get(a);
+      assert.equal(u.fasciaOraria(sospeso),null);
+      assert.ok(!out["sitemap.xml"].includes(u.id(a)));
+      assert.ok(out["eventi/"+u.id(a)+".html"].includes("noindex,follow"));
+      assert.ok(verifica([sospeso],u).some(x=>x.motivo.includes("Orari da verificare")));
     }
     const variante={...a,titolo:a.titolo+" dal vivo"};
     assert.ok(verifica([a,variante],u).some(x=>x.schede.length===2));
     assert.ok(!verifica([a,{...variante,citta:"Altro comune"}],u).some(x=>x.schede.length===2));
   }
+}
+
+
+ // Regressione confronto liste, priorità cronologica e azioni statiche.
+ {
+ const free={...ev,titolo:"Concerto gratuito di prova",luogo:"Locale prova",dataInizio:"2026-12-12",dataFine:"2026-12-12",dataTesto:"Ore 20:30",costo:"Gratis",fonteUrl:"https://example.org/a"};
+ const paid={...free,titolo:"Cenone di San Silvestro di prova",costo:"85 €",dataInizio:"2026-12-31",dataFine:"2026-12-31",inEvidenza:true,fonteUrl:"https://example.org/b"};
+ const unknown={...free,titolo:"Prova prezzo incerto",costo:"",fonteUrl:"https://example.org/c"};
+ const ny={...paid,titolo:"Veglione di Capodanno di prova",citta:"Foggia",luogo:"Altro locale",costo:"120 €",fonteUrl:"https://example.org/d"};
+ const out=genera([free,paid,unknown,ny],[],"2026-12-12");
+ const list=out["eventi/index.html"];
+ assert.ok(list.includes('data-price="0"'));
+ assert.ok(list.includes('data-price="85"'));
+ assert.ok(list.includes('data-price=""'));
+ assert.ok(list.includes("Prezzo da verificare"));
+ assert.ok(list.indexOf(free.titolo)<list.indexOf(paid.titolo));
+ const detail=out["eventi/"+u.id(free)+".html"];
+ assert.ok(detail.includes("data-csf-follow-key"));
+ assert.ok(detail.includes("data-csf-event-ics"));
+ assert.ok(detail.includes("Aggiungi al calendario"));
+ assert.ok(out["eventi/weekend.html"].includes("data-csf-list-filters"));
+ assert.ok(out["eventi/hub-capodanno.html"].includes("data-csf-list-filters"));
+ assert.ok(out["eventi/hub-capodanno.html"].includes("data-csf-countdown"));
+ assert.ok(out["eventi/calendari.html"].includes("Copia indirizzo"));
+ }
+
+{
+ const ed=require("../agenda-editoriale.js"),oggi="2026-12-12";
+ const v={...ev,titolo:"Inaugurazione del Villaggio di Babbo Natale",luogo:"PalaDileo",dataInizio:oggi,dataFine:oggi,dataTesto:"Ore 20:00",indirizzoMappa:"Via dei Mandorli, Cerignola"};
+ const canosa={...v,titolo:"Villaggio di Babbo Natale",citta:"Canosa di Puglia",luogo:"Via Alcide De Gasperi",dataTesto:"Ore 18:00"};
+ const out=archivioPubblico.prepara([v,canosa],[],[],oggi,[],[],[]).pagine;
+ for(const f of ["index.html","weekend.html",u.id(v)+".html"]){
+   assert.ok(out["eventi/"+f].includes("Taglio del nastro alle ore 20:30"));
+   assert.ok(!out["eventi/"+f].includes("20:00"));
+ }
+ assert.match(out["eventi/calendari.html"],/2 eventi = 1 a Cerignola \+ 1 nei dintorni/);
+ assert.doesNotMatch(out["eventi/weekend.html"],/venerdì 11 dicembre|option value="2026-12-11"/);
+ for(const nome of ["calendario","calendario-cerignola","calendario-serate"]){
+   const ics=out["eventi/"+nome+".ics"].replace(/\r\n /g,"");
+   assert.ok(ics.split("BEGIN:VEVENT").some(t=>t.includes(u.id(v))&&t.includes("DTSTART:20261212T193000Z")));
+ }
+ const registro=archivioPubblico.registraCambi([v],JSON.parse(out["eventi/agenda.json"]),[],oggi);
+ assert.ok(registro.some(x=>x.id===u.id(v)&&x.precedente==="20:00"&&x.ora==="20:30"&&x.verifica===oggi&&x.fonte.includes("228733")));
+ const mutato={...canosa,dataTesto:"Ore 17:00"};
+ assert.equal(archivioPubblico.tutelaOrari([mutato],[canosa],oggi)[0].dataTesto,"Ore 18:00");
+ assert.equal(archivioPubblico.registraCambi([canosa],[mutato],registro,oggi).at(-1).precedente,"18:00");
+ for(const luogo of ["via candidature","via le candidature","via Cambio","corso degli anni","Quando: dal 02/06","Si terrà domenica"])assert.ok(ed.revisiona({...ev,luogo}).motivo);
+ for(const dati of [{titolo:"Luminarie: affidamento del servizio"},{dataTesto:"Ore 20:00 / 20:30"},{costo:"Gratis oppure 15 €"},{descrizione:"Arriva la nuova…"}])assert.ok(ed.revisiona({...ev,...dati}).motivo);
+ assert.equal(u.serie({...ev,titolo:'Concorso "Il Presepe"'}),u.serie({...second,titolo:'Concorso "Il Presepe"'}));
+ assert.notEqual(u.serie({...ev,titolo:'Concorso "Il Presepe"'}),u.serie({...third,titolo:'Concorso "Il Presepe"'}));
 }

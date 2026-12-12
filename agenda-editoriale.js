@@ -61,9 +61,6 @@ function completa(ev){
   const dato=orari.get(ev.fonteUrl);
   if(dato&&ev.dataInizio===dato[0]&&ev.dataFine===dato[0])
     return {...ev,dataTesto:[ev.dataTesto,"Ore "+dato[1]].filter(Boolean).join(" · ")};
-  if(ev.fonteUrl==="https://www.cerignolaviva.it/notizie/natale-al-borgo-antico-il-presepe-vivente-nei-vicoli-di-cerignola/"&&
-     ev.dataInizio==="2026-12-13"&&ev.dataFine==="2026-12-17")
-    return {...ev,dataTesto:"Inaugurazione 13 dicembre ore 20:00 · Altri orari da verificare"};
   return ev;
 }
 
@@ -87,4 +84,64 @@ function riconcilia(visibili){
   }
   return {rinvii,rettifiche};
 }
-module.exports={completa,riconcilia,coppie};
+// Il dato verificato prevale anche se il raccoglitore ripropone una versione precedente.
+const fonteNatale="https://www.viverecerignola.it/2026/12/11/cerignola-accende-le-feste-al-via-il-villaggio-di-babbo-natale-al-pala-dileo-e-natale-al-borgo-nel-centro-storico/228733/";
+const villaggio="cerignola-2026-12-12-inaugurazione-del-villaggio-di-babbo-natale";
+const borgo="cerignola-2026-12-13-natale-al-borgo-antico-il-presepe-vivente-nei-vicoli-di-cerignola";
+const verificheOrari=[villaggio,borgo].map(id=>({id,fonte:fonteNatale,verifica:"2026-12-12",precedente:"20:00",ora:"20:30"}));
+
+// Riassunti delle parti leggibili negli estratti, circoscritti alla fonte.
+const sintesi=new Map([
+ ["https://buzzeventmap.com/event/ade92b92-9080-4b5d-92fd-a8b90da25540","Biagio Izzo è protagonista dello spettacolo in due atti diretto da Augusto Fornari. Durata di 90 minuti."],
+ ["https://iltaccodibacco.it/puglia/eventi/331469.html","Massimiliano Gallo dirige e interpreta l’avvocato Malinconico, personaggio creato da Diego De Silva."],
+ ["https://buzzeventmap.com/event/0930f502-e563-47d0-9a7c-9d9045314bd7","Incontro con Babbo Natale a Canosa con laboratori creativi, spettacoli e stand gastronomici."],
+ ["https://buzzeventmap.com/event/c0a05424-3cb8-40fe-b729-bec0dfb0208d","Il Comune di San Ferdinando di Puglia festeggia la fine dell’anno in piazza della Costituzione."],
+ ["https://iltaccodibacco.it/puglia/eventi/331613.html","Angelo Mellone porta in scena lo spettacolo con la regia di Raffaello Fusaro e l’accompagnamento di una band."],
+ ["https://iltaccodibacco.it/puglia/eventi/337424.html","La Compagnia Dialettale Biscegliese presenta una commedia in due atti al Politeama Italia."],
+ ["https://iltaccodibacco.it/puglia/eventi/340561.html","Il trio Jamme Band rende omaggio ad Arbore e Carosone con un concerto dal vivo."],
+ ["https://iltaccodibacco.it/puglia/eventi/340385.html","Omaggio a Mina con Luisa Dicuonzo alla voce e Domenico Balducci al pianoforte. Ingresso su prenotazione."],
+ ["https://www.manfredoniaeventi.com/evento/gran-cenone-di-capodanno-2027-grill-event-manfredonia-31-dicembre-2026/","Grill Event propone il cenone di San Silvestro del 31 dicembre."]
+]);
+function revisiona(originale){
+ const ev={...originale},id=tools.id(ev);
+ if(id===villaggio&&tools.norm(ev.luogo).replace(/ /g,"")==="paladileo"&&ev.dataFine===ev.dataInizio){
+   Object.assign(ev,{dataTesto:"Taglio del nastro alle ore 20:30",fonteUrl:fonteNatale,costo:"Gratuito",
+     descrizione:"Taglio del nastro alle 20:30 al Pala Dileo di via dei Mandorli. Dopo i saluti istituzionali si esibiranno i Sing Joy Gospel e i Kumanta e aprirà l’area food. Ingresso gratuito."});
+ }
+ if(id===borgo&&ev.dataFine==="2026-12-17"){
+   Object.assign(ev,{dataTesto:"Inaugurazione 13 dicembre ore 20:30",fonteUrl:fonteNatale,costo:"Gratuito",
+     indirizzoMappa:"Via Chiesa Madre, Cerignola",descrizione:"Inaugurazione in via Chiesa Madre con il gruppo Abbasce e il presepe vivente di Neverland. Dal 14 al 17 dicembre le scuole animano il Borgo dalle 18:00 alle 20:00."});
+ }
+ if(ev.citta==="Cerignola"&&ev.luogo==="Roma Teatro Cinema E…"&&ev.indirizzoMappa?.includes("Corso Roma, 49")){
+   ev.luogo="Roma Teatro Cinema";
+   ev.indirizzoMappa="Roma Teatro Cinema, Corso Roma 49, Cerignola";
+ }
+ if(ev.fonteUrl==="https://experience-app.com/evento/2411"&&ev.indirizzoMappa?.startsWith("Teatro Umberto Giordano,"))ev.luogo="Teatro Umberto Giordano";
+ const sede=tools.norm(ev.luogo),titolo=tools.norm(ev.titolo);
+ const sospendi=motivo=>({motivo,id});
+ if(/^(?:via (?:le )?candidature|via cambio|corso degli anni|quando\b|dove\b|a partire da\b|per informazioni\b|si terra\b|l evento\b|in occasione di\b)/.test(sede)||
+    /\b(?:ospitera|si svolgera|vi aspettiamo|in programma|si esibira)\b/.test(sede))return sospendi("Sede da verificare");
+ if(/\b(?:affidamento (?:diretto|del servizio|dei lavori)|gara d appalto|bando di gara|avviso pubblico per|cerca comparse|via (?:le )?candidature|indagine di mercato|determina dirigenziale|aggiudicazione|comunicato di servizio)\b/.test(titolo))return sospendi("Avviso non destinato agli spettatori");
+ const costo=String(ev.costo||"").replace(/\s+/g," ").trim();
+ ev.costo=costo;
+ const testo=String(ev.descrizione||"").trim();
+ if(testo&&testo.length<16&&/^(?:per|con|a|dal|da|alle|dalle|tra|un|una|la|il|di|dei|presso|durante)\b/i.test(testo))return sospendi("Descrizione troppo breve");
+ const ingresso=/\b(?:gratis|gratuit[oa]|ingresso libero)\b/i;
+ if(ingresso.test(costo)&&/(?:[1-9]\d*\s*(?:€|euro)|€\s*[1-9]|a pagamento)/i.test(costo)&&!/bambini|ridott|fino a|under|esclus|facoltativ/i.test(costo)||
+    /^ingresso (?:gratuito|libero)\b/i.test(testo)&&/^\d+\s*€$/.test(costo))return sospendi("Prezzo discordante");
+ const ora=String(ev.dataTesto||"");
+ if(/orario da verificare.*\d\d:\d\d.*\/.*\d\d:\d\d/i.test(ora))return sospendi("Orari discordanti");
+ if(/\d{1,2}:\d\d\s*(?:\/|oppure|o)\s*(?:ore )?\d{1,2}:\d\d/i.test(ora)&&!/(?:turni|repliche|spettacoli|scegli)/i.test(ora))return sospendi("Orari discordanti");
+ const inizio=testo.match(/\b(?:inizio (?:dello )?(?:spettacolo|concerto|evento)|sipario) (?:alle |ore )?(\d\d:\d\d)\b/i);
+ if(inizio&&tools.fasciaOraria(ev)&&tools.fasciaOraria(ev)[0]!==inizio[1]&&!/apertura|turni/i.test(ora))return sospendi("Inizio discordante");
+ if(/(?:…|\.{3}|\b(?:di|ed?|per|del|con|nel|che|della|il|sul|al|da|una?))$/i.test(testo)||testo.length>=190&&!/[.?!»”)]$/.test(testo)){
+   const parziale=testo.replace(/(?:…|\.{3})$/,"");
+   const frasi=[...parziale.matchAll(/[.!?](?=\s|$)/g)];
+   const intera=parziale.slice(0,(frasi.at(-1)?.index??-1)+1);
+   ev.descrizione=sintesi.get(ev.fonteUrl)||(intera.length>=25?intera:"");
+   if(!ev.descrizione)return sospendi("Descrizione incompleta");
+ }
+ if(testo==="Serata in club.")ev.descrizione=tools.titoloVisibile(ev)+" è in programma al "+ev.luogo+" di "+ev.citta+".";
+ return {ev};
+}
+module.exports={completa,riconcilia,coppie,revisiona,verificheOrari};

@@ -274,6 +274,10 @@ function strumenti(){
    const titolo=norm(titoloVisibile(ev)).replace(/ (?:matinee |replica )?(?:per le scuole|scolastica|riservata alle scuole)$/,"");
    const luogo=norm(ev.luogo);
    if(!luogo||!titolo||!ev.citta)return "";
+   // Il calendario ufficiale del quiz include tappe in comuni diversi.
+   if(titolo.startsWith("serata quiz il cervellone ")&&ev.fonteUrl?.startsWith("https://www.ilcervellone.it/dove-si-gioca/"))return "tour|il-cervellone";
+   if(luogo==="teatro comunale lucio dalla"&&/^arlecchino( luana gramegna)?$/.test(titolo)&&
+      ["2027-02-28","2027-03-01"].includes(ev.dataInizio)&&/zaches teatro/i.test(ev.descrizione))return "manfredonia|zaches|arlecchino";
    const ricorrente=/^(?:concorso il presepe|circo |serata quiz il cervellone|mercatini straordinari )/.test(titolo);
    if(!ricorrente&&!/teatro|spettacoli/.test(norm(ev.categoria))&&!/^teatro /.test(luogo))return "";
    return [norm(ev.citta),luogo,titolo].join("|");
