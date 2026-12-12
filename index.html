@@ -1633,6 +1633,27 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
 #events-container [data-csf-event-stats]{font-weight:650}
 #csf-search-context{margin:0 0 9px;padding:8px 11px;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:11px;color:var(--text);font-size:.82rem;font-weight:650;line-height:1.4;overflow-wrap:anywhere}
 #csf-search-context[hidden]{display:none}
+/* Decisione assistita: stessi token e controlli, nessuna rete o profilo aggiuntivo. */
+.csf-decide{min-height:44px;padding:6px 12px;border:1px solid #d5b66d;border-radius:12px;background:#efd08b;color:#10243f;font:inherit;font-size:.81rem;font-weight:850;cursor:pointer;white-space:nowrap}
+.csf-decide:focus-visible,#csf-decision button:focus-visible,#csf-decision select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#csf-decision{box-sizing:border-box;width:min(520px,calc(100% - 24px));max-width:100%;max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--border);border-radius:24px;padding:18px;background:var(--card);color:var(--text);box-shadow:0 20px 70px #0005}
+#csf-decision::backdrop{background:#071526a8}
+#csf-decision header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+#csf-decision h2{margin:0;font-size:1.55rem;letter-spacing:-.04em}
+#csf-decision p{font-size:.87rem;line-height:1.5;margin:6px 0;color:var(--text)}
+#csf-decision .csf-decision-close{border:1px solid var(--border);color:var(--text);background:var(--card);min-width:44px;min-height:44px;border-radius:12px;font-size:1.35rem}
+.csf-decision-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.csf-decision-fields label{min-width:0;font-weight:750;font-size:.8rem;display:grid;gap:5px}
+.csf-decision-fields select{width:100%;min-width:0;min-height:44px;border:1px solid var(--border);border-radius:11px;padding:8px;background:var(--card);color:var(--text);font:inherit;font-size:16px}
+#csf-decision form>.csf-decide{width:100%}
+#csf-decision-result:not([hidden]){display:grid;gap:6px;margin-top:12px;padding:14px;border:1px solid #d5b66d;border-radius:16px;background:var(--premium-selected);color:var(--text)}
+#csf-decision-result strong{font-size:1.12rem;line-height:1.25}
+#csf-decision-result p{margin:0;overflow-wrap:anywhere}
+#csf-decision-actions:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#csf-decision-actions button{flex:1;min-height:44px}
+#csf-decision [hidden]{display:none}
+@media(max-width:350px){#csf-decision{padding:12px}.csf-decision-fields{gap:7px}.csf-decide{padding-inline:7px}}
+
 /* CSF Signature: grafica editoriale locale, senza immagini fittizie né richieste esterne. */
 #events-container .csf-event-cover{--cover-hue:215;isolation:isolate;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0;width:100%;aspect-ratio:3/4;padding:9px;box-sizing:border-box;border-radius:12px;border:1px solid #efd08b55;background:radial-gradient(ellipse at 115% 0%,hsl(var(--cover-hue) 65% 43%),transparent 65%),linear-gradient(155deg,hsl(var(--cover-hue) 60% 19%),#0b172b);color:#fff;text-align:left}
 #events-container .csf-event-cover::before{content:"";position:absolute;z-index:-1;inset:auto -44% -20% 5%;aspect-ratio:1;border:1px solid #efd08b55;border-radius:50%;box-shadow:0 0 0 13px #efd08b12,0 0 0 27px #efd08b09;pointer-events:none}
@@ -1816,11 +1837,27 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
     </div></details>
     <button type="button" id="csf-new-year-shortcut" class="csf-new-year-shortcut" aria-pressed="false" hidden><span>🎆 Capodanno <span id="csf-new-year-year"></span></span><small id="csf-new-year-count"></small></button>
     </div>
-    <div class="csf-events-heading"><div><h2 id="csf-events-title">Eventi da scoprire</h2></div><span id="csf-result-count" role="status" hidden></span></div>
+    <div class="csf-events-heading"><div><h2 id="csf-events-title">Eventi da scoprire</h2></div><span id="csf-result-count" role="status" hidden></span><button type="button" class="csf-decide" id="csf-decide-open" aria-haspopup="dialog">✦ Decidi per me</button></div>
     <p id="csf-search-context" hidden></p>
     <div id="events-container"></div>
   </main>
 
+  <dialog id="csf-decision" aria-labelledby="csf-decision-title">
+    <header><div><h2 id="csf-decision-title">Decidi per me</h2><p>Una proposta reale dall’agenda, in base alle tue scelte.</p></div><button type="button" class="csf-decision-close" id="csf-decision-close" aria-label="Chiudi decisione">×</button></header>
+    <form id="csf-decision-form">
+      <div class="csf-decision-fields">
+        <label>Quando<select id="csf-decision-when"><option value="TONIGHT">Stasera</option><option value="TODAY">Oggi</option><option value="TOMORROW">Domani</option><option value="WEEKEND">Weekend</option><option value="NEXT7">Prossimi 7 giorni</option></select></label>
+        <label>Con chi<select id="csf-decision-company"><option value="">Chiunque</option><option value="FAMILY">Con bambini</option><option value="AMICI">Con amici</option><option value="COUPLE">In coppia</option></select></label>
+        <label>Atmosfera<select id="csf-decision-mood"><option value="">Qualsiasi</option><option value="NIGHT">Serate e movida</option><option value="MUSIC">Musica e concerti</option><option value="NATURE">Natura</option><option value="CULTURE">Cultura</option></select></label>
+        <label>Budget dichiarato<select id="csf-decision-budget"><option value="">Qualsiasi</option><option value="0">Gratis</option><option value="20">Fino a 20 €</option><option value="40">Fino a 40 €</option><option value="80">Fino a 80 €</option></select></label>
+        <label>Da Cerignola<select id="csf-decision-distance"><option value="">Tutto il territorio</option><option value="0">Solo Cerignola</option><option value="25">Entro 25 km</option><option value="50">Entro 50 km</option></select></label>
+      </div>
+      <p>Le distanze sono in linea d’aria dai centri abitati. Con un budget scelto escludiamo i prezzi non documentati.</p>
+      <button type="submit" class="csf-decide">Trova la mia proposta</button>
+    </form>
+    <section id="csf-decision-result" aria-live="polite" hidden></section>
+    <div id="csf-decision-actions" hidden><button type="button" class="btn btn-map" id="csf-decision-show">Apri evento</button><button type="button" class="btn btn-soft" id="csf-decision-next">Altra proposta</button></div>
+  </dialog>
   <div class="drawer-backdrop" id="install-drawer-backdrop"></div>
   <aside id="install-box" class="venues-drawer install-drawer" role="dialog" aria-modal="true" aria-labelledby="install-drawer-title" inert>
     <div class="drawer-header"><div><h2 id="install-drawer-title">Aggiungi alla Home</h2><p>Accedi con un tocco, senza scaricare l’APK</p></div><button type="button" class="drawer-close-btn" id="close-install-drawer" aria-label="Chiudi installazione">✕</button></div>
@@ -3814,6 +3851,62 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
     const searchInput = document.getElementById("search-input");
     if(queryRicerca)searchInput.value=queryRicerca;
     const counterBadge = document.getElementById("event-counter");
+    const decisione=document.getElementById("csf-decision");
+    let proposteDecisione=[],indiceDecisione=0;
+    const valoreDecisione=id=>document.getElementById("csf-decision-"+id).value;
+    function mostraDecisione(){
+      const risultato=document.getElementById("csf-decision-result"),azioni=document.getElementById("csf-decision-actions"),ev=proposteDecisione[indiceDecisione];
+      risultato.replaceChildren();risultato.hidden=false;azioni.hidden=!ev;
+      document.getElementById("csf-decision-next").disabled=proposteDecisione.length<2;
+      if(!ev){risultato.textContent="Nessuna proposta rispetta tutti i criteri. Prova a cambiare periodo, compagnia, distanza o budget: non allentiamo automaticamente le tue scelte.";return;}
+      const add=(tag,testo)=>{const el=document.createElement(tag);el.textContent=testo;risultato.append(el);};
+      add("p","Proposta "+(indiceDecisione+1)+" di "+proposteDecisione.length+" compatibili");
+      add("strong",CsfEventTools.titoloVisibile(ev));
+      add("p",testoDataEvento(ev));add("p",[ev.luogo,ev.citta].filter(Boolean).join(" · "));
+      add("p","Prezzo / accesso: "+(ev.costo||"non comunicato"));
+      const km=distanzaAgenda(ev.citta);
+      if(km>0&&km<Number.MAX_SAFE_INTEGER)add("p","≈ "+Math.round(km)+" km da Cerignola (linea d’aria)");
+      add("p","Scelta tra gli eventi compatibili: prima gli appuntamenti in programma con orario indicato e più vicini.");
+    }
+    function calcolaDecisione(){
+      const quando=valoreDecisione("when"),compagnia=valoreDecisione("company"),atmosfera=valoreDecisione("mood"),budget=valoreDecisione("budget"),raggio=valoreDecisione("distance"),now=Date.now();
+      const [ws,we]=CsfEventTools.weekend(oggi),da=quando==="TOMORROW"?spostaGiorniISO(oggi,1):quando==="WEEKEND"&&ws>oggi?ws:oggi;
+      const a=quando==="WEEKEND"?we:quando==="NEXT7"?spostaGiorniISO(oggi,6):da;
+      const criteri={modo:"",parole:[]};
+      if(budget!=="")criteri.budget={massimo:Number(budget),esclusivo:false};
+      if(compagnia==="FAMILY"||compagnia==="AMICI")criteri.tema=compagnia;
+      proposteDecisione=tuttiEventiAttivi.filter(ev=>{
+        if(!CsfEventTools.overlaps(ev,da,a))return false;
+        const intervallo=CsfEventTools.intervalloEvento(ev);
+        if(intervallo&&(intervallo.end?Date.parse(intervallo.end)<=now:Date.parse(intervallo.start)<now))return false;
+        if(quando==="TONIGHT"&&!CsfEventTools.tonight(ev,oggi)&&!(intervallo&&ev.dataInizio===oggi&&CsfEventTools.fasciaOraria(ev)?.[0]>="18:00"))return false;
+        const km=distanzaAgenda(ev.citta);
+        if(raggio!==""&&km>Number(raggio))return false;
+        if(!CsfExtras.corrispondeRicerca(ev,criteri,oggi,CsfEventTools,{comune:comuneAgenda,distanza:distanzaAgenda}))return false;
+        const testo=normalizzaRicerca([ev.categoria,ev.adattoA,ev.titolo,ev.descrizione,ev.luogo].join(" "));
+        if(compagnia==="COUPLE"&&!/copp|romant|degustaz|cantin|agritur|panoram|passeggiat|ristor|teatro|cen|aperitiv|natura|borgo|benessere/.test(testo))return false;
+        if(atmosfera==="NIGHT"&&!CsfEventTools.vitaNotturna(ev))return false;
+        if(atmosfera==="MUSIC"&&!/music|concert|dj set|live|orchestr|coro/.test(normalizzaRicerca(ev.categoria+" "+ev.titolo)))return false;
+        if(atmosfera==="NATURE"&&!eventoNatura(ev))return false;
+        if(atmosfera==="CULTURE"&&!/teatro|spettacol|mostra|museo|storia|arte|archeolog|cultura|letter|libro|cinema|monument|castello|torre/.test(testo))return false;
+        return true;
+      }).sort((x,y)=>Number(!!CsfEventTools.fasciaOraria(y))-Number(!!CsfEventTools.fasciaOraria(x))||Number(x.dataInizio!==x.dataFine)-Number(y.dataInizio!==y.dataFine)||ordinaEventiAgenda(x,y,da));
+      indiceDecisione=0;mostraDecisione();
+    }
+    document.getElementById("csf-decide-open").addEventListener("click",()=>{
+      if(typeof decisione.showModal!=="function"){mostraToast("Decisione assistita non supportata da questo browser. Usa i filtri di ricerca.");return;}
+      if(decisione.open)return;
+      proposteDecisione=[];document.getElementById("csf-decision-result").hidden=true;document.getElementById("csf-decision-actions").hidden=true;decisione.showModal();
+    });
+    document.getElementById("csf-decision-close").addEventListener("click",()=>decisione.close());
+    document.getElementById("csf-decision-form").addEventListener("submit",e=>{e.preventDefault();calcolaDecisione();});
+    document.getElementById("csf-decision-next").addEventListener("click",()=>{if(proposteDecisione.length>1){indiceDecisione=(indiceDecisione+1)%proposteDecisione.length;mostraDecisione();}});
+    for(const select of decisione.querySelectorAll("select"))select.addEventListener("change",()=>{proposteDecisione=[];document.getElementById("csf-decision-result").hidden=true;document.getElementById("csf-decision-actions").hidden=true;});
+    document.getElementById("csf-decision-show").addEventListener("click",()=>{
+      const scelto=proposteDecisione[indiceDecisione],ev=scelto&&tuttiEventiAttivi.find(x=>chiaveEvento(x)===chiaveEvento(scelto));
+      if(!ev){calcolaDecisione();return;}
+      decisione.close();linkEventoDaAprire=CsfEventTools.key(ev);renderEventi();
+    });
     const riepilogoSerate = document.getElementById("csf-tonight");
     const titoloSerate = document.getElementById("csf-tonight-title");
     const listaSerate = document.getElementById("csf-tonight-list");

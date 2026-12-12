@@ -893,6 +893,26 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.equal(await page.getByRole("link", {name: "Agenda degli eventi a Cerignola"}).getAttribute("href"), "eventi/cerignola.html");
     assert.equal(await page.getByRole("link", {name: "Serate e locali a Cerignola e dintorni"}).getAttribute("href"), "eventi/hub-serate.html");
     assert.equal(await page.getByRole("link", {name: "Collabora con l’agenda"}).getAttribute("href"), "collabora.html");
+    // Decisione assistita: criteri espliciti, nessuna invenzione di prezzo e nessuna modifica al totale.
+    const totaleDecisione=await page.locator("#event-counter").textContent();
+    await page.evaluate(()=>{
+      for(const [titolo,costo] of [["Test decisione gratuita","Ingresso libero"],["Test decisione senza prezzo",""]]){
+        tuttiEventiAttivi.push({tipoContenuto:"evento",titolo,costo,citta:"Cerignola",categoria:"Famiglie & Bambini",dataInizio:spostaGiorniISO(oggi,1),dataFine:spostaGiorniISO(oggi,1),dataTesto:"Ore 18:00",luogo:"Locale test",descrizione:"Laboratorio per bambini",fonteUrl:"https://example.test/decisione"});
+      }
+    });
+    await page.locator("#csf-decide-open").click();
+    assert.ok(await page.locator("#csf-decision").isVisible());
+    await page.locator("#csf-decision-when").selectOption("TOMORROW");
+    await page.locator("#csf-decision-company").selectOption("FAMILY");
+    await page.locator("#csf-decision-budget").selectOption("0");
+    await page.locator("#csf-decision-distance").selectOption("0");
+    await page.getByRole("button",{name:"Trova la mia proposta"}).click();
+    assert.ok(await page.locator("#csf-decision-result").isVisible());
+    assert.ok(await page.evaluate(()=>proposteDecisione.some(x=>x.titolo==="Test decisione gratuita")&&!proposteDecisione.some(x=>x.titolo==="Test decisione senza prezzo")));
+    await page.locator("#csf-decision-close").click();
+    assert.ok(await page.locator("#csf-decision").isHidden());
+    await page.evaluate(()=>{for(let i=tuttiEventiAttivi.length-1;i>=0;i--)if(tuttiEventiAttivi[i].titolo.startsWith("Test decisione "))tuttiEventiAttivi.splice(i,1);renderEventi();});
+    assert.equal(await page.locator("#event-counter").textContent(),totaleDecisione);
     // Stasera e città devono comporsi in entrambi gli ordini, senza modificare la grafica.
     const tonightButton=page.locator('[data-smart-filter="TONIGHT"]');
     const nightButton=page.locator('[data-smart-filter="NIGHT"]');
