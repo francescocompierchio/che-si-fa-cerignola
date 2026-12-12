@@ -2,7 +2,6 @@
 
 Brani completi forniti dal fondatore, ricodificati MP3 128 kbps stereo senza tagli. Licenza CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ — condizioni dell'autore: https://ende.app/standard-license. Utilizzo come sottofondo di Che Si Fa Cerignola, non come servizio di distribuzione musicale.
 
-- Da-da-da-da-da De-de-de-de — Sascha Ende — https://ende.app/en/song/13892-da-da-da-da-da-de-de-de-de
 - Deep House Underscore 006 — Sascha Ende — https://ende.app/en/song/13947-deep-house-underscore-006
 
 ## Archivio precedente
