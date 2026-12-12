@@ -718,17 +718,20 @@
     "fonteUrl": "https://www.cerignolaviva.it/notizie/torre-alemanna-accende-il-natale-di-borgo-liberta-un-mese-di-magie-e-sorprese/"
   },
   {
+    "artisti": [
+      "Rocco Hunt"
+    ],
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Musica & Concerti",
     "titolo": "Rocco Hunt protagonista del concerto finale de “La Notte Fantastica 2026” a Cerignola",
-    "dataTesto": "Ven 18 Dic 2026",
+    "dataTesto": "Ven 18 Dic 2026 · Ore 22:30",
     "dataInizio": "2026-12-18",
     "dataFine": "2026-12-18",
-    "luogo": "pubblico un appuntamento all'insegna della musica e dello",
-    "indirizzoMappa": "pubblico un appuntamento all'insegna della musica e dello, Cerignola",
+    "luogo": "Piazza della Repubblica",
+    "indirizzoMappa": "Piazza della Repubblica, Cerignola",
     "costo": "Non specificato nella fonte",
-    "descrizione": "Rocco Hunt protagonista del concerto finale de “La Notte Fantastica 2026” a Cerignola presso pubblico un appuntamento all'insegna della musica e dello (Cerignola).",
+    "descrizione": "Rocco Hunt in concerto per la chiusura della Notte Fantastica 2026, appuntamento del Natale cerignolano in Piazza della Repubblica alle 22:30.",
     "fonteUrl": "https://www.cerignolaviva.it/notizie/rocco-hunt-protagonista-del-concerto-finale-de-la-notte-fantastica-2026-a-cerignola/"
   },
   {

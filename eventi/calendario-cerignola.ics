@@ -57,14 +57,19 @@ BEGIN:VEVENT
 UID:cerignola-2026-12-12-inaugurazione-del-villaggio-di-babbo-natale@chesif
  acerignola
 DTSTAMP:20261212T000000Z
-DTSTART:20261212T190000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
 SUMMARY:Inaugurazione del Villaggio di Babbo Natale – Cerignola
 LOCATION:PalaDileo – Via dei Mandorli\, Cerignola
-DESCRIPTION:sabato 12 dicembre 2026 · Ore 20:00\nSei ambienti natalizi\, g
- iochi e laboratori per bambini. Dal 13 al 17 dicembre è previsto un treni
- no verso il Borgo Antico.\nAccesso: Gratuito\nVerifica variazioni\, orari 
- e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-1
- 2-12-inaugurazione-del-villaggio-di-babbo-natale.html
+DESCRIPTION:sabato 12 dicembre 2026 · Orario da verificare · Ultimo progr
+ amma: ore 20:30 (precedente: 20:00)\nSei ambienti natalizi\, giochi e labo
+ ratori per bambini. Dal 13 al 17 dicembre trenino verso il Borgo Antico. V
+ erifica del 12 dicembre: il comunicato del 7 dicembre indicava le 20:00\, 
+ quello del 10 dicembre le 20:30. Le 17:00 sono riportate tra i turni del C
+ irco delle Meraviglie. In attesa di conferma dell’organizzatore.\nAccess
+ o: Gratuito\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://ch
+ esifacerignola.it/eventi/cerignola-2026-12-12-inaugurazione-del-villaggio-
+ di-babbo-natale.html
 URL:https://chesifacerignola.it/eventi/cerignola-2026-12-12-inaugurazione-d
  el-villaggio-di-babbo-natale.html
 TRANSP:TRANSPARENT
@@ -270,15 +275,13 @@ DTSTAMP:20261212T000000Z
 DTSTART:20261218T213000Z
 SUMMARY:Rocco Hunt protagonista del concerto finale de “La Notte Fantasti
  ca 2026” a Cerignola – Cerignola
-LOCATION:pubblico un appuntamento all'insegna della musica e dello\, Cerign
- ola
-DESCRIPTION:venerdì 18 dicembre 2026 · Ore 22:30\nRocco Hunt protagonista
-  del concerto finale de “La Notte Fantastica 2026” a Cerignola presso 
- pubblico un appuntamento all'insegna della musica e dello (Cerignola).\nAc
- cesso: Non specificato nella fonte\nVerifica variazioni\, orari e fonte ne
- lla scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12-18-rocco
- -hunt-protagonista-del-concerto-finale-de-la-notte-fantastica-2026-a-cerig
- nola.html
+LOCATION:Piazza della Repubblica\, Cerignola
+DESCRIPTION:venerdì 18 dicembre 2026 · Ore 22:30\nRocco Hunt in concerto 
+ per la chiusura della Notte Fantastica 2026\, appuntamento del Natale ceri
+ gnolano in Piazza della Repubblica alle 22:30.\nAccesso: Non specificato n
+ ella fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://che
+ sifacerignola.it/eventi/cerignola-2026-12-18-rocco-hunt-protagonista-del-c
+ oncerto-finale-de-la-notte-fantastica-2026-a-cerignola.html
 URL:https://chesifacerignola.it/eventi/cerignola-2026-12-18-rocco-hunt-prot
  agonista-del-concerto-finale-de-la-notte-fantastica-2026-a-cerignola.html
 TRANSP:TRANSPARENT
