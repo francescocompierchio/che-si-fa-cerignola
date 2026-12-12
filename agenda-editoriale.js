@@ -134,7 +134,8 @@ function revisiona(originale){
  if(/\d{1,2}:\d\d\s*(?:\/|oppure|o)\s*(?:ore )?\d{1,2}:\d\d/i.test(ora)&&!/(?:turni|repliche|spettacoli|scegli)/i.test(ora))return sospendi("Orari discordanti");
  const inizio=testo.match(/\b(?:inizio (?:dello )?(?:spettacolo|concerto|evento)|sipario) (?:alle |ore )?(\d\d:\d\d)\b/i);
  if(inizio&&tools.fasciaOraria(ev)&&tools.fasciaOraria(ev)[0]!==inizio[1]&&!/apertura|turni/i.test(ora))return sospendi("Inizio discordante");
- if(/(?:…|\.{3}|\b(?:di|ed?|per|del|con|nel|che|della|il|sul|al|da|una?))$/i.test(testo)||testo.length>=190&&!/[.?!»”)]$/.test(testo)){
+ // Il parser limita gli estratti a 220 caratteri. Non scartare testi lunghi per la sola punteggiatura.
+ if(/(?:…|\.{3}|\b(?:di|ed?|per|del|con|nel|che|della|il|sul|al|da|una?))$/i.test(testo)||testo.length>=218&&testo.length<=224&&!/[.?!»”)]$/.test(testo)){
    const parziale=testo.replace(/(?:…|\.{3})$/,"");
    const frasi=[...parziale.matchAll(/[.!?](?=\s|$)/g)];
    const intera=parziale.slice(0,(frasi.at(-1)?.index??-1)+1);

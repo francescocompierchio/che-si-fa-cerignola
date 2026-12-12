@@ -440,6 +440,7 @@ async function verificaFiltriListeStatiche(browser){
     await page.goto(sito+"eventi/hub-capodanno.html");
     assert.ok(await page.locator("[data-csf-countdown]").isVisible());
     assert.match(await page.locator("[data-csf-filter-status]").textContent(),/3 eventi/);
+    assert.match(await page.locator("[data-csf-countdown]").innerText(),/18 giorni, 12 ore e 0 min al 31 dicembre/);
     await page.locator('[name="ordine"]').selectOption("price");
     assert.deepEqual(await cards(),[cenone.titolo,veglione.titolo,unknown.titolo],"Prezzi crescenti, sconosciuto in fondo");
     await page.locator('[name="tipo"]').selectOption("veglione");
@@ -457,6 +458,15 @@ async function verificaFiltriListeStatiche(browser){
     assert.match(await page.locator("[data-csf-filter-status]").textContent(),/0 risultati/);
     await page.locator('[data-csf-list-filters] button[type="reset"]').click();
     assert.equal((await cards()).length,3);
+    await page.goto(sito+"eventi/index.html");
+    assert.equal(await page.locator("main > h2").first().innerText(),"Oggi a Cerignola");
+    await page.locator('[name="zona"]').selectOption("locale");
+    await page.locator('[name="categoria"]').selectOption("Musica & Concerti");
+    await page.locator('[name="gratis"]').check();
+    assert.deepEqual(await cards(),[ev.titolo]);
+    await page.locator('[data-csf-list-filters] button[type="reset"]').click();
+    await page.locator('[name="ordine"]').selectOption("distance");
+    assert.deepEqual(await page.locator("main > .cards:visible > li [data-csf-card]").evaluateAll(nodes=>nodes.map(n=>n.dataset.city)),["Cerignola","Cerignola","Cerignola","Cerignola","Trani","Trani"]);
     await page.goto(sito+"eventi/calendari.html");
     await page.locator("[data-csf-copy-calendar]").first().click();
     assert.ok((await page.evaluate(()=>window.__copiedCalendar)).endsWith(".ics"));
