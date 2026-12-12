@@ -285,7 +285,7 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
   }
   for(const [e,label,utc] of [[gota,"giovedì 31 dicembre 2026 · Ore 21:00","20261231T200000Z"],[meduza,"giovedì 31 dicembre 2026 · Ore 20:30","20261231T193000Z"],[villaggio,"sabato 12 dicembre 2026 · Ore 20:00","20261212T190000Z"]]){
     assert.ok(pagine[path(e)].includes('<p class="csf-quando"><strong>'+label+'</strong></p>'));
-    assert.ok(pagine["eventi/index.html"].includes(label+" · "+e.luogo));
+    assert.ok(pagine["eventi/index.html"].includes("<span>"+label+"</span><span>"+e.luogo+"</span>"),"Data, ora e luogo devono restare completi anche quando separati visivamente");
     assert.equal(schemaOf(e).startDate,e.dataInizio+"T"+e.dataTesto.slice(4)+":00+01:00");
     assert.ok(pagine["eventi/calendario.ics"].includes("DTSTART:"+utc));
   }
