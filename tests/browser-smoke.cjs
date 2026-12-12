@@ -96,7 +96,7 @@ async function verificaInstallazioneIphone(browser){
     assert.ok(await p.locator("#guide-ios").isVisible());
     assert.equal(await p.locator("#guide-ios ol li").count(),4);
     assert.ok(await p.locator("#guide-ios").getByText("Aggiungi alla schermata Home",{exact:true}).isVisible());
-    assert.ok(await p.locator("#guide-apk-option").isHidden());
+    assert.equal(await p.locator('a[href$=".apk"]').count(),0,"Nessun APK su iPhone");
     assert.ok(await p.locator("#guide-android").isHidden());
     await p.locator("#close-install-drawer").click();
     console.log("OK guida iPhone in quattro passaggi, APK non mostrato.");
@@ -1033,7 +1033,8 @@ async function verificaStaseraCerignola(browser, errors) {
       const login=panel.locator("#csfc-admin-login");
       assert.equal(await panel.locator("#csfc-consent").count(),0,"Nessun consenso generico obbligatorio");
       assert.equal(await panel.locator("#csfc-rules-acceptance input[required]").count(),1,"Accettazione delle regole prima della pubblicazione");
-      assert.equal(await panel.locator(".csfc-safety a").getAttribute("href"),"community-privacy.html#cancellazione-account");
+      assert.equal(await panel.locator('.csfc-safety a[href$="#cancellazione-account"]').count(),1);
+      assert.equal(await panel.locator('.csfc-safety a[href$="#sicurezza-minori"]').count(),1);
       assert.equal(await panel.locator("#csfc-share-email").count(),0,"Nessuna scelta nickname o email");
       assert.ok(await panel.locator("#csfc-email-notice").isVisible(),"Informazioni sulla partecipazione visibili");
       assert.ok(await panel.locator("#csfc-rules-notice a").isVisible(),"Informativa accessibile");
@@ -1099,10 +1100,10 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.ok(await page.locator("#btn-add-home").isVisible(),"WebView non nasconde installazione");
     await page.locator("#btn-add-home").click();
     assert.ok(await page.locator("#install-box").isVisible());
-    assert.ok(await page.locator("#btn-apk-drawer").isVisible());
+    assert.ok(await page.locator("#guide-installed").isVisible(),"WebView già installata");
+    assert.equal(await page.locator('a[href$=".apk"]').count(),0,"Nessun APK nella WebView");
     await page.locator("#close-install-drawer").click();
-    assert.ok(await page.locator("#btn-apk-alternativo").isVisible(),"APK sempre recuperabile anche da WebView");
-    assert.equal(await page.locator("#btn-apk-alternativo").getAttribute("href"),"app-release.apk");
+    assert.equal(await page.locator('a[href$=".apk"]').count(),0,"Nessun download APK nel footer");
     // La presenza reale continua a essere rilevata: il badge compare da due connessioni.
     for(const n of [null,0,1,2,3,7,2,null]){
       await page.evaluate(v=>mostraOnline(v),n);
@@ -1176,7 +1177,8 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.setViewportSize({width:393,height:852});
     assert.match(await page.locator("#author-signature").textContent(),/Francesco Compierchio/);
     assert.equal(await page.locator("#btn-author-ig").getAttribute("href"),"https://www.instagram.com/francesco_c_92/");
-    assert.equal(await page.locator(".footer-links a:not([data-csf-public-page])").count(),7);
+    assert.equal(await page.locator(".footer-links a:not([data-csf-public-page])").count(),8);
+    assert.equal(await page.getByRole("link",{name:"Sicurezza e segnalazioni",exact:true}).getAttribute("href"),"community-privacy.html#sicurezza-minori");
     assert.equal(await page.getByRole("link", {name: "Agenda degli eventi a Cerignola"}).getAttribute("href"), "eventi/cerignola.html");
     assert.equal(await page.getByRole("link", {name: "Serate e locali a Cerignola e dintorni"}).getAttribute("href"), "eventi/hub-serate.html");
     assert.equal(await page.getByRole("link", {name: "Collabora con l’agenda"}).getAttribute("href"), "collabora.html");
@@ -1643,7 +1645,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await chrome.locator("#btn-add-home").click();
     assert.ok(await chrome.locator("#install-guide").isVisible());
     assert.ok(await chrome.locator("#btn-apk-top").isHidden(),"Nessun secondo pulsante di installazione");
-    assert.ok(await chrome.locator("#btn-apk-drawer").isVisible(),"Download APK nel pannello installazione");
+    assert.equal(await chrome.locator('a[href$=".apk"]').count(),0,"Installazione browser senza APK");
     await chrome.locator("#close-install-drawer").click();
     assert.ok(await chrome.locator("#install-box").isHidden());
     for(const width of [320,360,393,430]){
@@ -1713,7 +1715,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await chrome.locator("#btn-add-home").click();
     assert.ok(await chrome.locator("#guide-installed").isVisible());
     await chrome.locator("#close-install-drawer").click();
-    assert.ok(await chrome.locator("#btn-apk-alternativo").isVisible(),"Installazione PWA non nasconde il download APK");
+    assert.equal(await chrome.locator('a[href$=".apk"]').count(),0,"PWA installata senza download APK");
     await chrome.close();
     const social=await browser.newPage({viewport:{width:393,height:852},isMobile:true,hasTouch:true,serviceWorkers:"block",userAgent:"Mozilla/5.0 (Linux; Android 16; Pixel 9; wv) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36 Instagram"});
     social.on("pageerror",e=>errors.push(e.message));
@@ -1723,7 +1725,7 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.ok(await social.locator("#install-box").isHidden(),"Anche Instagram apre la home");
     await social.locator("#btn-add-home").click();
     assert.ok(await social.locator("#guide-social").isVisible());
-    assert.ok(await social.locator("#guide-apk").isHidden());
+    assert.equal(await social.locator('a[href$=".apk"]').count(),0,"Nessun APK nel browser social");
     // Il pannello installazione è modale: chiuderlo prima di interagire col footer.
     await social.locator("#close-install-drawer").click();
     assert.ok(await social.locator("#install-box").isHidden());

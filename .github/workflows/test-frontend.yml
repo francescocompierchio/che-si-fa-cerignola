@@ -397,7 +397,8 @@ jobs:
           assert.ok(html.includes('if(homeShortcut)homeShortcut.hidden=false;'),"Comandi installazione sempre accessibili");
           assert.ok(html.includes('id="agenda-future-date"')&&html.includes('id="agenda-new-year"'),"Agenda futura e Capodanno");
           assert.ok(html.includes('beforeinstallprompt')&&html.includes('appinstalled'));
-          assert.ok(html.includes('id="btn-apk-alternativo"'));
+          assert.ok(!html.includes('app-release.apk')&&!html.includes('id="btn-apk-alternativo"')&&!html.includes('id="btn-apk-drawer"'),"Nessuna distribuzione APK dalla piattaforma");
+          assert.ok(html.includes('id="btn-native-install"')&&html.includes('id="guide-ios"'),"Installazione web Android e iPhone mantenuta");
           const manifest=JSON.parse(require("node:fs").readFileSync("manifest.json","utf8"));
           assert.equal(manifest.id,manifest.start_url);
           assert.equal(manifest.display,"standalone");

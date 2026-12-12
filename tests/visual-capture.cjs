@@ -18,7 +18,7 @@ function chatFixture(admin){
     const alias="0123456789abcdef";
     const user={uid:admin?"moderator":"guest1",isAnonymous:!admin,emailVerified:admin,email:admin?"mod@example.com":undefined};
     const now=Date.now();
-    const rows=[["a",{nick:"Ospite 1111111111111111",text:"Ciao a tutti! Cosa si fa stasera a Cerignola?",createdAt:now-120000}],["b",{nick:"Ospite 2222222222222222",text:"Ho visto una serata con musica dal vivo!",createdAt:now-90000}],["c",{nick:"Ospite "+alias,text:"Bella idea, qualcuno viene?",createdAt:now-60000}],["d",{nick:"Ospite 333333333333",text:"Ci vediamo alle nove 🎵",createdAt:now-30000}]];
+    const rows=[["a".repeat(20),{nick:"Ospite 1111111111111111",text:"Ciao a tutti! Cosa si fa stasera a Cerignola?",createdAt:now-120000}],["b".repeat(20),{nick:"Ospite 2222222222222222",text:"Ho visto una serata con musica dal vivo!",createdAt:now-90000}],["c".repeat(20),{nick:"Ospite "+alias,text:"Bella idea, qualcuno viene?",createdAt:now-60000}],["d".repeat(20),{nick:"Ospite 333333333333",text:"Ci vediamo alle nove 🎵",createdAt:now-30000}]];
     const auth={currentUser:user,setPersistence:async()=>{},onAuthStateChanged:f=>{f(user);return()=>{};}};
     const db={goOnline(){},goOffline(){},ref(path){return {once:async()=>({val:()=>["settings/open","settings/guestOpen","settings/liveOpen"].includes(path)?true:path==="moderators/"+user.uid?admin:path==="liveAliases/"+user.uid?alias:null}),orderByKey(){return this},orderByChild(){return this},limitToLast(){return this},equalTo(){return this},limitToFirst(){return this},on(_type,fn){fn(path==="guestPublished"?{exists:()=>true,forEach:f=>rows.forEach(([key,value])=>f({key,val:()=>value}))}:{exists:()=>false,val:()=>path===".info/connected"?true:null});},off(){}}}};
     return {initializeApp:()=>({auth:()=>auth,database:()=>db}),auth:{Auth:{Persistence:{LOCAL:"local"}}}};
@@ -98,15 +98,30 @@ function chatFixture(admin){
             await page.route(route,r=>r.fulfill({contentType:"text/html",body:chatFixture(admin)}));
             await page.goto(route);
             await page.locator("#csfc-toggle").click();
+            const rules=page.locator("#csfc-rules-acceptance");
+            await rules.waitFor({state:"visible"});
+            await page.locator("#csfc-feed .csfc-empty").filter({hasText:"Accetta le regole"}).waitFor({state:"visible"});
+            assert.equal(await page.locator("#csfc-feed .csfc-bubble").count(),0,"Nessun messaggio prima dell’accettazione");
+            await capture("chat-regole",page.locator("#csfc-panel"));
+            await rules.locator("input").check();
             await page.locator("#csfc-feed .csfc-bubble").first().waitFor();
+            assert.ok(await rules.isHidden(),"Regole accettate");
             assert.equal(await page.locator("#csfc-toggle").textContent(),"Chat Live");
             assert.match(await page.locator("#csfc-connection").textContent(),/In diretta/);
             const names=await page.locator("#csfc-feed strong").allTextContents();
             assert.ok(names.length===4&&names.every(n=>!/\d|^Ospite /.test(n)),"Pseudonimi leggibili");
-            assert.equal(await page.getByRole("button",{name:"Segnala",exact:true}).count(),0);
+            assert.equal(await page.getByRole("button",{name:"Segnala",exact:true}).count(),0,"Nessun comando invasivo fuori dal menu");
+            assert.equal(await page.locator(".csfc-message-actions").count(),3,"Menu sicurezza sui tre messaggi altrui");
             assert.equal(await page.getByRole("button",{name:"Elimina",exact:true}).count(),admin?4:1);
             if(!admin)assert.equal(await page.locator("#csfc-feed .csfc-bubble-own").getByRole("button",{name:"Elimina",exact:true}).count(),1);
-            assert.equal(await page.getByRole("button",{name:"Blocca utente",exact:true}).count(),admin?4:0);
+            assert.equal(await page.locator("#csfc-feed .csfc-row button").filter({hasText:/^Blocca utente$/}).count(),admin?4:0,"Sospensione globale riservata al moderatore");
+            const menu=page.locator(".csfc-message-actions").first();
+            await menu.locator("summary").click();
+            assert.ok(await menu.getByRole("button",{name:"Segnala messaggio e autore",exact:true}).isVisible());
+            assert.ok(await menu.getByRole("button",{name:"Blocca utente",exact:true}).isVisible());
+            assert.ok(await menu.getByRole("button",{name:"Nascondi messaggio",exact:true}).isVisible());
+            await capture("chat-sicurezza",page.locator("#csfc-panel"));
+            await menu.locator("summary").click();
             assert.ok(await page.locator("#csfc-rules-notice a").isVisible());
             assert.ok(await page.getByRole("button",{name:"Invia messaggio"}).isVisible());
             assert.equal(await page.locator("#csfc-feed .csfc-bubble-own").count(),1);
@@ -119,7 +134,7 @@ function chatFixture(admin){
         }
       } finally { await context.close(); }
     }
-    assert.equal(report.screenshots.length, profiles.length * 2 * 4 + 4);
+    assert.equal(report.screenshots.length, profiles.length * 2 * 4 + 12);
   } finally {
     fs.writeFileSync(path.join(out, "report.json"), JSON.stringify(report, null, 2));
     await browser.close();
