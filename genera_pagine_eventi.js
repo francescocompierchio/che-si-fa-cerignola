@@ -269,6 +269,11 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
    return '<section><h2>'+esc(label)+'</h2><p>'+items.length+' appuntamenti nell’archivio pubblico.</p><p><a class="btn" data-csf-calendar href="'+esc(url.replace("https://","webcal://"))+'">Sottoscrivi calendario</a> <a href="'+esc(url)+'" data-csf-calendar>Apri o scarica ICS</a></p><p>Indirizzo da copiare: <a href="'+esc(url)+'">'+esc(url)+'</a></p></section>';
  }).join("")+'<h2>Come aggiungerlo</h2><p>Apple Calendar: apri il collegamento di sottoscrizione. Google Calendar da computer: Altri calendari → Da URL, incolla l’indirizzo HTTPS. Outlook sul web: Aggiungi calendario → Sottoscrivi dal Web. Se scarichi il file e lo importi, sarà una copia e non si aggiornerà automaticamente.</p><p>Non sono incluse notifiche o prenotazioni. Il calendario non garantisce la disponibilità degli eventi; verifica sempre con l’organizzatore.</p><p><a class="btn" data-csf-install href="'+base+'?installa=1">Installa gratis l’app</a></p>';
  files["eventi/calendari.html"]=layout("Calendari eventi a Cerignola e dintorni","Sottoscrivi gratuitamente i calendari aggiornati di eventi a Cerignola, serate e appuntamenti nei dintorni.",base+"eventi/calendari.html",calendarBody,breadcrumbs([...crumbsAgenda,["Calendari",base+"eventi/calendari.html"]]));
+ // Compatibilità con i vecchi URL con slash, senza creare nuove pagine indicizzabili.
+ for(const nome of ["weekend","calendari"]){
+   const canonico=base+"eventi/"+nome+".html";
+   files["eventi/"+nome+"/index.html"]='<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><link rel="canonical" href="'+canonico+'"><meta http-equiv="refresh" content="0;url='+canonico+'"><title>Che Si Fa Cerignola</title></head><body><p><a href="'+canonico+'">Apri la pagina aggiornata</a></p></body></html>\n';
+ }
  const urls=[base,base+"collabora.html",base+"eventi/calendari.html",base+"eventi/",...(local.length?[base+"eventi/cerignola.html"]:[]),...(weekend.length?[base+"eventi/weekend.html"]:[]),...hubs.map(x=>x.url),...rows.map(x=>x.url)];
  files["sitemap.xml"]='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>`  <url><loc>${esc(u)}</loc></url>`).join("\n")+"\n</urlset>\n";
  if(typeof onCanonical==="function")onCanonical(rows.map(row=>row.ev));
@@ -304,7 +309,7 @@ genera.scrivi=function(files,oggi){
  }
  fs.mkdirSync("eventi",{recursive:true});
  for(const name of fs.readdirSync("eventi"))if(name.endsWith(".html")&&!Object.hasOwn(files,"eventi/"+name))fs.unlinkSync(path.join("eventi",name));
- for(const [name,content] of Object.entries(files))fs.writeFileSync(name,content);
+ for(const [name,content] of Object.entries(files)){fs.mkdirSync(path.dirname(name),{recursive:true});fs.writeFileSync(name,content);}
  console.log("Pagine eventi generate:",Object.keys(files).length-7);
 };
 if(require.main===module)require("./scripts/genera-archivio-pubblico.cjs").main().catch(()=>{console.error("Archivio pubblico non aggiornato: verifica fallita.");process.exitCode=1;});

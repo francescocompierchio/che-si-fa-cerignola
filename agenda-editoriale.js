@@ -56,7 +56,18 @@ const coppie=[
   }
 ];
 
+// Le pagine delle due serate contengono orari reciprocamente incompatibili.
+// Non dedurre apertura porte, cena o inizio da una singola fonte discordante.
+const orariDiscordanti=new Map([
+  ["https://www.manfredoniaeventi.com/evento/tombolata-party-al-tartaruga-bar-games-manfredonia-16-dicembre-2026/",["2026-12-16","Tartaruga Bar & Games","20:30","21:30"]],
+  ["https://www.manfredoniaeventi.com/evento/christmas-party-2026-caribe-dance-academy-universo-manfredonia-manfredonia-19-dicembre-2026/",["2026-12-19","Il cielo in una stanza","21:00","20:30"]]
+]);
 function completa(ev){
+  const discordante=orariDiscordanti.get(ev?.fonteUrl);
+  if(discordante&&ev.citta==="Manfredonia"&&ev.dataInizio===discordante[0]&&ev.dataFine===discordante[0]&&ev.luogo===discordante[1]&&
+     tools.fasciaOraria(ev)?.[0]===discordante[2]&&String(ev.descrizione||"").includes(discordante[3])){
+    return {...ev,dataTesto:"Orario da verificare · scheda "+discordante[2]+" / descrizione "+discordante[3]};
+  }
   if(!ev||!tools.dataCompleta(ev).includes("Orario non comunicato")||/da confermare|da verificare/i.test(ev.dataTesto))return ev;
   const dato=orari.get(ev.fonteUrl);
   if(dato&&ev.dataInizio===dato[0]&&ev.dataFine===dato[0])
