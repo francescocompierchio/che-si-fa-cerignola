@@ -1195,6 +1195,10 @@ html[data-csf-theme="dark"]{--depth-ambient:rgba(0,0,0,.28);--depth-contact:rgba
 /* Un controllo audio compatto accanto al tema, senza una nuova riga. */
 .top-nav .nav-actions{gap:8px}
 .top-nav .csf-music-toggle{width:44px;height:44px;flex-basis:44px}
+.top-nav #csf-music-toggle{width:auto;min-width:76px;height:44px;flex:0 0 auto;display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:3px 6px}
+.top-nav #csf-music-toggle::after{content:"Attiva musica";font:700 .62rem/1.1 system-ui,sans-serif;white-space:nowrap}
+.top-nav #csf-music-toggle[data-music-state="playing"]::after{content:"Musica attiva"}
+.top-nav #csf-music-toggle[data-music-state="loading"]::after{content:"Avvio musica"}
 @media(max-width:350px){.top-nav .nav-actions{gap:6px}.top-nav .nav-share-btn{padding-inline:8px}.top-nav .home-btn{padding-inline:8px}}
 
 .agenda-more{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:11px;padding-top:10px;border-top:1px solid var(--border);font-size:.76rem}
@@ -5176,7 +5180,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
         if(ev.citta)info.append(voceCard("csf-card-city",ev.citta));
         if(ev.tipoContenuto!=="esperienza"){
           const costo=String(ev.costo||"").trim(),gratis=/^(?:gratis|gratuit[oa]|ingresso (?:libero|gratuito))$/i.test(costo);
-          const prezzo=voceCard("csf-card-cost",gratis?"Gratis":costo?"Prezzo / accesso: "+costo:"Prezzo da verificare");
+          const prezzo=voceCard("csf-card-cost",gratis?"Gratis":/(?:€|\beuro\b)/i.test(costo)?"Prezzo / accesso: "+costo:"Prezzo da verificare"+(costo&&!/^(?:non specificato(?: nella fonte)?|non comunicato|non indicato|consulta la fonte)$/i.test(costo)?" · "+costo:""));
           if(gratis)prezzo.dataset.free="true";
           info.append(prezzo);
         }
