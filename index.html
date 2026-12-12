@@ -3894,10 +3894,18 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       const curati = [...eventiDaFirebase, ...editorialiSenzaDuplicati];
       // La pubblicazione è atomica. Firebase può completare una locandina
       // incorporata, ma non anticipare eventi privi di pagina e calendario.
-      const immagini=new Map(curati.filter(e=>e.locandinaUrl).map(e=>[CsfEventTools.key(e),e.locandinaUrl]));
+      const immagini=new Map(curati.filter(e=>e.locandinaUrl).map(e=>[CsfEventTools.key(e),e]));
       const pubblicati=eventiDaJson.map(e=>{
-        const url=immagini.get(CsfEventTools.key(e));
-        return !e.locandinaUrl&&url?{...e,locandinaUrl:url}:e;
+        const fonte=immagini.get(CsfEventTools.key(e));
+        if(!fonte)return e;
+        const locandinaUrl=e.locandinaUrl||fonte.locandinaUrl;
+        // Gli allegati in tempo reale completano solo la stessa copertina già pubblicata.
+        if(locandinaUrl===fonte.locandinaUrl&&!e.locandineExtra?.length&&Array.isArray(fonte.locandineExtra)){
+          const extra=fonte.locandineExtra.slice(0,9).filter(item=>typeof item?.url==="string"&&
+            /^https:\/\/chesifacerignola\.it\/locandine\/[a-zA-Z0-9_-]+\.(?:avif|webp|png|jpe?g)$/i.test(item.url));
+          if(extra.length)return {...e,locandinaUrl,locandineExtra:extra};
+        }
+        return e.locandinaUrl?e:{...e,locandinaUrl};
       });
       const uniti = [...pubblicati, ...esperienzeDaJson];
 

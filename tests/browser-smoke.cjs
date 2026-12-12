@@ -196,6 +196,28 @@ async function verificaAnteprimeLocandine(browser) {
     assert.equal(await card(31).evaluate(d=>d.open),false);
     assert.ok(requests.some(entry=>entry.url===remote));
     assert.ok(requests.every(entry=>!entry.referer),"Nessun referrer alle fonti esterne");
+    await page.setViewportSize({width:393,height:852});
+    await page.evaluate(([base,conGalleria])=>{
+      eventiDaFirebase=[{...base,descrizione:"Testo da non importare",inEvidenza:true,
+        locandineExtra:[...conGalleria.locandineExtra,...["04","05"].map(n=>({label:"Foto "+n,url:"https://chesifacerignola.it/locandine/csf-gallery-test-"+n+".jpg"})),null,{url:"https://example.test/esterna.jpg"}]},
+        {...base,titolo:"Non pubblicato",locandineExtra:conGalleria.locandineExtra},
+        {...conGalleria,locandineExtra:conGalleria.locandineExtra.slice(0,1)}];
+      aggiornaListaCompleta();
+    },[items[0],items[3]]);
+    await card(1).locator("summary").scrollIntoViewIfNeeded();
+    await card(1).getByText("1 / 5",{exact:true}).waitFor({state:"visible"});
+    assert.equal(await card(1).evaluate(d=>d.open),false);
+    assert.equal(await card(1).locator("summary img").count(),5);
+    for(let i=2;i<=5;i++){
+      await card(1).getByRole("button",{name:"Locandina successiva"}).click();
+      await card(1).getByText(i+" / 5",{exact:true}).waitFor({state:"visible"});
+      await page.waitForFunction(n=>[...document.querySelectorAll(".csf-gallery-track")].some(el=>
+        el.children.length===5&&el.clientWidth>0&&Math.abs(el.scrollLeft-n*el.clientWidth)<=1),i-1,{timeout:5000});
+      assert.equal(await card(1).evaluate(d=>d.open),false);
+    }
+    assert.equal(await card(4).locator("summary img").count(),3,"Mantiene la galleria già pubblicata");
+    assert.equal(await page.locator("#events-container").getByText("Non pubblicato",{exact:true}).count(),0);
+    assert.ok(!(await card(1).textContent()).includes("Testo da non importare"));
     console.log("OK locandine chiuse: eventi ordinari, mobile, desktop, caricamento allo scroll e recupero immagine non disponibile.");
   } finally { await page.close(); }
 }
