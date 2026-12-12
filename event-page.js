@@ -326,7 +326,7 @@
     const active=running(),track=tracks[index];
     button.setAttribute("aria-pressed",String(active));button.setAttribute("aria-label",active?"Disattiva musica di sottofondo":"Attiva musica di sottofondo");
     button.dataset.musicState=active?"playing":!enabled?"off":pending?"loading":blocked?"blocked":error?"error":"ready";
-    const stato=button.querySelector(".csf-music-status");if(stato)stato.textContent=active?"Musica attiva":!enabled?"Musica disattivata":pending?"Avvio musica":blocked?"Tocca per audio":error?"Riprova musica":"Attiva musica";
+    const stato=button.querySelector(".csf-music-status");if(stato)stato.textContent=active?"Musica attiva":!enabled?"Attiva musica":pending?"Avvio musica":blocked?"Tocca per audio":error?"Riprova musica":"Attiva musica";
     button.title=active?"Disattiva musica · "+track.title:blocked?"Il browser richiede un tocco per avviare la musica":error?"Riprova musica":"Attiva musica";
     button.classList.toggle("music-playing",active);
     const mark=button.querySelector(".csf-music-mark");if(mark)mark.textContent=active?"♫":"♪";
@@ -374,6 +374,7 @@
     }
     if(!button)return;
     const style=document.createElement("style");style.textContent=".csf-music-toggle{display:inline-grid;place-items:center;min-width:44px;min-height:44px;flex:0 0 44px;border:1px solid var(--border,#dde3ec);border-radius:14px;background:var(--card,#fff);color:var(--accent,#1746a2);font-size:1.3rem;font-weight:800;cursor:pointer;line-height:1;vertical-align:middle}.csf-music-toggle.music-playing{background:var(--premium-selected,#e7efff)}.csf-music-toggle:focus-visible{outline:3px solid var(--accent,#1746a2);outline-offset:3px}.csf-music-credits{font-size:.72rem;text-align:center;margin:10px auto;color:inherit}.csf-music-credits a{color:inherit}";
+    style.textContent+="header #csf-music-toggle{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:6px;width:auto;min-width:max-content;height:auto;padding:8px 10px;white-space:nowrap;overflow-wrap:normal;word-break:normal}header #csf-music-toggle .csf-music-status{line-height:1.3}header:has(> #csf-music-toggle){flex-wrap:wrap}header:has(> #csf-music-toggle)>a{flex:1 1 8rem}";
     document.head.append(style);
     const footer=document.querySelector("footer")||document.body;
     const note=document.createElement("p");note.className="csf-music-credits";note.append("Musica: ");

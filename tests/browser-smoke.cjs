@@ -700,6 +700,7 @@ async function verificaStaseraCerignola(browser, errors) {
   assert.match(homeSource, /<link rel="icon" href="csf-icon-v2\.svg" type="image\/svg\+xml" sizes="any"/);
   const browser = await chromium.launch();
   try {
+    await verificaVillaggi(browser);
     const page = await browser.newPage({viewport:{width:393,height:852},isMobile:true,hasTouch:true,serviceWorkers:"block",timezoneId:"Europe/Rome",userAgent:"Mozilla/5.0 (Linux; Android 16; Pixel 9; wv) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36"});
     const errors = []; page.on("pageerror", e => errors.push(e.message));
     await page.route("**/*", r => r.request().url().startsWith("http://127.0.0.1:8765/") ? r.continue() : r.abort());
@@ -1262,14 +1263,19 @@ async function verificaStaseraCerignola(browser, errors) {
       const visibili=[...document.querySelectorAll("#events-container details")].map(el=>map.get(el.dataset.eventKey)).filter(Boolean);
       return visibili.every((ev,i)=>i===0||ordinaEventiAgenda(visibili[i-1],ev)<=0);
     }),"La UI rispetta la stessa regola di ordinamento");
+    const apertePrima=await page.locator("#events-container details[open]").count();
     await page.locator("#csf-surprise-more").click();
-    assert.ok(await page.locator("#events-container details[open]").count()>0);
-    const primaSorpresa=await page.locator("#events-container details:has(button[data-surprise-inline])").getAttribute("data-event-key");
-    assert.ok(await page.locator("#csf-surprise-reason").textContent());
-    await page.locator("button[data-surprise-inline]").click();
-    const secondaSorpresa=await page.locator("#events-container details:has(button[data-surprise-inline])").getAttribute("data-event-key");
-    assert.notEqual(primaSorpresa,secondaSorpresa,"Sorprendimi non ripete subito la stessa proposta");
-    assert.ok(await page.locator("p[data-surprise-inline]").isVisible());
+    const hostSorpresa=page.locator("#csf-surprise-result");
+    assert.ok(await hostSorpresa.isVisible());
+    assert.equal(await page.locator("#events-container details[open]").count(),apertePrima,"Nessun salto automatico alla scheda");
+    const primaSorpresa=await hostSorpresa.getAttribute("data-event-key");
+    assert.match(await page.locator("#csf-surprise-reason").textContent(),/oggi|prossimi 7 giorni|entro 14 giorni/i);
+    assert.ok(await page.locator("#csf-surprise-open").isVisible());
+    if(await page.locator("#csf-surprise-next").isEnabled()){
+      await page.locator("#csf-surprise-next").click();
+      assert.notEqual(primaSorpresa,await hostSorpresa.getAttribute("data-event-key"),"Sorprendimi non ripete subito");
+    }
+    assert.ok(await hostSorpresa.isVisible());
     await page.locator("#search-input").fill("Cosa fare nel weekend a Cerignola?");
     await page.waitForFunction(()=>Array.from(document.querySelectorAll("#events-container details")).some(el=>el.textContent.includes("Il Sabato di ADE")));
     await page.waitForFunction(()=>document.getElementById("csf-search-context")?.textContent.includes("Weekend · Cerignola"));
@@ -1625,3 +1631,50 @@ async function verificaStaseraCerignola(browser, errors) {
     console.log("OK: avvio, ricerca, scheda, preferiti persistenti, weekend, modulo, consenso.");
   } finally { await browser.close(); }
 })().catch(e => {console.error(e);process.exitCode=1;});
+
+async function verificaVillaggi(browser){
+  const elenco=[
+    {titolo:"Villaggio di Babbo Natale",citta:"Canosa di Puglia",luogo:"Via Alcide De Gasperi",dataTesto:"Ore 18:00"},
+    {titolo:"Inaugurazione del Villaggio di Babbo Natale",citta:"Cerignola",luogo:"PalaDileo",dataTesto:"Taglio del nastro alle ore 20:30",costo:"Gratuito"}
+  ].map(e=>({tipoContenuto:"evento",categoria:"Famiglie & Bambini",dataInizio:"2026-12-12",dataFine:"2026-12-12",descrizione:"Villaggio natalizio per le famiglie.",...e}));
+  for(const width of [360,1280]){
+    const p=await browser.newPage({viewport:{width,height:840},timezoneId:"Europe/Rome",serviceWorkers:"block"});
+    try{
+      await p.clock.setFixedTime(new Date("2026-12-12T14:15:00+01:00"));
+      await p.route("**/*",r=>{
+        const u=new URL(r.request().url());
+        if(u.origin!=="http://127.0.0.1:8765")return r.abort();
+        if(u.pathname==="/eventi/agenda.json")return r.fulfill({json:elenco});
+        if(u.pathname==="/esperienze.json")return r.fulfill({json:[]});
+        return r.continue();
+      });
+      await p.goto("http://127.0.0.1:8765/index.html");
+      const input=p.locator("#search-input"),cards=p.locator("#events-container details[data-event-key]");
+      for(const q of ["Villaggio di Babbo Natale","Natàle Babbo Villagio","Inaugurazione Villaggio"]){
+        await input.fill(q);
+        await p.waitForFunction(t=>document.querySelector("#csf-active-filters").textContent.includes(t),q);
+        assert.equal(await cards.count(),q.startsWith("Inaugurazione")?1:2);
+        assert.match(await cards.first().innerText(),/20:30/);
+        assert.match(await cards.first().innerText(),/Cerignola/);
+        if(await cards.count()===2)assert.match(await cards.last().innerText(),/18:00/);
+      }
+      assert.match(await p.evaluate(()=>creaTestoICS(tuttiEventiAttivi.find(e=>e.citta==="Cerignola"))),/DTSTART:20261212T193000Z/);
+      await input.fill("Risultatoassente");
+      await p.locator(".empty-state").waitFor();
+      await p.evaluate(()=>proponiSorpresa());
+      assert.match(await p.locator("#csf-surprise-reason").innerText(),/Risultatoassente/);
+      await p.locator("#csf-surprise-reset").click();
+      assert.equal(await input.inputValue(),"");
+      assert.ok(await p.locator("#csf-surprise-open").isVisible());
+      await p.evaluate(()=>document.querySelector("#csf-decide-open").click());
+      for(const [name,value] of [["company","FAMILY"],["budget","0"],["distance","0"]])await p.locator("#csf-decision-"+name).selectOption(value);
+      await p.getByRole("button",{name:"Trova la mia proposta"}).click();
+      assert.match(await p.locator("#csf-decision-result").innerText(),/20:30/);
+      await p.goto("http://127.0.0.1:8765/eventi/weekend.html");
+      const status=p.locator("header #csf-music-toggle .csf-music-status");
+      await status.waitFor();
+      assert.ok(await status.evaluate(el=>el.offsetHeight<26&&el.getBoundingClientRect().right<=innerWidth));
+    }finally{await p.close();}
+  }
+  console.log("OK Villaggi, ricerca e refuso, ICS, Sorprendimi, Decidi e musica su mobile e desktop.");
+}

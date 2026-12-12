@@ -268,7 +268,17 @@ function strumenti(){
    if(fascia<=1)return 4;
    return 5;
  }
- return {norm,slug,titoloVisibile,fasciaOraria,intervalloEvento,dataCompleta,incongruenzaGiorno,capodanno,key,id,publicAsset,overlaps,weekend,duplicate,dedup,quality,evening,tonight,appEventUrl,shareUrl,weekendShareUrl,weekendDigest,tappeWeekend,discoteca,vitaNotturna,statoTemporale,prioritaScoperta};
+ // Solo raggruppamento visivo. Date, URL, salvataggi e UID restano indipendenti.
+ function serie(ev){
+   if(ev.tipoContenuto==="esperienza")return "";
+   const titolo=norm(titoloVisibile(ev)).replace(/ (?:matinee |replica )?(?:per le scuole|scolastica|riservata alle scuole)$/,"");
+   const luogo=norm(ev.luogo);
+   if(!luogo||!titolo||!ev.citta)return "";
+   const ricorrente=/^(?:concorso il presepe|circo |serata quiz il cervellone|mercatini straordinari )/.test(titolo);
+   if(!ricorrente&&!/teatro|spettacoli/.test(norm(ev.categoria))&&!/^teatro /.test(luogo))return "";
+   return [norm(ev.citta),luogo,titolo].join("|");
+ }
+ return {serie,norm,slug,titoloVisibile,fasciaOraria,intervalloEvento,dataCompleta,incongruenzaGiorno,capodanno,key,id,publicAsset,overlaps,weekend,duplicate,dedup,quality,evening,tonight,appEventUrl,shareUrl,weekendShareUrl,weekendDigest,tappeWeekend,discoteca,vitaNotturna,statoTemporale,prioritaScoperta};
 }
 const CsfEventTools = strumenti();
 if (typeof module !== "undefined" && module.exports) module.exports=CsfEventTools;
