@@ -519,9 +519,10 @@ async function verificaStaseraCerignola(browser, errors) {
       "Tab prosegue dalla data selezionata");
     assert.equal(await page.locator('[data-smart-filter="TONIGHT"]').getAttribute("aria-pressed"), "false");
     assert.deepEqual(await page.locator("#events-container details h3").allTextContents(), ["Laboratorio di domani"]);
-    // Il filtro Domani rapido sostituisce Gratis e rispetta la città.
+    // Domani e Gratis sono controlli separati: il periodo rispetta la città.
     const quickTomorrow=page.locator('[data-smart-filter="TOMORROW"]');
-    assert.equal(await page.locator('[data-smart-filter="FREE"]').count(),0);
+    assert.equal(await page.locator('[data-smart-filter="FREE"]').count(),1);
+    assert.equal(await page.locator('[data-smart-filter="FREE"]').getAttribute("aria-pressed"),"false");
     await quickTomorrow.click();
     assert.equal(await quickTomorrow.getAttribute("aria-pressed"),"true");
     assert.equal(await page.locator("#csf-events-title").innerText(),"Cosa fare domani");
@@ -1048,6 +1049,29 @@ async function verificaStaseraCerignola(browser, errors) {
         });
       }));
     }
+    await allFilter.click();
+    // Filtri indipendenti e ricerca recuperabile senza cancellare il termine.
+    await page.evaluate(()=>{
+      const fixture={tipoContenuto:"evento",titolo:"Test Gospel combinato",citta:"Cerignola",categoria:"Famiglie & Bambini",dataInizio:oggi,dataFine:oggi,dataTesto:"Ore 21:00",luogo:"Sala test",descrizione:"Per famiglie",costo:"Gratis",fonteUrl:"https://example.test/gospel"};
+      tuttiEventiAttivi.push(fixture,{...fixture,titolo:"Test Gospel senza prezzo",costo:""},{...fixture,titolo:"Test Gospel altra città",citta:"Trani"});
+      renderEventi();
+    });
+    const familyButton=page.locator('[data-smart-filter="FAMILY"]'),freeButton=page.locator('[data-smart-filter="FREE"]');
+    for(const button of [tonightButton,familyButton,cityButton,freeButton])await button.click();
+    for(const button of [tonightButton,familyButton,cityButton,freeButton])assert.equal(await button.getAttribute("aria-pressed"),"true");
+    assert.equal(await page.locator("#events-container details").filter({hasText:"Test Gospel combinato"}).count(),1);
+    assert.equal(await page.locator("#events-container details").filter({hasText:"Test Gospel senza prezzo"}).count(),0);
+    assert.equal(await page.locator("#events-container details").filter({hasText:"Test Gospel altra città"}).count(),0);
+    await page.locator("#search-input").fill("Test Gospel altra città");
+    await page.locator(".empty-state").waitFor();
+    assert.match(await page.locator(".empty-state").textContent(),/0 risultati per.*Test Gospel altra città/);
+    const nyCounts=await page.evaluate(()=>[document.getElementById("agenda-new-year").textContent.match(/\d+$/)?.[0],document.getElementById("csf-new-year-count").textContent.match(/^\d+/)?.[0]]);
+    assert.equal(nyCounts[0],nyCounts[1]);
+    await page.getByRole("button",{name:"Cerca Test Gospel altra città ovunque",exact:true}).click();
+    assert.equal(await page.locator("#search-input").inputValue(),"Test Gospel altra città");
+    assert.equal(await page.locator("#events-container details").filter({hasText:"Test Gospel altra città"}).count(),1);
+    await page.locator("#search-input").fill("");
+    await page.evaluate(()=>{for(let i=tuttiEventiAttivi.length-1;i>=0;i--)if(tuttiEventiAttivi[i].titolo.startsWith("Test Gospel "))tuttiEventiAttivi.splice(i,1);renderEventi();});
     await allFilter.click();
     await page.evaluate(()=>{const i=tuttiEventiAttivi.findIndex(ev=>ev.titolo==="Test filtro serale");if(i>=0)tuttiEventiAttivi.splice(i,1);renderEventi();});
     // Una data oltre la settimana deve essere consultabile e mostrare solo eventi di quel giorno.
