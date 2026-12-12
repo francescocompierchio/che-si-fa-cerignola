@@ -322,6 +322,20 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/339882.html"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Trani",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Presepe Vivente a Trani, la Cooperativa Xiao Yan cerca comparse per la 21ª edizione: ",
+    "dataTesto": "Sab 12 Dic 2026",
+    "dataInizio": "2026-12-12",
+    "dataFine": "2026-12-12",
+    "luogo": "via le candidature",
+    "indirizzoMappa": "via le candidature, Trani",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "L'appuntamento intitolato “Natale con Francesco”: aperta la chiamata a giovani e adulti per vestire i panni degli antichi artigiani e animare le botteghe dell'itinerario",
+    "fonteUrl": "https://www.traniviva.it/notizie/presepe-vivente-a-trani-la-cooperativa-xiao-yan-cerca-comparse-per-la-21-edizione-al-via-le-candidature-scopri-come-aderire/"
+  },
+  {
     "locandinaUrl": "https://images.xceed.me/events/banners/the-peak-barletta-xceed-square-dbaf.jpg?w=1920&h=1080&ar=16:9&fm=auto",
     "tipoContenuto": "evento",
     "citta": "Barletta",
@@ -780,6 +794,7 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/la-tombolata-sociale-con-andrea-cubano-e-gianni-nenna-villa-artemide-manfredonia-18-dicembre-2026/"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -791,8 +806,7 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=20&eventid=200342",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=20&eventid=200342"
   },
   {
     "organizzatore": "Pro Loco Orta Nova APS",
