@@ -1193,6 +1193,12 @@ async function verificaStaseraCerignola(browser, errors) {
     }),"La UI rispetta la stessa regola di ordinamento");
     await page.locator("#csf-surprise-more").click();
     assert.ok(await page.locator("#events-container details[open]").count()>0);
+    const primaSorpresa=await page.locator("#events-container details:has(button[data-surprise-inline])").getAttribute("data-event-key");
+    assert.ok(await page.locator("#csf-surprise-reason").textContent());
+    await page.locator("button[data-surprise-inline]").click();
+    const secondaSorpresa=await page.locator("#events-container details:has(button[data-surprise-inline])").getAttribute("data-event-key");
+    assert.notEqual(primaSorpresa,secondaSorpresa,"Sorprendimi non ripete subito la stessa proposta");
+    assert.ok(await page.locator("p[data-surprise-inline]").isVisible());
     await page.locator("#search-input").fill("Cosa fare nel weekend a Cerignola?");
     await page.waitForFunction(()=>Array.from(document.querySelectorAll("#events-container details")).some(el=>el.textContent.includes("Il Sabato di ADE")));
     await page.waitForFunction(()=>document.getElementById("csf-search-context")?.textContent.includes("Weekend · Cerignola"));
