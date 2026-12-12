@@ -338,7 +338,7 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
   const out=archivioPubblico.prepara([ev],[],[],"2026-11-24",[],[],[]).pagine;
   for(const nome of ["weekend","calendari"]){
     const url=base+"eventi/"+nome+".html";
-    const alias=out["eventi/"+nome+"/index.html"];
+    const alias=fs.readFileSync("eventi/"+nome+"/index.html","utf8");
     assert.ok(alias.includes('content="0;url='+url+'"'));
     assert.ok(alias.includes('name="robots" content="noindex,follow"'));
     assert.ok(!out["sitemap.xml"].includes(base+"eventi/"+nome+"/"));
