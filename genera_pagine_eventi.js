@@ -174,7 +174,7 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
    const segno=`<span class="date-tile" aria-hidden="true"><b>${ev.dataInizio.slice(8)}</b>${esc(mese)}</span>`;
    const foto=poster?`<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="${esc(poster)}">`:"";
    const testo=programma(x)?"Programma su più giorni. Verifica le singole aperture prima di partire.":breve(ev.descrizione,145);
-   return `<li data-csf-card data-city="${esc(ev.citta)}" data-category="${esc(ev.categoria||"Evento")}" data-start="${esc(ev.dataInizio)}" data-end="${esc(ev.dataFine)}" data-type="${esc(tipiCapodanno(ev))}" data-price="${cost.min??""}" data-distance="${Number.isFinite(km)?km:""}" data-time="${esc(orario?.start||"")}"><a href="${esc(x.url)}"><strong>${esc(CsfEventTools.titoloVisibile(ev))}</strong><span class="art">${segno}${foto}</span>
+   return `<li><a href="${esc(x.url)}"><strong>${esc(CsfEventTools.titoloVisibile(ev))}</strong><span hidden data-csf-card data-city="${esc(ev.citta)}" data-category="${esc(ev.categoria||"Evento")}" data-start="${esc(ev.dataInizio)}" data-end="${esc(ev.dataFine)}" data-type="${esc(tipiCapodanno(ev))}" data-price="${cost.min??""}" data-distance="${Number.isFinite(km)?km:""}" data-time="${esc(orario?.start||"")}"></span><span class="art">${segno}${foto}</span>
      <span class="tag">${ev.inEvidenza?"★ In evidenza · ":""}${esc(ev.categoria||"Evento")}</span></a>
      <p class="csf-quando csf-list-meta"><span>${esc(quando(ev))}</span><span>${esc(ev.luogo)}</span><b>${esc(ev.citta)}${Number.isFinite(km)?" · ≈ "+Math.round(km)+" km in linea d’aria":""}</b></p><p class="csf-list-cost">${esc(cost.label)}</p>
      ${testo?`<p class="muted">${esc(testo)}</p>`:""}
