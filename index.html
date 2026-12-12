@@ -1835,6 +1835,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
         <button type="button" class="smart-filter-btn" data-smart-filter="TONIGHT" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.8 6.2 6.7.8-5 4.7 1.4 6.6-5.9-3.4-5.9 3.4 1.4-6.6-5-4.7 6.7-.8Z"/></svg></span><span>Stasera</span></button>
         <button type="button" class="smart-filter-btn" data-smart-filter="TOMORROW" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-9 5h5m-2.5-2.5L17 15l-2.5 2.5"/></svg></span><span>Domani</span></button>
         <button type="button" class="smart-filter-btn" data-smart-filter="FAMILY" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="6" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2 20v-3a6 6 0 0 1 12 0v3M15 13a5 5 0 0 1 7 4v3"/></svg></span><span>Famiglie</span></button>
+        <button type="button" class="smart-filter-btn" data-smart-filter="FREE" aria-pressed="false"><span aria-hidden="true">€ 0</span><span>Gratis</span></button>
         <button type="button" class="smart-filter-btn" data-smart-filter="NATURE" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 19 7-12 5 8 3-5 5 9ZM9 7l2 3M5 22h14"/></svg></span><span>Natura</span></button>
         <button type="button" class="smart-filter-btn" data-smart-filter="NEXT7" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h3m3 0h3"/></svg></span><span>7 giorni</span></button>
         <button type="button" class="smart-filter-btn" data-smart-filter="COUPLE" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 4 12C-1 6 7 1 12 7c5-6 13-1 8 5Z"/></svg></span><span>A due</span></button>
@@ -1864,6 +1865,8 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
     </div>
     <div class="csf-events-heading"><div><h2 id="csf-events-title">Eventi da scoprire</h2></div><span id="csf-result-count" role="status" hidden></span><button type="button" class="csf-decide" id="csf-decide-open" aria-haspopup="dialog">✦ Decidi per me</button></div>
     <p id="csf-search-context" hidden></p>
+    <p id="csf-active-filters" aria-live="polite" hidden></p>
+    <p id="csf-list-composition" class="agenda-selected-info"></p>
     <div id="events-container"></div>
   </main>
 
@@ -3220,7 +3223,8 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
   }
 ];
     let tuttiEventiAttivi = [];
-    let filtroAttivo = urlParams.get("vista")==="oggi"?"OGGI":"ALL";
+    let filtroAttivo = "ALL";
+    let filtroOggi=urlParams.get("vista")==="oggi", filtroFamiglie=false, filtroGratis=false;
 
     let queryRicerca = (urlParams.get("q")||"").slice(0,120);
     let modalitaRapida = urlParams.get("vista")==="weekend"?"WEEKEND":"ALL", filtroSmart = "ALL";
@@ -3342,7 +3346,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
     function renderConsigliPersonali(eventi) {
       const sezione=document.getElementById("csf-consigli-personali");
       sezione.hidden=true;
-      if(!consigliaDaSalvati||modalitaRapida!=="ALL"||filtroAttivo!=="ALL"||filtroSmart!=="ALL"||
+      if(!consigliaDaSalvati||modalitaRapida!=="ALL"||filtroAttivo!=="ALL"||filtroSmart!=="ALL"||filtroFamiglie||filtroGratis||filtroOggi||
         dataSelezionata||queryRicerca.trim()||location.hash.startsWith("#evento="))return;
       const salvati=eventi.filter(ev=>preferiti.has(chiaveEvento(ev)));
       const categorie=new Set(salvati.map(ev=>ev.categoria).filter(Boolean));
@@ -3749,9 +3753,15 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
       document.getElementById("saved-plan-share").hidden =
         modalitaRapida !== "FAVORITES" || !tuttiEventiAttivi.some(ev => preferiti.has(chiaveEvento(ev)));
       document.querySelectorAll(".smart-filter-btn").forEach(bottone => {
-        const attivo = bottone.dataset.smartFilter === filtroSmart;
+        const modo=bottone.dataset.smartFilter;
+        const attivo = modo==="FAMILY"?filtroFamiglie:modo==="FREE"?filtroGratis:modo===filtroSmart;
         bottone.classList.toggle("active", attivo);
         bottone.setAttribute("aria-pressed", String(attivo));
+      });
+      document.querySelectorAll(".filter-btn[data-filter-id]").forEach(b=>{
+        const id=b.dataset.filterId;
+        const attivo=id==="OGGI"?filtroOggi:id==="ALL"?filtroAttivo==="ALL"&&!filtroOggi&&!filtroFamiglie&&!filtroGratis&&filtroSmart==="ALL":filtroAttivo===id;
+        b.classList.toggle("active",attivo);b.setAttribute("aria-pressed",String(attivo));
       });
     }
     function normalizzaRicerca(v){return String(v||"").toLocaleLowerCase("it").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();}
@@ -3787,20 +3797,13 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
         if(label)label.textContent=picker.value?"📅 "+new Date(picker.value+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"}):"📅 Altra data";
       }
       const nyActive=dataSelezionata===nyStart&&fineDataSelezionata===nyEnd;
-      const nyCount=eventiCapodanno(eventi,nyStart,nyEnd).length;
+      const nyCount=eventiCapodanno(tuttiEventiAttivi.filter(ev=>{const citta=(ev.citta||"").toLowerCase().trim();if(filtroAttivo.startsWith("CITY:"))return citta===filtroAttivo.slice(5).toLowerCase();if(filtroAttivo==="ENTRO_25_KM")return getFasciaCerchioCerignola(citta)<=1;if(filtroAttivo==="RAGGIO_50_KM")return getFasciaCerchioCerignola(citta)<=2;return true;}),nyStart,nyEnd).length;
       if(ny){ny.setAttribute("aria-pressed",String(nyActive));ny.textContent="🎆 Capodanno · "+nyCount;ny.setAttribute("aria-label","Eventi di Capodanno: "+nyCount);}
       const quick=document.getElementById("csf-new-year-shortcut");
       if(quick){
         const mese=Number(oggi.slice(5,7));
         quick.hidden=!(mese>=11||oggi===nyEnd||nyActive);
-        const zona=tuttiEventiAttivi.filter(ev=>{
-          const citta=(ev.citta||"").toLowerCase().trim();
-          if(filtroAttivo.startsWith("CITY:"))return citta===filtroAttivo.slice(5).toLowerCase();
-          if(filtroAttivo==="ENTRO_25_KM")return getFasciaCerchioCerignola(citta)<=1;
-          if(filtroAttivo==="RAGGIO_50_KM")return getFasciaCerchioCerignola(citta)<=2;
-          return true;
-        });
-        const count=eventiCapodanno(zona,nyStart,nyEnd).length;
+        const count=nyCount;
         document.getElementById("csf-new-year-year").textContent=nyEnd.slice(0,4);
         document.getElementById("csf-new-year-count").textContent=count+(count===1?" evento":" eventi");
         quick.setAttribute("aria-pressed",String(nyActive));
@@ -3810,8 +3813,8 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
         info.hidden=!dataSelezionata;
         if(dataSelezionata){
           const format=d=>new Date(d+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"});
-          const count=nyActive?nyCount:eventi.filter(ev=>CsfEventTools.overlaps(ev,dataSelezionata,fineDataSelezionata||dataSelezionata)).length;
-          info.textContent=(nyActive?"Eventi di Capodanno":format(dataSelezionata))+" · "+count+(count===1?" evento annunciato":" eventi annunciati");
+          const count=nyActive?eventiCapodanno(eventi,nyStart,nyEnd).length:eventi.filter(ev=>CsfEventTools.overlaps(ev,dataSelezionata,fineDataSelezionata||dataSelezionata)).length;
+          info.textContent=(nyActive?"Eventi di Capodanno":format(dataSelezionata))+" · "+count+(count===1?" evento compatibile":" eventi compatibili");
         }
       }
       for(let offset=0;offset<7;offset++){
@@ -3835,7 +3838,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
       // Elimina i filtri temporali incompatibili, ma conserva ricerca e città/categoria.
       if(modalitaRapida==="WEEKEND")modalitaRapida="ALL";
       if(["NEXT7","TONIGHT","TOMORROW"].includes(filtroSmart))filtroSmart="ALL";
-      if(filtroAttivo==="OGGI"){filtroAttivo="ALL";document.querySelectorAll(".filter-btn").forEach((b,i)=>b.classList.toggle("active",i===0));}
+      filtroOggi=false;
       aggiornaComandiRapidi();
     }
     document.getElementById("agenda-future-date").addEventListener("change",ev=>{
@@ -3846,7 +3849,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
     document.getElementById("agenda-new-year").addEventListener("click",()=>{
       const [inizio,fine]=dateCapodanno();
       if(dataSelezionata===inizio&&fineDataSelezionata===fine){selezionaData("");return;}
-      modalitaRapida="ALL";filtroSmart="ALL";queryRicerca="";searchInput.value="";
+      modalitaRapida="ALL";filtroSmart="ALL";filtroOggi=false;
       if(filtroAttivo.startsWith("CAT:")){filtroAttivo="ALL";document.querySelectorAll(".filter-btn").forEach((b,i)=>b.classList.toggle("active",i===0));}
       selezionaData(inizio,fine);
     });
@@ -3854,9 +3857,15 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
     function entroSetteGiorni(ev){
       return CsfEventTools.overlaps(ev,oggi,spostaGiorniISO(oggi,6));
     }
-    function impostaFiltroSmart(modo){window.CsfMetrics?.action?.("csf_filter_used");filtroSmart=filtroSmart===modo?"ALL":modo;modalitaRapida="ALL";dataSelezionata="";fineDataSelezionata="";if(filtroAttivo==="OGGI"&&modo!=="TONIGHT"){filtroAttivo="ALL";document.querySelectorAll(".filter-btn").forEach((b,i)=>b.classList.toggle("active",i===0));}aggiornaComandiRapidi();renderEventi();}
+    function impostaFiltroSmart(modo){
+      window.CsfMetrics?.action?.("csf_filter_used");
+      if(modo==="FAMILY")filtroFamiglie=!filtroFamiglie;
+      else if(modo==="FREE")filtroGratis=!filtroGratis;
+      else{filtroSmart=filtroSmart===modo?"ALL":modo;modalitaRapida="ALL";dataSelezionata="";fineDataSelezionata="";if(modo==="TOMORROW"||modo==="NEXT7")filtroOggi=false;}
+      aggiornaComandiRapidi();renderEventi();
+    }
     document.querySelectorAll(".smart-filter-btn").forEach(b=>b.addEventListener("click",()=>impostaFiltroSmart(b.dataset.smartFilter)));
-    function impostaModalitaRapida(m){modalitaRapida=m;filtroSmart="ALL";filtroAttivo="ALL";dataSelezionata="";fineDataSelezionata="";document.querySelectorAll(".filter-btn").forEach((b,i)=>b.classList.toggle("active",i===0));aggiornaComandiRapidi();renderEventi();}
+    function impostaModalitaRapida(m){modalitaRapida=m;filtroSmart="ALL";filtroAttivo="ALL";filtroFamiglie=filtroGratis=filtroOggi=false;dataSelezionata="";fineDataSelezionata="";document.querySelectorAll(".filter-btn").forEach((b,i)=>b.classList.toggle("active",i===0));aggiornaComandiRapidi();renderEventi();}
     document.getElementById("quick-all").addEventListener("click",()=>impostaModalitaRapida("ALL"));
     document.getElementById("quick-weekend").addEventListener("click",()=>impostaModalitaRapida("WEEKEND"));
     document.getElementById("quick-favorites").addEventListener("click",()=>impostaModalitaRapida("FAVORITES"));
@@ -3959,7 +3968,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
 
     function renderSerateCerignola(eventi) {
       const home = modalitaRapida === "ALL" && filtroAttivo === "ALL" &&
-        filtroSmart === "ALL" && !dataSelezionata && !queryRicerca.trim() &&
+        filtroSmart === "ALL" && !filtroFamiglie&&!filtroGratis&&!filtroOggi && !dataSelezionata && !queryRicerca.trim() &&
         !location.hash.startsWith("#evento=");
       riepilogoSerate.hidden = true;
       if (!home) return;
@@ -4053,7 +4062,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
     function renderTendenze(eventi) {
       contenitoreTendenze.hidden = true;
       if (!rilevazioneTendenze || modalitaRapida !== "ALL" || filtroAttivo !== "ALL" ||
-          filtroSmart !== "ALL" || dataSelezionata || queryRicerca.trim() || location.hash.startsWith("#evento=")) return;
+          filtroSmart !== "ALL" || filtroFamiglie||filtroGratis||filtroOggi||dataSelezionata || queryRicerca.trim() || location.hash.startsWith("#evento=")) return;
       const eta = Date.now() - Date.parse(rilevazioneTendenze.rilevataIl);
       if (!(eta >= 0 && eta <= 52 * 3600000)) return;
       const mappa = new Map(eventi.map(ev=>[CsfEventTools.id(ev),ev]));
@@ -4834,6 +4843,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
       modalitaRapida = "ALL";
       filtroSmart = "ALL";
       filtroAttivo = "ALL";
+      filtroFamiglie=filtroGratis=filtroOggi=false;
       dataSelezionata = "";fineDataSelezionata="";
       queryRicerca = "";
       searchInput.value = "";
@@ -4869,21 +4879,20 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
 
       bottoniBase.forEach(item => {
         const btn = document.createElement("button");
-        btn.className = "filter-btn" + (filtroAttivo === item.id ? " active" : "");
+        btn.className = "filter-btn";
+        btn.type="button";btn.dataset.filterId=item.id;
         btn.textContent = item.label;
         btn.addEventListener("click", () => {
           modalitaRapida = "ALL";
-          // Città, raggio e categoria sono indipendenti dal filtro rapido.
-          if (item.id === "ALL" || item.id === "OGGI") filtroSmart = "ALL";
+          if(item.id==="ALL"){filtroAttivo=filtroSmart="ALL";filtroFamiglie=filtroGratis=filtroOggi=false;}
+          else if(item.id==="OGGI"){filtroOggi=!filtroOggi;if(filtroOggi){dataSelezionata=fineDataSelezionata="";if(filtroSmart==="TOMORROW"||filtroSmart==="NEXT7")filtroSmart="ALL";}}
+          else filtroAttivo=filtroAttivo===item.id?"ALL":item.id;
           aggiornaComandiRapidi();
-          filtroAttivo = item.id;
-          document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
           renderEventi();
         });
         filtersBar.appendChild(btn);
       });
-    }
+      aggiornaComandiRapidi();
 
     function aggiornaBadgeTemporali(){
       const eventi = new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));
@@ -4919,7 +4928,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
       if(linkEventoDaAprire){
         const destinazione=tuttiEventiAttivi.find(ev=>CsfEventTools.key(ev)===linkEventoDaAprire);
         if(destinazione){
-          modalitaRapida="ALL";filtroSmart="ALL";filtroAttivo="ALL";queryRicerca="";searchInput.value="";
+          modalitaRapida="ALL";filtroSmart="ALL";filtroAttivo="ALL";filtroFamiglie=filtroGratis=filtroOggi=false;queryRicerca="";searchInput.value="";
           const [inizio,fine]=dateCapodanno();
           if(eventoCapodanno(destinazione,inizio,fine)){dataSelezionata=inizio;fineDataSelezionata=fine;}else{dataSelezionata="";fineDataSelezionata="";}
           document.querySelectorAll(".filter-btn").forEach((b,i)=>b.classList.toggle("active",i===0));
@@ -4936,7 +4945,8 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
 
         if (modalitaRapida === "FAVORITES" && !preferiti.has(chiaveEvento(ev))) return false;
         const categoriaSmart=(ev.categoria||"").toLowerCase(),targetSmart=(ev.adattoA||"").toLowerCase(),tipoSmart=(ev.tipoEsperienza||"").toLowerCase(),testoSmart=(ev.titolo+" "+ev.descrizione).toLowerCase();
-        if(filtroSmart==="FAMILY"&&!(/famigl|bambin|ragazz|famiglie|children/i.test(categoriaSmart+" "+targetSmart+" "+testoSmart)))return false;
+        if(filtroFamiglie&&!(/famigl|bambin|ragazz|famiglie|children/i.test(categoriaSmart+" "+targetSmart+" "+testoSmart)))return false;
+        if(filtroGratis&&!/^(?:gratis|gratuit[oa]|ingresso (?:libero|gratuito))$/i.test(String(ev.costo||"").trim()))return false;
         if(filtroSmart==="NATURE"&&!eventoNatura(ev))return false;
         if(["COUPLE","FRIENDS","CULTURE"].includes(filtroSmart)){
           const contestoOccasione=normalizzaRicerca([ev.categoria,ev.adattoA,ev.tipoEsperienza,ev.titolo,ev.descrizione,ev.luogo].join(" "));
@@ -4978,7 +4988,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
         TOMORROW: ev=>CsfEventTools.overlaps(ev,spostaGiorniISO(oggi,1),spostaGiorniISO(oggi,1)),
         OGGI: ev=>ev.tipoContenuto!=="esperienza"&&oggi>=ev.dataInizio&&oggi<=ev.dataFine
       };
-      const periodi = [modalitaRapida, filtroSmart, filtroAttivo].map(modo=>filtraPerPeriodo[modo]).filter(Boolean);
+      const periodi = [modalitaRapida, filtroSmart, filtroAttivo, filtroOggi?"OGGI":"ALL"].map(modo=>filtraPerPeriodo[modo]).filter(Boolean);
       let filtrati = periodi.length ? candidatiAgenda.filter(ev=>periodi.every(include=>include(ev))) : candidatiAgenda;
 
       // Un titolo esatto non deve essere confuso con parole isolate in altre schede.
@@ -4998,7 +5008,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
       const inizioWeekend=CsfEventTools.weekend(oggi)[0];
       const giornoRiferimento=dataSelezionata || (filtroSmart==="TOMORROW"?spostaGiorniISO(oggi,1):([modalitaRapida,filtroSmart,filtroAttivo].includes("WEEKEND")&&inizioWeekend>oggi?inizioWeekend:oggi));
       const esplorazione = ["ALL","WEEKEND"].includes(modalitaRapida) && filtroAttivo === "ALL" &&
-        ["ALL","NIGHT"].includes(filtroSmart) && !dataSelezionata && !queryRicerca.trim();
+        ["ALL","NIGHT"].includes(filtroSmart) && !filtroFamiglie&&!filtroGratis&&!filtroOggi && !dataSelezionata && !queryRicerca.trim();
       const ultimaDataPrioritaria = spostaGiorniISO(giornoRiferimento, 3);
       const localeImminente = ev => ev.tipoContenuto !== "esperienza" &&
         comuneAgenda(ev.citta) === "cerignola" && giornoAgenda(ev,giornoRiferimento) <= ultimaDataPrioritaria;
@@ -5009,9 +5019,22 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
       filtrati.sort((a,b)=> (esplorazione ? Number(localeImminente(b))-Number(localeImminente(a)) : 0) || (["TONIGHT","TOMORROW"].includes(filtroSmart) ? Number(comuneAgenda(b.citta)==="cerignola")-Number(comuneAgenda(a.citta)==="cerignola") || prioritaMovida(a)-prioritaMovida(b) || (comuneAgenda(a.citta)==="cerignola" ? 0 : interesseVetrina(a)-interesseVetrina(b)) : 0) || ordinaEventiAgenda(a,b,giornoRiferimento,primaEvidenza));
       const numeroEventi = tuttiEventiAttivi.filter(ev => ev.tipoContenuto !== "esperienza").length;
       const esiti = document.getElementById("csf-result-count");
-      esiti.hidden = modalitaRapida==="ALL" && filtroAttivo==="ALL" && filtroSmart==="ALL" && !dataSelezionata && !queryRicerca.trim();
+      esiti.hidden = modalitaRapida==="ALL" && filtroAttivo==="ALL" && filtroSmart==="ALL" && !filtroFamiglie&&!filtroGratis&&!filtroOggi && !dataSelezionata && !queryRicerca.trim();
       esiti.textContent = esiti.hidden ? "" : filtrati.length + (filtrati.length===1?" risultato":" risultati");
       // Riepilogo delle condizioni realmente interpretate dal parser locale.
+      const attivi=[];
+      if(modalitaRapida!=="ALL")attivi.push(modalitaRapida==="WEEKEND"?"Weekend":"Salvati");
+      if(filtroOggi)attivi.push("Oggi");
+      if(filtroSmart!=="ALL")attivi.push(({TONIGHT:"Stasera",TOMORROW:"Domani",NEXT7:"7 giorni",NIGHT:"Serate",NATURE:"Natura",COUPLE:"A due",FRIENDS:"Con amici",CULTURE:"Cultura"})[filtroSmart]||filtroSmart);
+      if(filtroFamiglie)attivi.push("Famiglie");
+      if(filtroGratis)attivi.push("Gratis");
+      if(filtroAttivo!=="ALL")attivi.push(filtroAttivo.startsWith("CITY:")||filtroAttivo.startsWith("CAT:")?filtroAttivo.slice(filtroAttivo.indexOf(":")+1):({ENTRO_25_KM:"Entro 25 km",RAGGIO_50_KM:"Raggio 50 km"})[filtroAttivo]||filtroAttivo);
+      if(dataSelezionata)attivi.push(fineDataSelezionata?"Capodanno":dataSelezionata);
+      const riepilogo=document.getElementById("csf-active-filters");
+      riepilogo.hidden=!attivi.length&&!queryRicerca.trim();
+      riepilogo.textContent=(queryRicerca.trim()?filtrati.length+" risultati per «"+queryRicerca.trim()+"»":"Risultati filtrati: "+filtrati.length)+(attivi.length?" · Filtri attivi: "+attivi.join(" + "):"");
+      const numEsperienze=filtrati.filter(ev=>ev.tipoContenuto==="esperienza").length;
+      document.getElementById("csf-list-composition").textContent=(esiti.hidden?"In elenco: ":"Risultati filtrati: ")+(filtrati.length-numEsperienze)+" eventi · "+numEsperienze+" esperienze. I luoghi sono in una sezione separata.";
       const contestoRicerca=document.getElementById("csf-search-context"), criteri=[];
       if(queryRicerca.trim()){
         const periodo=({TODAY:"Oggi",TONIGHT:"Stasera",TOMORROW:"Domani",WEEKEND:"Weekend",WEEKDAY:["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"][intento.giorno]})[intento.modo];
@@ -5047,7 +5070,14 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
         const empty = document.createElement("div");
         empty.className = "empty-state";
         empty.textContent = fineDataSelezionata ? "Nessun evento specifico di Capodanno ancora annunciato con questi filtri. Le proposte vengono aggiornate automaticamente." : modalitaRapida === "FAVORITES" ? "Non hai ancora salvato proposte. Tocca la stella su una scheda per ritrovarla qui." : modalitaRapida === "WEEKEND" ? "Non risultano proposte per questo weekend. Prova a esplorare tutte le attività." : dataSelezionata ? "Nessun evento ancora annunciato per questa data con i filtri selezionati. Torna a consultare l’agenda: le proposte vengono aggiornate automaticamente." : "Nessun evento o attività trovata con i filtri selezionati.";
-        const reset=document.createElement("button");reset.type="button";reset.className="btn btn-map";reset.textContent="Mostra tutte le proposte";reset.addEventListener("click",()=>{queryRicerca="";searchInput.value="";dataSelezionata="";fineDataSelezionata="";filtroSmart="ALL";impostaModalitaRapida("ALL");});empty.appendChild(document.createElement("br"));empty.appendChild(reset);if(modalitaRapida!=="FAVORITES"){const nearby=document.createElement("button");nearby.type="button";nearby.className="btn btn-soft";nearby.textContent="Scopri le serate dei prossimi giorni";nearby.addEventListener("click",()=>{queryRicerca="";searchInput.value="";impostaModalitaRapida("ALL");impostaFiltroSmart("NIGHT");});empty.appendChild(nearby);}container.appendChild(empty);
+        if(queryRicerca.trim()){
+          empty.textContent="0 risultati per «"+queryRicerca.trim()+"»"+(attivi.length?" con "+attivi.join(" + "):"")+".";
+          if(attivi.length){
+            const cerca=document.createElement("button");cerca.type="button";cerca.className="btn btn-map";cerca.textContent="Cerca "+queryRicerca.trim()+" ovunque";
+            cerca.addEventListener("click",()=>impostaModalitaRapida("ALL"));empty.append(document.createElement("br"),cerca);
+          }else empty.append(document.createTextNode(" Prova un nome più breve o un altro termine."));
+        }
+        const reset=document.createElement("button");reset.type="button";reset.className="btn btn-map";reset.textContent="Mostra tutte le proposte";reset.setAttribute("aria-description","Azzera ricerca e tutti i filtri");reset.addEventListener("click",()=>{queryRicerca="";searchInput.value="";dataSelezionata="";fineDataSelezionata="";filtroSmart="ALL";impostaModalitaRapida("ALL");});empty.appendChild(document.createElement("br"));empty.appendChild(reset);if(modalitaRapida!=="FAVORITES"){const nearby=document.createElement("button");nearby.type="button";nearby.className="btn btn-soft";nearby.textContent="Scopri le serate dei prossimi giorni";nearby.addEventListener("click",()=>{queryRicerca="";searchInput.value="";impostaModalitaRapida("ALL");impostaFiltroSmart("NIGHT");});empty.appendChild(nearby);}container.appendChild(empty);
         return;
       }
 
@@ -5118,7 +5148,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
         if(ev.citta)info.append(voceCard("csf-card-city",ev.citta));
         if(ev.tipoContenuto!=="esperienza"){
           const costo=String(ev.costo||"").trim(),gratis=/^(?:gratis|gratuit[oa]|ingresso (?:libero|gratuito))$/i.test(costo);
-          const prezzo=voceCard("csf-card-cost",gratis?"Gratis":costo?"Prezzo / accesso: "+costo:"Prezzo non comunicato");
+          const prezzo=voceCard("csf-card-cost",gratis?"Gratis":costo?"Prezzo / accesso: "+costo:"Prezzo da verificare");
           if(gratis)prezzo.dataset.free="true";
           info.append(prezzo);
         }
