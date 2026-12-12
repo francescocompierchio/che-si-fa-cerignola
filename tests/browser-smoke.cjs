@@ -675,6 +675,15 @@ async function verificaStaseraCerignola(browser, errors) {
     }
     await page.setViewportSize({width:390,height:852});
     const statoPrimaShare=await featured.evaluate(el=>el.open);
+    assert.equal(statoPrimaShare,false);
+    const stella=featured.locator("summary .favorite-toggle");
+    assert.ok(await stella.isVisible(),"Preferiti accessibili anche a scheda chiusa");
+    const salvatoPrima=await stella.getAttribute("aria-pressed");
+    await stella.click();
+    assert.notEqual(await stella.getAttribute("aria-pressed"),salvatoPrima);
+    assert.equal(await featured.evaluate(el=>el.open),false,"Salvare non apre la scheda");
+    await stella.click();
+    assert.equal(await stella.getAttribute("aria-pressed"),salvatoPrima);
     await featured.locator(".csf-card-share").click();
     const menuEvento=page.locator("#csf-share-dialog");
     await menuEvento.waitFor({state:"visible"});

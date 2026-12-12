@@ -5302,8 +5302,9 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
           actions.append(pulsante);
         }
         body.appendChild(actions);
+        // I controlli devono stare nel summary: un details chiuso nasconde gli altri figli.
+        summary.append(quickShare,favoriteBtn);
         details.append(summary, body);
-        details.append(quickShare,favoriteBtn);
         let eraAperta=details.open;
         details.addEventListener("toggle",()=>{const aperta=details.open;if(aperta&&!eraAperta)window.CsfMetrics?.record("csf_event_open",ev);eraAperta=aperta;});
         container.appendChild(details);
