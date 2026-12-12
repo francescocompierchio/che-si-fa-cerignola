@@ -173,6 +173,9 @@ async function verificaAnteprimeLocandine(browser) {
     await page.waitForFunction(()=>Array.from(document.querySelectorAll("#events-container .csf-gallery-controls span")).some(el=>el.textContent==="1 / 3"));
     assert.equal(await gallery.evaluate(d=>d.open),false,"La galleria è fruibile senza aprire i dettagli");
     assert.equal(await gallery.locator(".csf-gallery-slide:not([hidden])").count(),3);
+    await page.setViewportSize({width:320,height:780});
+    assert.ok(await gallery.locator(".csf-gallery-controls").evaluate(el=>el.scrollWidth<=el.clientWidth+1),"Controlli del carosello senza overflow a 320 px");
+    assert.equal(await gallery.locator(".csf-gallery-controls span").evaluate(el=>getComputedStyle(el).whiteSpace),"nowrap");
     await gallery.getByRole("button",{name:"Locandina successiva"}).click();
     await page.waitForFunction(()=>Array.from(document.querySelectorAll("#events-container .csf-gallery-controls span")).some(el=>el.textContent==="2 / 3"));
     assert.equal(await gallery.evaluate(d=>d.open),false,"La freccia non apre i dettagli");
@@ -180,6 +183,11 @@ async function verificaAnteprimeLocandine(browser) {
     await page.keyboard.press("ArrowRight");
     await page.waitForFunction(()=>Array.from(document.querySelectorAll("#events-container .csf-gallery-controls span")).some(el=>el.textContent==="3 / 3"));
     assert.equal(await gallery.evaluate(d=>d.open),false);
+    await gallery.locator("summary h3").click();
+    assert.equal(await gallery.evaluate(d=>d.open),true);
+    await gallery.locator("summary h3").click();
+    await page.waitForFunction(()=>Array.from(document.querySelectorAll("#events-container .csf-gallery-controls span")).some(el=>el.textContent==="1 / 3"));
+    assert.equal(await gallery.evaluate(d=>d.open),false,"Alla chiusura torna la locandina principale");
     await page.setViewportSize({width:1280,height:900});
     const last=card(31).locator("summary img");
     await card(31).locator("summary").scrollIntoViewIfNeeded();
