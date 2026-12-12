@@ -3,7 +3,7 @@ const {chromium,webkit,devices}=require("playwright");
 const assert=require("node:assert/strict");
 const fs=require("node:fs"),crypto=require("node:crypto");
 const playlist=JSON.parse(fs.readFileSync("audio/playlist-v2.json","utf8"));
-assert.deepEqual(playlist.tracks.map(t=>t.id),["da-da-da-da-da-de-de-de-de-by-ende-dot-app","deep-house-underscore-006-by-ende-dot-app"]);
+assert.deepEqual(playlist.tracks.map(t=>t.id),["deep-house-underscore-006-by-ende-dot-app"]);
 assert.ok(playlist.tracks.every(t=>t.license==="https://creativecommons.org/licenses/by/4.0/"));
 const fallback=fs.readFileSync("event-page.js","utf8").match(/const local=(\[[\s\S]*?\]);/);
 assert.ok(fallback,"Playlist immediata presente");
@@ -39,8 +39,8 @@ for(const track of playlist.tracks){
         assert.ok(await audio.evaluate(a=>!a.muted&&a.volume>0));
       }
       const before=await p.locator("#csf-music-audio").getAttribute("src");
-      await p.evaluate(()=>document.getElementById("csf-music-audio").dispatchEvent(new Event("ended")));
-      await p.waitForFunction(src=>document.getElementById("csf-music-audio").src!==src,before);
+      await p.evaluate(()=>{const a=document.getElementById("csf-music-audio");a.currentTime=30;a.dispatchEvent(new Event("ended"));});
+      await p.waitForFunction(({src,single})=>{const a=document.getElementById("csf-music-audio");return single?a.src===src&&!a.paused&&a.currentTime>.1&&a.currentTime<5:a.src!==src;},{src:before,single:playlist.tracks.length===1});
       await p.waitForFunction(()=>document.querySelector("#csf-music-toggle").dataset.musicState==="playing",null,{timeout:25000});
       assert.ok(await p.locator(".csf-music-credits").isVisible());
       assert.match(await p.locator(".csf-music-credits").textContent(),/Sascha Ende/);
