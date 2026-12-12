@@ -331,3 +331,27 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
     assert.ok(!verifica([a,{...variante,citta:"Altro comune"}],u).some(x=>x.schede.length===2));
   }
 }
+
+
+ // Regressione confronto liste, priorità cronologica e azioni statiche.
+ {
+ const free={...ev,titolo:"Concerto gratuito di prova",luogo:"Locale prova",dataInizio:"2026-12-12",dataFine:"2026-12-12",dataTesto:"Ore 20:30",costo:"Gratis",fonteUrl:"https://example.org/a"};
+ const paid={...free,titolo:"Cenone di San Silvestro di prova",costo:"85 €",dataInizio:"2026-12-31",dataFine:"2026-12-31",inEvidenza:true,fonteUrl:"https://example.org/b"};
+ const unknown={...free,titolo:"Prova prezzo incerto",costo:"",fonteUrl:"https://example.org/c"};
+ const ny={...paid,titolo:"Veglione di Capodanno di prova",citta:"Foggia",luogo:"Altro locale",costo:"120 €",fonteUrl:"https://example.org/d"};
+ const out=genera([free,paid,unknown,ny],[],"2026-12-12");
+ const list=out["eventi/index.html"];
+ assert.ok(list.includes('data-price="0"'));
+ assert.ok(list.includes('data-price="85"'));
+ assert.ok(list.includes('data-price=""'));
+ assert.ok(list.includes("Prezzo da verificare"));
+ assert.ok(list.indexOf(free.titolo)<list.indexOf(paid.titolo));
+ const detail=out["eventi/"+u.id(free)+".html"];
+ assert.ok(detail.includes("data-csf-follow-key"));
+ assert.ok(detail.includes("data-csf-event-ics"));
+ assert.ok(detail.includes("Aggiungi al calendario"));
+ assert.ok(out["eventi/weekend.html"].includes("data-csf-list-filters"));
+ assert.ok(out["eventi/hub-capodanno.html"].includes("data-csf-list-filters"));
+ assert.ok(out["eventi/hub-capodanno.html"].includes("data-csf-countdown"));
+ assert.ok(out["eventi/calendari.html"].includes("Copia indirizzo"));
+ }
