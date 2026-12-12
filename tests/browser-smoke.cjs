@@ -1039,6 +1039,19 @@ async function verificaStaseraCerignola(browser, errors) {
       assert.ok(await panel.locator("#csfc-email-notice").isVisible(),"Informazioni sulla partecipazione visibili");
       assert.ok(await panel.locator("#csfc-rules-notice a").isVisible(),"Informativa accessibile");
       assert.ok(await login.isHidden(),"Nessun accesso amministratore visibile nella Community ordinaria");
+      const safety=panel.locator(".csfc-safety"),safetyBody=safety.locator(".csfc-safety-body"),note=panel.locator(".csfc-note");
+      assert.ok(await safetyBody.isHidden(),"Comandi sicurezza nascosti all'apertura");
+      const closedNote=await note.boundingBox();
+      assert.ok(closedNote&&closedNote.height<=80,"Intestazione sicurezza compatta: "+JSON.stringify(closedNote));
+      await safety.locator("summary").click();
+      assert.ok(await safetyBody.isVisible(),"Menu sicurezza apribile");
+      for(const href of ["#cancellazione-account","#sicurezza-minori"])assert.ok(await safety.locator('a[href$="'+href+'"]').isVisible(),"Accesso alle informazioni obbligatorie");
+      assert.ok(await safety.getByRole("button",{name:"Sblocca tutti e mostra i messaggi"}).isVisible());
+      const openNote=await note.boundingBox();
+      assert.ok(openNote&&openNote.height<=closedNote.height+2,"Menu a comparsa senza sottrarre spazio alla chat");
+      await safety.locator("summary").click();
+      assert.ok(await safetyBody.isHidden(),"Menu richiudibile");
+
       // Il tema esplicito deve prevalere sulle preferenze del sistema.
       const themeBefore=await page.locator("html").getAttribute("data-csf-theme");
       for(const [theme,system,expected] of [["light","dark","rgb(234, 240, 250)"],["dark","light","rgb(20, 34, 56)"]]){
