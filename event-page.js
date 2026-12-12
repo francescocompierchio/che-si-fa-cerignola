@@ -151,6 +151,30 @@
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
 
+// Il contatore pubblico nasconde la cifra mentre manca una lettura confermata.
+// Mantieni visibile lo stato senza attribuire uno zero né stimare le visite.
+(function(){
+  function init(){
+    const pill=document.getElementById("views-pill");
+    if(!pill||document.getElementById("csf-views-wait"))return;
+    const wait=document.createElement("small");
+    wait.id="csf-views-wait";
+    if(pill.closest(".stats-row"))wait.className="live-pill";
+    wait.textContent="Visualizzazioni …";
+    wait.title="In attesa del totale delle aperture del sito";
+    pill.after(wait);
+    const sync=()=>{wait.style.display=pill.style.display==="none"?"inline-flex":"none";};
+    new MutationObserver(sync).observe(pill,{attributes:true,attributeFilter:["style"]});
+    sync();
+    setTimeout(()=>{
+      wait.textContent="Visualizzazioni —";
+      wait.title="Totale temporaneamente non disponibile. Si aggiorna alla riconnessione.";
+      wait.setAttribute("aria-label",wait.title);
+    },8000);
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+
 // CSF: playlist locale di registrazioni licenziate; nessun servizio a pagamento.
 (function(){
   const key="csf_music_v1";
@@ -177,22 +201,43 @@
   function get(store,name){try{return window[store].getItem(name)||"";}catch(_){return "";}}
   function put(store,name,value){try{window[store].setItem(name,value);}catch(_){}}
   function remember(){put("sessionStorage",sessionKey,tracks[index].id);}
-  function opening(list){
-    const last=get("localStorage",openingKey),prev=list.findIndex(t=>t.id===last);
-    const chosen=list[prev<0?Math.floor(Math.random()*list.length):(prev+1)%list.length].id;
-    if(enabled)put("localStorage",openingKey,chosen);
-    return chosen;
+  const roundKey="csf_music_open_round_v1";
+  let openingPending=false;
+  function remaining(list){
+    const ids=list.map(t=>t.id);
+    // Solo gli ingressi in cui è partita la musica consumano il giro.
+    const left=get("localStorage",roundKey).split(",").filter(id=>ids.includes(id));
+    return left.length?left:ids;
+  }
+  function opening(list,fallback=""){
+    const last=get("localStorage",openingKey)||fallback;
+    const pool=remaining(list).filter(id=>id!==last);
+    if(!pool.length)pool.push(...list.map(t=>t.id).filter(id=>id!==last));
+    openingPending=true;
+    return pool[Math.floor(Math.random()*pool.length)]||list[0].id;
+  }
+  function confirmOpening(){
+    if(!openingPending)return;
+    const id=tracks[index].id;
+    openingPending=false;
+    put("localStorage",roundKey,remaining(tracks).filter(other=>other!==id).join(","));
+    put("localStorage",openingKey,id);
   }
   function setOrder(list,id){
-    const start=Math.max(0,list.findIndex(t=>t.id===id));
-    tracks=list.slice(start).concat(list.slice(0,start));index=0;
+    const first=list.find(t=>t.id===id)||list[0];
+    const rest=list.filter(t=>t.id!==first.id);
+    for(let i=rest.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [rest[i],rest[j]]=[rest[j],rest[i]];
+    }
+    tracks=[first,...rest];index=0;
     if(enabled)remember();
   }
-  // Nuovo ingresso/reload: cambia traccia; un link interno mantiene il brano della sessione.
+  // Tra pagine interne si conserva il brano. Una ricarica è un nuovo ingresso.
   let internal=false;
   try{internal=performance.getEntriesByType("navigation")[0]?.type==="navigate"&&new URL(document.referrer).origin===location.origin;}catch(_){}
   const previous=get("sessionStorage",sessionKey);
-  setOrder(local,internal&&local.some(t=>t.id===previous)?previous:opening(local));
+  setOrder(local,internal&&local.some(t=>t.id===previous)?previous:opening(local,previous));
   // Conservata esclusivamente per il renderer archivistico del precedente brano originale.
   function composition(context){
     // "Oro al tramonto": 72 battute, 96 BPM, durata 3:00.
@@ -337,7 +382,7 @@
     const el=document.createElement("audio");media=el;el.id="csf-music-audio";el.preload=enabled?"auto":"none";el.hidden=true;el.loop=false;el.setAttribute("playsinline","");
     el.volume=.16;
     el.src=new URL(tracks[index].id+".mp3",root).href;
-    el.addEventListener("playing",()=>{if(media!==el)return;if(!enabled||document.hidden){el.pause();return;}playing=true;blocked=false;error=false;failed=0;render();});
+    el.addEventListener("playing",()=>{if(media!==el)return;if(!enabled||document.hidden){el.pause();return;}confirmOpening();playing=true;blocked=false;error=false;failed=0;render();});
     for(const ev of ["pause","waiting","stalled"])el.addEventListener(ev,()=>{if(media===el){playing=false;render();}});
     el.addEventListener("ended",()=>{if(media!==el)return;advance();if(enabled&&!document.hidden)play();});
     el.addEventListener("error",()=>{if(media!==el)return;playing=false;pending=false;error=true;if(enabled&&!document.hidden&&++failed<tracks.length){advance();play();}else render();});
@@ -355,7 +400,7 @@
     catch(_){pending=false;playing=false;error=true;render();}
   }
   function pause(){++attempt;pending=false;playing=false;media?.pause();try{if(navigator.audioSession)navigator.audioSession.type="auto";}catch(_){}render();}
-  function toggle(){if(running()||pending){enabled=false;save();pause();}else{const wasOff=!enabled;enabled=true;failed=0;save();if(wasOff){put("localStorage",openingKey,tracks[index].id);remember();}play();}render();}
+  function toggle(){if(running()||pending){enabled=false;save();pause();}else{const wasOff=!enabled;enabled=true;failed=0;save();if(wasOff)remember();play();}render();}
   async function aggiornaPlaylist(){
     try{
       const response=await fetch(new URL("playlist-v2.json",root),{cache:"no-cache"});if(!response.ok)return;
@@ -388,10 +433,12 @@
     function suspend(){if(hiddenAt===null)hiddenAt=Date.now();pause();}
     function resume(){
       if(document.hidden)return;
-      const elapsed=hiddenAt===null?0:Date.now()-hiddenAt;hiddenAt=null;
-      // Riapertura dell'app dopo una pausa reale: cambia brano, non durante un breve cambio di scheda.
-      if(enabled&&elapsed>=15000&&document.querySelector(".top-nav #csf-music-toggle")){
-        setOrder(tracks,opening(tracks));const el=ensureMedia();
+      const elapsed=hiddenAt===null?0:Math.max(1,Date.now()-hiddenAt);hiddenAt=null;
+      // Anche una riapertura rapida dall’icona può riusare la stessa pagina.
+      const app=navigator.standalone||matchMedia("(display-mode: standalone)").matches||
+        matchMedia("(display-mode: fullscreen)").matches||document.referrer.startsWith("android-app://")||/; wv\)/i.test(navigator.userAgent);
+      if(enabled&&elapsed>0&&(app||elapsed>=3000)){
+        setOrder(tracks,opening(tracks,tracks[index].id));const el=ensureMedia();
         ++attempt;pending=false;playing=false;blocked=false;error=false;el.src=new URL(tracks[index].id+".mp3",root).href;
       }
       if(enabled)play();
