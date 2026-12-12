@@ -114,7 +114,9 @@
   for(const button of document.querySelectorAll("[data-csf-event-ics]")){
     button.hidden=false;
     button.addEventListener("click",()=>{
-      const blob=new Blob([decodeURIComponent(button.dataset.csfEventIcs)],{type:"text/calendar;charset=utf-8"}),url=URL.createObjectURL(blob);
+      const stamp=new Date().toISOString().replace(/[-:]|\.\d{3}/g,"");
+      const ics=decodeURIComponent(button.dataset.csfEventIcs).replace("BEGIN:VEVENT\r\n","BEGIN:VEVENT\r\nDTSTAMP:"+stamp+"\r\n");
+      const blob=new Blob([ics],{type:"text/calendar;charset=utf-8"}),url=URL.createObjectURL(blob);
       const a=document.createElement("a");a.href=url;a.download="evento.ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
     });
   }
