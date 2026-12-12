@@ -1774,6 +1774,44 @@ html[data-csf-theme="dark"] #venues-drawer .venue-name{color:#fff}
 html[data-csf-theme="dark"] #venues-drawer :is(.venue-tag,.venues-empty){color:#ead3eb}
 html[data-csf-theme="dark"] #venues-drawer .venues-search{background:#39243f;color:#fff;border-color:#a5779b}
 html[data-csf-theme="dark"] #venues-drawer .venues-search::placeholder{color:#ead3eb}
+/* Alba: superfici perla, riflessi blu e champagne; il tema notturno resta invariato. */
+html[data-csf-theme="light"]{--csf-paper:#eef2f8;--card:#fbfcff;--border:#cbd9eb;--premium-surface:#eaf1fb;--premium-selected:#e0eafa;--csf-card-shadow:0 2px 3px #2547780a,0 8px 22px #25477813}
+html[data-csf-theme="light"] body{background:radial-gradient(ellipse at 4% 0%,#dce9fd 0,transparent 58%),radial-gradient(ellipse at 100% 30%,#f7e9d8 0,transparent 52%),#eef2f8;background-attachment:fixed}
+html[data-csf-theme="light"] .top-nav{background:linear-gradient(115deg,#f9fbff,#eaf1fc);box-shadow:0 1px 0 #b6c8df,0 4px 14px #26487315}
+html[data-csf-theme="light"] .hero{background:radial-gradient(ellipse at 92% 8%,#457dc4 0,transparent 52%),radial-gradient(ellipse at 2% 110%,#244d83 0,transparent 66%),linear-gradient(125deg,#142c53,#1a477e 66%,#376c9c);border-bottom-color:#efd08b;box-shadow:0 12px 28px #294b7726}
+html[data-csf-theme="light"] #events-container details:not(.is-featured){background:linear-gradient(150deg,#ffffff 8%,#f5f8fe 78%,#e9f0fc);border-color:#c5d4e9;box-shadow:inset 0 1px 0 #fff,0 3px 4px #244a7510,0 9px 22px #244a7512}
+html[data-csf-theme="light"] :is(.agenda-panel,.csf-tonight,.csf-search-wrap .search-box){background:linear-gradient(145deg,#fff,#edf3fc);border-color:#c5d4e9}
+html[data-csf-theme="light"] #events-container details.is-today:not(.is-featured){border-left-color:var(--today)}
+html[data-csf-theme="light"] .csf-tonight{border-left-color:#cfa75d}
+html[data-csf-theme="light"] .smart-filter-btn:not(.active):not([data-smart-filter="NIGHT"]):not([data-smart-filter="TONIGHT"]){background:linear-gradient(145deg,#fff,#eaf1fc);border-color:#c5d4e9}
+html[data-csf-theme="light"] main .nav-shortcuts #btn-add-home{background:linear-gradient(145deg,#f9fcff,#dfeafa);color:#163d76;border-color:#acc3e4;box-shadow:0 3px 10px #274f7b19}
+html[data-csf-theme="dark"] main .nav-shortcuts #btn-add-home{background:linear-gradient(145deg,#263a57,#15263f);color:#eaf2ff;border-color:#526c93}
+main .nav-shortcuts .nav-tool-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+main .nav-shortcuts .nav-tool-copy small{display:block;color:inherit;font-size:.66rem;font-weight:650;line-height:1.15;opacity:1;margin-top:0}
+main .nav-shortcuts .nav-tool{min-height:50px}
+@media(max-width:350px){main .nav-shortcuts .nav-tool-copy small{font-size:.6rem}main .nav-shortcuts .nav-tool-copy strong{font-size:.71rem}}
+#venues-drawer{width:min(410px,94vw)}
+.venues-intro{font-size:.86rem;line-height:1.45;margin:0 0 10px}
+.venues-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px;font-size:.8rem}
+.venues-controls>label:first-child{grid-column:1/-1;display:grid;gap:4px;font-weight:800}
+.venues-controls select{width:100%;min-height:44px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;font:inherit;padding:7px}
+.venues-check{display:flex;align-items:center;gap:5px;min-height:44px}
+.venues-check input{width:17px;height:17px;accent-color:#a92d77}
+.venues-order{font-size:.73rem;line-height:1.35;margin:0 0 10px}
+.venues-city-group{display:grid;gap:9px}
+.venues-city-heading{font-size:.86rem;padding:9px 10px;margin:9px 0 0;border-radius:10px;background:linear-gradient(125deg,#98245d,#622a84);color:#fff;font-weight:850}
+.venue-profile{overflow-wrap:anywhere;margin-bottom:8px}
+.venue-agenda-label{font-weight:800}
+.venue-source{align-self:flex-start;margin-top:8px;font-size:.73rem;color:inherit;text-underline-offset:2px}
+#venues-drawer .btn-soft{background:#e8d8f4;color:#502061;border:1px solid #c69ccc}
+html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#fff;border-color:#9b6899}
+.csf-ios-guide h3{margin:0 0 6px;font-size:1.05rem}
+.csf-install-steps{counter-reset:install;display:grid;gap:9px;list-style:none;padding:0;margin:0 0 13px}
+.csf-install-steps li{counter-increment:install;display:grid;grid-template-columns:30px 1fr;gap:3px 10px;background:var(--premium-surface);border:1px solid var(--border);border-radius:12px;padding:12px}
+.csf-install-steps li::before{content:counter(install);grid-row:1/span 2;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#17467e;color:#fff;font-weight:850}
+.csf-install-steps li strong{font-size:.89rem;line-height:1.3}
+.csf-install-steps li>span{font-size:.79rem;line-height:1.4;color:var(--muted)}
+.csf-install-done{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--border);background:var(--premium-selected);border-radius:12px;margin:0 0 12px;font-size:.84rem}
 </style>
   <link rel="stylesheet" href="community.css?v=11">
 </head>
@@ -1819,8 +1857,8 @@ html[data-csf-theme="dark"] #venues-drawer .venues-search::placeholder{color:#ea
     <div class="csf-search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input type="search" id="search-input" class="search-box" placeholder="Cosa vuoi fare?" aria-label="Cerca eventi, locali o chiedi cosa fare" /><button type="button" class="csf-clear-search" id="csf-clear-search" aria-label="Cancella ricerca" title="Cancella ricerca">×</button><div id="csf-community-slot" hidden></div></div>
 
       <div class="nav-shortcuts" role="group" aria-label="Installazione e locali">
-        <span id="home-shortcut"><button type="button" class="nav-tool" id="btn-add-home" aria-label="Aggiungi alla Home senza scaricare l'APK" title="Aggiungi alla Home" aria-controls="install-box" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 7v6m-3-3h6m-4 8h2"/></svg><span class="nav-tool-copy"><strong>Aggiungi a Home</strong></span></button></span>
-        <button type="button" class="nav-tool nav-locali" id="btn-open-venues" aria-label="Pagine Instagram dei locali" aria-controls="venues-drawer" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span class="nav-tool-copy"><strong>Instagram Locali</strong></span></button>
+        <span id="home-shortcut"><button type="button" class="nav-tool" id="btn-add-home" aria-label="Installa app su iPhone o Android: aggiungi alla schermata Home" title="Installa app su iPhone o Android" aria-controls="install-box" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 7v6m-3-3h6m-4 8h2"/></svg><span class="nav-tool-copy"><strong>Installa app</strong><small>iPhone · Android</small></span></button></span>
+        <button type="button" class="nav-tool nav-locali" id="btn-open-venues" aria-label="Storie Instagram dei locali: scopri le serate" aria-controls="venues-drawer" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span class="nav-tool-copy"><strong>Storie dei locali</strong><small>Instagram · Serate</small></span></button>
       </div>
     <section class="discovery-toolbar" aria-label="Strumenti per esplorare"><div class="discovery-actions"><button type="button" class="discovery-btn active" id="quick-all" aria-pressed="true">Esplora</button><button type="button" class="discovery-btn" id="quick-weekend" aria-pressed="false">Weekend</button><button type="button" class="discovery-btn" id="quick-favorites" aria-pressed="false">☆ Salvati <span class="count" id="favorites-count">0</span></button><button type="button" class="discovery-btn desktop-submit" id="quick-publish">Pubblica</button><button type="button" class="discovery-btn" id="surprise-me" aria-label="Sorprendimi" title="Sorprendimi">🎲 Sorprendimi</button></div></section>
     <section id="csf-tonight" class="csf-tonight" aria-labelledby="csf-tonight-title" hidden>
@@ -1919,7 +1957,7 @@ html[data-csf-theme="dark"] #venues-drawer .venues-search::placeholder{color:#ea
   </dialog>
   <div class="drawer-backdrop" id="install-drawer-backdrop"></div>
   <aside id="install-box" class="venues-drawer install-drawer" role="dialog" aria-modal="true" aria-labelledby="install-drawer-title" inert>
-    <div class="drawer-header"><div><h2 id="install-drawer-title">Aggiungi alla Home</h2><p>Accedi con un tocco, senza scaricare l’APK</p></div><button type="button" class="drawer-close-btn" id="close-install-drawer" aria-label="Chiudi installazione">✕</button></div>
+    <div class="drawer-header"><div><h2 id="install-drawer-title">Installa Che Si Fa</h2><p>Porta l’app sulla schermata Home del telefono</p></div><button type="button" class="drawer-close-btn" id="close-install-drawer" aria-label="Chiudi installazione">✕</button></div>
     <div class="drawer-body">
       <div class="install-strip-row">
         <p class="install-strip-text" id="install-title">📲 Installa l'app sul telefono</p>
@@ -1942,10 +1980,14 @@ html[data-csf-theme="dark"] #venues-drawer .venues-search::placeholder{color:#ea
         <p id="guide-social" hidden><strong>Se sei dentro Instagram o Facebook:</strong> apri il menu e scegli Apri nel browser esterno (Chrome o Safari).</p>
         <p id="guide-android"><strong>Se non compare la conferma:</strong> in Chrome tocca ⋮ → Aggiungi alla schermata Home (o Installa app).</p>
         <p id="guide-open-chrome" hidden><a class="btn btn-map" id="btn-open-install-chrome" href="https://chesifacerignola.it/">Apri in Chrome</a></p>
-        <p id="guide-ios"><strong>iPhone (Safari):</strong> Condividi → Aggiungi alla schermata Home → se disponibile, Apri come app web → Aggiungi.</p>
+        <section id="guide-ios" class="csf-ios-guide" aria-label="Istruzioni iPhone">
+          <h3>iPhone e iPad · con Safari</h3><p>Gratis, senza App Store e senza APK.</p>
+          <ol class="csf-install-steps"><li><strong>Apri Safari</strong><span>Visita chesifacerignola.it. Se sei in Instagram o Facebook, esci dal browser interno e apri il sito in Safari.</span></li><li><strong>Tocca Condividi <span aria-hidden="true">↑</span></strong><span>È il quadrato con la freccia verso l’alto. Se non lo vedi, tocca Altro (…) e poi Condividi.</span></li><li><strong>Aggiungi alla schermata Home</strong><span>Scorri le azioni verso il basso. Se manca, usa Modifica azioni per aggiungerla.</span></li><li><strong>Apri come app web → Aggiungi</strong><span>Attiva l’opzione se disponibile, poi conferma Aggiungi in alto.</span></li></ol><div class="csf-install-done"><img src="csf-icon-v2.svg" alt="" width="44" height="44"><span><strong>Fatto!</strong> Ora trovi Che Si Fa sulla Home, come un’app.</span></div>
+          <p><a href="https://support.apple.com/it-it/guide/iphone/iphea86e5236/ios" target="_blank" rel="noopener noreferrer">Guida ufficiale Apple</a></p>
+        </section>
         <p id="guide-desktop" hidden><strong>Computer:</strong> cerca l'opzione Installa app o Crea scorciatoia nel menu del browser, se disponibile.</p>
         <p id="guide-apk" hidden></p>
-        <p><a class="btn btn-soft" href="app-release.apk" download="CheSiFaCerignola.apk" id="btn-apk-drawer">Scarica app Android (APK)</a></p>
+        <p id="guide-apk-option"><a class="btn btn-soft" href="app-release.apk" download="CheSiFaCerignola.apk" id="btn-apk-drawer">Scarica app Android (APK)</a></p>
       </div>
 
     </div>
@@ -1956,13 +1998,16 @@ html[data-csf-theme="dark"] #venues-drawer .venues-search::placeholder{color:#ea
   <aside class="venues-drawer" id="venues-drawer" role="dialog" aria-modal="true" aria-label="Pagine Instagram Locali a Cerignola" inert>
     <div class="drawer-header">
       <div>
-        <h2>Locali &amp; Pagine Instagram</h2>
-        <p id="venues-drawer-sub"><span id="venues-counter">4 locali</span> · Profili Instagram e navigatore</p>
+        <h2>Storie Instagram dei locali</h2>
+        <p id="venues-drawer-sub"><span id="venues-counter">Locali</span> · Cerignola e dintorni</p>
       </div>
       <button type="button" class="drawer-close-btn" id="btn-close-venues" aria-label="Chiudi pannello locali">✕</button>
     </div>
     <div class="drawer-body">
-      <input type="search" id="venues-search" class="venues-search" placeholder="Cerca locale (es. aperitivo, bowling)..." aria-label="Cerca locale" />
+      <p class="venues-intro">Cerchi una serata? Apri il profilo Instagram del locale e tocca la foto profilo per vedere le storie attive. Dove il profilo non è verificato, trovi la fonte pubblica disponibile.</p>
+      <input type="search" id="venues-search" class="venues-search" placeholder="Cerca locale, città o @profilo" aria-label="Cerca locale, città o profilo" />
+      <div class="venues-controls"><label>Comune<select id="venues-city" aria-label="Comune dei locali"><option value="">Tutti i comuni</option></select></label><label class="venues-check"><input type="checkbox" id="venues-only-ig"> Solo Instagram</label><label class="venues-check venues-census"><input type="checkbox" id="venues-census"> Altri locali censiti <span id="venues-census-count"></span></label></div>
+      <p id="venues-order" class="venues-order">Cerignola prima · comuni per distanza in linea d’aria · priorità alle serate in agenda.</p>
       <div class="venues-list" id="venues-list"></div>
     </div>
   </aside>
@@ -2167,7 +2212,7 @@ html[data-csf-theme="dark"] #venues-drawer .venues-search::placeholder{color:#ea
     const APP_URL = "https://chesifacerignola.it/";
     const ua = navigator.userAgent || "";
     const isAndroid = /Android/i.test(ua);
-    const isIOS = /iPhone|iPad|iPod/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
     const isSocialBrowser = /Instagram|FBAN|FBAV|FB_IAB|Messenger/i.test(ua);
     const isAndroidApp = isAndroid && !isSocialBrowser && (/; wv\)/i.test(ua) || (document.referrer || "").startsWith("android-app://"));
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
@@ -2282,7 +2327,8 @@ html[data-csf-theme="dark"] #venues-drawer .venues-search::placeholder{color:#ea
       guidaVisibile("guide-native",available);
       guidaVisibile("guide-android",isAndroid&&!available&&!isStandalone&&!installataOra);
       guidaVisibile("guide-open-chrome",isAndroid&&!available);
-      guidaVisibile("guide-ios",isIOS&&!available);
+      guidaVisibile("guide-ios",isIOS&&!available&&!isStandalone&&!installataOra);
+      guidaVisibile("guide-apk-option",!isIOS);
       guidaVisibile("guide-desktop",!isAndroid&&!isIOS&&!available);
     }
     function chiudiInstallazione(ripristinaFocus=true){
@@ -2320,7 +2366,7 @@ html[data-csf-theme="dark"] #venues-drawer .venues-search::placeholder{color:#ea
         if(esito?.outcome==="accepted")window.CsfMetrics?.action?.("csf_install_accepted");
       }catch(_){mostraGuidaInstallazione(esplicita);}
     }
-    btnAddHome?.addEventListener("click",()=>richiestaInstallaApp(true));
+    btnAddHome?.addEventListener("click",()=>mostraGuidaInstallazione(true));
     nativeInstall?.addEventListener("click",()=>richiestaInstallaApp(true));
     closeInstall?.addEventListener("click",()=>chiudiInstallazione());
     installBackdrop?.addEventListener("click",()=>chiudiInstallazione());
@@ -2368,84 +2414,267 @@ html[data-csf-theme="dark"] #venues-drawer .venues-search::placeholder{color:#ea
 
     // CASSETTO LATERALE PAGINE INSTAGRAM LOCALI
     const LOCALI_CERIGNOLA_DEFAULT = [
-      // Cerignola: profili già presenti e principali attività del territorio.
-      { nome: "Civico 10 Bistrot", tipo: "Aperitivo · Cena & Serate", igUser: "civico10bistrot", citta: "Cerignola", mappa: "Via Giovanni Gentile 10, Cerignola" },
-      { nome: "ADE - Rooftop & Luxury Space", tipo: "Ristorante · Eventi & DJ Set", igUser: "ade_rooftopluxuryspace", citta: "Cerignola", mappa: "Via Tiro a Segno, Cerignola" },
-      { nome: "Baraonda", tipo: "Lounge Bar · Wine Shop & Cene", igUser: "baraonda__", citta: "Cerignola", mappa: "Via Aurelio Saffi 36, Cerignola" },
+      { nome: "Civico 10 Bistrot", tipo: "Aperitivo · Cena & Serate", igUser: "civico10bistrot", citta: "Cerignola", mappa: "Via Giovanni Gentile 10, Cerignola", fonte: "https://www.tripadvisor.it/Restaurant_Review-g1913931-d23068086-Reviews-CIVICO_10_Wine_Coffee_Bar-Cerignola_Province_of_Foggia_Puglia.html" },
+      { nome: "ADE - Rooftop & Luxury Space", tipo: "Ristorante · Eventi & DJ Set", igUser: "ade_rooftopluxuryspace", citta: "Cerignola", mappa: "Via Tiro a Segno, Cerignola", fonte: "https://www.instagram.com/ade_rooftopluxuryspace/" },
+      { nome: "Baraonda", tipo: "Lounge Bar · Wine Shop & Cene", igUser: "baraonda__", citta: "Cerignola", mappa: "Via Aurelio Saffi 36, Cerignola", fonte: "https://amelipasticceria.it/baraonda/" },
       { nome: "Strike Bowling", tipo: "Bowling · Sala Giochi & Serate", igUser: "strikebowling.cerignola", citta: "Cerignola", mappa: "Via Tiro a Segno, Cerignola" },
-      { nome: "Maximilian Pub & Grill", tipo: "Pub · Pizzeria & Grill", igUser: "maximilianpub4", citta: "Cerignola", mappa: "Viale Terminillo, Cerignola" },
-      { nome: "Bar Gorizia", tipo: "Bar · Pasticceria", igUser: "barGorizia", citta: "Cerignola", mappa: "Corso Giuseppe Garibaldi 42, Cerignola" },
-      { nome: "Bar Roma Perrucci", tipo: "Bar · Pasticceria storica", igUser: "bar_roma_perrucci", citta: "Cerignola", mappa: "Via Don Minzoni 130, Cerignola" },
-      { nome: "Caffè Plaza", tipo: "Caffetteria · Bar & Pasticceria", igUser: "caffe_plaza", citta: "Cerignola", mappa: "Corso Scuola Agraria 5, Cerignola" },
-      { nome: "U' Vulesce", tipo: "Hostaria · Enoteca", igUser: "", citta: "Cerignola", mappa: "Via Cesare Battisti 3, Cerignola" },
-      { nome: "Pilsner Legend", tipo: "Pub · Birreria & Cucina", igUser: "", citta: "Cerignola", mappa: "Piano San Rocco 24, Cerignola" },
-      { nome: "Teku33", tipo: "Beer Shop · Pub & Food", igUser: "teku_33", citta: "Cerignola", mappa: "Viale Giuseppe Di Vittorio 115, Cerignola" },
-      { nome: "Safarà", tipo: "Pub · Musica & Serate", igUser: "", citta: "Cerignola", mappa: "Piazza Giacomo Matteotti 6, Cerignola" },
-      { nome: "Il Postaccio", tipo: "Pub · Cocktail & Cucina", igUser: "", citta: "Cerignola", mappa: "Piazza Giacomo Matteotti 20, Cerignola" },
-      { nome: "La Volpe e l'Uva", tipo: "Ristorante · Cucina di mare", igUser: "la_volpe_e_l_uva", citta: "Cerignola", mappa: "Via Nizza 48, Cerignola" },
-      { nome: "Terramia Osteria Moderna", tipo: "Osteria · Cucina contemporanea", igUser: "", citta: "Cerignola", mappa: "Piazza Madre Teresa di Calcutta, Cerignola" },
-      { nome: "Ossobuco Steakhouse & Restaurant", tipo: "Steakhouse · Ristorante", igUser: "ossobuco.restaurant", citta: "Cerignola", mappa: "Viale Giuseppe Di Vittorio 31, Cerignola" },
-      { nome: "Alchimia Cucina & Vino", tipo: "Ristorante · Wine & Food", igUser: "alchimia.cucinaevino", citta: "Cerignola", mappa: "Via Giuseppe Pavoncelli 83, Cerignola" },
-      { nome: "Pizzeria 10 Fontane", tipo: "Pizzeria", igUser: "", citta: "Cerignola", mappa: "Via Bologna 25, Cerignola" },
-      { nome: "31 Grani", tipo: "Pizzeria · Brew Pub", igUser: "31grani", citta: "Cerignola", mappa: "Via Don Minzoni 112, Cerignola" },
-      { nome: "Mistella - Vino Pizza e Cucina", tipo: "Ristorante · Pizzeria & Vineria", igUser: "mistella_vinopizzaecucina", citta: "Cerignola", mappa: "Via Giuseppe Pavoncelli 101, Cerignola" },
-      { nome: "Sayuri - Japanese Cult & Style", tipo: "Ristorante giapponese", igUser: "sayuri_restaurant", citta: "Cerignola", mappa: "Viale di Levante 71, Cerignola" },
-      { nome: "HANA Ristorante Giapponese", tipo: "Ristorante giapponese · Sushi", igUser: "hana.sushi.cerignola.new", citta: "Cerignola", mappa: "Via Nizza 56, Cerignola" },
-      { nome: "L'Habituel Cafè", tipo: "Caffetteria · Aperitivi", igUser: "", citta: "Cerignola", mappa: "Via Felice Cavallotti 25, Cerignola" },
-      { nome: "Cafè Noir", tipo: "Bar · Caffetteria", igUser: "", citta: "Cerignola", mappa: "Via Giuseppe Pavoncelli 75, Cerignola" },
-      { nome: "Caffetteria Traversi", tipo: "Gran Pasticceria · Bar & Gelateria", igUser: "", citta: "Cerignola", mappa: "Corso Antonio Gramsci 18, Cerignola" },
+      { nome: "Maximilian Pub & Grill", tipo: "Pub · Pizzeria & Grill", igUser: "maximilianpub4", citta: "Cerignola", mappa: "Viale Terminillo, Cerignola", fonte: "https://www.sluurpy.it/cerignola/brew-pub" },
+      { nome: "Bar Gorizia", tipo: "Bar · Pasticceria", igUser: "barGorizia", citta: "Cerignola", mappa: "Corso Giuseppe Garibaldi 42, Cerignola", fonte: "https://2night.it/0b41d5-/aperitivi-cerignola-piu-glamour.html" },
+      { nome: "Bar Roma Perrucci", tipo: "Bar · Pasticceria storica", igUser: "bar_roma_perrucci", citta: "Cerignola", mappa: "Via Don Minzoni 130, Cerignola", fonte: "https://www.foggiareporter.it/a-cerignola-si-accende-il-natale-nelle-quattro-vie-dal-21-novembre-al-6-dicembre.html" },
+      { nome: "Caffè Plaza", tipo: "Caffetteria · Bar & Pasticceria", igUser: "caffe_plaza", citta: "Cerignola", mappa: "Corso Scuola Agraria 5, Cerignola", fonte: "https://2night.it/0b41d5-/aperitivi-cerignola-piu-glamour.html" },
+      { nome: "U' Vulesce", tipo: "Hostaria · Enoteca", igUser: "", citta: "Cerignola", mappa: "Via Cesare Battisti 3, Cerignola", fonte: "https://www.sommelierpuglia.it/convenzioni-con-ais-puglia/" },
+      { nome: "Pilsner Legend", tipo: "Pub · Birreria & Cucina", igUser: "", citta: "Cerignola", mappa: "Piano San Rocco 24, Cerignola", fonte: "https://www.sluurpy.it/cerignola/ristorante/97718/pilsner-legend-pub" },
+      { nome: "Teku33", tipo: "Beer Shop · Pub & Food", igUser: "teku_33", citta: "Cerignola", mappa: "Viale Giuseppe Di Vittorio 115, Cerignola", fonte: "https://www.tripadvisor.it/Restaurant_Review-g1913931-d12458957-Reviews-Teku33-Cerignola_Province_of_Foggia_Puglia.html" },
+      { nome: "Safarà", tipo: "Pub · Musica & Serate", igUser: "", citta: "Cerignola", mappa: "Piazza Giacomo Matteotti 6, Cerignola", fonte: "https://iltaccodibacco.it/cerignola/safara" },
+      { nome: "Il Postaccio", tipo: "Pub · Cocktail & Cucina", igUser: "", citta: "Cerignola", mappa: "Piazza Giacomo Matteotti 20, Cerignola", fonte: "https://firmania.it/cerignola/pub" },
+      { nome: "La Volpe e l'Uva", tipo: "Ristorante · Cucina di mare", igUser: "la_volpe_e_l_uva", citta: "Cerignola", mappa: "Via Nizza 48, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/restaurants" },
+      { nome: "Terramia Osteria Moderna", tipo: "Osteria · Cucina contemporanea", igUser: "", citta: "Cerignola", mappa: "Piazza Madre Teresa di Calcutta, Cerignola", fonte: "https://www.lanotiziaweb.it/1-cerignola-e-casa-il-primo-di-una-serie-di-eventi-che-promuovono-il-territorio/" },
+      { nome: "Ossobuco Steakhouse & Restaurant", tipo: "Steakhouse · Ristorante", igUser: "ossobuco.restaurant", citta: "Cerignola", mappa: "Viale Giuseppe Di Vittorio 31, Cerignola", fonte: "https://www.ossobucorestaurant.it/" },
+      { nome: "Alchimia Cucina & Vino", tipo: "Ristorante · Wine & Food", igUser: "alchimia.cucinaevino", citta: "Cerignola", mappa: "Via Giuseppe Pavoncelli 83, Cerignola", fonte: "https://alchimiacucinaevino.eatbu.com/?lang=it" },
+      { nome: "Pizzeria 10 Fontane", tipo: "Pizzeria", igUser: "", citta: "Cerignola", mappa: "Via Bologna 25, Cerignola", fonte: "https://comune.cerignola.fg.it/locali-pubblici/" },
+      { nome: "31 Grani", tipo: "Pizzeria · Brew Pub", igUser: "31grani", citta: "Cerignola", mappa: "Via Don Minzoni 112, Cerignola", fonte: "https://ristoranti-vicino-a-me.it/citta/cerignola/" },
+      { nome: "Mistella - Vino Pizza e Cucina", tipo: "Ristorante · Pizzeria & Vineria", igUser: "mistella_vinopizzaecucina", citta: "Cerignola", mappa: "Via Giuseppe Pavoncelli 101, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/restaurants" },
+      { nome: "Sayuri - Japanese Cult & Style", tipo: "Ristorante giapponese", igUser: "sayuri_restaurant", citta: "Cerignola", mappa: "Viale di Levante 71, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/restaurants" },
+      { nome: "HANA Ristorante Giapponese", tipo: "Ristorante giapponese · Sushi", igUser: "hana.sushi.cerignola.new", citta: "Cerignola", mappa: "Via Nizza 56, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/restaurants" },
+      { nome: "L'Habituel Cafè", tipo: "Caffetteria · Aperitivi", igUser: "", citta: "Cerignola", mappa: "Via Felice Cavallotti 25, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/bars" },
+      { nome: "Cafè Noir", tipo: "Bar · Caffetteria", igUser: "", citta: "Cerignola", mappa: "Via Giuseppe Pavoncelli 75, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola" },
+      { nome: "Caffetteria Traversi", tipo: "Gran Pasticceria · Bar & Gelateria", igUser: "", citta: "Cerignola", mappa: "Corso Antonio Gramsci 18, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola" },
       { nome: "La Fontana", tipo: "Pizzeria · Ristorante", igUser: "", citta: "Cerignola", mappa: "Viale di Levante 79, Cerignola" },
-      { nome: "Bar Melluso al Palazzo Ducale", tipo: "Bar · Caffetteria", igUser: "", citta: "Cerignola", mappa: "Piazza Giuseppe Tortora 3, Cerignola" },
-
-      // Profili già nel radar territoriale + riscontri pubblici documentati.
-      { nome: "Hermes Club", tipo: "Club privato · DJ Set", igUser: "hermesclub2024", citta: "Cerignola", mappa: "Strada San Marco km 0,800, Cerignola" },
-      { nome: "Gold Fashion Pub", tipo: "Pub · Serate", igUser: "goldfashion_pub", citta: "Cerignola", mappa: "Via Giuseppe Pavoncelli 74, Cerignola" },
-      { nome: "Cantine Paradiso", tipo: "Cantina · Degustazioni", igUser: "cantineparadiso", citta: "Cerignola", mappa: "Cantine Paradiso, Cerignola" },
-      { nome: "Antica Enotria", tipo: "Cantina · Degustazioni", igUser: "anticaenotria", citta: "Cerignola", mappa: "Antica Enotria, Cerignola" },
-      { nome: "Villa Bautier", tipo: "Ricevimenti · Eventi", igUser: "villa_bautier", citta: "Cerignola", mappa: "Villa Bautier, Cerignola" },
-      { nome: "Villa Demetra", tipo: "Ricevimenti · Eventi", igUser: "villademetra", citta: "Cerignola", mappa: "Villa Demetra, Cerignola" },
-      { nome: "La Venere", tipo: "Ricevimenti · Eventi", igUser: "lavenerericevimenti", citta: "Cerignola", mappa: "Sala Ricevimenti La Venere, Cerignola" },
-      { nome: "Masseria Belvedere", tipo: "Masseria · Eventi", igUser: "masseria_belvedere_events", citta: "Cerignola", mappa: "Masseria Belvedere, Cerignola" },
-      { nome: "Masseria Pavoni", tipo: "Masseria · Eventi", igUser: "masseria_pavoni", citta: "Cerignola", mappa: "Masseria Pavoni, Cerignola" },
-      { nome: "Alfredo Pizza e Cucina", tipo: "Pizzeria · Ristorante", igUser: "alfredo_pizzaecucina", citta: "Cerignola", mappa: "Viale Russia 11, Cerignola" },
-      { nome: "La Cantinetta", tipo: "Enoteca", igUser: "lacantinettacerignola", citta: "Cerignola", mappa: "Viale USA 55, Cerignola" },
-      { nome: "Pescherja", tipo: "Ristorazione · Pesce", igUser: "pescherja_cerignola", citta: "Cerignola", mappa: "Viale Russia 10, Cerignola" },
-
-      // Riscontro pubblico: https://restaurantguru.com/Hollywood-pub-Cerignola
-      {"nome":"Hollywood Risto Pub","tipo":"Risto pub · Pizzeria","igUser":"hollywoodristopub_cerignola","citta":"Cerignola","mappa":"Corso Scuola Agraria 61, Cerignola"},
-      // Riscontro pubblico: https://it.localitybiz.com/bari/negozio-a-cerignola
-      {"nome":"La Dispensa di Scalo 111","tipo":"Ristorante · Degustazioni","igUser":"scalo111","citta":"Cerignola","mappa":"Viale Giuseppe Di Vittorio 109/111, Cerignola"},
-      // Riscontro pubblico: https://restaurantguru.it/Ristorante-asselta-Cerignola
-      {"nome":"Asselta Hotel e Ristorante","tipo":"Ristorante · Hotel","igUser":"asselta_ristorante","citta":"Cerignola","mappa":"SP 95 bis km 0, Cerignola"},
-
-      // Dintorni: Orta Nova, Canosa di Puglia e Barletta.
-      // Riscontro pubblico: https://linktr.ee/levantebeachclubtrani
-      {"nome":"Levante Beach Club","tipo":"Beach club · DJ set","igUser":"levantebeachclubtrani","citta":"Trani","mappa":"Lungomare Mongelli, Trani"},
-      // Riscontro pubblico: https://linktr.ee/iosonotom
-      {"nome":"Tom - Mas que un bar","tipo":"Cocktail bar · Karaoke","igUser":"tom_masqueunbar","citta":"Trani","mappa":"Piazza Nicola-Giuseppe Tomaselli 11, Trani"},
-      // Riscontro pubblico: https://bubblestrani.it/
-      {"nome":"Bubbles","tipo":"Cocktail bar · Serate","igUser":"bubbles_trani","citta":"Trani","mappa":"Piazza della Repubblica 8, Trani"},
-      // Riscontro pubblico: https://www.mondobalneare.com/en/stabilimenti/agua-de-coco-beach-club/
-      {"nome":"Agua de Coco Beach Club","tipo":"Beach club · Eventi","igUser":"aguadecocobeachclub","citta":"Trani","mappa":"Lungomare Cristoforo Colombo, Trani"},
-      { nome: "Pub Bounty Killer", tipo: "Music Pub · Grill & Serate", igUser: "", citta: "Orta Nova", mappa: "Viale Ferrovia, Orta Nova" },
-      { nome: "Broadway Music Pub", tipo: "Music Pub", igUser: "", citta: "Orta Nova", mappa: "Corso Aldo Moro 7, Orta Nova" },
+      { nome: "Bar Melluso al Palazzo Ducale", tipo: "Bar · Caffetteria", igUser: "", citta: "Cerignola", mappa: "Piazza Giuseppe Tortora 3, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola" },
+      { nome: "Hermes Club", tipo: "Club privato · DJ Set", igUser: "hermesclub_official", citta: "Cerignola", mappa: "Strada San Marco km 0,800, Cerignola", fonte: "https://hermesclub.it/" },
+      { nome: "Gold Fashion Pub", tipo: "Pub · Serate", igUser: "goldfashion_pub", citta: "Cerignola", mappa: "Via Giuseppe Pavoncelli 74, Cerignola", fonte: "https://www.waze.com/live-map/directions/it/puglia/cerignola/gold-fashion-pub?to=place.ChIJK1rD55QxOBMRuZrI3Y26EKE" },
+      { nome: "Cantine Paradiso", tipo: "Cantina · Degustazioni", igUser: "cantineparadiso", citta: "Cerignola", mappa: "Cantine Paradiso, Cerignola", fonte: "https://www.cantineparadiso.it/azienda/" },
+      { nome: "Antica Enotria", tipo: "Cantina · Degustazioni", igUser: "anticaenotria", citta: "Cerignola", mappa: "Antica Enotria, Cerignola", fonte: "https://anticaenotria.it/" },
+      { nome: "Villa Bautier", tipo: "Ricevimenti · Eventi", igUser: "villa_bautier", citta: "Cerignola", mappa: "Villa Bautier, Cerignola", fonte: "https://www.villabautier.com/" },
+      { nome: "Villa Demetra", tipo: "Ricevimenti · Eventi", igUser: "villademetra", citta: "Cerignola", mappa: "Villa Demetra, Cerignola", fonte: "https://www.villademetra.it/" },
+      { nome: "La Venere", tipo: "Ricevimenti · Eventi", igUser: "lavenerericevimenti", citta: "Cerignola", mappa: "Sala Ricevimenti La Venere, Cerignola", fonte: "https://www.ricevimentilavenere.it/" },
+      { nome: "Masseria Belvedere", tipo: "Masseria · Eventi", igUser: "masseria_belvedere_events", citta: "Cerignola", mappa: "Masseria Belvedere, Cerignola", fonte: "https://masseriabelvedereeventi.it/" },
+      { nome: "Masseria Pavoni", tipo: "Masseria · Eventi", igUser: "masseria_pavoni", citta: "Cerignola", mappa: "Masseria Pavoni, Cerignola", fonte: "https://www.masseriapavoni.com/" },
+      { nome: "Alfredo Pizza e Cucina", tipo: "Pizzeria · Ristorante", igUser: "alfredo_pizzaecucina", citta: "Cerignola", mappa: "Viale Russia 11, Cerignola", fonte: "https://de.restaurantguru.com/Alfredo-pizza-e-cucina-Cerignola" },
+      { nome: "La Cantinetta", tipo: "Enoteca", igUser: "lacantinettacerignola", citta: "Cerignola", mappa: "Viale USA 55, Cerignola", fonte: "https://restaurantguru.it/La-Cantinetta-Cerignola" },
+      { nome: "Pescherja", tipo: "Ristorazione · Pesce", igUser: "pescherja_cerignola", citta: "Cerignola", mappa: "Viale Russia 10, Cerignola", fonte: "https://restaurantguru.com/Pescherja-Cerignola" },
+      { nome: "Hollywood Risto Pub", tipo: "Risto pub · Pizzeria", igUser: "hollywoodristopub_cerignola", citta: "Cerignola", mappa: "Corso Scuola Agraria 61, Cerignola", fonte: "https://www.oraridiapertura24.it/filiale/Cerignola-Hollywood%2520Pub-729640Z.html" },
+      { nome: "La Dispensa di Scalo 111", tipo: "Ristorante · Degustazioni", igUser: "scalo111", citta: "Cerignola", mappa: "Viale Giuseppe Di Vittorio 109/111, Cerignola", fonte: "https://2night.it/0b41d5-/aperitivi-cerignola-piu-glamour.html" },
+      { nome: "Asselta Hotel e Ristorante", tipo: "Ristorante · Hotel", igUser: "asselta_ristorante", citta: "Cerignola", mappa: "SP 95 bis km 0, Cerignola" },
+      { nome: "Levante Beach Club", tipo: "Beach club · DJ set", igUser: "levantebeachclubtrani", citta: "Trani", mappa: "Lungomare Mongelli, Trani" },
+      { nome: "Tom - Mas que un bar", tipo: "Cocktail bar · Karaoke", igUser: "tom_masqueunbar", citta: "Trani", mappa: "Piazza Nicola-Giuseppe Tomaselli 11, Trani" },
+      { nome: "Bubbles", tipo: "Cocktail bar · Serate", igUser: "bubbles_trani", citta: "Trani", mappa: "Piazza della Repubblica 8, Trani" },
+      { nome: "Agua de Coco Beach Club", tipo: "Beach club · Eventi", igUser: "aguadecocobeachclub", citta: "Trani", mappa: "Lungomare Cristoforo Colombo, Trani" },
+      { nome: "Pub Bounty Killer", tipo: "Music Pub · Grill & Serate", igUser: "", citta: "Orta Nova", mappa: "Viale Ferrovia, Orta Nova", fonte: "https://bountykillerpub.com/" },
+      { nome: "Broadway Music Pub", tipo: "Music pub · Live", igUser: "broadway_music_pub", citta: "Orta Nova", mappa: "Corso Aldo Moro 7, Orta Nova", fonte: "https://restaurantguru.it/Broadway-Music-Pub-Orta-Nova" },
       { nome: "Al Boccon Divino", tipo: "Ristorante · Pizzeria & Cantina", igUser: "", citta: "Orta Nova", mappa: "Corso Aldo Moro 113, Orta Nova" },
       { nome: "Ego Enopizzeria", tipo: "Pizzeria d'autore · Enoteca", igUser: "", citta: "Orta Nova", mappa: "Corso Aldo Moro 32, Orta Nova" },
       { nome: "Resta Cu'mme", tipo: "Pizzeria", igUser: "", citta: "Canosa di Puglia", mappa: "Via Piano San Giovanni 29, Canosa di Puglia" },
       { nome: "Mare in Terra", tipo: "Ristorante · Cucina di mare", igUser: "mareinterra", citta: "Canosa di Puglia", mappa: "Corso San Sabino 92, Canosa di Puglia" },
       { nome: "Osteria Vinàlia", tipo: "Osteria · Cucina pugliese", igUser: "", citta: "Canosa di Puglia", mappa: "Corso San Sabino 11, Canosa di Puglia" },
       { nome: "New Oberdan Risto Pub", tipo: "Risto Pub · Osteria & Pizzeria", igUser: "", citta: "Canosa di Puglia", mappa: "Via Guglielmo Oberdan 10, Canosa di Puglia" },
-      { nome: "Saint Patrick", tipo: "Irish Pub · Musica dal vivo", igUser: "saint_patrick_barletta", citta: "Barletta", mappa: "Via Cialdini 17, Barletta" },
-      { nome: "Collextro Food Art", tipo: "Ristorante · Eventi", igUser: "collexstro", citta: "Canosa di Puglia", mappa: "Collextro Food Art, Canosa di Puglia" },
-      { nome: "Aphelion Club", tipo: "Discoteca · DJ Set", igUser: "aphelion.club", citta: "Trani", mappa: "Aphelion Club, Trani" },
-      { nome: "Santo Graal", tipo: "Pub · Musica", igUser: "santograaltrani", citta: "Trani", mappa: "Via Santa Maria 4, Trani" },
-      { nome: "Divine Club", tipo: "Discoteca · DJ Set", igUser: "divineclub.it", citta: "Bisceglie", mappa: "Divine Club, Bisceglie" },
-      { nome: "Lion's Bar Pizzeria", tipo: "Bar · Pizzeria & Serate", igUser: "lions_bar_pizzeria", citta: "Foggia", mappa: "Lion's Bar Pizzeria, Foggia" },
-      { nome: "Minami Restaurant & Lounge", tipo: "Lounge · Ristorante", igUser: "minamilounge", citta: "Manfredonia", mappa: "Piazza Daino 1, Manfredonia" }
+      { nome: "Saint Patrick", tipo: "Irish Pub · Musica dal vivo", igUser: "saint_patrick_barletta", citta: "Barletta", mappa: "Via Cialdini 17, Barletta", fonte: "https://2night.it/barletta/" },
+      { nome: "Collextro Food Art", tipo: "Ristorante · Eventi", igUser: "collexstro", citta: "Canosa di Puglia", mappa: "Collextro Food Art, Canosa di Puglia", fonte: "https://www.collextrofoodart.com/eventi" },
+      { nome: "Aphelion Club", tipo: "Discoteca · DJ Set", igUser: "aphelion.club", citta: "Trani", mappa: "Aphelion Club, Trani", fonte: "https://xceed.me/it/trani/venue/aphelion-club-1" },
+      { nome: "Santo Graal", tipo: "Pub · Musica", igUser: "santograaltrani", citta: "Trani", mappa: "Via Santa Maria 4, Trani", fonte: "https://iltaccodibacco.it/trani/santo-graal/" },
+      { nome: "Divine Club", tipo: "Discoteca · DJ Set", igUser: "divineclub.it", citta: "Bisceglie", mappa: "Divine Club, Bisceglie", fonte: "https://nightz.it/locali/divine-club/" },
+      { nome: "Lion's Bar Pizzeria", tipo: "Bar · Pizzeria & Serate", igUser: "lions_bar_pizzeria", citta: "Foggia", mappa: "Lion's Bar Pizzeria, Foggia", fonte: "https://www.instagram.com/lions_bar_pizzeria/" },
+      { nome: "Minami Restaurant & Lounge", tipo: "Lounge · Ristorante", igUser: "minamilounge", citta: "Manfredonia", mappa: "Piazza Daino 1, Manfredonia", fonte: "https://manfredoniaeventi.com/luogo/minami-restaurant-lounge/" },
+      { nome: "Blubar", tipo: "Locale censito", citta: "Cerignola", igUser: "", mappa: "Blubar, Cerignola", fonte: "https://lapugliashopping.it/attivita/blubar-bar-cerignola-fg/", pista: true },
+      { nome: "Villa Torre Quarto", tipo: "Enogastronomia", citta: "Cerignola", igUser: "", mappa: "Villa Torre Quarto, Cerignola", fonte: "https://www.villatorrequarto.it/", pista: true },
+      { nome: "Agriturismo Moschella", tipo: "Enogastronomia", citta: "Cerignola", igUser: "", mappa: "Agriturismo Moschella, Cerignola", fonte: "https://www.agriturismomoschella.com/", pista: true },
+      { nome: "Bramo", tipo: "Bistrot · Degustazioni", citta: "Cerignola", igUser: "bramo_120", mappa: "Via Don Minzoni 120, Cerignola", fonte: "https://iltaccodibacco.it/en/puglia/eventi/303363.html" },
+      { nome: "Generi Alimentari", tipo: "Locale censito", citta: "Cerignola", igUser: "", mappa: "Generi Alimentari, Cerignola", fonte: "https://2night.it/0b41d5-/aperitivi-cerignola-piu-glamour.html", pista: true },
+      { nome: "Il Paladino", tipo: "Locale censito", citta: "Cerignola", igUser: "", mappa: "Il Paladino, Cerignola", fonte: "https://www.tripadvisor.it/Restaurant_Review-g1913931-d5853981-Reviews-Il_Paladino-Cerignola_Province_of_Foggia_Puglia.html", pista: true },
+      { nome: "L'Arcimboldo", tipo: "Locale censito", citta: "Cerignola", igUser: "", mappa: "L'Arcimboldo, Cerignola", fonte: "https://www.sluurpy.it/cerignola/ristorante/98879/pub-birreria-l-arcimboldo", pista: true },
+      { nome: "Pikò", tipo: "Locale censito", citta: "Cerignola", igUser: "", mappa: "Pikò, Cerignola", fonte: "https://angelipierre.it/discoteca/piko-di-cerignola/", pista: true },
+      { nome: "Mandwinery", tipo: "Enogastronomia", citta: "Cerignola", igUser: "", mappa: "Mandwinery, Cerignola", fonte: "https://www.sommelierpuglia.it/convenzioni-con-ais-puglia/", pista: true },
+      { nome: "Botanical 22", tipo: "Locale censito", citta: "Cerignola", igUser: "", mappa: "Botanical 22, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Birreria con vizio di cucina", tipo: "Locale censito", citta: "Cerignola", igUser: "", mappa: "Birreria con vizio di cucina, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Caffetteria Blanco", tipo: "Locale censito", citta: "Cerignola", igUser: "", mappa: "Caffetteria Blanco, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Figli di Puglia", tipo: "Locale censito", citta: "Cerignola", igUser: "", mappa: "Figli di Puglia, Cerignola", fonte: "https://comune.cerignola.fg.it/vivere-il-comune/luoghi/ristorante-figli-di-puglia/", pista: true },
+      { nome: "Bar Giuliano", tipo: "Locale censito", citta: "Cerignola", igUser: "", mappa: "Bar Giuliano, Cerignola", fonte: "https://www.lanotiziaweb.it/1-cerignola-e-casa-il-primo-di-una-serie-di-eventi-che-promuovono-il-territorio/", pista: true },
+      { nome: "3punto0", tipo: "Locale censito", citta: "Cerignola", igUser: "", mappa: "3punto0, Cerignola", fonte: "https://www.blog.puglia.it/ceriwine-cerignola-festival-produzioni-locali-2026/", pista: true },
+      { nome: "American Bar", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "American Bar, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Bar Royal", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bar Royal, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Bar 5 Stelle", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bar 5 Stelle, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Bar Atzori", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bar Atzori, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Bar Jolly", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bar Jolly, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Bar K2 Centro", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bar K2 Centro, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Bar K2 Mounty", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bar K2 Mounty, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Bar Little Women", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bar Little Women, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Bar Oasi", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bar Oasi, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Bar Parisien", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bar Parisien, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Bar Pasticceria Graziano", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bar Pasticceria Graziano, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Bar Pasticceria Ideal Bar", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bar Pasticceria Ideal Bar, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Bar Portico delle Grazie", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bar Portico delle Grazie, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Bar Preziosa", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bar Preziosa, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Bar Reale", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bar Reale, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Bar Roma Junior", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bar Roma Junior, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Bar Roosevelt", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bar Roosevelt, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Bar Ruocco", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "bar_ruocco_dal1882", mappa: "Corso Giuseppe Garibaldi 32, Cerignola", fonte: "https://restaurantguru.it/Bar-Ruocco-Cerignola" },
+      { nome: "Bar Teasto", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bar Teasto, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Bar Tiffany", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "bartiffanycerignola", mappa: "Corso Aldo Moro 165, Cerignola", fonte: "https://restaurantguru.it/Bar-Tiffany-Cerignola" },
+      { nome: "Bar Tortorella", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bar Tortorella, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Bar Valentina", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bar Valentina, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Bar dell'Angolo", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bar dell'Angolo, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Caffetteria Visentin", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Caffetteria Visentin, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Caffetteria dell'Antico Corso", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Caffetteria dell'Antico Corso, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Caffè Pasticceria Hilton", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Caffè Pasticceria Hilton, Cerignola", fonte: "https://www.aperitribe.com/aperitivo/cerignola", pista: true },
+      { nome: "Cafè Zenith", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Cafè Zenith, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/bars", pista: true },
+      { nome: "Bar Lorusso", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bar Lorusso, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/bars", pista: true },
+      { nome: "Bo Bar", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bo Bar, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/bars", pista: true },
+      { nome: "Hold'Em Cafè", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Hold'Em Cafè, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/bars", pista: true },
+      { nome: "Maxi Luxury Bar", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Maxi Luxury Bar, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/bars", pista: true },
+      { nome: "Bar Caffetteria Sant'Antonio", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Bar Caffetteria Sant'Antonio, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/bars", pista: true },
+      { nome: "Caffè De' Medici", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Caffè De' Medici, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/bars", pista: true },
+      { nome: "Caffè Bistrò La Coincidenza", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Caffè Bistrò La Coincidenza, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/bars", pista: true },
+      { nome: "Xò2", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Xò2, Cerignola", fonte: "https://trova-aperto.it/cerignola/bar", pista: true },
+      { nome: "Snack&Go H24", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Snack&Go H24, Cerignola", fonte: "https://trova-aperto.it/cerignola/bar", pista: true },
+      { nome: "Night&Day", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Night&Day, Cerignola", fonte: "https://trova-aperto.it/cerignola/bar", pista: true },
+      { nome: "La Villetta Caffè", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "La Villetta Caffè, Cerignola", fonte: "https://trova-aperto.it/cerignola/bar", pista: true },
+      { nome: "Caffetteria Vannulli", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Caffetteria Vannulli, Cerignola", fonte: "https://trova-aperto.it/cerignola/bar", pista: true },
+      { nome: "Cin Cin Bar", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Cin Cin Bar, Cerignola", fonte: "https://trova-aperto.it/cerignola/bar", pista: true },
+      { nome: "Crema & Cioccolato", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Crema & Cioccolato, Cerignola", fonte: "https://trova-aperto.it/cerignola/bar", pista: true },
+      { nome: "KARMAcafè", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "KARMAcafè, Cerignola", fonte: "https://trova-aperto.it/cerignola/bar", pista: true },
+      { nome: "Harmonycafe", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Harmonycafe, Cerignola", fonte: "https://dovelotrovo.com/en/cerignola/categoria/bar-e-caffe", pista: true },
+      { nome: "Caffetteria Olimpia", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "Caffetteria Olimpia, Cerignola", fonte: "https://dovelotrovo.com/en/cerignola/categoria/bar-e-caffe", pista: true },
+      { nome: "MokaMokacaffè", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "MokaMokacaffè, Cerignola", fonte: "https://dovelotrovo.com/en/cerignola/categoria/bar-e-caffe", pista: true },
+      { nome: "New York Cafè", tipo: "Bar · Aperitivi", citta: "Cerignola", igUser: "", mappa: "New York Cafè, Cerignola", fonte: "https://dovelotrovo.com/en/cerignola/categoria/bar-e-caffe", pista: true },
+      { nome: "Irish Bar", tipo: "Pub", citta: "Cerignola", igUser: "", mappa: "Irish Bar, Cerignola", fonte: "https://mychefradio.com/locali/irish-bar/", pista: true },
+      { nome: "Silver Devil Pub", tipo: "Pub", citta: "Cerignola", igUser: "", mappa: "Silver Devil Pub, Cerignola", fonte: "https://mychefradio.com/locali/irish-bar/", pista: true },
+      { nome: "Xò Café", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Xò Café, Cerignola", fonte: "https://ristoranti-vicino-a-me.it/citta/cerignola/", pista: true },
+      { nome: "Vineria Tristano", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Vineria Tristano, Cerignola", fonte: "https://ristoranti-vicino-a-me.it/citta/cerignola/", pista: true },
+      { nome: "Braciamo", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Braciamo, Cerignola", fonte: "https://ristoranti-vicino-a-me.it/citta/cerignola/", pista: true },
+      { nome: "Levante Pizza Experience", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Levante Pizza Experience, Cerignola", fonte: "https://ristoranti-vicino-a-me.it/citta/cerignola/", pista: true },
+      { nome: "La Bottega della Pizza di Francesco Mastino", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "La Bottega della Pizza di Francesco Mastino, Cerignola", fonte: "https://ristoranti-vicino-a-me.it/citta/cerignola/", pista: true },
+      { nome: "Dolce Mare gastronomia friggitoria", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Dolce Mare gastronomia friggitoria, Cerignola", fonte: "https://ristoranti-vicino-a-me.it/citta/cerignola/", pista: true },
+      { nome: "Mc Döner Kebab", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Mc Döner Kebab, Cerignola", fonte: "https://ristoranti-vicino-a-me.it/citta/cerignola/", pista: true },
+      { nome: "Regina Pizzeria", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Regina Pizzeria, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/restaurants", pista: true },
+      { nome: "Pizzeria 400gradi", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Pizzeria 400gradi, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/restaurants", pista: true },
+      { nome: "Pizzeria Dolce Vita", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Pizzeria Dolce Vita, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/restaurants", pista: true },
+      { nome: "Pizzeria Quattro Archi", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Pizzeria Quattro Archi, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/restaurants", pista: true },
+      { nome: "Verve Restaurant", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Verve Restaurant, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/restaurants", pista: true },
+      { nome: "Somnia Pizza & Burger Ritrovo", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Somnia Pizza & Burger Ritrovo, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/restaurants", pista: true },
+      { nome: "Rock & Roll Pizza", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Rock & Roll Pizza, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/restaurants", pista: true },
+      { nome: "L'Incontro", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "L'Incontro, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/restaurants", pista: true },
+      { nome: "L'Incontro 2.0", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "L'Incontro 2.0, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/restaurants", pista: true },
+      { nome: "Pronto in Tavola", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Pronto in Tavola, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/restaurants", pista: true },
+      { nome: "Plebiscito 77", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Plebiscito 77, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/restaurants", pista: true },
+      { nome: "La Grotta di Pulcinella", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "La Grotta di Pulcinella, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/restaurants", pista: true },
+      { nome: "Pizzeria al Castello da Francesco", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Pizzeria al Castello da Francesco, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/restaurants", pista: true },
+      { nome: "Lo Chalet", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Lo Chalet, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/restaurants", pista: true },
+      { nome: "Pizzeria Il Pomodorino", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Pizzeria Il Pomodorino, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/restaurants", pista: true },
+      { nome: "Gambero d'Oro", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Gambero d'Oro, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/restaurants", pista: true },
+      { nome: "Lo Spigolo 16", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Lo Spigolo 16, Cerignola", fonte: "https://eatoutmap.com/it/italy/cerignola/amenity/outdoor-seating", pista: true },
+      { nome: "Panzaró Food & Beer", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Panzaró Food & Beer, Cerignola", fonte: "https://eatoutmap.com/it/italy/cerignola/amenity/outdoor-seating", pista: true },
+      { nome: "Bistrò 24", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Bistrò 24, Cerignola", fonte: "https://eatoutmap.com/it/italy/cerignola/amenity/outdoor-seating", pista: true },
+      { nome: "Dolci Momenti", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Dolci Momenti, Cerignola", fonte: "https://eatoutmap.com/it/italy/cerignola/amenity/outdoor-seating", pista: true },
+      { nome: "Pasticceria Sud", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Pasticceria Sud, Cerignola", fonte: "https://eatoutmap.com/it/italy/cerignola/amenity/outdoor-seating", pista: true },
+      { nome: "Al Ghiottone", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Al Ghiottone, Cerignola", fonte: "https://comune.cerignola.fg.it/locali-pubblici/", pista: true },
+      { nome: "Pizzeria Bella Napoli", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Pizzeria Bella Napoli, Cerignola", fonte: "https://comune.cerignola.fg.it/locali-pubblici/", pista: true },
+      { nome: "Pizzeria dei Mille", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Pizzeria dei Mille, Cerignola", fonte: "https://comune.cerignola.fg.it/locali-pubblici/", pista: true },
+      { nome: "Pizzeria Giro Pizza", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Pizzeria Giro Pizza, Cerignola", fonte: "https://comune.cerignola.fg.it/locali-pubblici/", pista: true },
+      { nome: "Pizzeria I Tre Comignoli", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Pizzeria I Tre Comignoli, Cerignola", fonte: "https://comune.cerignola.fg.it/locali-pubblici/", pista: true },
+      { nome: "Pizzeria La Bruschetta", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Pizzeria La Bruschetta, Cerignola", fonte: "https://comune.cerignola.fg.it/locali-pubblici/", pista: true },
+      { nome: "Pizzeria La Fontana", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Pizzeria La Fontana, Cerignola", fonte: "https://comune.cerignola.fg.it/locali-pubblici/", pista: true },
+      { nome: "Al Vecchio Casello", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Al Vecchio Casello, Cerignola", fonte: "https://comune.cerignola.fg.it/locali-pubblici/", pista: true },
+      { nome: "Ristorante Al Cantuccio", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Ristorante Al Cantuccio, Cerignola", fonte: "https://comune.cerignola.fg.it/locali-pubblici/", pista: true },
+      { nome: "L'Antico Uliveto", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "L'Antico Uliveto, Cerignola", fonte: "https://comune.cerignola.fg.it/locali-pubblici/", pista: true },
+      { nome: "Ristorante La Chiocciola", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Ristorante La Chiocciola, Cerignola", fonte: "https://comune.cerignola.fg.it/locali-pubblici/", pista: true },
+      { nome: "Laveronese Risto", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Laveronese Risto, Cerignola", fonte: "https://comune.cerignola.fg.it/locali-pubblici/", pista: true },
+      { nome: "Atelier il Mago dei Fornelli", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Atelier il Mago dei Fornelli, Cerignola", fonte: "https://comune.cerignola.fg.it/locali-pubblici/", pista: true },
+      { nome: "Il Caminetto", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Il Caminetto, Cerignola", fonte: "https://comune.cerignola.fg.it/locali-pubblici/", pista: true },
+      { nome: "Ristorante Pizzeria Il Duomo", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Ristorante Pizzeria Il Duomo, Cerignola", fonte: "https://comune.cerignola.fg.it/locali-pubblici/", pista: true },
+      { nome: "Mò Mò", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Mò Mò, Cerignola", fonte: "https://eatoutmap.com/it/italy/cerignola/cuisine/pizza", pista: true },
+      { nome: "Tutti Pazzi per la Pizza", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Tutti Pazzi per la Pizza, Cerignola", fonte: "https://eatoutmap.com/it/italy/cerignola/cuisine/pizza", pista: true },
+      { nome: "Special Pizza", tipo: "Ristorazione", citta: "Cerignola", igUser: "", mappa: "Special Pizza, Cerignola", fonte: "https://eatoutmap.com/it/italy/cerignola/cuisine/pizza", pista: true },
+      { nome: "Giardini Jemma Resort", tipo: "Location · Ricevimenti", citta: "Cerignola", igUser: "", mappa: "Giardini Jemma Resort, Cerignola", fonte: "https://www.misterimprese.it/puglia/foggia/cerignola/ricevimenti-e-banchetti-sale-e-servizi.html", pista: true },
+      { nome: "Villa Eden", tipo: "Location · Ricevimenti", citta: "Cerignola", igUser: "", mappa: "Villa Eden, Cerignola", fonte: "https://www.misterimprese.it/puglia/foggia/cerignola/ricevimenti-e-banchetti-sale-e-servizi.html", pista: true },
+      { nome: "Torre Giulia", tipo: "Location · Ricevimenti", citta: "Cerignola", igUser: "", mappa: "Torre Giulia, Cerignola", fonte: "https://www.misterimprese.it/puglia/foggia/cerignola/ricevimenti-e-banchetti-sale-e-servizi.html", pista: true },
+      { nome: "Torre Brayda", tipo: "Location · Ricevimenti", citta: "Cerignola", igUser: "", mappa: "Torre Brayda, Cerignola", fonte: "https://www.misterimprese.it/puglia/foggia/cerignola/ricevimenti-e-banchetti-sale-e-servizi.html", pista: true },
+      { nome: "Tenuta Santa Maria", tipo: "Location · Ricevimenti", citta: "Cerignola", igUser: "", mappa: "Tenuta Santa Maria, Cerignola", fonte: "https://www.misterimprese.it/puglia/foggia/cerignola/ricevimenti-e-banchetti-sale-e-servizi.html", pista: true },
+      { nome: "Masseria San Lorenzo", tipo: "Location · Ricevimenti", citta: "Cerignola", igUser: "", mappa: "Masseria San Lorenzo, Cerignola", fonte: "https://www.misterimprese.it/puglia/foggia/cerignola/ricevimenti-e-banchetti-sale-e-servizi.html", pista: true },
+      { nome: "Atrio22", tipo: "Club · DJ set", citta: "Barletta", igUser: "atrio22", mappa: "Via Leonardo da Vinci 15, Barletta", fonte: "https://seratina.org/eventi/DgpSnlcCLcT_3_1796688012" },
+      { nome: "Suara Beach Club", tipo: "Beach club · DJ set", citta: "Barletta", igUser: "suara_beachclub", mappa: "Litoranea di Levante 100a, Barletta", fonte: "https://linktr.ee/suarabeach" },
+      { nome: "Bohémien Rock House Cafè", tipo: "Locale · Appuntamenti", citta: "Barletta", igUser: "", mappa: "Bohémien Rock House Cafè, Barletta", fonte: "https://iltaccodibacco.it/puglia/eventi/337667.html" },
+      { nome: "Cialuna", tipo: "Locale · Appuntamenti", citta: "Barletta", igUser: "", mappa: "Cialuna, Barletta", fonte: "https://iltaccodibacco.it/barletta/cialuna/" },
+      { nome: "Masque Arte e Ristoro", tipo: "Locale · Appuntamenti", citta: "Barletta", igUser: "", mappa: "Masque Arte e Ristoro, Barletta", fonte: "https://2night.it/743a3e-/eventi-serate-locali-bat-barletta-andria-trani-weekend.html" },
+      { nome: "Baia Nhà", tipo: "Locale · Appuntamenti", citta: "Trani", igUser: "", mappa: "Baia Nhà, Trani", fonte: "https://xceed.me/it/trani/venue/baia-nha" },
+      { nome: "Cala Mariposa", tipo: "Locale · Appuntamenti", citta: "Trani", igUser: "", mappa: "Cala Mariposa, Trani", fonte: "https://www.kodocollective.it/" },
+      { nome: "Gota Restaurant & Beach Bar", tipo: "Locale · Appuntamenti", citta: "Trani", igUser: "gota_trani", mappa: "Gota Restaurant & Beach Bar, Trani", fonte: "https://2night.it/8ddcba-/capodanno-2026-gota-trani.html" },
+      { nome: "Senza Fretta", tipo: "Locale · Appuntamenti", citta: "Trani", igUser: "", mappa: "Senza Fretta, Trani", fonte: "https://2night.it/743a3e-/eventi-serate-locali-bat-barletta-andria-trani-weekend.html" },
+      { nome: "Momò Masseria Urbana", tipo: "Locale · Appuntamenti", citta: "Trani", igUser: "", mappa: "Momò Masseria Urbana, Trani", fonte: "https://2night.it/5e0f64-/capodanno-2026-momo-masseria-urbana.html" },
+      { nome: "Labosan Sushi Bar", tipo: "Locale · Appuntamenti", citta: "Trani", igUser: "", mappa: "Labosan Sushi Bar, Trani", fonte: "https://2night.it/5e0f64-/capodanno-2026-labo-san-trani.html" },
+      { nome: "Villa Santelia", tipo: "Locale · Appuntamenti", citta: "Trani", igUser: "", mappa: "Villa Santelia, Trani", fonte: "https://2night.it/8ddcba-/capodanno-2026-villa-santelia.html" },
+      { nome: "Lampare al Fortino", tipo: "Locale · Appuntamenti", citta: "Trani", igUser: "", mappa: "Lampare al Fortino, Trani", fonte: "https://2night.it/8ddcba-/capodanno-2026-le-lampare-trani.html" },
+      { nome: "Idol Club", tipo: "Locale · Appuntamenti", citta: "Bisceglie", igUser: "", mappa: "Idol Club, Bisceglie", fonte: "https://www.ticketsms.it/location/Idol-Club" },
+      { nome: "Ferus Pub", tipo: "Locale · Appuntamenti", citta: "Bisceglie", igUser: "", mappa: "Ferus Pub, Bisceglie", fonte: "https://iltaccodibacco.it/bisceglie/ferus-pub" },
+      { nome: "Da Sergio e Davide", tipo: "Locale · Appuntamenti", citta: "Bisceglie", igUser: "", mappa: "Da Sergio e Davide, Bisceglie", fonte: "https://iltaccodibacco.it/puglia/eventi/337373.html" },
+      { nome: "Trapetum", tipo: "Locale · Appuntamenti", citta: "Bisceglie", igUser: "", mappa: "Trapetum, Bisceglie", fonte: "https://rankings.drwhyquizlive.com/events/find?district=16&lang=it&nation=108&nresults=20&page=1&post=true&province=110&query=" },
+      { nome: "Wide Bistrot", tipo: "Locale · Appuntamenti", citta: "Bisceglie", igUser: "", mappa: "Wide Bistrot, Bisceglie", fonte: "https://2night.it/8ddcba-/capodanno-2026-wide-bistrot.html" },
+      { nome: "GH", tipo: "Locale · Appuntamenti", citta: "Bisceglie", igUser: "", mappa: "GH, Bisceglie", fonte: "https://2night.it/743a3e-/eventi-serate-locali-bat-barletta-andria-trani-weekend.html" },
+      { nome: "Billà Ristorante", tipo: "Locale · Appuntamenti", citta: "Bisceglie", igUser: "", mappa: "Billà Ristorante, Bisceglie", fonte: "https://2night.it/743a3e-/eventi-serate-locali-bat-barletta-andria-trani-weekend.html" },
+      { nome: "Happy Days", tipo: "Locale · Appuntamenti", citta: "Bisceglie", igUser: "", mappa: "Happy Days, Bisceglie", fonte: "https://2night.it/8ddcba-/capodanno-2026-ristorante-happy-days-bisceglie.html" },
+      { nome: "Meduza", tipo: "Ristorante · Club", citta: "Bisceglie", igUser: "meduzabisceglie", mappa: "Via Porto 27, Bisceglie", fonte: "https://es.restaurantguru.com/Meduza-Bisceglie-Pizzeria-and-Braceria-Bisceglie" },
+      { nome: "Remì", tipo: "Locale · Appuntamenti", citta: "Bisceglie", igUser: "", mappa: "Remì, Bisceglie", fonte: "https://2night.it/8ddcba-/cenone-san-silvestro-2026-remi.html" },
+      { nome: "Café des Artistes", tipo: "Locale · Appuntamenti", citta: "Manfredonia", igUser: "", mappa: "Café des Artistes, Manfredonia", fonte: "https://manfredoniaeventi.com/luogo/cafe-des-artistes/" },
+      { nome: "Al Molo 20", tipo: "Locale · Appuntamenti", citta: "Manfredonia", igUser: "", mappa: "Al Molo 20, Manfredonia", fonte: "https://manfredoniaeventi.com/organizzatore/al-molo-20/" },
+      { nome: "Movida Bistrot", tipo: "Locale · Appuntamenti", citta: "Manfredonia", igUser: "", mappa: "Movida Bistrot, Manfredonia", fonte: "https://www.manfredoniaeventi.com/luogo/bar-movida/" },
+      { nome: "Maiorano Boutique Hotel", tipo: "Locale · Appuntamenti", citta: "Manfredonia", igUser: "", mappa: "Maiorano Boutique Hotel, Manfredonia", fonte: "https://www.hotelmaiorano.it/eventi/" },
+      { nome: "Vetus Vallum", tipo: "Locale · Appuntamenti", citta: "Manfredonia", igUser: "", mappa: "Vetus Vallum, Manfredonia", fonte: "https://manfredoniaeventi.com/evento/marechia-xmas-night-2026-dj-set-con-ambro-e-cyrox-manfredonia-19-dicembre-2026/" },
+      { nome: "Calamarando", tipo: "Ristorante · Serate musicali", citta: "Manfredonia", igUser: "calamarando", mappa: "Lungomare Nazario Sauro 19, Manfredonia", fonte: "https://manfredoniaeventi.com/evento/dinner-in-music-calamarando-con-maurizio-florio-dj-manfredonia-4-dicembre-2026/" },
+      { nome: "Tartaruga Bar & Games", tipo: "Pub · Serate", citta: "Manfredonia", igUser: "club_tartaruga_", mappa: "Via Pasubio 2/G, Manfredonia", fonte: "https://manfredoniaeventi.com/evento/tombolata-party-al-tartaruga-bar-games-manfredonia-16-dicembre-2026/" },
+      { nome: "Papone 2.0", tipo: "Pub · Serate", citta: "Foggia", igUser: "papone2.0", mappa: "Via Trinitapoli 24, Foggia", fonte: "https://restaurantguru.it/Papone-20-Foggia" },
+      { nome: "Copa Pan Pub", tipo: "Pub · Serate", citta: "Bisceglie", igUser: "copapanpub", mappa: "Via Cristoforo Colombo 6, Bisceglie", fonte: "https://restaurantguru.it/Copa-Pan-Bisceglie" },
+      { nome: "Villa Artemide", tipo: "Location · Eventi", citta: "Manfredonia", igUser: "", mappa: "San Salvatore, Vicolo dei Noci 2, Manfredonia", fonte: "https://villaartemide.it/" },
+      { nome: "Quota 7", tipo: "Locale · Appuntamenti", citta: "Manfredonia", igUser: "", mappa: "Quota 7, Manfredonia", fonte: "https://www.manfredoniaeventi.com/evento/sapori-e-musica-saxmoods-live-quota-7-manfredonia-27-novembre-2026/" },
+      { nome: "Jon Bull", tipo: "Locale · Appuntamenti", citta: "Manfredonia", igUser: "", mappa: "Jon Bull, Manfredonia", fonte: "https://rankings.drwhyquizlive.com/events/find?district=16&lang=it&nation=108&nresults=20&page=1&post=true&province=71&query=" },
+      { nome: "Il Cielo in una Stanza", tipo: "Locale · Appuntamenti", citta: "Manfredonia", igUser: "", mappa: "Il Cielo in una Stanza, Manfredonia", fonte: "https://manfredoniaeventi.com/evento/christmas-party-2026-caribe-dance-academy-universo-manfredonia-manfredonia-19-dicembre-2026/" },
+      { nome: "Vitanova Bistrot", tipo: "Locale · Appuntamenti", citta: "Manfredonia", igUser: "", mappa: "Vitanova Bistrot, Manfredonia", fonte: "https://www.manfredoniaeventi.com/evento/friday-dinner-cena-after-dinner-vitanova-bistrot-manfredonia-27-novembre-2026/" },
+      { nome: "Acquolina Food Boutique", tipo: "Locale · Appuntamenti", citta: "Foggia", igUser: "", mappa: "Acquolina Food Boutique, Foggia", fonte: "https://www.instagram.com/reel/DgCxHY8NPdN/" },
+      { nome: "Rotarott", tipo: "Locale · Appuntamenti", citta: "Foggia", igUser: "", mappa: "Rotarott, Foggia", fonte: "https://www.kodocollective.it/" },
+      { nome: "Al Posto Giusto", tipo: "Locale · Appuntamenti", citta: "Foggia", igUser: "", mappa: "Al Posto Giusto, Foggia", fonte: "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it" },
+      { nome: "Movida Cafè", tipo: "Cocktail bar · DJ set", citta: "Orta Nova", igUser: "movidacafe_ortanova", mappa: "Movida Cafè, Orta Nova", fonte: "https://restaurantguru.it/Movida-Orta-Nova" },
+      { nome: "Jolie le Club", tipo: "Locale · Appuntamenti", citta: "Canosa di Puglia", igUser: "", mappa: "Jolie le Club, Canosa di Puglia", fonte: "https://iltaccodibacco.it/canosa-di-puglia/jolie-le-club" },
+      { nome: "Twins Risto Show", tipo: "Risto show · Eventi", citta: "Canosa di Puglia", igUser: "twinsristo", mappa: "Via Lavello 42, Canosa di Puglia", fonte: "https://restaurantguru.it/Twins-Canosa-di-Puglia" },
+      { nome: "Caveau19", tipo: "Locale · Appuntamenti", citta: "Canosa di Puglia", igUser: "", mappa: "Caveau19, Canosa di Puglia", fonte: "https://buzzeventmap.com/eventi/barletta-andria-trani/canosa-di-puglia" },
+      { nome: "Musa", tipo: "Locale · Appuntamenti", citta: "Canosa di Puglia", igUser: "", mappa: "Musa, Canosa di Puglia", fonte: "https://canosaweb.it/notizie/canosa-tutto-pronto-per-lesordio-del-format-the-voices-on-air/" },
+      { nome: "The Hangover", tipo: "Pub · Drink & Food", citta: "Stornara", igUser: "thehangoverdrinkandfood", mappa: "Piazza Repubblica 7, Stornara", fonte: "https://es.restaurantguru.com/The-Hangover-Drink-and-Food-Stornara" },
+      { nome: "Tan.Nico Eno Bistrot", tipo: "Locale · Appuntamenti", citta: "Stornara", igUser: "", mappa: "Tan.Nico Eno Bistrot, Stornara", fonte: "https://iltaccodibacco.it/puglia/events/2021-07-16/" },
+      { nome: "The Garrison Pub", tipo: "Pub · Serate", citta: "Stornarella", igUser: "", mappa: "Largo Giuseppe Mazzini 3, Stornarella", fonte: "https://restaurantguru.it/THE-GARRISON-PUB-Stornarella" },
+      { nome: "La Taverna del Cappio", tipo: "Locale · Appuntamenti", citta: "Trinitapoli", igUser: "", mappa: "La Taverna del Cappio, Trinitapoli", fonte: "https://rankings.drwhyquizlive.com/events/pub/6aff274d7796b311c8fa7523?lang=it" },
+      { nome: "Butterfly Cafè", tipo: "Cocktail bar · Serate", citta: "Trinitapoli", igUser: "butterflycafe_puglia", mappa: "Viale Europa 63, Trinitapoli", fonte: "https://restaurantguru.it/Butterfly-cafe-Trinitapoli" },
+      { nome: "Capricci", tipo: "Locale · Appuntamenti", citta: "Trinitapoli", igUser: "", mappa: "Capricci, Trinitapoli", fonte: "https://buzzeventmap.com/eventi/barletta-andria-trani/trinitapoli/dicembre" },
+      { nome: "Cialuna Caffè", tipo: "Locale · Appuntamenti", citta: "San Ferdinando di Puglia", igUser: "", mappa: "Cialuna Caffè, San Ferdinando di Puglia", fonte: "https://2night.it/cialuna-caffe-san-ferdinando-di-puglia.html" },
+      { nome: "Lunida Club", tipo: "Locale · Appuntamenti", citta: "San Ferdinando di Puglia", igUser: "", mappa: "Lunida Club, San Ferdinando di Puglia", fonte: "https://restaurantguru.it/Lunida-Club-San-Ferdinando-di-Puglia" },
+      { nome: "Montereale Dinner's Wine", tipo: "Locale · Appuntamenti", citta: "Carapelle", igUser: "", mappa: "Montereale Dinner's Wine, Carapelle", fonte: "https://piatti.menu/restaurants/carapelle/montereale-dinners-wine" },
+      { nome: "Mambo Lounge Bar", tipo: "Cocktail bar · DJ set", citta: "Carapelle", igUser: "", mappa: "Via Alcide de Gasperi 15/17, Carapelle", fonte: "https://www.nightclubs1.com/IT/Carapelle/115990061110361/Mambo-Lounge-Bar" },
+      { nome: "Rock Bar", tipo: "Locale · Appuntamenti", citta: "Ascoli Satriano", igUser: "", mappa: "Rock Bar, Ascoli Satriano", fonte: "https://www.nuovaopinione.it/ascoli-satriano/bar/rock-bar-di-roberto-roccia-244437" },
+      { nome: "Gusto Ristopub", tipo: "Locale · Appuntamenti", citta: "Ascoli Satriano", igUser: "", mappa: "Gusto Ristopub, Ascoli Satriano", fonte: "https://restaurantguru.it/Gusto-Ascoli-Satriano" },
+      { nome: "Beveroni Jazzin' Club", tipo: "Locale · Appuntamenti", citta: "Minervino Murge", igUser: "", mappa: "Beveroni Jazzin' Club, Minervino Murge", fonte: "https://www.tripadvisor.it/Restaurant_Review-g1899370-d6959410-Reviews-Beveroni_Jazzin_Club-Minervino_Murge_Province_of_Barletta_Andria_Trani_Puglia.html" },
+      { nome: "Oasi Beach Club", tipo: "Locale · Appuntamenti", citta: "Margherita di Savoia", igUser: "", mappa: "Oasi Beach Club, Margherita di Savoia", fonte: "https://www.ticketsms.it/it/location/-margherita-di-savoia-5" },
+      { nome: "Freedom Beach", tipo: "Locale · Appuntamenti", citta: "Margherita di Savoia", igUser: "", mappa: "Freedom Beach, Margherita di Savoia", fonte: "https://www.spiagge.it/stabilimenti-balneari/10460-freedom-beach/" },
+      { nome: "Lido Apulia", tipo: "Locale · Appuntamenti", citta: "Margherita di Savoia", igUser: "", mappa: "Lido Apulia, Margherita di Savoia", fonte: "https://www.corriereofanto.it/?catid=216%3Afocus&id=4283%3Amargherita-lido-apulia-estate&view=article" },
+      { nome: "Nirvana Beach Club", tipo: "Locale · Appuntamenti", citta: "Zapponeta", igUser: "", mappa: "Nirvana Beach Club, Zapponeta", fonte: "https://www.spiagge.it/stabilimenti-balneari/14707-nirvana-disco-club/" },
+      { nome: "Jambo Club", tipo: "Locale · Appuntamenti", citta: "Zapponeta", igUser: "", mappa: "Jambo Club, Zapponeta", fonte: "https://restaurantguru.com/club-Zapponeta-t10" },
+      { nome: "Iguana Cafè", tipo: "Locale · Appuntamenti", citta: "Lavello", igUser: "", mappa: "Iguana Cafè, Lavello", fonte: "https://www.sluurpy.it/lavello/ristorante/9106359/iguana-caf%C3%A8" },
+      { nome: "Sahara Ristopub", tipo: "Locale · Appuntamenti", citta: "Lavello", igUser: "", mappa: "Sahara Ristopub, Lavello", fonte: "https://www.tripadvisor.it/Restaurant_Review-g2059171-d6802695-Reviews-or75-Sahara_Ristopub-Lavello_Province_of_Potenza_Basilicata.html" },
+      { nome: "Happy Days", tipo: "Locale · Appuntamenti", citta: "Melfi", igUser: "", mappa: "Happy Days, Melfi", fonte: "https://www.scoutmenu.it/dettagli-locale.php?id=1254" },
+      { nome: "Old Stories Pub", tipo: "Locale · Appuntamenti", citta: "Barile", igUser: "", mappa: "Old Stories Pub, Barile", fonte: "https://aziende.virgilio.it/locali-e-ritrovi/barile-pz/oldstoriesbarile" },
+      { nome: "Lux Pub & Grill", tipo: "Locale · Appuntamenti", citta: "Rapolla", igUser: "", mappa: "Lux Pub & Grill, Rapolla", fonte: "https://piatti.menu/restaurants/rapolla/lux-grill" },
+      { nome: "New Livingstone Pub", tipo: "Locale · Appuntamenti", citta: "Troia", igUser: "", mappa: "New Livingstone Pub, Troia", fonte: "https://www.visitmontidauni.it/it/rd/new-livingstone-pub" },
+      { nome: "La Belle Époque", tipo: "Locale · Appuntamenti", citta: "Lucera", igUser: "", mappa: "La Belle Époque, Lucera", fonte: "https://www.tripadvisor.it/Restaurant_Review-g662334-d24139680-Reviews-La_Belle_Epoque_Ristorante_E_Pizzeria_Bar_Pasticceria_Gelateria_Italiana-Lucera_.html" },
+      { nome: "Beercollo", tipo: "Locale · Appuntamenti", citta: "Andria", igUser: "", mappa: "Beercollo, Andria", fonte: "https://2night.it/2a60ae-/la-serata-musicale-perfetta-andria-ne-ha-per-tutti-gusti.html" },
+      { nome: "El Tapas de Poldo", tipo: "Locale · Appuntamenti", citta: "Andria", igUser: "", mappa: "El Tapas de Poldo, Andria", fonte: "https://2night.it/d69211-/migliori-locali-dove-ascoltare-musica-dal-vivo-barletta-andria-trani.html" },
+      { nome: "MóSto Bene", tipo: "Eno bistrot · Serate", citta: "Andria", igUser: "mo_sto_bene", mappa: "MóSto Bene, Andria", fonte: "https://linktr.ee/mo_sto_bene" },
+      { nome: "Qué Tal? Tapas & Drinks", tipo: "Locale · Appuntamenti", citta: "Andria", igUser: "", mappa: "Qué Tal? Tapas & Drinks, Andria", fonte: "https://2night.it/743a3e-/eventi-serate-locali-bat-barletta-andria-trani-weekend.html" },
+      { nome: "Evergreen", tipo: "Locale · Appuntamenti", citta: "Candela", igUser: "", mappa: "Evergreen, Candela", fonte: "https://garlini.it/evergreen/" },
+      { nome: "Calypso Lounge Bar", tipo: "Cocktail bar · Aperitivi", citta: "Canosa di Puglia", igUser: "calypso.loungebar", mappa: "Corso San Sabino 66, Canosa di Puglia", fonte: "https://linktr.ee/calypsoloungebar" },
+      { nome: "Luma Club", tipo: "Club · DJ set e live", citta: "Barletta", igUser: "", mappa: "Viale Regina Elena 100, Barletta", fonte: "https://www.barlettaviva.it/notizie/stasera-inaugura-luma-a-barletta/" },
+      { nome: "MIDI Sound Bar", tipo: "Cocktail bar · Musica", citta: "Trani", igUser: "midisoundbar", mappa: "Via Forges Davanzati 1/3, Trani", fonte: "https://www.nightclubs1.com/IT/Trani/525752523963349/MIDI-Sound-Bar" },
+      { nome: "Vyon Club", tipo: "Club · DJ set", citta: "Bisceglie", igUser: "vyon_club", mappa: "Via Copenaghen 2, Bisceglie", fonte: "https://nightz.it/eventi/aura-al-vyon-club/" },
+      { nome: "Dejavu Food & Drink", tipo: "Cocktail bar · Live e DJ set", citta: "Trani", igUser: "", mappa: "Via Attilio Lagalante 26/30, Trani", fonte: "https://lapugliashopping.it/attivita/dejavu-food-drink-bar-trani/" }
     ];
 
     let localiAttivi = [...LOCALI_CERIGNOLA_DEFAULT];
-    let queryLocali = "";
+    let queryLocali = "",eventiPerLocali=[];
+    const venuesCity=document.getElementById("venues-city"),venuesOnlyIg=document.getElementById("venues-only-ig"),venuesCensus=document.getElementById("venues-census");
 
     const venuesList = document.getElementById("venues-list");
     const venuesSearch = document.getElementById("venues-search");
@@ -2456,6 +2685,7 @@ html[data-csf-theme="dark"] #venues-drawer .venues-search::placeholder{color:#ea
     const venuesLauncher=document.getElementById("btn-open-venues");
     function apriDrawerLocali() {
       chiudiInstallazione(false);
+      renderLocali();
       venuesDrawer.removeAttribute("inert");
       venuesDrawer.classList.add("open");
       venuesBackdrop.classList.add("open");
@@ -2490,73 +2720,72 @@ html[data-csf-theme="dark"] #venues-drawer .venues-search::placeholder{color:#ea
     venuesBackdrop.addEventListener("click", chiudiDrawerLocali);
 
     function renderLocali() {
-      venuesList.innerHTML = "";
-      const totaleLocali = localiAttivi.length;
-      venuesCounter.textContent = `${totaleLocali} locali`;
-
-      const filtrati = localiAttivi.filter(loc => {
-        if (!queryLocali.trim()) return true;
-        const txt = `${loc.nome} ${loc.tipo} ${loc.citta || "Cerignola"}`.toLowerCase();
-        return txt.includes(queryLocali.toLowerCase().trim());
-      });
-
-      if (filtrati.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "venues-empty";
-        empty.textContent = "Nessun locale trovato con questo nome.";
-        venuesList.appendChild(empty);
-        return;
+      const norm=CsfEventTools.norm;
+      const cityOf=loc=>norm(loc.citta||"Cerignola");
+      const aliasLocali=new Map([["Gold Fashion","Gold Fashion Pub"],["Divine Club – Invernale","Divine Club"],["Gota","Gota Restaurant & Beach Bar"]].map(([a,b])=>[norm(a),norm(b)]));
+      const nomeLocale=n=>aliasLocali.get(norm(n))||norm(n);
+      const keyOf=loc=>nomeLocale(loc.nome)+"|"+cityOf(loc);
+      const ranked=new Map();
+      for(const ev of eventiPerLocali){
+        if(!serataMovida(ev))continue;
+        const key=nomeLocale(ev.luogo)+"|"+norm(ev.citta);
+        ranked.set(key,(ranked.get(key)||0)+1);
       }
-
-      filtrati.forEach(loc => {
-        const card = document.createElement("div");
-        card.className = "venue-card";
-
-        const name = document.createElement("p");
-        name.className = "venue-name";
-        name.textContent = loc.nome;
-
-        const tag = document.createElement("p");
-        tag.className = "venue-tag";
-        tag.textContent = `${loc.tipo} · ${loc.citta || "Cerignola"}`;
-
-        const actions = document.createElement("div");
-        actions.className = "venue-actions";
-
-        const instagramUrl = getInstagramUrl(loc.igUser);
-        if (instagramUrl) {
-          const igBtn = document.createElement("a");
-          igBtn.className = "btn-xs btn-ig";
-          igBtn.href = instagramUrl;
-          igBtn.target = "_blank";
-          igBtn.rel = "noopener noreferrer";
-          igBtn.textContent = "Instagram";
-          actions.appendChild(igBtn);
-        } else {
-          const stato = document.createElement("span");
-          stato.className = "venue-tag";
-          stato.textContent = "Profilo Instagram non verificato";
-          actions.appendChild(stato);
+      const relevant=loc=>Math.min(10,ranked.get(keyOf(loc))||0)*20+
+        (/discoteca|dj set|club|music pub|musica dal vivo|risto show/i.test(loc.tipo)?12:/pub|lounge|cocktail|serate|eventi/i.test(loc.tipo)?7:1)+(getInstagramUrl(loc.igUser)?3:0);
+      const seen=new Set(),handles=new Set();
+      const all=localiAttivi.filter(loc=>{
+        if(!loc?.nome)return false;
+        const k=keyOf(loc),ig=String(loc.igUser||"").toLowerCase();
+        if(seen.has(k)||(ig&&handles.has(cityOf(loc)+"|"+ig)))return false;
+        seen.add(k);if(ig)handles.add(cityOf(loc)+"|"+ig);return true;
+      }).sort((a,b)=>distanzaAgenda(a.citta||"Cerignola")-distanzaAgenda(b.citta||"Cerignola")||
+        cityOf(a).localeCompare(cityOf(b),"it")||Number(!!a.pista)-Number(!!b.pista)||relevant(b)-relevant(a)||a.nome.localeCompare(b.nome,"it"));
+      const previousCity=venuesCity.value;
+      const cities=new Map(all.map(loc=>[cityOf(loc),loc.citta||"Cerignola"]));
+      venuesCity.replaceChildren(new Option("Tutti i comuni",""),...[...cities].map(([k,v])=>new Option(v,k)));
+      venuesCity.value=cities.has(previousCity)?previousCity:"";
+      const q=norm(queryLocali),profile=venuesOnlyIg.checked,showCensus=venuesCensus.checked||!!q;
+      const filtrati=all.filter(loc=>(showCensus||!loc.pista)&&(!profile||getInstagramUrl(loc.igUser))&&
+        (!venuesCity.value||cityOf(loc)===venuesCity.value)&&(!q||norm([loc.nome,loc.tipo,loc.citta,loc.igUser].join(" ")).includes(q)));
+      const linked=all.filter(loc=>getInstagramUrl(loc.igUser)).length;
+      venuesCounter.textContent=filtrati.length+" locali · "+linked+" profili in rubrica";
+      document.getElementById("venues-census-count").textContent="("+all.filter(loc=>loc.pista).length+")";
+      venuesList.replaceChildren();
+      if(!filtrati.length){const empty=document.createElement("p");empty.className="venues-empty";empty.textContent="Nessun locale corrispondente. Cambia comune, ricerca o filtri.";venuesList.append(empty);return;}
+      let current="",group=null;
+      for(const loc of filtrati){
+        const city=cityOf(loc),km=distanzaAgenda(loc.citta||"Cerignola"),n=ranked.get(keyOf(loc))||0;
+        if(city!==current){
+          current=city;group=document.createElement("section");group.className="venues-city-group";group.dataset.city=city;
+          const title=document.createElement("h3");title.className="venues-city-heading";
+          title.textContent=(loc.citta||"Cerignola")+(km===0?" · In città":km<Number.MAX_SAFE_INTEGER?" · ≈ "+Math.round(km)+" km":" · Distanza non disponibile");
+          group.append(title);venuesList.append(group);
         }
-
-        const mapBtn = document.createElement("button");
-        mapBtn.type = "button";
-        mapBtn.className = "btn-xs btn-map";
-        mapBtn.textContent = "Naviga";
-        mapBtn.addEventListener("click", () => apriNavigazioneMappa(loc.mappa));
-
-        actions.appendChild(mapBtn);
-        card.append(name, tag, actions);
-        venuesList.appendChild(card);
-      });
+        const card=document.createElement("div");card.className="venue-card";card.dataset.city=city;
+        const name=document.createElement("p");name.className="venue-name";name.textContent=loc.nome;
+        const tag=document.createElement("p");tag.className="venue-tag";tag.textContent=loc.tipo||"Locale";
+        const detail=document.createElement("p");detail.className="venue-tag venue-profile";
+        const instagramUrl=getInstagramUrl(loc.igUser);
+        detail.textContent=instagramUrl?"@"+String(loc.igUser).replace(/^@/,""):loc.pista?"Scheda censita · attività da verificare":"Profilo Instagram non verificato";
+        if(n){const badge=document.createElement("span");badge.className="venue-agenda-label";badge.textContent=n+" "+(n===1?"serata":"serate")+" in agenda";detail.append(" · ",badge);}
+        const actions=document.createElement("div");actions.className="venue-actions";
+        let sourceUrl="";
+        if(loc.fonte){try{const u=new URL(loc.fonte);if(u.protocol==="https:"&&!u.username&&!u.password)sourceUrl=u.href;}catch(_){}}
+        const social=document.createElement(instagramUrl||sourceUrl?"a":"span");
+        social.className="btn-xs "+(instagramUrl?"btn-ig":"btn-soft");
+        if(instagramUrl||sourceUrl){social.href=instagramUrl||sourceUrl;social.target="_blank";social.rel="noopener noreferrer";}
+        social.textContent=instagramUrl?"Storie / profilo":sourceUrl?"Fonte pubblica":"Profilo non verificato";
+        social.title=instagramUrl?"Apri Instagram e tocca la foto profilo per le storie":"Profilo Instagram non verificato";
+        const mapBtn=document.createElement("button");mapBtn.type="button";mapBtn.className="btn-xs btn-map";mapBtn.textContent="Naviga";
+        mapBtn.addEventListener("click",()=>apriNavigazioneMappa(loc.mappa||loc.nome+", "+(loc.citta||"Cerignola")));
+        actions.append(social,mapBtn);card.append(name,tag,detail,actions);
+        if(instagramUrl&&sourceUrl&&sourceUrl!==instagramUrl){const a=document.createElement("a");a.className="venue-source";a.href=sourceUrl;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Fonte / pagina pubblica";card.append(a);}
+        group.append(card);
+      }
     }
-
-    venuesSearch.addEventListener("input", e => {
-      queryLocali = e.target.value;
-      renderLocali();
-    });
-
-    renderLocali();
+    venuesSearch.addEventListener("input",e=>{queryLocali=e.target.value;renderLocali();});
+    for(const field of [venuesCity,venuesOnlyIg,venuesCensus])field.addEventListener("change",renderLocali);
 
     // CERCHIO CONCENTRICO ATTORNO A CERIGNOLA (0 km -> 25 km -> 50 km)
     const CINTURA_25_KM = new Set([
@@ -2590,6 +2819,7 @@ html[data-csf-theme="dark"] #venues-drawer .venues-search::placeholder{color:#ea
     function distanzaAgenda(citta) {
       return DISTANZE_CERIGNOLA_KM.get(CsfEventTools.norm(citta)) ?? Number.MAX_SAFE_INTEGER;
     }
+    renderLocali();
     // Un evento in corso è disponibile oggi, anche se iniziato mesi fa.
     function giornoAgenda(ev, giorno=oggi) {
       const inizio=ev.dataInizio||"9999-12-31";
@@ -4179,6 +4409,8 @@ html[data-csf-theme="dark"] #venues-drawer .venues-search::placeholder{color:#ea
         .filter(ev => ev && ev.dataFine && ev.dataFine >= oggi && !isCategoriaCulturaleEsclusa(ev))
         .sort(ordinaEventiAgenda);
 
+      eventiPerLocali=tuttiEventiAttivi;
+      if(venuesDrawer.classList.contains("open"))renderLocali();
       costruisciFiltri(tuttiEventiAttivi);
 
       renderEventi();
@@ -4906,7 +5138,7 @@ html[data-csf-theme="dark"] #venues-drawer .venues-search::placeholder{color:#ea
       queryRicerca = "";
       searchInput.value = "";
       queryLocali = "";
-      venuesSearch.value = "";
+      venuesSearch.value = "";venuesCity.value="";venuesOnlyIg.checked=false;venuesCensus.checked=false;
       chiudiDrawerLocali();
       renderLocali();
       document.querySelectorAll(".filter-btn").forEach((b, idx) => {
