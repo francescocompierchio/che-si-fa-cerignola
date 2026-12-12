@@ -57,19 +57,15 @@ BEGIN:VEVENT
 UID:cerignola-2026-12-12-inaugurazione-del-villaggio-di-babbo-natale@chesif
  acerignola
 DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
+DTSTART:20261212T193000Z
 SUMMARY:Inaugurazione del Villaggio di Babbo Natale – Cerignola
 LOCATION:PalaDileo – Via dei Mandorli\, Cerignola
-DESCRIPTION:sabato 12 dicembre 2026 · Orario da verificare · Ultimo progr
- amma: ore 20:30 (precedente: 20:00)\nSei ambienti natalizi\, giochi e labo
- ratori per bambini. Dal 13 al 17 dicembre trenino verso il Borgo Antico. V
- erifica del 12 dicembre: il comunicato del 7 dicembre indicava le 20:00\, 
- quello del 10 dicembre le 20:30. Le 17:00 sono riportate tra i turni del C
- irco delle Meraviglie. In attesa di conferma dell’organizzatore.\nAccess
- o: Gratuito\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://ch
- esifacerignola.it/eventi/cerignola-2026-12-12-inaugurazione-del-villaggio-
- di-babbo-natale.html
+DESCRIPTION:sabato 12 dicembre 2026 · Taglio del nastro alle ore 20:30\nTa
+ glio del nastro alle 20:30 al Pala Dileo di via dei Mandorli. Dopo i salut
+ i istituzionali si esibiranno i Sing Joy Gospel e i Kumanta e aprirà l’
+ area food. Ingresso gratuito.\nAccesso: Gratuito\nVerifica variazioni\, or
+ ari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-20
+ 26-12-12-inaugurazione-del-villaggio-di-babbo-natale.html
 URL:https://chesifacerignola.it/eventi/cerignola-2026-12-12-inaugurazione-d
  el-villaggio-di-babbo-natale.html
 TRANSP:TRANSPARENT
