@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "id": "522e4ec2-7c58-4af3-8f16-e3f71407b1c5",
+  "action": "aggiungiGalleria",
+  "target": "gh-d46f80421599299a17222c984e58ce05638d30a9",
+  "expected": "a6d218ab3ff8ece8323d3de02e974563e15ab360c2d5f9a9479f2482feab2813",
+  "event": {
+    "titolo": "GrandApulia 71100 Run – 10 anni insieme | Cerignola protagonista",
+    "citta": "Foggia",
+    "luogo": "Centro Commerciale GrandApulia – Borgo Incoronata",
+    "dataInizio": "2026-12-20"
+  },
+  "gallery": [
+    {
+      "label": "Percorso della 10 km con partenza e arrivo al GrandApulia",
+      "sha256": "baf33865852ddfafa399f10198dc3ce5681f6d295967178434135dd576623b5d"
+    },
+    {
+      "label": "Maglia della GrandApulia 71100 Run, fronte e retro",
+      "sha256": "da6c5be46ef7775bee263fb633c642459b044204e036790f4d1ed48c4d173587"
+    },
+    {
+      "label": "Medaglia GrandApulia 71100 Run – 10 anni insieme",
+      "sha256": "fe3d6a73385c22491149fff45a5879ca673e9a0b2b9d897f4bf46e22559a7890"
+    },
+    {
+      "label": "Altimetria della 10 km, 15 m di dislivello positivo e quota massima di 65 m",
+      "sha256": "5b1174321452674885da76c9346d121fe5d2ff5adbaed4acbf2136632c0ba130"
+    }
+  ]
+}
