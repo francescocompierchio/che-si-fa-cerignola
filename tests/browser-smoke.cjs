@@ -299,12 +299,15 @@ async function verificaAgendaPubblica(browser){
   const esempio={titolo:"Concerto in piazza",citta:"Cerignola",luogo:"Piazza di prova",categoria:"Musica & Concerti",
     dataInizio:"2026-12-12",dataFine:"2026-12-12",dataTesto:"Ore 21:00",fonteUrl:"https://example.test/concerto"};
   const files=genera([esempio],[],"2026-12-12");
+  const conPoster={...esempio,titolo:"Concerto con locandina",locandinaUrl:"https://chesifacerignola.it/locandine/baraonda-immacolata-2026-12-08.jpg",costo:"Ingresso libero"};
+  const posterPath="eventi/"+tools.id(conPoster)+".html";
+  files[posterPath]=genera([conPoster],[],"2026-12-12")[posterPath];
   const page=await browser.newPage({serviceWorkers:"block"});
   try{
     await page.route("**/*",route=>{
       const url=new URL(route.request().url()),path=url.pathname.slice(1);
       if(url.origin+"/"!==sito)return route.abort();
-      if(["event-page.js","agenda-ui.js","agenda.css","404.html"].includes(path))return route.fulfill({path});
+      if(["event-page.js","agenda-ui.js","agenda.css","404.html","locandine/baraonda-immacolata-2026-12-08.jpg"].includes(path))return route.fulfill({path});
       if(files[path])return route.fulfill({contentType:"text/html",body:files[path]});
       return route.abort();
     });
@@ -318,15 +321,33 @@ async function verificaAgendaPubblica(browser){
       await save.click({timeout:3000});
       assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem("csf_eventi_preferiti_v1"))),[tools.key(esempio)]);
       assert.ok(await page.locator("[data-share]").isVisible());
+      assert.equal(await page.locator(".csf-tile-brand").first().textContent(),"CSF · AGENDA");
+      if(width===1280)assert.equal(await page.locator(".cards").first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length),2);
       for(const path of ["eventi/index.html","eventi/weekend.html","eventi/calendari.html","404.html","eventi/"+tools.id(esempio)+".html"]){
         await page.goto(sito+path);
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+" a "+width);
         assert.ok(await page.locator(".actions :is(button,a):visible").evaluateAll(els=>els.every(el=>el.getBoundingClientRect().height>=44)));
         if(path==="404.html")assert.equal(await page.locator("form").getAttribute("action"),"/");
+        if(path==="eventi/weekend.html")assert.equal(await page.locator("html").getAttribute("data-csf-signature"),"weekend");
+        if(path==="eventi/calendari.html")assert.equal(await page.locator("html").getAttribute("data-csf-signature"),"calendar");
       }
       const single=page.locator("article [data-save]");
       assert.equal(await single.getAttribute("aria-pressed"),"true");
+      assert.ok(await page.locator("#csf-event-page .csf-signature-cover").isVisible(),"Cover statica senza locandina");
+      assert.match(await page.locator(".csf-signature-cover").getAttribute("aria-label"),/Copertina grafica generata/);
+      assert.match(await page.locator(".csf-signature-date").innerText(),/12 dicembre 2026/);
+      assert.match(await page.locator(".csf-signature-time").innerText(),/21:00/);
       await single.click();
+      await page.goto(sito+posterPath);
+      await page.locator("#csf-event-page > img").scrollIntoViewIfNeeded();
+      await page.locator("#csf-event-page > img").evaluate(img=>img.decode());
+      assert.ok(await page.locator(".csf-signature-cover").isHidden(),"Locandina reale prioritaria");
+      assert.match(await page.locator(".csf-signature-access").innerText(),/Ingresso libero/);
+      await page.route("**/locandine/baraonda-immacolata-2026-12-08.jpg",route=>route.fulfill({status:404}));
+      await page.reload();
+      await page.locator(".csf-signature-cover").waitFor({state:"visible"});
+      assert.ok(await page.locator("#csf-event-page > img").isHidden(),"Recupero locandina non disponibile");
+      await page.unroute("**/locandine/baraonda-immacolata-2026-12-08.jpg");
     }
     console.log("OK agenda, weekend, calendari, 404 e scheda a 320/390/1280 px, temi e preferiti.");
   }finally{await page.close();}
