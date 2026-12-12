@@ -76,6 +76,18 @@ function request(value,uuidValue,now=today()){
     case 'inserisci': keys(value,[...required,'event'],['poster']);break;
     case 'modifica': keys(value,[...required,'target','expected','event'],['poster']);break;
     case 'eliminaManuale': keys(value,[...required,'target','expected']);break;
+    case 'aggiungiGalleria': {
+      keys(value,[...required,'target','expected','event','gallery']);
+      guard(safeId(value.target)&&digest(value.expected),'versione-manuale-non-valida');
+      guard(Array.isArray(value.gallery)&&value.gallery.length>=1&&value.gallery.length<=4,'galleria-non-valida');
+      const gallery=value.gallery.map(item=>{
+        keys(item,['label','sha256']);
+        guard(digest(item.sha256),'impronta-galleria-non-valida');
+        return {label:text(item.label,80),sha256:item.sha256};
+      });
+      guard(new Set(gallery.map(x=>x.sha256)).size===gallery.length,'immagini-duplicate');
+      return {...value,event:identity(value.event),gallery};
+    }
     case 'evidenzia': case 'togliEvidenza': case 'nascondi': case 'ripristina':
       keys(value,[...required,'event','expected']);
       return {...value,event:identity(value.event),expected:expected(value.expected)};
@@ -121,12 +133,23 @@ function requestBranch(ref){
   guard(match,'ramo-non-autorizzato');
   return match[1];
 }
+function galleryPath(id,i){return `locandine/${id}-galleria-${String(i+1).padStart(2,'0')}.jpg`;}
 function manifest(files,id){
-  guard(Array.isArray(files)&&files.length>=1&&files.length<=2&&files.every(f=>f.status==='added'),'diff-non-ammesso');
+  guard(Array.isArray(files)&&files.length>=1&&files.length<=5&&files.every(f=>f.status==='added'),'diff-non-ammesso');
   const path=`eventi-admin/richieste/${id}.json`;
   const poster=`locandine/admin/${id}.jpg`;
-  guard(pathPattern.test(path)&&files.some(f=>f.filename===path)&&files.every(f=>[path,poster].includes(f.filename)),'file-non-ammesso');
+  const names=new Set(files.map(f=>f.filename));
+  guard(pathPattern.test(path)&&names.size===files.length&&names.has(path),'file-non-ammesso');
+  const gallery=Array.from({length:files.length-1},(_,i)=>galleryPath(id,i));
+  if(gallery.length&&gallery.every(name=>names.has(name)))return {path,poster:null,gallery};
+  guard(files.length<=2&&files.every(f=>[path,poster].includes(f.filename)),'file-non-ammesso');
   return {path,poster:files.length===2?poster:null};
+}
+function galleryManifest(op,wanted){
+  const paths=wanted.gallery??[];
+  guard(op.action==='aggiungiGalleria'?(!wanted.poster&&paths.length===op.gallery.length):paths.length===0,'file-galleria-incoerenti');
+  guard(Boolean(op.poster)===Boolean(wanted.poster),'file-locandina-incoerente');
+  return paths;
 }
 function parse(raw,id){
   guard(Buffer.byteLength(raw)<=12000,'richiesta-troppo-grande');
@@ -149,7 +172,12 @@ function validateCandidate(pr){
     return git('show',`${pr.head.sha}:${path}`);
   };
   const op=parse(read(wanted.path).toString(),id);
-  guard(Boolean(op.poster)===Boolean(wanted.poster),'file-locandina-incoerente');
+  const gallery=galleryManifest(op,wanted);
+  for(const [i,path] of gallery.entries()){
+    const bytes=read(path);
+    jpeg(bytes);
+    guard(hash(bytes)===op.gallery[i].sha256,'impronta-galleria-errata');
+  }
   if(wanted.poster){
     const bytes=read(wanted.poster);
     jpeg(bytes);
@@ -193,11 +221,11 @@ async function findMergedRequest(fetcher,env,commit){
   return mergedRequest(pr,commit);
 }
 async function githubSource(fetcher,env,job){
-  const files=await (await githubRequest(fetcher,env,`pulls/${job.pr}/files?per_page=3`)).json();
+  const files=await (await githubRequest(fetcher,env,`pulls/${job.pr}/files?per_page=6`)).json();
   const wanted=manifest(files,job.id);
   const snapshot=await (await githubRequest(fetcher,env,`git/trees/${job.commit}?recursive=1`)).json();
   guard(snapshot.truncated===false&&Array.isArray(snapshot.tree),'albero-git-incompleto');
-  for(const path of [wanted.path,wanted.poster].filter(Boolean)){
+  for(const path of [wanted.path,wanted.poster,...(wanted.gallery??[])].filter(Boolean)){
     const entry=snapshot.tree.find(file=>file.path===path);
     const maximum=path===wanted.path?12000:300000;
     guard(entry?.mode==='100644'&&entry.type==='blob'&&Number.isInteger(entry.size)&&
@@ -205,7 +233,20 @@ async function githubSource(fetcher,env,job){
   }
   const read=path=>githubRequest(fetcher,env,`contents/${path}?ref=${job.commit}`,'application/vnd.github.raw+json');
   const op=parse(await (await read(wanted.path)).text(),job.id);
-  guard(Boolean(op.poster)===Boolean(wanted.poster),'file-locandina-incoerente');
+  const gallery=galleryManifest(op,wanted);
+  if(gallery.length){
+    const galleryItems=[];
+    for(const [i,path] of gallery.entries()){
+      const bytes=Buffer.from(await (await read(path)).arrayBuffer());
+      jpeg(bytes);
+      guard(hash(bytes)===op.gallery[i].sha256,'impronta-galleria-errata');
+      const rawUrl=`https://raw.githubusercontent.com/${repo}/${job.commit}/${path}`;
+      const image=await http(fetcher,rawUrl);
+      guard(image.headers.get('content-type')?.split(';')[0]==='image/jpeg'&&hash(Buffer.from(await image.arrayBuffer()))===op.gallery[i].sha256,'galleria-pubblica-non-confermata');
+      galleryItems.push({url:`${origin}/${path}`,label:op.gallery[i].label});
+    }
+    return {...op,galleryItems};
+  }
   if(wanted.poster){
     const bytes=Buffer.from(await (await read(wanted.poster)).arrayBuffer());
     jpeg(bytes);
@@ -285,6 +326,17 @@ async function apply(op,db,archive){
   const manual='eventiManuali';
   const id=op.target??`gh-${hash(moderation.chiave(op.event)).slice(0,40)}`;
   const previous=await db.get(manual,id);
+  if(op.action==='aggiungiGalleria'){
+    guard(previous.value!==null&&contentVersion(previous.value)===op.expected,'conflitto-versione');
+    guard(moderation.chiave(previous.value)===moderation.chiave(op.event),'identita-evento-non-valida');
+    guard(typeof previous.value.locandinaUrl==='string'&&previous.value.locandinaUrl.length>0,'locandina-principale-assente');
+    const old=previous.value.locandineExtra??[];
+    guard(Array.isArray(old)&&Array.isArray(op.galleryItems)&&op.galleryItems.length===op.gallery.length&&old.length+op.galleryItems.length<=9,'galleria-non-valida');
+    const next=[...old,...op.galleryItems];
+    guard(next.every(item=>object(item)&&typeof item.url==='string')&&new Set(next.map(item=>item.url)).size===next.length,'immagini-duplicate');
+    const value={...previous.value,locandineExtra:next};
+    return {status:await db.write(manual,id,previous,value),node:manual,id,value,event:value};
+  }
   if(op.action==='eliminaManuale'){
     guard(previous.value!==null&&contentVersion(previous.value)===op.expected,'conflitto-versione');
     return {status:await db.write(manual,id,previous,null),node:manual,id,value:null,event:previous.value};
