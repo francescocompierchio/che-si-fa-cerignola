@@ -73,6 +73,13 @@ GALLERY_RELEASE_RAW = (
     b":100644 100644 669db75a8ee89c171de5b5a2aa1397335758fb3d ac891689247af4cc40c53e3d337f4af3f14c4b73 M\0tests/operazioni-eventi.cjs\0"
 )
 
+STATIC_GALLERY_BRANCH = "sviluppo/galleria-agenda-pubblica-20261212"
+STATIC_GALLERY_RAW = (
+    b":100644 100644 bf003322258c80aa202bb205893d9a125ec66f07 7f8e01f1f68dff3b96a51a5d439136655b4163ba M\0genera_pagine_eventi.js\0"
+    b":100644 100644 eb9075a7b7d292858b8cb6b99434b9230d9b04af c2912ebc24f62666c6cfb43afe9c37195981e90f M\0scripts/genera-archivio-pubblico.cjs\0"
+    b":100644 100644 61c1353d7797ef880e6d7ec739f23eabd578fd45 050abdee727f9c6ad1e48791c91103385364e6e7 M\0tests/seo-integrity.cjs\0"
+)
+
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
     migration = branch == MIGRATION_BRANCH and hashlib.sha256(raw).hexdigest() == MIGRATION_DIFF
@@ -98,6 +105,7 @@ def validate_raw(raw, branch=""):
     audience_release = branch == AUDIENCE_RELEASE_BRANCH and raw == AUDIENCE_RELEASE_RAW
     compact_consent = branch == COMPACT_CONSENT_BRANCH and raw == COMPACT_CONSENT_RAW
     gallery_release = branch == GALLERY_RELEASE_BRANCH and raw == GALLERY_RELEASE_RAW
+    static_gallery = branch == STATIC_GALLERY_BRANCH and raw == STATIC_GALLERY_RAW
     fields = raw.split(b"\0")
     if fields[-1] != b"":
         raise ValueError("Diff Git non terminato")
@@ -112,7 +120,7 @@ def validate_raw(raw, branch=""):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
         if ((path not in ALLOWED and not migration and not counters and not moderation and
-             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release) or new != "100644" or
+             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
                 path in changed):
             raise ValueError("Modifica fuori perimetro: " + repr(path))
