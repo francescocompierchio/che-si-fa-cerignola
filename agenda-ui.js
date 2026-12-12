@@ -48,20 +48,20 @@
     const panel=form.closest("[data-csf-filter-panel]"),status=panel.querySelector("[data-csf-filter-status]");
     const groups=[...document.querySelectorAll("main > ul.cards")].map(list=>({
       list,heading:list.previousElementSibling?.tagName==="H2"?list.previousElementSibling:null,
-      cards:[...list.children].filter(el=>el.hasAttribute("data-csf-card"))
+      cards:[...list.children].filter(el=>el.querySelector("[data-csf-card]"))
     })).filter(g=>g.cards.length);
     const all=groups.flatMap(g=>g.cards),result=document.createElement("ul");
     result.className="cards";result.hidden=true;panel.after(result);panel.hidden=false;
     const value=name=>form.elements.namedItem(name)?.value||"";
     const metric=(card,key)=>{
-      const v=card.dataset[key];if(!v)return Infinity;
+      const v=card.querySelector("[data-csf-card]").dataset[key];if(!v)return Infinity;
       const n=key==="time"?Date.parse(v):Number(v);return Number.isFinite(n)?n:Infinity;
     };
     function update(){
       const day=value("giorno"),city=value("citta"),cat=value("categoria"),type=value("tipo"),sort=value("ordine");
       const free=Boolean(form.elements.namedItem("gratis")?.checked),active=Boolean(day||city||cat||type||sort||free);
       const filtered=all.filter(el=>{
-        const d=el.dataset;
+        const d=el.querySelector("[data-csf-card]").dataset;
         return (!day||(d.start<=day&&d.end>=day))&&(!city||d.city===city)&&(!cat||d.category===cat)&&(!type||d.type.split(" ").includes(type))&&(!free||d.price==="0");
       });
       if(sort)filtered.sort((a,b)=>{
