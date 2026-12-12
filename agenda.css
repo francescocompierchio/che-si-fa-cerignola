@@ -52,3 +52,27 @@ main input{font:inherit;min-height:48px;min-width:0;flex:1 1 11rem;background:va
   .actions a.btn,.actions button{font-size:.82rem;padding-inline:7px}
 }
 [hidden]{display:none!important}
+
+[data-csf-filter-panel][hidden],.cards[hidden],.csf-filter-group-hidden{display:none!important}
+[data-csf-list-filters]{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+[data-csf-list-filters] label{display:grid;gap:4px;flex:1 1 125px;color:var(--text);font-weight:650}
+[data-csf-list-filters] label:has(input){display:flex;align-items:center;min-height:44px}
+[data-csf-list-filters] select{min-width:0;max-width:100%;min-height:44px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit;padding:6px}
+.cards .csf-list-cost{font-weight:800;color:var(--text)}
+.cards .csf-list-meta{display:grid;gap:3px;color:var(--text)}
+.cards .csf-list-main-actions{margin-top:auto}
+.cards .csf-list-more{margin-top:5px}
+.cards .csf-list-more summary{min-height:44px}
+.cards .csf-list-more .actions{margin-top:6px}
+.csf-event-time-status{font-weight:750;color:var(--text)}
+.csf-calendar-copy-status{min-height:1.5em}
+
+#views-pill{display:inline-flex;gap:.3em;padding:6px 12px;border-radius:20px;background:var(--card);color:var(--accent);font-size:.9rem}
+[data-csf-list-filters] label{min-width:0}
+[data-csf-list-filters] select{width:100%;font-size:16px}
+[data-csf-list-filters] input[type=checkbox]{flex:none;width:21px;height:21px;min-height:0;accent-color:var(--accent)}
+[data-csf-countdown]{font-weight:750;color:var(--accent);font-variant-numeric:tabular-nums}
+.csf-series-links{display:grid;gap:8px;padding:12px;border-radius:12px;background:var(--tint)}
+.csf-series-links a{padding:5px 0}
+.cards .csf-list-cost{color:var(--accent)}
+.cards .csf-list-main-actions>*{flex:1 1 0}

@@ -127,6 +127,39 @@ function prepara(automatici,editoriali,esperienze,oggi,precedenti,registro,manua
   const numeroEventi=verifica(pagine,feed,oggi);
   return {pagine,feed,numeroEventi};
 }
+// Conserva solo dati già pubblici. Un cambio della fonte automatica apre una
+// verifica e mantiene l'ultimo orario pubblicato, anche nei cicli successivi.
+function tutelaOrari(automatici,precedenti,oggi){
+  const prima=new Map(precedenti.map(e=>[tools.id(e),e]));
+  return automatici.map(e=>{
+    if(!e)return e;
+    const old=prima.get(tools.id(e));
+    if(!old||old.dataFine!==e.dataFine||tools.norm(old.luogo)!==tools.norm(e.luogo))return e;
+    const ora=tools.fasciaOraria(old);
+    if(!ora||JSON.stringify(ora)===JSON.stringify(tools.fasciaOraria(e)))return e;
+    // Un arricchimento editoriale noto verrà riapplicato dal generatore.
+    const revisione=require("../agenda-editoriale.js");
+    if(revisione.verificheOrari.some(x=>x.id===tools.id(e)))return e;
+    const arricchito=revisione.completa(e);
+    if(JSON.stringify(ora)===JSON.stringify(tools.fasciaOraria(arricchito)))return arricchito;
+    console.warn("::warning::Orario in revisione",tools.id(e),oggi,ora[0],tools.fasciaOraria(e)?.[0]||"assente");
+    return {...e,dataTesto:old.dataTesto,descrizione:old.descrizione,fonteUrl:old.fonteUrl};
+  });
+}
+function registraCambi(prima,dopo,storico,oggi){
+  const ed=require("../agenda-editoriale.js"),precedenti=new Map(prima.map(e=>[tools.id(e),e]));
+  const log=[...storico];
+  for(const entry of ed.verificheOrari)if(!log.some(r=>r.id===entry.id&&r.verifica===entry.verifica&&r.ora===entry.ora))log.push(entry);
+  for(const ev of dopo){
+    const id=tools.id(ev),old=precedenti.get(id);
+    if(!old)continue;
+    const precedente=tools.fasciaOraria(old)?.join("–").replace(/–$/,"")||null;
+    const ora=tools.fasciaOraria(ev)?.join("–").replace(/–$/,"")||null;
+    if(ora===precedente||ed.verificheOrari.some(x=>x.id===id&&x.ora===ora))continue;
+    log.push({id,precedente,ora,verifica:oggi,fonte:publicUrl(ev.fonteUrl)||null,metodo:"confronto automatico degli archivi"});
+  }
+  return log;
+}
 async function main(){
   const oggi=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   // Un solo snapshot manuali e moderazione per tutti i prodotti derivati.
@@ -135,10 +168,22 @@ async function main(){
   const read=p=>JSON.parse(fs.readFileSync(p,"utf8"));
   const editoriali=moderation.estraiEditoriali(fs.readFileSync("index.html","utf8"));
   const precedenti=fs.existsSync("eventi")?fs.readdirSync("eventi"):[];
-  const output=prepara(read("eventi.json"),editoriali,read("esperienze.json"),oggi,precedenti,registro,manuali.eventi);
+  const prima=fs.existsSync("eventi/agenda.json")?read("eventi/agenda.json"):[];
+  const storico=fs.existsSync("eventi/registro-orari.json")?read("eventi/registro-orari.json"):[];
+  const output=prepara(tutelaOrari(read("eventi.json"),prima,oggi),editoriali,read("esperienze.json"),oggi,precedenti,registro,manuali.eventi);
+  const dopo=JSON.parse(output.pagine["eventi/agenda.json"]);
+  output.pagine["eventi/registro-orari.json"]=JSON.stringify(registraCambi(prima,dopo,storico,oggi),null,2)+"\n";
+  // Mantieni i rinvii già in uso quando una seconda fonte scompare dalla raccolta.
+  for(const name of precedenti){
+    const path="eventi/"+name;
+    if(!/^[a-z0-9-]+\.html$/.test(name)||output.pagine[path])continue;
+    const html=fs.readFileSync(path,"utf8");
+    const target=html.match(/<meta http-equiv="refresh" content="0;url=https:\/\/chesifacerignola\.it\/(eventi\/[a-z0-9-]+\.html)">/)?.[1];
+    if(target&&output.pagine[target]?.includes('<article id="csf-event-page"'))output.pagine[path]=html;
+  }
   genera.scrivi(output.pagine,oggi);
   territori.scrivi(output.feed);
   console.log("Eventi manuali pubblici idonei:",manuali.eventi.length,"; esclusi:",manuali.esclusi,"; schede canoniche:",output.numeroEventi);
 }
-module.exports={verifica,proietta,leggiManuali,prepara,main};
+module.exports={tutelaOrari,registraCambi,verifica,proietta,leggiManuali,prepara,main};
 if(require.main===module)main().catch(()=>{console.error("Archivio pubblico non aggiornato: verifica fallita.");process.exitCode=1;});

@@ -1840,7 +1840,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     <div class="hero-inner">
       <a class="csf-hero-kicker" href="eventi/cerignola.html" aria-label="Agenda degli eventi a Cerignola">Agenda degli eventi</a>
       <h1>Che Si Fa Cerignola</h1>
-      <p>Eventi, serate e idee per uscire a Cerignola e dintorni · fino a 50 km.</p>
+      <p>Cerignola e dintorni · entro 50 km e appuntamenti fuori raggio.</p>
       <div class="stats-row">
         <span class="counter" id="event-counter" title="Eventi in programma">Caricamento…</span>
         <span class="live-pill" id="live-pill" style="display:none;">
@@ -5416,6 +5416,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         if(!serie.has(id))serie.set(id,[]);
         serie.get(id).push(ev);
       }
+      if(serie.size<filtrati.length)document.getElementById("csf-list-composition").append(" Le date delle serie sono raggruppate.");
       serie.forEach(date => {
         const ev=date.find(e=>CsfEventTools.key(e)===linkEventoDaAprire)||date[0];
         const isToday = ev.tipoContenuto !== "esperienza" && oggi >= ev.dataInizio && oggi <= ev.dataFine;
@@ -5476,7 +5477,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
           for(const data of date.filter(x=>x!==ev)){
             const link=document.createElement("a");
             link.href="eventi/"+CsfEventTools.id(data)+".html";
-            link.textContent=testoDataEvento(data)+(data.costo&&data.costo!==ev.costo?" · "+data.costo:"");
+            link.textContent=testoDataEvento(data)+" · "+data.luogo+" · "+data.citta+(distanzaAgenda(data.citta)>50?" · Fuori raggio":"")+(data.costo&&data.costo!==ev.costo?" · "+data.costo:"");
             link.addEventListener("click",e=>e.stopPropagation());
             altre.append(link);
           }
