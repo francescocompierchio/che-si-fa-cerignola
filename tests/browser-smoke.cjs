@@ -320,7 +320,8 @@ async function verificaAgendaPubblica(browser){
       const save=page.locator(".cards [data-save]");
       await save.click({timeout:3000});
       assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem("csf_eventi_preferiti_v1"))),[tools.key(esempio)]);
-      assert.ok(await page.locator("[data-share]").isVisible());
+      await page.locator(".csf-list-more > summary").click();
+      assert.ok(await page.locator("[data-share]").isVisible(),"Condivisione raggiungibile nelle azioni secondarie");
       assert.equal(await page.locator(".csf-tile-brand").first().textContent(),"CSF · AGENDA");
       if(width===1280)assert.equal(await page.locator(".cards").first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length),2);
       for(const path of ["eventi/index.html","eventi/weekend.html","eventi/calendari.html","404.html","eventi/"+tools.id(esempio)+".html"]){
@@ -342,7 +343,7 @@ async function verificaAgendaPubblica(browser){
       await page.locator("#csf-event-page > img").scrollIntoViewIfNeeded();
       await page.locator("#csf-event-page > img").evaluate(img=>img.decode());
       assert.ok(await page.locator(".csf-signature-cover").isHidden(),"Locandina reale prioritaria");
-      assert.match(await page.locator(".csf-signature-access").innerText(),/Ingresso libero/);
+      assert.match(await page.locator(".csf-signature-access").innerText(),/Gratis/,"Ingresso libero presentato come Gratis");
       await page.route("**/locandine/baraonda-immacolata-2026-12-08.jpg",route=>route.fulfill({status:404}));
       await page.reload();
       await page.locator(".csf-signature-cover").waitFor({state:"visible"});
@@ -350,6 +351,71 @@ async function verificaAgendaPubblica(browser){
       await page.unroute("**/locandine/baraonda-immacolata-2026-12-08.jpg");
     }
     console.log("OK agenda, weekend, calendari, 404 e scheda a 320/390/1280 px, temi e preferiti.");
+  }finally{await page.close();}
+}
+
+async function verificaFiltriListeStatiche(browser){
+  const genera=require("../genera_pagine_eventi.js"),tools=require("../event-tools.js"),sito="https://chesifacerignola.it/";
+  const oggi="2026-12-12";
+  const ev={titolo:"Concerto gratuito sabato",citta:"Cerignola",luogo:"Sala prova",categoria:"Musica & Concerti",dataInizio:oggi,dataFine:oggi,dataTesto:"Ore 21:00",costo:"Ingresso libero",fonteUrl:"https://example.test/a"};
+  const dom={...ev,titolo:"Concerto gratuito domenica",citta:"Trani",dataInizio:"2026-12-13",dataFine:"2026-12-13",fonteUrl:"https://example.test/b"};
+  const paid={...ev,titolo:"Concerto a pagamento sabato",costo:"20 €",fonteUrl:"https://example.test/c"};
+  const cenone={...ev,titolo:"Cenone di San Silvestro",costo:"85 €",dataInizio:"2026-12-31",dataFine:"2026-12-31",fonteUrl:"https://example.test/d"};
+  const veglione={...cenone,titolo:"Veglione di Capodanno",citta:"Trani",costo:"120 €",fonteUrl:"https://example.test/e"};
+  const unknown={...cenone,titolo:"Pranzo di Capodanno",dataInizio:"2027-01-01",dataFine:"2027-01-01",costo:"",fonteUrl:"https://example.test/f"};
+  const pages=genera([ev,dom,paid,cenone,veglione,unknown],[],oggi);
+  const page=await browser.newPage({serviceWorkers:"block",acceptDownloads:true,viewport:{width:393,height:852}});
+  try{
+    await page.clock.setFixedTime(new Date("2026-12-12T12:00:00+01:00"));
+    await page.addInitScript(()=>Object.defineProperty(navigator,"clipboard",{value:{writeText:async text=>{window.__copiedCalendar=text;}},configurable:true}));
+    await page.route("**/*",route=>{
+      const url=new URL(route.request().url()),path=url.pathname.slice(1);
+      if(url.origin+"/"!==sito)return route.abort();
+      if(["event-page.js","agenda-ui.js","agenda.css"].includes(path))return route.fulfill({path});
+      if(pages[path])return route.fulfill({contentType:"text/html",body:pages[path]});
+      return route.abort();
+    });
+    const cards=()=>page.locator("main > .cards:visible > li > a > strong").allTextContents();
+    await page.goto(sito+"eventi/hub-capodanno.html");
+    assert.ok(await page.locator("[data-csf-countdown]").isVisible());
+    assert.match(await page.locator("[data-csf-filter-status]").textContent(),/3 eventi/);
+    await page.locator('[name="ordine"]').selectOption("price");
+    assert.deepEqual(await cards(),[cenone.titolo,veglione.titolo,unknown.titolo],"Prezzi crescenti, sconosciuto in fondo");
+    await page.locator('[name="tipo"]').selectOption("veglione");
+    await page.locator('[name="citta"]').selectOption("Trani");
+    assert.deepEqual(await cards(),[veglione.titolo]);
+    assert.match(await page.locator("[data-csf-filter-status]").textContent(),/1 risultati filtrati su 3/);
+    await page.locator('[data-csf-list-filters] button[type="reset"]').click();
+    assert.equal((await cards()).length,3);
+    await page.goto(sito+"eventi/weekend.html");
+    await page.locator('[name="giorno"]').selectOption(oggi);
+    await page.locator('[name="gratis"]').check();
+    assert.deepEqual(await cards(),[ev.titolo]);
+    await page.locator('[name="citta"]').selectOption("Trani");
+    assert.equal((await cards()).length,0);
+    assert.match(await page.locator("[data-csf-filter-status]").textContent(),/0 risultati/);
+    await page.locator('[data-csf-list-filters] button[type="reset"]').click();
+    assert.equal((await cards()).length,3);
+    await page.goto(sito+"eventi/calendari.html");
+    await page.locator("[data-csf-copy-calendar]").first().click();
+    assert.ok((await page.evaluate(()=>window.__copiedCalendar)).endsWith(".ics"));
+    assert.ok(await page.getByText("Indirizzo copiato.",{exact:true}).isVisible());
+    await page.goto(sito+"eventi/"+tools.id(ev)+".html");
+    assert.match(await page.locator("[data-csf-event-time]").textContent(),/Oggi alle 21:00/);
+    const follow=page.locator("[data-csf-follow-key]");
+    await follow.click();
+    assert.equal(await follow.getAttribute("aria-pressed"),"true");
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("csf_seguiti_v1"))[0].nome),ev.luogo);
+    await follow.click();
+    assert.equal(await follow.getAttribute("aria-pressed"),"false");
+    const dl=page.waitForEvent("download");
+    await page.locator("[data-csf-event-ics]").click();
+    const download=await dl;
+    const ics=await readFile(await download.path(),"utf8");
+    assert.match(ics,/DTSTAMP:20261212T110000Z/);
+    assert.match(ics,/DTSTART:20261212T200000Z/);
+    assert.match(ics,/END:VEVENT/);
+    console.log("OK filtri statici Capodanno/Weekend, prezzo, countdown, copia, seguito e ICS singolo.");
   }finally{await page.close();}
 }
 
@@ -1484,6 +1550,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await verificaPrimoRendering(browser);
     await verificaStaseraCerignola(browser, errors);
     await verificaAgendaPubblica(browser);
+    await verificaFiltriListeStatiche(browser);
     await verificaAnalytics(browser);
     await verificaModerazionePagina(browser);
     await verificaLinkEventoNellApp(browser);
