@@ -133,7 +133,7 @@ async function verificaAnteprimeLocandine(browser) {
   const fixture = (n, locandinaUrl = "") => ({titolo:`Evento anteprima ${String(n).padStart(2,"0")}`,
     citta:"Cerignola",categoria:"Locali & Serate",luogo:`Locale ${n}`,dataInizio:"2032-01-03",dataFine:"2032-01-03",
     dataTesto:"Ore 21:00",descrizione:"Contenuto di prova isolato",locandinaUrl});
-  const items = [fixture(1,remote),fixture(2,broken),...Array.from({length:28},(_,i)=>fixture(i+3)),
+  const items = [fixture(1,remote),fixture(2,broken),fixture(3),{...fixture(4,remote),locandineExtra:[{url:"https://chesifacerignola.it/locandine/csf-gallery-test-02.jpg",label:"Percorso di prova"},{url:"https://chesifacerignola.it/locandine/csf-gallery-test-03.jpg",label:"Medaglia di prova"}]},...Array.from({length:26},(_,i)=>fixture(i+5)),
     fixture(31,remote.replace("locandina", "lontana"))];
   const requests = [];
   let releaseRemote;
@@ -141,6 +141,7 @@ async function verificaAnteprimeLocandine(browser) {
   try {
     await page.route("**/*", route=>route.request().url().startsWith(base) ? route.continue() : route.abort());
     await page.route(/\/eventi\/agenda\.json(?:\?.*)?$/, route=>route.fulfill({json:items}));
+    await page.route("**/locandine/csf-gallery-test-*.jpg",route=>route.fulfill({path:"locandine/baraonda-immacolata-2026-12-08.jpg",contentType:"image/jpeg"}));
     await page.route("https://poster.example.test/**", async route=>{
       const url = route.request().url();
       requests.push({url,referer:route.request().headers().referer});
@@ -166,6 +167,19 @@ async function verificaAnteprimeLocandine(browser) {
     await card(2).locator("img.event-poster").evaluate(img=>img.decode().catch(()=>{}));
     assert.ok(await card(2).locator(".csf-poster-stage").isHidden(),"Errore immagine: nessun riquadro");
     assert.equal(await card(3).locator(".csf-poster-stage").count(),0,"Nessun riquadro senza locandina");
+    const gallery=card(4);
+    await gallery.locator("summary").scrollIntoViewIfNeeded();
+    await gallery.locator(".csf-gallery-controls").waitFor({state:"visible"});
+    await page.waitForFunction(()=>Array.from(document.querySelectorAll("#events-container .csf-gallery-controls span")).some(el=>el.textContent==="1 / 3"));
+    assert.equal(await gallery.evaluate(d=>d.open),false,"La galleria è fruibile senza aprire i dettagli");
+    assert.equal(await gallery.locator(".csf-gallery-slide:not([hidden])").count(),3);
+    await gallery.getByRole("button",{name:"Locandina successiva"}).click();
+    await page.waitForFunction(()=>Array.from(document.querySelectorAll("#events-container .csf-gallery-controls span")).some(el=>el.textContent==="2 / 3"));
+    assert.equal(await gallery.evaluate(d=>d.open),false,"La freccia non apre i dettagli");
+    await gallery.locator(".csf-gallery-track").focus();
+    await page.keyboard.press("ArrowRight");
+    await page.waitForFunction(()=>Array.from(document.querySelectorAll("#events-container .csf-gallery-controls span")).some(el=>el.textContent==="3 / 3"));
+    assert.equal(await gallery.evaluate(d=>d.open),false);
     await page.setViewportSize({width:1280,height:900});
     const last=card(31).locator("summary img");
     await card(31).locator("summary").scrollIntoViewIfNeeded();
