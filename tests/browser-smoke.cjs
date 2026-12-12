@@ -943,6 +943,16 @@ async function verificaStaseraCerignola(browser, errors) {
     }
     await page.setViewportSize({width:393,height:852});
     await page.evaluate(originale=>{document.getElementById("event-counter").textContent=originale;for(const id of ["live-pill","views-pill"])document.getElementById(id).style.display="none";},conteggioOriginale);
+    assert.ok(await page.locator(".agenda-panel").isHidden());
+    for(const width of [320,360,393,430]){
+      await page.setViewportSize({width,height:852});
+      const actions=await page.locator("#csf-surprise-more, #csf-decide-open").evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,height:r.height,top:r.top};}));
+      assert.equal(actions.length,2);
+      assert.ok(actions.every(r=>r.height>=44&&r.left>=0&&r.right<=width),"Decisione e sorpresa sempre accessibili a "+width);
+      assert.ok(Math.abs(actions[0].top-actions[1].top)<2,"Azioni affiancate anche con filtri chiusi");
+      assert.ok(await page.locator("#csf-surprise-more").isVisible());
+    }
+    await page.setViewportSize({width:393,height:852});
     await page.locator("#csf-discovery-options > summary").click();
     assert.ok(await page.locator(".agenda-panel").isVisible());
     for(const width of [320,360,393,430]){
@@ -963,7 +973,7 @@ async function verificaStaseraCerignola(browser, errors) {
       }
       assert.ok(layout.shortcuts[0].top >= layout.nav[0].top + layout.nav[0].height,
         "Installazione e locali su una riga distinta");
-      assert.ok(await page.locator("#csf-surprise-more").isVisible(), "Sorprendimi disponibile nei filtri");
+      assert.ok(await page.locator("#csf-surprise-more").isVisible(), "Sorprendimi resta disponibile anche con i filtri aperti");
       assert.ok(layout.agenda<155,"Agenda non compatta a "+width+": "+layout.agenda);
     }
     // La griglia ampia resta leggibile e non cambia l'ordine degli appuntamenti.

@@ -1559,7 +1559,7 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 }
 @media (max-width: 600px) {
   .discovery-toolbar, #csf-tonight-weekend, .csf-events-heading small { display: none; }
-  #csf-surprise-more { display: inline-flex; min-height: 44px; margin-top: 8px; align-items: center; }
+  #csf-surprise-more { display: inline-flex; min-height: 44px; margin:0; align-items: center; justify-content:center; padding:6px 8px; border:1px solid var(--border); border-radius:12px; background:var(--card); color:var(--accent); font-weight:800; }
   .smart-filter-btn:is([data-smart-filter="NIGHT"], [data-smart-filter="TONIGHT"]):not(.active) {
     background: var(--card);
     color: var(--text);
@@ -1725,6 +1725,12 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
   .smart-filters-row::-webkit-scrollbar{display:block;height:4px}
   .smart-filters-row::-webkit-scrollbar-thumb{background:var(--muted);border-radius:8px}
   .csf-search-wrap .search-box{font-size:16px}
+  .csf-events-heading{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:6px 8px}
+  .csf-events-heading>div:first-child{grid-column:1/-1}
+  .csf-events-heading:has(#csf-result-count:not([hidden]))>div:first-child{grid-column:1}
+  #csf-result-count{grid-column:2;grid-row:1;justify-self:end}
+  #csf-surprise-more{grid-column:1;grid-row:2;width:100%;font-size:.81rem}
+  #csf-decide-open{grid-column:2;grid-row:2;width:100%}
 }
 @media(min-width:1100px){
   .top-nav-inner,.hero-inner,main,footer{max-width:1120px}
@@ -1863,11 +1869,10 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
     </section>
     <div class="csf-filter-label">Esplora per zona e categoria</div>
     <div class="filters" id="filters"></div>
-    <button type="button" class="discovery-btn" id="csf-surprise-more">Sorprendimi</button>
     </div></details>
     <button type="button" id="csf-new-year-shortcut" class="csf-new-year-shortcut" aria-pressed="false" hidden><span>🎆 Capodanno <span id="csf-new-year-year"></span></span><small id="csf-new-year-count"></small></button>
     </div>
-    <div class="csf-events-heading"><div><h2 id="csf-events-title">Eventi da scoprire</h2></div><span id="csf-result-count" role="status" hidden></span><button type="button" class="csf-decide" id="csf-decide-open" aria-haspopup="dialog">✦ Decidi per me</button></div>
+    <div class="csf-events-heading"><div><h2 id="csf-events-title">Eventi da scoprire</h2></div><span id="csf-result-count" role="status" hidden></span><button type="button" class="discovery-btn" id="csf-surprise-more">🎲 Sorprendimi</button><button type="button" class="csf-decide" id="csf-decide-open" aria-haspopup="dialog">✦ Decidi per me</button></div>
     <p id="csf-search-context" hidden></p>
     <p id="csf-active-filters" aria-live="polite" hidden></p>
     <p id="csf-list-composition" class="agenda-selected-info"></p>
