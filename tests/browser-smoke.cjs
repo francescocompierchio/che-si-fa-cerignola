@@ -1262,14 +1262,19 @@ async function verificaStaseraCerignola(browser, errors) {
       const visibili=[...document.querySelectorAll("#events-container details")].map(el=>map.get(el.dataset.eventKey)).filter(Boolean);
       return visibili.every((ev,i)=>i===0||ordinaEventiAgenda(visibili[i-1],ev)<=0);
     }),"La UI rispetta la stessa regola di ordinamento");
+    const apertePrima=await page.locator("#events-container details[open]").count();
     await page.locator("#csf-surprise-more").click();
-    assert.ok(await page.locator("#events-container details[open]").count()>0);
-    const primaSorpresa=await page.locator("#events-container details:has(button[data-surprise-inline])").getAttribute("data-event-key");
-    assert.ok(await page.locator("#csf-surprise-reason").textContent());
-    await page.locator("button[data-surprise-inline]").click();
-    const secondaSorpresa=await page.locator("#events-container details:has(button[data-surprise-inline])").getAttribute("data-event-key");
-    assert.notEqual(primaSorpresa,secondaSorpresa,"Sorprendimi non ripete subito la stessa proposta");
-    assert.ok(await page.locator("p[data-surprise-inline]").isVisible());
+    const hostSorpresa=page.locator("#csf-surprise-result");
+    assert.ok(await hostSorpresa.isVisible());
+    assert.equal(await page.locator("#events-container details[open]").count(),apertePrima,"Nessun salto automatico alla scheda");
+    const primaSorpresa=await hostSorpresa.getAttribute("data-event-key");
+    assert.match(await page.locator("#csf-surprise-reason").textContent(),/oggi|prossimi 7 giorni|entro 14 giorni/i);
+    assert.ok(await page.locator("#csf-surprise-open").isVisible());
+    if(await page.locator("#csf-surprise-next").isEnabled()){
+      await page.locator("#csf-surprise-next").click();
+      assert.notEqual(primaSorpresa,await hostSorpresa.getAttribute("data-event-key"),"Sorprendimi non ripete subito");
+    }
+    assert.ok(await hostSorpresa.isVisible());
     await page.locator("#search-input").fill("Cosa fare nel weekend a Cerignola?");
     await page.waitForFunction(()=>Array.from(document.querySelectorAll("#events-container details")).some(el=>el.textContent.includes("Il Sabato di ADE")));
     await page.waitForFunction(()=>document.getElementById("csf-search-context")?.textContent.includes("Weekend · Cerignola"));
