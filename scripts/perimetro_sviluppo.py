@@ -94,6 +94,17 @@ AGENDA_UI_RAW = (
     b":100644 100644 050abdee727f9c6ad1e48791c91103385364e6e7 999d15ad8663165d9b9ba45c806215e51fd19f1e M\x00tests/seo-integrity.cjs\x00"
 )
 
+# PR #323: eccezione puntuale per alias, contrasto e orari documentati.
+AGENDA_LINK_BRANCH = "sviluppo/agenda-link-contrasto-orari-20261212"
+AGENDA_LINK_RAW = (
+    b":100644 100644 584622380e8f63b8ad887e2303f6de836dff454a 957209e2d47ed197d30c5c4327f3649c26dfe452 M\0agenda-editoriale.js\0"
+    b":100644 100644 9fe695a8a227444613fda62b765e137bce13a98c cb9af16a56da41a66efa6de1012afe0add97e0cc M\0agenda.css\0"
+    b":100644 100644 b849370e4163bfc910f60c8435aced85ad7dad43 8e16c1bf6fde4fbabe7860c9b18466c505d5cd82 M\0event-page.js\0"
+    b":000000 100644 0000000000000000000000000000000000000000 fd66aa9d67fbc27a714ac55049eea80eac9d0c00 A\0eventi/calendari/index.html\0"
+    b":000000 100644 0000000000000000000000000000000000000000 be678ed67fb9174188e8e8636f70db0bc9f22148 A\0eventi/weekend/index.html\0"
+    b":100644 100644 999d15ad8663165d9b9ba45c806215e51fd19f1e fb94d8ba82e9538ab8bb0d7808c052cb085ec05f M\0tests/seo-integrity.cjs\0"
+)
+
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
     migration = branch == MIGRATION_BRANCH and hashlib.sha256(raw).hexdigest() == MIGRATION_DIFF
@@ -120,6 +131,7 @@ def validate_raw(raw, branch=""):
     compact_consent = branch == COMPACT_CONSENT_BRANCH and raw == COMPACT_CONSENT_RAW
     gallery_release = branch == GALLERY_RELEASE_BRANCH and raw == GALLERY_RELEASE_RAW
     agenda_ui = branch == AGENDA_UI_BRANCH and raw == AGENDA_UI_RAW
+    agenda_link = branch == AGENDA_LINK_BRANCH and raw == AGENDA_LINK_RAW
     static_gallery = branch == STATIC_GALLERY_BRANCH and raw == STATIC_GALLERY_RAW
     fields = raw.split(b"\0")
     if fields[-1] != b"":
@@ -135,7 +147,7 @@ def validate_raw(raw, branch=""):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
         if ((path not in ALLOWED and not migration and not counters and not moderation and
-             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui) or new != "100644" or
+             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not agenda_link) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
                 path in changed):
             raise ValueError("Modifica fuori perimetro: " + repr(path))
