@@ -77,6 +77,7 @@
     "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/mercatini-di-natale-170007"
   },
   {
+    "locandinaUrl": "https://glnbdtlftdlvofuhqmjo.supabase.co/storage/v1/object/public/il-borghista-backend/events/06a75296-b65c-488e-8b95-c097d35f4bba.webp",
     "tipoContenuto": "evento",
     "citta": "Canosa di Puglia",
     "categoria": "Sagre & Food",
@@ -88,8 +89,7 @@
     "indirizzoMappa": "Piazza Vittorio Veneto, Canosa di Puglia",
     "costo": "Non specificato nella fonte",
     "descrizione": "3ª edizione della sagra con mercatini, spettacoli e concerti. Sabato alle 20:30 Ceralacca Band, domenica alle 20:30 Street Swing Band. Programma completo sul sito del Comune.",
-    "fonteUrl": "https://comune.canosa.bt.it/it/news/tornano-a-canosa-la-sagra-della-sfegghjete-e-i-mercatini-di-natale-l11-12-e-13-dicembre?type=2",
-    "locandinaUrl": "https://glnbdtlftdlvofuhqmjo.supabase.co/storage/v1/object/public/il-borghista-backend/events/06a75296-b65c-488e-8b95-c097d35f4bba.webp"
+    "fonteUrl": "https://comune.canosa.bt.it/it/news/tornano-a-canosa-la-sagra-della-sfegghjete-e-i-mercatini-di-natale-l11-12-e-13-dicembre?type=2"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/331469_20260925_172416.jpg",
@@ -325,7 +325,7 @@
     "tipoContenuto": "evento",
     "citta": "Trani",
     "categoria": "Famiglie & Bambini",
-    "titolo": "Presepe Vivente a Trani, la Cooperativa Xiao Yan cerca comparse per la 21ª edizione: ",
+    "titolo": "Presepe Vivente a Trani, la Cooperativa Xiao Yan cerca comparse per la 21ª edizione:",
     "dataTesto": "Sab 12 Dic 2026",
     "dataInizio": "2026-12-12",
     "dataFine": "2026-12-12",
