@@ -1976,20 +1976,18 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         </div>
       </div>
       <div class="install-guide" id="install-guide">
-        <p id="guide-installed" hidden>Stai usando la modalità app. Per installare o reinstallare la web app, apri il sito in Chrome o Safari; puoi anche scaricare l’APK qui sotto.</p>
+        <p id="guide-installed" hidden>Stai già usando Che Si Fa in modalità app. Puoi condividere il sito con chi desidera utilizzarla su un altro dispositivo.</p>
         <p id="guide-native" hidden>Il browser è pronto: tocca il pulsante qui sotto per confermare.</p>
         <button type="button" class="btn btn-map" id="btn-native-install" hidden>＋ Aggiungi alla Home</button>
         <p id="guide-social" hidden><strong>Se sei dentro Instagram o Facebook:</strong> apri il menu e scegli Apri nel browser esterno (Chrome o Safari).</p>
         <p id="guide-android"><strong>Se non compare la conferma:</strong> in Chrome tocca ⋮ → Aggiungi alla schermata Home (o Installa app).</p>
         <p id="guide-open-chrome" hidden><a class="btn btn-map" id="btn-open-install-chrome" href="https://chesifacerignola.it/">Apri in Chrome</a></p>
         <section id="guide-ios" class="csf-ios-guide" aria-label="Istruzioni iPhone">
-          <h3>iPhone e iPad · con Safari</h3><p>Gratis, senza App Store e senza APK.</p>
+          <h3>iPhone e iPad · con Safari</h3><p>Gratis, direttamente da Safari, senza passare dall’App Store.</p>
           <ol class="csf-install-steps"><li><strong>Apri Safari</strong><span>Visita chesifacerignola.it. Se sei in Instagram o Facebook, esci dal browser interno e apri il sito in Safari.</span></li><li><strong>Tocca Condividi <span aria-hidden="true">↑</span></strong><span>È il quadrato con la freccia verso l’alto. Se non lo vedi, tocca Altro (…) e poi Condividi.</span></li><li><strong>Aggiungi alla schermata Home</strong><span>Scorri le azioni verso il basso. Se manca, usa Modifica azioni per aggiungerla.</span></li><li><strong>Apri come app web → Aggiungi</strong><span>Attiva l’opzione se disponibile, poi conferma Aggiungi in alto.</span></li></ol><div class="csf-install-done"><img src="csf-icon-v2.svg" alt="" width="44" height="44"><span><strong>Fatto!</strong> Ora trovi Che Si Fa sulla Home, come un’app.</span></div>
           <p><a href="https://support.apple.com/it-it/guide/iphone/iphea86e5236/ios" target="_blank" rel="noopener noreferrer">Guida ufficiale Apple</a></p>
         </section>
         <p id="guide-desktop" hidden><strong>Computer:</strong> cerca l'opzione Installa app o Crea scorciatoia nel menu del browser, se disponibile.</p>
-        <p id="guide-apk" hidden></p>
-        <p id="guide-apk-option"><a class="btn btn-soft" href="app-release.apk" download="CheSiFaCerignola.apk" id="btn-apk-drawer">Scarica app Android (APK)</a></p>
       </div>
 
     </div>
@@ -2031,7 +2029,6 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       <a class="btn btn-soft" id="btn-apk-footer" href="#home-shortcut">
         Installa App
       </a>
-      <a class="btn btn-soft" href="app-release.apk" download="CheSiFaCerignola.apk" id="btn-apk-alternativo">Scarica app Android (APK)</a>
       <button type="button" class="btn btn-wa" id="btn-share-footer">
         Condividi app
       </button>
@@ -2061,6 +2058,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         <a href="eventi/calendari.html">Calendari sincronizzabili</a>
         <a href="collabora.html">Collabora con l’agenda</a>
         <a href="privacy.html">Privacy &amp; Cookie Policy</a>
+        <a href="community-privacy.html#sicurezza-minori">Sicurezza e segnalazioni</a>
         <button type="button" class="csf-side-footer" id="csf-open-left">Scopri il territorio</button><button type="button" class="csf-side-footer" id="csf-open-right">Il tuo spazio</button>
       </nav>
       <p class="footer-update">Aggiornamento automatico</p>
@@ -2309,9 +2307,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     guidaVisibile("guide-android",!isIOS);
     guidaVisibile("guide-ios",!isAndroid);
     guidaVisibile("guide-desktop",!isAndroid&&!isIOS);
-    guidaVisibile("guide-apk",false);
-    // Il download APK rimane sempre accessibile: il tipo di browser non prova che l’APK sia installato.
-    guidaVisibile("btn-apk-alternativo",true);
+    // Nessuna distribuzione APK dalla piattaforma: resta disponibile la web app.
     guidaVisibile("guide-open-chrome",isAndroid);
     const chromeLink=document.getElementById("btn-open-install-chrome");
     if(chromeLink&&isAndroid){const target="https://chesifacerignola.it/";chromeLink.href="intent://chesifacerignola.it/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(target)+";end";}
@@ -2323,14 +2319,13 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     const closeInstall=document.getElementById("close-install-drawer");
     let installInvoker=null;
     function aggiornaDisponibilitaHome(){
-      const available=!!window.csfInstallPrompt&&!isSocialBrowser&&!isStandalone&&!installataOra;
-      guidaVisibile("guide-installed",isStandalone||installataOra);
+      const available=!!window.csfInstallPrompt&&!isSocialBrowser&&!isAndroidApp&&!isStandalone&&!installataOra;
+      guidaVisibile("guide-installed",isAndroidApp||isStandalone||installataOra);
       if(nativeInstall)nativeInstall.hidden=!available;
       guidaVisibile("guide-native",available);
-      guidaVisibile("guide-android",isAndroid&&!available&&!isStandalone&&!installataOra);
-      guidaVisibile("guide-open-chrome",isAndroid&&!available);
+      guidaVisibile("guide-android",isAndroid&&!isAndroidApp&&!available&&!isStandalone&&!installataOra);
+      guidaVisibile("guide-open-chrome",isAndroid&&!isAndroidApp&&!available&&!isStandalone&&!installataOra);
       guidaVisibile("guide-ios",isIOS&&!available&&!isStandalone&&!installataOra);
-      guidaVisibile("guide-apk-option",!isIOS);
       guidaVisibile("guide-desktop",!isAndroid&&!isIOS&&!available);
     }
     function chiudiInstallazione(ripristinaFocus=true){
@@ -2358,7 +2353,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     async function richiestaInstallaApp(esplicita=false){
       if(esplicita!==true&&(isStandalone||installataOra||isDispositivoEscluso()))return;
       const prompt=window.csfInstallPrompt;
-      if(!prompt||isSocialBrowser||isStandalone||installataOra){mostraGuidaInstallazione(esplicita);return;}
+      if(!prompt||isSocialBrowser||isAndroidApp||isStandalone||installataOra){mostraGuidaInstallazione(esplicita);return;}
       chiudiInstallazione(false);
       window.csfInstallPrompt=null;
       window.CsfMetrics?.action?.("csf_install_prompt");
@@ -2383,11 +2378,9 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       // Mantieni gli altri parametri (es. attribuzione) e i link agli eventi.
       try{const clean=new URL(location.href);clean.searchParams.delete("installa");history.replaceState(history.state,"",clean.href);}catch(_){}
     }
-    for(const id of ["btn-apk-alternativo","btn-apk-drawer"])document.getElementById(id)?.addEventListener("click",()=>window.CsfMetrics?.action?.("csf_apk_download"));
     window.addEventListener("appinstalled",()=>{
       installataOra=true;window.csfInstallPrompt=null;
       if(homeShortcut)homeShortcut.hidden=false;
-      // Il download APK è indipendente dall’installazione PWA.
       chiudiInstallazione(false);
       // Mantieni accessibili i comandi anche dopo un evento appinstalled.
       window.CsfMetrics?.action?.("csf_pwa_installed");
@@ -5804,7 +5797,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
   </script>
   <script src="community-config.js?v=4"></script>
   <script src="community-auth-flow.js?v=2"></script>
-  <script src="community.js?v=18"></script>
+  <script src="community.js?v=19"></script>
   <script>
     (()=>{const slot=document.getElementById("csf-community-slot"),root=document.getElementById("csfc"),toggle=document.getElementById("csfc-toggle");if(slot&&root&&toggle){root.classList.add("csf-community-docked");slot.hidden=false;slot.appendChild(toggle);}})();
   </script>
