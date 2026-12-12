@@ -128,12 +128,12 @@ test("OIDC: ritorno diretto, nonce, state monouso, scadenza, nessun access token
 });
 test("sessione Community LOCAL: riapertura senza nuovo login",async()=>{
   const nodes=[];
-  class El{constructor(tag){this.tag=tag;this.hidden=false;this.children=[];nodes.push(this);}setAttribute(k,v){this[k]=v;if(k==="hidden")this.hidden=true;}append(...x){this.children.push(...x);}replaceChildren(...x){this.children=x;}addEventListener(){}focus(){}}
+  class El{constructor(tag){this.tag=tag;this.hidden=false;this.children=[];nodes.push(this);}setAttribute(k,v){this[k]=v;if(k==="hidden")this.hidden=true;}append(...x){this.children.push(...x);}prepend(...x){this.children.unshift(...x);}replaceChildren(...x){this.children=x;}get childElementCount(){return this.children.length;}addEventListener(){}focus(){}}
   let persistence,callback,navigations=0;
   const auth={currentUser:{uid:"test",emailVerified:true},setPersistence:async p=>{persistence=p;},onAuthStateChanged:f=>{callback=f;f(auth.currentUser);return()=>{}},signOut:async()=>{}};
   const db={goOffline(){},goOnline(){},ref:()=>({once:async()=>({val:()=>false})})};
   const firebase={initializeApp:()=>({auth:()=>auth,database:()=>db}),auth:{Auth:{Persistence:{LOCAL:"local"}}}};
-  const window={firebase,CsfCommunityOIDC:{start:()=>"https://accounts.google.com/test"}},document={createElement:t=>new El(t),body:new El("body"),head:new El("head"),addEventListener(){}};
+  const window={firebase,CsfCommunityOIDC:{start:()=>"https://accounts.google.com/test"}},document={createElement:t=>new El(t),createTextNode:t=>({textContent:t}),body:new El("body"),head:new El("head"),addEventListener(){}};
   const location={search:"",assign:()=>navigations++};
   vm.runInNewContext(read("community-config.js"),{window});
   window.CSF_COMMUNITY_CONFIG.guestMode=false;
@@ -188,18 +188,22 @@ for(const [adminEntry,liveMode] of [[false,false],[true,false],[false,true]])tes
     constructor(tag){this.tag=tag;this.hidden=false;this.children=[];this.classList={add(){}};nodes.push(this);}
     setAttribute(k,v){this[k]=v;if(k==="hidden")this.hidden=true;}
     append(...x){this.children.push(...x);}
+    prepend(...x){this.children.unshift(...x);}
     replaceChildren(...x){this.children=x;}
-    addEventListener(){}focus(){}
+    get childElementCount(){return this.children.length;}
+    addEventListener(type,fn){this["on"+type]=fn;}focus(){}
   }
   let callback,signins=0,navigations=0;
   const auth={currentUser:adminEntry?{uid:"guest1",isAnonymous:true}:null,setPersistence:async()=>{},onAuthStateChanged:f=>{callback=f;f(auth.currentUser);return()=>{}},signInAnonymously:async()=>{signins++;auth.currentUser={uid:"guest1",isAnonymous:true};callback(auth.currentUser);return {user:auth.currentUser}}};
   const db={goOffline(){},goOnline(){},ref:path=>({once:async()=>({val:()=>["settings/open","settings/guestOpen"].includes(path)||(liveMode&&path==="settings/liveOpen")?true:null}),push:()=>({key:"x".repeat(20)}),update:async value=>writes.push({path,value}),orderByKey(){return this},limitToLast(){return this},on(_type,fn){listeners.set(path,fn);fn({exists:()=>false,val:()=>null})},off(){},set:async value=>writes.push({path,value})})};
   const firebase={initializeApp:()=>({auth:()=>auth,database:()=>db}),auth:{Auth:{Persistence:{LOCAL:"local"}}},database:{ServerValue:{TIMESTAMP:123}}};
-  const window={firebase,crypto:{getRandomValues:a=>a.fill(1)},CsfCommunityOIDC:{start:()=>{if(!adminEntry)throw Error("accesso Google non richiesto");return "https://accounts.google.com/test";}}},document={createElement:t=>new El(t),body:new El("body"),head:new El("head"),addEventListener(){}};
+  const window={firebase,crypto:{getRandomValues:a=>a.fill(1)},CsfCommunityOIDC:{start:()=>{if(!adminEntry)throw Error("accesso Google non richiesto");return "https://accounts.google.com/test";}}},document={createElement:t=>new El(t),createTextNode:t=>({textContent:t}),body:new El("body"),head:new El("head"),addEventListener(){}};
   const location={search:adminEntry?"?community=admin":"",href:"https://chesifacerignola.it/?community=admin",assign:()=>navigations++};
   vm.runInNewContext(read("community-config.js"),{window});
   window.CSF_COMMUNITY_CONFIG.guestMode=true;
-  vm.runInNewContext(read("community.js"),{window,document,firebase,location,URLSearchParams,URL,history:{replaceState(){}},localStorage:{}});
+  const stored=new Map();
+  const localStorage={getItem:k=>stored.get(k)||null,setItem:(k,v)=>stored.set(k,v)};
+  vm.runInNewContext(read("community.js"),{window,document,firebase,location,URLSearchParams,URL,history:{replaceState(){}},localStorage,confirm:()=>true});
   const toggle=nodes.find(n=>n.id==="csfc-toggle"),form=nodes.find(n=>n.tag==="form"),input=nodes.find(n=>n.tag==="textarea");
   const login=nodes.find(n=>n.id==="csfc-admin-login");
   if(adminEntry){
@@ -209,7 +213,12 @@ for(const [adminEntry,liveMode] of [[false,false],[true,false],[false,true]])tes
     await toggle.onclick();await toggle.onclick();assert.equal(login.hidden,true,"Il link vale solo per la sessione del pannello");return;
   }
   await toggle.onclick();assert.equal(signins,1);assert.equal(form.hidden,false);assert.equal(login.hidden,true);login.onclick();assert.equal(navigations,0);
+  const acceptance=nodes.find(n=>n.id==="csfc-rules-acceptance"),check=acceptance.children[0];
+  assert.equal(acceptance.hidden,false);
   input.value="Ci vediamo stasera?";await form.onsubmit({preventDefault(){}});
+  assert.equal(writes.length,0,"Invio negato senza accettazione");
+  check.checked=true;check.onchange();assert.equal(acceptance.hidden,true);
+  await form.onsubmit({preventDefault(){}});
   assert.equal(writes.length,1);
   if(liveMode){const id="x".repeat(20),alias="01".repeat(8),v=JSON.parse(JSON.stringify(writes[0].value));assert.equal(writes[0].path,undefined);assert.deepEqual(v["guestPublished/"+id],{nick:"Ospite "+alias,text:"Ci vediamo stasera?",createdAt:123});assert.equal(v["authors/"+id],"guest1");assert.equal(v["liveReview/"+id],true);assert.equal(v["liveAliasOwners/"+alias],"guest1");assert.deepEqual(v["liveRate/guest1"],{messageId:id,createdAt:123});assert.ok(!Object.keys(v).some(k=>k.startsWith("submissions/")));}
   else{assert.equal(writes[0].path,"submissions/guest1");assert.deepEqual(JSON.parse(JSON.stringify(writes[0].value)),{guest:true,text:"Ci vediamo stasera?",createdAt:123,state:"pending"});}
@@ -228,8 +237,24 @@ for(const [adminEntry,liveMode] of [[false,false],[true,false],[false,true]])tes
     assert.ok(nodes.some(n=>n.tag==="span"&&n.textContent==="♛ Creatore"));
     assert.ok(nodes.some(n=>n.tag==="strong"&&n.textContent==="Che Si Fa Cerignola"));
     assert.ok(!nodes.find(n=>n.id==="csfc-identity").textContent.includes("Creatore"),"L’utente normale non ottiene il ruolo");
+    const feed=nodes.find(n=>n.id==="csfc-feed");
+    const message=text=>feed.children.find(a=>a.children.some(n=>n.tag==="p"&&n.textContent===text));
+    const action=(a,label)=>a.children.find(n=>n.tag==="details").children[1].children.find(n=>n.textContent===label);
+    const other=message("Altro messaggio");
+    assert.ok(other,"Messaggio altrui presente");
+    await action(other,"Segnala messaggio e autore").onclick();
+    assert.deepEqual(JSON.parse(JSON.stringify(writes[1])),{path:"reports/guest1",value:{messageId:"b".repeat(20),createdAt:123,state:"pending"}});
+    await action(other,"Blocca utente").onclick();
+    assert.equal(message("Altro messaggio"),undefined,"Blocco locale nasconde autore");
+    assert.ok(message("Mio messaggio"),"Messaggi propri conservati");
+    assert.equal(writes.length,2,"Blocco non altera il database pubblico");
+    assert.ok(JSON.parse(stored.get("csfc_safety_v1:guest1")).aliases.includes("02".repeat(8)));
+    await nodes.find(n=>n.textContent==="Sblocca tutti e mostra i messaggi").onclick();
+    assert.ok(message("Altro messaggio"),"Sblocco ripristina autore");
+    await action(message("Altro messaggio"),"Nascondi messaggio").onclick();
+    assert.equal(message("Altro messaggio"),undefined,"Nascondi funziona");
   }
-  await toggle.onclick();await toggle.onclick();assert.equal(signins,1);assert.equal(navigations,0);assert.equal(login.hidden,true);
+  await toggle.onclick();await toggle.onclick();assert.equal(signins,1);assert.equal(navigations,0);assert.equal(login.hidden,true);assert.equal(acceptance.hidden,true,"Accettazione conservata alla riapertura");
 });
 
 test("chat live: pubblicazione atomica visibile a due utenti, identità, storico, anti-abuso e rimozione",{skip:process.env.CSFC_EMULATOR!=="1"},async()=>{
