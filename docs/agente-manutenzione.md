@@ -135,3 +135,9 @@ Solo dopo l'integrazione verificata del codice #312, l'azione `aggiungiGalleria`
 Il candidato d68050942dfdde4ab474d3c01032d2a53cf5fda9 sul ramo `sviluppo/galleria-agenda-pubblica-20261212` conserva le immagini del canale editoriale nell’agenda e nella scheda statica. Completa i dati strutturati e i metadati della gara FIDAL COD15555. La proposta consente solo i tre percorsi, le modalità e i blob esatti del diff integrale in STATIC_GALLERY_RAW. Non estende il perimetro ordinario di sviluppo né cambia le autorizzazioni editoriali.
 
 La revisione indipendente del titolare su questa autorizzazione è obbligatoria. Dopo l'integrazione separata, riallineare la #318 a main con diff invariato, ripetere sullo SHA aggiornato la verifica del perimetro, le suite e tutti i controlli applicabili. Controllare il primo ciclo di generazione e il rilascio sul dominio. Nessuna deroga alle protezioni o alle revisioni richieste da GitHub.
+
+## Proposta per la presentazione e la verifica dell’agenda nella PR #320
+
+L’autorizzazione è limitata al candidato 362ee9089d2e4acbe8fc4d544947ea0d57238dfb del ramo sviluppo/agenda-uniforme-20261212 e ai dieci percorsi, modalità e blob esatti di AGENDA_UI_RAW. Comprende modelli pubblici, azioni, 404, barra e conteggi, coda amministrativa di sola lettura, orari documentati, due rinvii del 12 dicembre e relativi test. Nessun cambiamento ai dati grezzi, musica, autenticazione, regole, workflow o spese. Nessun ampliamento permanente del perimetro ordinario.
+
+Occorre la revisione indipendente del titolare. Dopo il merge separato della proposta, riallineare il candidato a main con diff identico. Ripetere tutti i controlli previsti sul nuovo SHA, confrontare i rendering ed esaminare la prima rigenerazione e la pubblicazione, incluse le corrispondenze tra agenda, hub, calendari e sitemap. Restano valide tutte le altre protezioni e le condizioni del protocollo interattivo.

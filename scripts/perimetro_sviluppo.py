@@ -80,6 +80,20 @@ STATIC_GALLERY_RAW = (
     b":100644 100644 61c1353d7797ef880e6d7ec739f23eabd578fd45 050abdee727f9c6ad1e48791c91103385364e6e7 M\0tests/seo-integrity.cjs\0"
 )
 
+AGENDA_UI_BRANCH = "sviluppo/agenda-uniforme-20261212"
+AGENDA_UI_RAW = (
+    b":000000 100644 0000000000000000000000000000000000000000 74b94d1e0c7a5054dec5616693da8d2440b9df5c A\x00404.html\x00"
+    b":100644 100644 77dc179f3e2f43cfb148a2b08ae3ea8064ee6553 e971f9936164ddc6625fd267e7cf2a614dff4af2 M\x00admin.html\x00"
+    b":000000 100644 0000000000000000000000000000000000000000 584622380e8f63b8ad887e2303f6de836dff454a A\x00agenda-editoriale.js\x00"
+    b":000000 100644 0000000000000000000000000000000000000000 47f2cfd3fb74bcbbee2fbcad37f6054448fce376 A\x00agenda-ui.js\x00"
+    b":000000 100644 0000000000000000000000000000000000000000 0c226fb74bbfd1572903a83b21ca37cc7465152b A\x00agenda-verifiche.js\x00"
+    b":000000 100644 0000000000000000000000000000000000000000 9fe695a8a227444613fda62b765e137bce13a98c A\x00agenda.css\x00"
+    b":100644 100644 7f8e01f1f68dff3b96a51a5d439136655b4163ba a94ad19297653285ffed4303ca936a2092bf1c29 M\x00genera_pagine_eventi.js\x00"
+    b":100644 100644 cc3b86a5aff1b78b240864bca2f25724729287ee b85d5f2bf5220f20a89fbfa59bd8f5e98eca6334 M\x00index.html\x00"
+    b":100644 100644 7ac889f974a93ac0857e707b49e2a787790e6bd0 d637bdfe7e6c134f3e1d7f7c04a83599b0714ea5 M\x00tests/browser-smoke.cjs\x00"
+    b":100644 100644 050abdee727f9c6ad1e48791c91103385364e6e7 999d15ad8663165d9b9ba45c806215e51fd19f1e M\x00tests/seo-integrity.cjs\x00"
+)
+
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
     migration = branch == MIGRATION_BRANCH and hashlib.sha256(raw).hexdigest() == MIGRATION_DIFF
@@ -105,6 +119,7 @@ def validate_raw(raw, branch=""):
     audience_release = branch == AUDIENCE_RELEASE_BRANCH and raw == AUDIENCE_RELEASE_RAW
     compact_consent = branch == COMPACT_CONSENT_BRANCH and raw == COMPACT_CONSENT_RAW
     gallery_release = branch == GALLERY_RELEASE_BRANCH and raw == GALLERY_RELEASE_RAW
+    agenda_ui = branch == AGENDA_UI_BRANCH and raw == AGENDA_UI_RAW
     static_gallery = branch == STATIC_GALLERY_BRANCH and raw == STATIC_GALLERY_RAW
     fields = raw.split(b"\0")
     if fields[-1] != b"":
@@ -120,7 +135,7 @@ def validate_raw(raw, branch=""):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
         if ((path not in ALLOWED and not migration and not counters and not moderation and
-             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery) or new != "100644" or
+             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
                 path in changed):
             raise ValueError("Modifica fuori perimetro: " + repr(path))
