@@ -138,3 +138,24 @@ html[data-csf-theme="light"] #csfc-panel{--chat-bg:#eaf0fa;--chat-ink:#142c4c;--
 #csfc-panel .csfc-safety-body button{text-align:left;white-space:normal}
 #csfc-panel .csfc-safety summary:focus-visible,#csfc-panel .csfc-message-actions summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 #csfc-panel .csfc-acceptance{flex:none;padding:5px 8px;line-height:1.35;color:inherit;overflow-wrap:anywhere}
+
+/* La grafica globale delle schede evento non deve entrare nella chat. */
+#csfc-panel details.csfc-safety,#csfc-panel details.csfc-message-actions{margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;width:auto;min-width:0;max-width:100%}
+#csfc-panel .csfc-note{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px;padding:4px 10px 0}
+#csfc-panel #csfc-email-notice{grid-column:1/-1;margin:0;font-size:10px;line-height:1.3}
+#csfc-panel #csfc-rules-notice{display:flex;align-items:center;min-height:44px;gap:3px;white-space:normal}
+#csfc-panel #csfc-rules-notice a{display:inline-flex;align-items:center;min-height:44px}
+#csfc-panel .csfc-safety{justify-self:end}
+#csfc-panel .csfc-safety>summary{min-height:44px;padding:0 4px;gap:5px;font-size:11px;color:var(--chat-note-ink);text-decoration:none;white-space:nowrap}
+#csfc-panel .csfc-safety>summary::before{content:"⚙";font-size:15px;line-height:1}
+#csfc-panel .csfc-safety>summary::after{content:"▾";font-size:11px}
+#csfc-panel .csfc-safety[open]>summary::after{content:"▴"}
+#csfc-panel details:not([open])>.csfc-safety-body{display:none!important}
+#csfc-panel details[open]>.csfc-safety-body{display:grid}
+#csfc-panel .csfc-safety>.csfc-safety-body{position:absolute;z-index:5;right:8px;top:100%;width:min(270px,calc(100% - 16px));max-height:180px;overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:6px;gap:2px;background:var(--chat-bubble);color:var(--chat-ink);border:1px solid var(--chat-stroke);border-radius:11px;box-shadow:0 6px 16px #13294933}
+#csfc-panel .csfc-safety-body>a{display:flex;align-items:center;min-height:44px;padding:0 6px;font-size:12px;color:var(--chat-ink);overflow-wrap:anywhere}
+#csfc-panel .csfc-safety-body button{background:var(--chat-bg);border-color:var(--chat-stroke);color:var(--chat-ink);font-size:12px}
+#csfc-panel .csfc-message-actions>summary{margin-left:auto;width:44px;min-height:44px;padding:0;justify-content:center;color:var(--chat-muted)}
+#csfc-panel .csfc-message-actions>.csfc-safety-body{padding:2px 0 4px}
+#csfc-panel .csfc-acceptance{margin:0;padding:3px 6px;font-size:11px;line-height:1.3}
+#csfc-panel .csfc-acceptance input{vertical-align:middle;margin:0 3px 0 0}
