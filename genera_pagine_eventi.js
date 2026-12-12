@@ -290,7 +290,8 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
    "DESCRIPTION:"+icsEsc([quando(ev),breve(ev.descrizione,400),ev.costo?"Accesso: "+ev.costo:"","Verifica variazioni, orari e fonte nella scheda.",url].filter(Boolean).join("\n")),
    "URL:"+url,"TRANSP:TRANSPARENT","END:VEVENT"]),"END:VCALENDAR"].map(fold).join("\r\n")+"\r\n";
  for(const row of rows){
-   const ics=encodeURIComponent(calendar("Che Si Fa Cerignola – "+row.ev.titolo,[row]));
+   // La data di creazione viene aggiunta al momento del download, non a ogni rigenerazione HTML.
+   const ics=encodeURIComponent(calendar("Che Si Fa Cerignola – "+row.ev.titolo,[row]).replace(/^DTSTAMP:[^\r\n]*\r\n/m,""));
    files[row.path]=files[row.path].replace("<!--CSF_EVENT_ICS-->",()=>'<button type="button" data-csf-event-ics="'+esc(ics)+'" hidden>Aggiungi al calendario</button>');
  }
  const calendars=[
