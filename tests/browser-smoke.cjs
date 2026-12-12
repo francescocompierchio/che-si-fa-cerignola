@@ -44,6 +44,22 @@ async function verificaAutoplayRotazione(){
   }finally{await browser.close();}
 }
 
+async function verificaInstallazioneIphone(browser){
+  const p=await browser.newPage({viewport:{width:393,height:852},isMobile:true,hasTouch:true,serviceWorkers:"block",userAgent:"Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1"});
+  try{
+    await p.route("**/*",r=>r.request().url().startsWith("http://127.0.0.1:8765/")?r.continue():r.abort());
+    await p.goto("http://127.0.0.1:8765/index.html");
+    await p.locator("#btn-add-home").click();
+    assert.ok(await p.locator("#guide-ios").isVisible());
+    assert.equal(await p.locator("#guide-ios ol li").count(),4);
+    assert.ok(await p.locator("#guide-ios").getByText("Aggiungi alla schermata Home",{exact:true}).isVisible());
+    assert.ok(await p.locator("#guide-apk-option").isHidden());
+    assert.ok(await p.locator("#guide-android").isHidden());
+    await p.locator("#close-install-drawer").click();
+    console.log("OK guida iPhone in quattro passaggi, APK non mostrato.");
+  }finally{await p.close();}
+}
+
 async function verificaAnalytics(browser) {
   const site="https://chesifacerignola.it/";
   const html='<html><head><script src="/metrics.js"></script></head><body><a class="csf-hero-kicker">Agenda degli eventi</a><section id="csf-consent" hidden><p>Statistiche</p><button id="csf-consent-yes">Consenti</button><button id="csf-consent-no">Rifiuta</button></section><button id="csf-consent-settings">Preferenze</button></body></html>';
@@ -1463,9 +1479,10 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.equal(await chrome.locator(".csf-liquid-wave").count(),0,"Rispetta movimento ridotto");
     await chrome.emulateMedia({reducedMotion:"no-preference"});
     await chrome.waitForFunction(()=>document.documentElement.classList.contains("csf-page-arrive"));
-    assert.equal(await chrome.locator("#btn-add-home .nav-tool-copy").textContent(),"Aggiungi a Home");
-    assert.equal(await chrome.locator("#btn-open-venues .nav-tool-copy").textContent(),"Instagram Locali");
-    assert.equal(await chrome.locator(".nav-shortcuts small").count(),0);
+    assert.equal(await chrome.locator("#btn-add-home .nav-tool-copy strong").textContent(),"Installa app");
+    assert.match(await chrome.locator("#btn-add-home .nav-tool-copy small").textContent(),/iPhone/);
+    assert.equal(await chrome.locator("#btn-open-venues .nav-tool-copy strong").textContent(),"Storie dei locali");
+    assert.match(await chrome.locator("#btn-open-venues .nav-tool-copy small").textContent(),/Instagram/);
     assert.ok(await chrome.locator("#btn-share-nav svg").isVisible());
     assert.equal(await chrome.locator("#btn-share-nav").getAttribute("aria-label"),"Condividi app");
     await chrome.locator("#btn-share-nav").click();
@@ -1518,11 +1535,25 @@ async function verificaStaseraCerignola(browser, errors) {
       }
     }
     await chrome.locator("#btn-close-venues").click();await chrome.locator("#csf-theme-toggle").click();await chrome.locator("#btn-open-venues").click();
-    for(const [name,handle] of [["Hermes Club","hermesclub2024"],["Alfredo Pizza e Cucina","alfredo_pizzaecucina"],["Saint Patrick","saint_patrick_barletta"],["Santo Graal","santograaltrani"],["Minami Restaurant & Lounge","minamilounge"]]){
+    for(const [name,handle] of [["Hermes Club","hermesclub_official"],["Alfredo Pizza e Cucina","alfredo_pizzaecucina"],["Saint Patrick","saint_patrick_barletta"],["Santo Graal","santograaltrani"],["Minami Restaurant & Lounge","minamilounge"]]){
       const venue=chrome.locator("#venues-list .venue-card").filter({has:chrome.locator(".venue-name",{hasText:name})});
       assert.equal(await venue.count(),1,"Scheda locale unica: "+name);
-      assert.equal(await venue.getByRole("link",{name:"Instagram",exact:true}).getAttribute("href"),"https://www.instagram.com/"+handle+"/");
+      assert.equal(await venue.getByRole("link",{name:"Storie / profilo",exact:true}).getAttribute("href"),"https://www.instagram.com/"+handle+"/");
     }
+    const groupCities=await chrome.locator(".venues-city-group").evaluateAll(els=>els.map(e=>e.dataset.city));
+    assert.equal(groupCities[0],"cerignola");
+    assert.ok(groupCities.length>=20,"Copertura territoriale con gruppi per comune");
+    assert.ok(await chrome.evaluate(cities=>cities.every((c,i)=>!i||distanzaAgenda(cities[i-1])<=distanzaAgenda(c)),groupCities),"Distanza non decrescente");
+    await chrome.locator("#venues-only-ig").check();
+    assert.equal(await chrome.locator(".venue-card a",{hasText:"Cerca profilo"}).count(),0);
+    await chrome.locator("#venues-city").selectOption("orta nova");
+    assert.ok(await chrome.locator(".venue-card").filter({hasText:"Broadway Music Pub"}).count());
+    assert.equal(await chrome.locator(".venues-city-group").count(),1);
+    await chrome.locator("#venues-city").selectOption("");
+    await chrome.locator("#venues-only-ig").uncheck();
+    await chrome.locator("#venues-census").check();
+    assert.ok(await chrome.locator(".venue-card").filter({hasText:"Bar Royal"}).count());
+    await chrome.locator("#venues-census").uncheck();
     await chrome.locator("#venues-search").fill("Trani");
     assert.ok(await chrome.locator("#venues-list .venue-card").filter({hasText:"Santo Graal"}).count());
     await chrome.locator("#venues-search").fill("");
@@ -1583,6 +1614,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await verificaAgendaPubblica(browser);
     await verificaAnalytics(browser);
     await verificaAutoplayRotazione();
+    await verificaInstallazioneIphone(browser);
     await verificaModerazionePagina(browser);
     await verificaLinkEventoNellApp(browser);
     await verificaAnteprimeLocandine(browser);
