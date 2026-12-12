@@ -894,6 +894,22 @@ async function verificaStaseraCerignola(browser, errors) {
       tuttiEventiAttivi.push({tipoContenuto:"evento",titolo:"Test filtro serale",citta:"Cerignola",categoria:"Locali & Serate",dataInizio:oggi,dataFine:oggi,dataTesto:"Ore 21:00",luogo:"Locale test",descrizione:"DJ set di prova",fonteUrl:"https://example.test/serata"});
       renderEventi();
     });
+    // Regressione Cultura: prima si leggeva una variabile non definita.
+    const cultureButton=page.locator('[data-smart-filter="CULTURE"]');
+    await page.evaluate(()=>{
+      tuttiEventiAttivi.push({tipoContenuto:"evento",titolo:"Test spettacolo teatrale",citta:"Cerignola",categoria:"Teatro & Spettacoli",dataInizio:oggi,dataFine:oggi,dataTesto:"Ore 18:00",luogo:"Teatro test",descrizione:"Spettacolo teatrale di prova",fonteUrl:"https://example.test/teatro"});
+      renderEventi();
+    });
+    const totalePrimaCultura=await page.locator("#event-counter").textContent();
+    await cultureButton.click();
+    assert.equal(await cultureButton.getAttribute("aria-pressed"),"true");
+    assert.equal(await page.locator("#events-container details").filter({hasText:"Test spettacolo teatrale"}).count(),1);
+    assert.equal(await page.locator("#events-container details").filter({hasText:"Test filtro serale"}).count(),0);
+    assert.equal(await page.locator("#event-counter").textContent(),totalePrimaCultura);
+    await cultureButton.click();
+    assert.equal(await cultureButton.getAttribute("aria-pressed"),"false");
+    assert.equal(await page.locator("#events-container details").filter({hasText:"Test filtro serale"}).count(),1);
+    await page.evaluate(()=>{const i=tuttiEventiAttivi.findIndex(ev=>ev.titolo==="Test spettacolo teatrale");if(i>=0)tuttiEventiAttivi.splice(i,1);renderEventi();});
     for(const order of [[tonightButton,cityButton],[cityButton,tonightButton]]){
       await allFilter.click();
       for(const button of order)await button.click();
@@ -1031,14 +1047,19 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.ok(await page.locator("#events-container details[open]").count()>0);
     await page.locator("#search-input").fill("Cosa fare nel weekend a Cerignola?");
     await page.waitForFunction(()=>Array.from(document.querySelectorAll("#events-container details")).some(el=>el.textContent.includes("Il Sabato di ADE")));
+    await page.waitForFunction(()=>document.getElementById("csf-search-context")?.textContent.includes("Weekend · Cerignola"));
+    assert.match(await page.locator("#csf-search-context").textContent(),/Weekend · Cerignola/);
     await page.locator("#search-input").fill("Discoteche a Trani sabato sera");
     await page.waitForFunction(()=>Array.from(document.querySelectorAll("#events-container details")).some(el=>el.textContent.includes("APHELION CLUB")));
     assert.ok(await page.locator("#events-container details").filter({hasText:"APHELION CLUB"}).count());
+    await page.waitForFunction(()=>document.getElementById("csf-search-context")?.textContent.includes("Sabato · Trani · Discoteche e DJ set · Sera"));
+    assert.match(await page.locator("#csf-search-context").textContent(),/Sabato · Trani · Discoteche e DJ set · Sera/);
     // Annullamento della sola ricerca: nessun reset delle preferenze e nessun cambio al totale.
     const totalePrimaRicerca=await page.locator("#event-counter").textContent();
     await page.getByRole("button",{name:"Cancella ricerca"}).click();
     assert.equal(await page.locator("#search-input").inputValue(),"");
     assert.ok(await page.locator("#csf-clear-search").isHidden());
+    assert.ok(await page.locator("#csf-search-context").isHidden());
     assert.equal(await page.locator("#event-counter").textContent(),totalePrimaRicerca);
     assert.ok(await page.locator("#search-input").evaluate(el=>document.activeElement===el));
     await page.locator("#search-input").fill("evento-inesistente-zzyyx");
