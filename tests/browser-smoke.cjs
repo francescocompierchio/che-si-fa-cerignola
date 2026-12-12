@@ -1047,10 +1047,12 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.ok(await page.locator("#events-container details[open]").count()>0);
     await page.locator("#search-input").fill("Cosa fare nel weekend a Cerignola?");
     await page.waitForFunction(()=>Array.from(document.querySelectorAll("#events-container details")).some(el=>el.textContent.includes("Il Sabato di ADE")));
+    await page.waitForFunction(()=>document.getElementById("csf-search-context")?.textContent.includes("Weekend · Cerignola"));
     assert.match(await page.locator("#csf-search-context").textContent(),/Weekend · Cerignola/);
     await page.locator("#search-input").fill("Discoteche a Trani sabato sera");
     await page.waitForFunction(()=>Array.from(document.querySelectorAll("#events-container details")).some(el=>el.textContent.includes("APHELION CLUB")));
     assert.ok(await page.locator("#events-container details").filter({hasText:"APHELION CLUB"}).count());
+    await page.waitForFunction(()=>document.getElementById("csf-search-context")?.textContent.includes("Sabato · Trani · Discoteche e DJ set · Sera"));
     assert.match(await page.locator("#csf-search-context").textContent(),/Sabato · Trani · Discoteche e DJ set · Sera/);
     // Annullamento della sola ricerca: nessun reset delle preferenze e nessun cambio al totale.
     const totalePrimaRicerca=await page.locator("#event-counter").textContent();
