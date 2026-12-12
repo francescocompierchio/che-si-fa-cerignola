@@ -10,6 +10,20 @@ def raw(path, status="M", old="100644", new="100644"):
     return f":{old} {new} abcdef1 abcdef2 {status}\0{path}\0".encode()
 
 class SviluppoScope(unittest.TestCase):
+    def test_liste_verificate(self):
+        diff = scope.LISTE_VERIFICATE_RAW
+        branch = scope.LISTE_VERIFICATE_BRANCH
+        self.assertEqual(scope.validate_raw(diff, branch), {
+            "agenda-editoriale.js", "agenda-ui.js", "agenda.css", "event-tools.js",
+            "genera_pagine_eventi.js", "index.html", "scripts/genera-archivio-pubblico.cjs",
+            "tests/browser-smoke.cjs", "tests/seo-integrity.cjs"})
+        for value, name in [(diff, branch + "-altro"), (diff + raw("ui.css"), branch),
+                            (diff.replace(b"100644", b"100755", 1), branch),
+                            (diff[diff.index(b"agenda-editoriale.js\0") + len(b"agenda-editoriale.js\0"):], branch),
+                            (diff[:18] + b"ff" + diff[20:], branch)]:
+            with self.assertRaises(ValueError):
+                scope.validate_raw(value, name)
+
     def test_allowed(self):
         self.assertEqual(scope.validate_raw(raw("index.html") + raw("ui.css", "A", "000000")), {"index.html", "ui.css"})
     def test_protected(self):
