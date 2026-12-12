@@ -855,6 +855,29 @@ async function verificaStaseraCerignola(browser, errors) {
       assert.ok(await panel.locator("#csfc-email-notice").isVisible(),"Informazioni sulla partecipazione visibili");
       assert.ok(await panel.locator("#csfc-rules-notice a").isVisible(),"Informativa accessibile");
       assert.ok(await login.isHidden(),"Nessun accesso amministratore visibile nella Community ordinaria");
+      // Il tema esplicito deve prevalere sulle preferenze del sistema.
+      const themeBefore=await page.locator("html").getAttribute("data-csf-theme");
+      for(const [theme,system,expected] of [["light","dark","rgb(234, 240, 250)"],["dark","light","rgb(20, 34, 56)"]]){
+        await page.emulateMedia({colorScheme:system});
+        await page.evaluate(t=>document.documentElement.dataset.csfTheme=t,theme);
+        const geometry=await panel.evaluate(el=>{
+          const feed=el.querySelector("#csfc-feed");
+          const mock=document.createElement("article");mock.className="csfc-bubble";
+          const row=document.createElement("div");row.className="csfc-row";
+          const name=document.createElement("strong");name.textContent="Comandante Biscotto in Missione";
+          const a=document.createElement("button"),b=document.createElement("button");
+          a.type=b.type="button";a.textContent="Elimina";b.textContent="Blocca utente";
+          row.append(name,a,b);mock.append(row);feed.append(mock);
+          try{
+            const r=mock.getBoundingClientRect(),ar=a.getBoundingClientRect(),br=b.getBoundingClientRect(),nr=name.getBoundingClientRect();
+            return {bg:getComputedStyle(feed).backgroundColor,buttons:ar.height>=44&&br.height>=44&&Math.abs(ar.top-br.top)<1&&ar.right<=br.left&&br.right<=r.right&&nr.bottom<=ar.top+1};
+          }finally{mock.remove();}
+        });
+        assert.equal(geometry.bg,expected,"Tema chat esplicito "+theme);
+        assert.ok(geometry.buttons,"Comandi di moderazione su una riga, separata dal nome, a "+width);
+      }
+      await page.emulateMedia({colorScheme:null});
+      await page.evaluate(t=>{if(t===null)delete document.documentElement.dataset.csfTheme;else document.documentElement.dataset.csfTheme=t;},themeBefore);
       const bounds=await panel.evaluate(el=>{const p=el.getBoundingClientRect(),d=document.querySelector(".mobile-dock").getBoundingClientRect();return {top:p.top,bottom:p.bottom,left:p.left,right:p.right,dock:d.top,width:document.documentElement.clientWidth};});
       assert.ok(bounds.top>=0&&bounds.left>=0&&bounds.right<=bounds.width+1&&bounds.bottom<=bounds.dock,"Community sopra il dock: "+JSON.stringify(bounds));
       await panel.getByRole("button",{name:"Chiudi community"}).click();
