@@ -39,3 +39,109 @@
     });
   }
 })();
+
+
+// Liste pubbliche: nessuna nuova richiesta di rete, le schede sono quelle già generate.
+(()=>{
+  const form=document.querySelector("[data-csf-list-filters]");
+  if(form){
+    const panel=form.closest("[data-csf-filter-panel]"),status=panel.querySelector("[data-csf-filter-status]");
+    const groups=[...document.querySelectorAll("main > ul.cards")].map(list=>({
+      list,heading:list.previousElementSibling?.tagName==="H2"?list.previousElementSibling:null,
+      cards:[...list.children].filter(el=>el.hasAttribute("data-csf-card"))
+    })).filter(g=>g.cards.length);
+    const all=groups.flatMap(g=>g.cards),result=document.createElement("ul");
+    result.className="cards";result.hidden=true;panel.after(result);panel.hidden=false;
+    const value=name=>form.elements.namedItem(name)?.value||"";
+    const metric=(card,key)=>{
+      const v=card.dataset[key];if(!v)return Infinity;
+      const n=key==="time"?Date.parse(v):Number(v);return Number.isFinite(n)?n:Infinity;
+    };
+    function update(){
+      const day=value("giorno"),city=value("citta"),cat=value("categoria"),type=value("tipo"),sort=value("ordine");
+      const free=Boolean(form.elements.namedItem("gratis")?.checked),active=Boolean(day||city||cat||type||sort||free);
+      const filtered=all.filter(el=>{
+        const d=el.dataset;
+        return (!day||(d.start<=day&&d.end>=day))&&(!city||d.city===city)&&(!cat||d.category===cat)&&(!type||d.type.split(" ").includes(type))&&(!free||d.price==="0");
+      });
+      if(sort)filtered.sort((a,b)=>{
+        const av=metric(a,sort),bv=metric(b,sort);
+        return av===bv?0:av<bv?-1:1;
+      });
+      for(const group of groups){
+        group.list.hidden=active;
+        group.heading?.classList.toggle("csf-filter-group-hidden",active);
+      }
+      if(active){
+        result.replaceChildren(...filtered);
+        result.hidden=!filtered.length;
+        status.textContent=filtered.length+" risultati filtrati su "+all.length+" eventi"+(filtered.length?".":". Prova a cambiare o azzerare i filtri.")+(sort==="price"?" · Prezzi non confrontabili in fondo.":"");
+      }else{
+        for(const group of groups)group.list.append(...group.cards);
+        result.replaceChildren();result.hidden=true;
+        status.textContent=all.length+" eventi pubblicati.";
+      }
+    }
+    form.addEventListener("submit",ev=>ev.preventDefault());
+    form.addEventListener("change",update);
+    form.addEventListener("reset",()=>queueMicrotask(update));
+    update();
+  }
+  const countdown=document.querySelector("[data-csf-countdown]");
+  if(countdown){
+    const target=Date.parse(countdown.dataset.csfCountdown+"T00:00:00+01:00");
+    if(Number.isFinite(target)){
+      const tick=()=>{
+        const mins=Math.max(0,Math.floor((target-Date.now())/60000)),days=Math.floor(mins/1440),hours=Math.floor(mins%1440/60);
+        countdown.hidden=false;
+        countdown.textContent=target<=Date.now()?"Buon anno!":days+" giorni, "+hours+" ore e "+mins%60+" min a Capodanno";
+      };
+      tick();setInterval(tick,60000);
+    }
+  }
+  for(const button of document.querySelectorAll("[data-csf-copy-calendar]")){
+    button.hidden=false;
+    button.addEventListener("click",async()=>{
+      const status=button.closest("section")?.querySelector(".csf-calendar-copy-status");
+      if(!status)return;
+      try{await navigator.clipboard.writeText(button.dataset.csfCopyCalendar);status.textContent="Indirizzo copiato.";}
+      catch{
+        const input=document.createElement("input");input.type="text";input.readOnly=true;input.value=button.dataset.csfCopyCalendar;input.setAttribute("aria-label","Indirizzo del calendario da copiare");
+        status.replaceChildren(document.createTextNode("Copia manualmente: "),input);input.focus();input.select();
+      }
+    });
+  }
+  for(const button of document.querySelectorAll("[data-csf-event-ics]")){
+    button.hidden=false;
+    button.addEventListener("click",()=>{
+      const blob=new Blob([decodeURIComponent(button.dataset.csfEventIcs)],{type:"text/calendar;charset=utf-8"}),url=URL.createObjectURL(blob);
+      const a=document.createElement("a");a.href=url;a.download="evento.ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    });
+  }
+  const status=document.querySelector("[data-csf-event-time]");
+  if(status&&status.dataset.csfEventTime){
+    const time=new Date(status.dataset.csfEventTime);
+    if(Number.isFinite(time.getTime())){
+      const day=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"});
+      const clock=new Intl.DateTimeFormat("it-IT",{timeZone:"Europe/Rome",hour:"2-digit",minute:"2-digit"});
+      const now=new Date(),ms=time-now;
+      status.textContent=day.format(time)===day.format(now)?(ms>=0?"Oggi alle ":"Inizio previsto oggi alle ")+clock.format(time):ms>0&&ms<=86400000?"Tra circa "+Math.max(1,Math.ceil(ms/3600000))+" ore":"";
+      status.hidden=!status.textContent;
+    }
+  }
+  for(const button of document.querySelectorAll("[data-csf-follow-key]")){
+    const key="csf_seguiti_v1",entity={chiave:button.dataset.csfFollowKey,nome:button.dataset.csfFollowName,tipo:"locale"};
+    const read=()=>{const v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?v:[];};
+    function paint(){
+      try{const active=read().some(x=>x?.chiave===entity.chiave);button.hidden=false;button.textContent=active?"Segui già "+entity.nome:"Segui "+entity.nome;button.setAttribute("aria-pressed",String(active));}catch{button.hidden=true;}
+    }
+    paint();window.addEventListener("storage",paint);window.addEventListener("pageshow",paint);
+    button.addEventListener("click",()=>{
+      try{
+        const list=read(),active=list.some(x=>x?.chiave===entity.chiave);
+        if(!active&&list.length>=100){button.textContent="Limite di 100 seguiti raggiunto";return;}
+        localStorage.setItem(key,JSON.stringify(active?list.filter(x=>x?.chiave!==entity.chiave):[...list,entity]));paint();
+      }catch{button.textContent="Preferenza non salvata";}
+    });
+  }
+})();
