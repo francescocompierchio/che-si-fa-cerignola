@@ -1631,6 +1631,8 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
 /* Audit visivo Chromium: gerarchia, ricerca reversibile e layout desktop adattivo. */
 #views-pill{font-weight:650;color:#fff;background:#ffffff16;border-color:#ffffff32}
 #events-container [data-csf-event-stats]{font-weight:650}
+#csf-search-context{margin:0 0 9px;padding:8px 11px;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:11px;color:var(--text);font-size:.82rem;font-weight:650;line-height:1.4;overflow-wrap:anywhere}
+#csf-search-context[hidden]{display:none}
 .csf-search-wrap .search-box{padding-right:10px}
 .csf-search-wrap .search-box::-webkit-search-cancel-button{display:none}
 .csf-clear-search{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:1px solid var(--border);border-radius:13px;background:var(--card);color:var(--text);font:700 1.3rem/1 system-ui;cursor:pointer}
@@ -1784,6 +1786,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
     <button type="button" id="csf-new-year-shortcut" class="csf-new-year-shortcut" aria-pressed="false" hidden><span>🎆 Capodanno <span id="csf-new-year-year"></span></span><small id="csf-new-year-count"></small></button>
     </div>
     <div class="csf-events-heading"><div><h2 id="csf-events-title">Eventi da scoprire</h2></div><span id="csf-result-count" role="status" hidden></span></div>
+    <p id="csf-search-context" hidden></p>
     <div id="events-container"></div>
   </main>
 
@@ -4786,15 +4789,16 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
         const categoriaSmart=(ev.categoria||"").toLowerCase(),targetSmart=(ev.adattoA||"").toLowerCase(),tipoSmart=(ev.tipoEsperienza||"").toLowerCase(),testoSmart=(ev.titolo+" "+ev.descrizione).toLowerCase();
         if(filtroSmart==="FAMILY"&&!(/famigl|bambin|ragazz|famiglie|children/i.test(categoriaSmart+" "+targetSmart+" "+testoSmart)))return false;
         if(filtroSmart==="NATURE"&&!eventoNatura(ev))return false;
-        if(filtroSmart==="COUPLE"||filtroSmart==="FRIENDS"){
+        if(["COUPLE","FRIENDS","CULTURE"].includes(filtroSmart)){
           const contestoOccasione=normalizzaRicerca([ev.categoria,ev.adattoA,ev.tipoEsperienza,ev.titolo,ev.descrizione,ev.luogo].join(" "));
           const interessi=filtroSmart==="COUPLE"
             ? /copp|romant|degustaz|cantin|agritur|panoram|passeggiat|ristor|teatro|cen|aperitiv|natura|borgo|benessere/
-            : /amic|grupp|bowling|dj|live|karaoke|quiz|concert|sport|sagra|festival|aperitiv|serat|locale|birr|street food/;
+            : filtroSmart==="FRIENDS"
+              ? /amic|grupp|bowling|dj|live|karaoke|quiz|concert|sport|sagra|festival|aperitiv|serat|locale|birr|street food/
+              : /teatro|spettacol|mostra|museo|storia|arte|archeolog|cultura|letter|libro|cinema|monument|castello|torre/;
           if(!interessi.test(contestoOccasione))return false;
         }
         if(filtroSmart==="NIGHT"&&!(CsfEventTools.vitaNotturna?.(ev)??/locali|serat/.test(categoriaSmart)))return false;
-        if(filtroSmart==="CULTURE"&&!(/teatro|spettacol|mostra|museo|storia|arte|archeolog|cultura|letter|libro|cinema|monument|castello|torre/.test(contestoOccasione)))return false;
         if (filtroAttivo === "ENTRO_25_KM" && fascia > 1) return false;
         if (filtroAttivo === "RAGGIO_50_KM" && fascia > 2) return false;
         if (filtroAttivo.startsWith("CITY:")) {
@@ -4858,6 +4862,22 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
       const esiti = document.getElementById("csf-result-count");
       esiti.hidden = modalitaRapida==="ALL" && filtroAttivo==="ALL" && filtroSmart==="ALL" && !dataSelezionata && !queryRicerca.trim();
       esiti.textContent = esiti.hidden ? "" : filtrati.length + (filtrati.length===1?" risultato":" risultati");
+      // Riepilogo delle condizioni realmente interpretate dal parser locale.
+      const contestoRicerca=document.getElementById("csf-search-context"), criteri=[];
+      if(queryRicerca.trim()){
+        const periodo=({TODAY:"Oggi",TONIGHT:"Stasera",TOMORROW:"Domani",WEEKEND:"Weekend",WEEKDAY:["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"][intento.giorno]})[intento.modo];
+        const tema=({FAMILY:"Famiglie",APERITIVO_MUSICA:"Aperitivo con musica",CENONE:"Cenoni e veglioni",KARAOKE:"Karaoke",AMICI:"Con amici"})[intento.tema];
+        if(periodo)criteri.push(periodo);
+        if(intento.comune)criteri.push(intento.comune);
+        if(intento.raggio)criteri.push("Entro "+intento.raggio+" km da Cerignola");
+        if(intento.tipo)criteri.push(intento.tipo==="DISCO"?"Discoteche e DJ set":"Serate e movida");
+        if(tema)criteri.push(tema);
+        if(intento.sera)criteri.push("Sera");
+        else if(intento.fascia)criteri.push(intento.fascia==="mattina"?"Mattina":"Pomeriggio");
+        if(intento.budget)criteri.push("Prezzi dichiarati "+(intento.budget.esclusivo?"sotto ":"fino a ")+new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR",maximumFractionDigits:2}).format(intento.budget.massimo));
+      }
+      contestoRicerca.hidden=!criteri.length;
+      contestoRicerca.textContent=criteri.length?"Ricerca interpretata: "+criteri.join(" · "):"";
       renderSerateCerignola(filtrati);
       renderPianoWeekend(filtrati);
       renderPreferenzePersonali();
