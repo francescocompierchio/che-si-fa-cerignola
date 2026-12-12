@@ -1846,7 +1846,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
     <div class="csf-home-options">
     <details id="csf-discovery-options" class="csf-discovery-options"><summary><span class="csf-options-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="17" r="2" fill="currentColor"/></svg></span><span class="csf-options-copy"><strong>Quando e dove</strong><small id="csf-options-status">Tutte le date · Tutte le zone</small></span><span class="csf-options-chevron" aria-hidden="true">⌄</span></summary><div class="csf-options-body">
     <section class="agenda-panel" aria-label="Agenda degli eventi e date future">
-      <div class="agenda-heading"><div><strong>Agenda rapida</strong><span> · prossimi 7 giorni</span></div><button type="button" id="clear-selected-date" class="agenda-clear" hidden>Tutte le date</button></div>
+      <div class="agenda-heading"><div><strong>Agenda rapida</strong><span id="csf-agenda-scope"> · prossimi 7 giorni</span></div><button type="button" id="clear-selected-date" class="agenda-clear" hidden>Tutte le date</button></div>
       <div id="agenda-date-buttons" class="agenda-date-buttons"></div>
       <div class="agenda-more">
         <label class="agenda-picker" for="agenda-future-date">
@@ -3787,6 +3787,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
     function renderAgendaRapida(eventi){
       const host=document.getElementById("agenda-date-buttons"),clear=document.getElementById("clear-selected-date");if(!host)return;
       const focusAttivo=document.activeElement;
+      document.getElementById("csf-agenda-scope").textContent=(queryRicerca.trim()||filtroAttivo!=="ALL"||filtroFamiglie||filtroGratis||!["ALL","TONIGHT","TOMORROW","NEXT7"].includes(filtroSmart)||modalitaRapida==="FAVORITES")?" · 7 giorni, risultati filtrati":" · prossimi 7 giorni";
       const dataFocus=(host.contains(focusAttivo)||(focusAttivo===clear&&!dataSelezionata))?focusAttivo?.dataset.agendaDate:"";
       host.innerHTML="";
       if(clear){clear.hidden=!dataSelezionata;clear.dataset.agendaDate=dataSelezionata;}
@@ -3799,7 +3800,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
       }
       const nyActive=dataSelezionata===nyStart&&fineDataSelezionata===nyEnd;
       const nyCount=eventiCapodanno(tuttiEventiAttivi.filter(ev=>{const citta=(ev.citta||"").toLowerCase().trim();if(filtroAttivo.startsWith("CITY:"))return citta===filtroAttivo.slice(5).toLowerCase();if(filtroAttivo==="ENTRO_25_KM")return getFasciaCerchioCerignola(citta)<=1;if(filtroAttivo==="RAGGIO_50_KM")return getFasciaCerchioCerignola(citta)<=2;return true;}),nyStart,nyEnd).length;
-      if(ny){ny.setAttribute("aria-pressed",String(nyActive));ny.textContent="🎆 Capodanno · "+nyCount;ny.setAttribute("aria-label","Eventi di Capodanno: "+nyCount);}
+      if(ny){ny.setAttribute("aria-pressed",String(nyActive));ny.textContent="🎆 Capodanno · "+nyCount;ny.setAttribute("aria-label","Eventi di Capodanno nella zona selezionata: "+nyCount);}
       const quick=document.getElementById("csf-new-year-shortcut");
       if(quick){
         const mese=Number(oggi.slice(5,7));
@@ -3895,7 +3896,8 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
       scelta.el.open=true;
       const inline=document.createElement("button");inline.type="button";inline.className="btn btn-soft";inline.textContent="Un’altra proposta";inline.dataset.surpriseInline="true";
       document.querySelectorAll("[data-surprise-inline]").forEach(x=>x.remove());
-      scelta.el.querySelector(".details-body")?.prepend(inline);
+      const nota=document.createElement("p");nota.dataset.surpriseInline="true";nota.textContent=reason.textContent;
+      scelta.el.querySelector(".details-body")?.prepend(nota,inline);
       inline.addEventListener("click",proponiSorpresa);
       scelta.el.scrollIntoView({behavior:"smooth",block:"start"});
     }
@@ -5197,7 +5199,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
         cover.dataset.tone=tema[0];
         const giorno=/^\d{4}-\d{2}-\d{2}$/.test(ev.dataInizio||"")?ev.dataInizio.slice(8,10)+"/"+ev.dataInizio.slice(5,7):"";
         cover.setAttribute("aria-label","Copertina grafica generata: "+[CsfEventTools.titoloVisibile(ev),categoria,ev.citta,giorno].filter(Boolean).join(" · "));
-        cover.append(voceCard("csf-cover-brand","CSF · AGENDA"),voceCard("csf-cover-symbol",tema[1]),voceCard("csf-cover-category",CsfEventTools.titoloVisibile(ev)),voceCard("csf-cover-local",[ev.citta,giorno].filter(Boolean).join(" · ")));
+        cover.append(voceCard("csf-cover-brand",categoria),voceCard("csf-cover-symbol",tema[1]),voceCard("csf-cover-category",CsfEventTools.titoloVisibile(ev)),voceCard("csf-cover-local",[ev.citta,giorno].filter(Boolean).join(" · ")));
         summary.append(cover);
         const locandina = CsfEventTools.publicAsset(ev.locandinaUrl);
         if (isSafeHttpUrl(locandina)||CsfQuick.safeImage(locandina)) {
