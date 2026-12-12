@@ -1689,6 +1689,25 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
 @media(prefers-reduced-motion:no-preference){#events-container .csf-card-share:active{transform:scale(.96)}}
 #events-container details.is-featured .csf-card-share{background:#ffffff12;border-color:#ffffff38;color:#efd08b}
 #events-container .csf-card-share:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+/* Azione prima dell'immagine: ordine DOM leggibile, anteprima chiusa invariata. */
+#events-container details:not([open]) summary:has(.csf-event-cover) h3{grid-row:2}
+#events-container details:not([open]) summary:has(.csf-event-cover) .summary-info{grid-row:3}
+#events-container details:not([open]) summary:has(.csf-event-cover) [data-csf-event-stats]{grid-row:4}
+#events-container details:not([open]) summary:has(.csf-event-cover) .toggle-hint{grid-row:5}
+#events-container details:not([open]) .csf-expanded-actions{display:none}
+#events-container details[open] .csf-expanded-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:7px;margin:12px 0}
+#events-container .csf-expanded-actions .btn{min-height:44px;text-align:center;line-height:1.2;font-size:.81rem;padding:8px 10px}
+#events-container details[open] .csf-poster-stage{margin-top:10px}
+#events-container details[open] .csf-event-cover{margin:10px 0}
+#events-container details[open] .toggle-hint{margin-bottom:5px}
+#btn-share-nav{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px}
+#btn-share-nav svg{width:20px;height:20px;flex-shrink:0}
+@media(max-width:600px){
+  #btn-share-nav{width:44px;padding:0}
+  #btn-share-nav .csf-share-nav-label{display:none}
+  #events-container details[open] .csf-expanded-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #events-container details[open] .csf-expanded-actions .btn-map{grid-column:1/-1}
+}
 @media(min-width:601px){#events-container details:not([open]) summary:has(.csf-event-cover){grid-template-columns:145px minmax(0,1fr)}}
 @media(max-width:360px){#events-container .csf-event-cover{padding:7px;gap:4px}#events-container .csf-cover-category{font-size:.69rem}#events-container .csf-cover-local{font-size:.61rem}}
 .csf-search-wrap .search-box{padding-right:10px}
@@ -1739,7 +1758,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
         <button type="button" class="theme-toggle csf-music-toggle" id="csf-music-toggle" aria-label="Attiva musica di sottofondo" aria-pressed="false" title="Attiva musica"><span class="csf-music-mark" aria-hidden="true">♪</span></button>
         <button type="button" class="theme-toggle" id="csf-theme-toggle" aria-label="Modalità notturna" aria-pressed="false" title="Modalità notturna">☾</button>
         <button type="button" class="nav-share-btn" id="btn-share-nav" aria-label="Condividi app">
-          <span>Condividi app</span>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.7"/><circle cx="18" cy="5" r="2.7"/><circle cx="18" cy="19" r="2.7"/><path d="M8.4 10.6 15.6 6.4 M8.4 13.4 15.6 17.6"/></svg><span class="csf-share-nav-label">Condividi app</span>
         </button>
       </div>
 
@@ -5124,7 +5143,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
         const giorno=/^\d{4}-\d{2}-\d{2}$/.test(ev.dataInizio||"")?ev.dataInizio.slice(8,10)+"/"+ev.dataInizio.slice(5,7):"";
         cover.setAttribute("aria-label","Copertina grafica generata: "+[categoria,ev.citta,giorno].filter(Boolean).join(" · "));
         cover.append(voceCard("csf-cover-brand","CSF · AGENDA"),voceCard("csf-cover-symbol",tema[1]),voceCard("csf-cover-category",categoria),voceCard("csf-cover-local",[ev.citta,giorno].filter(Boolean).join(" · ")));
-        summary.insertBefore(cover,title);
+        summary.append(cover);
         const locandina = CsfEventTools.publicAsset(ev.locandinaUrl);
         if (isSafeHttpUrl(locandina)||CsfQuick.safeImage(locandina)) {
           const poster = document.createElement("img");
@@ -5203,7 +5222,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
             const statoGalleria=()=>{track.tabIndex=0;if(details.open)caricaExtra();else{galleryInteracted=false;track.scrollLeft=0;}show();};
             details.addEventListener("toggle",statoGalleria);statoGalleria();
           }
-          summary.insertBefore(stage, title);
+          summary.append(stage);
           poster.addEventListener("load", esitoPoster);
           poster.addEventListener("error", errorePoster);
           const caricaLocandina = () => {
@@ -5231,6 +5250,11 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
 
         const actions = document.createElement("div");
         actions.className = "actions";
+        const primaryActions=document.createElement("div");
+        primaryActions.className="actions csf-expanded-actions";
+        primaryActions.setAttribute("role","group");
+        primaryActions.setAttribute("aria-label","Azioni principali dell’evento");
+        primaryActions.addEventListener("click",e=>{if(e.target.closest("button")){e.preventDefault();e.stopPropagation();}});
 
         const mapBtn = document.createElement("button");
         mapBtn.type = "button";
@@ -5268,10 +5292,11 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
           const calendarBtn=document.createElement("button");
           calendarBtn.type="button";calendarBtn.className="btn btn-soft";calendarBtn.textContent="Aggiungi al calendario";
           calendarBtn.addEventListener("click",()=>{window.CsfMetrics?.record("csf_event_calendar",ev);scaricaCalendarioICS(ev);});
-          actions.append(mapBtn,calendarBtn,waBtn);
+          primaryActions.append(mapBtn,calendarBtn,waBtn);
         } else {
-          actions.append(mapBtn,waBtn);
+          primaryActions.append(mapBtn,waBtn);
         }
+        summary.insertBefore(primaryActions,cover);
 
         if (isSafeHttpUrl(ev.fonteUrl)) {
           const srcBtn = document.createElement("a");

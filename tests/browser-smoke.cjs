@@ -483,6 +483,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await scheda.getByRole("button", {name: "Aggiungi al calendario"}).click();
     const ics = await scarica;
     assert.equal(ics.suggestedFilename(), "cena-musicale.ics");
+    assert.ok(await scheda.evaluate(el=>el.open),"Scaricare il calendario non chiude la scheda");
     const orariICS = testo => testo.split("\r\n").filter(riga => /^DT(?:START|END)/.test(riga));
     assert.deepEqual(orariICS(await readFile(await ics.path(), "utf8")), ["DTSTART:20320102T200000Z"]);
 
@@ -692,6 +693,25 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.ok(await menuEvento.isHidden());
     assert.equal(await featured.evaluate(el=>el.open),statoPrimaShare,"Condividere non apre la scheda");
     assert.equal(await featured.getByRole("button",{name:"Condividi evento",exact:true,includeHidden:true}).count(),1,"Pulsante completo conservato");
+    const primary=featured.locator(".csf-expanded-actions");
+    assert.ok(await primary.isHidden(),"Azioni estese nascoste quando la card è chiusa");
+    await featured.locator("summary h3").click();
+    assert.ok(await featured.evaluate(el=>el.open));
+    for(const width of [320,390,1280]){
+      await page.setViewportSize({width,height:852});
+      const layout=await featured.evaluate(el=>{
+        const title=el.querySelector("h3").getBoundingClientRect(),info=el.querySelector(".summary-info").getBoundingClientRect(),poster=el.querySelector(".csf-poster-stage").getBoundingClientRect(),actions=el.querySelector(".csf-expanded-actions").getBoundingClientRect();
+        return title.bottom<=info.top+1&&info.bottom<=actions.top+1&&actions.bottom<=poster.top+1&&[...el.querySelectorAll(".csf-expanded-actions button")].every(b=>b.getBoundingClientRect().height>=44);
+      });
+      assert.ok(layout,"Titolo, dati e azioni precedono la locandina a "+width);
+    }
+    await primary.getByRole("button",{name:"Condividi evento",exact:true}).click();
+    await menuEvento.waitFor({state:"visible"});
+    await page.keyboard.press("Escape");
+    assert.ok(await featured.evaluate(el=>el.open),"Condividere dai dettagli non chiude la card");
+    await featured.locator("summary h3").click();
+    assert.ok(await featured.evaluate(el=>!el.open));
+    await page.setViewportSize({width:390,height:852});
     assert.ok(await page.locator("#events-container details").evaluateAll(els=>els.every(el=>el.querySelector(".csf-event-cover")&&el.querySelector(".csf-card-city"))),"Copertina e comune per tutte le schede");
     assert.ok(await firstPreview.locator("img").evaluate(img=>img.naturalWidth>0 && getComputedStyle(img).objectFit==="contain"));
     await page.evaluate(()=>window.scrollTo(0,0));
@@ -1334,6 +1354,8 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.equal(await chrome.locator("#btn-add-home .nav-tool-copy").textContent(),"Aggiungi a Home");
     assert.equal(await chrome.locator("#btn-open-venues .nav-tool-copy").textContent(),"Instagram Locali");
     assert.equal(await chrome.locator(".nav-shortcuts small").count(),0);
+    assert.ok(await chrome.locator("#btn-share-nav svg").isVisible());
+    assert.equal(await chrome.locator("#btn-share-nav").getAttribute("aria-label"),"Condividi app");
     await chrome.locator("#btn-share-nav").click();
     const shareMenu=chrome.locator("#csf-share-dialog");
     await shareMenu.waitFor({state:"visible"});
