@@ -38,14 +38,82 @@ async function leggiManuali(oggi,request=fetch){
   for await(const chunk of res.body){total+=chunk.byteLength;if(total>MAX_BYTES)throw Error("Archivio manuale oltre limite");chunks.push(Buffer.from(chunk));}
   return proietta(JSON.parse(Buffer.concat(chunks).toString("utf8")),oggi);
 }
+const tools=require("../event-tools.js");
+const base="https://chesifacerignola.it/";
+const urlEvento=e=>base+"eventi/"+tools.id(e)+".html";
+function stessiUrl(nome,attesi,effettivi){
+  const set=new Set(effettivi);
+  if(set.size!==effettivi.length||set.size!==attesi.length||attesi.some(u=>!set.has(u)))
+    throw Error("Archivio incoerente o duplicato in "+nome);
+}
+function verifica(pagine,feed,oggi){
+  const eventi=JSON.parse(pagine["eventi/agenda.json"]);
+  const urls=eventi.map(urlEvento);
+  if(tools.dedup(eventi).length!==eventi.length)throw Error("Evento duplicato nella home");
+  const inSitemap=[...pagine["sitemap.xml"].matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).filter(x=>/\/eventi\/[^/]+-\d{4}-\d\d-\d\d-/.test(x));
+  stessiUrl("sitemap",urls,inSitemap);
+  const schede=Object.keys(pagine).filter(p=>p.endsWith(".html")&&pagine[p].includes('<article id="csf-event-page"'));
+  stessiUrl("schede statiche",urls,schede.map(p=>base+p));
+  const territoriali=JSON.parse(feed["manifest.json"]).comuni.flatMap(c=>c.partizioni.flatMap(p=>JSON.parse(feed[p.file])));
+  stessiUrl("territori",urls,territoriali.filter(e=>e.tipoContenuto!=="esperienza").map(urlEvento));
+  const elenchi=(file,lista)=>{
+    const html=pagine["eventi/"+file];
+    const links=[...html.matchAll(/<li><a href="([^"]+)"><strong>/g)].map(m=>m[1]);
+    stessiUrl(file,lista.map(urlEvento),links);
+  };
+  elenchi("index.html",eventi);
+  if(!pagine["eventi/index.html"].includes("<p>"+eventi.length+" appuntamenti pubblicati.</p>"))throw Error("Conteggio agenda incoerente");
+  const locali=eventi.filter(e=>tools.slug(e.citta)==="cerignola"),serate=eventi.filter(tools.evening);
+  elenchi("cerignola.html",locali);
+  const [ven,dom]=tools.weekend(oggi);
+  elenchi("weekend.html",eventi.filter(e=>tools.overlaps(e,oggi>ven?oggi:ven,dom)));
+  const temi={serate:tools.evening,concerti:e=>/musica|concert/.test(tools.slug(e.categoria)),
+    sagre:e=>/sagr|food/.test(tools.slug(e.categoria)),famiglie:e=>/famigli|bambin/.test(tools.slug(e.categoria)),
+    escursioni:e=>/natura|escursion/.test(tools.slug(e.categoria))};
+  const anno=Number(oggi.slice(0,4))+(oggi.endsWith("-01-01")?0:1);
+  for(const path of Object.keys(pagine).filter(p=>/^eventi\/hub-.*\.html$/.test(p))){
+    const tema=path.slice(11,-5);
+    const match=tema==="capodanno"?e=>(oggi.slice(5,7)>="10"||oggi.endsWith("-01-01"))&&tools.capodanno(e,(anno-1)+"-12-31",anno+"-01-01"):
+      tema.startsWith("comune-")?e=>tools.slug(e.citta)===tema.slice(7):temi[tema];
+    elenchi(path.slice(7),eventi.filter(match));
+  }
+  const numeri=[...pagine["eventi/calendari.html"].matchAll(/<p>(\d+) appuntamenti nell’archivio pubblico/g)].map(m=>Number(m[1]));
+  for(const [i,[file,lista]] of [["calendario",eventi],["calendario-cerignola",locali],["calendario-serate",serate]].entries()){
+    const ics=pagine["eventi/"+file+".ics"].replace(/\r\n /g,"");
+    const voci=ics.split("BEGIN:VEVENT\r\n").slice(1);
+    if(numeri[i]!==lista.length||voci.length!==lista.length)throw Error("Conteggio incoerente in "+file);
+    stessiUrl(file,lista.map(urlEvento),voci.map(v=>v.match(/^URL:(.+)$/m)?.[1]));
+    if(new Set(voci.map(v=>v.match(/^UID:(.+)$/m)?.[1])).size!==lista.length)throw Error("UID duplicato in "+file);
+  }
+  return eventi.length;
+}
 function prepara(automatici,editoriali,esperienze,oggi,precedenti,registro,manuali){
   let canonici;
-  const pagine=genera(automatici,editoriali,oggi,precedenti,registro,manuali,rows=>{canonici=rows;});
+  // Una data completa e coincidente nella prima frase può documentare l'ora.
+  // Non usare numeri isolati, date di altri anni né orari multipli.
+  const arricchiti=automatici.map(e=>{
+    if(!e||e.dataInizio!==e.dataFine||!/^\d{4}-\d\d-\d\d$/.test(e.dataInizio)||Number.isNaN(Date.parse(e.dataInizio))||
+       tools.fasciaOraria(e)||/orari|confermare|verificare|indicativ/i.test(e.dataTesto||""))return e;
+    const d=new Date(e.dataInizio+"T12:00:00Z");
+    const giorno=d.toLocaleDateString("it-IT",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    const testo=String(e.descrizione||"").toLowerCase().trim();
+    if(!testo.startsWith(giorno)||testo.match(/\b\d{1,2}:\d{2}\b/g)?.length!==1)return e;
+    const ora=testo.slice(giorno.length).match(/^,?\s+(?:a partire dalle |alle )?ore ([01]?\d|2[0-3]):([0-5]\d)\b(?!\s*(?:circa|da confermare))/);
+    return ora?{...e,dataTesto:(e.dataTesto?e.dataTesto+" · ":"")+"Ore "+ora[1].padStart(2,"0")+":"+ora[2]}:e;
+  });
+  const pagine=genera(arricchiti,editoriali,oggi,precedenti,registro,manuali,rows=>{canonici=rows;});
   // Stessa selezione canonica per agenda, sitemap, calendario e feed;
   // le esperienze senza data rimangono un contenuto distinto.
   if(!Array.isArray(canonici))throw Error("Selezione canonica assente");
+  // L'URL condiviso per errore resta leggibile, fuori da agenda e indici.
+  const vecchio="cerignola-2026-12-21-un-sabato-da-favola-biblioteca-di-comunita.html";
+  if(precedenti.includes(vecchio)&&!pagine["eventi/"+vecchio]){
+    pagine["eventi/"+vecchio]='<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Un Sabato da Favola · Evento concluso</title></head><body style="font:1.1rem/1.6 system-ui;max-width:38rem;margin:3rem auto;padding:1rem"><main><p>Che Si Fa Cerignola · Evento concluso</p><h1>Un Sabato da Favola</h1><p>La data del 2026 indicata nel vecchio collegamento era errata.</p><p><strong>Sabato 21 dicembre 2024 · Ore 10:30</strong><br>Biblioteca di Comunità, Cerignola</p><p><a href="https://comune.cerignola.fg.it/vivere-il-comune/eventi/un-sabato-da-favola-biblioteca-di-comunita/">Fonte del Comune</a></p><p><a href="./">Apri l’agenda aggiornata</a></p></main></body></html>\n';
+  }
   const feed=territori.build(canonici,[],esperienze,oggi,territori.MAX_CHUNK,registro);
-  return {pagine,feed,numeroEventi:canonici.length};
+  pagine["eventi/agenda.json"]=JSON.stringify(canonici);
+  const numeroEventi=verifica(pagine,feed,oggi);
+  return {pagine,feed,numeroEventi};
 }
 async function main(){
   const oggi=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
@@ -60,5 +128,5 @@ async function main(){
   territori.scrivi(output.feed);
   console.log("Eventi manuali pubblici idonei:",manuali.eventi.length,"; esclusi:",manuali.esclusi,"; schede canoniche:",output.numeroEventi);
 }
-module.exports={proietta,leggiManuali,prepara,main};
+module.exports={verifica,proietta,leggiManuali,prepara,main};
 if(require.main===module)main().catch(()=>{console.error("Archivio pubblico non aggiornato: verifica fallita.");process.exitCode=1;});

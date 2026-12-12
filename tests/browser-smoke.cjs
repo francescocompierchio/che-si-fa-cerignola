@@ -75,7 +75,7 @@ async function verificaLinkEventoNellApp(browser) {
   const path="eventi/"+u.id(ev)+".html";
   try{
     await page.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
-    await page.route(/\/eventi\.json(?:\?.*)?$/,route=>route.fulfill({json:[ev]}));
+    await page.route(/\/eventi\/agenda\.json(?:\?.*)?$/,route=>route.fulfill({json:[ev]}));
     await page.route(base+path+"?apri=app*",route=>route.fulfill({contentType:"text/html",body:genera([ev],[],"2026-12-10")[path].replaceAll("https://chesifacerignola.it/",base)}));
     await page.clock.setFixedTime(new Date("2026-12-10T18:00:00+01:00"));
     await page.goto(base+path+"?apri=app&utm_source=whatsapp");
@@ -140,7 +140,7 @@ async function verificaAnteprimeLocandine(browser) {
   const pendingRemote = new Promise(resolve=>{releaseRemote=resolve;});
   try {
     await page.route("**/*", route=>route.request().url().startsWith(base) ? route.continue() : route.abort());
-    await page.route(/\/eventi\.json(?:\?.*)?$/, route=>route.fulfill({json:items}));
+    await page.route(/\/eventi\/agenda\.json(?:\?.*)?$/, route=>route.fulfill({json:items}));
     await page.route("https://poster.example.test/**", async route=>{
       const url = route.request().url();
       requests.push({url,referer:route.request().headers().referer});
@@ -194,7 +194,7 @@ async function verificaPianoESeguiti(browser, errors) {
   try {
     page.on("pageerror", e=>errors.push(e.message));
     await page.route("**/*",route=>route.request().url().startsWith(origine)?route.continue():route.abort());
-    await page.route(origine+"eventi.json",route=>route.fulfill({json:programma}));
+    await page.route(origine+"eventi/agenda.json",route=>route.fulfill({json:programma}));
     const {id}=require("../event-tools.js");
     let rilevataIl=oggi+"T17:00:00+01:00";
     await page.route(origine+"eventi/tendenze.json",route=>route.fulfill({
@@ -240,6 +240,46 @@ async function verificaPianoESeguiti(browser, errors) {
   } finally { await page.close(); }
 }
 
+async function verificaPrimoRendering(browser){
+  const base="http://127.0.0.1:8765/",u=require("../event-tools.js");
+  const campione=Array.from({length:173},(_,i)=>({
+    titolo:(i<25?"Capodanno ":"Concerto ")+i,citta:"Cerignola",luogo:"Sala "+i,
+    dataInizio:"2026-12-31",dataFine:"2026-12-31",dataTesto:"Ore 21:00",categoria:"Locali & Serate"
+  }));
+  const page=await browser.newPage({serviceWorkers:"block",timezoneId:"Europe/Rome"});
+  let completa;
+  const attesa=new Promise(resolve=>{completa=resolve});
+  try{
+    await page.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+    await page.route(base+"eventi/agenda.json",async r=>{await attesa;await r.fulfill({json:campione});});
+    await page.clock.setFixedTime(new Date("2026-12-12T12:00:00+01:00"));
+    await page.addInitScript(()=>{
+      window.conteggi=[];
+      new MutationObserver(records=>{
+        for(const m of records){
+          if(["event-counter","csf-new-year-count","agenda-new-year"].includes(m.target.id))
+            for(const node of m.addedNodes)if(/\d/.test(node.textContent))window.conteggi.push([m.target.id,node.textContent]);
+        }
+      }).observe(document,{childList:true,subtree:true});
+    });
+    await page.goto(base);
+    // Simula le due notifiche iniziali di Firebase, prima e dopo la risposta lenta.
+    const tardivi=[...campione.slice(17,25),...campione.slice(-14)];
+    await page.evaluate(rows=>{eventiDaFirebase=rows;aggiornaListaCompleta();renderEventi();},tardivi);
+    assert.deepEqual(await page.evaluate(()=>window.conteggi),[]);
+    assert.equal(await page.locator("#event-counter").textContent(),"Caricamento…");
+    completa();
+    await page.waitForFunction(()=>document.querySelector("#event-counter").textContent==="173 eventi");
+    await page.evaluate(rows=>{eventiDaFirebase=rows;aggiornaListaCompleta();},[...tardivi,{...tardivi[0],titolo:"Non ancora pubblicato"}]);
+    const visti=await page.evaluate(()=>window.conteggi);
+    assert.equal(new Set(visti.map(([id])=>id)).size,3);
+    for(const [id,testo] of visti)assert.equal(Number(testo.match(/\d+/)[0]),id==="event-counter"?173:25);
+    assert.equal(await page.locator("#csf-new-year-count").textContent(),"25 eventi");
+    assert.deepEqual((await page.evaluate(()=>tuttiEventiAttivi.filter(e=>e.tipoContenuto!=="esperienza").map(e=>CsfEventTools.id(e)))).sort(),campione.map(u.id).sort());
+    console.log("OK primo rendering lento, conteggi definitivi prima e dopo Firebase.");
+  }finally{completa();await page.close();}
+}
+
 function verificaIdentitaEventi() {
   const u=require("../event-tools.js");
   const a={titolo:"Billionaire Night",citta:"Cerignola",luogo:"Locale prova",dataInizio:"2032-01-02",dataFine:"2032-01-02",dataTesto:"Ore 22:00"};
@@ -253,6 +293,14 @@ function verificaIdentitaEventi() {
   assert.ok(u.duplicate(show,{...show,titolo:"Cerignola | Meduza"}));
   assert.ok(!u.duplicate(show,{...show,dataTesto:"Ore 20:00"}));
   assert.ok(u.duplicate(a,{...a,dataTesto:"Orario da confermare"}),"Non inventare l'orario mancante");
+  // Coppia reale rilevata nell'archivio pubblico dell'11 dicembre.
+  const gota={titolo:"Billionaire Night – Capodanno",citta:"Trani",luogo:"Gota",dataInizio:"2026-12-31",dataFine:"2026-12-31",dataTesto:"Ore 21:00",fonteUrl:"https://2night.it/8ddcba-/capodanno-2026-gota-trani.html"};
+  const esteso={...gota,titolo:"Billionaire Night – Capodanno 2027 al Gota",luogo:"Gota Restaurant & Beach Bar"};
+  assert.ok(u.duplicate(gota,esteso));
+  assert.deepEqual(u.dedup([gota,esteso]),[gota]);
+  assert.ok(!u.duplicate(gota,{...esteso,fonteUrl:"https://example.test/altro"}));
+  assert.ok(!u.duplicate(gota,{...esteso,dataTesto:"Ore 22:00"}));
+  assert.ok(!u.duplicate(gota,{...esteso,luogo:"Altro locale"}));
 }
 
 async function verificaStaseraCerignola(browser, errors) {
@@ -286,7 +334,7 @@ async function verificaStaseraCerignola(browser, errors) {
   try {
     page.on("pageerror", e => errors.push(e.message));
     await page.route("**/*", route => route.request().url().startsWith(base) ? route.continue() : route.abort());
-    await page.route(base + "eventi.json", route => route.fulfill({json: eventi}));
+    await page.route(base + "eventi/agenda.json", route => route.fulfill({json: eventi}));
     await page.route(base + "sitemap.xml", route => route.fulfill({
       contentType: "application/xml",
       body: "<urlset><url><loc>" + pubblica + paginaVicina + "</loc></url></urlset>"
@@ -312,7 +360,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.keyboard.press("Enter");
     const scheda = page.locator("#events-container details").filter({has: page.getByRole("heading", {name: "Cena musicale", exact: true})});
     assert.ok(await scheda.evaluate(el => el.open && document.activeElement === el.querySelector("summary")));
-    assert.match(await scheda.locator(".summary-info b").innerText(),/2 gen 2032.*Ore 21:00/i,"Data strutturata visibile quando il testo contiene soltanto l'ora");
+    assert.match(await scheda.locator(".summary-info b").innerText(),/2 gennaio 2032.*Ore 21:00/i,"Data strutturata visibile quando il testo contiene soltanto l'ora");
     assert.equal(await scheda.getByRole("link", {name: "Pagina dell’evento"}).count(), 0,
       "Le schede prive di URL canonico non espongono collegamenti");
     const scarica = page.waitForEvent("download");
@@ -450,16 +498,16 @@ async function verificaStaseraCerignola(browser, errors) {
     });
     assert.deepEqual(await page.locator("#events-container details h3").allTextContents(),["Cerignola serata","Foggia serata","Foggia lungo","Trani serata","Trani lungo"],"Giorno futuro: comuni contigui per distanza, movida prima delle altre attività");
     const trani=page.locator("#events-container details").filter({has:page.getByRole("heading",{name:"Trani serata",exact:true})});
-    assert.match(await trani.locator(".summary-info b").innerText(),/6 gen 2032.*Ore 21:30/i);
+    assert.match(await trani.locator(".summary-info b").innerText(),/6 gennaio 2032.*Ore 21:30/i);
     const date=await page.evaluate(()=>[
       testoDataEvento({dataInizio:"2032-01-06",dataFine:"2032-01-06",dataTesto:"Mar 6 Gen 2032 · Ore 21:30"}),
       testoDataEvento({dataInizio:"2032-01-06",dataFine:"2032-01-07",dataTesto:"Ore 21:30"}),
       testoDataEvento({dataInizio:"2032-01-06",dataFine:"2032-01-06",dataTesto:"Ore 21:30–04:00 del 7 gennaio"}),
       testoDataEvento({tipoContenuto:"esperienza",dataTesto:"Sempre disponibile"})
     ]);
-    assert.equal(date[0],"Mar 6 Gen 2032 · Ore 21:30");
-    assert.match(date[1],/Dal .*6 gen 2032 al .*7 gen 2032.*Ore 21:30/i);
-    assert.match(date[2],/6 gen 2032.*Ore 21:30–04:00 del 7 gennaio/i);
+    assert.equal(date[0],"martedì 6 gennaio 2032 · Ore 21:30");
+    assert.match(date[1],/6 gennaio 2032 – .*7 gennaio 2032.*Ore 21:30/i);
+    assert.match(date[2],/6 gennaio 2032.*Ore 21:30–04:00 del 7 gennaio/i);
     assert.equal(date[3],"Sempre disponibile");
     console.log("OK Stasera a Cerignola: selezione, viewport, dettagli, filtri, data italiana, dintorni e weekend.");
   } finally {
@@ -476,6 +524,11 @@ async function verificaStaseraCerignola(browser, errors) {
     const page = await browser.newPage({viewport:{width:393,height:852},isMobile:true,hasTouch:true,serviceWorkers:"block",timezoneId:"Europe/Rome",userAgent:"Mozilla/5.0 (Linux; Android 16; Pixel 9; wv) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36"});
     const errors = []; page.on("pageerror", e => errors.push(e.message));
     await page.route("**/*", r => r.request().url().startsWith("http://127.0.0.1:8765/") ? r.continue() : r.abort());
+    // I casi storici del 24 novembre richiedono anche le locandine ormai scadute.
+    const archivioStorico=require("../scripts/genera-archivio-pubblico.cjs").prepara(
+      require("../eventi.json"),require("../event-moderation.js").estraiEditoriali(homeSource),[],
+      "2026-11-24",[],[],[]);
+    await page.route("**/eventi/agenda.json",r=>r.fulfill({contentType:"application/json",body:archivioStorico.pagine["eventi/agenda.json"]}));
     await page.clock.setFixedTime(new Date("2026-11-24T18:00:00+01:00"));
     await page.goto("http://127.0.0.1:8765/index.html");
     await page.locator("#events-container details").first().waitFor();
@@ -1174,6 +1227,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await social.close();
     await verificaPianoESeguiti(browser, errors);
     verificaIdentitaEventi();
+    await verificaPrimoRendering(browser);
     await verificaStaseraCerignola(browser, errors);
     await verificaAnalytics(browser);
     await verificaModerazionePagina(browser);

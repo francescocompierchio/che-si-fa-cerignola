@@ -178,13 +178,13 @@ assert.ok(start>=0&&end>start);
 const refresh=html.slice(start,end);
 (async()=>{
 let now=1000000;
-const state={renders:0,requests:0,day:"2026-11-24",feeds:{"eventi.json":[{titolo:"A"}],"esperienze.json":[{titolo:"E"}]}};
-const env=new Function("state","clock", 'let oggi="2026-11-24",dataSelezionata="",eventiDaJson=[],esperienzeDaJson=[],archivioAutomaticoCaricato=false;const Date={now:clock};const window={csfFeedIniziale:Promise.resolve([[{titolo:"A"}],[{titolo:"E"}]]),csfFeedPubblico(n){state.requests++;return Promise.resolve(state.feeds[n]);}};const getDataLocaleOggi=()=>state.day;const aggiornaListaCompleta=()=>state.renders++;const aggiornaLinkPubblici=()=>{};const controllaNuoviEventi=()=>{};const controllaPromemoriaInScadenza=()=>{};const modalSegnala={classList:{contains:()=>false}};const aggiornaCampiTipoSegnalazione=()=>{};'+refresh+';return {aggiornaArchivio,aggiornaDataCorrente,read:()=>({eventiDaJson,oggi})}')(state,()=>now);
+const state={renders:0,requests:0,day:"2026-11-24",feeds:{"eventi/agenda.json":[{titolo:"A"}],"esperienze.json":[{titolo:"E"}]}};
+const env=new Function("state","clock", 'let oggi="2026-11-24",dataSelezionata="",eventiDaJson=[],esperienzeDaJson=[],archivioAutomaticoCaricato=false;const recordEventoValido=e=>!!e.titolo;const counterBadge={};const Date={now:clock};const window={csfFeedIniziale:Promise.resolve([[{titolo:"A"}],[{titolo:"E"}]]),csfFeedPubblico(n){state.requests++;return Promise.resolve(state.feeds[n]);}};const getDataLocaleOggi=()=>state.day;const aggiornaListaCompleta=()=>state.renders++;const aggiornaLinkPubblici=()=>{};const controllaNuoviEventi=()=>{};const controllaPromemoriaInScadenza=()=>{};const modalSegnala={classList:{contains:()=>false}};const aggiornaCampiTipoSegnalazione=()=>{};'+refresh+';return {aggiornaArchivio,aggiornaDataCorrente,read:()=>({eventiDaJson,oggi})}')(state,()=>now);
 await env.aggiornaArchivio(true);assert.equal(state.renders,1);
 await env.aggiornaArchivio();assert.equal(state.requests,0);
 now+=300001;await env.aggiornaArchivio();assert.equal(state.renders,1);
-state.feeds["eventi.json"]=null;now+=300001;await env.aggiornaArchivio();assert.equal(env.read().eventiDaJson[0].titolo,"A");
-state.feeds["eventi.json"]=[{titolo:"B"}];now+=300001;await env.aggiornaArchivio();assert.equal(env.read().eventiDaJson[0].titolo,"B");
+state.feeds["eventi/agenda.json"]=null;now+=300001;await env.aggiornaArchivio();assert.equal(env.read().eventiDaJson[0].titolo,"A");
+state.feeds["eventi/agenda.json"]=[{titolo:"B"}];now+=300001;await env.aggiornaArchivio();assert.equal(env.read().eventiDaJson[0].titolo,"B");
 state.day="2026-11-25";env.aggiornaDataCorrente();assert.equal(env.read().oggi,"2026-11-25");
 console.log("OK: integrità sitemap, date reali, hub, aggiornamento archivio e protezione dai guasti di rete.");
 })().catch(e=>{console.error(e);process.exitCode=1;});
@@ -233,3 +233,47 @@ assert.equal(JSON.parse(canonico.feed["manifest.json"]).comuni.reduce((n,x)=>n+x
 assert.ok(canonico.pagine["eventi/index.html"].includes("2 appuntamenti pubblicati"));
 assert.ok(!canonico.pagine["sitemap.xml"].includes(u.id(m2)));
 assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
+
+// Verifica degli stessi casi reali su home, HTML, schema, calendari e alias.
+{
+  const giorno="2026-12-31";
+  const gota={...ev,titolo:"Billionaire Night – Capodanno",citta:"Trani",luogo:"Gota",
+    indirizzoMappa:"Lungomare Cristoforo Colombo 17/25, Trani",dataInizio:giorno,dataFine:giorno,
+    dataTesto:"Ore 21:00",fonteUrl:"https://2night.it/8ddcba-/capodanno-2026-gota-trani.html"};
+  const meduza={...gota,titolo:"Cenone di San Silvestro e DJ set",citta:"Bisceglie",luogo:"Meduza",
+    indirizzoMappa:"Via Porto 27, Bisceglie",dataTesto:"Ore 20:30",fonteUrl:"https://2night.it/8ddcba-/capodanno-2026-meduza-bisceglie.html"};
+  const andria={...gota,titolo:"MòSto Bene anche di domenica – Try Moon",citta:"Andria",luogo:"MòSto Bene",dataInizio:"2026-12-13",dataFine:"2026-12-13",dataTesto:"Ore 19:00",fonteUrl:"https://2night.it/743a3e-/eventi-serate-locali-bat-barletta-andria-trani-weekend.html"};
+  const coppie=[[gota,{...gota,titolo:"Billionaire Night – Capodanno 2027 al Gota",luogo:"Gota Restaurant & Beach Bar"}],
+    [meduza,{...meduza,titolo:"Cenone e DJ set – Meduza"}],[andria,{...andria,titolo:"Try Moon – MòSto Bene",luogo:"MóSto Bene"}]];
+  const villaggio={...ev,titolo:"Inaugurazione del Villaggio di Babbo Natale",luogo:"PalaDileo",indirizzoMappa:"Via dei Mandorli, Cerignola",
+    dataInizio:"2026-12-12",dataFine:"2026-12-12",dataTesto:"Ore 20:00"};
+  const data="2026-12-12";
+  const {pagine,feed,numeroEventi}=archivioPubblico.prepara([],[],[],data,[],[],[villaggio,...coppie.flat().reverse()]);
+  assert.equal(numeroEventi,4);
+  const path=e=>"eventi/"+u.id(e)+".html";
+  for(const [a,b] of coppie){
+    assert.ok(u.duplicate(a,b)&&u.duplicate(b,a));
+    assert.ok(!u.duplicate(a,{...b,dataTesto:"23:00"}));
+    assert.ok(!u.duplicate(a,{...b,luogo:"Altra sala"}));
+    assert.ok(!u.duplicate(a,{...b,titolo:"Altro artista"}));
+    assert.ok(pagine[path(b)].includes('rel="canonical" href="'+base+path(a)+'"'));
+    assert.ok(pagine[path(b)].includes('content="0;url='+base+path(a)+'"'));
+    assert.ok(!pagine[path(b)].includes("<article"));
+    for(const k of ["sitemap.xml","eventi/index.html","eventi/hub-serate.html","eventi/hub-capodanno.html","eventi/calendario.ics"])
+      assert.ok(!pagine[k].replace(/\r\n /g,"").includes(path(b)));
+  }
+  for(const [e,label,utc] of [[gota,"giovedì 31 dicembre 2026 · Ore 21:00","20261231T200000Z"],[meduza,"giovedì 31 dicembre 2026 · Ore 20:30","20261231T193000Z"],[villaggio,"sabato 12 dicembre 2026 · Ore 20:00","20261212T190000Z"]]){
+    assert.ok(pagine[path(e)].includes('<p class="csf-quando"><strong>'+label+'</strong></p>'));
+    assert.ok(pagine["eventi/index.html"].includes(label+" · "+e.luogo));
+    assert.equal(schemaOf(e).startDate,e.dataInizio+"T"+e.dataTesto.slice(4)+":00+01:00");
+    assert.ok(pagine["eventi/calendario.ics"].includes("DTSTART:"+utc));
+  }
+  assert.match(u.dataCompleta({...ev,dataTesto:"Sab 28 Nov 2026"}),/sabato 28 novembre 2026 · Orario non comunicato/);
+  assert.match(u.incongruenzaGiorno({...ev,titolo:"Un Sabato da Favola",dataInizio:"2026-12-21",dataFine:"2026-12-21"}),/sabato.*lunedi/);
+  assert.equal(u.incongruenzaGiorno({...ev,titolo:"Un Sabato da Favola",dataInizio:"2024-12-21",dataFine:"2024-12-21"}),"");
+  assert.ok(u.duplicate(meduza,{...meduza,titolo:"Bisceglie | Cenone di San Silvestro e DJ SET!",dataTesto:"20.30"}));
+  assert.ok(!u.duplicate(meduza,{...meduza,dataTesto:"21:30"}));
+  assert.throws(()=>archivioPubblico.verifica({...pagine,"sitemap.xml":pagine["sitemap.xml"].replace(path(gota),path(meduza))},feed,data),/sitemap/);
+  assert.throws(()=>archivioPubblico.verifica({...pagine,"eventi/calendario.ics":pagine["eventi/calendario.ics"].replace("BEGIN:VEVENT","BEGIN:ERR")},feed,data),/calendario/);
+  console.log("OK URL, alias, orari italiani, ICS e segnalazione del giorno discordante.");
+}
