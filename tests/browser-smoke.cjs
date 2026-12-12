@@ -8,12 +8,31 @@ async function verificaAutoplayRotazione(){
     const page=await browser.newPage({viewport:{width:393,height:852},serviceWorkers:"block"});
     await page.route("**/*",r=>r.request().url().startsWith("http://127.0.0.1:8765/")?r.continue():r.abort());
     const ids=JSON.parse(await readFile("audio/playlist-v2.json","utf8")).tracks.map(t=>t.id);
+    // Le evaluate di Chromium possono simulare un'attivazione: misura dal documento,
+    // prima di qualsiasi evaluate o azione Playwright, al primo avanzamento reale del brano.
+    await page.addInitScript(()=>{
+      let first=null,reported=false;
+      const play=HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play=function(...args){
+        if(this.id==="csf-music-audio"&&first===null)first={activated:navigator.userActivation.hasBeenActive,state:document.readyState};
+        return play.apply(this,args);
+      };
+      document.addEventListener("timeupdate",ev=>{
+        const a=ev.target;
+        if(!reported&&a.id==="csf-music-audio"&&!a.paused&&a.currentTime>.1){
+          reported=true;
+          console.log("CSF_AUTOPLAY_TEST "+JSON.stringify({first,activated:navigator.userActivation.hasBeenActive,src:a.src}));
+        }
+      },true);
+    });
     const tracks=[];
     for(let i=0;i<ids.length+1;i++){
-      await page.goto("http://127.0.0.1:8765/index.html");
-      await page.waitForFunction(()=>{const a=document.getElementById("csf-music-audio");return a&&!a.paused&&a.currentTime>0&&document.getElementById("csf-music-toggle")?.dataset.musicState==="playing";});
-      assert.equal(await page.evaluate(()=>navigator.userActivation.hasBeenActive),false,"Riproduzione effettiva senza gesto quando permessa");
-      tracks.push(await page.locator("#csf-music-audio").evaluate(a=>new URL(a.src).pathname.split("/").pop().replace(/\.mp3$/,"")));
+      const message=page.waitForEvent("console",{predicate:m=>m.text().startsWith("CSF_AUTOPLAY_TEST "),timeout:25000});
+      const [m]=await Promise.all([message,i?page.reload():page.goto("http://127.0.0.1:8765/index.html")]);
+      const proof=JSON.parse(m.text().slice("CSF_AUTOPLAY_TEST ".length));
+      assert.deepEqual(proof.first,{activated:false,state:"loading"},"Primo play prima del DOM completo e senza attivazione");
+      assert.equal(proof.activated,false,"Riproduzione effettiva senza gesto quando permessa");
+      tracks.push(new URL(proof.src).pathname.split("/").pop().replace(/\.mp3$/,""));
     }
     assert.equal(new Set(tracks.slice(0,ids.length)).size,ids.length,"Tutti i brani ruotano a ogni apertura");
     assert.ok(tracks.every((id,i)=>ids.includes(id)&&(!i||id!==tracks[i-1])),"Nessuna ripetizione tra aperture consecutive");
