@@ -1976,20 +1976,21 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         </div>
       </div>
       <div class="install-guide" id="install-guide">
-        <p id="guide-installed" hidden>Stai usando la modalità app. Per installare o reinstallare la web app, apri il sito in Chrome o Safari; puoi anche scaricare l’APK qui sotto.</p>
+        <p id="guide-installed" hidden>Stai già usando Che Si Fa in modalità app. Condividi il sito con chi desidera installarla su un altro dispositivo.</p>
+        <p id="guide-play-option" hidden><a class="btn btn-map" href="https://play.google.com/store/apps/details?id=com.francescocompierchio.chesifacerignola" id="btn-play-drawer" target="_blank" rel="noopener noreferrer">Scarica su Google Play</a></p>
         <p id="guide-native" hidden>Il browser è pronto: tocca il pulsante qui sotto per confermare.</p>
         <button type="button" class="btn btn-map" id="btn-native-install" hidden>＋ Aggiungi alla Home</button>
         <p id="guide-social" hidden><strong>Se sei dentro Instagram o Facebook:</strong> apri il menu e scegli Apri nel browser esterno (Chrome o Safari).</p>
-        <p id="guide-android"><strong>Se non compare la conferma:</strong> in Chrome tocca ⋮ → Aggiungi alla schermata Home (o Installa app).</p>
+        <p id="guide-android"><strong>Alternativa web senza Play Store:</strong> in Chrome tocca ⋮ → Aggiungi alla schermata Home (o Installa app).</p>
         <p id="guide-open-chrome" hidden><a class="btn btn-map" id="btn-open-install-chrome" href="https://chesifacerignola.it/">Apri in Chrome</a></p>
         <section id="guide-ios" class="csf-ios-guide" aria-label="Istruzioni iPhone">
-          <h3>iPhone e iPad · con Safari</h3><p>Gratis, senza App Store e senza APK.</p>
+          <h3>iPhone e iPad · con Safari</h3><p>Gratis, direttamente da Safari, senza passare dall’App Store.</p>
           <ol class="csf-install-steps"><li><strong>Apri Safari</strong><span>Visita chesifacerignola.it. Se sei in Instagram o Facebook, esci dal browser interno e apri il sito in Safari.</span></li><li><strong>Tocca Condividi <span aria-hidden="true">↑</span></strong><span>È il quadrato con la freccia verso l’alto. Se non lo vedi, tocca Altro (…) e poi Condividi.</span></li><li><strong>Aggiungi alla schermata Home</strong><span>Scorri le azioni verso il basso. Se manca, usa Modifica azioni per aggiungerla.</span></li><li><strong>Apri come app web → Aggiungi</strong><span>Attiva l’opzione se disponibile, poi conferma Aggiungi in alto.</span></li></ol><div class="csf-install-done"><img src="csf-icon-v2.svg" alt="" width="44" height="44"><span><strong>Fatto!</strong> Ora trovi Che Si Fa sulla Home, come un’app.</span></div>
           <p><a href="https://support.apple.com/it-it/guide/iphone/iphea86e5236/ios" target="_blank" rel="noopener noreferrer">Guida ufficiale Apple</a></p>
         </section>
         <p id="guide-desktop" hidden><strong>Computer:</strong> cerca l'opzione Installa app o Crea scorciatoia nel menu del browser, se disponibile.</p>
         <p id="guide-apk" hidden></p>
-        <p id="guide-apk-option"><a class="btn btn-soft" href="app-release.apk" download="CheSiFaCerignola.apk" id="btn-apk-drawer">Scarica app Android (APK)</a></p>
+
       </div>
 
     </div>
@@ -2031,7 +2032,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       <a class="btn btn-soft" id="btn-apk-footer" href="#home-shortcut">
         Installa App
       </a>
-      <a class="btn btn-soft" href="app-release.apk" download="CheSiFaCerignola.apk" id="btn-apk-alternativo">Scarica app Android (APK)</a>
+      <a class="btn btn-soft" href="https://play.google.com/store/apps/details?id=com.francescocompierchio.chesifacerignola" id="btn-play-footer" target="_blank" rel="noopener noreferrer" hidden>Scarica su Google Play</a>
       <button type="button" class="btn btn-wa" id="btn-share-footer">
         Condividi app
       </button>
@@ -2310,9 +2311,11 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     guidaVisibile("guide-ios",!isAndroid);
     guidaVisibile("guide-desktop",!isAndroid&&!isIOS);
     guidaVisibile("guide-apk",false);
-    // Il download APK rimane sempre accessibile: il tipo di browser non prova che l’APK sia installato.
-    guidaVisibile("btn-apk-alternativo",true);
-    guidaVisibile("guide-open-chrome",isAndroid);
+    // Il link allo Store è per i visitatori, non per iPhone o per chi usa già la WebView Android.
+    guidaVisibile("btn-play-footer",!isIOS&&!isAndroidApp);
+    if(isAndroidApp&&btnAddHome){btnAddHome.querySelector("strong").textContent="Info installazione";btnAddHome.querySelector("small").textContent="App già in uso";btnAddHome.setAttribute("aria-label","Informazioni installazione");btnAddHome.title="Informazioni installazione";}
+    if(isAndroidApp&&btnApkFooter)btnApkFooter.textContent="Info installazione";
+    guidaVisibile("guide-open-chrome",isAndroid&&!isAndroidApp);
     const chromeLink=document.getElementById("btn-open-install-chrome");
     if(chromeLink&&isAndroid){const target="https://chesifacerignola.it/";chromeLink.href="intent://chesifacerignola.it/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(target)+";end";}
     if(btnToggleGuide)btnToggleGuide.textContent="Come fare";
@@ -2323,14 +2326,14 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     const closeInstall=document.getElementById("close-install-drawer");
     let installInvoker=null;
     function aggiornaDisponibilitaHome(){
-      const available=!!window.csfInstallPrompt&&!isSocialBrowser&&!isStandalone&&!installataOra;
-      guidaVisibile("guide-installed",isStandalone||installataOra);
+      const available=!!window.csfInstallPrompt&&!isSocialBrowser&&!isAndroidApp&&!isStandalone&&!installataOra;
+      guidaVisibile("guide-installed",isAndroidApp||isStandalone||installataOra);
       if(nativeInstall)nativeInstall.hidden=!available;
       guidaVisibile("guide-native",available);
-      guidaVisibile("guide-android",isAndroid&&!available&&!isStandalone&&!installataOra);
-      guidaVisibile("guide-open-chrome",isAndroid&&!available);
+      guidaVisibile("guide-android",isAndroid&&!isAndroidApp&&!available&&!isStandalone&&!installataOra);
+      guidaVisibile("guide-open-chrome",isAndroid&&!isAndroidApp&&!available);
       guidaVisibile("guide-ios",isIOS&&!available&&!isStandalone&&!installataOra);
-      guidaVisibile("guide-apk-option",!isIOS);
+      guidaVisibile("guide-play-option",!isIOS&&!isAndroidApp);
       guidaVisibile("guide-desktop",!isAndroid&&!isIOS&&!available);
     }
     function chiudiInstallazione(ripristinaFocus=true){
@@ -2383,11 +2386,11 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       // Mantieni gli altri parametri (es. attribuzione) e i link agli eventi.
       try{const clean=new URL(location.href);clean.searchParams.delete("installa");history.replaceState(history.state,"",clean.href);}catch(_){}
     }
-    for(const id of ["btn-apk-alternativo","btn-apk-drawer"])document.getElementById(id)?.addEventListener("click",()=>window.CsfMetrics?.action?.("csf_apk_download"));
+    // Nessun evento di download APK: i nuovi collegamenti aprono la scheda Google Play.
     window.addEventListener("appinstalled",()=>{
       installataOra=true;window.csfInstallPrompt=null;
       if(homeShortcut)homeShortcut.hidden=false;
-      // Il download APK è indipendente dall’installazione PWA.
+      // L’installazione PWA resta indipendente da Google Play.
       chiudiInstallazione(false);
       // Mantieni accessibili i comandi anche dopo un evento appinstalled.
       window.CsfMetrics?.action?.("csf_pwa_installed");
