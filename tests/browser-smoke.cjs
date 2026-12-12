@@ -861,6 +861,11 @@ async function verificaStaseraCerignola(browser, errors) {
       assert.ok(await page.locator("#csf-surprise-more").isVisible(), "Sorprendimi disponibile nei filtri");
       assert.ok(layout.agenda<155,"Agenda non compatta a "+width+": "+layout.agenda);
     }
+    // La griglia ampia resta leggibile e non cambia l'ordine degli appuntamenti.
+    await page.setViewportSize({width:1280,height:900});
+    const desktopGrid=await page.locator("#events-container").evaluate(el=>({columns:getComputedStyle(el).gridTemplateColumns.split(" ").length,width:el.getBoundingClientRect().width,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth}));
+    assert.equal(desktopGrid.columns,2);
+    assert.ok(desktopGrid.width>=1000&&!desktopGrid.overflow,"Griglia desktop responsiva");
     await page.setViewportSize({width:1024,height:852});
     const desktopButtons = await page.locator("#quick-all, #quick-weekend, #quick-favorites, #surprise-me").evaluateAll(els => els.map(el => {
       const {x,right,top,height} = el.getBoundingClientRect();
@@ -1029,6 +1034,13 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.locator("#search-input").fill("Discoteche a Trani sabato sera");
     await page.waitForFunction(()=>Array.from(document.querySelectorAll("#events-container details")).some(el=>el.textContent.includes("APHELION CLUB")));
     assert.ok(await page.locator("#events-container details").filter({hasText:"APHELION CLUB"}).count());
+    // Annullamento della sola ricerca: nessun reset delle preferenze e nessun cambio al totale.
+    const totalePrimaRicerca=await page.locator("#event-counter").textContent();
+    await page.getByRole("button",{name:"Cancella ricerca"}).click();
+    assert.equal(await page.locator("#search-input").inputValue(),"");
+    assert.ok(await page.locator("#csf-clear-search").isHidden());
+    assert.equal(await page.locator("#event-counter").textContent(),totalePrimaRicerca);
+    assert.ok(await page.locator("#search-input").evaluate(el=>document.activeElement===el));
     await page.locator("#search-input").fill("evento-inesistente-zzyyx");
     await page.locator(".empty-state").waitFor();
     await page.getByRole("button",{name:"Mostra tutte le proposte"}).click();

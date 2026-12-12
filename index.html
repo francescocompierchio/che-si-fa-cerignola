@@ -1626,8 +1626,44 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
 .smart-filter-btn:is([data-smart-filter="NIGHT"],[data-smart-filter="TONIGHT"]):not(.active) {
   color:var(--text);background:var(--card);border-color:var(--border)
 }
-#csf-result-count {font-size:.84rem;font-weight:700;color:var(--text);white-space:nowrap}
+#csf-result-count {font-size:.84rem;font-weight:750;color:var(--text);white-space:nowrap}
 .csf-events-heading {flex-wrap:wrap}
+/* Audit visivo Chromium: gerarchia, ricerca reversibile e layout desktop adattivo. */
+#views-pill{font-weight:650;color:#fff;background:#ffffff16;border-color:#ffffff32}
+#events-container [data-csf-event-stats]{font-weight:650}
+.csf-search-wrap .search-box{padding-right:10px}
+.csf-search-wrap .search-box::-webkit-search-cancel-button{display:none}
+.csf-clear-search{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:1px solid var(--border);border-radius:13px;background:var(--card);color:var(--text);font:700 1.3rem/1 system-ui;cursor:pointer}
+.csf-search-wrap .search-box:placeholder-shown+.csf-clear-search{display:none}
+.csf-clear-search:focus-visible,#events-container summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#events-container details.is-featured summary:focus-visible{outline-color:#efd08b}
+@media(max-width:600px){
+  .smart-filters-row{scrollbar-width:thin;scrollbar-color:var(--muted) transparent;scroll-padding-inline:2px}
+  .smart-filters-row::-webkit-scrollbar{display:block;height:4px}
+  .smart-filters-row::-webkit-scrollbar-thumb{background:var(--muted);border-radius:8px}
+  .csf-search-wrap .search-box{font-size:16px}
+}
+@media(min-width:1100px){
+  .top-nav-inner,.hero-inner,main,footer{max-width:1120px}
+  .hero{padding-block:15px 16px;margin-bottom:12px}
+  .hero h1{font-size:clamp(2.15rem,3.8vw,2.7rem)}
+  .hero p{max-width:70ch}
+  main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);column-gap:12px;align-items:start}
+  main>*{grid-column:1/-1;min-width:0}
+  main>.csf-search-wrap{grid-column:1;grid-row:1;margin-bottom:10px}
+  main>.nav-shortcuts{grid-column:2;grid-row:1;width:100%;max-width:none;margin:0 0 10px}
+  main>.nav-shortcuts .nav-tool{min-height:46px}
+  .discovery-toolbar{margin-bottom:10px}
+  .smart-filters-row{justify-content:space-between}
+  .smart-filter-btn{flex:1 0 76px;min-height:52px}
+  .csf-home-options{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;align-items:start;margin-bottom:9px}
+  .csf-home-options:has(#csf-new-year-shortcut[hidden]),.csf-home-options:has(.csf-discovery-options[open]){grid-template-columns:minmax(0,1fr)}
+  .csf-home-options .csf-discovery-options,.csf-home-options .csf-new-year-shortcut{margin:0;min-width:0}
+  .csf-home-options .csf-new-year-shortcut:not([hidden]){min-height:50px}
+  #events-container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}
+  #events-container>details{min-width:0;margin:0}
+  #events-container>.empty-state{grid-column:1/-1}
+}
 </style>
   <link rel="stylesheet" href="community.css?v=11">
 </head>
@@ -1670,7 +1706,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
 
   <main>
     
-    <div class="csf-search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input type="search" id="search-input" class="search-box" placeholder="Cerca eventi, locali o chiedi cosa fare" aria-label="Cerca evento o attività" /><div id="csf-community-slot" hidden></div></div>
+    <div class="csf-search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input type="search" id="search-input" class="search-box" placeholder="Cosa vuoi fare?" aria-label="Cerca eventi, locali o chiedi cosa fare" /><button type="button" class="csf-clear-search" id="csf-clear-search" aria-label="Cancella ricerca" title="Cancella ricerca">×</button><div id="csf-community-slot" hidden></div></div>
 
       <div class="nav-shortcuts" role="group" aria-label="Installazione e locali">
         <span id="home-shortcut"><button type="button" class="nav-tool" id="btn-add-home" aria-label="Aggiungi alla Home senza scaricare l'APK" title="Aggiungi alla Home" aria-controls="install-box" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 7v6m-3-3h6m-4 8h2"/></svg><span class="nav-tool-copy"><strong>Aggiungi a Home</strong></span></button></span>
@@ -1713,7 +1749,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
       </div>
     </section>
 
-    <div class="smart-filters" aria-label="Filtri intelligenti">
+    <div class="smart-filters" aria-label="Filtri intelligenti, scorri per altre categorie">
       
       <div class="smart-filters-row">
         <button type="button" class="smart-filter-btn" data-smart-filter="NIGHT" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.1A8.8 8.8 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z"/><path d="M17 3v4m-2-2h4"/></svg></span><span>Serate</span></button>
@@ -5151,6 +5187,11 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
     setInterval(()=>{if(!document.hidden){aggiornaDataCorrente();aggiornaBadgeTemporali();}},60000);
     setInterval(()=>{if(!document.hidden){aggiornaDataCorrente();aggiornaArchivio();}},INTERVALLO_AGGIORNAMENTO_MS);
     let timerRicerca;
+    document.getElementById("csf-clear-search").addEventListener("click",()=>{
+      searchInput.value="";
+      searchInput.dispatchEvent(new Event("input",{bubbles:true}));
+      searchInput.focus({preventScroll:true});
+    });
     searchInput.addEventListener("input", e => {
       queryRicerca = e.target.value;
       clearTimeout(timerRicerca);
