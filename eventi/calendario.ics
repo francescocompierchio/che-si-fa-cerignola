@@ -8,6 +8,25 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:foggia-2026-12-12-all-rightz-jam-afu-ra-live-e-dj-set@chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20261212T160000Z
+SUMMARY:All Rightz Jam – AFU-RA live e DJ set – Foggia
+LOCATION:Gremium MC Foggia – Via D'Arignano 3/B\, Villaggio Artigiani\, F
+ oggia
+DESCRIPTION:sabato 12 dicembre 2026 · DJ set dalle 17:00\, live rap dalle 
+ 21:00\nAppuntamento hip-hop con DJ set pomeridiano\, live rap serale con A
+ FU-RA e Poeti del Quartiere\, quindi DJ set fino a tarda notte. Il program
+ ma comprende anche graffiti dalle 12:00. Data e sede confermate dal calend
+ ario ufficiale dei Poeti del Quartiere.\nAccesso: Contributo associativo\;
+  importo non comunicato\nVerifica variazioni\, orari e fonte nella scheda.
+ \nhttps://chesifacerignola.it/eventi/foggia-2026-12-12-all-rightz-jam-afu-
+ ra-live-e-dj-set.html
+URL:https://chesifacerignola.it/eventi/foggia-2026-12-12-all-rightz-jam-afu
+ -ra-live-e-dj-set.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:canosa-di-puglia-2026-12-11-sagra-della-sfegghjete-e-mercatini-di-natal
  e@chesifacerignola
 DTSTAMP:20261212T000000Z
