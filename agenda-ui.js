@@ -84,7 +84,12 @@
     }
     form.addEventListener("submit",ev=>ev.preventDefault());
     form.addEventListener("change",update);
-    form.addEventListener("reset",()=>queueMicrotask(update));
+    form.addEventListener("reset",ev=>{
+      ev.preventDefault();
+      for(const field of form.querySelectorAll("select"))field.selectedIndex=0;
+      for(const field of form.querySelectorAll('input[type="checkbox"]'))field.checked=false;
+      update();
+    });
     update();
   }
   const countdown=document.querySelector("[data-csf-countdown]");
