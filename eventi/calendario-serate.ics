@@ -66,6 +66,43 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-12-m-bid-m-bid-2-w
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-13-cerignola-al-teatro-mercadante-il-concerto-di-scam
+ bio-culturale-corea-italia@chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20261213T183000Z
+SUMMARY:Cerignola\, al Teatro Mercadante il Concerto di Scambio Culturale C
+ orea-Italia – Cerignola
+LOCATION:Teatro Mercadante\, Cerignola
+DESCRIPTION:domenica 13 dicembre 2026 · Ore 19:30\nCerignola\, al Teatro M
+ ercadante il Concerto di Scambio Culturale Corea-Italia presso Teatro Merc
+ adante (Cerignola).\nAccesso: Ingresso libero\nVerifica variazioni\, orari
+  e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-
+ 12-13-cerignola-al-teatro-mercadante-il-concerto-di-scambio-culturale-core
+ a-italia.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-13-cerignola-al-te
+ atro-mercadante-il-concerto-di-scambio-culturale-corea-italia.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-13-natale-al-borgo-antico-il-presepe-vivente-nei-vico
+ li-di-cerignola@chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261218
+SUMMARY:Natale al Borgo Antico\, il Presepe Vivente nei vicoli di Cerignola
+  – Cerignola
+LOCATION:Borgo Antico\, Cerignola
+DESCRIPTION:domenica 13 dicembre 2026 – giovedì 17 dicembre 2026 · Inau
+ gurazione 13 dicembre ore 20:00 · Altri orari da verificare\nNatale al Bo
+ rgo Antico\, il Presepe Vivente nei vicoli di Cerignola presso Borgo Antic
+ o (Cerignola).\nAccesso: Gratuito\nVerifica variazioni\, orari e fonte nel
+ la scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12-13-natale
+ -al-borgo-antico-il-presepe-vivente-nei-vicoli-di-cerignola.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-13-natale-al-borgo
+ -antico-il-presepe-vivente-nei-vicoli-di-cerignola.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-16-serata-quiz-il-cervellone-gold-fashion@chesifaceri
  gnola
 DTSTAMP:20261212T000000Z
@@ -96,6 +133,26 @@ DESCRIPTION:giovedì 17 dicembre 2026 · Ore 19:30\nConcerto natalizio aper
  cerignola-2026-12-17-candle-night-concerto-a-lume-di-candela.html
 URL:https://chesifacerignola.it/eventi/cerignola-2026-12-17-candle-night-co
  ncerto-a-lume-di-candela.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-18-rocco-hunt-protagonista-del-concerto-finale-de-la-
+ notte-fantastica-2026-a-cerignola@chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20261218T213000Z
+SUMMARY:Rocco Hunt protagonista del concerto finale de “La Notte Fantasti
+ ca 2026” a Cerignola – Cerignola
+LOCATION:pubblico un appuntamento all'insegna della musica e dello\, Cerign
+ ola
+DESCRIPTION:venerdì 18 dicembre 2026 · Ore 22:30\nRocco Hunt protagonista
+  del concerto finale de “La Notte Fantastica 2026” a Cerignola presso 
+ pubblico un appuntamento all'insegna della musica e dello (Cerignola).\nAc
+ cesso: Non specificato nella fonte\nVerifica variazioni\, orari e fonte ne
+ lla scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12-18-rocco
+ -hunt-protagonista-del-concerto-finale-de-la-notte-fantastica-2026-a-cerig
+ nola.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-18-rocco-hunt-prot
+ agonista-del-concerto-finale-de-la-notte-fantastica-2026-a-cerignola.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -169,6 +226,194 @@ DESCRIPTION:martedì 5 gennaio 2027 · Ore 18:00\nLaboratorio creativo di b
  pizza-a-7-sfoglie-torre-alemanna.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-01-05-laboratorio-di-
  biscotti-e-pizza-a-7-sfoglie-torre-alemanna.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-01-20-cerignola-basta-un-filo-di-rossetto-barbara-foria@
+ chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20270120T200000Z
+SUMMARY:Cerignola | Basta un filo di rossetto – Barbara Foria – Cerigno
+ la
+LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
+DESCRIPTION:mercoledì 20 gennaio 2027 · Ore 21:00\nBarbara Foria porta in
+  scena Basta un filo di rossetto\, scritto dalla stessa Foria insieme a Ma
+ nuela D’Angelo e Marco Terenzi\, che firma anche la regia. Lo spettacolo
+  si presenta come il diario ironico di una donna…\nAccesso: A pagamento\
+ nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerigno
+ la.it/eventi/cerignola-2027-01-20-cerignola-basta-un-filo-di-rossetto-barb
+ ara-foria.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-20-cerignola-basta
+ -un-filo-di-rossetto-barbara-foria.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-01-29-cerignola-mio-sempre-mio-andrea-sergio-rubini@ches
+ ifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20270129T200000Z
+SUMMARY:Cerignola | Mio\, sempre\, mio Andrea – Sergio Rubini – Cerigno
+ la
+LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
+DESCRIPTION:venerdì 29 gennaio 2027 · Ore 21:00\nSergio Rubini è protago
+ nista di Mio\, sempre\, mio Andrea\, progetto dedicato ad Andrea Pazienza.
+  Lo spettacolo coinvolge DauniaOrchestra feat. Giò Sada e Umberto Sangiov
+ anni\, Angelo Verziera e Michele De Costanzo.…\nAccesso: A pagamento\nVe
+ rifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.
+ it/eventi/cerignola-2027-01-29-cerignola-mio-sempre-mio-andrea-sergio-rubi
+ ni.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-29-cerignola-mio-s
+ empre-mio-andrea-sergio-rubini.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-02-02-cerignola-c-era-una-volta-l-africa-bottega-degli-a
+ pocrifi@chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20270202T200000Z
+SUMMARY:Cerignola | C’era una volta l’Africa – Bottega degli Apocrifi
+  – Cerignola
+LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
+DESCRIPTION:martedì 2 febbraio 2027 · Ore 21:00\nBottega degli Apocrifi p
+ resenta C’era una volta l’Africa\, secondo appuntamento della sezione 
+ Teatro Ragazzi della stagione del Teatro Comunale Mercadante. Lo spettacol
+ o è rivolto alle nuove generazioni e contribuisce a…\nAccesso: A pagame
+ nto\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacer
+ ignola.it/eventi/cerignola-2027-02-02-cerignola-c-era-una-volta-l-africa-b
+ ottega-degli-apocrifi.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-02-02-cerignola-c-era
+ -una-volta-l-africa-bottega-degli-apocrifi.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-02-23-cerignola-la-mandragola-massimo-venturiello-e-maur
+ izio-micheli@chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20270223T200000Z
+SUMMARY:Cerignola | La Mandragola – Massimo Venturiello e Maurizio Michel
+ i – Cerignola
+LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
+DESCRIPTION:martedì 23 febbraio 2027 · Ore 21:00\nMassimo Venturiello\, c
+ on la partecipazione di Maurizio Micheli e Antonella Piccolo\, interpreta 
+ La Mandragola di Niccolò Machiavelli. In scena anche Guglielmo Poggi\, Ma
+ rco Imparato\, Martina Fatighenti\, Enrico Spelta e…\nAccesso: A pagamen
+ to\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifaceri
+ gnola.it/eventi/cerignola-2027-02-23-cerignola-la-mandragola-massimo-ventu
+ riello-e-maurizio-micheli.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-02-23-cerignola-la-ma
+ ndragola-massimo-venturiello-e-maurizio-micheli.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-03-05-cerignola-l-arrago-storia-di-una-baby-gang-teatri-
+ di-bari@chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20270305T200000Z
+SUMMARY:Cerignola | L’Arrago. Storia di una baby gang – Teatri di Bari 
+ – Cerignola
+LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
+DESCRIPTION:venerdì 5 marzo 2027 · Ore 21:00\nTeatri di Bari porta in sce
+ na L’Arrago. Storia di una baby gang\, appuntamento della rassegna Teatr
+ o Ragazzi inserita nella stagione “Un teatro per tutti”. La proposta 
+ è dedicata alle nuove generazioni e conferma la…\nAccesso: A pagamento\
+ nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerigno
+ la.it/eventi/cerignola-2027-03-05-cerignola-l-arrago-storia-di-una-baby-ga
+ ng-teatri-di-bari.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-03-05-cerignola-l-arr
+ ago-storia-di-una-baby-gang-teatri-di-bari.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-03-16-cerignola-malinconico-moderatamente-felice-massimi
+ liano-gallo@chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20270316T200000Z
+SUMMARY:Cerignola | Malinconico. Moderatamente felice – Massimiliano Gall
+ o – Cerignola
+LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
+DESCRIPTION:martedì 16 marzo 2027 · Ore 21:00\nMassimiliano Gallo porta i
+ n scena Malinconico. Moderatamente felice\, scritto da Diego De Silva e Ma
+ ssimiliano Gallo e diretto dallo stesso Gallo. Con lui sul palco Biagio Mu
+ sella\, Eleonora Russo\, Diego D’Elia\, Greta…\nAccesso: A pagamento\n
+ Verifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignol
+ a.it/eventi/cerignola-2027-03-16-cerignola-malinconico-moderatamente-felic
+ e-massimiliano-gallo.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-03-16-cerignola-malin
+ conico-moderatamente-felice-massimiliano-gallo.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-04-02-cerignola-ripetizioni-d-amore-ditemi-se-ho-capito-
+ bene-angelo-mellone@chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20270402T190000Z
+SUMMARY:Cerignola | Ripetizioni d’amore: ditemi se ho capito bene! – An
+ gelo Mellone – Cerignola
+LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
+DESCRIPTION:venerdì 2 aprile 2027 · Ore 21:00\nAngelo Mellone presenta Ri
+ petizioni d’amore: ditemi se ho capito bene!\, con la regia di Raffaello
+  Fusaro e l’accompagnamento di una band composta da Salvatore Russo\, Fr
+ ancesco Longo\, Giuseppe Fornaro\, Pierluigi Balducci…\nAccesso: A pagam
+ ento\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesiface
+ rignola.it/eventi/cerignola-2027-04-02-cerignola-ripetizioni-d-amore-ditem
+ i-se-ho-capito-bene-angelo-mellone.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-02-cerignola-ripet
+ izioni-d-amore-ditemi-se-ho-capito-bene-angelo-mellone.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-04-14-cerignola-come-il-brutto-anatroccolo-crest@chesifa
+ cerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20270414T190000Z
+SUMMARY:Cerignola | Come il brutto anatroccolo – Crest – Cerignola
+LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
+DESCRIPTION:mercoledì 14 aprile 2027 · Ore 21:00\nCrest presenta Come il 
+ brutto anatroccolo\, quarto e ultimo appuntamento del Teatro Ragazzi all
+ ’interno della stagione del Teatro Comunale Mercadante. Lo spettacolo co
+ mpleta un percorso dedicato alle nuove generazioni…\nAccesso: A pagament
+ o\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerig
+ nola.it/eventi/cerignola-2027-04-14-cerignola-come-il-brutto-anatroccolo-c
+ rest.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-14-cerignola-come-
+ il-brutto-anatroccolo-crest.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-04-17-cerignola-kaos-la-vita-e-quantica-luca-perri@chesi
+ facerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20270417T190000Z
+SUMMARY:Cerignola | Kaos. La vita è quantica – Luca Perri – Cerignola
+LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
+DESCRIPTION:sabato 17 aprile 2027 · Ore 21:00\nLuca Perri conduce il pubbl
+ ico in Kaos. La vita è quantica\, un viaggio tra fisica quantistica e bio
+ logia quantistica. Lo spettacolo intreccia scienza\, meraviglia e interrog
+ ativi sulla realtà\, proponendo una divulgazione…\nAccesso: A pagamento
+ \nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerign
+ ola.it/eventi/cerignola-2027-04-17-cerignola-kaos-la-vita-e-quantica-luca-
+ perri.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-cerignola-kaos-
+ la-vita-e-quantica-luca-perri.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-05-06-cerignola-l-uomo-dal-fiore-in-bocca-gianni-ciardo-
+ e-franco-ferrante@chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20270506T190000Z
+SUMMARY:Cerignola | L’uomo dal fiore in bocca – Gianni Ciardo e Franco 
+ Ferrante – Cerignola
+LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
+DESCRIPTION:giovedì 6 maggio 2027 · Ore 21:00\nA chiudere la stagione è 
+ L’uomo dal fiore in bocca di Luigi Pirandello\, con Gianni Ciardo e Fran
+ co Ferrante e la regia dello stesso Ciardo. Un incontro casuale in un bar 
+ vicino alla stazione diventa l’occasione per…\nAccesso: A pagamento\nV
+ erifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola
+ .it/eventi/cerignola-2027-05-06-cerignola-l-uomo-dal-fiore-in-bocca-gianni
+ -ciardo-e-franco-ferrante.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-05-06-cerignola-l-uom
+ o-dal-fiore-in-bocca-gianni-ciardo-e-franco-ferrante.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -308,32 +553,19 @@ URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-12-harmonia-con-fe
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:bisceglie-2026-12-12-hermosa-dj-kii-don-rafaelo-at-vyon-club@chesifacer
- ignola
-DTSTAMP:20261212T000000Z
-DTSTART:20261212T220000Z
-SUMMARY:Hermosa Dj Kii / Don Rafaelo at Vyon Club – Bisceglie
-LOCATION:Idol Club\, Bisceglie
-DESCRIPTION:sabato 12 dicembre 2026 · Ore 23:00\nSerata in discoteca pubbl
- icata in biglietteria. Verifica disponibilità e condizioni di ingresso.\n
- Accesso: Consulta la biglietteria\nVerifica variazioni\, orari e fonte nel
- la scheda.\nhttps://chesifacerignola.it/eventi/bisceglie-2026-12-12-hermos
- a-dj-kii-don-rafaelo-at-vyon-club.html
-URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-12-hermosa-dj-kii-
- don-rafaelo-at-vyon-club.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:bisceglie-2026-12-12-hermosa-puro-perreo@chesifacerignola
 DTSTAMP:20261212T000000Z
-DTSTART:20261212T220000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
 SUMMARY:Hermosa – Puro Perreo – Bisceglie
 LOCATION:Vyon Club\, Via Copenaghen 2\, Bisceglie\, BT\, Italia
-DESCRIPTION:sabato 12 dicembre 2026 · Ore 23:00\nSerata pubblicata sul cal
- endario Nightz. Verifica condizioni di ingresso e disponibilità con il lo
- cale.\nAccesso: Consulta la fonte\nVerifica variazioni\, orari e fonte nel
- la scheda.\nhttps://chesifacerignola.it/eventi/bisceglie-2026-12-12-hermos
- a-puro-perreo.html
+DESCRIPTION:sabato 12 dicembre 2026 · Orario da verificare · TicketSms 22
+ :00 / Nightoutz 23:00\nDJ Kii e Don Rafaelo a Bisceglie\, in via Copenaghe
+ n 2. Nightoutz e il titolo su TicketSms indicano Vyon Club. Il campo del l
+ ocale su TicketSms riporta Idol Club. Verifica l’orario di ingresso con 
+ il locale.\nAccesso: Consulta la fonte\nVerifica variazioni\, orari e font
+ e nella scheda.\nhttps://chesifacerignola.it/eventi/bisceglie-2026-12-12-h
+ ermosa-puro-perreo.html
 URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-12-hermosa-puro-pe
  rreo.html
 TRANSP:TRANSPARENT
@@ -371,23 +603,6 @@ URL:https://chesifacerignola.it/eventi/barletta-2026-12-12-the-peak.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:trani-2026-12-12-trani-si-accende-con-la-musica-gospel-in-piazza-duomo-
- il-concerto-dei-gospel-italian@chesifacerignola
-DTSTAMP:20261212T000000Z
-DTSTART:20261212T193000Z
-SUMMARY:Trani si accende con la musica Gospel: in piazza Duomo il concerto 
- dei Gospel Italian – Trani
-LOCATION:piazza Duomo\, Trani
-DESCRIPTION:sabato 12 dicembre 2026 · Ore 20:30\nAppuntamento sabato 12 di
- cembre alle ore 20:30. Ingresso gratuito.\nAccesso: Ingresso gratuito\nVer
- ifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.i
- t/eventi/trani-2026-12-12-trani-si-accende-con-la-musica-gospel-in-piazza-
- duomo-il-concerto-dei-gospel-italian.html
-URL:https://chesifacerignola.it/eventi/trani-2026-12-12-trani-si-accende-co
- n-la-musica-gospel-in-piazza-duomo-il-concerto-dei-gospel-italian.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:trani-2026-12-12-trani-gospel-italian-singers-e-sacha-thomas@chesifacer
  ignola
 DTSTAMP:20261212T000000Z
@@ -403,6 +618,25 @@ DESCRIPTION:sabato 12 dicembre 2026 · Ore 20:30\nSabato 12 dicembre 2026\,
  homas.html
 URL:https://chesifacerignola.it/eventi/trani-2026-12-12-trani-gospel-italia
  n-singers-e-sacha-thomas.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:trani-2026-12-12-trani-proiezione-di-debris-detriti-argentina-il-film-d
+ i-sergio-racanati-incontro@chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20261212T173000Z
+SUMMARY:Trani | proiezione di DEBRIS/DETRITI_Argentina\, il film di Sergio 
+ Racanati. Incontro  – Trani
+LOCATION:Hub Porta Nova\, Via Nigrò 18\, Trani
+DESCRIPTION:sabato 12 dicembre 2026 · Ore 18:30\n“Ho scelto il sud per l
+ e sue sfumature\, un ordine ben preciso\; un’armonica costellazione del 
+ disagio\, il sud ha bisogno di riconquistare un suo spazio tempo nella pol
+ itica e cominciare ad alzare la voce”. Tratto da…\nAccesso: Ingresso l
+ ibero\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifac
+ erignola.it/eventi/trani-2026-12-12-trani-proiezione-di-debris-detriti-arg
+ entina-il-film-di-sergio-racanati-incontro.html
+URL:https://chesifacerignola.it/eventi/trani-2026-12-12-trani-proiezione-di
+ -debris-detriti-argentina-il-film-di-sergio-racanati-incontro.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -493,6 +727,24 @@ URL:https://chesifacerignola.it/eventi/foggia-2026-12-13-foggia-l-italia-de
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:foggia-2026-12-15-foggia-christmas-vocal-harmony-seiottavi@chesifacerig
+ nola
+DTSTAMP:20261212T000000Z
+DTSTART:20261215T190000Z
+SUMMARY:Foggia | Christmas Vocal Harmony – SeiOttavi – Foggia
+LOCATION:Teatro Umberto Giordano\, Piazza Cesare Battisti\, Foggia
+DESCRIPTION:martedì 15 dicembre 2026 · Ore 20:00\nLa chiusura del secondo
+  atto è affidata ai SeiOttavi – Orchestra a cappella con il progetto na
+ talizio “Christmas Vocal Harmony”. Il concerto accompagnerà il pubbli
+ co in un viaggio nel pop internazionale e nelle…\nAccesso: A pagamento\n
+ Verifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignol
+ a.it/eventi/foggia-2026-12-15-foggia-christmas-vocal-harmony-seiottavi.htm
+ l
+URL:https://chesifacerignola.it/eventi/foggia-2026-12-15-foggia-christmas-v
+ ocal-harmony-seiottavi.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:manfredonia-2026-12-15-serata-quiz-il-cervellone-spritzzeria@chesifacer
  ignola
 DTSTAMP:20261212T000000Z
@@ -564,16 +816,15 @@ END:VEVENT
 BEGIN:VEVENT
 UID:trani-2026-12-17-trani-la-jam-session-del-santo-graal@chesifacerignola
 DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261217
-DTEND;VALUE=DATE:20261218
+DTSTART:20261217T203000Z
 SUMMARY:Trani | La JAM Session del Santo Graal – Trani
 LOCATION:Santo Graal\, via San Giorgio\, Trani
-DESCRIPTION:giovedì 17 dicembre 2026 · Orario non comunicato\nSiamo a Dic
- embre\, è tempo di JAM! Ci vediamo al Santo Graal Trani per 3 giovedì co
- nsecutivi prima delle feste! Sul palco a disposizione chitarra\, basso\, b
- atteria e tastiere. Resident Band: RAINBOW BRIDGE...\nAccesso: A pagamento
- \nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerign
- ola.it/eventi/trani-2026-12-17-trani-la-jam-session-del-santo-graal.html
+DESCRIPTION:giovedì 17 dicembre 2026 · Ore 21:30\nSiamo a Dicembre\, è t
+ empo di JAM! Ci vediamo al Santo Graal Trani per 3 giovedì consecutivi pr
+ ima delle feste! Sul palco a disposizione chitarra\, basso\, batteria e ta
+ stiere. Resident Band: RAINBOW BRIDGE...\nAccesso: A pagamento\nVerifica v
+ ariazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/event
+ i/trani-2026-12-17-trani-la-jam-session-del-santo-graal.html
 URL:https://chesifacerignola.it/eventi/trani-2026-12-17-trani-la-jam-sessio
  n-del-santo-graal.html
 TRANSP:TRANSPARENT
@@ -581,16 +832,15 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-18-habibi-with-benja@chesifacerignola
 DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
+DTSTART:20261218T210000Z
 SUMMARY:Habibi with BENJA – Barletta
 LOCATION:Atrio22 – Via Leonardo da Vinci 15\, Barletta
-DESCRIPTION:venerdì 18 dicembre 2026 · Orario non comunicato\nSerata in c
- lub pubblicata sul calendario Xceed di Atrio22. Verifica orario\, disponib
- ilità\, dress code e condizioni di ingresso sulla scheda dell'organizzato
- re.\nAccesso: Consulta biglietteria e condizioni di ingresso\nVerifica var
- iazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/
- barletta-2026-12-18-habibi-with-benja.html
+DESCRIPTION:venerdì 18 dicembre 2026 · Ore 22:00\nSerata in club pubblica
+ ta sul calendario Xceed di Atrio22. Verifica orario\, disponibilità\, dre
+ ss code e condizioni di ingresso sulla scheda dell'organizzatore.\nAccesso
+ : Consulta biglietteria e condizioni di ingresso\nVerifica variazioni\, or
+ ari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/barletta-202
+ 6-12-18-habibi-with-benja.html
 URL:https://chesifacerignola.it/eventi/barletta-2026-12-18-habibi-with-benj
  a.html
 TRANSP:TRANSPARENT
@@ -662,6 +912,23 @@ DESCRIPTION:sabato 19 dicembre 2026 · Ore 19:30\nLa Grande Parata Natalizi
  html
 URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-19-grande-parata-n
  atalizia.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barletta-2026-12-19-barletta-signore-e-signori-mina@chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20261219T200000Z
+SUMMARY:Barletta | Signore e signori\,Mina! – Barletta
+LOCATION:Astare\, Via Geremia di scanno 32\, Barletta
+DESCRIPTION:sabato 19 dicembre 2026 · Ore 21:00\nAStare e l'associazione c
+ ulturale "LettidiPiacere" presentano: Signore e Signori: MINA Luisa Dicuon
+ zo voce Domenico Balducci pianoforte L'evento\, con ingresso solo su preno
+ tazione\, é in programma sabato 19 dicembre ...\nAccesso: Non specificato
+  nella fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://c
+ hesifacerignola.it/eventi/barletta-2026-12-19-barletta-signore-e-signori-m
+ ina.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-19-barletta-signore
+ -e-signori-mina.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -771,6 +1038,26 @@ DESCRIPTION:domenica 20 dicembre 2026 · Ore 18:30\nIl Palazzo Gesuitico di
  esifacerignola.it/eventi/orta-nova-2026-12-20-concorso-il-presepe.html
 URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-20-concorso-il-pre
  sepe.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:castelluccio-dei-sauri-2026-12-20-castelluccio-dei-sauri-le-tre-casette
+ -teatro-della-polvere-avl-produzioni@chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20261220T170000Z
+SUMMARY:Castelluccio dei Sauri | Le tre casette – Teatro della Polvere/AV
+ L Produzioni – Castelluccio dei Sauri
+LOCATION:Teatro Don Ciccio Castelluccio dei Sauri
+DESCRIPTION:domenica 20 dicembre 2026 · Ore 18:00\nLo spettacolo per famig
+ lie rilegge liberamente la celebre favola dei Tre Porcellini con fantasia\
+ , ironia e uno sguardo rivolto alla realtà contemporanea. In scena Irma C
+ iccone\, Deborah Carlucci\, Antonio Mancini e…\nAccesso: A pagamento\nVe
+ rifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.
+ it/eventi/castelluccio-dei-sauri-2026-12-20-castelluccio-dei-sauri-le-tre-
+ casette-teatro-della-polvere-avl-produzioni.html
+URL:https://chesifacerignola.it/eventi/castelluccio-dei-sauri-2026-12-20-ca
+ stelluccio-dei-sauri-le-tre-casette-teatro-della-polvere-avl-produzioni.ht
+ ml
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1239,6 +1526,25 @@ URL:https://chesifacerignola.it/eventi/bari-2027-01-01-antonio-losacco-band
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:foggia-2027-01-05-foggia-tombolata-musicale-valerio-lundini-i-vazzanikk
+ i@chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20270105T200000Z
+SUMMARY:Foggia | Tombolata musicale – Valerio Lundini & I Vazzanikki – 
+ Foggia
+LOCATION:Teatro Umberto Giordano\, Piazza Cesare Battisti\, Foggia
+DESCRIPTION:martedì 5 gennaio 2027 · Ore 21:00\nValerio Lundini & I Vazza
+ nikki trasformano il Teatro Umberto Giordano in una Tombolata musicale\, a
+ ppuntamento fuori abbonamento pensato per il periodo dell’Epifania. Lo s
+ pettacolo combina concerto\, gioco collettivo e…\nAccesso: A pagamento\n
+ Verifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignol
+ a.it/eventi/foggia-2027-01-05-foggia-tombolata-musicale-valerio-lundini-i-
+ vazzanikki.html
+URL:https://chesifacerignola.it/eventi/foggia-2027-01-05-foggia-tombolata-m
+ usicale-valerio-lundini-i-vazzanikki.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:orta-nova-2027-01-06-concorso-il-presepe@chesifacerignola
 DTSTAMP:20261212T000000Z
 DTSTART:20270106T173000Z
@@ -1255,6 +1561,23 @@ URL:https://chesifacerignola.it/eventi/orta-nova-2027-01-06-concorso-il-pre
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:manfredonia-2027-01-08-manfredonia-lu-baciu-santu-mors-resextensa@chesi
+ facerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20270108T200000Z
+SUMMARY:Manfredonia | Lu baciu Santu/Mors – ResExtensa – Manfredonia
+LOCATION:Teatro Comunale Lucio Dalla\, Via della Crocie\, Manfredonia
+DESCRIPTION:venerdì 8 gennaio 2027 · Ore 21:00\nLu baciu Santu/Mors riuni
+ sce due creazioni autonome e complementari della compagnia ResExtensa. Le 
+ coreografie di Diego Tortelli\, Elisa Barucchieri e Moreno Guadalupi affro
+ ntano il tema delle radici e della loro…\nAccesso: A pagamento\nVerifica
+  variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eve
+ nti/manfredonia-2027-01-08-manfredonia-lu-baciu-santu-mors-resextensa.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2027-01-08-manfredonia-l
+ u-baciu-santu-mors-resextensa.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:manfredonia-2027-01-15-manfredonia-lisistrata-lella-costa@chesifacerign
  ola
 DTSTAMP:20261212T000000Z
@@ -1268,6 +1591,169 @@ DESCRIPTION:venerdì 15 gennaio 2027 · Ore 21:00\nLisistrata di Aristofane
  027-01-15-manfredonia-lisistrata-lella-costa.html
 URL:https://chesifacerignola.it/eventi/manfredonia-2027-01-15-manfredonia-l
  isistrata-lella-costa.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:manfredonia-2027-01-29-manfredonia-femina-michele-abbondanza-e-antonell
+ a-bertoni@chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20270129T200000Z
+SUMMARY:Manfredonia | Femina – Michele Abbondanza e Antonella Bertoni –
+  Manfredonia
+LOCATION:Teatro Comunale Lucio Dalla\, Via della Crocie\, Manfredonia
+DESCRIPTION:venerdì 29 gennaio 2027 · Ore 21:00\nFemina della Compagnia A
+ bbondanza/Bertoni è lo spettacolo del Focus Danza dedicato all’universo
+  femminile. In scena\, la ricerca coreografica di Michele Abbondanza e Ant
+ onella Bertoni attraversa il corpo\, l’identità e le…\nAccesso: A pag
+ amento\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifa
+ cerignola.it/eventi/manfredonia-2027-01-29-manfredonia-femina-michele-abbo
+ ndanza-e-antonella-bertoni.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2027-01-29-manfredonia-f
+ emina-michele-abbondanza-e-antonella-bertoni.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:manfredonia-2027-02-28-manfredonia-arlecchino-luana-gramegna@chesifacer
+ ignola
+DTSTAMP:20261212T000000Z
+DTSTART:20270228T200000Z
+SUMMARY:Manfredonia | Arlecchino – Luana Gramegna – Manfredonia
+LOCATION:Teatro Comunale Lucio Dalla\, Via della Crocie\, Manfredonia
+DESCRIPTION:domenica 28 febbraio 2027 · Ore 21:00\nArlecchino di Zaches Te
+ atro\, con Luana Gramegna\, arriva in occasione del Carnevale. Tre Pulcine
+ lla si aggirano tra le macerie di un teatro in rovina e attendono l’arri
+ vo di Arlecchino\, in una situazione che richiama…\nAccesso: A pagamento
+ \nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerign
+ ola.it/eventi/manfredonia-2027-02-28-manfredonia-arlecchino-luana-gramegna
+ .html
+URL:https://chesifacerignola.it/eventi/manfredonia-2027-02-28-manfredonia-a
+ rlecchino-luana-gramegna.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:manfredonia-2027-03-12-manfredonia-arrivano-i-dunque-avannotti-sole-blu
+ -e-la-storia-della-giovane-sarac@chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20270312T200000Z
+SUMMARY:Manfredonia | Arrivano i dunque. (Avannotti\, sole Blu e la storia 
+ della giovane Sarac – Manfredonia
+LOCATION:Teatro Comunale Lucio Dalla\, Via della Crocie\, Manfredonia
+DESCRIPTION:venerdì 12 marzo 2027 · Ore 21:00\nArrivano i dunque. (Avanno
+ tti\, sole Blu e la storia della giovane Saracinesca) porta al Teatro Comu
+ nale Lucio Dalla Alessandro Bergonzoni. Il gioco verbale dell’artista no
+ n è soltanto esercizio di stile\, ma un modo per…\nAccesso: A pagamento
+ \nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerign
+ ola.it/eventi/manfredonia-2027-03-12-manfredonia-arrivano-i-dunque-avannot
+ ti-sole-blu-e-la-storia-della-giovane-sarac.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2027-03-12-manfredonia-a
+ rrivano-i-dunque-avannotti-sole-blu-e-la-storia-della-giovane-sarac.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:manfredonia-2027-03-20-manfredonia-dittico-africano-c-era-una-volta-l-a
+ frica-racconto-personale@chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20270320T200000Z
+SUMMARY:Manfredonia | Dittico Africano – C’era una volta l’Africa\, R
+ acconto personale – Manfredonia
+LOCATION:Teatro Comunale Lucio Dalla\, Via della Crocie\, Manfredonia
+DESCRIPTION:sabato 20 marzo 2027 · Ore 21:00\nDittico Africano riunisce 
+ “C’era una volta l’Africa” e “Racconto personale”\, due spetta
+ coli della compagnia Bottega degli Apocrifi. Con gli attori Mamadou Diakit
+ é e Bakary Diaby\, il progetto affronta il tema della…\nAccesso: A paga
+ mento\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifac
+ erignola.it/eventi/manfredonia-2027-03-20-manfredonia-dittico-africano-c-e
+ ra-una-volta-l-africa-racconto-personale.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2027-03-20-manfredonia-d
+ ittico-africano-c-era-una-volta-l-africa-racconto-personale.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:manfredonia-2027-03-21-manfredonia-la-bicicletta-rossa@chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20270321T170000Z
+SUMMARY:Manfredonia | La bicicletta rossa – Manfredonia
+LOCATION:Teatro Comunale Lucio Dalla\, Via della Crocie\, Manfredonia
+DESCRIPTION:domenica 21 marzo 2027 · Ore 18:00\nLa bicicletta rossa della 
+ Compagnia Principio Attivo Teatro\, con la regia di Giuseppe Semeraro\, pr
+ osegue il calendario domenicale di “Con gli occhi aperti”. Lo spettaco
+ lo è rivolto a famiglie e giovani spettatori e…\nAccesso: A pagamento\n
+ Verifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignol
+ a.it/eventi/manfredonia-2027-03-21-manfredonia-la-bicicletta-rossa.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2027-03-21-manfredonia-l
+ a-bicicletta-rossa.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:manfredonia-2027-04-01-manfredonia-h-amleto-tonio-de-nitto-e-fabio-tine
+ lla@chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20270401T190000Z
+SUMMARY:Manfredonia | (H)Amleto – Tonio De Nitto e Fabio Tinella – Manf
+ redonia
+LOCATION:Teatro Comunale Lucio Dalla\, Via della Crocie\, Manfredonia
+DESCRIPTION:giovedì 1 aprile 2027 · Ore 21:00\n(H)Amleto\, ideato da Toni
+ o De Nitto e Fabio Tinella per Factory Compagnia Transadriatica\, nasce da
+ lla ricerca della compagnia sulla disabilità. Il progetto indaga il corpo
+  non conforme attraverso sguardi e parole…\nAccesso: A pagamento\nVerifi
+ ca variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/e
+ venti/manfredonia-2027-04-01-manfredonia-h-amleto-tonio-de-nitto-e-fabio-t
+ inella.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2027-04-01-manfredonia-h
+ -amleto-tonio-de-nitto-e-fabio-tinella.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:manfredonia-2027-04-04-manfredonia-smile-un-sorriso-e-forse-una-lacrima
+ @chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20270404T160000Z
+SUMMARY:Manfredonia | Smile. Un sorriso e forse una lacrima – Manfredonia
+LOCATION:Teatro Comunale Lucio Dalla\, Via della Crocie\, Manfredonia
+DESCRIPTION:domenica 4 aprile 2027 · Ore 18:00\nSmile. Un sorriso e forse 
+ una lacrima di Factory Compagnia Transadriatica\, con la regia di Tonio De
+  Nitto\, è inserito nella sezione “Con gli occhi aperti”. Lo spettaco
+ lo propone alle famiglie un’esperienza capace di…\nAccesso: A pagament
+ o\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerig
+ nola.it/eventi/manfredonia-2027-04-04-manfredonia-smile-un-sorriso-e-forse
+ -una-lacrima.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2027-04-04-manfredonia-s
+ mile-un-sorriso-e-forse-una-lacrima.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:manfredonia-2027-04-08-manfredonia-l-angelo-del-focolare-emma-dante@che
+ sifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20270408T190000Z
+SUMMARY:Manfredonia | L’angelo del Focolare – Emma Dante – Manfredoni
+ a
+LOCATION:Teatro Comunale Lucio Dalla\, Via della Crocie\, Manfredonia
+DESCRIPTION:giovedì 8 aprile 2027 · Ore 21:00\nL’angelo del Focolare se
+ gna il ritorno a Manfredonia di Emma Dante\, tra le figure più autorevoli
+  della scena contemporanea e Leone d’Oro alla Carriera alla Biennale Tea
+ tro 2026. Lo spettacolo\, feroce e poetico\, rimette…\nAccesso: A pagame
+ nto\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacer
+ ignola.it/eventi/manfredonia-2027-04-08-manfredonia-l-angelo-del-focolare-
+ emma-dante.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2027-04-08-manfredonia-l
+ -angelo-del-focolare-emma-dante.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:manfredonia-2027-04-11-manfredonia-ahia@chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20270411T160000Z
+SUMMARY:Manfredonia | Ahia! – Manfredonia
+LOCATION:Teatro Comunale Lucio Dalla\, Via della Crocie\, Manfredonia
+DESCRIPTION:domenica 11 aprile 2027 · Ore 18:00\nAhia! di Teatri di Bari |
+  Progetto Senza Piume\, con la regia di Damiano Nirchio\, conclude la stag
+ ione domenicale “Con gli occhi aperti”. Lo spettacolo è pensato per b
+ ambini\, famiglie e giovani spettatori e affronta con…\nAccesso: A pagam
+ ento\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesiface
+ rignola.it/eventi/manfredonia-2027-04-11-manfredonia-ahia.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2027-04-11-manfredonia-a
+ hia.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1305,6 +1791,22 @@ DESCRIPTION:sabato 1 maggio 2027 · Orario non comunicato\nIl 1° maggio da
  sco-calamarando.html
 URL:https://chesifacerignola.it/eventi/manfredonia-2027-05-01-pranzo-del-1-
  maggio-con-dj-set-di-daniele-marasco-calamarando.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:andria-2027-05-16-andria-eleazaro-rossi-kamikaze@chesifacerignola
+DTSTAMP:20261212T000000Z
+DTSTART:20270516T160000Z
+SUMMARY:Andria | Eleazaro Rossi - KAMIKAZE – Andria
+LOCATION:Spazio Duende\, Via Trani\, km 2\, 76123 Andria BT\, Italia\, Andr
+ ia
+DESCRIPTION:domenica 16 maggio 2027 · Ore 18:00\nAndria | Eleazaro Rossi -
+  KAMIKAZE presso Spazio Duende (Andria). Verifica orari e modalità di acc
+ esso nella fonte dell'organizzatore.\nAccesso: A pagamento\nVerifica varia
+ zioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/an
+ dria-2027-05-16-andria-eleazaro-rossi-kamikaze.html
+URL:https://chesifacerignola.it/eventi/andria-2027-05-16-andria-eleazaro-ro
+ ssi-kamikaze.html
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
