@@ -39,6 +39,43 @@ async function verificaAutoplayRotazione(){
     }
     assert.equal(new Set(tracks.slice(0,ids.length)).size,ids.length,"Tutti i brani ruotano a ogni apertura");
     assert.ok(tracks.every((id,i)=>ids.includes(id)&&(!i||id!==tracks[i-1])),"Nessuna ripetizione tra aperture consecutive");
+    // Ritorno immediato in PWA, anche senza ricaricare il documento.
+    await page.evaluate(()=>{
+      Object.defineProperty(navigator,"standalone",{configurable:true,value:true});
+      window.dispatchEvent(new Event("pagehide"));
+      window.dispatchEvent(new Event("pageshow"));
+    });
+    await page.waitForFunction(last=>{
+      const a=document.getElementById("csf-music-audio");
+      return !a.paused&&a.currentTime>.1&&!a.src.endsWith("/"+last+".mp3")&&
+        document.getElementById("csf-music-toggle").dataset.musicState==="playing";
+    },tracks.at(-1),{timeout:10000});
+    const heard=await page.evaluate(()=>localStorage.getItem("csf_music_last_open_v1"));
+    assert.ok(ids.includes(heard)&&heard!==tracks.at(-1));
+    const fixture="http://127.0.0.1:8765/tests/music-fixture.html";
+    // Una visita bloccata dal browser non deve far saltare il brano in coda.
+    const blocked=await page.context().newPage();
+    await blocked.route("**/*",r=>r.request().url().startsWith("http://127.0.0.1:8765/")?r.continue():r.abort());
+    await blocked.addInitScript(()=>{
+      HTMLMediaElement.prototype.play=()=>Promise.reject(new DOMException("Test","NotAllowedError"));
+    });
+    await blocked.goto(fixture);
+    await blocked.waitForFunction(()=>document.getElementById("csf-music-toggle").dataset.musicState==="blocked");
+    assert.equal(await blocked.evaluate(()=>localStorage.getItem("csf_music_last_open_v1")),heard);
+    const queued=await blocked.locator("#csf-music-audio").getAttribute("src");
+    await blocked.close();
+    await page.goto(fixture);
+    await page.waitForFunction(()=>document.getElementById("csf-music-toggle").dataset.musicState==="playing");
+    const song=await page.locator("#csf-music-audio").getAttribute("src");
+    assert.ok(!song.endsWith("/"+heard+".mp3"));
+    if(ids.length===2)assert.equal(song,queued);
+    const credits=await page.locator(".csf-music-credits").textContent();
+    assert.ok(credits.includes(lista.find(t=>song.endsWith("/"+t.id+".mp3")).title)&&credits.includes("CC BY 4.0"));
+    await page.evaluate(()=>location.assign("/tests/music-fixture.html?interno=1"));
+    await page.waitForURL("**/music-fixture.html?interno=1");
+    assert.equal(await page.locator("#csf-music-audio").getAttribute("src"),song);
+    await page.waitForFunction(()=>document.getElementById("csf-music-toggle").dataset.musicState==="playing");
+    console.log("OK riapertura app, visita bloccata, crediti e link interno.");
     await page.locator("#csf-music-toggle").click();
     await page.reload();
     assert.equal(await page.locator("#csf-music-toggle").getAttribute("data-music-state"),"off");
