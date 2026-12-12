@@ -155,8 +155,10 @@ async function verificaAnteprimeLocandine(browser) {
     await card(1).locator("summary").scrollIntoViewIfNeeded();
     await card(1).locator("summary img[src]").waitFor({state:"attached"});
     assert.ok(await card(1).locator(".csf-poster-stage").isHidden(),"Nessun riquadro mentre la rete è in attesa");
+    assert.ok(await card(1).locator(".csf-event-cover").isVisible(),"Cover durante il caricamento");
     releaseRemote();
     await poster.waitFor({state:"visible"});
+    assert.ok(await card(1).locator(".csf-event-cover").isHidden(),"Locandina reale sostituisce la cover");
     await card(1).locator("summary img[src]").evaluate(img=>img.decode());
     assert.equal(await card(1).evaluate(d=>d.open),false,"Anteprima visibile su una scheda ordinaria chiusa");
     assert.equal(await card(1).locator("img.event-poster").count(),1);
@@ -166,7 +168,14 @@ async function verificaAnteprimeLocandine(browser) {
     await card(2).locator("summary img[src]").waitFor({state:"attached"});
     await card(2).locator("img.event-poster").evaluate(img=>img.decode().catch(()=>{}));
     assert.ok(await card(2).locator(".csf-poster-stage").isHidden(),"Errore immagine: nessun riquadro");
-    assert.equal(await card(3).locator(".csf-poster-stage").count(),0,"Nessun riquadro senza locandina");
+    assert.equal(await card(3).locator(".csf-poster-stage").count(),0,"Nessuna locandina fittizia");
+    for(const n of [2,3]){
+      const fallback=card(n).locator(".csf-event-cover");
+      assert.ok(await fallback.isVisible(),"Cover sempre presente su assenza/errore locandina");
+      assert.match(await fallback.getAttribute("aria-label"),/Copertina grafica generata/);
+      assert.equal(await card(n).locator(".csf-card-share").count(),1);
+      assert.ok(await card(n).locator(".csf-card-cost").isVisible());
+    }
     const gallery=card(4);
     await gallery.locator("summary").scrollIntoViewIfNeeded();
     await gallery.locator(".csf-gallery-controls").waitFor({state:"visible"});
@@ -446,7 +455,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.keyboard.press("Enter");
     const scheda = page.locator("#events-container details").filter({has: page.getByRole("heading", {name: "Cena musicale", exact: true})});
     assert.ok(await scheda.evaluate(el => el.open && document.activeElement === el.querySelector("summary")));
-    assert.match(await scheda.locator(".summary-info b").innerText(),/2 gennaio 2032.*Ore 21:00/i,"Data strutturata visibile quando il testo contiene soltanto l'ora");
+    assert.match(await scheda.locator(".summary-info b").innerText(),/2 gennaio 2032[\s\S]*Ore 21:00/i,"Data strutturata visibile quando il testo contiene soltanto l'ora");
     assert.equal(await scheda.getByRole("link", {name: "Pagina dell’evento"}).count(), 0,
       "Le schede prive di URL canonico non espongono collegamenti");
     const scarica = page.waitForEvent("download");
@@ -584,7 +593,7 @@ async function verificaStaseraCerignola(browser, errors) {
     });
     assert.deepEqual(await page.locator("#events-container details h3").allTextContents(),["Cerignola serata","Foggia serata","Foggia lungo","Trani serata","Trani lungo"],"Giorno futuro: comuni contigui per distanza, movida prima delle altre attività");
     const trani=page.locator("#events-container details").filter({has:page.getByRole("heading",{name:"Trani serata",exact:true})});
-    assert.match(await trani.locator(".summary-info b").innerText(),/6 gennaio 2032.*Ore 21:30/i);
+    assert.match(await trani.locator(".summary-info b").innerText(),/6 gennaio 2032[\s\S]*Ore 21:30/i);
     const date=await page.evaluate(()=>[
       testoDataEvento({dataInizio:"2032-01-06",dataFine:"2032-01-06",dataTesto:"Mar 6 Gen 2032 · Ore 21:30"}),
       testoDataEvento({dataInizio:"2032-01-06",dataFine:"2032-01-07",dataTesto:"Ore 21:30"}),
@@ -632,6 +641,9 @@ async function verificaStaseraCerignola(browser, errors) {
     await firstPreview.locator("img[src]").evaluate(img=>img.decode());
     const featured=firstPreview.locator("xpath=ancestor::details");
     assert.equal(await featured.locator("img.event-poster").count(),1);
+    assert.ok(await featured.locator(".csf-event-cover").isHidden(),"Priorità alla locandina reale");
+    assert.ok(await featured.locator(".csf-card-share").isVisible(),"Condivisione prima di aprire");
+    assert.ok(await page.locator("#events-container details").evaluateAll(els=>els.every(el=>el.querySelector(".csf-event-cover")&&el.querySelector(".csf-card-city"))),"Copertina e comune per tutte le schede");
     assert.ok(await firstPreview.locator("img").evaluate(img=>img.naturalWidth>0 && getComputedStyle(img).objectFit==="contain"));
     await page.evaluate(()=>window.scrollTo(0,0));
     // Home visual-first: funzioni secondarie raccolte, prima scheda più vicina.
