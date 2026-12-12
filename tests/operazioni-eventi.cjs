@@ -213,3 +213,43 @@ test('galleria: preserva integralmente la scheda, la copertina, evidenza e contr
   await assert.rejects(apply({...op,expected:contentVersion(saved.value)},db,[]),/immagini-duplicate/);
   assert.equal(db.writes.length,1);
 });
+
+test('galleria completa: verifica quattro JPEG prima del login e aggiunge solo immagini al record esatto',async()=>{
+  const existing={...event,locandinaUrl:'https://example.invalid/copertina.jpg'};
+  const paths=Array.from({length:4},(_,i)=>`locandine/${id}-galleria-0${i+1}.jpg`);
+  const images=paths.map((_,i)=>{const bytes=syntheticJpeg();bytes[30]=i+1;return bytes;});
+  const gallery=images.map((bytes,i)=>({label:'Immagine '+(i+1),sha256:createHash('sha256').update(bytes).digest('hex')}));
+  const op={id,version:1,action:'aggiungiGalleria',target:'esistente',expected:contentVersion(existing),event:identity,gallery};
+  let saved=structuredClone(existing),logins=0,writes=0,readBack=false,badImage=false;
+  const fetcher=async(input,init)=>{
+    const url=new URL(input),json=data=>new Response(JSON.stringify(data));
+    if(url.hostname==='api.github.com'){
+      if(url.pathname.includes('/commits/')&&url.pathname.endsWith('/pulls'))return json([pr]);
+      if(url.pathname.endsWith('/pulls/31'))return json(pr);
+      if(url.pathname.endsWith('/files')){assert.equal(url.searchParams.get('per_page'),'6');return json([manifestPath,...paths].map(filename=>({filename,status:'added'})));}
+      if(url.pathname.includes('/git/trees/'))return json({truncated:false,tree:[manifestPath,...paths].map(path=>({path,type:'blob',mode:'100644',size:120}))});
+      assert.equal(url.searchParams.get('ref'),commit);
+      const i=paths.findIndex(path=>url.pathname.endsWith('/'+path));
+      return i<0?json(op):new Response(images[i]);
+    }
+    if(url.hostname==='raw.githubusercontent.com'){
+      const i=paths.findIndex(path=>url.pathname.endsWith('/'+path));assert.ok(i>=0);
+      assert.ok(url.pathname.includes('/'+commit+'/'));
+      return new Response(badImage&&i===3?images[0]:images[i],{headers:{'content-type':'image/jpeg'}});
+    }
+    if(url.hostname==='chesifacerignola.it')return url.pathname==='/eventi.json'?json([]):new Response('const eventiEditoriali = [];');
+    if(url.hostname==='identitytoolkit.googleapis.com'){logins++;return json({idToken:'token-di-prova',localId:'worker'});}
+    assert.equal(url.pathname,'/eventiManuali/esistente.json');
+    if(init.method==='PUT'){assert.equal(init.headers['if-match'],'current');saved=JSON.parse(init.body);writes++;}
+    else if(!url.searchParams.has('auth'))readBack=true;
+    return new Response(JSON.stringify(saved),{headers:{etag:'current'}});
+  };
+  badImage=true;
+  await assert.rejects(run(fetcher,env,payload),/galleria-pubblica-non-confermata/);
+  assert.equal(logins,0);assert.equal(writes,0);
+  badImage=false;
+  const result=await run(fetcher,env,payload);
+  assert.equal(result.status,'scrittura-confermata');
+  assert.equal(logins,1);assert.equal(writes,1);assert.ok(readBack);
+  assert.deepEqual(saved,{...existing,locandineExtra:paths.map((path,i)=>({url:'https://chesifacerignola.it/'+path,label:gallery[i].label}))});
+});
