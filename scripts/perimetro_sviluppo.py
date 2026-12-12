@@ -94,6 +94,15 @@ AGENDA_UI_RAW = (
     b":100644 100644 050abdee727f9c6ad1e48791c91103385364e6e7 999d15ad8663165d9b9ba45c806215e51fd19f1e M\x00tests/seo-integrity.cjs\x00"
 )
 
+# PR #334: proposta di eccezione puntuale, non estensione del perimetro ordinario.
+STATIC_LISTS_BRANCH = "sviluppo/liste-statiche-confronto-20261212"
+STATIC_LISTS_RAW = (
+    b":100644 100644 47f2cfd3fb74bcbbee2fbcad37f6054448fce376 3f04e3423bd47ccd394e54da72b2e4a90f28fe32 M\x00agenda-ui.js\x00"
+    b":100644 100644 a94ad19297653285ffed4303ca936a2092bf1c29 f61af193ea2fa18eb2cc933976dc864ad4893cde M\x00genera_pagine_eventi.js\x00"
+    b":100644 100644 e3633e60e362c00c925406a7909891fb680f1b89 2607ae03c80eed584f49db49b2452bbc5ac88df4 M\x00tests/browser-smoke.cjs\x00"
+    b":100644 100644 999d15ad8663165d9b9ba45c806215e51fd19f1e 449c87d4a4911987a2500b4fb1bf4e3f951ab5f7 M\x00tests/seo-integrity.cjs\x00"
+)
+
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
     migration = branch == MIGRATION_BRANCH and hashlib.sha256(raw).hexdigest() == MIGRATION_DIFF
@@ -121,6 +130,7 @@ def validate_raw(raw, branch=""):
     gallery_release = branch == GALLERY_RELEASE_BRANCH and raw == GALLERY_RELEASE_RAW
     agenda_ui = branch == AGENDA_UI_BRANCH and raw == AGENDA_UI_RAW
     static_gallery = branch == STATIC_GALLERY_BRANCH and raw == STATIC_GALLERY_RAW
+    static_lists = branch == STATIC_LISTS_BRANCH and raw == STATIC_LISTS_RAW
     fields = raw.split(b"\0")
     if fields[-1] != b"":
         raise ValueError("Diff Git non terminato")
@@ -135,7 +145,7 @@ def validate_raw(raw, branch=""):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
         if ((path not in ALLOWED and not migration and not counters and not moderation and
-             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui) or new != "100644" or
+             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not static_lists) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
                 path in changed):
             raise ValueError("Modifica fuori perimetro: " + repr(path))
