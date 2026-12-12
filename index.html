@@ -1935,7 +1935,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     <p id="csf-search-context" hidden></p>
     <p id="csf-active-filters" aria-live="polite" hidden></p>
     <p id="csf-list-composition" class="agenda-selected-info"></p>
-    <div id="csf-surprise-result" class="agenda-selected-info" hidden><p id="csf-surprise-reason" role="status"></p><button type="button" class="btn btn-soft" id="csf-surprise-next">Un’altra proposta</button></div>
+    <div id="csf-surprise-result" class="agenda-selected-info" hidden><p id="csf-surprise-reason" role="status"></p><button type="button" class="btn btn-soft" id="csf-surprise-next">Un’altra proposta</button> <button type="button" class="btn btn-soft" id="csf-surprise-open" hidden>Vedi dettagli</button></div>
     <div id="events-container"></div>
   </main>
 
@@ -4145,23 +4145,29 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     function proponiSorpresa(){
       const host=document.getElementById("csf-surprise-result"),reason=document.getElementById("csf-surprise-reason"),next=document.getElementById("csf-surprise-next");
       const map=new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));
-      const candidati=[...document.querySelectorAll("#events-container details[data-event-key]")].map(el=>({el,ev:map.get(el.dataset.eventKey)})).filter(x=>x.ev);
-      host.hidden=false;next.disabled=candidati.length<2;
-      if(!candidati.length){reason.textContent="Nessuna proposta con questi filtri.";host.scrollIntoView({block:"center"});return;}
-      const pool=candidati.length>1?candidati.filter(x=>x.el.dataset.eventKey!==ultimaSorpresa):candidati;
-      const peso=ev=>1+(comuneAgenda(ev.citta)==="cerignola"?6:distanzaAgenda(ev.citta)<=25?3:0)+(entroSetteGiorni(ev)?5:0)+(/^(?:gratis|gratuit[oa]|ingresso (?:libero|gratuito))$/i.test(String(ev.costo||"").trim())?3:0)+(CsfEventTools.intervalloEvento(ev)?3:0)+(String(ev.costo||"").trim()?1:0);
+      const candidati=[...document.querySelectorAll("#events-container details[data-event-key]")].map(el=>({el,ev:map.get(el.dataset.eventKey)})).filter(x=>x.ev&&x.ev.tipoContenuto!=="esperienza"&&x.ev.dataFine>=oggi);
+      host.hidden=false;next.disabled=true;
+      const link=document.getElementById("csf-surprise-open");link.hidden=true;
+      if(!candidati.length){reason.textContent="Nessuna proposta con questi filtri.";host.scrollIntoView({block:"nearest"});return;}
+      const entro=(ev,giorni)=>CsfEventTools.overlaps(ev,oggi,spostaGiorniISO(oggi,giorni));
+      const vicino=ev=>comuneAgenda(ev.citta)==="cerignola"||distanzaAgenda(ev.citta)<=25;
+      const gratis=ev=>/^(?:gratis|gratuit[oa]|ingresso (?:libero|gratuito))$/i.test(String(ev.costo||"").trim());
+      const noto=ev=>gratis(ev)||/\b\d+(?:[.,]\d+)?\s*(?:€|euro)\b|\d+\s*€/i.test(String(ev.costo||""));
+      // Prima un insieme temporalmente ragionevole; il caso lontano è solo fallback dichiarato.
+      const tiers=[x=>entro(x.ev,7)&&vicino(x.ev),x=>entro(x.ev,14)&&vicino(x.ev),x=>entro(x.ev,14),()=>true];
+      const primo=tiers.map(fn=>candidati.filter(fn)).find(a=>a.length)||candidati;
+      // Non ripetere una proposta finché esiste una alternativa nel gruppo migliore.
+      const pool=primo.length>1?primo.filter(x=>x.el.dataset.eventKey!==ultimaSorpresa):primo;
+      const peso=ev=>1+(comuneAgenda(ev.citta)==="cerignola"?8:vicino(ev)?4:0)+(entro(ev,7)?5:0)+(noto(ev)?4:0)+(gratis(ev)?2:0)+(CsfEventTools.intervalloEvento(ev)?5:0);
       let tiro=Math.random()*pool.reduce((a,x)=>a+peso(x.ev),0);
       const scelta=pool.find(x=>(tiro-=peso(x.ev))<0)||pool[pool.length-1],ev=scelta.ev;
       ultimaSorpresa=scelta.el.dataset.eventKey;
-      const motivi=[comuneAgenda(ev.citta)==="cerignola"?"a Cerignola":distanzaAgenda(ev.citta)<=25?"nei dintorni":"",entroSetteGiorni(ev)?"nei prossimi 7 giorni":"",/^(?:gratis|gratuit[oa]|ingresso (?:libero|gratuito))$/i.test(String(ev.costo||"").trim())?"gratuito":"",CsfEventTools.intervalloEvento(ev)?"con orario indicato":""].filter(Boolean);
-      reason.textContent=CsfEventTools.titoloVisibile(ev)+" — "+(motivi.length?"Scelto perché "+motivi.join(", ")+".":"Una proposta compatibile con i tuoi filtri.");
-      scelta.el.open=true;
-      const inline=document.createElement("button");inline.type="button";inline.className="btn btn-soft";inline.textContent="Un’altra proposta";inline.dataset.surpriseInline="true";
-      document.querySelectorAll("[data-surprise-inline]").forEach(x=>x.remove());
-      const nota=document.createElement("p");nota.dataset.surpriseInline="true";nota.textContent=reason.textContent;
-      scelta.el.querySelector(".details-body")?.prepend(nota,inline);
-      inline.addEventListener("click",proponiSorpresa);
-      scelta.el.scrollIntoView({behavior:"smooth",block:"start"});
+      host.dataset.eventKey=ultimaSorpresa;next.disabled=primo.length<2;
+      const motivi=[ev.dataInizio===oggi?"oggi":entro(ev,7)?"nei prossimi 7 giorni":entro(ev,14)?"entro 14 giorni":"oltre 14 giorni: nessun evento più imminente con questi filtri",comuneAgenda(ev.citta)==="cerignola"?"a Cerignola":vicino(ev)?"nei dintorni vicini":ev.citta,gratis(ev)?"gratuito":noto(ev)?"con prezzo indicato":"prezzo da verificare",CsfEventTools.intervalloEvento(ev)?"con orario indicato":"orario da verificare"].filter(Boolean);
+      reason.textContent=CsfEventTools.titoloVisibile(ev)+" — "+motivi.join(", ")+". "+CsfEventTools.dataCompleta(ev)+" · "+ev.luogo;
+      link.hidden=false;
+      link.onclick=()=>{scelta.el.open=true;scelta.el.scrollIntoView({behavior:"smooth",block:"start"});};
+      host.scrollIntoView({block:"nearest"});
     }
     document.getElementById("surprise-me").addEventListener("click",proponiSorpresa);
     document.getElementById("csf-surprise-next").addEventListener("click",proponiSorpresa);
@@ -5440,7 +5446,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         if(ev.citta)info.append(voceCard("csf-card-city",ev.citta));
         if(ev.tipoContenuto!=="esperienza"){
           const costo=String(ev.costo||"").trim(),gratis=/^(?:gratis|gratuit[oa]|ingresso (?:libero|gratuito))$/i.test(costo);
-          const prezzo=voceCard("csf-card-cost",gratis?"Gratis":/(?:€|\beuro\b)/i.test(costo)?"Prezzo / accesso: "+costo:"Prezzo da verificare"+(costo&&!/^(?:non specificato(?: nella fonte)?|non comunicato|non indicato|consulta la fonte)$/i.test(costo)?" · "+costo:""));
+          const prezzo=voceCard("csf-card-cost",gratis?"Gratis":/^(?:a pagamento|ingresso a pagamento)$/i.test(costo)?"A pagamento · importo da verificare":/(?:€|\beuro\b)/i.test(costo)?"Prezzo / accesso: "+costo:"Prezzo da verificare"+(costo&&!/^(?:non specificato(?: nella fonte)?|non comunicato|non indicato|consulta la fonte)$/i.test(costo)?" · "+costo:""));
           if(gratis)prezzo.dataset.free="true";
           info.append(prezzo);
         }
