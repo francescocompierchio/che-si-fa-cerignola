@@ -32,8 +32,8 @@ test("config Community separata e disattivazione sicura: nessun accesso DOM o Fi
 test("modulo collegato senza modificare la logica eventi",()=>{
   const h=read("index.html");
   assert.ok(h.includes('src="community-config.js?v=4"'));
-  assert.ok(h.includes('src="community.js?v=18"'));
-  assert.ok(h.indexOf('src="community-config.js?v=4"')<h.indexOf('src="community.js?v=18"'));
+  assert.ok(h.includes('src="community.js?v=19"'));
+  assert.ok(h.indexOf('src="community-config.js?v=4"')<h.indexOf('src="community.js?v=19"'));
 });
 test("conformità chat: sorgenti compilabili, accettazione, segnalazione esistente e percorso di cancellazione",()=>{
   const c=read("community.js"),privacy=read("community-privacy.html");
@@ -45,6 +45,13 @@ test("conformità chat: sorgenti compilabili, accettazione, segnalazione esisten
   assert.ok(c.includes('hiddenMessages.has(key)'));
   assert.ok(c.includes('blockedAliases.clear()'));
   assert.ok(c.includes('community-privacy.html#cancellazione-account'));
+  assert.ok(c.includes('community-privacy.html#sicurezza-minori'));
+  assert.ok(privacy.includes('id="sicurezza-minori"'));
+  assert.ok(privacy.includes("CSAE")&&privacy.includes("CSAM")&&privacy.includes("Polizia Postale"));
+  assert.ok(privacy.includes("Referente per la sicurezza dei minori"));
+  assert.ok(read("index.html").includes("community-privacy.html#sicurezza-minori"));
+  assert.ok(read("privacy.html").includes("community-privacy.html#sicurezza-minori"));
+  assert.ok(!read("index.html").includes("app-release.apk"));
   assert.ok(privacy.includes('id="cancellazione-account"'));
   assert.ok(privacy.includes('https://wa.me/'));
   assert.ok(read("privacy.html").includes('community-privacy.html#cancellazione-account'));
@@ -215,9 +222,16 @@ for(const [adminEntry,liveMode] of [[false,false],[true,false],[false,true]])tes
   await toggle.onclick();assert.equal(signins,1);assert.equal(form.hidden,false);assert.equal(login.hidden,true);login.onclick();assert.equal(navigations,0);
   const acceptance=nodes.find(n=>n.id==="csfc-rules-acceptance"),check=acceptance.children[0];
   assert.equal(acceptance.hidden,false);
+  const gatedFeed=nodes.find(n=>n.id==="csfc-feed");
+  listeners.get("guestPublished")({exists:()=>true,forEach(fn){fn({key:"z".repeat(20),val:()=>({nick:"Ospite "+"03".repeat(8),text:"Messaggio riservato ai maggiorenni"})});}});
+  assert.ok(gatedFeed.children.some(n=>n.textContent?.includes("Accetta le regole")),"Feed protetto prima della conferma");
+  assert.ok(!gatedFeed.children.some(n=>n.tag==="article"),"Nessun messaggio prima dell’accettazione");
   input.value="Ci vediamo stasera?";await form.onsubmit({preventDefault(){}});
   assert.equal(writes.length,0,"Invio negato senza accettazione");
   check.checked=true;check.onchange();assert.equal(acceptance.hidden,true);
+  assert.equal(JSON.parse(stored.get("csfc_safety_v1:guest1")).rulesVersion,2);
+  assert.ok(gatedFeed.children.some(n=>n.tag==="article"),"Feed visibile solo dopo accettazione");
+  listeners.get("guestPublished")({exists:()=>false,val:()=>null});
   await form.onsubmit({preventDefault(){}});
   assert.equal(writes.length,1);
   if(liveMode){const id="x".repeat(20),alias="01".repeat(8),v=JSON.parse(JSON.stringify(writes[0].value));assert.equal(writes[0].path,undefined);assert.deepEqual(v["guestPublished/"+id],{nick:"Ospite "+alias,text:"Ci vediamo stasera?",createdAt:123});assert.equal(v["authors/"+id],"guest1");assert.equal(v["liveReview/"+id],true);assert.equal(v["liveAliasOwners/"+alias],"guest1");assert.deepEqual(v["liveRate/guest1"],{messageId:id,createdAt:123});assert.ok(!Object.keys(v).some(k=>k.startsWith("submissions/")));}
