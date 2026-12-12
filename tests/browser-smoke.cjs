@@ -1177,7 +1177,8 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.setViewportSize({width:393,height:852});
     assert.match(await page.locator("#author-signature").textContent(),/Francesco Compierchio/);
     assert.equal(await page.locator("#btn-author-ig").getAttribute("href"),"https://www.instagram.com/francesco_c_92/");
-    assert.equal(await page.locator(".footer-links a:not([data-csf-public-page])").count(),7);
+    assert.equal(await page.locator(".footer-links a:not([data-csf-public-page])").count(),8);
+    assert.equal(await page.getByRole("link",{name:"Sicurezza e segnalazioni",exact:true}).getAttribute("href"),"community-privacy.html#sicurezza-minori");
     assert.equal(await page.getByRole("link", {name: "Agenda degli eventi a Cerignola"}).getAttribute("href"), "eventi/cerignola.html");
     assert.equal(await page.getByRole("link", {name: "Serate e locali a Cerignola e dintorni"}).getAttribute("href"), "eventi/hub-serate.html");
     assert.equal(await page.getByRole("link", {name: "Collabora con l’agenda"}).getAttribute("href"), "collabora.html");
