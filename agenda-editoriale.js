@@ -4,6 +4,13 @@ const tools=require("./event-tools.js");
 // Verifica puntuale 12/12/2026. La chiave è la pagina della fonte, non il nome del locale.
 // Non estendere un orario ad altre date, repliche o programmi su più giorni.
 const orari=new Map([
+  // Serale aperto al pubblico: matinée 09:30 riservata agli studenti.
+  // https://www.pugliaculture.it/in-evidenza/la-settimana-teatrale-di-danza-e-di-musica-dal-14-al-20-dicembre/
+  ["https://iltaccodibacco.it/puglia/eventi/331487.html", ["2026-12-16", "20:30"]],
+  // https://www.barlettapianofestival.it/eventi/2026-12-22-frank-sinatra
+  ["https://iltaccodibacco.it/puglia/eventi/331506.html", ["2026-12-22", "20:30"]],
+  // https://www.pugliaculture.it/evento/my-jesus-4-0/
+  ["https://iltaccodibacco.it/puglia/eventi/338995.html", ["2026-12-23", "21:00"]],
   ["https://www.cerignolaviva.it/notizie/cerignola-al-teatro-mercadante-il-concerto-di-scambio-culturale-corea-italia/", ["2026-12-13", "19:30"]],
   ["https://comune.cerignola.fg.it/vivere-il-comune/eventi/camper-europe-direct/", ["2026-12-16", "10:30"]],
   ["https://www.cerignolaviva.it/notizie/rocco-hunt-protagonista-del-concerto-finale-de-la-notte-fantastica-2026-a-cerignola/", ["2026-12-18", "22:30"]],

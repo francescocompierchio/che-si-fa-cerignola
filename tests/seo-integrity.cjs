@@ -355,6 +355,14 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
     }
   }
   const {completa}=require("../agenda-editoriale.js");
+
+  // Fonti primarie e date esatte; mai sovrascrivere un orario già esplicito.
+  for(const [id,day,ora] of [["331487","2026-12-16","20:30"],["331506","2026-12-22","20:30"],["338995","2026-12-23","21:00"]]){
+    const raw={...ev,dataInizio:day,dataFine:day,fonteUrl:"https://iltaccodibacco.it/puglia/eventi/"+id+".html",dataTesto:""};
+    assert.equal(u.fasciaOraria(completa(raw))[0],ora);
+    assert.equal(completa({...raw,dataTesto:"Ore 18:00"}).dataTesto,"Ore 18:00");
+    assert.equal(u.id(completa(raw)),u.id(raw));
+  }
   for(const [id,day,luogo,ora,descr] of [
     ["tombolata-party-al-tartaruga-bar-games-manfredonia-16-dicembre-2026","2026-12-16","Tartaruga Bar & Games","20:30","21:30"],
     ["christmas-party-2026-caribe-dance-academy-universo-manfredonia-manfredonia-19-dicembre-2026","2026-12-19","Il cielo in una stanza","21:00","20:30"]
