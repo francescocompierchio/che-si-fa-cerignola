@@ -5,7 +5,8 @@ const { readFile } = require("node:fs/promises");
 async function verificaAutoplayRotazione(){
   const browser=await chromium.launch({args:["--autoplay-policy=no-user-gesture-required"]});
   try{
-    const page=await browser.newPage({viewport:{width:393,height:852},serviceWorkers:"block"});
+    const ctx=await browser.newContext({viewport:{width:393,height:852},serviceWorkers:"block"});
+    const page=await ctx.newPage();
     await page.route("**/*",r=>r.request().url().startsWith("http://127.0.0.1:8765/")?r.continue():r.abort());
     const lista=JSON.parse(await readFile("audio/playlist-v2.json","utf8")).tracks;
     assert.ok(lista.length>=2&&lista.every(t=>!/fuck|shit/i.test(t.id+" "+t.title)&&t.license==="https://creativecommons.org/licenses/by/4.0/"));
@@ -1103,6 +1104,7 @@ async function verificaStaseraCerignola(browser, errors) {
       if(n>=2)assert.equal(await page.locator("#online-users-count").textContent(),String(n));
     }
     // Simula valori pubblici senza contattare Firebase: tutti i badge devono stare sulla stessa riga.
+    assert.ok(await page.locator("#csf-views-wait").isVisible(),"Stato del contatore senza connessione ai dati");
     const conteggioOriginale = await page.locator("#event-counter").textContent();
     await page.evaluate(()=>{
       document.getElementById("event-counter").textContent="89 eventi";
@@ -1110,6 +1112,7 @@ async function verificaStaseraCerignola(browser, errors) {
       document.getElementById("total-views-count").textContent="1381";
       for(const id of ["live-pill","views-pill"])document.getElementById(id).style.display="inline-flex";
     });
+    assert.ok(await page.locator("#csf-views-wait").isHidden(),"Il dato ricevuto sostituisce lo stato di attesa");
     for(const width of [320,360,393,430]){
       await page.setViewportSize({width,height:852});
       const badge=await page.locator(".stats-row > span").evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,center:r.top+r.height/2};}));

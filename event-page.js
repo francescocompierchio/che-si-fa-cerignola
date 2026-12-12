@@ -151,6 +151,30 @@
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
 
+// Il contatore pubblico nasconde la cifra mentre manca una lettura confermata.
+// Mantieni visibile lo stato senza attribuire uno zero né stimare le visite.
+(function(){
+  function init(){
+    const pill=document.getElementById("views-pill");
+    if(!pill||document.getElementById("csf-views-wait"))return;
+    const wait=document.createElement("small");
+    wait.id="csf-views-wait";
+    if(pill.closest(".stats-row"))wait.className="live-pill";
+    wait.textContent="Visualizzazioni …";
+    wait.title="In attesa del totale delle aperture del sito";
+    pill.after(wait);
+    const sync=()=>{wait.style.display=pill.style.display==="none"?"inline-flex":"none";};
+    new MutationObserver(sync).observe(pill,{attributes:true,attributeFilter:["style"]});
+    sync();
+    setTimeout(()=>{
+      wait.textContent="Visualizzazioni —";
+      wait.title="Totale temporaneamente non disponibile. Si aggiorna alla riconnessione.";
+      wait.setAttribute("aria-label",wait.title);
+    },8000);
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+
 // CSF: playlist locale di registrazioni licenziate; nessun servizio a pagamento.
 (function(){
   const key="csf_music_v1";
