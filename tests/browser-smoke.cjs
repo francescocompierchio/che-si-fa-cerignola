@@ -1031,7 +1031,9 @@ async function verificaStaseraCerignola(browser, errors) {
       const panel=page.locator("#csfc-panel");
       await panel.waitFor({state:"visible"});
       const login=panel.locator("#csfc-admin-login");
-      assert.equal(await panel.locator("#csfc-consent").count(),0,"Nessuna casella obbligatoria");
+      assert.equal(await panel.locator("#csfc-consent").count(),0,"Nessun consenso generico obbligatorio");
+      assert.equal(await panel.locator("#csfc-rules-acceptance input[required]").count(),1,"Accettazione delle regole prima della pubblicazione");
+      assert.equal(await panel.locator(".csfc-safety a").getAttribute("href"),"community-privacy.html#cancellazione-account");
       assert.equal(await panel.locator("#csfc-share-email").count(),0,"Nessuna scelta nickname o email");
       assert.ok(await panel.locator("#csfc-email-notice").isVisible(),"Informazioni sulla partecipazione visibili");
       assert.ok(await panel.locator("#csfc-rules-notice a").isVisible(),"Informativa accessibile");
