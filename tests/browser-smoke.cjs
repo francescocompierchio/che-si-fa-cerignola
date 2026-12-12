@@ -7,7 +7,10 @@ async function verificaAutoplayRotazione(){
   try{
     const page=await browser.newPage({viewport:{width:393,height:852},serviceWorkers:"block"});
     await page.route("**/*",r=>r.request().url().startsWith("http://127.0.0.1:8765/")?r.continue():r.abort());
-    const ids=JSON.parse(await readFile("audio/playlist-v2.json","utf8")).tracks.map(t=>t.id);
+    const lista=JSON.parse(await readFile("audio/playlist-v2.json","utf8")).tracks;
+    assert.ok(lista.length>=2&&lista.every(t=>!/fuck|shit/i.test(t.id+" "+t.title)&&t.license==="https://creativecommons.org/licenses/by/4.0/"));
+    assert.ok(!/shut-the-fuck-up/i.test(await readFile("event-page.js","utf8")),"Nessun fallback esplicito");
+    const ids=lista.map(t=>t.id);
     // Le evaluate di Chromium possono simulare un'attivazione: misura dal documento,
     // prima di qualsiasi evaluate o azione Playwright, al primo avanzamento reale del brano.
     await page.addInitScript(()=>{
