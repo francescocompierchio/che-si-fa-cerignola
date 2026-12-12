@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "9770e85f-abf0-45f2-9442-1272ca911385",
+  "action": "inserisci",
+  "event": {
+    "titolo": "GrandApulia 71100 Run – 10 anni insieme | Cerignola protagonista",
+    "citta": "Foggia",
+    "categoria": "Sport",
+    "luogo": "Centro Commerciale GrandApulia – Borgo Incoronata",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "dataTesto": "Domenica 20 dicembre 2026 · Ore 09:00",
+    "indirizzoMappa": "Centro Commerciale GrandApulia, Zona ASI Borgo Incoronata, Foggia",
+    "descrizione": "Grande appuntamento sportivo di rilevanza nazionale: la GrandApulia 71100 Run celebra i 10 anni del centro commerciale con una gara FIDAL di 10 km su percorso stradale omologato (livello Bronze indicato nella locandina). Partenza e arrivo al GrandApulia alle ore 09:00. Cerignola protagonista: parteciperanno anche gli atleti dell'Associazione Podistica Santo Stefano di Cerignola, rappresentando la nostra città. La manifestazione promuove sport, inclusione e solidarietà. Programma: 10 km agonistica, 10 km non competitiva e 5 km Family & Dog Run. Percorso prevalentemente pianeggiante, dislivello positivo 15 m e altitudine massima 65 m secondo l'altimetria ufficiale. Organizzazione ASD 71100 Running Team. Iscrizioni agonistiche su iCron; non competitiva e Family & Dog Run sul sito GrandApulia. Consulta la fonte ufficiale per regolamento e iscrizioni.",
+    "costo": "",
+    "fonteUrl": "https://www.fidal.it/calendario/NAZ-I%5E-Grandapulia-71100-Run/COD15555",
+    "inEvidenza": true
+  },
+  "poster": "cdec6e1761160e70187b7028cf0f8efa6e7ce33d6f6b437c53524e8f838dc2bb"
+}
