@@ -110,6 +110,19 @@ class SviluppoScope(unittest.TestCase):
             with self.assertRaises(ValueError):
                 scope.validate_raw(altered, ref)
 
+    def test_static_gallery_scope(self):
+        diff, branch = scope.STATIC_GALLERY_RAW, scope.STATIC_GALLERY_BRANCH
+        self.assertEqual(scope.validate_raw(diff, branch), {
+            "genera_pagine_eventi.js", "scripts/genera-archivio-pubblico.cjs", "tests/seo-integrity.cjs"
+        })
+        for data, ref in ((diff, "sviluppo/altro"),
+                          (diff.replace(b"7f8e01f1f68dff3b96a51a5d439136655b4163ba", b"0"*40), branch),
+                          (diff.replace(b"100644", b"100755", 1), branch),
+                          (diff + raw("index.html"), branch),
+                          (diff.split(b"\0", 2)[-1], branch)):
+            with self.assertRaises(ValueError):
+                scope.validate_raw(data, ref)
+
     def test_current_index_supported(self):
         html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
         scope.validate_index(html, html)
