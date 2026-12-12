@@ -208,6 +208,27 @@ assert.equal(snapshot.eventi.length,1);
 assert.ok(!JSON.stringify(snapshot).includes("privato"));
 assert.ok(!JSON.stringify(snapshot).includes("PRIVATO"));
 assert.ok(!JSON.stringify(snapshot).includes("identificativo-test"));
+{
+ const foto=[1,2,3,4].map(n=>({label:"Foto "+n,url:base+"locandine/00000000-0000-4000-8000-000000000001-galleria-0"+n+".jpg"}));
+ const gara={...manuale,titolo:"GrandApulia 71100 Run – 10 anni insieme | Cerignola protagonista",categoria:"Sport",
+   luogo:"Centro Commerciale GrandApulia",citta:"Foggia",indirizzoMappa:"Strada Provinciale 76 - km 2, Foggia",
+   dataInizio:"2026-12-20",dataFine:"2026-12-20",dataTesto:"Ore 09:00",locandinaUrl:base+"locandine/copertina.jpg",
+   fonteUrl:"https://www.fidal.it/calendario/NAZ-I%5E-Grandapulia-71100-Run/COD15555",
+   locandineExtra:[{...foto[0],uid:"privato"},...foto,null,{label:"X",url:"data:image/jpeg;base64,PRIVATO"},
+   {...foto[1],url:foto[1].url.replace("chesifacerignola.it","example.test")},{...foto[2],url:foto[2].url+"?id=privato"}]};
+ const pubblico=archivioPubblico.proietta({gara},"2026-12-12").eventi;
+ assert.deepEqual(pubblico[0].locandineExtra,foto);
+ const out=archivioPubblico.prepara([],[],[],"2026-12-12",[],[],pubblico).pagine;
+ assert.deepEqual(JSON.parse(out["eventi/agenda.json"])[0].locandineExtra,foto);
+ const pagina=out["eventi/"+u.id(gara)+".html"];
+ assert.equal((pagina.match(/<figure /g)||[]).length,5);
+ assert.ok(pagina.includes("<title>GrandApulia 71100 Run a Foggia | 10 km, 20 dicembre 2026</title>"));
+ const dati=JSON.parse(pagina.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
+ assert.equal(dati["@type"],"Event");
+ assert.equal(dati.startDate,"2026-12-20T09:00:00+01:00");
+ assert.equal(dati.organizer.name,"ASD 71100 Running Team");
+ assert.deepEqual(dati.image,[gara.locandinaUrl,...foto.map(x=>x.url)]);
+}
 const risultatoArchivio=archivioPubblico.prepara([ev],[],[],"2026-11-24",[],[],snapshot.eventi);
 const manualPath="eventi/"+u.id(manuale)+".html";
 assert.ok(risultatoArchivio.pagine[manualPath]);

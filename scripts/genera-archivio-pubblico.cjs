@@ -27,6 +27,18 @@ function proietta(data,oggi){
       if(k==="fonteUrl"||k==="locandinaUrl"){const url=publicUrl(v);if(url)ev[k]=url;}
       else if(v.length<=max)ev[k]=v;
     }
+    // Solo i due campi pubblici dei JPEG del canale editoriale, mai il record completo.
+    if(ev.locandinaUrl&&Array.isArray(record.locandineExtra)){
+      const viste=new Set([ev.locandinaUrl]),extra=[];
+      for(const item of record.locandineExtra.slice(0,9)){
+        if(typeof item?.url!=="string"||viste.has(item.url)||
+           !/^https:\/\/chesifacerignola\.it\/locandine\/[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}-galleria-0[1-4]\.jpg$/.test(item.url)||
+           typeof item.label!=="string"||!item.label.trim()||item.label.length>80||/[<>\x00-\x1f\x7f]/.test(item.label))continue;
+        viste.add(item.url);
+        extra.push({url:item.url,label:item.label.trim()});
+      }
+      if(extra.length)ev.locandineExtra=extra;
+    }
     eventi.push(ev);
   }
   return {eventi,esclusi};

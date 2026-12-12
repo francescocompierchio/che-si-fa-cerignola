@@ -60,11 +60,15 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  const luogoPulito=String(ev.luogo).trim();
  const citaCitta=slug(titoloPulito).split("-").join(" ").includes(slug(ev.citta).split("-").join(" "));
  const suffix=citaCitta?"":" a "+ev.citta;
- const titoloSeo=breve(titoloPulito,Math.max(20,60-suffix.length))+suffix;
+ // Dati dell'edizione FIDAL COD15555, solo per la scheda pubblica corrispondente.
+ const grandapulia=ev.fonteUrl==="https://www.fidal.it/calendario/NAZ-I%5E-Grandapulia-71100-Run/COD15555"&&
+   ev.dataInizio==="2026-12-20"&&ev.citta==="Foggia"&&titoloPulito.startsWith("GrandApulia 71100 Run");
+ const titoloSeo=grandapulia?"GrandApulia 71100 Run a Foggia | 10 km, 20 dicembre 2026":breve(titoloPulito,Math.max(20,60-suffix.length))+suffix;
  const prefix=breve(titoloPulito,Math.max(25,74-suffix.length))+suffix+": "+(quando(ev))+", "+luogoPulito+".";
- const description=breve(prefix+" "+String(ev.descrizione||""),155);
+ const description=grandapulia?breve(ev.descrizione||prefix,155):breve(prefix+" "+String(ev.descrizione||""),155);
  const schema={"@context":"https://schema.org","@type":"Event",name:titoloPulito,startDate:ev.dataInizio,endDate:ev.dataFine,location:{"@type":"Place",name:ev.luogo,address:{"@type":"PostalAddress",addressLocality:ev.citta,addressCountry:"IT"}},description:ev.descrizione||description,url};
  const image=safe(CsfEventTools.publicAsset(ev.locandinaUrl));
+ if(grandapulia)schema.organizer={"@type":"SportsOrganization",name:"ASD 71100 Running Team"};
  if(image)schema.image=[image];
  const costo=String(ev.costo||"").trim();
  if(/^(?:ingresso libero|gratuito|ingresso gratuito)$/i.test(costo))schema.isAccessibleForFree=true;
@@ -86,8 +90,9 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  }
  const dataIncerta=/\b(?:giorn[oi]|dat[ae])\s+(?:(?:e|o)\s+orario\s+)?da\s+(?:confermare|verificare|annunciare)\b/i;
  const schemaIdoneo=ev.dataInizio===ev.dataFine&&indirizzo&&!dataIncerta.test(titoloPulito+" "+dataTesto);
- const schemaTag=(schemaIdoneo?jsonld(schema):"")+breadcrumbs([...crumbsAgenda,[titoloPulito,url]]);
  const galleryItems=[...(image?[{url:image,label:"Copertina"}]:[]),...(Array.isArray(ev.locandineExtra)?ev.locandineExtra.slice(0,9):[]).filter(x=>x&&typeof x.url==="string"&&x.url.startsWith(base+"locandine/")&&/^[a-zA-Z0-9_-]+\.(?:avif|webp|png|jpe?g)$/i.test(x.url.slice((base+"locandine/").length))).map(x=>({url:x.url,label:String(x.label||"Locandina").slice(0,80)}))];
+ if(galleryItems.length>1)schema.image=[...new Set(galleryItems.map(x=>x.url))];
+ const schemaTag=(schemaIdoneo?jsonld(schema):"")+breadcrumbs([...crumbsAgenda,[titoloPulito,url]]);
  const galleryHtml=galleryItems.length>1?'<section class="csf-static-gallery" aria-label="Locandine dell’evento"><p>Scorri lateralmente · '+galleryItems.length+' locandine</p><div class="csf-static-gallery-track" tabindex="0" role="region" aria-label="Galleria immagini">'+galleryItems.map((x,i)=>'<figure id="csf-locandina-'+(i+1)+'"><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(x.url)+'" alt="'+esc(x.label)+'" loading="lazy" decoding="async"></a><figcaption>'+esc(x.label)+'</figcaption></figure>').join("")+'</div><nav aria-label="Scegli locandina">'+galleryItems.map((x,i)=>'<a href="#csf-locandina-'+(i+1)+'" aria-label="'+esc(x.label)+'">'+(i+1)+'</a>').join("")+'</nav></section>':image?'<img src="'+esc(image)+'" alt="Locandina: '+esc(ev.titolo)+'" loading="lazy">':"";
  const body=`<article id="csf-event-page" data-moderazione-evento data-title="${esc(ev.titolo)}" data-city="${esc(ev.citta)}" data-venue="${esc(ev.luogo)}" data-date="${esc(ev.dataInizio)}" data-category="${esc(ev.categoria)}">${ev.inEvidenza?'<strong class="featured">★ IN EVIDENZA</strong>':""}<p class="muted">${esc(ev.citta)} · ${esc(ev.categoria)}</p><h1>${esc(titoloPulito)}</h1><p class="csf-quando"><strong>${esc(quando(ev))}</strong></p><p>📍 ${esc(ev.luogo)} — ${esc(ev.citta)}</p>${ev.indirizzoMappa?`<p class="muted">Indirizzo: ${esc(ev.indirizzoMappa)}</p>`:""}${galleryHtml}<p>${esc(ev.descrizione||(manuale?"Evento pubblicato nell’agenda. Verifica i dettagli con l’organizzatore.":"Consulta la fonte per ulteriori informazioni."))}</p>${ev.costo?`<p>Accesso: ${esc(ev.costo)}</p>`:""}<p><a class="btn" data-csf-action="csf_event_map" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(ev.indirizzoMappa||ev.luogo+", "+ev.citta)}">Naviga</a>${safe(ev.fonteUrl)?`<a class="btn" data-csf-action="csf_event_source" href="${esc(safe(ev.fonteUrl))}" rel="noopener noreferrer">Fonte dell'evento</a>`:""} <button type="button" id="csf-share-event" hidden>Condividi evento</button> <a class="btn" id="csf-open-event-app" href="${esc(CsfEventTools.appEventUrl(ev,base))}">Apri nell’app</a></p><p class="muted">Verifica con l'organizzatore eventuali variazioni di orario o programma.</p><a class="btn" data-csf-install href="${base}?installa=1">Installa gratis l’app</a> <a href="${base}">Tutti gli eventi sull'app</a></article><p><a href="${base}eventi/">Altri eventi in programma</a></p>`;
  const avvisoModerazione=`<p id="csf-evento-rimosso" hidden>Evento non disponibile. <a href="${base}eventi/">Apri l’agenda aggiornata</a></p>`;
