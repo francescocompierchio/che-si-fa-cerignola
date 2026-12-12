@@ -2443,10 +2443,11 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       const nome=CsfEventTools.norm(citta);
       return ({"canosa":"canosa di puglia","san ferdinando":"san ferdinando di puglia"})[nome]||nome;
     }
-    function ordinaEventiAgenda(a,b,giorno=oggi) {
+    function ordinaEventiAgenda(a,b,giorno=oggi,primaEvidenza=false) {
       const tipoA=a.tipoContenuto==="esperienza"?1:0, tipoB=b.tipoContenuto==="esperienza"?1:0;
       return tipoA-tipoB ||
         giornoAgenda(a,giorno).localeCompare(giornoAgenda(b,giorno)) ||
+        (primaEvidenza?Number(!!b.inEvidenza)-Number(!!a.inEvidenza):0) ||
         distanzaAgenda(a.citta)-distanzaAgenda(b.citta) ||
         comuneAgenda(a.citta).localeCompare(comuneAgenda(b.citta),"it") ||
         prioritaMovida(a)-prioritaMovida(b) ||
@@ -4793,7 +4794,11 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
       const ultimaDataPrioritaria = spostaGiorniISO(giornoRiferimento, 3);
       const localeImminente = ev => ev.tipoContenuto !== "esperienza" &&
         comuneAgenda(ev.citta) === "cerignola" && giornoAgenda(ev,giornoRiferimento) <= ultimaDataPrioritaria;
-      filtrati.sort((a,b)=> (esplorazione ? Number(localeImminente(b))-Number(localeImminente(a)) : 0) || (["TONIGHT","TOMORROW"].includes(filtroSmart) ? Number(comuneAgenda(b.citta)==="cerignola")-Number(comuneAgenda(a.citta)==="cerignola") || prioritaMovida(a)-prioritaMovida(b) || (comuneAgenda(a.citta)==="cerignola" ? 0 : interesseVetrina(a)-interesseVetrina(b)) : 0) || ordinaEventiAgenda(a,b,giornoRiferimento));
+      // Nelle viste esplicite Sport o singolo giorno l'evidenza precede la distanza,
+      // senza alterare la cronologia, la priorità locale di Esplora o Stasera.
+      const primaEvidenza = filtroAttivo==="CAT:Sport" ||
+        Boolean(dataSelezionata&&(!fineDataSelezionata||fineDataSelezionata===dataSelezionata));
+      filtrati.sort((a,b)=> (esplorazione ? Number(localeImminente(b))-Number(localeImminente(a)) : 0) || (["TONIGHT","TOMORROW"].includes(filtroSmart) ? Number(comuneAgenda(b.citta)==="cerignola")-Number(comuneAgenda(a.citta)==="cerignola") || prioritaMovida(a)-prioritaMovida(b) || (comuneAgenda(a.citta)==="cerignola" ? 0 : interesseVetrina(a)-interesseVetrina(b)) : 0) || ordinaEventiAgenda(a,b,giornoRiferimento,primaEvidenza));
       const numeroEsperienze = filtrati.filter(ev => ev.tipoContenuto === "esperienza").length;
       const numeroEventi = filtrati.length - numeroEsperienze;
       renderSerateCerignola(filtrati);
