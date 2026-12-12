@@ -9,9 +9,10 @@ async function verificaAutoplayRotazione(){
     const page=await ctx.newPage();
     await page.route("**/*",r=>r.request().url().startsWith("http://127.0.0.1:8765/")?r.continue():r.abort());
     const lista=JSON.parse(await readFile("audio/playlist-v2.json","utf8")).tracks;
-    assert.ok(lista.length>=2&&lista.every(t=>!/fuck|shit/i.test(t.id+" "+t.title)&&t.license==="https://creativecommons.org/licenses/by/4.0/"));
+    assert.ok(lista.length>=1&&lista.every(t=>!/fuck|shit/i.test(t.id+" "+t.title)&&t.license==="https://creativecommons.org/licenses/by/4.0/"));
     assert.ok(!/shut-the-fuck-up/i.test(await readFile("event-page.js","utf8")),"Nessun fallback esplicito");
     const ids=lista.map(t=>t.id);
+    assert.deepEqual(ids,["deep-house-underscore-006-by-ende-dot-app"],"Solo il brano scelto dal titolare");
     // Le evaluate di Chromium possono simulare un'attivazione: misura dal documento,
     // prima di qualsiasi evaluate o azione Playwright, al primo avanzamento reale del brano.
     await page.addInitScript(()=>{
@@ -39,20 +40,21 @@ async function verificaAutoplayRotazione(){
       tracks.push(new URL(proof.src).pathname.split("/").pop().replace(/\.mp3$/,""));
     }
     assert.equal(new Set(tracks.slice(0,ids.length)).size,ids.length,"Tutti i brani ruotano a ogni apertura");
-    assert.ok(tracks.every((id,i)=>ids.includes(id)&&(!i||id!==tracks[i-1])),"Nessuna ripetizione tra aperture consecutive");
+    assert.ok(tracks.every((id,i)=>ids.includes(id)&&(!i||ids.length===1||id!==tracks[i-1])),"Nessuna ripetizione tra aperture consecutive");
     // Ritorno immediato in PWA, anche senza ricaricare il documento.
+    if(ids.length===1)await page.evaluate(()=>{document.getElementById("csf-music-audio").currentTime=30;});
     await page.evaluate(()=>{
       Object.defineProperty(navigator,"standalone",{configurable:true,value:true});
       window.dispatchEvent(new Event("pagehide"));
       window.dispatchEvent(new Event("pageshow"));
     });
-    await page.waitForFunction(last=>{
+    await page.waitForFunction(({last,single})=>{
       const a=document.getElementById("csf-music-audio");
-      return !a.paused&&a.currentTime>.1&&!a.src.endsWith("/"+last+".mp3")&&
+      return !a.paused&&a.currentTime>.1&&(single?(a.src.endsWith("/"+last+".mp3")&&a.currentTime<5):!a.src.endsWith("/"+last+".mp3"))&&
         document.getElementById("csf-music-toggle").dataset.musicState==="playing";
-    },tracks.at(-1),{timeout:10000});
+    },{last:tracks.at(-1),single:ids.length===1},{timeout:10000});
     const heard=await page.evaluate(()=>localStorage.getItem("csf_music_last_open_v1"));
-    assert.ok(ids.includes(heard)&&heard!==tracks.at(-1));
+    assert.ok(ids.includes(heard)&&(ids.length===1?heard===tracks.at(-1):heard!==tracks.at(-1)));
     const fixture="http://127.0.0.1:8765/tests/music-fixture.html";
     // Una visita bloccata dal browser non deve far saltare il brano in coda.
     const blocked=await page.context().newPage();
@@ -68,8 +70,8 @@ async function verificaAutoplayRotazione(){
     await page.goto(fixture);
     await page.waitForFunction(()=>document.getElementById("csf-music-toggle").dataset.musicState==="playing");
     const song=await page.locator("#csf-music-audio").getAttribute("src");
-    assert.ok(!song.endsWith("/"+heard+".mp3"));
-    if(ids.length===2)assert.equal(song,queued);
+    assert.equal(song.endsWith("/"+heard+".mp3"),ids.length===1);
+    if(ids.length<=2)assert.equal(song,queued);
     const credits=await page.locator(".csf-music-credits").textContent();
     assert.ok(credits.includes(lista.find(t=>song.endsWith("/"+t.id+".mp3")).title)&&credits.includes("CC BY 4.0"));
     await page.evaluate(()=>location.assign("/tests/music-fixture.html?interno=1"));
