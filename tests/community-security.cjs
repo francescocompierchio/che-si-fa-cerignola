@@ -32,8 +32,22 @@ test("config Community separata e disattivazione sicura: nessun accesso DOM o Fi
 test("modulo collegato senza modificare la logica eventi",()=>{
   const h=read("index.html");
   assert.ok(h.includes('src="community-config.js?v=4"'));
-  assert.ok(h.includes('src="community.js?v=17"'));
-  assert.ok(h.indexOf('src="community-config.js?v=4"')<h.indexOf('src="community.js?v=17"'));
+  assert.ok(h.includes('src="community.js?v=18"'));
+  assert.ok(h.indexOf('src="community-config.js?v=4"')<h.indexOf('src="community.js?v=18"'));
+});
+test("conformità chat: sorgenti compilabili, accettazione, segnalazione esistente e percorso di cancellazione",()=>{
+  const c=read("community.js"),privacy=read("community-privacy.html");
+  new vm.Script(c);
+  assert.match(c,/if\(!acceptedRules\)\{/);
+  assert.ok(c.includes('Segnala messaggio e autore'));
+  assert.ok(c.includes('db.ref("reports/"+uid).set'));
+  assert.ok(c.includes('blockedAliases.has(code)'));
+  assert.ok(c.includes('hiddenMessages.has(key)'));
+  assert.ok(c.includes('blockedAliases.clear()'));
+  assert.ok(c.includes('community-privacy.html#cancellazione-account'));
+  assert.ok(privacy.includes('id="cancellazione-account"'));
+  assert.ok(privacy.includes('https://wa.me/'));
+  assert.ok(read("privacy.html").includes('community-privacy.html#cancellazione-account'));
 });
 test("regole effettive su emulatore: autorizzazioni, coda e segnalazioni",{skip:process.env.CSFC_EMULATOR!=="1"},async()=>{
   assert.match(process.env.FIREBASE_DATABASE_EMULATOR_HOST||"",/^127\.0\.0\.1:\d+$/);
