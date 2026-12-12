@@ -189,3 +189,27 @@ test('catena completa con push, PR unita, Firebase simulato, JPEG, verifica pubb
   await assert.rejects(run(noMerge,env,payload),/merge-pr-non-univoco/);
   assert.equal(logins,1);
 });
+
+test('galleria: soltanto allegati numerati, digest distinti e nessuna modifica editoriale implicita',()=>{
+  const gallery=[{label:'Percorso',sha256:'a'.repeat(64)},{label:'Medaglia',sha256:'b'.repeat(64)}];
+  const op={id,version:1,action:'aggiungiGalleria',target:'esistente',expected:contentVersion(event),event:identity,gallery};
+  assert.deepEqual(request(op,id),op);
+  const added=filename=>({filename,status:'added'});
+  const paths=[`locandine/${id}-galleria-01.jpg`,`locandine/${id}-galleria-02.jpg`];
+  assert.deepEqual(manifest([manifestPath,...paths].map(added),id),{path:manifestPath,poster:null,gallery:paths});
+  for(const bad of [{...op,gallery:[]},{...op,gallery:[gallery[0],gallery[0]]},{...op,gallery:[{...gallery[0],label:'<img>'}]},{...op,gallery:[{...gallery[0],url:'https://example.invalid/x.jpg'}]},{...op,poster:'a'.repeat(64)},{...op,event}])assert.throws(()=>request(bad,id));
+  for(const files of [[manifestPath,paths[1]],[manifestPath,paths[0],posterPath],[manifestPath,paths[0],paths[0]],[manifestPath,'locandine/non-autorizzata.jpg']])assert.throws(()=>manifest(files.map(added),id));
+});
+test('galleria: preserva integralmente la scheda, la copertina, evidenza e controllo versione',async()=>{
+  const original={...event,locandinaUrl:'https://example.invalid/copertina.jpg',locandineExtra:[{url:'https://chesifacerignola.it/locandine/precedente.jpg',label:'Precedente'}]};
+  const db=memoryDb({eventiManuali:store(['esistente',original])});
+  const gallery=[{label:'Percorso',sha256:'a'.repeat(64)}];
+  const galleryItems=[{label:'Percorso',url:`https://chesifacerignola.it/locandine/${id}-galleria-01.jpg`}];
+  const op={id,version:1,action:'aggiungiGalleria',target:'esistente',expected:contentVersion(original),event:identity,gallery,galleryItems};
+  await assert.rejects(apply({...op,event:{...identity,titolo:'Altro'}},db,[]),/identita-evento/);
+  const saved=await apply(op,db,[]);
+  assert.deepEqual(saved.value,{...original,locandineExtra:[...original.locandineExtra,...galleryItems]});
+  await assert.rejects(apply(op,db,[]),/conflitto-versione/);
+  await assert.rejects(apply({...op,expected:contentVersion(saved.value)},db,[]),/immagini-duplicate/);
+  assert.equal(db.writes.length,1);
+});
