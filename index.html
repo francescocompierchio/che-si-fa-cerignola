@@ -1673,14 +1673,20 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
 #events-container details:not([open]) .csf-event-cover{grid-column:1;grid-row:2/span 5;align-self:start;margin:0}
 #events-container details:not([open]) summary:has(.csf-event-cover) h3{grid-column:2;margin:0;font-size:clamp(1rem,4.2vw,1.35rem)}
 #events-container details:not([open]) summary:has(.csf-event-cover) .summary-info{grid-column:2;display:flex;flex-direction:column;align-items:stretch;gap:5px;margin:0}
-#events-container details:not([open]) summary:has(.csf-event-cover) :is([data-csf-event-stats],.toggle-hint,.csf-card-share){grid-column:2;margin:0}
+#events-container details:not([open]) summary:has(.csf-event-cover) :is([data-csf-event-stats],.toggle-hint){grid-column:2;margin:0}
 #events-container details[open] .csf-event-cover{max-width:180px;margin:0 0 12px}
 #events-container .summary-info b.csf-date-time{display:flex;flex-direction:column;gap:3px;padding:7px 8px;line-height:1.35;align-items:flex-start}
 #events-container .csf-card-time{font-weight:650;font-size:.79rem}
 #events-container .csf-card-city,#events-container .csf-card-cost,#events-container .csf-card-distance{color:var(--text);font-size:.78rem;line-height:1.35;font-weight:650}
 #events-container .csf-card-cost[data-free="true"]{font-weight:800;color:var(--today)}
 #events-container details.is-featured :is(.csf-card-city,.csf-card-cost,.csf-card-distance){color:#e1e9f8}
-#events-container .csf-card-share{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:5px 8px;border:1px solid var(--border);border-radius:11px;background:var(--card);color:var(--accent);font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
+/* Azioni rapide: coppia di icone con area touch invariata, senza riga aggiuntiva. */
+#events-container .meta-top{margin-right:100px;min-height:44px}
+#events-container .csf-card-share{position:absolute;z-index:2;top:14px;right:64px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--accent);cursor:pointer}
+#events-container .csf-card-share svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+@media(max-width:600px){#events-container .csf-card-share{top:9px;right:59px}}
+@media(hover:hover){#events-container .csf-card-share:hover{background:var(--premium-selected)}}
+@media(prefers-reduced-motion:no-preference){#events-container .csf-card-share:active{transform:scale(.96)}}
 #events-container details.is-featured .csf-card-share{background:#ffffff12;border-color:#ffffff38;color:#efd08b}
 #events-container .csf-card-share:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media(min-width:601px){#events-container details:not([open]) summary:has(.csf-event-cover){grid-template-columns:145px minmax(0,1fr)}}
@@ -5251,9 +5257,12 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
         };
         waBtn.addEventListener("click",condividiEvento);
         const quickShare=document.createElement("button");quickShare.type="button";quickShare.className="csf-card-share";
-        quickShare.textContent="↗ Condividi";quickShare.setAttribute("aria-label","Condividi rapidamente: "+ev.titolo);
+        quickShare.setAttribute("aria-label","Condividi rapidamente: "+ev.titolo);quickShare.title="Condividi evento";
+        const nsShare="http://www.w3.org/2000/svg",shareIcon=document.createElementNS(nsShare,"svg");
+        shareIcon.setAttribute("viewBox","0 0 24 24");shareIcon.setAttribute("aria-hidden","true");shareIcon.setAttribute("focusable","false");
+        for(const [x,y] of [[6,12],[18,5],[18,19]]){const circle=document.createElementNS(nsShare,"circle");circle.setAttribute("cx",x);circle.setAttribute("cy",y);circle.setAttribute("r","2.7");shareIcon.append(circle);}
+        const edges=document.createElementNS(nsShare,"path");edges.setAttribute("d","M8.4 10.6 15.6 6.4 M8.4 13.4 15.6 17.6");shareIcon.append(edges);quickShare.append(shareIcon);
         quickShare.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();condividiEvento();});
-        summary.append(quickShare);
 
         if (ev.tipoContenuto !== "esperienza" && /^\d{4}-\d{2}-\d{2}$/.test(String(ev.dataInizio || ""))) {
           const calendarBtn=document.createElement("button");
@@ -5293,8 +5302,9 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
           actions.append(pulsante);
         }
         body.appendChild(actions);
+        // I controlli devono stare nel summary: un details chiuso nasconde gli altri figli.
+        summary.append(quickShare,favoriteBtn);
         details.append(summary, body);
-        details.appendChild(favoriteBtn);
         let eraAperta=details.open;
         details.addEventListener("toggle",()=>{const aperta=details.open;if(aperta&&!eraAperta)window.CsfMetrics?.record("csf_event_open",ev);eraAperta=aperta;});
         container.appendChild(details);

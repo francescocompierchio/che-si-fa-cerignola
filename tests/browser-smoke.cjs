@@ -664,6 +664,34 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.equal(await featured.locator("img.event-poster").count(),1);
     assert.ok(await featured.locator(".csf-event-cover").isHidden(),"Priorità alla locandina reale");
     assert.ok(await featured.locator(".csf-card-share").isVisible(),"Condivisione prima di aprire");
+    for(const width of [320,390,1280]){
+      await page.setViewportSize({width,height:852});
+      const geometry=await featured.evaluate(el=>{
+        const share=el.querySelector(".csf-card-share"),fav=el.querySelector(".favorite-toggle"),meta=el.querySelector(".meta-top");
+        const s=share.getBoundingClientRect(),f=fav.getBoundingClientRect(),m=meta.getBoundingClientRect();
+        return {size:s.width>=44&&s.height>=44,adjacent:s.right<=f.left&&Math.abs(s.top-f.top)<1,clear:m.right<=s.left+1,icon:!!share.querySelector("svg"),label:share.getAttribute("aria-label"),text:share.textContent};
+      });
+      assert.ok(geometry.size&&geometry.adjacent&&geometry.clear&&geometry.icon&&!geometry.text&&geometry.label.startsWith("Condividi rapidamente:"),"Icone separate e accessibili a "+width+": "+JSON.stringify(geometry));
+    }
+    await page.setViewportSize({width:390,height:852});
+    const statoPrimaShare=await featured.evaluate(el=>el.open);
+    assert.equal(statoPrimaShare,false);
+    const stella=featured.locator("summary .favorite-toggle");
+    assert.ok(await stella.isVisible(),"Preferiti accessibili anche a scheda chiusa");
+    const salvatoPrima=await stella.getAttribute("aria-pressed");
+    await stella.click();
+    assert.notEqual(await stella.getAttribute("aria-pressed"),salvatoPrima);
+    assert.equal(await featured.evaluate(el=>el.open),false,"Salvare non apre la scheda");
+    await stella.click();
+    assert.equal(await stella.getAttribute("aria-pressed"),salvatoPrima);
+    await featured.locator(".csf-card-share").click();
+    const menuEvento=page.locator("#csf-share-dialog");
+    await menuEvento.waitFor({state:"visible"});
+    assert.match(await menuEvento.getByRole("link",{name:"WhatsApp",exact:true}).getAttribute("href"),/^https:\/\/wa\.me\//);
+    await page.keyboard.press("Escape");
+    assert.ok(await menuEvento.isHidden());
+    assert.equal(await featured.evaluate(el=>el.open),statoPrimaShare,"Condividere non apre la scheda");
+    assert.equal(await featured.getByRole("button",{name:"Condividi evento",exact:true,includeHidden:true}).count(),1,"Pulsante completo conservato");
     assert.ok(await page.locator("#events-container details").evaluateAll(els=>els.every(el=>el.querySelector(".csf-event-cover")&&el.querySelector(".csf-card-city"))),"Copertina e comune per tutte le schede");
     assert.ok(await firstPreview.locator("img").evaluate(img=>img.naturalWidth>0 && getComputedStyle(img).objectFit==="contain"));
     await page.evaluate(()=>window.scrollTo(0,0));
