@@ -141,3 +141,11 @@ La revisione indipendente del titolare su questa autorizzazione è obbligatoria.
 L’autorizzazione è limitata al candidato 362ee9089d2e4acbe8fc4d544947ea0d57238dfb del ramo sviluppo/agenda-uniforme-20261212 e ai dieci percorsi, modalità e blob esatti di AGENDA_UI_RAW. Comprende modelli pubblici, azioni, 404, barra e conteggi, coda amministrativa di sola lettura, orari documentati, due rinvii del 12 dicembre e relativi test. Nessun cambiamento ai dati grezzi, musica, autenticazione, regole, workflow o spese. Nessun ampliamento permanente del perimetro ordinario.
 
 Occorre la revisione indipendente del titolare. Dopo il merge separato della proposta, riallineare il candidato a main con diff identico. Ripetere tutti i controlli previsti sul nuovo SHA, confrontare i rendering ed esaminare la prima rigenerazione e la pubblicazione, incluse le corrispondenze tra agenda, hub, calendari e sitemap. Restano valide tutte le altre protezioni e le condizioni del protocollo interattivo.
+
+## Proposta puntuale per le liste e i controlli dell’agenda del 12 dicembre (#345)
+
+La revisione indipendente del titolare riguarda il solo diff della PR #345, candidato 7d386d35fae6bf5fd067d0145728faa6ffe78792. Il controllo confronta il nome del ramo e i nove percorsi con le modalità e le impronte Git di partenza e arrivo elencate in LISTE_VERIFICATE_RAW. Non estende l’elenco ordinario dei file ammessi. Restano invariati i controlli sugli script protetti, sulla configurazione e sull’archivio editoriale della home.
+
+La proposta applica le verifiche di pubblicazione ai derivati, conserva il dato originale nelle fonti e registra gli orari modificati. Cinque schede dello snapshot del 12 dicembre risultano da verificare. Rimangono consultabili le singole date delle serie e i rinvii verso schede attive. I contenuti fuori raggio sono segnalati. Nessun nuovo servizio, permesso, costo o modifica alle regole Firebase.
+
+Prima del rilascio sono richiesti la revisione del titolare, il riallineamento a main a diff invariato, il controllo dell’intero diff e tutti i collaudi sul candidato aggiornato. Dopo l’integrazione controllare la rigenerazione dei dati e il dominio. Non autorizza versioni differenti, push diretti o esclusioni dai test.
