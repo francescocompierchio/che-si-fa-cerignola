@@ -1210,7 +1210,7 @@ html[data-csf-theme="dark"] .agenda-more input{color-scheme:dark}
 .discovery-toolbar{margin-bottom:8px}
 .discovery-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 44px;width:100%;gap:6px}
 .discovery-actions .discovery-btn{min-width:0;min-height:44px;padding:5px 3px;white-space:nowrap}
-.discovery-actions #surprise-me{font-size:1.1rem;padding:0}
+.discovery-actions #surprise-me{font-size:.82rem;padding:0 10px}
 .agenda-panel{padding:8px 9px;margin-bottom:9px}
 .agenda-heading{margin:0 1px 5px;font-size:.78rem}
 .agenda-date-buttons{gap:4px}
@@ -1665,7 +1665,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
 #events-container .csf-event-cover[data-tone="music"]{--cover-hue:278}
 #events-container .csf-cover-brand{font-size:.64rem;letter-spacing:.08em;font-weight:850;color:#f5d894}
 #events-container .csf-cover-symbol{font-size:clamp(1.7rem,5vw,2.7rem);line-height:1;font-weight:800;color:#efd08b}
-#events-container .csf-cover-category{font-size:.77rem;line-height:1.15;font-weight:800;overflow-wrap:anywhere}
+#events-container .csf-cover-category{font-size:.77rem;line-height:1.15;font-weight:800;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 #events-container .csf-cover-local{font-size:.67rem;line-height:1.2;color:#edf3ff;overflow-wrap:anywhere}
 #events-container summary:has(.csf-poster-stage:not([hidden])) .csf-event-cover{display:none}
 #events-container details:not([open]) summary:has(.csf-event-cover){display:grid;grid-template-columns:minmax(90px,31%) minmax(0,1fr);column-gap:12px;row-gap:5px;align-items:start}
@@ -1791,7 +1791,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
         <span id="home-shortcut"><button type="button" class="nav-tool" id="btn-add-home" aria-label="Aggiungi alla Home senza scaricare l'APK" title="Aggiungi alla Home" aria-controls="install-box" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 7v6m-3-3h6m-4 8h2"/></svg><span class="nav-tool-copy"><strong>Aggiungi a Home</strong></span></button></span>
         <button type="button" class="nav-tool nav-locali" id="btn-open-venues" aria-label="Pagine Instagram dei locali" aria-controls="venues-drawer" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span class="nav-tool-copy"><strong>Instagram Locali</strong></span></button>
       </div>
-    <section class="discovery-toolbar" aria-label="Strumenti per esplorare"><div class="discovery-actions"><button type="button" class="discovery-btn active" id="quick-all" aria-pressed="true">Esplora</button><button type="button" class="discovery-btn" id="quick-weekend" aria-pressed="false">Weekend</button><button type="button" class="discovery-btn" id="quick-favorites" aria-pressed="false">☆ Salvati <span class="count" id="favorites-count">0</span></button><button type="button" class="discovery-btn desktop-submit" id="quick-publish">Pubblica</button><button type="button" class="discovery-btn" id="surprise-me" aria-label="Sorprendimi" title="Sorprendimi">🎲</button></div></section>
+    <section class="discovery-toolbar" aria-label="Strumenti per esplorare"><div class="discovery-actions"><button type="button" class="discovery-btn active" id="quick-all" aria-pressed="true">Esplora</button><button type="button" class="discovery-btn" id="quick-weekend" aria-pressed="false">Weekend</button><button type="button" class="discovery-btn" id="quick-favorites" aria-pressed="false">☆ Salvati <span class="count" id="favorites-count">0</span></button><button type="button" class="discovery-btn desktop-submit" id="quick-publish">Pubblica</button><button type="button" class="discovery-btn" id="surprise-me" aria-label="Sorprendimi" title="Sorprendimi">🎲 Sorprendimi</button></div></section>
     <section id="csf-tonight" class="csf-tonight" aria-labelledby="csf-tonight-title" hidden>
       <div class="csf-tonight-head">
         <h2 id="csf-tonight-title">Stasera a Cerignola</h2>
@@ -1867,6 +1867,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
     <p id="csf-search-context" hidden></p>
     <p id="csf-active-filters" aria-live="polite" hidden></p>
     <p id="csf-list-composition" class="agenda-selected-info"></p>
+    <div id="csf-surprise-result" class="agenda-selected-info" hidden><p id="csf-surprise-reason" role="status"></p><button type="button" class="btn btn-soft" id="csf-surprise-next">Un’altra proposta</button></div>
     <div id="events-container"></div>
   </main>
 
@@ -3868,15 +3869,38 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
     function impostaModalitaRapida(m){modalitaRapida=m;filtroSmart="ALL";filtroAttivo="ALL";filtroFamiglie=filtroGratis=filtroOggi=false;dataSelezionata="";fineDataSelezionata="";document.querySelectorAll(".filter-btn").forEach((b,i)=>b.classList.toggle("active",i===0));aggiornaComandiRapidi();renderEventi();}
     document.getElementById("quick-all").addEventListener("click",()=>impostaModalitaRapida("ALL"));
     document.getElementById("quick-weekend").addEventListener("click",()=>impostaModalitaRapida("WEEKEND"));
-    document.getElementById("quick-favorites").addEventListener("click",()=>impostaModalitaRapida("FAVORITES"));
+    function apriSalvati(){queryRicerca="";searchInput.value="";impostaModalitaRapida("FAVORITES");vaiAiRisultati();}
+    document.getElementById("quick-favorites").addEventListener("click",apriSalvati);
     document.getElementById("dock-home").addEventListener("click",()=>document.getElementById("btn-home").click());
     document.getElementById("dock-weekend").addEventListener("click",()=>{impostaModalitaRapida("WEEKEND");document.getElementById("events-container").scrollIntoView({behavior:"smooth"});});
-    document.getElementById("dock-saved").addEventListener("click",()=>{impostaModalitaRapida("FAVORITES");document.getElementById("events-container").scrollIntoView({behavior:"smooth"});});
+    document.getElementById("dock-saved").addEventListener("click",apriSalvati);
     for (const id of ["dock-suggest","quick-publish"]) {
       document.getElementById(id).addEventListener("click",()=>document.getElementById("btn-segnala-evento").click());
     }
     document.getElementById("csf-surprise-more").addEventListener("click",()=>document.getElementById("surprise-me").click());
-    document.getElementById("surprise-me").addEventListener("click",()=>{const a=[...document.querySelectorAll("#events-container details")];if(!a.length){mostraToast("Nessuna proposta con questi filtri");return;}const map=new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));const interessi=new Set(tuttiEventiAttivi.filter(ev=>preferiti.has(chiaveEvento(ev))).map(ev=>ev.categoria));const candidati=a.map(el=>{const ev=map.get(el.dataset.eventKey)||{};return {el,locale:ev.citta==="Cerignola",imminente:entroSetteGiorni(ev),categoria:ev.categoria};});const c=(CsfExtras.propostaPonderata?.(candidati,interessi)||candidati[0]).el;c.open=true;c.scrollIntoView({behavior:"smooth",block:"center"});mostraToast("Ecco una proposta da scoprire!");});
+    let ultimaSorpresa="";
+    function proponiSorpresa(){
+      const host=document.getElementById("csf-surprise-result"),reason=document.getElementById("csf-surprise-reason"),next=document.getElementById("csf-surprise-next");
+      const map=new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));
+      const candidati=[...document.querySelectorAll("#events-container details[data-event-key]")].map(el=>({el,ev:map.get(el.dataset.eventKey)})).filter(x=>x.ev);
+      host.hidden=false;next.disabled=candidati.length<2;
+      if(!candidati.length){reason.textContent="Nessuna proposta con questi filtri.";host.scrollIntoView({block:"center"});return;}
+      const pool=candidati.length>1?candidati.filter(x=>x.el.dataset.eventKey!==ultimaSorpresa):candidati;
+      const peso=ev=>1+(comuneAgenda(ev.citta)==="cerignola"?6:distanzaAgenda(ev.citta)<=25?3:0)+(entroSetteGiorni(ev)?5:0)+(/^(?:gratis|gratuit[oa]|ingresso (?:libero|gratuito))$/i.test(String(ev.costo||"").trim())?3:0)+(CsfEventTools.intervalloEvento(ev)?3:0)+(String(ev.costo||"").trim()?1:0);
+      let tiro=Math.random()*pool.reduce((a,x)=>a+peso(x.ev),0);
+      const scelta=pool.find(x=>(tiro-=peso(x.ev))<0)||pool[pool.length-1],ev=scelta.ev;
+      ultimaSorpresa=scelta.el.dataset.eventKey;
+      const motivi=[comuneAgenda(ev.citta)==="cerignola"?"a Cerignola":distanzaAgenda(ev.citta)<=25?"nei dintorni":"",entroSetteGiorni(ev)?"nei prossimi 7 giorni":"",/^(?:gratis|gratuit[oa]|ingresso (?:libero|gratuito))$/i.test(String(ev.costo||"").trim())?"gratuito":"",CsfEventTools.intervalloEvento(ev)?"con orario indicato":""].filter(Boolean);
+      reason.textContent=CsfEventTools.titoloVisibile(ev)+" — "+(motivi.length?"Scelto perché "+motivi.join(", ")+".":"Una proposta compatibile con i tuoi filtri.");
+      scelta.el.open=true;
+      const inline=document.createElement("button");inline.type="button";inline.className="btn btn-soft";inline.textContent="Un’altra proposta";inline.dataset.surpriseInline="true";
+      document.querySelectorAll("[data-surprise-inline]").forEach(x=>x.remove());
+      scelta.el.querySelector(".details-body")?.prepend(inline);
+      inline.addEventListener("click",proponiSorpresa);
+      scelta.el.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+    document.getElementById("surprise-me").addEventListener("click",proponiSorpresa);
+    document.getElementById("csf-surprise-next").addEventListener("click",proponiSorpresa);
     aggiornaContatorePreferiti();
 
 
@@ -4925,6 +4949,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
     function renderEventi() {
       if(!archivioAutomaticoCaricato)return;
       osservatoreLocandine?.disconnect();
+      document.getElementById("csf-surprise-result").hidden=true;
       if(linkEventoDaAprire){
         const destinazione=tuttiEventiAttivi.find(ev=>CsfEventTools.key(ev)===linkEventoDaAprire);
         if(destinazione){
@@ -5171,8 +5196,8 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
         const tema=/locali|serat/.test(c)?["night","☾"]:/sagr|food/.test(c)?["food","◇"]:/famigli|bambin/.test(c)?["family","✦"]:/natura|escursion/.test(c)?["nature","△"]:/sport/.test(c)?["sport","↗"]:/music|concert/.test(c)?["music","♫"]:["default","✦"];
         cover.dataset.tone=tema[0];
         const giorno=/^\d{4}-\d{2}-\d{2}$/.test(ev.dataInizio||"")?ev.dataInizio.slice(8,10)+"/"+ev.dataInizio.slice(5,7):"";
-        cover.setAttribute("aria-label","Copertina grafica generata: "+[categoria,ev.citta,giorno].filter(Boolean).join(" · "));
-        cover.append(voceCard("csf-cover-brand","CSF · AGENDA"),voceCard("csf-cover-symbol",tema[1]),voceCard("csf-cover-category",categoria),voceCard("csf-cover-local",[ev.citta,giorno].filter(Boolean).join(" · ")));
+        cover.setAttribute("aria-label","Copertina grafica generata: "+[CsfEventTools.titoloVisibile(ev),categoria,ev.citta,giorno].filter(Boolean).join(" · "));
+        cover.append(voceCard("csf-cover-brand","CSF · AGENDA"),voceCard("csf-cover-symbol",tema[1]),voceCard("csf-cover-category",CsfEventTools.titoloVisibile(ev)),voceCard("csf-cover-local",[ev.citta,giorno].filter(Boolean).join(" · ")));
         summary.append(cover);
         const locandina = CsfEventTools.publicAsset(ev.locandinaUrl);
         if (isSafeHttpUrl(locandina)||CsfQuick.safeImage(locandina)) {
