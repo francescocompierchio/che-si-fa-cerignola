@@ -1781,6 +1781,8 @@ html[data-csf-theme="light"] .top-nav{background:linear-gradient(115deg,#f9fbff,
 html[data-csf-theme="light"] .hero{background:radial-gradient(ellipse at 92% 8%,#457dc4 0,transparent 52%),radial-gradient(ellipse at 2% 110%,#244d83 0,transparent 66%),linear-gradient(125deg,#142c53,#1a477e 66%,#376c9c);border-bottom-color:#efd08b;box-shadow:0 12px 28px #294b7726}
 html[data-csf-theme="light"] #events-container details:not(.is-featured){background:linear-gradient(150deg,#ffffff 8%,#f5f8fe 78%,#e9f0fc);border-color:#c5d4e9;box-shadow:inset 0 1px 0 #fff,0 3px 4px #244a7510,0 9px 22px #244a7512}
 html[data-csf-theme="light"] :is(.agenda-panel,.csf-tonight,.csf-search-wrap .search-box){background:linear-gradient(145deg,#fff,#edf3fc);border-color:#c5d4e9}
+html[data-csf-theme="light"] #events-container details.is-today:not(.is-featured){border-left-color:var(--today)}
+html[data-csf-theme="light"] .csf-tonight{border-left-color:#cfa75d}
 html[data-csf-theme="light"] .smart-filter-btn:not(.active):not([data-smart-filter="NIGHT"]):not([data-smart-filter="TONIGHT"]){background:linear-gradient(145deg,#fff,#eaf1fc);border-color:#c5d4e9}
 html[data-csf-theme="light"] main .nav-shortcuts #btn-add-home{background:linear-gradient(145deg,#f9fcff,#dfeafa);color:#163d76;border-color:#acc3e4;box-shadow:0 3px 10px #274f7b19}
 html[data-csf-theme="dark"] main .nav-shortcuts #btn-add-home{background:linear-gradient(145deg,#263a57,#15263f);color:#eaf2ff;border-color:#526c93}
@@ -2424,7 +2426,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       { nome: "Pilsner Legend", tipo: "Pub · Birreria & Cucina", igUser: "", citta: "Cerignola", mappa: "Piano San Rocco 24, Cerignola", fonte: "https://www.sluurpy.it/cerignola/ristorante/97718/pilsner-legend-pub" },
       { nome: "Teku33", tipo: "Beer Shop · Pub & Food", igUser: "teku_33", citta: "Cerignola", mappa: "Viale Giuseppe Di Vittorio 115, Cerignola", fonte: "https://www.tripadvisor.it/Restaurant_Review-g1913931-d12458957-Reviews-Teku33-Cerignola_Province_of_Foggia_Puglia.html" },
       { nome: "Safarà", tipo: "Pub · Musica & Serate", igUser: "", citta: "Cerignola", mappa: "Piazza Giacomo Matteotti 6, Cerignola", fonte: "https://iltaccodibacco.it/cerignola/safara" },
-      { nome: "Il Postaccio", tipo: "Pub · Cocktail & Cucina", igUser: "", citta: "Cerignola", mappa: "Piazza Giacomo Matteotti 20, Cerignola" },
+      { nome: "Il Postaccio", tipo: "Pub · Cocktail & Cucina", igUser: "", citta: "Cerignola", mappa: "Piazza Giacomo Matteotti 20, Cerignola", fonte: "https://firmania.it/cerignola/pub" },
       { nome: "La Volpe e l'Uva", tipo: "Ristorante · Cucina di mare", igUser: "la_volpe_e_l_uva", citta: "Cerignola", mappa: "Via Nizza 48, Cerignola", fonte: "https://eatoutmap.com/en/italy/cerignola/restaurants" },
       { nome: "Terramia Osteria Moderna", tipo: "Osteria · Cucina contemporanea", igUser: "", citta: "Cerignola", mappa: "Piazza Madre Teresa di Calcutta, Cerignola", fonte: "https://www.lanotiziaweb.it/1-cerignola-e-casa-il-primo-di-una-serie-di-eventi-che-promuovono-il-territorio/" },
       { nome: "Ossobuco Steakhouse & Restaurant", tipo: "Steakhouse · Ristorante", igUser: "ossobuco.restaurant", citta: "Cerignola", mappa: "Viale Giuseppe Di Vittorio 31, Cerignola", fonte: "https://www.ossobucorestaurant.it/" },
@@ -2589,7 +2591,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       { nome: "Tenuta Santa Maria", tipo: "Location · Ricevimenti", citta: "Cerignola", igUser: "", mappa: "Tenuta Santa Maria, Cerignola", fonte: "https://www.misterimprese.it/puglia/foggia/cerignola/ricevimenti-e-banchetti-sale-e-servizi.html", pista: true },
       { nome: "Masseria San Lorenzo", tipo: "Location · Ricevimenti", citta: "Cerignola", igUser: "", mappa: "Masseria San Lorenzo, Cerignola", fonte: "https://www.misterimprese.it/puglia/foggia/cerignola/ricevimenti-e-banchetti-sale-e-servizi.html", pista: true },
       { nome: "Atrio22", tipo: "Club · DJ set", citta: "Barletta", igUser: "atrio22", mappa: "Via Leonardo da Vinci 15, Barletta", fonte: "https://seratina.org/eventi/DgpSnlcCLcT_3_1796688012" },
-      { nome: "Suara Beach Club", tipo: "Locale · Appuntamenti", citta: "Barletta", igUser: "", mappa: "Suara Beach Club, Barletta", fonte: "https://www.kodocollective.it/" },
+      { nome: "Suara Beach Club", tipo: "Beach club · DJ set", citta: "Barletta", igUser: "suara_beachclub", mappa: "Litoranea di Levante 100a, Barletta", fonte: "https://linktr.ee/suarabeach" },
       { nome: "Bohémien Rock House Cafè", tipo: "Locale · Appuntamenti", citta: "Barletta", igUser: "", mappa: "Bohémien Rock House Cafè, Barletta", fonte: "https://iltaccodibacco.it/puglia/eventi/337667.html" },
       { nome: "Cialuna", tipo: "Locale · Appuntamenti", citta: "Barletta", igUser: "", mappa: "Cialuna, Barletta", fonte: "https://iltaccodibacco.it/barletta/cialuna/" },
       { nome: "Masque Arte e Ristoro", tipo: "Locale · Appuntamenti", citta: "Barletta", igUser: "", mappa: "Masque Arte e Ristoro, Barletta", fonte: "https://2night.it/743a3e-/eventi-serate-locali-bat-barletta-andria-trani-weekend.html" },
@@ -2616,7 +2618,11 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       { nome: "Movida Bistrot", tipo: "Locale · Appuntamenti", citta: "Manfredonia", igUser: "", mappa: "Movida Bistrot, Manfredonia", fonte: "https://www.manfredoniaeventi.com/luogo/bar-movida/" },
       { nome: "Maiorano Boutique Hotel", tipo: "Locale · Appuntamenti", citta: "Manfredonia", igUser: "", mappa: "Maiorano Boutique Hotel, Manfredonia", fonte: "https://www.hotelmaiorano.it/eventi/" },
       { nome: "Vetus Vallum", tipo: "Locale · Appuntamenti", citta: "Manfredonia", igUser: "", mappa: "Vetus Vallum, Manfredonia", fonte: "https://manfredoniaeventi.com/evento/marechia-xmas-night-2026-dj-set-con-ambro-e-cyrox-manfredonia-19-dicembre-2026/" },
-      { nome: "Calamarando", tipo: "Locale · Appuntamenti", citta: "Manfredonia", igUser: "", mappa: "Calamarando, Manfredonia", fonte: "https://manfredoniaeventi.com/luogo/calamarando/" },
+      { nome: "Calamarando", tipo: "Ristorante · Serate musicali", citta: "Manfredonia", igUser: "calamarando", mappa: "Lungomare Nazario Sauro 19, Manfredonia", fonte: "https://manfredoniaeventi.com/evento/dinner-in-music-calamarando-con-maurizio-florio-dj-manfredonia-4-dicembre-2026/" },
+      { nome: "Tartaruga Bar & Games", tipo: "Pub · Serate", citta: "Manfredonia", igUser: "club_tartaruga_", mappa: "Via Pasubio 2/G, Manfredonia", fonte: "https://manfredoniaeventi.com/evento/tombolata-party-al-tartaruga-bar-games-manfredonia-16-dicembre-2026/" },
+      { nome: "Papone 2.0", tipo: "Pub · Serate", citta: "Foggia", igUser: "papone2.0", mappa: "Via Trinitapoli 24, Foggia", fonte: "https://restaurantguru.it/Papone-20-Foggia" },
+      { nome: "Copa Pan Pub", tipo: "Pub · Serate", citta: "Bisceglie", igUser: "copapanpub", mappa: "Via Cristoforo Colombo 6, Bisceglie", fonte: "https://restaurantguru.it/Copa-Pan-Bisceglie" },
+      { nome: "Villa Artemide", tipo: "Location · Eventi", citta: "Manfredonia", igUser: "", mappa: "San Salvatore, Vicolo dei Noci 2, Manfredonia", fonte: "https://villaartemide.it/" },
       { nome: "Quota 7", tipo: "Locale · Appuntamenti", citta: "Manfredonia", igUser: "", mappa: "Quota 7, Manfredonia", fonte: "https://www.manfredoniaeventi.com/evento/sapori-e-musica-saxmoods-live-quota-7-manfredonia-27-novembre-2026/" },
       { nome: "Jon Bull", tipo: "Locale · Appuntamenti", citta: "Manfredonia", igUser: "", mappa: "Jon Bull, Manfredonia", fonte: "https://rankings.drwhyquizlive.com/events/find?district=16&lang=it&nation=108&nresults=20&page=1&post=true&province=71&query=" },
       { nome: "Il Cielo in una Stanza", tipo: "Locale · Appuntamenti", citta: "Manfredonia", igUser: "", mappa: "Il Cielo in una Stanza, Manfredonia", fonte: "https://manfredoniaeventi.com/evento/christmas-party-2026-caribe-dance-academy-universo-manfredonia-manfredonia-19-dicembre-2026/" },
@@ -2716,11 +2722,13 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     function renderLocali() {
       const norm=CsfEventTools.norm;
       const cityOf=loc=>norm(loc.citta||"Cerignola");
-      const keyOf=loc=>norm(loc.nome)+"|"+cityOf(loc);
+      const aliasLocali=new Map([["Gold Fashion","Gold Fashion Pub"],["Divine Club – Invernale","Divine Club"],["Gota","Gota Restaurant & Beach Bar"]].map(([a,b])=>[norm(a),norm(b)]));
+      const nomeLocale=n=>aliasLocali.get(norm(n))||norm(n);
+      const keyOf=loc=>nomeLocale(loc.nome)+"|"+cityOf(loc);
       const ranked=new Map();
       for(const ev of eventiPerLocali){
         if(!serataMovida(ev))continue;
-        const key=norm(ev.luogo)+"|"+norm(ev.citta);
+        const key=nomeLocale(ev.luogo)+"|"+norm(ev.citta);
         ranked.set(key,(ranked.get(key)||0)+1);
       }
       const relevant=loc=>Math.min(10,ranked.get(keyOf(loc))||0)*20+
