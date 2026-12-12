@@ -2,6 +2,48 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const { readFile } = require("node:fs/promises");
 
+async function verificaAutoplayRotazione(){
+  const browser=await chromium.launch({args:["--autoplay-policy=no-user-gesture-required"]});
+  try{
+    const page=await browser.newPage({viewport:{width:393,height:852},serviceWorkers:"block"});
+    await page.route("**/*",r=>r.request().url().startsWith("http://127.0.0.1:8765/")?r.continue():r.abort());
+    const ids=JSON.parse(await readFile("audio/playlist-v2.json","utf8")).tracks.map(t=>t.id);
+    // Le evaluate di Chromium possono simulare un'attivazione: misura dal documento,
+    // prima di qualsiasi evaluate o azione Playwright, al primo avanzamento reale del brano.
+    await page.addInitScript(()=>{
+      let first=null,reported=false;
+      const play=HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play=function(...args){
+        if(this.id==="csf-music-audio"&&first===null)first={activated:navigator.userActivation.hasBeenActive,state:document.readyState};
+        return play.apply(this,args);
+      };
+      document.addEventListener("timeupdate",ev=>{
+        const a=ev.target;
+        if(!reported&&a.id==="csf-music-audio"&&!a.paused&&a.currentTime>.1){
+          reported=true;
+          console.log("CSF_AUTOPLAY_TEST "+JSON.stringify({first,activated:navigator.userActivation.hasBeenActive,src:a.src}));
+        }
+      },true);
+    });
+    const tracks=[];
+    for(let i=0;i<ids.length+1;i++){
+      const message=page.waitForEvent("console",{predicate:m=>m.text().startsWith("CSF_AUTOPLAY_TEST "),timeout:25000});
+      const [m]=await Promise.all([message,i?page.reload():page.goto("http://127.0.0.1:8765/index.html")]);
+      const proof=JSON.parse(m.text().slice("CSF_AUTOPLAY_TEST ".length));
+      assert.deepEqual(proof.first,{activated:false,state:"loading"},"Primo play prima del DOM completo e senza attivazione");
+      assert.equal(proof.activated,false,"Riproduzione effettiva senza gesto quando permessa");
+      tracks.push(new URL(proof.src).pathname.split("/").pop().replace(/\.mp3$/,""));
+    }
+    assert.equal(new Set(tracks.slice(0,ids.length)).size,ids.length,"Tutti i brani ruotano a ogni apertura");
+    assert.ok(tracks.every((id,i)=>ids.includes(id)&&(!i||id!==tracks[i-1])),"Nessuna ripetizione tra aperture consecutive");
+    await page.locator("#csf-music-toggle").click();
+    await page.reload();
+    assert.equal(await page.locator("#csf-music-toggle").getAttribute("data-music-state"),"off");
+    assert.ok(await page.locator("#csf-music-audio").evaluate(a=>a.paused));
+    console.log("OK autoplay senza gesto quando consentito, rotazione completa e preferenza off.");
+  }finally{await browser.close();}
+}
+
 async function verificaAnalytics(browser) {
   const site="https://chesifacerignola.it/";
   const html='<html><head><script src="/metrics.js"></script></head><body><a class="csf-hero-kicker">Agenda degli eventi</a><section id="csf-consent" hidden><p>Statistiche</p><button id="csf-consent-yes">Consenti</button><button id="csf-consent-no">Rifiuta</button></section><button id="csf-consent-settings">Preferenze</button></body></html>';
@@ -1382,6 +1424,12 @@ async function verificaStaseraCerignola(browser, errors) {
     chrome.on("pageerror",e=>errors.push(e.message));
     await chrome.route("**/*",r=>r.request().url().startsWith("http://127.0.0.1:8765/")?r.continue():r.abort());
     await chrome.addInitScript(()=>{
+      window.__csfMusicAttempts=[];
+      const play=HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play=function(...args){
+        if(this.id==="csf-music-audio")window.__csfMusicAttempts.push({state:document.readyState,src:this.src,activated:navigator.userActivation.hasBeenActive});
+        return play.apply(this,args);
+      };
       const proto=window.AudioBufferSourceNode?.prototype;
       if(!proto)return;
       const start=proto.start;
@@ -1392,6 +1440,7 @@ async function verificaStaseraCerignola(browser, errors) {
     });
     await chrome.goto("http://127.0.0.1:8765/index.html");
     await chrome.locator("#events-container details").first().waitFor();
+    assert.ok(await chrome.evaluate(()=>window.__csfMusicAttempts.some(a=>a.state==="loading"&&!a.activated)),"Tentativo autoplay immediato prima di SDK e interazione");
     assert.ok(await chrome.locator("#install-box").isHidden());
     assert.ok(await chrome.locator("#btn-add-home").isVisible());
     await chrome.emulateMedia({reducedMotion:"no-preference"});
@@ -1461,6 +1510,14 @@ async function verificaStaseraCerignola(browser, errors) {
     const searchTop=await chrome.locator("#search-input").evaluate(el=>el.getBoundingClientRect().top);
     await chrome.locator("#btn-open-venues").click();
     assert.ok(await chrome.locator("#venues-drawer").evaluate(el=>el.classList.contains("open")));
+    for(const theme of ["light","dark"]){
+      const initial=await chrome.locator("html").getAttribute("data-csf-theme");
+      if(initial!==theme){await chrome.locator("#btn-close-venues").click();await chrome.locator("#csf-theme-toggle").click();await chrome.locator("#btn-open-venues").click();}
+      for(const selector of ["#btn-open-venues","#venues-drawer","#venues-drawer .venue-card","#venues-drawer .btn-ig"]){
+        assert.match(await chrome.locator(selector).first().evaluate(el=>getComputedStyle(el).backgroundImage),/linear-gradient/,"Instagram colorato in "+theme+": "+selector);
+      }
+    }
+    await chrome.locator("#btn-close-venues").click();await chrome.locator("#csf-theme-toggle").click();await chrome.locator("#btn-open-venues").click();
     for(const [name,handle] of [["Hermes Club","hermesclub2024"],["Alfredo Pizza e Cucina","alfredo_pizzaecucina"],["Saint Patrick","saint_patrick_barletta"],["Santo Graal","santograaltrani"],["Minami Restaurant & Lounge","minamilounge"]]){
       const venue=chrome.locator("#venues-list .venue-card").filter({has:chrome.locator(".venue-name",{hasText:name})});
       assert.equal(await venue.count(),1,"Scheda locale unica: "+name);
@@ -1525,6 +1582,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await verificaStaseraCerignola(browser, errors);
     await verificaAgendaPubblica(browser);
     await verificaAnalytics(browser);
+    await verificaAutoplayRotazione();
     await verificaModerazionePagina(browser);
     await verificaLinkEventoNellApp(browser);
     await verificaAnteprimeLocandine(browser);

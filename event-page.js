@@ -177,10 +177,28 @@
 ];
   let tracks=local.slice(),index=0,media=null,button=null,credits=null,enabled=true,pending=false,playing=false,error=false,attempt=0,failed=0;
   try{enabled=localStorage.getItem(key)!=="off";}catch(_){}
-  const day=()=>Math.floor((Date.now()+new Date().getTimezoneOffset()*-60000)/86400000);
+  const openingKey="csf_music_last_open_v1",sessionKey="csf_music_current_v1";
   const license="https://creativecommons.org/licenses/by/4.0/";
-  function setOrder(list){const start=((day()%list.length)+list.length)%list.length;tracks=list.slice(start).concat(list.slice(0,start));index=0;}
-  setOrder(local);
+  let blocked=false,hiddenAt=null;
+  function get(store,name){try{return window[store].getItem(name)||"";}catch(_){return "";}}
+  function put(store,name,value){try{window[store].setItem(name,value);}catch(_){}}
+  function remember(){put("sessionStorage",sessionKey,tracks[index].id);}
+  function opening(list){
+    const last=get("localStorage",openingKey),prev=list.findIndex(t=>t.id===last);
+    const chosen=list[prev<0?Math.floor(Math.random()*list.length):(prev+1)%list.length].id;
+    if(enabled)put("localStorage",openingKey,chosen);
+    return chosen;
+  }
+  function setOrder(list,id){
+    const start=Math.max(0,list.findIndex(t=>t.id===id));
+    tracks=list.slice(start).concat(list.slice(0,start));index=0;
+    if(enabled)remember();
+  }
+  // Nuovo ingresso/reload: cambia traccia; un link interno mantiene il brano della sessione.
+  let internal=false;
+  try{internal=performance.getEntriesByType("navigation")[0]?.type==="navigate"&&new URL(document.referrer).origin===location.origin;}catch(_){}
+  const previous=get("sessionStorage",sessionKey);
+  setOrder(local,internal&&local.some(t=>t.id===previous)?previous:opening(local));
   // Conservata esclusivamente per il renderer archivistico del precedente brano originale.
   function composition(context){
     // "Oro al tramonto": 72 battute, 96 BPM, durata 3:00.
@@ -313,43 +331,44 @@
     if(!button)return;
     const active=running(),track=tracks[index];
     button.setAttribute("aria-pressed",String(active));button.setAttribute("aria-label",active?"Disattiva musica di sottofondo":"Attiva musica di sottofondo");
-    button.dataset.musicState=active?"playing":!enabled?"off":pending?"loading":error?"error":"ready";
-    button.title=active?"Disattiva musica · "+track.title:error?"Riprova musica":"Attiva musica";
+    button.dataset.musicState=active?"playing":!enabled?"off":pending?"loading":blocked?"blocked":error?"error":"ready";
+    button.title=active?"Disattiva musica · "+track.title:blocked?"Il browser richiede un tocco per avviare la musica":error?"Riprova musica":"Attiva musica";
     button.classList.toggle("music-playing",active);
     const mark=button.querySelector(".csf-music-mark");if(mark)mark.textContent=active?"♫":"♪";
     if(credits){credits.textContent=track.title+" — "+track.artist;credits.href=track.source;}
   }
   function ensureMedia(){
     if(media)return media;
-    const el=document.createElement("audio");media=el;el.id="csf-music-audio";el.preload="none";el.hidden=true;el.loop=false;el.setAttribute("playsinline","");
+    const el=document.createElement("audio");media=el;el.id="csf-music-audio";el.preload=enabled?"auto":"none";el.hidden=true;el.loop=false;el.setAttribute("playsinline","");
     el.volume=.16;
     el.src=new URL(tracks[index].id+".mp3",root).href;
-    el.addEventListener("playing",()=>{if(media!==el)return;if(!enabled||document.hidden){el.pause();return;}playing=true;error=false;failed=0;render();});
+    el.addEventListener("playing",()=>{if(media!==el)return;if(!enabled||document.hidden){el.pause();return;}playing=true;blocked=false;error=false;failed=0;render();});
     for(const ev of ["pause","waiting","stalled"])el.addEventListener(ev,()=>{if(media===el){playing=false;render();}});
     el.addEventListener("ended",()=>{if(media!==el)return;advance();if(enabled&&!document.hidden)play();});
     el.addEventListener("error",()=>{if(media!==el)return;playing=false;pending=false;error=true;if(enabled&&!document.hidden&&++failed<tracks.length){advance();play();}else render();});
     document.body.append(el);return el;
   }
   function advance(){
-    ++attempt;pending=false;playing=false;error=false;index=(index+1)%tracks.length;
+    ++attempt;pending=false;playing=false;error=false;blocked=false;index=(index+1)%tracks.length;remember();
     const el=ensureMedia();el.src=new URL(tracks[index].id+".mp3",root).href;render();
   }
   function play(){
     if(!enabled||document.hidden||pending||running())return;
-    const el=ensureMedia();sessionePlayback(true);if(el.error)el.load();
-    const id=++attempt;pending=true;error=false;render();
-    try{Promise.resolve(el.play()).then(()=>{if(id!==attempt)return;pending=false;if(!enabled||document.hidden)el.pause();render();},()=>{if(id!==attempt)return;pending=false;playing=false;error=true;render();});}
+    const el=ensureMedia();el.preload="auto";sessionePlayback(true);if(el.error)el.load();
+    const id=++attempt;pending=true;blocked=false;error=false;render();
+    try{Promise.resolve(el.play()).then(()=>{if(id!==attempt)return;pending=false;if(!enabled||document.hidden)el.pause();render();},err=>{if(id!==attempt)return;pending=false;playing=false;blocked=err?.name==="NotAllowedError";error=!blocked;render();});}
     catch(_){pending=false;playing=false;error=true;render();}
   }
   function pause(){++attempt;pending=false;playing=false;media?.pause();try{if(navigator.audioSession)navigator.audioSession.type="auto";}catch(_){}render();}
-  function toggle(){if(running()||pending){enabled=false;save();pause();}else{enabled=true;failed=0;save();play();}render();}
+  function toggle(){if(running()||pending){enabled=false;save();pause();}else{const wasOff=!enabled;enabled=true;failed=0;save();if(wasOff){put("localStorage",openingKey,tracks[index].id);remember();}play();}render();}
   async function aggiornaPlaylist(){
     try{
       const response=await fetch(new URL("playlist-v2.json",root),{cache:"no-cache"});if(!response.ok)return;
       const data=await response.json();if(!Array.isArray(data.tracks))return;
       const valid=data.tracks.slice(0,12).filter(t=>t&&t.license===license&&local.some(x=>x.id===t.id&&x.title===t.title&&x.artist===t.artist&&x.source===t.source));
       if(!valid.length||running()||pending||media?.currentTime>0)return;
-      setOrder(valid);if(media)media.src=new URL(tracks[0].id+".mp3",root).href;render();
+      const current=tracks[index].id;
+      setOrder(valid,current);if(media&&tracks[0].id!==current)media.src=new URL(tracks[0].id+".mp3",root).href;render();
     }catch(_){}
   }
   function init(){
@@ -366,15 +385,29 @@
     credits=document.createElement("a");credits.target="_blank";credits.rel="noopener noreferrer";note.append(credits," · ");
     const lic=document.createElement("a");lic.href=license;lic.textContent="CC BY 4.0";lic.rel="noopener noreferrer";lic.target="_blank";note.append(lic," · ");
     const all=document.createElement("a");all.href=new URL("CREDITI.md",root).href;all.textContent="Crediti completi";note.append(all);footer.append(note);
-    ensureMedia();render();void aggiornaPlaylist();
+    ensureMedia();render();
     button.addEventListener("click",toggle);
     const gesture=ev=>{if(ev.isTrusted&&enabled&&!ev.target?.closest?.("#csf-music-toggle")&&!running())play();};
     for(const name of ["pointerup","touchend","click","keydown"])document.addEventListener(name,gesture,{capture:true,passive:true});
-    document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();else if(enabled)play();});
-    window.addEventListener("pagehide",pause);window.addEventListener("pageshow",()=>{if(enabled)play();});
+    function suspend(){if(hiddenAt===null)hiddenAt=Date.now();pause();}
+    function resume(){
+      if(document.hidden)return;
+      const elapsed=hiddenAt===null?0:Date.now()-hiddenAt;hiddenAt=null;
+      // Riapertura dell'app dopo una pausa reale: cambia brano, non durante un breve cambio di scheda.
+      if(enabled&&elapsed>=15000&&document.querySelector(".top-nav #csf-music-toggle")){
+        setOrder(tracks,opening(tracks));const el=ensureMedia();
+        ++attempt;pending=false;playing=false;blocked=false;error=false;el.src=new URL(tracks[index].id+".mp3",root).href;
+      }
+      if(enabled)play();
+    }
+    document.addEventListener("visibilitychange",()=>document.hidden?suspend():resume());
+    window.addEventListener("pagehide",suspend);window.addEventListener("pageshow",resume);
     if(enabled)play();
+    void aggiornaPlaylist();
   }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+  // La home ha già il pulsante e il footer quando carica lo script, prima di Firebase.
+  if(document.getElementById("csf-music-toggle")||document.readyState!=="loading")init();
+  else document.addEventListener("DOMContentLoaded",init,{once:true});
 })();
 
 function csfLinkPaginaTracciato(raw,source){
