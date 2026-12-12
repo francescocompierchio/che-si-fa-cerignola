@@ -95,6 +95,21 @@ class SviluppoScope(unittest.TestCase):
             with self.assertRaises(ValueError):
                 scope.validate_raw(altered, ref)
 
+    def test_gallery_release_exact_only(self):
+        candidate = scope.GALLERY_RELEASE_RAW
+        branch = scope.GALLERY_RELEASE_BRANCH
+        self.assertEqual(scope.validate_raw(candidate, branch), {
+            "scripts/operazioni-eventi.cjs", "tests/operazioni-eventi.cjs",
+            "tests/operazioni-eventi-rules.cjs",
+        })
+        for altered, ref in ((candidate, "sviluppo/altro"),
+                             (candidate.replace(b"a8435f4ec4b2f3227d3f374b0e4466935c82fc23", b"ffffffffffffffffffffffffffffffffffffffff", 1), branch),
+                             (candidate + raw("index.html"), branch),
+                             (candidate.replace(b":100644 100644", b":100644 100755", 1), branch),
+                             (candidate[candidate.index(b"scripts/operazioni-eventi.cjs\0")+len(b"scripts/operazioni-eventi.cjs\0"):], branch)):
+            with self.assertRaises(ValueError):
+                scope.validate_raw(altered, ref)
+
     def test_current_index_supported(self):
         html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
         scope.validate_index(html, html)

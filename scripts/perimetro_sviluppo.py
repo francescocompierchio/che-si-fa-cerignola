@@ -65,6 +65,14 @@ COMPACT_CONSENT_RAW = (
     b":100644 100644 d2a4ba0140ae7bf338ff71ea039e87dc0bac265f 2336e9046439bd293179b7164a5af02e2993fbbe M\0tests/browser-smoke.cjs\0"
 )
 
+# PR #312: eccezione proposta una tantum, vincolata al diff integrale revisionato.
+GALLERY_RELEASE_BRANCH = "sviluppo/editoriale-galleria-20261212"
+GALLERY_RELEASE_RAW = (
+    b":100644 100644 b451040b2e69c7b3946f114e16415b6f3de9a7c6 a8435f4ec4b2f3227d3f374b0e4466935c82fc23 M\0scripts/operazioni-eventi.cjs\0"
+    b":100644 100644 4684b54fcccab032b1c3f4ac115ee159dabc8f17 d8f02f3f9396a0919e6638f5306953cebb91c4c7 M\0tests/operazioni-eventi-rules.cjs\0"
+    b":100644 100644 669db75a8ee89c171de5b5a2aa1397335758fb3d ac891689247af4cc40c53e3d337f4af3f14c4b73 M\0tests/operazioni-eventi.cjs\0"
+)
+
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
     migration = branch == MIGRATION_BRANCH and hashlib.sha256(raw).hexdigest() == MIGRATION_DIFF
@@ -89,6 +97,7 @@ def validate_raw(raw, branch=""):
                       hashlib.sha256(raw).hexdigest() == "edc2fe16629eac01afa577ee662d885982eac509ac8b8650932cc88cfdca92cc")
     audience_release = branch == AUDIENCE_RELEASE_BRANCH and raw == AUDIENCE_RELEASE_RAW
     compact_consent = branch == COMPACT_CONSENT_BRANCH and raw == COMPACT_CONSENT_RAW
+    gallery_release = branch == GALLERY_RELEASE_BRANCH and raw == GALLERY_RELEASE_RAW
     fields = raw.split(b"\0")
     if fields[-1] != b"":
         raise ValueError("Diff Git non terminato")
@@ -103,7 +112,7 @@ def validate_raw(raw, branch=""):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
         if ((path not in ALLOWED and not migration and not counters and not moderation and
-             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent) or new != "100644" or
+             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
                 path in changed):
             raise ValueError("Modifica fuori perimetro: " + repr(path))
