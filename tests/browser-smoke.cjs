@@ -2,6 +2,21 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const { readFile } = require("node:fs/promises");
 
+ // Rettifica di presentazione: nessun cambio al titolo sorgente, all'identità o ai link.
+ {
+   const u=require("../event-tools.js");
+   const e={titolo:"Barletta | Rosangela Onorato & SOUNDiff feat. Jazz in Bloom – Jazz Songs for Christma",
+     fonteUrl:"https://iltaccodibacco.it/puglia/eventi/340493.html",citta:"Barletta",
+     dataInizio:"2026-12-13",dataFine:"2026-12-13",luogo:"Auditorium GOS Barletta"};
+   const prima=JSON.stringify(e),id=u.id(e),key=u.key(e);
+   assert.equal(u.titoloVisibile(e),"Rosangela Onorato & SOUNDiff feat. Jazz in Bloom – Jazz Songs for Christmas – From Carols to Swing");
+   assert.equal(JSON.stringify(e),prima);
+   assert.equal(u.id(e),id);
+   assert.equal(u.key(e),key);
+   assert.ok(u.titoloVisibile({...e,dataInizio:"2027-12-13",dataFine:"2027-12-13"}).endsWith("Christma"));
+   assert.ok(u.titoloVisibile({...e,fonteUrl:"https://example.org/altro"}).endsWith("Christma"));
+ }
+
 async function verificaAnalytics(browser) {
   const site="https://chesifacerignola.it/";
   const html='<html><head><script src="/metrics.js"></script></head><body><a class="csf-hero-kicker">Agenda degli eventi</a><section id="csf-consent" hidden><p>Statistiche</p><button id="csf-consent-yes">Consenti</button><button id="csf-consent-no">Rifiuta</button></section><button id="csf-consent-settings">Preferenze</button></body></html>';
