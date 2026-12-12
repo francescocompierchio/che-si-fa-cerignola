@@ -331,3 +331,50 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
     assert.ok(!verifica([a,{...variante,citta:"Altro comune"}],u).some(x=>x.schede.length===2));
   }
 }
+
+ 
+// Navigazione completa delle pagine generate e rinvii storici: URL canonici invariati.
+{
+  const out=archivioPubblico.prepara([ev],[],[],"2026-11-24",[],[],[]).pagine;
+  for(const nome of ["weekend","calendari"]){
+    const url=base+"eventi/"+nome+".html";
+    const alias=fs.readFileSync("eventi/"+nome+"/index.html","utf8");
+    assert.ok(alias.includes('content="0;url='+url+'"'));
+    assert.ok(alias.includes('name="robots" content="noindex,follow"'));
+    assert.ok(!out["sitemap.xml"].includes(base+"eventi/"+nome+"/"));
+  }
+  for(const [path,html] of Object.entries(out).filter(([p,h])=>p.endsWith(".html")&&h.includes('<nav class="tabs"'))){
+    const nav=html.match(/<nav class="tabs"[^>]*>.*?<\/nav>/s)[0];
+    assert.ok(nav.includes('href="'+base+'eventi/weekend.html"'),path);
+    assert.ok(nav.includes('href="'+base+'eventi/calendari.html"'),path);
+    for(const match of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)){
+      const url=new URL(match[1].replace(/&amp;/g,"&"),base+path);
+      if(url.origin!==new URL(base).origin)continue;
+      const target=url.pathname.slice(1)+(url.pathname.endsWith("/")?"index.html":"");
+      assert.ok(Object.hasOwn(out,target)||fs.existsSync(target),path+" → "+target);
+    }
+  }
+  const {completa}=require("../agenda-editoriale.js");
+
+  // Fonti primarie e date esatte; mai sovrascrivere un orario già esplicito.
+  for(const [id,day,ora] of [["331487","2026-12-16","20:30"],["331506","2026-12-22","20:30"],["338995","2026-12-23","21:00"]]){
+    const raw={...ev,dataInizio:day,dataFine:day,fonteUrl:"https://iltaccodibacco.it/puglia/eventi/"+id+".html",dataTesto:""};
+    assert.equal(u.fasciaOraria(completa(raw))[0],ora);
+    assert.equal(completa({...raw,dataTesto:"Ore 18:00"}).dataTesto,"Ore 18:00");
+    assert.equal(u.id(completa(raw)),u.id(raw));
+  }
+  for(const [id,day,luogo,ora,descr] of [
+    ["tombolata-party-al-tartaruga-bar-games-manfredonia-16-dicembre-2026","2026-12-16","Tartaruga Bar & Games","20:30","21:30"],
+    ["christmas-party-2026-caribe-dance-academy-universo-manfredonia-manfredonia-19-dicembre-2026","2026-12-19","Il cielo in una stanza","21:00","20:30"]
+  ]){
+    const raw={...ev,citta:"Manfredonia",luogo,dataInizio:day,dataFine:day,fonteUrl:"https://www.manfredoniaeventi.com/evento/"+id+"/",dataTesto:"Ore "+ora,descrizione:"A partire dalle ore "+descr};
+    const corretto=completa(raw);
+    assert.equal(u.id(corretto),u.id(raw));
+    assert.equal(u.fasciaOraria(corretto),null);
+    assert.match(corretto.dataTesto,/Orario da verificare/);
+    assert.equal(completa({...raw,descrizione:"Orario concorde"}).dataTesto,raw.dataTesto);
+    const out=archivioPubblico.prepara([raw],[],[],"2026-12-12",[],[],[]).pagine;
+    assert.ok(out["eventi/calendario.ics"].includes("DTSTART;VALUE=DATE:"+day.replace(/-/g,"")));
+    assert.equal(JSON.parse(out["eventi/agenda.json"]).length,1);
+  }
+}
