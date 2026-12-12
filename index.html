@@ -1633,6 +1633,37 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
 #events-container [data-csf-event-stats]{font-weight:650}
 #csf-search-context{margin:0 0 9px;padding:8px 11px;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:11px;color:var(--text);font-size:.82rem;font-weight:650;line-height:1.4;overflow-wrap:anywhere}
 #csf-search-context[hidden]{display:none}
+/* CSF Signature: grafica editoriale locale, senza immagini fittizie né richieste esterne. */
+#events-container .csf-event-cover{--cover-hue:215;isolation:isolate;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0;width:100%;aspect-ratio:3/4;padding:9px;box-sizing:border-box;border-radius:12px;border:1px solid #efd08b55;background:radial-gradient(ellipse at 115% 0%,hsl(var(--cover-hue) 65% 43%),transparent 65%),linear-gradient(155deg,hsl(var(--cover-hue) 60% 19%),#0b172b);color:#fff;text-align:left}
+#events-container .csf-event-cover::before{content:"";position:absolute;z-index:-1;inset:auto -44% -20% 5%;aspect-ratio:1;border:1px solid #efd08b55;border-radius:50%;box-shadow:0 0 0 13px #efd08b12,0 0 0 27px #efd08b09;pointer-events:none}
+#events-container .csf-event-cover[data-tone="night"]{--cover-hue:256}
+#events-container .csf-event-cover[data-tone="food"]{--cover-hue:23}
+#events-container .csf-event-cover[data-tone="nature"]{--cover-hue:158}
+#events-container .csf-event-cover[data-tone="family"]{--cover-hue:335}
+#events-container .csf-event-cover[data-tone="sport"]{--cover-hue:190}
+#events-container .csf-event-cover[data-tone="music"]{--cover-hue:278}
+#events-container .csf-cover-brand{font-size:.64rem;letter-spacing:.08em;font-weight:850;color:#f5d894}
+#events-container .csf-cover-symbol{font-size:clamp(1.7rem,5vw,2.7rem);line-height:1;font-weight:800;color:#efd08b}
+#events-container .csf-cover-category{font-size:.77rem;line-height:1.15;font-weight:800;overflow-wrap:anywhere}
+#events-container .csf-cover-local{font-size:.67rem;line-height:1.2;color:#edf3ff;overflow-wrap:anywhere}
+#events-container summary:has(.csf-poster-stage:not([hidden])) .csf-event-cover{display:none}
+#events-container details:not([open]) summary:has(.csf-event-cover){display:grid;grid-template-columns:minmax(90px,31%) minmax(0,1fr);column-gap:12px;row-gap:5px;align-items:start}
+#events-container details:not([open]) summary:has(.csf-event-cover) .meta-top{grid-column:1/-1;margin-bottom:2px}
+#events-container details:not([open]) .csf-event-cover{grid-column:1;grid-row:2/span 5;align-self:start;margin:0}
+#events-container details:not([open]) summary:has(.csf-event-cover) h3{grid-column:2;margin:0;font-size:clamp(1rem,4.2vw,1.35rem)}
+#events-container details:not([open]) summary:has(.csf-event-cover) .summary-info{grid-column:2;display:flex;flex-direction:column;align-items:stretch;gap:5px;margin:0}
+#events-container details:not([open]) summary:has(.csf-event-cover) :is([data-csf-event-stats],.toggle-hint,.csf-card-share){grid-column:2;margin:0}
+#events-container details[open] .csf-event-cover{max-width:180px;margin:0 0 12px}
+#events-container .summary-info b.csf-date-time{display:flex;flex-direction:column;gap:3px;padding:7px 8px;line-height:1.35;align-items:flex-start}
+#events-container .csf-card-time{font-weight:650;font-size:.79rem}
+#events-container .csf-card-city,#events-container .csf-card-cost,#events-container .csf-card-distance{color:var(--text);font-size:.78rem;line-height:1.35;font-weight:650}
+#events-container .csf-card-cost[data-free="true"]{font-weight:800;color:var(--today)}
+#events-container details.is-featured :is(.csf-card-city,.csf-card-cost,.csf-card-distance){color:#e1e9f8}
+#events-container .csf-card-share{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:5px 8px;border:1px solid var(--border);border-radius:11px;background:var(--card);color:var(--accent);font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
+#events-container details.is-featured .csf-card-share{background:#ffffff12;border-color:#ffffff38;color:#efd08b}
+#events-container .csf-card-share:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(min-width:601px){#events-container details:not([open]) summary:has(.csf-event-cover){grid-template-columns:145px minmax(0,1fr)}}
+@media(max-width:360px){#events-container .csf-event-cover{padding:7px;gap:4px}#events-container .csf-cover-category{font-size:.69rem}#events-container .csf-cover-local{font-size:.61rem}}
 .csf-search-wrap .search-box{padding-right:10px}
 .csf-search-wrap .search-box::-webkit-search-cancel-button{display:none}
 .csf-clear-search{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:1px solid var(--border);border-radius:13px;background:var(--card);color:var(--text);font:700 1.3rem/1 system-ui;cursor:pointer}
@@ -4952,12 +4983,29 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
         const info = document.createElement("p");
         info.className = "summary-info";
         const boldDate = document.createElement("b");
-        boldDate.textContent = testoDataEvento(ev);
+        // La data strutturata resta integrale; note e fasce originali non vengono scartate.
+        const dataCompleta=testoDataEvento(ev), separa=dataCompleta.indexOf(" · ");
+        if(ev.tipoContenuto!=="esperienza"&&separa>=0){
+          boldDate.className="csf-date-time";
+          const giorno=document.createElement("span");giorno.className="csf-card-date";giorno.textContent=dataCompleta.slice(0,separa);
+          const ora=document.createElement("span");ora.className="csf-card-time";ora.textContent=dataCompleta.slice(separa+3);
+          boldDate.append(giorno,ora);
+        }else boldDate.textContent=dataCompleta;
         info.appendChild(boldDate);
         const place = document.createElement("span");
         place.className = "csf-event-place";
         place.textContent = ev.luogo || ev.citta || "";
         info.appendChild(place);
+        const voceCard=(classe,testo)=>{const el=document.createElement("span");el.className=classe;el.textContent=testo;return el;};
+        if(ev.citta)info.append(voceCard("csf-card-city",ev.citta));
+        if(ev.tipoContenuto!=="esperienza"){
+          const costo=String(ev.costo||"").trim(),gratis=/^(?:gratis|gratuit[oa]|ingresso (?:libero|gratuito))$/i.test(costo);
+          const prezzo=voceCard("csf-card-cost",gratis?"Gratis":costo?"Prezzo / accesso: "+costo:"Prezzo non comunicato");
+          if(gratis)prezzo.dataset.free="true";
+          info.append(prezzo);
+        }
+        const km=distanzaAgenda(ev.citta);
+        if(km>0&&km<Number.MAX_SAFE_INTEGER)info.append(voceCard("csf-card-distance","≈ "+Math.round(km)+" km da Cerignola (linea d’aria)"));
         if (ev.tipoContenuto === "esperienza" && ev.adattoA) info.append(` · ${ev.adattoA}`);
 
         const hint = document.createElement("span");
@@ -4970,6 +5018,14 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
         const body = document.createElement("div");
         body.className = "details-body";
 
+        const cover=document.createElement("div");cover.className="csf-event-cover";cover.setAttribute("role","img");
+        const categoria=String(ev.categoria||"Evento"),c=CsfEventTools.norm(categoria);
+        const tema=/locali|serat/.test(c)?["night","☾"]:/sagr|food/.test(c)?["food","◇"]:/famigli|bambin/.test(c)?["family","✦"]:/natura|escursion/.test(c)?["nature","△"]:/sport/.test(c)?["sport","↗"]:/music|concert/.test(c)?["music","♫"]:["default","✦"];
+        cover.dataset.tone=tema[0];
+        const giorno=/^\d{4}-\d{2}-\d{2}$/.test(ev.dataInizio||"")?ev.dataInizio.slice(8,10)+"/"+ev.dataInizio.slice(5,7):"";
+        cover.setAttribute("aria-label","Copertina grafica generata: "+[categoria,ev.citta,giorno].filter(Boolean).join(" · "));
+        cover.append(voceCard("csf-cover-brand","CSF · AGENDA"),voceCard("csf-cover-symbol",tema[1]),voceCard("csf-cover-category",categoria),voceCard("csf-cover-local",[ev.citta,giorno].filter(Boolean).join(" · ")));
+        summary.insertBefore(cover,title);
         const locandina = CsfEventTools.publicAsset(ev.locandinaUrl);
         if (isSafeHttpUrl(locandina)||CsfQuick.safeImage(locandina)) {
           const poster = document.createElement("img");
@@ -5090,7 +5146,7 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
         waBtn.type = "button";
         waBtn.className = "btn btn-wa";
         waBtn.textContent = "Condividi evento";
-        waBtn.addEventListener("click", () => {
+        const condividiEvento=() => {
           window.CsfMetrics?.record("csf_event_share",ev);
           condividiContenuto(
             ev.titolo,
@@ -5099,7 +5155,12 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
               : `📅 *${ev.titolo}*\n🗓 ${testoDataEvento(ev)}\n📍 ${ev.luogo}\n\nTutti gli eventi su Che Si Fa Cerignola:`,
             CsfEventTools.shareUrl(ev,pagineEventoPubbliche,APP_URL)
           );
-        });
+        };
+        waBtn.addEventListener("click",condividiEvento);
+        const quickShare=document.createElement("button");quickShare.type="button";quickShare.className="csf-card-share";
+        quickShare.textContent="↗ Condividi";quickShare.setAttribute("aria-label","Condividi rapidamente: "+ev.titolo);
+        quickShare.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();condividiEvento();});
+        summary.append(quickShare);
 
         if (ev.tipoContenuto !== "esperienza" && /^\d{4}-\d{2}-\d{2}$/.test(String(ev.dataInizio || ""))) {
           const calendarBtn=document.createElement("button");
