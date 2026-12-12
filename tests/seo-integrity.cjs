@@ -298,3 +298,36 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
   assert.throws(()=>archivioPubblico.verifica({...pagine,"eventi/calendario.ics":pagine["eventi/calendario.ics"].replace("BEGIN:VEVENT","BEGIN:ERR")},feed,data),/calendario/);
   console.log("OK URL, alias, orari italiani, ICS e segnalazione del giorno discordante.");
 }
+
+// I riscontri editoriali non sono regole generiche di fusione.
+{
+  const {completa,riconcilia,coppie}=require("../agenda-editoriale.js");
+  const verifica=require("../agenda-verifiche.js");
+  const esempio={titolo:"Camper Europe Direct",citta:"Cerignola",luogo:"Piazza",categoria:"Altro",
+    dataInizio:"2026-12-16",dataFine:"2026-12-16",fonteUrl:"https://comune.cerignola.fg.it/vivere-il-comune/eventi/camper-europe-direct/"};
+  assert.equal(u.fasciaOraria(completa(esempio))[0],"10:30");
+  assert.equal(completa({...esempio,dataTesto:"Ore 11:00"}).dataTesto,"Ore 11:00");
+  assert.ok(!completa({...esempio,dataFine:"2026-12-17"}).dataTesto);
+  assert.equal(verifica([esempio],u)[0].motivo,"Orario non comunicato");
+  const titoli=[["Trani | Gospel Italian Singers e Sacha Thomas","Trani si accende con la musica Gospel: in piazza Duomo il concerto dei Gospel Italian"],
+    ["Hermosa – Puro Perreo","Hermosa Dj Kii / Don Rafaelo at Vyon Club"]];
+  for(const [i,p] of coppie.entries()){
+    const [a,b]=[p.conserva,p.rinvia].map(([fonteUrl,luogo],j)=>({...esempio,titolo:titoli[i][j],citta:p.comune,
+      dataInizio:"2026-12-12",dataFine:"2026-12-12",dataTesto:"Ore "+p.ora,fonteUrl,luogo}));
+    assert.equal(riconcilia([b]).rinvii.size,0);
+    assert.equal(riconcilia([a,{...b,luogo:"Altra sede"}]).rinvii.size,0);
+    assert.equal(riconcilia([a,{...b,dataTesto:"Ore 18:15"}]).rinvii.size,0);
+    const out=archivioPubblico.prepara([b,a],[],[],"2026-12-12",[],[],[]).pagine;
+    const righe=JSON.parse(out["eventi/agenda.json"]);
+    assert.equal(righe.length,1);
+    assert.equal(u.id(righe[0]),u.id(a));
+    assert.ok(out["eventi/"+u.id(b)+".html"].includes('content="0;url='+base+"eventi/"+u.id(a)+'.html"'));
+    if(p.conflitto){
+      assert.equal(u.fasciaOraria(righe[0]),null);
+      assert.ok(verifica(righe,u).some(x=>x.motivo.includes("Orari da verificare")));
+    }
+    const variante={...a,titolo:a.titolo+" dal vivo"};
+    assert.ok(verifica([a,variante],u).some(x=>x.schede.length===2));
+    assert.ok(!verifica([a,{...variante,citta:"Altro comune"}],u).some(x=>x.schede.length===2));
+  }
+}
