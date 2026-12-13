@@ -151,6 +151,20 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340415.html"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Cerignola, apre il Villaggio di Babbo Natale: magia per i più piccoli",
+    "dataTesto": "Dal 12 Dic al 23 Dic 2026",
+    "dataInizio": "2026-12-12",
+    "dataFine": "2026-12-23",
+    "luogo": "via dei Mandorli",
+    "indirizzoMappa": "via dei Mandorli, Cerignola",
+    "costo": "Ingresso gratuito",
+    "descrizione": "Dal 12 al 23 dicembre, al Palà Dileo di via dei Mandorli, spazio a un mondo pensato per i più piccoli, tra la Casa di Babbo Natale, l’ufficio postale degli Elfi, laboratori, attrazioni e tante sorprese.",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/cerignola-apre-il-villaggio-di-babbo-natale-magia-per-i-piu-piccoli/"
+  },
+  {
     "artisti": [
       "Rosario DiDonna"
     ],
@@ -704,6 +718,7 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/la-tombolata-sociale-con-andrea-cubano-e-gianni-nenna-villa-artemide-manfredonia-18-dicembre-2026/"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -715,8 +730,7 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=18&eventid=200342",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=18&eventid=200342"
   },
   {
     "organizzatore": "Pro Loco Orta Nova APS",
