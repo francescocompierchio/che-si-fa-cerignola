@@ -396,6 +396,25 @@ URL:https://chesifacerignola.it/eventi/trani-2026-12-05-trani-sere-d-incant
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:trani-2026-12-13-trani-celebra-santa-lucia-oggi-la-maratona-delle-famig
+ lie-la-messa-con-mons-ricchi@chesifacerignola
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Trani celebra Santa Lucia: oggi la maratona delle famiglie\, la mes
+ sa con mons. Ricchi – Trani
+LOCATION:corso della funzione sarà inoltre presentato ufficialmente\, Tran
+ i
+DESCRIPTION:domenica 13 dicembre 2026 · Orario non comunicato\nIl programm
+ a di oggi\, domenica 13 dicembre\nAccesso: Non specificato nella fonte\nVe
+ rifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.
+ it/eventi/trani-2026-12-13-trani-celebra-santa-lucia-oggi-la-maratona-dell
+ e-famiglie-la-messa-con-mons-ricchi.html
+URL:https://chesifacerignola.it/eventi/trani-2026-12-13-trani-celebra-santa
+ -lucia-oggi-la-maratona-delle-famiglie-la-messa-con-mons-ricchi.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:trani-2026-12-11-trani-film-festival-28-edizione@chesifacerignola
 DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20261211
@@ -569,6 +588,25 @@ DESCRIPTION:mercoledì 16 dicembre 2026 · Orario non comunicato\nIl lago d
  dei-cigni-e-l-incantesimo-delle-piume.html
 URL:https://chesifacerignola.it/eventi/barletta-2026-12-16-barletta-il-lago
  -dei-cigni-e-l-incantesimo-delle-piume.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:andria-2026-12-16-festival-della-legalita-di-andria-anteprima-7-edizion
+ e-ii-giornata-della-traspar@chesifacerignola
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Festival della Legalità di Andria – Anteprima 7ª Edizione - II 
+ Giornata della Traspar – Andria
+LOCATION:Sala Consiliare\, Andria
+DESCRIPTION:mercoledì 16 dicembre 2026 · Orario non comunicato\n“Traspa
+ renza\, buongoverno e valore pubblico”: in programma mercoledì 16 dicem
+ bre 2026\nAccesso: Non specificato nella fonte\nVerifica variazioni\, orar
+ i e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/andria-2026-12
+ -16-festival-della-legalita-di-andria-anteprima-7-edizione-ii-giornata-del
+ la-traspar.html
+URL:https://chesifacerignola.it/eventi/andria-2026-12-16-festival-della-leg
+ alita-di-andria-anteprima-7-edizione-ii-giornata-della-traspar.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
