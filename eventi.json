@@ -376,6 +376,20 @@
   },
   {
     "tipoContenuto": "evento",
+    "citta": "Trani",
+    "categoria": "Attività diurne",
+    "titolo": "Trani, senza sale ma non senza cinema: il Festival rilancia il grande schermo e stase",
+    "dataTesto": "Dom 13 Dic 2026",
+    "dataInizio": "2026-12-13",
+    "dataFine": "2026-12-13",
+    "luogo": "pubblico",
+    "indirizzoMappa": "pubblico, Trani",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "A Palazzo San Giorgio la prima serata della manifestazione diretta da Beppe Sbrocchi. Tra collaborazioni internazionali, arte contemporanea e la proiezione di “Nanù” di Andrea Ferrante, spazio agli incontri con i protago",
+    "fonteUrl": "https://www.traniviva.it/notizie/trani-senza-sale-ma-non-senza-cinema-il-festival-rilancia-il-grande-schermo/"
+  },
+  {
+    "tipoContenuto": "evento",
     "citta": "Andria",
     "categoria": "Attività diurne",
     "titolo": "Un Natale acido e cinquanta sfumature di ansia: il Festival della Disperazione va «Ve",

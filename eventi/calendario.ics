@@ -451,6 +451,25 @@ URL:https://chesifacerignola.it/eventi/trani-2026-12-11-trani-film-festival
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:trani-2026-12-13-trani-senza-sale-ma-non-senza-cinema-il-festival-rilan
+ cia-il-grande-schermo-e-stase@chesifacerignola
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Trani\, senza sale ma non senza cinema: il Festival rilancia il gra
+ nde schermo e stase – Trani
+LOCATION:pubblico\, Trani
+DESCRIPTION:domenica 13 dicembre 2026 · Orario non comunicato\nA Palazzo S
+ an Giorgio la prima serata della manifestazione diretta da Beppe Sbrocchi.
+ \nAccesso: Non specificato nella fonte\nVerifica variazioni\, orari e font
+ e nella scheda.\nhttps://chesifacerignola.it/eventi/trani-2026-12-13-trani
+ -senza-sale-ma-non-senza-cinema-il-festival-rilancia-il-grande-schermo-e-s
+ tase.html
+URL:https://chesifacerignola.it/eventi/trani-2026-12-13-trani-senza-sale-ma
+ -non-senza-cinema-il-festival-rilancia-il-grande-schermo-e-stase.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:bisceglie-2026-12-04-bisceglie-andra-da-casene-mbrougghie-e-guaie-nan-t
  e-nneisse-proprie-maie@chesifacerignola
 DTSTAMP:20261213T000000Z
