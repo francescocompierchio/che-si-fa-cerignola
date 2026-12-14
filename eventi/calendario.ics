@@ -393,6 +393,21 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-17-biagio-izzo-fin
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2026-12-17-barletta-le-cattive-stelle@chesifacerignola
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Barletta | Le Cattive Stelle – Barletta
+LOCATION:Astare\, Via Geremia di scanno 32\, Barletta
+DESCRIPTION:giovedì 17 dicembre 2026 · Orario non comunicato\nLa scrittri
+ ce Anna Vera Viva presenta il suo ultimo libro.\nAccesso: Ingresso libero\
+ nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerigno
+ la.it/eventi/barletta-2026-12-17-barletta-le-cattive-stelle.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-17-barletta-le-catt
+ ive-stelle.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:foggia-2026-12-17-serata-quiz-il-cervellone-papone-2-0@chesifacerignola
 DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20261217
