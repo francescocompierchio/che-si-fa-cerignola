@@ -131,6 +131,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/330209.html"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Locali & Serate",
@@ -142,8 +143,7 @@
     "indirizzoMappa": "SPRITZZERIA, Manfredonia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=5&eventid=200136",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=5&eventid=200136"
   },
   {
     "tipoContenuto": "evento",
@@ -292,6 +292,21 @@
     "costo": "A pagamento",
     "descrizione": "Un regalo di Natale che resta nel cuore! AMERICAN CHRISTMAS GOSPEL The Women of God Bisceglie in Musica 2026/2027 17 dicembre 2026 ore 21.00 Teatro Garibaldi, Bisceglie The Women of God coro e band Piero Romano…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/337971.html"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340833_20261214_200145.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Natura & Escursioni",
+    "titolo": "Foggia | L’Incoronata di Foggia: presentazione del saggio di Renzo Infante",
+    "dataTesto": "Gio 17 Dic 2026",
+    "dataInizio": "2026-12-17",
+    "dataFine": "2026-12-17",
+    "luogo": "Fondazione dei Monti Uniti di Foggia",
+    "indirizzoMappa": "Fondazione dei Monti Uniti di Foggia, Via Arpi, 152, Foggia",
+    "costo": "Ingresso libero",
+    "descrizione": "Giovedì 17 dicembre 2026, alle ore 18, nella Sala Rosa del Vento della Fondazione dei Monti Uniti, in via Arpi 152 a Foggia, sarà presentato il nuovo saggio di Renzo Infante dedicato a L’Incoronata di Foggia…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340833.html"
   },
   {
     "raccoltaAutomatica": true,
