@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "2dd338ce-910f-46a2-bbd5-988adebfc034",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Natale in Gusto – Degustazioni, musica dal vivo e Christmas Village",
+    "citta": "Cerignola",
+    "categoria": "Sagre & Food",
+    "luogo": "Via Roosevelt",
+    "dataInizio": "2026-12-19",
+    "dataFine": "2026-12-20",
+    "dataTesto": "Sab 19 Dic 18:00–22:00 · Dom 20 Dic 10:30–13:00",
+    "indirizzoMappa": "Via Roosevelt, Cerignola",
+    "descrizione": "Sabato 19: mercatino del gusto, degustazioni di vini, musica dal vivo, artisti di strada e attrazioni natalizie per bambini. Domenica 20: artigianato locale e Christmas Village. Iniziativa promossa dal Comune di Cerignola e dal DUC Cerignola fa Centro con Confcommercio Foggia e Confesercenti Puglia.",
+    "costo": "",
+    "fonteUrl": "https://www.confcommerciofoggia.it/natale-in-gusto-a-cerignola-due-giornate-tra-shopping-enogastronomia-e-magie-del-natale/",
+    "inEvidenza": false
+  }
+}
