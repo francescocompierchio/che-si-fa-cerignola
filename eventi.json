@@ -75,6 +75,20 @@
   },
   {
     "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "La Terra Vecchia di Cerignola si trasforma in un presepe vivente",
+    "dataTesto": "Lun 14 Dic 2026",
+    "dataInizio": "2026-12-14",
+    "dataFine": "2026-12-14",
+    "luogo": "borgo antico di Cerignola",
+    "indirizzoMappa": "borgo antico di Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Figuranti, animali e antichi mestieri nel borgo antico di Cerignola, con l'iniziativa organizzata da Neverland e patrocinata dal Comune.",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/la-terra-vecchia-di-cerignola-si-trasforma-in-un-presepe-vivente/"
+  },
+  {
+    "tipoContenuto": "evento",
     "citta": "Andria",
     "categoria": "Famiglie & Bambini",
     "titolo": "Dal Villaggio di Babbo Natale al Concerto in Cattedrale: entra nel vivo il Natale del",
@@ -159,6 +173,21 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
     "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=11&eventid=200199"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340727_20261214_131049.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Andria",
+    "categoria": "Attività diurne",
+    "titolo": "Andria | I Promessi Sposi – Opera Moderna con la regia di Graziano Galatone",
+    "dataTesto": "Dal 16 Dic al 18 Dic 2026",
+    "dataInizio": "2026-12-16",
+    "dataFine": "2026-12-18",
+    "luogo": "Spazio Duende",
+    "indirizzoMappa": "Spazio Duende, Via Trani, km 2, 76123 Andria BT, Italia, Andria",
+    "costo": "A pagamento",
+    "descrizione": "Dal 16 al 18 dicembre 2026, Spazio Duende di Andria ospita I Promessi Sposi – Opera Moderna, spettacolo prodotto dalla Compagnia AttoTerzo e diretto da Graziano Galatone. Sono previste sei repliche complessive, con…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340727.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/331487_20260925_172454.jpg",
@@ -354,6 +383,21 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Rocco Hunt in concerto per la chiusura della Notte Fantastica 2026, appuntamento del Natale cerignolano in Piazza della Repubblica alle 22:30.",
     "fonteUrl": "https://www.cerignolaviva.it/notizie/rocco-hunt-protagonista-del-concerto-finale-de-la-notte-fantastica-2026-a-cerignola/"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340711_20261214_124823.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Andria",
+    "categoria": "Attività diurne",
+    "titolo": "Andria | DJ Fest - Day 1",
+    "dataTesto": "Ven 18 Dic 2026",
+    "dataInizio": "2026-12-18",
+    "dataFine": "2026-12-18",
+    "luogo": "Piazza Toniolo Andria",
+    "indirizzoMappa": "Piazza Toniolo Andria",
+    "costo": "Ingresso libero",
+    "descrizione": "Venerdì 18 dicembre apriamo in Piazza Toniolo con una serata che mette insieme percorsi, generazioni e modi diversi di stare dentro la musica. Il DJ FEST comincia da chi sta imparando a stare dietro una console! Sul…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340711.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/331470_20260925_172538.jpg",
@@ -654,6 +698,21 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Il Palazzo Gesuitico di Orta Nova ospita le opere del Concorso \"Il Presepe\": presepi originali e fatti a mano, realizzati da chi partecipa e messi in mostra per tutto il periodo delle feste. L'esposizione apre il 7…",
     "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/concorso-il-presepe-170003"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340714_20261214_125448.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Andria",
+    "categoria": "Attività diurne",
+    "titolo": "Andria | DJ FEST - Day 3",
+    "dataTesto": "Dom 20 Dic 2026",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "luogo": "Officina San Domenico",
+    "indirizzoMappa": "Officina San Domenico, via Sant'Angelo dei Meli, 36, Andria",
+    "costo": "Ingresso libero",
+    "descrizione": "Daniele Baldelli e DJ Double S. Due nomi che hanno fatto la storia del DJing italiano, in due mondi diversi: il clubbing e l’hip hop. Domenica 20 dicembre li abbiamo tutti e due in console a Officina San Domenico.…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340714.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338994_20261202_070105.jpg",
