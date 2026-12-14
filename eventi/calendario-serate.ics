@@ -492,6 +492,24 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-20-noche-de-gala
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2026-12-20-concerto-di-natale-con-ceralacca-live-aftershow-dom
+ enica-20-dicembre-2026@chesifacerignola
+DTSTAMP:20261214T000000Z
+DTSTART:20261220T200000Z
+SUMMARY:Concerto di Natale con Ceralacca live + aftershow - Domenica 20 Dic
+ embre 2026 – Barletta
+LOCATION:Atrio22 – 15 Via Leonardo da Vinci\, Barletta
+DESCRIPTION:domenica 20 dicembre 2026 · Ore 21:00\nSerata in club. 🎄 IL
+  NATALE SI FESTEGGIA CON LA MUSICA LIVE! 🎶 Il 20 dicembre preparati a v
+ ivere una serata speciale da ATRIO 22!\nAccesso: Consulta la biglietteria\
+ nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerigno
+ la.it/eventi/barletta-2026-12-20-concerto-di-natale-con-ceralacca-live-aft
+ ershow-domenica-20-dicembre-2026.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-20-concerto-di-nata
+ le-con-ceralacca-live-aftershow-domenica-20-dicembre-2026.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-24-xmas-in-plaza@chesifacerignola
 DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20261224

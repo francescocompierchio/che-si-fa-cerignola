@@ -545,6 +545,25 @@ URL:https://chesifacerignola.it/eventi/foggia-2026-12-18-foggia-victoria-st
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:trani-2026-12-18-talenti-pugliesi-carmela-scarpa-in-concerto-per-la-sol
+ idarieta@chesifacerignola
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Talenti pugliesi: Carmela Scarpa in concerto per la solidarietà 
+ – Trani
+LOCATION:Palazzo Discanno\, Trani
+DESCRIPTION:venerdì 18 dicembre 2026 · Orario non comunicato\nVenerdì 18
+  dicembre\, la giovane pianista pugliese sarà protagonista di una serata 
+ in cui la grande musica incontra la solidarietà\nAccesso: Non specificato
+  nella fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://c
+ hesifacerignola.it/eventi/trani-2026-12-18-talenti-pugliesi-carmela-scarpa
+ -in-concerto-per-la-solidarieta.html
+URL:https://chesifacerignola.it/eventi/trani-2026-12-18-talenti-pugliesi-ca
+ rmela-scarpa-in-concerto-per-la-solidarieta.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:orta-nova-2026-12-19-concorso-il-presepe@chesifacerignola
 DTSTAMP:20261214T000000Z
 DTSTART:20261219T173000Z
@@ -847,6 +866,24 @@ DESCRIPTION:domenica 20 dicembre 2026 · Ore 20:00\nDomenica 20 dicembre 20
  dition-by-sabor-diferente-academy.html
 URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-20-noche-de-gala
  -christmas-edition-by-sabor-diferente-academy.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barletta-2026-12-20-concerto-di-natale-con-ceralacca-live-aftershow-dom
+ enica-20-dicembre-2026@chesifacerignola
+DTSTAMP:20261214T000000Z
+DTSTART:20261220T200000Z
+SUMMARY:Concerto di Natale con Ceralacca live + aftershow - Domenica 20 Dic
+ embre 2026 – Barletta
+LOCATION:Atrio22 – 15 Via Leonardo da Vinci\, Barletta
+DESCRIPTION:domenica 20 dicembre 2026 · Ore 21:00\nSerata in club. 🎄 IL
+  NATALE SI FESTEGGIA CON LA MUSICA LIVE! 🎶 Il 20 dicembre preparati a v
+ ivere una serata speciale da ATRIO 22!\nAccesso: Consulta la biglietteria\
+ nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerigno
+ la.it/eventi/barletta-2026-12-20-concerto-di-natale-con-ceralacca-live-aft
+ ershow-domenica-20-dicembre-2026.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-20-concerto-di-nata
+ le-con-ceralacca-live-aftershow-domenica-20-dicembre-2026.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

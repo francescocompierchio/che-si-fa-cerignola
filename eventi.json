@@ -117,7 +117,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/330209.html"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Locali & Serate",
@@ -129,7 +128,8 @@
     "indirizzoMappa": "SPRITZZERIA, Manfredonia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=6&eventid=200136"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=200136",
+    "raccoltaAutomatica": true
   },
   {
     "tipoContenuto": "evento",
@@ -448,6 +448,20 @@
     "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=16&eventid=200342"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Trani",
+    "categoria": "Musica & Concerti",
+    "titolo": "Talenti pugliesi: Carmela Scarpa in concerto per la solidarietà",
+    "dataTesto": "Ven 18 Dic 2026",
+    "dataInizio": "2026-12-18",
+    "dataFine": "2026-12-18",
+    "luogo": "Palazzo Discanno",
+    "indirizzoMappa": "Palazzo Discanno, Trani",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Venerdì 18 dicembre, la giovane pianista pugliese sarà protagonista di una serata in cui la grande musica incontra la solidarietà",
+    "fonteUrl": "https://www.traniviva.it/notizie/talenti-pugliesi-carmela-scarpa-in-concerto-per-la-solidarieta/"
+  },
+  {
     "organizzatore": "Pro Loco Orta Nova APS",
     "tipoContenuto": "evento",
     "citta": "Orta Nova",
@@ -655,6 +669,21 @@
     "costo": "A pagamento",
     "descrizione": "Lo spettacolo per famiglie rilegge liberamente la celebre favola dei Tre Porcellini con fantasia, ironia e uno sguardo rivolto alla realtà contemporanea. In scena Irma Ciccone, Deborah Carlucci, Antonio Mancini e…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338994.html"
+  },
+  {
+    "locandinaUrl": "https://images.xceed.me/events/banners/concerto-di-natale-con-ceralacca-live-aftershow-domenica-20-dicembre-2026-barletta-xceed-square-bca0.jpg?w=1920&h=1080&ar=16:9&fm=auto",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Locali & Serate",
+    "titolo": "Concerto di Natale con Ceralacca live + aftershow - Domenica 20 Dicembre 2026",
+    "dataTesto": "Dom 20 Dic 2026 · Ore 21:00",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "luogo": "Atrio22",
+    "indirizzoMappa": "15 Via Leonardo da Vinci, Barletta",
+    "costo": "Consulta la biglietteria",
+    "descrizione": "Serata in club. 🎄 IL NATALE SI FESTEGGIA CON LA MUSICA LIVE! 🎶 Il 20 dicembre preparati a vivere una serata speciale da ATRIO 22! Sul palco arrivano i CERALACCA BAND per il tradizionale Concerto di Natale: una serata d",
+    "fonteUrl": "https://xceed.me/it/barletta/event/concerto-di-natale-con-ceralacca-live-aftershow-domenica-20-dicembre-2026/256316"
   },
   {
     "organizzatore": "Sabor Diferente Academy ASD",
