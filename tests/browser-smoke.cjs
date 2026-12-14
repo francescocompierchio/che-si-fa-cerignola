@@ -1188,8 +1188,14 @@ async function verificaStaseraCerignola(browser, errors) {
       "Comandi desktop fuori riga");
     assert.ok(await page.locator(".mobile-dock").isHidden());
     await page.setViewportSize({width:393,height:852});
-    assert.match(await page.locator("#author-signature").textContent(),/Francesco Compierchio/);
-    assert.equal(await page.locator("#btn-author-ig").getAttribute("href"),"https://www.instagram.com/francesco_c_92/");
+    const firma = page.locator("#author-signature");
+    assert.equal(await firma.count(),1);
+    assert.ok(await firma.isVisible());
+    assert.match(await firma.textContent(),/© 2026 Che Si Fa Cerignola/);
+    assert.match(await firma.textContent(),/Un progetto di Francesco Compierchio/);
+    assert.ok(await firma.evaluate(el => el.closest("footer") !== null && el.classList.contains("footer-signature")));
+    assert.equal(await page.locator(".author-card, #btn-author-ig, a[href*='francesco_c_92']").count(),0);
+    assert.ok((await firma.boundingBox()).height <= 72,"La firma deve restare compatta su mobile");
     assert.equal(await page.locator(".footer-links a:not([data-csf-public-page])").count(),8);
     assert.equal(await page.getByRole("link",{name:"Sicurezza e segnalazioni",exact:true}).getAttribute("href"),"community-privacy.html#sicurezza-minori");
     assert.equal(await page.getByRole("link", {name: "Agenda degli eventi a Cerignola"}).getAttribute("href"), "eventi/cerignola.html");
