@@ -697,6 +697,28 @@ URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-19-meravigliosamen
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-19-natale-in-gusto-degustazioni-musica-dal-vivo-e-chr
+ istmas-village@chesifacerignola
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261221
+SUMMARY:Natale in Gusto – Degustazioni\, musica dal vivo e Christmas Vill
+ age – Cerignola
+LOCATION:Via Roosevelt\, Cerignola
+DESCRIPTION:sabato 19 dicembre 2026 – domenica 20 dicembre 2026 · 18:00
+ –22:00 · Dom 20 Dic 10:30–13:00\nSabato 19: mercatino del gusto\, deg
+ ustazioni di vini\, musica dal vivo\, artisti di strada e attrazioni natal
+ izie per bambini. Domenica 20: artigianato locale e Christmas Village. Ini
+ ziativa promossa dal Comune di Cerignola e dal DUC Cerignola fa Centro con
+  Confcommercio Foggia e Confesercenti Puglia.\nVerifica variazioni\, orari
+  e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-
+ 12-19-natale-in-gusto-degustazioni-musica-dal-vivo-e-christmas-village.htm
+ l
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-19-natale-in-gusto
+ -degustazioni-musica-dal-vivo-e-christmas-village.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:zapponeta-2026-12-19-presepe-vivente-di-zapponeta@chesifacerignola
 DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20261219
