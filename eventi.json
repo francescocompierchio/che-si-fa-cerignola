@@ -430,6 +430,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340561.html"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/",
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Attività diurne",
+    "titolo": "Foggia | Rigorosamente Libri – Quinta rassegna biennale del libro d’artista",
+    "dataTesto": "Dal 18 Dic al 23 Gen 2027",
+    "dataInizio": "2026-12-18",
+    "dataFine": "2027-01-23",
+    "luogo": "Galleria della Fondazione dei Monti Uniti Foggia",
+    "indirizzoMappa": "Galleria della Fondazione dei Monti Uniti Foggia",
+    "costo": "Ingresso libero",
+    "descrizione": "Dal 18 dicembre 2026 al 23 gennaio 2027, la Galleria della Fondazione dei Monti Uniti di Foggia ospita “Rigorosamente Libri”, la quinta rassegna biennale del libro d’artista, promossa dalla Fondazione e dedicata alle…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340764.html"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/332940_20261009_104621.jpg",
     "tipoContenuto": "evento",
     "citta": "Foggia",
@@ -443,6 +458,21 @@
     "costo": "A pagamento",
     "descrizione": "Fuori stagione arriva Victoria Station, con Gianmarco Saurino e Roberto Galano. Lo spettacolo si sviluppa attraverso una conversazione surreale tra un tassista e il suo radio-operatore, in un dialogo attraversato da…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332942.html"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340769_20261214_135921.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Musica & Concerti",
+    "titolo": "Foggia | VS – Leggende della Musica – Christmas Edition con Supremo e Roberta Di Greg",
+    "dataTesto": "Ven 18 Dic 2026",
+    "dataInizio": "2026-12-18",
+    "dataFine": "2026-12-18",
+    "luogo": "Chiesa Gesù e Maria Foggia",
+    "indirizzoMappa": "Chiesa Gesù e Maria Foggia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "VS – Leggende della Musica – Christmas Edition è un concerto dedicato al contrasto dello stigma legato alla salute mentale e alla sensibilizzazione sulle neurodivergenze. L’evento si terrà venerdì 18 dicembre 2026 nella…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340769.html"
   },
   {
     "locandinaUrl": "https://images.xceed.me/events/banners/habibi-with-benja-venerdi-18-dicembre-2026-barletta-xceed-square-24fb.jpg?w=1920&h=1080&ar=16:9&fm=auto",

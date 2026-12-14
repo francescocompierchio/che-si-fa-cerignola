@@ -602,6 +602,26 @@ URL:https://chesifacerignola.it/eventi/foggia-2026-12-18-foggia-victoria-st
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:foggia-2026-12-18-foggia-vs-leggende-della-musica-christmas-edition-con
+ -supremo-e-roberta-di-greg@chesifacerignola
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Foggia | VS – Leggende della Musica – Christmas Edition con Sup
+ remo e Roberta Di Greg – Foggia
+LOCATION:Chiesa Gesù e Maria Foggia
+DESCRIPTION:venerdì 18 dicembre 2026 · Orario non comunicato\nVS – Legg
+ ende della Musica – Christmas Edition è un concerto dedicato al contras
+ to dello stigma legato alla salute mentale e alla sensibilizzazione sulle 
+ neurodivergenze.\nAccesso: Non specificato nella fonte\nVerifica variazion
+ i\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/foggia
+ -2026-12-18-foggia-vs-leggende-della-musica-christmas-edition-con-supremo-
+ e-roberta-di-greg.html
+URL:https://chesifacerignola.it/eventi/foggia-2026-12-18-foggia-vs-leggende
+ -della-musica-christmas-edition-con-supremo-e-roberta-di-greg.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:trani-2026-12-18-talenti-pugliesi-carmela-scarpa-in-concerto-per-la-sol
  idarieta@chesifacerignola
 DTSTAMP:20261214T000000Z
