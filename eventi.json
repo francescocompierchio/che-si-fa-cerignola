@@ -75,34 +75,6 @@
   },
   {
     "tipoContenuto": "evento",
-    "citta": "Cerignola",
-    "categoria": "Famiglie & Bambini",
-    "titolo": "La Terra Vecchia di Cerignola si trasforma in un presepe vivente",
-    "dataTesto": "Lun 14 Dic 2026",
-    "dataInizio": "2026-12-14",
-    "dataFine": "2026-12-14",
-    "luogo": "borgo antico di Cerignola",
-    "indirizzoMappa": "borgo antico di Cerignola",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Figuranti, animali e antichi mestieri nel borgo antico di Cerignola, con l'iniziativa organizzata da Neverland e patrocinata dal Comune",
-    "fonteUrl": "https://www.cerignolaviva.it/notizie/la-terra-vecchia-di-cerignola-si-trasforma-in-un-presepe-vivente/"
-  },
-  {
-    "tipoContenuto": "evento",
-    "citta": "Andria",
-    "categoria": "Famiglie & Bambini",
-    "titolo": "Dal Villaggio di Babbo Natale al Concerto in Cattedrale: entra nel vivo il Natale del",
-    "dataTesto": "Lun 14 Dic 2026",
-    "dataInizio": "2026-12-14",
-    "dataFine": "2026-12-14",
-    "luogo": "pubblico",
-    "indirizzoMappa": "pubblico, Andria",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Dall’atmosfera magica del plesso Montessori agli incontri orientativi per le famiglie andriesi: tutti gli appuntamenti dell'istituto fino al 22 dicembre",
-    "fonteUrl": "https://www.andriaviva.it/notizie/apre-le-porte-il-villaggio-di-babbo-natale-poi-gli-open-day-e-il-concerto-in-cattedrale-entra-nel-vivo-il-natale-dell-i-c-jannuzzi-mons-di-donna-di-andria/"
-  },
-  {
-    "tipoContenuto": "evento",
     "citta": "Andria",
     "categoria": "Famiglie & Bambini",
     "titolo": "Dal Villaggio di Babbo Natale al Concerto in Cattedrale: entra nel vivo il Natale del",
@@ -968,6 +940,21 @@
     "costo": "A pagamento",
     "descrizione": "Durante le festività il Teatro dei Limoni presenta I fantasmi di Dickens, nuovo testo di Christian Di Furia, già vincitore del Premio Riccione per il teatro e del Premio Hystrio. Lo spettacolo si inserisce nel percorso…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332943.html"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340685_20261214_001257.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Musica & Concerti",
+    "titolo": "Barletta | \"E la Luce divenne Armonia\" Concerto di Natale",
+    "dataTesto": "Dom 27 Dic 2026",
+    "dataInizio": "2026-12-27",
+    "dataFine": "2026-12-27",
+    "luogo": "Chiesa di Sant'Andrea",
+    "indirizzoMappa": "Chiesa di Sant'Andrea, via Marino Bruno, 15, Barletta",
+    "costo": "Ingresso libero",
+    "descrizione": "Un piacevole programma di Canti polifonici natalizi sarà proposto da un Coro di provata esperienza. Armonizzazioni particolari rivestiranno di nuova luce sia canti tradizionali che nuovi brani. Il tutto con…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340685.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338994_20261202_070105.jpg",
