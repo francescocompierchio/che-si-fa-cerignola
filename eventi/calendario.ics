@@ -77,10 +77,10 @@ SUMMARY:La Terra Vecchia di Cerignola si trasforma in un presepe vivente
 LOCATION:borgo antico di Cerignola
 DESCRIPTION:lunedì 14 dicembre 2026 · Orario non comunicato\nFiguranti\, 
  animali e antichi mestieri nel borgo antico di Cerignola\, con l'iniziativ
- a organizzata da Neverland e patrocinata dal Comune.\nAccesso: Non specifi
- cato nella fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps
- ://chesifacerignola.it/eventi/cerignola-2026-12-14-la-terra-vecchia-di-cer
- ignola-si-trasforma-in-un-presepe-vivente.html
+ a organizzata da Neverland e patrocinata dal Comune\nAccesso: Non specific
+ ato nella fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttps:
+ //chesifacerignola.it/eventi/cerignola-2026-12-14-la-terra-vecchia-di-ceri
+ gnola-si-trasforma-in-un-presepe-vivente.html
 URL:https://chesifacerignola.it/eventi/cerignola-2026-12-14-la-terra-vecchi
  a-di-cerignola-si-trasforma-in-un-presepe-vivente.html
 TRANSP:TRANSPARENT
@@ -828,6 +828,19 @@ DESCRIPTION:sabato 19 dicembre 2026 · Orario non comunicato\nOgni dicembre
  gnola.it/eventi/zapponeta-2026-12-19-presepe-vivente-di-zapponeta.html
 URL:https://chesifacerignola.it/eventi/zapponeta-2026-12-19-presepe-vivente
  -di-zapponeta.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barletta-2026-12-19-the-peak@chesifacerignola
+DTSTAMP:20261214T000000Z
+DTSTART:20261219T225900Z
+SUMMARY:THE PEAK – Barletta
+LOCATION:Luma Club – Viale Regina Elena 100\, Barletta
+DESCRIPTION:sabato 19 dicembre 2026 · Ore 23:59\nTHE PEAK è in programma 
+ al Luma Club di Barletta.\nAccesso: Consulta la biglietteria\nVerifica var
+ iazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/
+ barletta-2026-12-19-the-peak.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-19-the-peak.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

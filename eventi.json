@@ -84,7 +84,7 @@
     "luogo": "borgo antico di Cerignola",
     "indirizzoMappa": "borgo antico di Cerignola",
     "costo": "Non specificato nella fonte",
-    "descrizione": "Figuranti, animali e antichi mestieri nel borgo antico di Cerignola, con l'iniziativa organizzata da Neverland e patrocinata dal Comune.",
+    "descrizione": "Figuranti, animali e antichi mestieri nel borgo antico di Cerignola, con l'iniziativa organizzata da Neverland e patrocinata dal Comune",
     "fonteUrl": "https://www.cerignolaviva.it/notizie/la-terra-vecchia-di-cerignola-si-trasforma-in-un-presepe-vivente/"
   },
   {
@@ -160,7 +160,6 @@
     "fonteUrl": "https://comune.cerignola.fg.it/vivere-il-comune/eventi/camper-europe-direct/"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Locali & Serate",
@@ -172,7 +171,8 @@
     "indirizzoMappa": "GOLD FASHION, Cerignola",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=11&eventid=200199"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=8&eventid=200199",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340727_20261214_131049.jpg",
@@ -685,6 +685,21 @@
     "costo": "evento in beneficenza.",
     "descrizione": "Riccardo Cocciante live al Teatro Umberto Giordano a Foggia (FG), Puglia: concerto in programma sabato 19 dicembre 2026. Margherita, Se stiamo insieme, Bella senz'anima, Cervo a primavera, Celeste nostalgia, Questione…",
     "fonteUrl": "https://experience-app.com/evento/2411"
+  },
+  {
+    "locandinaUrl": "https://images.xceed.me/events/banners/the-peak-barletta-xceed-square-dbaf.jpg?w=1920&h=1080&ar=16:9&fm=auto",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Locali & Serate",
+    "titolo": "THE PEAK",
+    "dataTesto": "Sab 19 Dic 2026 · Ore 23:59",
+    "dataInizio": "2026-12-19",
+    "dataFine": "2026-12-19",
+    "luogo": "Luma Club",
+    "indirizzoMappa": "Viale Regina Elena 100, Barletta",
+    "costo": "Consulta la biglietteria",
+    "descrizione": "Serata in club.",
+    "fonteUrl": "https://xceed.me/it/barletta/event/the-peak-1/256420"
   },
   {
     "tipoContenuto": "evento",

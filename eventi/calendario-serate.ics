@@ -437,6 +437,19 @@ URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-19-meravigliosamen
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2026-12-19-the-peak@chesifacerignola
+DTSTAMP:20261214T000000Z
+DTSTART:20261219T225900Z
+SUMMARY:THE PEAK – Barletta
+LOCATION:Luma Club – Viale Regina Elena 100\, Barletta
+DESCRIPTION:sabato 19 dicembre 2026 · Ore 23:59\nTHE PEAK è in programma 
+ al Luma Club di Barletta.\nAccesso: Consulta la biglietteria\nVerifica var
+ iazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/
+ barletta-2026-12-19-the-peak.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-19-the-peak.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:castelluccio-dei-sauri-2026-12-20-castelluccio-dei-sauri-le-tre-casette
  -teatro-della-polvere-avl-produzioni@chesifacerignola
 DTSTAMP:20261214T000000Z
