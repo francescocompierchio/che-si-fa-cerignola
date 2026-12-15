@@ -132,6 +132,20 @@
     "fonteUrl": "https://comune.cerignola.fg.it/vivere-il-comune/eventi/camper-europe-direct/"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Attività diurne",
+    "titolo": "Il Marconi apre le porte alle famiglie: Open Day il 16 e 17 dicembre",
+    "dataTesto": "Mer 16 Dic 2026",
+    "dataInizio": "2026-12-16",
+    "dataFine": "2026-12-16",
+    "luogo": "corso delle due giornate le famiglie avranno anche",
+    "indirizzoMappa": "corso delle due giornate le famiglie avranno anche, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Due pomeriggi dedicati alla scuola dell'infanzia e alla primaria, con laboratori, attività e la possibilità di conoscere da vicino gli ambienti e l'offerta formativa dell'istituto",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/il-marconi-apre-le-porte-alle-famiglie-open-day-il-16-e-17-dicembre/"
+  },
+  {
     "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Cerignola",
@@ -234,6 +248,20 @@
     "costo": "Ingresso gratuito",
     "descrizione": "Concerto natalizio aperto al pubblico a Torre Alemanna.",
     "fonteUrl": "https://www.cerignolaviva.it/notizie/torre-alemanna-accende-il-natale-di-borgo-liberta-un-mese-di-magie-e-sorprese/"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Attività diurne",
+    "titolo": "Il Marconi apre le porte alle famiglie: Open Day il 16 e 17 dicembre",
+    "dataTesto": "Gio 17 Dic 2026",
+    "dataInizio": "2026-12-17",
+    "dataFine": "2026-12-17",
+    "luogo": "corso delle due giornate le famiglie avranno anche",
+    "indirizzoMappa": "corso delle due giornate le famiglie avranno anche, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Due pomeriggi dedicati alla scuola dell'infanzia e alla primaria, con laboratori, attività e la possibilità di conoscere da vicino gli ambienti e l'offerta formativa dell'istituto",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/il-marconi-apre-le-porte-alle-famiglie-open-day-il-16-e-17-dicembre/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340774_20261214_143530.jpg",
@@ -745,6 +773,22 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Il Palazzo Gesuitico di Orta Nova ospita le opere del Concorso \"Il Presepe\": presepi originali e fatti a mano, realizzati da chi partecipa e messi in mostra per tutto il periodo delle feste. L'esposizione apre il 7…",
     "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/concorso-il-presepe-170003"
+  },
+  {
+    "organizzatore": "Comune di Orta Nova e Pro Loco",
+    "locandinaUrl": "https://puglia.piazzainfesta.it/locandina/41403",
+    "tipoContenuto": "evento",
+    "citta": "Orta Nova",
+    "categoria": "Attività diurne",
+    "titolo": "Prima edizione della Signora Settepanni",
+    "dataTesto": "Dom 20 Dic 2026 · Ore 10:30",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "luogo": "Largo ex Gesuitico",
+    "indirizzoMappa": "Largo ex Gesuitico, Orta Nova, Puglia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Orta Nova ospita domenica 20 dicembre 2026 la prima edizione de La Signora Settepanni, contest dedicato alla Pizza Dolce Settepanni, dolce della tradizione locale. L'appuntamento è in Largo ex Gesuitico a partire dalle…",
+    "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/prima-edizione-della-signora-settepanni-215123"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340714_20261214_125448.jpg",
