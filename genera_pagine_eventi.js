@@ -49,7 +49,6 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
    if(/^(?:prezzo )?su richiesta\b/i.test(testo))return {label:"Prezzo su richiesta",min:null};
    if(/^(?:a pagamento|ingresso a pagamento|consulta la biglietteria)\b/i.test(testo)&&!/\d+\s*€/.test(testo))return {label:"A pagamento · importo da verificare",min:null};
    if(!testo||/^(?:non specificato|non indicato|non comunicato|prezzo non indicato|consulta la fonte)/i.test(testo))return {label:"Prezzo da verificare",min:null};
-   if(/^(?:gratis|gratuit[oa]|ingresso (?:libero|gratuito))\b/i.test(testo)&&!/\b(?:a pagamento|per soli|under|bambini|ridott)\b|\d+\s*€/i.test(testo))return {label:"Gratis",min:0};
    const label=/(?:€|\beuro\b)/i.test(testo)?testo.replace(/€\s*(\d+(?:[.,]\d+)?)/g,"$1 €").replace(/(\d)\s*(?:€|euro\b)/gi,"$1 €"):"Prezzo da verificare";
    return {label,min:singolo||fascia||da?Number((singolo||fascia||da)[1].replace(",",".")):null};
  };
@@ -206,7 +205,7 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
    const segno=`<span class="date-tile" aria-hidden="true"><b>${dataLista.slice(8)}</b>${esc(mese)}</span>`;
    const foto=poster?`<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="${esc(poster)}">`:"";
    const testo=programma(x)?"Programma su più giorni. Verifica le singole aperture prima di partire.":String(ev.descrizione||"").match(/^.{25,165}?[.!?](?=\s|$)/u)?.[0]||"";
-   return `<li><a href="${esc(x.url)}"><strong>${esc(CsfEventTools.titoloVisibile(ev))}</strong><span hidden data-csf-card data-series="${esc(CsfEventTools.serie(ev))}" data-out="${dove(ev).startsWith("Fuori")}" data-city="${esc(ev.citta)}" data-category="${esc(ev.categoria||"Evento")}" data-start="${esc(ev.dataInizio)}" data-end="${esc(ev.dataFine)}" data-type="${esc(tipiCapodanno(ev))}" data-price="${cost.min??""}" data-distance="${Number.isFinite(km)?km:""}" data-time="${esc(dataOrdine(ev))}"></span><span class="art">${segno}${foto}</span>
+   return `<li><a href="${esc(x.url)}"><strong>${esc(CsfEventTools.titoloVisibile(ev))}</strong><span hidden data-csf-card data-series="${esc(CsfEventTools.serie(ev))}" data-out="${dove(ev).startsWith("Fuori")}" data-city="${esc(ev.citta)}" data-category="${esc(ev.categoria||"Evento")}" data-evening="${CsfEventTools.evening(ev)}" data-start="${esc(ev.dataInizio)}" data-end="${esc(ev.dataFine)}" data-type="${esc(tipiCapodanno(ev))}" data-price="${cost.min??""}" data-distance="${Number.isFinite(km)?km:""}" data-time="${esc(dataOrdine(ev))}"></span><span class="art">${segno}${foto}</span>
      <span class="tag">${ev.inEvidenza?"★ In evidenza · ":""}${esc(ev.categoria||"Evento")}</span></a>
      <p class="csf-quando csf-list-meta"><span>${esc(dataLabel)}</span><span>${esc(orari.join(" · "))}</span><span>${esc(ev.luogo)}</span><b>${esc(ev.citta)}</b><span>${esc(dove(ev))}</span></p><p class="csf-list-cost">${esc(cost.label)}</p>
      ${testo?`<p class="muted">${esc(testo)}</p>`:""}
