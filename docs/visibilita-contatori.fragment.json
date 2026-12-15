@@ -1,0 +1,22 @@
+{
+  "statistiche": {
+    "visiteTotali": {
+      ".read": true,
+      ".write": "newData.isNumber() && newData.getPriority() === null && newData.val() >= 1 && newData.val() <= 9007199254739624 && newData.val() % 1 === 0 && ((!data.exists() && newData.val() === 1) || (data.isNumber() && newData.val() === data.val() + 1))"
+    },
+    "visualizzazioniTotali": {
+      ".read": true,
+      ".write": "newData.isNumber() && newData.getPriority() === null && newData.val() >= 1 && newData.val() <= 9007199254739624 && newData.val() % 1 === 0 && ((!data.exists() && newData.val() === 1) || (data.isNumber() && newData.val() === data.val() + 1))"
+    }
+  },
+  "visibilitaEventi": {
+    ".read": true,
+    "versione": {
+      ".write": false
+    },
+    "$id": {
+      ".write": "auth != null && auth.uid === '__ADMIN_UID__' && $id.matches(/^[0-9a-f]{64}$/)",
+      ".validate": "newData.getPriority() === null && (newData.val() === 0 || newData.val() === 1 || newData.val() === 2)"
+    }
+  }
+}

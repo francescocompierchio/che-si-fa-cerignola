@@ -18,7 +18,8 @@ async function verifica(crea,assert){
   let t=scenario({fallisci:true});t.connetti(true);await tick();assert(t.stato.n===10,"nessun incremento dopo errore");assert(t.err.length===1,"errore visita");
   t.stato.fallisci=false;t.api.aggiorna();await tick();assert(t.stato.n===11,"ritentativo confermato");t.api.aggiorna();await tick();assert(t.stato.transazioni===2&&t.stato.registrazioni===1,"nessun doppione");
   t.connetti(false);t.connetti(true);await tick();assert(t.stato.n===11&&t.stato.registrazioni===2,"riconnessione senza doppia visita");
-  t.stato.admin=true;t.api.aggiorna();await tick();assert(t.stato.n===10&&t.stato.rimozioni===1,"esclusione admin");
+  t.stato.admin=true;t.api.aggiorna();await tick();assert(t.stato.n===11&&t.stato.rimozioni===1&&t.stato.transazioni===2,"esclusione admin senza storno");
+  t.stato.admin=false;t.api.aggiorna();await tick();assert(t.stato.n===11&&t.stato.transazioni===2,"nessun doppione dopo riattivazione");
   t=scenario();t.stato.visibile=false;t.connetti(true);await tick();assert(t.stato.transazioni===0&&t.stato.creazioni===0,"pagina nascosta");t.stato.visibile=true;t.api.aggiorna();await tick();assert(t.stato.n===11&&t.stato.registrazioni===1,"apertura visibile");t.stato.visibile=false;t.api.aggiorna();await tick();assert(t.stato.rimozioni===1,"presenza rimossa in background");t.stato.visibile=true;t.api.aggiorna();await tick();assert(t.stato.n===11&&t.stato.registrazioni===2,"ritorno senza doppia apertura");
   t=scenario({ok:false});t.connetti(true);await tick();assert(t.stato.transazioni===0&&t.stato.creazioni===0,"consenso negato");
   t=scenario({admin:true});t.connetti(true);await tick();assert(t.stato.transazioni===0&&t.stato.creazioni===0,"admin escluso");

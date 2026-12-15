@@ -200,14 +200,14 @@ async function verificaModerazionePagina(browser) {
   const sito = "https://chesifacerignola.it/";
   const pagina = sito + "eventi/cerignola-2032-01-03-concerto-di-prova.html";
   const html = genera([evento], [], "2032-01-02")[pagina.slice(sito.length)];
-  const registro = {[moderazione.chiave(evento)]:moderazione.record(evento,"nascosto")};
+  const registro = await moderazione.proietta(moderazione.elenco({[moderazione.chiave(evento)]:moderazione.record(evento,"nascosto")}),[evento]);
   const page = await browser.newPage({viewport:{width:390,height:844},serviceWorkers:"block"});
   try {
     let risposta = registro;
     await page.route("**/*",route=>route.abort());
     await page.route(pagina,route=>route.fulfill({contentType:"text/html",body:html}));
     await page.route(sito+"event-moderation.js?v=1",route=>route.fulfill({path:"event-moderation.js"}));
-    await page.route("**/moderazioneEventi.json",route=>risposta===undefined
+    await page.route("**/visibilitaEventi.json",route=>risposta===undefined
       ?route.abort():route.fulfill({json:risposta,headers:{"access-control-allow-origin":sito.slice(0,-1)}}));
     const avviso=page.locator("#csf-evento-rimosso");
     const scheda=page.locator("#csf-event-page");
@@ -219,7 +219,7 @@ async function verificaModerazionePagina(browser) {
     await page.reload();
     await avviso.waitFor({state:"visible"});
     assert.ok(await scheda.isHidden(),"La decisione sincronizzata vale anche senza risposta dalla rete");
-    risposta=null;
+    risposta={versione:1};
     await page.reload();
     await scheda.waitFor({state:"visible"});
     assert.ok(await avviso.isHidden(),"La rimozione della decisione ripristina la scheda");

@@ -11,6 +11,7 @@ const moderation=require('../event-moderation.js');
     .replaceAll('__EVENT_WORKER_UID__','worker-test'));
   const proposal=prepare(newRules);
   const moderationRules=prepare(oldModeration);
+  moderationRules['.read']=proposal.moderazioneEventi['.read'];
   moderationRules.$key['.write']=proposal.moderazioneEventi.$key['.write'];
   moderationRules.$key.stato=proposal.moderazioneEventi.$key.stato;
   const rules={'.read':false,'.write':false,
@@ -51,7 +52,10 @@ const moderation=require('../event-moderation.js');
     await assertFails(set(ref(worker,decision),{...promoted,stato:'arbitrario'}));
     for(const state of ['evidenza','ordinario','nascosto']){
       await assertSucceeds(set(ref(worker,decision),moderation.record(event,state)));
-      assert.equal((await assertSucceeds(get(ref(anon,decision)))).val().stato,state);
+      await assertFails(get(ref(anon,decision)));
+      await assertFails(get(ref(user,decision)));
+      assert.equal((await assertSucceeds(get(ref(worker,decision)))).val().stato,state);
+      assert.equal((await assertSucceeds(get(ref(admin,decision)))).val().stato,state);
     }
     await assertSucceeds(remove(ref(worker,decision)));
     await assertSucceeds(set(ref(admin,decision),promoted));

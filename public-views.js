@@ -11,22 +11,19 @@
   const render=()=>mostra(connesso?ultimo:null);
   async function aggiorna(){
     if(!connesso||inCorso)return;
-    const admin=escluso();
-    const delta=admin&&contata?-1:!admin&&permesso()&&visibile()&&!contata?1:0;
-    if(!delta)return;
+    // L'esclusione vale per le nuove aperture. Nessuno storno dal browser.
+    if(contata||escluso()||!permesso()||!visibile())return;
     inCorso=true;
     try{
       const r=await ref.transaction(n=>{
-        if(n===null)return delta===1?1:undefined;
-        if(!Number.isSafeInteger(n)||n<0||n+delta<0||!Number.isSafeInteger(n+delta))return;
-        return n+delta;
+        if(n===null)return 1;
+        if(!Number.isSafeInteger(n)||n<0||totaleVisualizzazioni(n+1)===null)return;
+        return n+1;
       },undefined,false);
       if(!r.committed)throw Error("Scrittura non confermata");
-      contata=delta===1;
+      contata=true;
     }catch(e){avvisa(e);}
     finally{inCorso=false;}
-    // Se l'admin viene attivato durante una scrittura, storna la sola apertura corrente.
-    if(delta===1&&contata&&escluso())void aggiorna();
   }
   ref.on("value",s=>{const n=s.val();ultimo=n===null?0:Number.isSafeInteger(n)&&n>=0?n:null;render();},e=>{ultimo=null;render();avvisa(e);});
   conn.on("value",s=>{connesso=s.val()===true;render();if(connesso)void aggiorna();},e=>{connesso=false;render();avvisa(e);});

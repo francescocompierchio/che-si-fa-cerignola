@@ -164,13 +164,15 @@ async function main(){
   const oggi=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   // Un solo snapshot manuali e moderazione per tutti i prodotti derivati.
   // Se una lettura fallisce, non generare ne' rimuovere pagine.
-  const [manuali,registro]=await Promise.all([leggiManuali(oggi),moderation.leggiRegistro()]);
+  const [manuali,vetrina]=await Promise.all([leggiManuali(oggi),moderation.leggiRegistro()]);
   const read=p=>JSON.parse(fs.readFileSync(p,"utf8"));
   const editoriali=moderation.estraiEditoriali(fs.readFileSync("index.html","utf8"));
   const precedenti=fs.existsSync("eventi")?fs.readdirSync("eventi"):[];
   const prima=fs.existsSync("eventi/agenda.json")?read("eventi/agenda.json"):[];
   const storico=fs.existsSync("eventi/registro-orari.json")?read("eventi/registro-orari.json"):[];
-  const output=prepara(tutelaOrari(read("eventi.json"),prima,oggi),editoriali,read("esperienze.json"),oggi,precedenti,registro,manuali.eventi);
+  const automatici=tutelaOrari(read("eventi.json"),prima,oggi);
+  const registro=await moderation.risolvi(vetrina,[...manuali.eventi,...editoriali,...automatici,...prima]);
+  const output=prepara(automatici,editoriali,read("esperienze.json"),oggi,precedenti,registro,manuali.eventi);
   const dopo=JSON.parse(output.pagine["eventi/agenda.json"]);
   output.pagine["eventi/registro-orari.json"]=JSON.stringify(registraCambi(prima,dopo,storico,oggi),null,2)+"\n";
   // Mantieni i rinvii già in uso quando una seconda fonte scompare dalla raccolta.

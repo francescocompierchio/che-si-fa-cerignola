@@ -21,14 +21,6 @@ assert.deepEqual(u.estraiEditoriali("const eventiEditoriali = "+JSON.stringify([
 assert.equal(u.chiave({...ev,tipoContenuto:"esperienza"}),"");
 assert.equal(u.record(ev,"arbitrario"),null);
 const stored=new Map(),storage={getItem:k=>stored.get(k),setItem:(k,v)=>stored.set(k,v),removeItem:k=>stored.delete(k)};
-u.salvaCache(storage,hide);
-assert.deepEqual(u.caricaCache(storage),hide);
-assert.deepEqual(u.applica([ev,other],u.caricaCache(storage)),[other]);
-u.salvaCache(storage,[]);
-assert.deepEqual(u.caricaCache(storage),[]);
-stored.set("csf_moderazione_eventi_v1","{bad json");
-assert.deepEqual(u.caricaCache(storage),[]);
-
 const serata={...ev,titolo:"Serata speciale con DJ",categoria:"Locali & Serate",fonteUrl:"https://example.org/evento"};
 const variante={...serata,titolo:"Cerignola | Serata speciale con DJ"};
 const altraSede={...variante,luogo:"Locale B",titolo:"Serata speciale con DJ al Locale B"};
@@ -52,12 +44,34 @@ assert.ok(ripristinata["sitemap.xml"].includes(path));
 
 async function testLettura(){
   const risposta=(text,ok=true)=>async()=>({ok,text:async()=>text});
-  assert.deepEqual(await u.leggiRegistro(risposta("null")),[]);
+  await assert.rejects(u.leggiRegistro(risposta("null")));
+  const vista=await u.proietta(hide,[ev,other]);
+  assert.equal(vista[require("node:crypto").createHash("sha256").update(k).digest("hex")],0);
+  assert.equal(Object.keys(vista).length,2);
+  assert.doesNotMatch(JSON.stringify(vista),/Cerignola|Serata|nascosto/);
+  stored.set("csf_moderazione_eventi_v1",JSON.stringify(hide));
+  u.salvaCache(storage,vista);
+  assert.deepEqual(u.caricaCache(storage),vista);
+  assert.ok(!stored.has("csf_moderazione_eventi_v1"));
+  assert.deepEqual(u.applica([ev,other],await u.risolvi(u.caricaCache(storage),[ev,other])),[other]);
+  u.salvaCache(storage,{versione:1});
+  assert.deepEqual(await u.risolvi(u.caricaCache(storage),[ev]),[]);
+  stored.set("csf_vetrina_v2","{bad json");
+  assert.deepEqual(u.caricaCache(storage),{versione:1});
+  for(const s of ["ordinario","evidenza","nascosto"]){
+    const priv=u.elenco({[u.chiave(serata)]:u.record(serata,s)});
+    const archivio=[variante,altraSede];
+    const proiezione=await u.proietta(priv,archivio);
+    assert.deepEqual(u.applica(archivio,await u.risolvi(proiezione,archivio)),u.applica(archivio,priv));
+  }
   await assert.rejects(u.leggiRegistro(risposta("null",false)));
   await assert.rejects(u.leggiRegistro(risposta("[]")));
   await assert.rejects(u.leggiRegistro(risposta('{"chiave-errata":{}}')));
   const registro={[u.chiave(serata)]:u.record(serata,"nascosto")};
-  assert.deepEqual(await u.leggiRegistro(risposta(JSON.stringify(registro))),decisioni);
+  await assert.rejects(u.leggiRegistro(risposta(JSON.stringify(registro))));
+  assert.deepEqual(await u.leggiRegistro(risposta(JSON.stringify(vista))),vista);
+  assert.throws(()=>u.verifica({versione:1,["a".repeat(64)]:3}));
+  assert.throws(()=>u.verifica({versione:1,contenuto:"privato"}));
 }
 testLettura().then(()=>console.log("Test moderazione eventi riusciti"))
   .catch(error=>{console.error(error);process.exitCode=1;});
