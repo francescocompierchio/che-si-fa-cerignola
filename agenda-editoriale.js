@@ -44,6 +44,12 @@ const orari=new Map([
 
 const coppie=[
   {
+    comune:"Barletta", data:"2026-12-25", ora:"22:00",
+    conserva:["https://xceed.me/it/barletta/event/venerdi-25-dicembre-natale-atrio22-con-deeza-peppe-dipace/252261","Atrio22","barletta-2026-12-25-venerdi-25-dicembre-natale-atrio22-con-deeza-peppe-dipace"],
+    rinvia:["https://www.kodocollective.it/","Atrio22","barletta-2026-12-25-deeza-dj-set"],
+    oraRinviataAssente:true
+  },
+  {
     comune:"Trani", ora:"20:30",
     conserva:["https://iltaccodibacco.it/puglia/eventi/340137.html","Piazza Duomo Trani","trani-2026-12-12-trani-gospel-italian-singers-e-sacha-thomas"],
     rinvia:["https://www.traniviva.it/notizie/trani-si-accende-con-la-musica-gospel-in-piazza-duomo-il-concerto-dei-gospel-italian/","piazza Duomo","trani-2026-12-12-trani-si-accende-con-la-musica-gospel-in-piazza-duomo-il-concerto-dei-gospel-italian"]
@@ -57,7 +63,7 @@ const coppie=[
 ];
 
 function completa(ev){
-  if(!ev||!tools.dataCompleta(ev).includes("Orario non comunicato")||/da confermare|da verificare/i.test(ev.dataTesto))return ev;
+  if(!ev||!tools.dataCompleta(ev).includes("Orario da confermare")||/da confermare|da verificare/i.test(ev.dataTesto))return ev;
   const dato=orari.get(ev.fonteUrl);
   if(dato&&ev.dataInizio===dato[0]&&ev.dataFine===dato[0])
     return {...ev,dataTesto:[ev.dataTesto,"Ore "+dato[1]].filter(Boolean).join(" · ")};
@@ -68,9 +74,10 @@ function completa(ev){
 function riconcilia(visibili){
   const rinvii=new Map(), rettifiche=new Map();
   for(const p of coppie){
-    const trova=([url,sede,id])=>visibili.find(e=>e.fonteUrl===url&&e.citta===p.comune&&e.luogo===sede&&
-      e.dataInizio==="2026-12-12"&&e.dataFine===e.dataInizio&&tools.id(e)===id&&tools.fasciaOraria(e)?.[0]===p.ora);
-    const a=trova(p.conserva), b=trova(p.rinvia);
+    const trova=([url,sede,id],secondario=false)=>visibili.find(e=>e.fonteUrl===url&&e.citta===p.comune&&e.luogo===sede&&
+      e.dataInizio===(p.data||"2026-12-12")&&e.dataFine===e.dataInizio&&tools.id(e)===id&&
+      (tools.fasciaOraria(e)?.[0]===p.ora||(secondario&&p.oraRinviataAssente&&!tools.fasciaOraria(e))));
+    const a=trova(p.conserva), b=trova(p.rinvia,true);
     if(!a||!b)continue;
     const esito={...a};
     if(b.inEvidenza)esito.inEvidenza=true;
@@ -104,6 +111,9 @@ const sintesi=new Map([
 ]);
 function revisiona(originale){
  const ev={...originale},id=tools.id(ev);
+ if(id==="cerignola-2026-12-12-cerignola-apre-il-villaggio-di-babbo-natale-magia-per-i-piu-piccoli"&&ev.fonteUrl==="https://www.cerignolaviva.it/notizie/cerignola-apre-il-villaggio-di-babbo-natale-magia-per-i-piu-piccoli/"&&ev.dataFine==="2026-12-23"){
+   Object.assign(ev,{dataTesto:"Dal 14 al 23 dicembre, ogni sera dalle 19:00 alle 22:00",luogo:"Pala Dileo",indirizzoMappa:"Pala Dileo, via dei Mandorli, Cerignola",costo:"Ingresso gratuito",descrizione:"Villaggio natalizio a ingresso gratuito. Dal 14 al 23 dicembre apertura ogni sera dalle 19:00 alle 22:00. Casa di Babbo Natale, laboratori e attrazioni. Programma pubblicato il 10 dicembre da CerignolaViva: https://www.cerignolaviva.it/notizie/la-magia-del-natale-arriva-a-cerignola-appuntamenti-tra-pala-dileo-e-centro-storico/"});
+ }
  if(id===villaggio&&tools.norm(ev.luogo).replace(/ /g,"")==="paladileo"&&ev.dataFine===ev.dataInizio){
    Object.assign(ev,{dataTesto:"Taglio del nastro alle ore 20:30",fonteUrl:fonteNatale,costo:"Gratuito",
      descrizione:"Taglio del nastro alle 20:30 al Pala Dileo di via dei Mandorli. Dopo i saluti istituzionali si esibiranno i Sing Joy Gospel e i Kumanta e aprirà l’area food. Ingresso gratuito."});
