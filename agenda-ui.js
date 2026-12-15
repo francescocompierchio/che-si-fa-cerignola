@@ -64,7 +64,7 @@
         const d=el.querySelector("[data-csf-card]").dataset;
         const km=metric(el,"distance");
         if(zone==="locale"&&km!==0||zone==="vicino"&&km>25||zone==="raggio"&&km>50||zone==="esterno"&&d.out!=="true")return false;
-        return (!day||(d.start<=day&&d.end>=day))&&(!city||d.city===city)&&(!cat||d.category===cat)&&(!type||d.type.split(" ").includes(type))&&(!free||d.price==="0");
+        return (!day||(d.start<=day&&d.end>=day))&&(!city||d.city===city)&&(!cat||(cat==="Locali & Serate"?d.evening==="true":d.category===cat))&&(!type||d.type.split(" ").includes(type))&&(!free||d.price==="0");
       });
       if(sort)filtered.sort((a,b)=>{
         const av=metric(a,sort),bv=metric(b,sort);
@@ -104,7 +104,12 @@
         result.replaceChildren();result.hidden=true;
         status.textContent=all.length+" eventi pubblicati.";
       }
-      if(filtered.some(card=>card.hidden))status.textContent+=" Le date delle serie sono raggruppate.";
+      if(filtered.some(card=>card.hidden))status.textContent+=" "+filtered.filter(card=>!card.hidden).length+" schede: le altre date delle serie sono raggruppate.";
+      if(zone&&city){
+        const sameCity=all.filter(el=>el.querySelector("[data-csf-card]").dataset.city===city);
+        const compatible=sameCity.some(el=>{const km=metric(el,"distance"),d=el.querySelector("[data-csf-card]").dataset;return zone==="locale"?km===0:zone==="vicino"?km<=25:zone==="raggio"?km<=50:zone==="esterno"?d.out==="true":true;});
+        if(sameCity.length&&!compatible)status.textContent="Zona e città sono incompatibili: "+city+" non appartiene alla zona selezionata. Modifica uno dei due filtri; entrambe le selezioni sono conservate.";
+      }
     }
     form.addEventListener("submit",ev=>ev.preventDefault());
     form.addEventListener("change",update);
