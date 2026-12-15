@@ -150,7 +150,11 @@ assert.ok(tonightSection.includes("DJ set locale"));
 assert.ok(!tonightSection.includes("Pranzo di prova")&&!tonightSection.includes("Rassegna continuativa"));
 assert.ok(localPage.match(/<h2>Serate di oggi nei dintorni di Cerignola<\/h2>[\s\S]*?<\/section>/)[0].includes("DJ set vicino"));
 assert.ok(localPage.includes('href="'+base+'eventi/hub-serate.html"'));
-assert.ok(!genera([ev],[],"2026-11-24")["eventi/cerignola.html"].includes('href="'+base+'eventi/hub-serate.html"'));
+const pochi=genera([ev],[],"2026-11-24");
+assert.ok(!pochi["eventi/cerignola.html"].split("<footer>")[0].includes('href="'+base+'eventi/hub-serate.html"'));
+assert.ok(pochi["eventi/cerignola.html"].split("<footer>")[1].includes('href="'+base+'eventi/hub-serate.html"'));
+assert.ok(pochi["eventi/hub-serate.html"].includes('content="noindex,follow"'));
+assert.ok(!pochi["sitemap.xml"].includes("hub-serate.html"));
 const ny=[{...ev,titolo:"Cenone di San Silvestro",citta:"Manfredonia",dataInizio:"2026-12-31",dataFine:"2026-12-31"},
  {...ev,titolo:"Pranzo di Capodanno",citta:"Foggia",dataInizio:"2027-01-01",dataFine:"2027-01-01"},
  {...ev,titolo:"Concerto di Capodanno dopo le feste",dataInizio:"2027-01-03",dataFine:"2027-01-03"},
@@ -385,4 +389,17 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
  for(const dati of [{titolo:"Luminarie: affidamento del servizio"},{dataTesto:"Ore 20:00 / 20:30"},{costo:"Gratis oppure 15 €"},{descrizione:"Arriva la nuova…"}])assert.ok(ed.revisiona({...ev,...dati}).motivo);
  assert.equal(u.serie({...ev,titolo:'Concorso "Il Presepe"'}),u.serie({...second,titolo:'Concorso "Il Presepe"'}));
  assert.notEqual(u.serie({...ev,titolo:'Concorso "Il Presepe"'}),u.serie({...third,titolo:'Concorso "Il Presepe"'}));
+}
+
+{
+ const baseEvent={tipoContenuto:"evento",titolo:"Black & White Party – Atrio 22",citta:"Barletta",luogo:"Atrio22",categoria:"Locali & Serate",dataInizio:"2026-12-31",dataFine:"2026-12-31",dataTesto:"Ore 21:00",fonteUrl:"https://2night.it/8ddcba-/capodanno-2026-atrio-22.html"};
+ assert.ok(u.capodanno(baseEvent,"2026-12-31","2027-01-01"));
+ assert.ok(!u.capodanno({...baseEvent,titolo:"Cenone",dataTesto:"Giorno e orario da confermare"},"2026-12-31","2027-01-01"));
+ assert.ok(!u.evening({...baseEvent,dataTesto:"Evento diurno, orario non comunicato"}));
+ assert.ok(!u.evening({...baseEvent,categoria:"Musica & Concerti"}));
+ assert.ok(u.tonight({...baseEvent,categoria:"Musica & Concerti"},"2026-12-31"));
+ assert.deepEqual(u.prezzo({costo:"Prezzo su richiesta"}),{label:"Prezzo su richiesta",min:null});
+ assert.deepEqual(u.prezzo({costo:"A pagamento"}),{label:"A pagamento · importo da verificare",min:null});
+ assert.deepEqual(u.prezzo({costo:"Ingresso gratuito"}),{label:"Gratis",min:0});
+ assert.deepEqual(u.prezzo({costo:"6 € dalle 21:00"}),{label:"6 € dalle 21:00",min:6});
 }
