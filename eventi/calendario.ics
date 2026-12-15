@@ -918,6 +918,23 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-19-anello-di-sip
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:troia-2026-12-19-troia-festa-del-volontariato@chesifacerignola
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261221
+SUMMARY:Troia | Festa del Volontariato – Troia
+LOCATION:Piazza Episcopio Troia
+DESCRIPTION:sabato 19 dicembre 2026 – domenica 20 dicembre 2026 · Orario
+  non comunicato\nLa seconda edizione della Festa del Volontariato\, promos
+ sa dal CSV Foggia con il patrocinio del Comune di Troia\, si svolgerà sab
+ ato 19 e domenica 20 dicembre 2026 in Piazza Episcopio.\nAccesso: A pagame
+ nto\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacer
+ ignola.it/eventi/troia-2026-12-19-troia-festa-del-volontariato.html
+URL:https://chesifacerignola.it/eventi/troia-2026-12-19-troia-festa-del-vol
+ ontariato.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-20-mercatini-straordinari-la-cicogna@chesifacerignola
 DTSTAMP:20261215T000000Z
 DTSTART:20261220T060000Z
