@@ -15,7 +15,9 @@ const eveningSample={tipoContenuto:"evento",dataInizio:"2026-11-26",dataFine:"20
 assert.ok(u.tonight(eveningSample,"2026-11-26"));
 assert.ok(!u.tonight(eveningSample,"2026-11-27"));
 assert.ok(!u.tonight({...eveningSample,dataFine:"2026-12-05"},"2026-11-26"));
-assert.ok(!u.tonight({...eveningSample,titolo:"Laboratorio natalizio per bambini",dataTesto:"dalle ore 17:00 alle 20:00"},"2026-11-26"));
+assert.ok(u.tonight({...eveningSample,titolo:"Laboratorio natalizio per bambini",dataTesto:"dalle ore 17:00 alle 20:00"},"2026-11-26"));
+assert.ok(!u.evening({...eveningSample,titolo:"Laboratorio natalizio per bambini",dataTesto:"dalle ore 17:00 alle 20:00"}));
+assert.ok(!u.tonight({...eveningSample,titolo:"Laboratorio natalizio per bambini",dataTesto:"dalle ore 15:00 alle 17:00"},"2026-11-26"));
 assert.ok(!u.tonight({...eveningSample,titolo:"Pranzo",dataTesto:"Ore 12:30"},"2026-11-26"));
 assert.ok(u.tonight({...eveningSample,dataFine:"2026-12-05",descrizione:"Tutte le sere"},"2026-11-27"));
 const html=fs.readFileSync("index.html","utf8");
@@ -289,7 +291,7 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
     assert.equal(schemaOf(e).startDate,e.dataInizio+"T"+(e===villaggio?"20:30":e.dataTesto.slice(4))+":00+01:00");
     assert.ok(pagine["eventi/calendario.ics"].includes("DTSTART:"+utc));
   }
-  assert.match(u.dataCompleta({...ev,dataTesto:"Sab 28 Nov 2026"}),/sabato 28 novembre 2026 · Orario non comunicato/);
+  assert.match(u.dataCompleta({...ev,dataTesto:"Sab 28 Nov 2026"}),/sabato 28 novembre 2026 · Orario da confermare/);
   assert.match(u.incongruenzaGiorno({...ev,titolo:"Un Sabato da Favola",dataInizio:"2026-12-21",dataFine:"2026-12-21"}),/sabato.*lunedi/);
   assert.equal(u.incongruenzaGiorno({...ev,titolo:"Un Sabato da Favola",dataInizio:"2024-12-21",dataFine:"2024-12-21"}),"");
   assert.ok(u.duplicate(meduza,{...meduza,titolo:"Bisceglie | Cenone di San Silvestro e DJ SET!",dataTesto:"20.30"}));
@@ -308,12 +310,12 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
   assert.equal(u.fasciaOraria(completa(esempio))[0],"10:30");
   assert.equal(completa({...esempio,dataTesto:"Ore 11:00"}).dataTesto,"Ore 11:00");
   assert.ok(!completa({...esempio,dataFine:"2026-12-17"}).dataTesto);
-  assert.equal(verifica([esempio],u)[0].motivo,"Orario non comunicato");
-  const titoli=[["Trani | Gospel Italian Singers e Sacha Thomas","Trani si accende con la musica Gospel: in piazza Duomo il concerto dei Gospel Italian"],
+  assert.equal(verifica([esempio],u)[0].motivo,"Orario da confermare");
+  const titoli=[["Venerdì 25 Dicembre - Natale ATRIO22 con DEEZA & PEPPE DIPACE","Deeza DJ Set"],["Trani | Gospel Italian Singers e Sacha Thomas","Trani si accende con la musica Gospel: in piazza Duomo il concerto dei Gospel Italian"],
     ["Hermosa – Puro Perreo","Hermosa Dj Kii / Don Rafaelo at Vyon Club"]];
   for(const [i,p] of coppie.entries()){
     const [a,b]=[p.conserva,p.rinvia].map(([fonteUrl,luogo],j)=>({...esempio,titolo:titoli[i][j],citta:p.comune,
-      dataInizio:"2026-12-12",dataFine:"2026-12-12",dataTesto:"Ore "+p.ora,fonteUrl,luogo}));
+      dataInizio:p.data||"2026-12-12",dataFine:p.data||"2026-12-12",dataTesto:j&&p.oraRinviataAssente?"":"Ore "+p.ora,fonteUrl,luogo}));
     assert.equal(riconcilia([b]).rinvii.size,0);
     assert.equal(riconcilia([a,{...b,luogo:"Altra sede"}]).rinvii.size,0);
     assert.equal(riconcilia([a,{...b,dataTesto:"Ore 18:15"}]).rinvii.size,0);
