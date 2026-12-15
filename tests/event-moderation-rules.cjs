@@ -5,7 +5,8 @@ const fragment=require("../docs/moderazione-eventi.fragment.json");
 const u=require("../event-moderation.js");
 (async()=>{
  const moderation=JSON.parse(JSON.stringify(fragment).replaceAll("__ADMIN_UID__","admin-test"));
- const rules={rules:{".read":false,".write":false,moderazioneEventi:moderation,segnalazioniDaApprovare:{".read":"auth.uid === 'admin-test'"},eventiManuali:{".read":true,".write":"auth != null && auth.uid === 'admin-test'"}}};
+ const publicRules=JSON.parse(JSON.stringify(require("../docs/visibilita-contatori.fragment.json")).replaceAll("__ADMIN_UID__","admin-test"));
+ const rules={rules:{...publicRules,".read":false,".write":false,moderazioneEventi:moderation,segnalazioniDaApprovare:{".read":"auth.uid === 'admin-test'"},eventiManuali:{".read":true,".write":"auth != null && auth.uid === 'admin-test'"}}};
  const env=await initializeTestEnvironment({projectId:"demo-csf-event-stats",database:{host:"127.0.0.1",port:9000,rules:JSON.stringify(rules)}});
  try{
   const anon=env.unauthenticatedContext().database(),admin=env.authenticatedContext("admin-test").database(),other=env.authenticatedContext("utente-test").database();
@@ -15,11 +16,38 @@ const u=require("../event-moderation.js");
   await assertFails(get(probe(anon)));
   await assertFails(get(probe(other)));
   await assertSucceeds(get(probe(admin)));
-  await assertSucceeds(get(ref(anon,"moderazioneEventi")));
+  await assertFails(get(ref(anon,"moderazioneEventi")));
+  await assertFails(get(ref(other,"moderazioneEventi")));
+  await assertSucceeds(get(ref(admin,"moderazioneEventi")));
   await assertFails(set(r(anon),record));
   await assertFails(set(r(other),record));
   await assertSucceeds(set(r(admin),record));
-  await assertSucceeds(get(r(anon)));
+  await assertFails(get(r(anon)));
+  await assertSucceeds(get(r(admin)));
+  const flag="visibilitaEventi/"+await u.impronta(key);
+  await assertSucceeds(update(ref(admin),{[flag]:0,[path]:record}));
+  await assertSucceeds(get(ref(anon,"visibilitaEventi")));
+  await assertFails(set(ref(anon,flag),2));
+  await assertFails(remove(ref(other,flag)));
+  await assertFails(set(ref(admin,flag),3));
+  await assertFails(set(ref(admin,flag),{titolo:"riservato"}));
+  await assertFails(set(ref(admin,"visibilitaEventi/versione"),2));
+  await assertFails(set(ref(admin,"visibilitaEventi/altro"),1));
+  await assertSucceeds(remove(ref(admin,flag)));
+  const {runTransaction,setWithPriority}=require("firebase/database");
+  for(const nome of ["visiteTotali","visualizzazioniTotali"]){
+    const percorso="statistiche/"+nome, cont=ref(anon,percorso);
+    await assertFails(set(cont,2));
+    await assertSucceeds(set(cont,1));
+    await assertSucceeds(get(cont));
+    await assertSucceeds(runTransaction(cont,n=>n+1));
+    for(const n of [null,0,1,2,4,2.5,"3",{n:3}])await assertFails(set(cont,n));
+    await assertFails(setWithPriority(cont,3,7));
+    await assertFails(set(ref(other,percorso),0));
+    await assertFails(set(ref(admin,percorso),1));
+    await assertFails(update(ref(anon),{[percorso]:3,"statistiche/altro":1}));
+    await assertSucceeds(set(cont,3));
+  }
   await assertFails(remove(r(anon)));
   await assertFails(remove(r(other)));
   await assertFails(update(r(other),{stato:"ordinario"}));
@@ -34,6 +62,6 @@ const u=require("../event-moderation.js");
   await assertSucceeds(remove(r(admin)));
   await assertFails(set(ref(other,"eventiManuali/prova"),{titolo:"test"}));
   await assertSucceeds(set(ref(admin,"eventiManuali/prova"),{titolo:"test"}));
-  console.log("OK moderazione: lettura pubblica, scritture solo admin, validazione e ripristino");
+  console.log("OK registro privato, indice minimo, contatori +1, validazione e ripristino");
  }finally{await env.cleanup();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

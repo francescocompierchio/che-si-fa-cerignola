@@ -39,6 +39,27 @@ const same=(a,b)=>JSON.stringify(canon(a))===JSON.stringify(canon(b));
   if(!Array.isArray(automatic)||!match)throw Error("Archivio non valido");
   const manual=(await db.ref("eventiManuali").get()).val()||{};
   const events=[...automatic,...JSON.parse(match[1]),...Object.values(manual)].filter(e=>e&&typeof e.dataInizio==="string"&&String(e.dataFine||e.dataInizio)>=today);
+  // Solo SHA-256 e flag numerici. Non copiare il registro privato in output o log.
+  const mod=require("../event-moderation.js"),privato=db.ref("moderazioneEventi"),pubblico=db.ref("visibilitaEventi");
+  const agenda=JSON.parse(fs.readFileSync("eventi/agenda.json","utf8"));
+  let verificato=false;
+  for(let tentativo=0;tentativo<3;tentativo++){
+    const prima=(await pubblico.get()).val();
+    const raw=(await privato.get()).val()??{};
+    const records=mod.elenco(raw);
+    if(Array.isArray(raw)||typeof raw!=="object"||records.length!==Object.keys(raw).length)throw Error("Registro privato non valido");
+    const vetrina=await mod.proietta(records,[...events,...agenda]);
+    if(!same(prima,vetrina)){
+      const result=await pubblico.transaction(current=>current===null||same(current,prima)?vetrina:undefined,undefined,false);
+      if(!result.committed)continue;
+    }
+    if(!same((await privato.get()).val()??{},raw))continue;
+    if(!same((await pubblico.get()).val(),vetrina))continue;
+    verificato=true;
+    console.log("Indice pubblico verificato. Impronte:",Object.keys(vetrina).length-1);
+    break;
+  }
+  if(!verificato)throw Error("Indice non confermato dopo modifiche concorrenti");
   const active=new Set(events.map(csfEventStatsKey).filter(Boolean));
   const posters=new Set(events.filter(e=>{try{return ["http:","https:"].includes(new URL(e.locandinaUrl).protocol)||(typeof e.locandinaUrl==="string"&&e.locandinaUrl.length<=240000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(e.locandinaUrl));}catch(_){return false;}}).map(csfEventStatsKey).filter(Boolean));
   if(!active.size)throw Error("Archivio vuoto: nessuna disattivazione");

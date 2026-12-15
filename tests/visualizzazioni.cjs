@@ -17,7 +17,8 @@ async function verificaVisualizzazioni(crea,assert){
   }
   let t=setup();t.conn(true);await tick();assert(t.stato.n===21,"nuova apertura");await t.api.aggiorna();assert(t.stato.n===21,"no duplicati");
   t.conn(false);t.conn(true);await tick();assert(t.stato.n===21,"riconnessione");
-  t.stato.admin=true;await t.api.aggiorna();assert(t.stato.n===20,"storno admin corrente");
+  t.stato.admin=true;await t.api.aggiorna();assert(t.stato.n===21&&t.stato.transazioni===1,"nessuno storno admin dal client");
+  t.stato.admin=false;await t.api.aggiorna();assert(t.stato.n===21&&t.stato.transazioni===1,"nessun doppione dopo riattivazione");
   t=setup({admin:true});t.conn(true);await tick();assert(t.stato.transazioni===0,"admin escluso");
   t=setup({ok:false});t.conn(true);await tick();assert(t.stato.transazioni===0,"rifiuto rispettato");
   t=setup({visibile:false});t.conn(true);await tick();assert(t.stato.transazioni===0,"pagina nascosta");t.stato.visibile=true;await t.api.aggiorna();assert(t.stato.n===21,"apertura visibile");

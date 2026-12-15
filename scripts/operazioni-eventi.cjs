@@ -366,8 +366,10 @@ async function run(fetcher,env,payload){
   const archive=await publicEvents(fetcher);
   const token=await login(fetcher,env);
   const result=await apply(op,firebase(fetcher,token),archive);
-  const observed=await firebase(fetcher).get(result.node,result.id);
-  guard(contentVersion(observed.value)===contentVersion(result.value),'stato-pubblico-non-confermato');
+  // Solo l'operatore autorizzato può rileggere il registro. La sincronizzazione
+  // su workflow_run aggiorna la proiezione pubblica dopo le operazioni editoriali.
+  const observed=await firebase(fetcher,result.node==='moderazioneEventi'?token:undefined).get(result.node,result.id);
+  guard(contentVersion(observed.value)===contentVersion(result.value),'stato-salvato-non-confermato');
   return {pr:job.pr,commit:job.commit,request:job.id,action:op.action,status:result.status,
     link:events.shareUrl(result.event,new Set(),`${origin}/`)};
 }

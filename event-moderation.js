@@ -27,25 +27,58 @@ function creaModerazioneEventi(){
     if(!val||typeof val!=="object"||Array.isArray(val))return [];
     return Object.entries(val).flatMap(([k,v])=>v&&chiave(v)===k&&record(v,v.stato)?[{key:k,...record(v,v.stato)}]:[]);
   }
-  // Solo decisioni già pubbliche, nessun identificatore utente o dato di navigazione.
-  const CACHE_KEY="csf_moderazione_eventi_v1";
-  const REGISTRO_URL="https://chesifa-cerignola-default-rtdb.europe-west1.firebasedatabase.app/moderazioneEventi.json";
+  // La vetrina pubblica contiene solo impronte e l'effetto visibile sulle schede.
+  // Non attribuisce alcun permesso. Il registro completo rimane privato.
+  const CACHE_KEY="csf_vetrina_v2";
+  const REGISTRO_URL="https://chesifa-cerignola-default-rtdb.europe-west1.firebasedatabase.app/visibilitaEventi.json";
   const MAX_REGISTRO=500000;
+  const effetti=["nascosto","ordinario","evidenza"];
+  const impronte=new Map();
+  async function impronta(key){
+    if(!key)throw Error("Evento senza identità");
+    if(impronte.has(key))return impronte.get(key);
+    const digest=await globalThis.crypto.subtle.digest("SHA-256",new TextEncoder().encode(key));
+    const id=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,"0")).join("");
+    if(impronte.size>=4000)impronte.clear();
+    impronte.set(key,id);
+    return id;
+  }
+  function verifica(v){
+    if(!v||v.versione!==1||Array.isArray(v)||JSON.stringify(v).length>MAX_REGISTRO||
+       !Object.entries(v).every(([k,n])=>k==="versione"||(/^[a-f0-9]{64}$/.test(k)&&[0,1,2].includes(n))))
+      throw Error("Indice pubblico non valido");
+    return v;
+  }
+  // Applicata sul lato autorizzato anche alle varianti di titolo già note.
+  async function proietta(records,archivio){
+    const out={versione:1};
+    for(const ev of [...records,...archivio]){
+      const s=stato(ev,records);
+      if(s!==null)out[await impronta(chiave(ev))]=effetti.indexOf(s);
+    }
+    return verifica(out);
+  }
+  async function risolvi(v,archivio){
+    verifica(v);
+    if(Object.keys(v).length===1)return [];
+    const result=await Promise.all(archivio.map(async ev=>{
+      const key=chiave(ev);if(!key)return null;
+      const n=v[await impronta(key)];
+      return n===undefined?null:{key,...record(ev,effetti[n])};
+    }));
+    return result.filter(Boolean);
+  }
   function caricaCache(storage){
     try{
+      storage.removeItem("csf_moderazione_eventi_v1");
       const raw=storage.getItem(CACHE_KEY);
-      return raw&&raw.length<=MAX_REGISTRO?elenco(JSON.parse(raw)):[];
-    }catch{return [];}
-  }
-  function salvaCache(storage,records){
-    try{
-      const safe=Object.fromEntries(records.flatMap(v=>{
-        const r=record(v,v.stato);return r&&chiave(v)===v.key?[[v.key,r]]:[];
-      }));
-      const raw=JSON.stringify(safe);
-      if(raw.length<=MAX_REGISTRO)storage.setItem(CACHE_KEY,raw);
-      else storage.removeItem(CACHE_KEY);
+      if(raw&&raw.length<=MAX_REGISTRO)return verifica(JSON.parse(raw));
     }catch{}
+    return {versione:1};
+  }
+  function salvaCache(storage,v){
+    const raw=JSON.stringify(verifica(v));
+    try{storage.setItem(CACHE_KEY,raw);}catch{}
   }
   function corrisponde(a,b){
     const x=identita(a),y=identita(b);
@@ -88,12 +121,7 @@ function creaModerazioneEventi(){
     if(!reply.ok)throw Error("Registro di moderazione non disponibile");
     const raw=await reply.text();
     if(raw.length>MAX_REGISTRO)throw Error("Registro di moderazione oltre il limite");
-    const data=JSON.parse(raw);
-    if(data===null)return [];
-    if(typeof data!=="object"||Array.isArray(data))throw Error("Registro di moderazione non valido");
-    const records=elenco(data);
-    if(records.length!==Object.keys(data).length)throw Error("Registro di moderazione non valido");
-    return records;
+    return verifica(JSON.parse(raw));
   }
   async function conRegistro(genera){
     let records;
@@ -101,7 +129,7 @@ function creaModerazioneEventi(){
     catch { console.warn("Registro di moderazione non disponibile. I contenuti derivati già pubblicati sono preservati."); return; }
     return genera(records);
   }
-  return {identita,chiave,record,elenco,corrisponde,stato,applica,elencoAdmin,estraiEditoriali,caricaCache,salvaCache,leggiRegistro,conRegistro};
+  return {impronta,verifica,proietta,risolvi,identita,chiave,record,elenco,corrisponde,stato,applica,elencoAdmin,estraiEditoriali,caricaCache,salvaCache,leggiRegistro,conRegistro};
 }
 const CsfEventModeration=creaModerazioneEventi();
 if(typeof module!=="undefined"&&module.exports)module.exports=CsfEventModeration;
@@ -120,11 +148,18 @@ if(typeof document!=="undefined"){
     };
     let storage;
     try{storage=localStorage;}catch{}
-    mostra(CsfEventModeration.caricaCache(storage));
+    let versione=0;
     async function aggiornaModerazionePagina(){
+      const turno=++versione;
       try{
-        const records=await CsfEventModeration.leggiRegistro();
-        CsfEventModeration.salvaCache(storage,records);
+        const cached=CsfEventModeration.caricaCache(storage);
+        const prima=await CsfEventModeration.risolvi(cached,[evento]);
+        if(turno!==versione)return;
+        mostra(prima);
+        const v=await CsfEventModeration.leggiRegistro();
+        const records=await CsfEventModeration.risolvi(v,[evento]);
+        if(turno!==versione)return;
+        CsfEventModeration.salvaCache(storage,v);
         mostra(records);
       }catch{}
     }

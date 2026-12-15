@@ -2864,7 +2864,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     let eventiDaJson = [];
     let esperienzeDaJson = [];
     let eventiDaFirebase = [];
-    let moderazioneEventi = [];
+    let moderazioneEventi = {versione:1}, versioneLista=0;
     try{if(typeof CsfEventModeration!=="undefined")moderazioneEventi=CsfEventModeration.caricaCache(localStorage);}catch{}
     // Eventi editoriali approvati, indipendenti dalla raccolta automatica.
     // Un eventuale evento manuale corrispondente su Firebase ha la precedenza.
@@ -4396,7 +4396,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     function recordEventoValido(ev) {
       return ev && typeof ev==="object" && ["titolo","citta","luogo","dataInizio","dataFine"].every(k=>typeof ev[k]==="string"&&ev[k].trim()) && /^\d{4}-\d{2}-\d{2}$/.test(ev.dataInizio) && /^\d{4}-\d{2}-\d{2}$/.test(ev.dataFine) && !Number.isNaN(Date.parse(ev.dataInizio)) && !Number.isNaN(Date.parse(ev.dataFine)) && new Date(ev.dataInizio).toISOString().slice(0,10)===ev.dataInizio && new Date(ev.dataFine).toISOString().slice(0,10)===ev.dataFine && ev.dataInizio<=ev.dataFine && ["categoria","descrizione","costo","adattoA","tipoEsperienza","fonteUrl","locandinaUrl","dataTesto","indirizzoMappa"].every(k=>ev[k]==null||typeof ev[k]==="string");
     }
-    function aggiornaListaCompleta() {
+    async function aggiornaListaCompleta() {
       if(!archivioAutomaticoCaricato)return;
       eventiDaFirebase=eventiDaFirebase.filter(recordEventoValido);
       eventiDaJson=eventiDaJson.filter(recordEventoValido);
@@ -4421,7 +4421,16 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       });
       const uniti = [...pubblicati, ...esperienzeDaJson];
 
-      tuttiEventiAttivi = (typeof CsfEventModeration!=="undefined"?CsfEventModeration.applica(uniti,moderazioneEventi):uniti)
+      const turno=++versioneLista;
+      let visibili=uniti;
+      if(typeof CsfEventModeration!=="undefined"&&Object.keys(moderazioneEventi).length>1){
+        try{
+          const effetti=await CsfEventModeration.risolvi(moderazioneEventi,uniti);
+          visibili=CsfEventModeration.applica(uniti,effetti);
+        }catch{ console.warn("Indice visibilità non disponibile, uso agenda pubblicata"); }
+      }
+      if(turno!==versioneLista)return;
+      tuttiEventiAttivi = visibili
         .filter(ev => ev && ev.dataFine && ev.dataFine >= oggi && !isCategoriaCulturaleEsclusa(ev))
         .sort(ordinaEventiAgenda);
 
@@ -4456,7 +4465,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const visite=db.ref("statistiche/visiteTotali"), online=db.ref("statistiche/utentiOnline"), conn=db.ref(".info/connected");
       // Nessun identificativo o flag statistico in cookie, localStorage o sessionStorage.
       let collegato=false, epoca=0, presenza=null, presenzaInCorso=false, operazione=null;
-      let contata=false, confermata=false;
+      let contata=false;
       const permesso=()=>{try{return !!consentito()&&!escluso();}catch(_){return false;}};
       const presente=()=>{try{return permesso()&&visibile();}catch(_){return false;}};
       const errore=(nome,e)=>avvisa("Contatori Firebase: "+nome,e);
@@ -4467,21 +4476,11 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         if(!collegato||operazione||!presente()||contata)return;
         operazione="visita";
         try{
-          const risultato=await visite.transaction(n=>n===null?1:Number.isSafeInteger(n)&&n>=0?n+1:undefined,undefined,false);
+          const risultato=await visite.transaction(n=>n===null?1:Number.isSafeInteger(n)&&n>=0&&Number.isSafeInteger(n+1)?n+1:undefined,undefined,false);
           if(!risultato.committed)throw new Error("Visita non confermata");
-          contata=confermata=true;
+          contata=true;
         }catch(e){errore("visita non confermata",e);}
-        finally{operazione=null;if(confermata&&escluso())void escludiVisita();}
-      }
-      async function escludiVisita(){
-        if(!collegato||operazione||!escluso()||!confermata)return;
-        operazione="storno";
-        try{
-          const risultato=await visite.transaction(n=>Number.isSafeInteger(n)&&n>=0?Math.max(0,n-1):undefined,undefined,false);
-          if(!risultato.committed)throw new Error("Storno non confermato");
-          contata=confermata=false;
-        }catch(e){errore("storno visita",e);}
-        finally{operazione=null;if(!escluso())void conta();}
+        finally{operazione=null;}
       }
       async function registraPresenza(){
         if(!collegato||!presente()||presenza||presenzaInCorso)return;
@@ -4503,7 +4502,6 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         if(!presente()){
           const precedente=presenza;presenza=null;
           if(precedente)void ritira(precedente);
-          if(escluso())void escludiVisita();
           return;
         }
         void conta();void registraPresenza();
@@ -4536,9 +4534,9 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       window.addEventListener("online", () => contatoriGlobal?.aggiorna());
 
       // Decisioni editoriali pubbliche, senza modificare gli archivi originali.
-      db.ref("moderazioneEventi").on("value", snap => {
+      db.ref("visibilitaEventi").on("value", snap => {
         if(typeof CsfEventModeration==="undefined")return;
-        moderazioneEventi=CsfEventModeration.elenco(snap.val());
+        try{moderazioneEventi=CsfEventModeration.verifica(snap.val());}catch{return;}
         try{CsfEventModeration.salvaCache(localStorage,moderazioneEventi);}catch{}
         aggiornaListaCompleta();
       }, err => console.warn("Moderazione eventi non disponibile:",err.code));
@@ -5132,7 +5130,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
           if (installBox) installBox.style.display = "none";
           contatoriGlobal?.aggiorna();
           window.CsfPublicViews?.aggiorna();
-          alert("Dispositivo Admin attivato: da ora le tue visite, visualizzazioni e presenze non verranno più contate.");
+          alert("Dispositivo Admin attivato. La presenza viene rimossa e le prossime aperture saranno escluse. I conteggi già registrati restano invariati.");
         } else {
           localStorage.removeItem(ADMIN_FLAG_KEY);
           contatoriGlobal?.aggiorna();
@@ -5720,7 +5718,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       ultimoControlloArchivio=Date.now();
       const richieste=window.csfFeedIniziale||Promise.all([window.csfFeedPubblico("eventi/agenda.json"),window.csfFeedPubblico("esperienze.json")]);
       window.csfFeedIniziale=null;
-      aggiornamentoArchivio=richieste.then(([eventi,esperienze])=>{
+      aggiornamentoArchivio=richieste.then(async ([eventi,esperienze])=>{
         aggiornaDataCorrente();
         // Un errore temporaneo non deve cancellare gli eventi già caricati.
         if(Array.isArray(eventi)&&!eventi.every(recordEventoValido))eventi=null;
@@ -5734,7 +5732,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         const impronta=JSON.stringify([eventiDaJson,esperienzeDaJson]);
         if(primoArchivio || impronta!==improntaArchivio){
           improntaArchivio=impronta;
-          aggiornaListaCompleta();
+          await aggiornaListaCompleta();
           aggiornaLinkPubblici();
         }
         if(archivioAutomaticoCaricato){

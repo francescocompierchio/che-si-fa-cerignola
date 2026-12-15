@@ -1283,7 +1283,18 @@
       try{
         await user.getIdToken(true);
         if(auth.currentUser?.uid!==user.uid||epoca!==modEpoca||!modAdmin||!modPronta)throw Error("Sessione cambiata");
-        await modRef.child(ev.key).set(payload);
+        // Aggiornamento atomico del record privato e dei soli effetti pubblici interessati.
+        const prima=modRecords;
+        const dopo=prima.filter(r=>r.key!==ev.key);
+        if(payload)dopo.push({key:ev.key,...payload});
+        const archivio=[ev,...Object.values(cacheEventi),...modEditoriali,...modAutomatici];
+        const [vecchi,nuovi]=await Promise.all([prima,dopo].map(r=>CsfEventModeration.proietta(r,archivio)));
+        if(auth.currentUser?.uid!==user.uid||epoca!==modEpoca||!modAdmin||!modPronta||prima!==modRecords)throw Error("Ricarica la scheda");
+        const cambi={["moderazioneEventi/"+ev.key]:payload};
+        for(const id of new Set([...Object.keys(vecchi),...Object.keys(nuovi)])){
+          if(id!=="versione"&&vecchi[id]!==nuovi[id])cambi["visibilitaEventi/"+id]=nuovi[id]??null;
+        }
+        await db.ref().update(cambi);
         showToast(next===null?"Evento ripristinato.":next==="ordinario"?"Evidenza rimossa.":"Evento nascosto.");
       }catch(err){showToast("Operazione non confermata: "+(err.code||err.message));}
       finally{modPending.delete(ev.key);renderModerazione();}
