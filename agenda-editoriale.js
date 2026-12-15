@@ -122,6 +122,9 @@ function revisiona(originale){
    Object.assign(ev,{dataTesto:"Inaugurazione 13 dicembre ore 20:30",fonteUrl:fonteNatale,costo:"Gratuito",
      indirizzoMappa:"Via Chiesa Madre, Cerignola",descrizione:"Inaugurazione in via Chiesa Madre con il gruppo Abbasce e il presepe vivente di Neverland. Dal 14 al 17 dicembre le scuole animano il Borgo dalle 18:00 alle 20:00."});
  }
+ if(ev.fonteUrl==="https://buzzeventmap.com/event/ade92b92-9080-4b5d-92fd-a8b90da25540"&&ev.dataInizio==="2026-12-17"&&ev.citta==="Cerignola"){
+   Object.assign(ev,{dataTesto:"Ore 21:00 · Apertura porte 20:30",costo:"A pagamento",luogo:"Roma Teatro Cinema",indirizzoMappa:"Roma Teatro Cinema, Corso Roma 49, Cerignola",fonteUrl:"https://romateatrocinema.it/?mec-events=finche-giudice-non-ci-separi&occurrence=2026-12-17",descrizione:"Biagio Izzo in una commedia in due atti diretta da Augusto Fornari, durata 90 minuti. Apertura porte alle 20:30, sipario alle 21:00. Biglietti tramite il sito del teatro; importo da verificare."});
+ }
  if(ev.citta==="Cerignola"&&ev.luogo==="Roma Teatro Cinema E…"&&ev.indirizzoMappa?.includes("Corso Roma, 49")){
    ev.luogo="Roma Teatro Cinema";
    ev.indirizzoMappa="Roma Teatro Cinema, Corso Roma 49, Cerignola";
