@@ -75,21 +75,22 @@
         card.querySelector(".csf-series-links")?.remove();
       }
       const series=new Map();
-      for(const card of filtered){
+      const ordineSerie=(a,b)=>{const da=a.querySelector("[data-csf-card]").dataset,db=b.querySelector("[data-csf-card]").dataset;return da.start.localeCompare(db.start)||(da.hour||"23:59").localeCompare(db.hour||"23:59")||(metric(a,"distance")-metric(b,"distance")||0)||a.querySelector("strong").textContent.localeCompare(b.querySelector("strong").textContent,"it");};
+      for(const card of [...filtered].sort(ordineSerie)){
         const id=card.querySelector("[data-csf-card]").dataset.series;
         if(!id)continue;
         if(!series.has(id)){series.set(id,card);continue;}
         const first=series.get(id);
         let links=first.querySelector(".csf-series-links");
         if(!links){
-          links=document.createElement("div");links.className="csf-series-links";
-          links.append("Altre date della serie");
+          links=document.createElement("details");links.className="csf-series-links";
+          const summary=document.createElement("summary");summary.textContent="Altre date della serie";links.append(summary);
           first.querySelector(".csf-list-cost").after(links);
         }
         const link=document.createElement("a");
         link.href=card.querySelector("a").href;
-        link.textContent=[...card.querySelectorAll(".csf-list-meta > *")].map(x=>x.textContent).concat(card.querySelector(".csf-list-cost").textContent).join(" · ");
-        links.append(link);card.hidden=true;
+        link.textContent=[card.querySelector("strong").textContent,...[...card.querySelectorAll(".csf-list-meta > *")].map(x=>x.textContent),card.querySelector(".csf-list-cost").textContent].join(" · ");
+        links.append(link);links.querySelector("summary").textContent=(links.children.length-1)+" altre date della serie";card.hidden=true;
       }
       for(const group of groups){
         group.list.hidden=active||group.cards.every(c=>c.hidden);
