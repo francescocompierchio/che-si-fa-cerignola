@@ -1334,7 +1334,8 @@ async function verificaStaseraCerignola(browser, errors) {
     }),"Classificazione tematica e date precise");
     await cityButton.click();
     assert.ok(await page.locator("#events-container details").filter({hasText:"La Notte di Hermes"}).count(),"Hermes a Cerignola");
-    assert.ok(await page.locator("#events-container details").filter({hasText:"Menù di Capodanno – Ossobuco"}).count(),"Ossobuco a Cerignola");
+    assert.equal(await page.locator("#events-container details").filter({hasText:"Menù di Capodanno – Ossobuco"}).count(),0,"Ossobuco: giorno non confermato, fuori dal filtro Capodanno");
+    assert.ok(await page.evaluate(()=>tuttiEventiAttivi.some(ev=>ev.titolo.includes("Menù di Capodanno – Ossobuco"))),"Ossobuco rimane nell’agenda generale");
     assert.equal(await page.locator("#csf-new-year-count").textContent(),await page.locator("#events-container details").count()+" eventi");
     await allFilter.click();
     await page.locator("#clear-selected-date").click();
