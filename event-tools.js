@@ -6,9 +6,34 @@ function strumenti(){
  function titoloVisibile(ev){
    const titolo=String(ev?.titolo??"");
    const separatore=titolo.indexOf("|");
-   if(separatore<0||!norm(ev?.citta))return titolo;
-   const resto=titolo.slice(separatore+1).trim();
-   return resto&&norm(titolo.slice(0,separatore))===norm(ev.citta)?resto:titolo;
+   let out=separatore>=0&&norm(ev?.citta)&&norm(titolo.slice(0,separatore))===norm(ev.citta)&&titolo.slice(separatore+1).trim()?titolo.slice(separatore+1).trim():titolo;
+   // Modifica solo la visualizzazione, non il permalink o l'identità di moderazione.
+   if(ev?.fonteUrl==="https://xceed.me/it/barletta/event/venerdi-25-dicembre-natale-atrio22-con-deeza-peppe-dipace/252261")return "Natale Atrio22 – Deeza & Peppe Dipace";
+   if(ev?.fonteUrl==="https://xceed.me/it/barletta/event/concerto-di-natale-con-ceralacca-live-aftershow-domenica-20-dicembre-2026/256316")return "Concerto di Natale con Ceralacca live e aftershow";
+   if(ev?.fonteUrl==="https://www.andriaviva.it/notizie/apre-le-porte-il-villaggio-di-babbo-natale-poi-gli-open-day-e-il-concerto-in-cattedrale-entra-nel-vivo-il-natale-dell-i-c-jannuzzi-mons-di-donna-di-andria/")return "Open day – Scuola Mons. Di Donna";
+   if(norm(out)==="concerto di natale"||norm(out)==="capodanno in piazza")out+=" – "+(ev.luogo||ev.citta);
+   if(ev?.citta==="Cerignola"&&norm(out)==="biagio izzo finche giudice non ci separi")return "Biagio Izzo – Finché giudice non ci separi";
+   return out;
+ }
+ function luogoVisibile(ev){
+   const l=norm(ev?.luogo);
+   if(l.replace(/ /g,"")==="atrio22")return "Atrio22";
+   if(l==="divine club invernale")return "Divine Club – Invernale";
+   if(!l||l==="pubblico")return "Luogo da confermare";
+   return ev.luogo;
+ }
+ function prezzo(ev){
+   const t=String(ev?.costo||"").replace(/\s+/g," ").trim();
+   if(/^(?:gratis|gratuit[oa]|ingresso (?:libero|gratuito))$/i.test(t))return {label:"Gratis",min:0};
+   if(/^gratuit[oa]; alcuni incontri a numero chiuso$/i.test(t))return {label:"Gratis · alcuni incontri a numero chiuso",min:0};
+   if(/^(?:prezzo )?su richiesta\b/i.test(t))return {label:"Prezzo su richiesta",min:null};
+   if(/^(?:a pagamento|ingresso a pagamento|consulta (?:la )?biglietteria)\b/i.test(t)&&!/\d+\s*€/.test(t))return {label:"A pagamento · importo da verificare",min:null};
+   const euro=t.replace(/€\s*(\d+(?:[.,]\d+)?)/g,"$1 €").replace(/(\d)\s*(?:€|euro\b)/gi,"$1 €");
+   if(/\d+\s*€/.test(euro)){
+     const m=euro.match(/^(?:da )?(\d+(?:[.,]\d+)?)\s*€/i);
+     return {label:euro,min:m?Number(m[1].replace(",",".")):null};
+   }
+   return {label:"Prezzo da verificare",min:null};
  }
  const key=ev=>[ev.tipoContenuto||"evento",ev.titolo||"",ev.citta||"",ev.dataInizio||"",ev.luogo||""].join("|").toLowerCase();
  // Normalizza i riferimenti alle locandine locali già salvati prima della migrazione.
@@ -161,8 +186,8 @@ function strumenti(){
  // Serate è una categoria editoriale, non un sinonimo di "dopo le 18".
  function evening(ev){
    if(!ev||ev.tipoContenuto==="esperienza"||norm(ev.categoria)!=="locali serate")return false;
-   const title=norm(ev.titolo);
-   if(/\b(?:pranzo|brunch|matinee|laboratori?\w*|bambin\w*|sagra)\b/.test(title))return false;
+   const title=norm(ev.titolo),note=norm(ev.dataTesto);
+   if(/\b(?:pranzo|brunch|matinee|laboratori?\w*|bambin\w*|sagra)\b/.test(title)||/\b(?:evento diurno|attivita diurna|solo diurno|mattina|pranzo|matinee)\b/.test(note))return false;
    const start=fasciaOraria(ev)?.[0];
    return !start||start>="18:00"||start<="04:00";
  }
@@ -171,6 +196,7 @@ function strumenti(){
  function tonight(ev,day){
    if(!ev||!overlaps(ev,day,day))return false;
    const start=fasciaOraria(ev),testo=[ev.dataTesto,ev.descrizione].join(" ");
+   if(/\b(?:evento diurno|attivita diurna|solo diurno)\b/.test(norm(ev.dataTesto)))return false;
    if(ev.dataInizio===(ev.dataFine||ev.dataInizio)){
      if(start)return start[0]>="18:00"||Boolean(start[1]&&start[1]>="18:00")||(evening(ev)&&start[0]<="04:00");
      return evening(ev)&&!/\b(?:pranzo|mattina|pomeriggio)\b/i.test(ev.titolo);
@@ -292,7 +318,7 @@ function strumenti(){
    if(!ricorrente&&!/teatro|spettacoli/.test(norm(ev.categoria))&&!/^teatro /.test(luogo))return "";
    return [norm(ev.citta),luogo,titolo].join("|");
  }
- return {serie,norm,slug,titoloVisibile,fasciaOraria,intervalloEvento,dataCompleta,incongruenzaGiorno,capodanno,key,id,publicAsset,overlaps,weekend,duplicate,dedup,quality,evening,tonight,appEventUrl,shareUrl,weekendShareUrl,weekendDigest,tappeWeekend,discoteca,vitaNotturna,statoTemporale,prioritaScoperta};
+ return {serie,norm,slug,titoloVisibile,luogoVisibile,prezzo,fasciaOraria,intervalloEvento,dataCompleta,incongruenzaGiorno,capodanno,key,id,publicAsset,overlaps,weekend,duplicate,dedup,quality,evening,tonight,appEventUrl,shareUrl,weekendShareUrl,weekendDigest,tappeWeekend,discoteca,vitaNotturna,statoTemporale,prioritaScoperta};
 }
 const CsfEventTools = strumenti();
 if (typeof module !== "undefined" && module.exports) module.exports=CsfEventTools;
