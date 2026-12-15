@@ -1416,8 +1416,8 @@ async function verificaStaseraCerignola(browser, errors) {
       ];
       return {order:items.sort(ordinaEventiAgenda).map(e=>e.titolo),vetrina:items.filter(serataMovida).map(e=>e.titolo)};
     });
-    assert.deepEqual(movida.order,["A ieri","Z DJ set","A mostra","Pranzo","Karaoke","A teatro","Z live music","A concerto"]);
-    assert.deepEqual(movida.vetrina,["Z DJ set","Karaoke","Z live music"]);
+    assert.deepEqual(movida.order,["A ieri","Z DJ set","A mostra","Pranzo","Karaoke","A teatro","A concerto","Z live music"]);
+    assert.deepEqual(movida.vetrina,["Z DJ set","Karaoke"],"La categoria Serate non include Musica & Concerti non riclassificati");
     assert.ok(await page.evaluate(()=>{
       const map=new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));
       const visibili=[...document.querySelectorAll("#events-container details")].map(el=>map.get(el.dataset.eventKey)).filter(Boolean);
