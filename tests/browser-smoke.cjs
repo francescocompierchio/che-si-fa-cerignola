@@ -501,6 +501,11 @@ async function verificaFiltriListeStatiche(browser){
     await page.goto(sito+"eventi/index.html");
     assert.equal(await page.locator("main > h2").first().innerText(),"Oggi a Cerignola");
     await page.locator('[name="zona"]').selectOption("locale");
+    await page.locator('[name="citta"]').selectOption("Trani");
+    assert.match(await page.locator("[data-csf-filter-status]").textContent(),/Zona e città sono incompatibili/);
+    assert.equal(await page.locator('[name="zona"]').inputValue(),"locale");
+    assert.equal(await page.locator('[name="citta"]').inputValue(),"Trani");
+    await page.locator('[name="citta"]').selectOption("");
     await page.locator('[name="categoria"]').selectOption("Musica & Concerti");
     await page.locator('[name="gratis"]').check();
     assert.deepEqual(await cards(),[ev.titolo]);
@@ -687,6 +692,7 @@ async function verificaStaseraCerignola(browser, errors) {
       "L’agenda conta gli eventi di domani anche partendo da Stasera filtrato per Cerignola");
     assert.match(await pulsanteDomani.innerText(), /Domani/i);
     await pulsanteDomani.focus();
+    page.once("dialog",async d=>{assert.match(d.message(),/sostituirlo con la nuova data/);await d.accept();});
     await page.keyboard.press("Enter");
     assert.equal(await pulsanteDomani.getAttribute("aria-pressed"), "true");
     assert.ok(await pulsanteDomani.evaluate(el => document.activeElement === el),
@@ -700,6 +706,7 @@ async function verificaStaseraCerignola(browser, errors) {
     const quickTomorrow=page.locator('[data-smart-filter="TOMORROW"]');
     assert.equal(await page.locator('[data-smart-filter="FREE"]').count(),1);
     assert.equal(await page.locator('[data-smart-filter="FREE"]').getAttribute("aria-pressed"),"false");
+    page.once("dialog",async d=>{assert.match(d.message(),/periodo già selezionato/);await d.accept();});
     await quickTomorrow.click();
     assert.equal(await quickTomorrow.getAttribute("aria-pressed"),"true");
     assert.equal(await page.locator("#csf-events-title").innerText(),"Cosa fare domani");
@@ -710,6 +717,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.locator("#quick-weekend").click();
     const lunedi = agenda.locator(".agenda-date-btn").nth(3);
     assert.match(await lunedi.innerText(), /1 evento/, "Il conteggio include anche i giorni fuori dal weekend attivo");
+    page.once("dialog",async d=>{assert.match(d.message(),/sostituirlo con la nuova data/);await d.accept();});
     await lunedi.click();
     assert.equal(await page.locator("#quick-weekend").getAttribute("aria-pressed"), "false");
     assert.deepEqual(await page.locator("#events-container details h3").allTextContents(), ["Evento di lunedì"]);
@@ -1265,6 +1273,13 @@ async function verificaStaseraCerignola(browser, errors) {
       }));
     }
     await allFilter.click();
+    for(const order of [[nightButton,tonightButton],[tonightButton,nightButton]]){
+      await allFilter.click();
+      for(const button of order)await button.click();
+      for(const button of order)assert.equal(await button.getAttribute("aria-pressed"),"true");
+      assert.equal(await page.locator("#events-container details").filter({hasText:"Test filtro serale"}).count(),1);
+    }
+    await allFilter.click();
     // Filtri indipendenti e ricerca recuperabile senza cancellare il termine.
     await page.evaluate(()=>{
       const fixture={tipoContenuto:"evento",titolo:"Test Gospel combinato",citta:"Cerignola",categoria:"Famiglie & Bambini",dataInizio:oggi,dataFine:oggi,dataTesto:"Ore 21:00",luogo:"Sala test",descrizione:"Per famiglie",costo:"Gratis",fonteUrl:"https://example.test/gospel"};
@@ -1307,6 +1322,7 @@ async function verificaStaseraCerignola(browser, errors) {
       return {a:{top:a.top,right:a.right,height:a.height},b:{top:b.top,left:b.left,height:b.height}};
     });
     assert.ok(Math.abs(shortcutsLayout.a.top-shortcutsLayout.b.top)<2&&shortcutsLayout.a.right<=shortcutsLayout.b.left&&shortcutsLayout.a.height>=44&&shortcutsLayout.b.height>=44,"Data e Capodanno affiancati");
+    page.once("dialog",async d=>{assert.match(d.message(),/sostituirlo con la nuova data/);await d.accept();});
     await capodannoRapido.click();
     assert.equal(await capodannoRapido.getAttribute("aria-pressed"),"true");
     assert.equal(await page.locator("#agenda-new-year").getAttribute("aria-pressed"),"true");
