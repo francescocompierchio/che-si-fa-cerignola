@@ -132,6 +132,12 @@ function revisiona(originale){
  if(ev.fonteUrl==="https://experience-app.com/evento/2411"&&ev.indirizzoMappa?.startsWith("Teatro Umberto Giordano,"))ev.luogo="Teatro Umberto Giordano";
  const sede=tools.norm(ev.luogo),titolo=tools.norm(ev.titolo);
  const sospendi=motivo=>({motivo,id});
+ // Fonte originale dell'edizione 2016, non una conferma del 2027.
+ if(ev.fonteUrl==="https://www.andriaviva.it/eventi/579-fiera-d-aprile/"&&ev.dataInizio==="2027-04-23")return sospendi("Edizione 2016: data 2027 non confermata");
+ if(ev.fonteUrl==="https://www.andriaviva.it/notizie/festival-della-legalita-di-andria-anteprima-7-edizione-ii-giornata-della-trasparenza/"&&ev.dataInizio==="2026-12-16")return sospendi("Incontro istituzionale per il personale comunale, fuori perimetro editoriale");
+ if(ev.fonteUrl==="https://www.andriaviva.it/notizie/apre-le-porte-il-villaggio-di-babbo-natale-poi-gli-open-day-e-il-concerto-in-cattedrale-entra-nel-vivo-il-natale-dell-i-c-jannuzzi-mons-di-donna-di-andria/"&&ev.dataInizio==="2026-12-15"){
+   Object.assign(ev,{luogo:"Scuola secondaria Mons. Di Donna",indirizzoMappa:"Scuola secondaria Mons. Di Donna, Andria",dataTesto:"Turni 16:30–18:00 e 18:00–19:30",descrizione:"Open day dell’istituto comprensivo Jannuzzi – Mons. Di Donna per famiglie e futuri alunni, con due turni pomeridiani. Il Villaggio di Babbo Natale è terminato il 14 dicembre; il concerto in Cattedrale è previsto il 19 dicembre."});
+ }
  if(/^(?:via (?:le )?candidature|via cambio|corso degli anni|quando\b|dove\b|a partire da\b|per informazioni\b|si terra\b|l evento\b|in occasione di\b)/.test(sede)||
     /\b(?:ospitera|si svolgera|vi aspettiamo|in programma|si esibira)\b/.test(sede))return sospendi("Sede da verificare");
  if(/\b(?:affidamento (?:diretto|del servizio|dei lavori)|gara d appalto|bando di gara|avviso pubblico per|cerca comparse|via (?:le )?candidature|indagine di mercato|determina dirigenziale|aggiudicazione|comunicato di servizio)\b/.test(titolo))return sospendi("Avviso non destinato agli spettatori");
