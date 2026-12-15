@@ -149,3 +149,9 @@ La revisione indipendente del titolare riguarda il solo diff della PR #345, cand
 La proposta applica le verifiche di pubblicazione ai derivati, conserva il dato originale nelle fonti e registra gli orari modificati. Cinque schede dello snapshot del 12 dicembre risultano da verificare. Rimangono consultabili le singole date delle serie e i rinvii verso schede attive. I contenuti fuori raggio sono segnalati. Nessun nuovo servizio, permesso, costo o modifica alle regole Firebase.
 
 Prima del rilascio sono richiesti la revisione del titolare, il riallineamento a main a diff invariato, il controllo dell’intero diff e tutti i collaudi sul candidato aggiornato. Dopo l’integrazione controllare la rigenerazione dei dati e il dominio. Non autorizza versioni differenti, push diretti o esclusioni dai test.
+
+## Revisione puntuale della protezione RTDB del 15 dicembre 2026
+
+La proposta per la PR #359 è limitata al ramo indicato in RTDB_BRANCH e ai 17 file del diff raw esatto in RTDB_DIFF. Riguarda soltanto i due contatori cumulativi, la separazione fra il registro editoriale riservato e la visibilità pubblica, la sincronizzazione, la documentazione e i test associati. Non estende il perimetro ordinario né modifica la configurazione delle credenziali.
+
+Il titolare esamina questa proposta separatamente dal codice. Dopo la sua approvazione riallineare la PR a main a diff invariato, ripetere tutte le verifiche sullo SHA aggiornato e confermare la sincronizzazione della vista prima di chiudere la lettura del registro. Il merge non applica le regole Firebase. Prima di pubblicarle verificare il database corretto e confrontare il diff con la versione attiva.

@@ -107,8 +107,13 @@ LISTE_VERIFICATE_RAW = (
     b':100644 100644 999d15ad8663165d9b9ba45c806215e51fd19f1e 8a8824f0af864bda424e4732742b773297e04d68 M\x00tests/seo-integrity.cjs\x00'
 )
 
+# PR #359, solo le modalità, i percorsi e i blob revisionati dal titolare.
+RTDB_BRANCH = "sviluppo/protezione-rtdb-20261215"
+RTDB_DIFF = "38bdec3780d23028c8c4f84bb4ab17fb6fba8a7ec92e5a7cff412f2ffc6a0a25"
+
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
+    rtdb = branch == RTDB_BRANCH and hashlib.sha256(raw).hexdigest() == RTDB_DIFF
     migration = branch == MIGRATION_BRANCH and hashlib.sha256(raw).hexdigest() == MIGRATION_DIFF
     # PR #187: eccezione una tantum, limitata al singolo workflow e ai blob esatti.
     counters = branch == "sviluppo/collaudo-soglia-online-20261203" and raw == (
@@ -149,7 +154,7 @@ def validate_raw(raw, branch=""):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
         if ((path not in ALLOWED and not migration and not counters and not moderation and
-             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate) or new != "100644" or
+             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
                 path in changed):
             raise ValueError("Modifica fuori perimetro: " + repr(path))
