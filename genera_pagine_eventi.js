@@ -235,7 +235,7 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  for(const spec of hubSpecs){
    const items=rows.filter(spec.match),file="hub-"+spec.id+".html",path="eventi/"+file,url=base+path;
    const indexable=items.length>=3&&new Set(items.map(x=>x.ev.dataInizio)).size>=2;
-   if(!indexable&&!oldHubs.has(file))continue;
+   if(!indexable&&!oldHubs.has(file)&&spec.id!=="serate")continue;
    const introTesto=spec.id==="serate"
      ? "DJ set, musica dal vivo e altri appuntamenti nei locali. Scopri cosa c’è stasera a Cerignola, le prossime serate e le date nei comuni vicini."
      : "Appuntamenti pubblicati nell'agenda di Che Si Fa Cerignola. Apri la scheda per controllare date, indirizzi, disponibilità e fonti.";
@@ -245,7 +245,7 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
    const focus=spec.id==="serate"?items.filter(x=>slug(x.ev.citta)==="cerignola"):items;
    const summary=oggiBox(spec.id==="serate"?focus.filter(x=>CsfEventTools.tonight(x.ev,oggi)):focus,spec.id==="serate"?"Serate a Cerignola oggi":"Appuntamenti di oggi",spec.id==="serate"?"Nessuna serata in città pubblicata per oggi. Consulta anche gli appuntamenti nei dintorni: l'agenda non comprende necessariamente tutte le iniziative.":"Non risultano appuntamenti pubblicati per oggi in questa sezione.");
    const next=prossimiBox(focus,spec.id==="serate"?"Prossime serate a Cerignola":"Prossimi appuntamenti");
-   const nightlife=isCity?items.filter(x=>/locali|serat/.test(slug(x.ev.categoria))).sort((a,b)=>a.ev.dataInizio.localeCompare(b.ev.dataInizio)):[];
+   const nightlife=isCity?items.filter(x=>CsfEventTools.evening(x.ev)).sort((a,b)=>a.ev.dataInizio.localeCompare(b.ev.dataInizio)):[];
    const nightlifeSection=nightlife.length?"<section><h2>Serate, locali e discoteche a "+esc(spec.label.replace(/^Eventi a /,""))+"</h2>"+compact(nightlife.slice(0,8))+"</section>":"";
    const body=intro+filtriListe(items,'tema')+'<details><summary>Oggi e prossimi appuntamenti</summary>'+summary+next+nightlifeSection+"</details><h2>"+(isCity?"Calendario del comune":"Tutti gli appuntamenti della categoria")+"</h2>"+(items.length?lista(items):"<p>Non risultano appuntamenti pubblicati in questa sezione. Consulta l'agenda completa per le altre proposte.</p>")+'<p><a href="'+base+'eventi/weekend.html">Eventi del fine settimana</a> · <a href="'+base+'eventi/cerignola.html">Agenda di Cerignola</a></p>';
    files[path]=layout(breve(spec.title,60),desc,url,body,breadcrumbs([...crumbsAgenda,[spec.label,url]])+(items.length?itemList(items):""),"",indexable);
@@ -269,7 +269,7 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  const capodanno=inStagione?rows.filter(({ev})=>CsfEventTools.capodanno(ev,fineAnno,primoAnno)):[];
  const capPath="eventi/hub-capodanno.html",capUrl=base+capPath;
  const capIndex=capodanno.length>=2;
- if(capIndex||oldHubs.has("hub-capodanno.html")){
+ { // URL stagionale stabile, anche senza eventi: noindex quando non indicizzabile.
    const titolo="Capodanno "+annoNuovo+" a Cerignola e dintorni";
    const locali=capodanno.filter(x=>slug(x.ev.citta)==="cerignola");
    const dintorni=capodanno.filter(x=>slug(x.ev.citta)!=="cerignola"&&Number.isFinite(distanza(x.ev))&&distanza(x.ev)<=50);
@@ -316,8 +316,8 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
    "BEGIN:VEVENT","UID:"+path.replace(/^eventi\//,"").replace(/\.html$/,"")+"@chesifacerignola",
    "DTSTAMP:"+icsDate(oggi)+"T000000Z",...(CsfEventTools.intervalloEvento(ev)?.ics||
      ["DTSTART;VALUE=DATE:"+icsDate(ev.dataInizio),"DTEND;VALUE=DATE:"+icsDate(dayAfter(ev.dataFine))]),
-   "SUMMARY:"+icsEsc(ev.titolo+" – "+ev.citta),"LOCATION:"+icsEsc(ev.indirizzoMappa&&!ev.indirizzoMappa.includes(ev.luogo)?ev.luogo+" – "+ev.indirizzoMappa:ev.indirizzoMappa||ev.luogo+", "+ev.citta),
-   "DESCRIPTION:"+icsEsc([quando(ev),breve(ev.descrizione,400),ev.costo?"Accesso: "+ev.costo:"","Verifica variazioni, orari e fonte nella scheda.",url].filter(Boolean).join("\n")),
+   "SUMMARY:"+icsEsc(CsfEventTools.titoloVisibile(ev)+" – "+ev.citta),"LOCATION:"+icsEsc(ev.indirizzoMappa&&!ev.indirizzoMappa.includes(ev.luogo)?ev.luogo+" – "+ev.indirizzoMappa:ev.indirizzoMappa||ev.luogo+", "+ev.citta),
+   "DESCRIPTION:"+icsEsc([quando(ev),breve(ev.descrizione,400),"Accesso: "+prezzoLista(ev).label,"Verifica variazioni, orari e fonte nella scheda.",url].filter(Boolean).join("\n")),
    "URL:"+url,"TRANSP:TRANSPARENT","END:VEVENT"]),"END:VCALENDAR"].map(fold).join("\r\n")+"\r\n";
  for(const row of rows){
    // La data di creazione viene aggiunta al momento del download, non a ogni rigenerazione HTML.
