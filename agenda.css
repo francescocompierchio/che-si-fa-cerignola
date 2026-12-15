@@ -76,3 +76,5 @@ main input{font:inherit;min-height:48px;min-width:0;flex:1 1 11rem;background:va
 .csf-series-links a{padding:5px 0}
 .cards .csf-list-cost{color:var(--accent)}
 .cards .csf-list-main-actions>*{flex:1 1 0}
+
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px}.footer-links a{display:inline-flex;align-items:center;text-align:center}.footer-signature{text-align:center;font-size:.76rem;line-height:1.5}.cards .csf-list-main-actions{margin-top:auto}.cards .csf-series-links{padding:5px 10px;margin:0}.cards .csf-series-links:not([open]){display:block}.cards .csf-series-links[open]{display:grid}.cards .csf-series-links a{display:block}.cards .csf-list-more{margin-top:0}.cards strong{overflow-wrap:break-word;hyphens:auto}

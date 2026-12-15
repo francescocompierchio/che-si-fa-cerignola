@@ -17,8 +17,8 @@ function verificheAgenda(eventi,tools){
     const percorso="https://comune.cerignola.fg.it/vivere-il-comune/eventi/";
     if(e.fonteUrl?.startsWith(percorso)&&annualita.get(e.fonteUrl.slice(percorso.length).replace(/\/$/,""))===e.dataInizio)
       aggiungi("Verificare l’anno della fonte comunale prima di confermare la data");
-    if(tools.dataCompleta(e).includes("Orario non comunicato"))aggiungi("Orario non comunicato");
-    else if(/orario? da (verificare|confermare)/i.test(e.dataTesto))aggiungi("Orari da verificare con l’organizzatore");
+    if(/orario? da (verificare|confermare)/i.test(e.dataTesto))aggiungi("Orari da verificare con l’organizzatore");
+    else if(tools.dataCompleta(e).includes("Orario da confermare"))aggiungi("Orario da confermare");
     const gruppo=e.dataInizio+"|"+tools.norm(e.citta);
     const altri=gruppi.get(gruppo)||[];
     const nome=tools.norm(tools.titoloVisibile(e)), titolo=parole(nome);

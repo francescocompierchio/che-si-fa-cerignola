@@ -6,9 +6,34 @@ function strumenti(){
  function titoloVisibile(ev){
    const titolo=String(ev?.titolo??"");
    const separatore=titolo.indexOf("|");
-   if(separatore<0||!norm(ev?.citta))return titolo;
-   const resto=titolo.slice(separatore+1).trim();
-   return resto&&norm(titolo.slice(0,separatore))===norm(ev.citta)?resto:titolo;
+   let out=separatore>=0&&norm(ev?.citta)&&norm(titolo.slice(0,separatore))===norm(ev.citta)&&titolo.slice(separatore+1).trim()?titolo.slice(separatore+1).trim():titolo;
+   // Modifica solo la visualizzazione, non il permalink o l'identità di moderazione.
+   if(ev?.fonteUrl==="https://xceed.me/it/barletta/event/venerdi-25-dicembre-natale-atrio22-con-deeza-peppe-dipace/252261")return "Natale Atrio22 – Deeza & Peppe Dipace";
+   if(ev?.fonteUrl==="https://xceed.me/it/barletta/event/concerto-di-natale-con-ceralacca-live-aftershow-domenica-20-dicembre-2026/256316")return "Concerto di Natale con Ceralacca live e aftershow";
+   if(ev?.fonteUrl==="https://www.andriaviva.it/notizie/apre-le-porte-il-villaggio-di-babbo-natale-poi-gli-open-day-e-il-concerto-in-cattedrale-entra-nel-vivo-il-natale-dell-i-c-jannuzzi-mons-di-donna-di-andria/")return "Open day – Scuola Mons. Di Donna";
+   if(norm(out)==="concerto di natale"||norm(out)==="capodanno in piazza")out+=" – "+(ev.luogo||ev.citta);
+   if(ev?.citta==="Cerignola"&&norm(out)==="biagio izzo finche giudice non ci separi")return "Biagio Izzo – Finché giudice non ci separi";
+   return out;
+ }
+ function luogoVisibile(ev){
+   const l=norm(ev?.luogo);
+   if(l.replace(/ /g,"")==="atrio22")return "Atrio22";
+   if(l==="divine club invernale")return "Divine Club – Invernale";
+   if(!l||l==="pubblico")return "Luogo da confermare";
+   return ev.luogo;
+ }
+ function prezzo(ev){
+   const t=String(ev?.costo||"").replace(/\s+/g," ").trim();
+   if(/^(?:gratis|gratuit[oa]|ingresso (?:libero|gratuito))$/i.test(t))return {label:"Gratis",min:0};
+   if(/^gratuit[oa]; alcuni incontri a numero chiuso$/i.test(t))return {label:"Gratis · alcuni incontri a numero chiuso",min:0};
+   if(/^(?:prezzo )?su richiesta\b/i.test(t))return {label:"Prezzo su richiesta",min:null};
+   if(/^(?:a pagamento|ingresso a pagamento|consulta (?:la )?biglietteria)\b/i.test(t)&&!/\d+\s*€/.test(t))return {label:"A pagamento · importo da verificare",min:null};
+   const euro=t.replace(/€\s*(\d+(?:[.,]\d+)?)/g,"$1 €").replace(/(\d)\s*(?:€|euro\b)/gi,"$1 €");
+   if(/\d+\s*€/.test(euro)){
+     const m=euro.match(/^(?:da )?(\d+(?:[.,]\d+)?)\s*€/i);
+     return {label:euro,min:m?Number(m[1].replace(",",".")):null};
+   }
+   return {label:"Prezzo da verificare",min:null};
  }
  const key=ev=>[ev.tipoContenuto||"evento",ev.titolo||"",ev.citta||"",ev.dataInizio||"",ev.luogo||""].join("|").toLowerCase();
  // Normalizza i riferimenti alle locandine locali già salvati prima della migrazione.
@@ -78,7 +103,7 @@ function strumenti(){
      if(ora<0)parti.shift();else parti[0]=parti[0].slice(ora);
    }
    const note=parti.filter(Boolean).join(" · ");
-   return giorni+(note?" · "+note:"")+(!fasciaOraria(ev)&&!/\borari(?:o)?\b|\b\d{1,2}:\d\d\b/i.test(note)?" · Orario non comunicato":"");
+   return giorni+(note?" · "+note.replace(/\bOrario (?:non comunicato|da annunciare|da verificare)\b/gi,"Orario da confermare"):"")+(!fasciaOraria(ev)&&!/\borari(?:o)?\b|\b\d{1,2}:\d\d\b/i.test(note)?" · Orario da confermare":"");
  }
  function incongruenzaGiorno(ev){
    if(!validDate(ev.dataInizio)||ev.dataInizio!==(ev.dataFine||ev.dataInizio))return "";
@@ -91,7 +116,10 @@ function strumenti(){
  function capodanno(ev,inizio,fine){
    if(!ev||ev.tipoContenuto==="esperienza"||!validDate(ev.dataInizio)||ev.dataInizio<inizio||ev.dataInizio>fine)return false;
    const ultimo=ev.dataFine||ev.dataInizio;
-   return ultimo>=ev.dataInizio&&ultimo<=fine&&/\b(?:capodanno|cenon[ei]|veglion[ei]|san silvestro|ultimo dell anno|fine anno|new year(?: s)?(?: eve| day)?|nye)\b/.test(norm([ev.titolo,ev.descrizione].join(" ")));
+   const testo=[ev.titolo,ev.dataTesto,ev.descrizione].join(" ");
+   if(/\b(?:giorno|data)\s+(?:e\s+orario\s+)?da\s+confermare\b/i.test(testo))return false;
+   const blackWhite=norm(ev.citta)==="barletta"&&norm(ev.luogo).replace(/ /g,"")==="atrio22"&&norm(ev.titolo)==="black white party atrio 22"&&ev.fonteUrl==="https://2night.it/8ddcba-/capodanno-2026-atrio-22.html";
+   return ultimo>=ev.dataInizio&&ultimo<=fine&&(blackWhite||/\b(?:capodanno|cenon[ei]|veglion[ei]|san silvestro|ultimo dell anno|fine anno|new year(?: s)?(?: eve| day)?|nye)\b/.test(norm([ev.titolo,ev.descrizione].join(" "))));
  }
  function duplicate(a,b){
  if(!a||!b||a.tipoContenuto==="esperienza"||b.tipoContenuto==="esperienza"||!norm(a.citta)||norm(a.citta)!==norm(b.citta)||!validDate(a.dataInizio)||a.dataInizio!==b.dataInizio||(a.dataFine||a.dataInizio)!==(b.dataFine||b.dataInizio))return false;
@@ -155,19 +183,30 @@ function strumenti(){
  }
  function dedup(list){const out=[];for(const ev of list)if(ev&&!out.some(x=>duplicate(x,ev)))out.push(ev);return out;}
  function quality(ev){return Number(!!ev.locandinaUrl)*2+Number(!!ev.luogo)+Number(String(ev.descrizione||"").length>=60)+Number(!!ev.costo&& !/non indicato|da definire/i.test(ev.costo));}
+ // Serate è una categoria editoriale, non un sinonimo di "dopo le 18".
  function evening(ev){
-   if(ev.tipoContenuto==="esperienza")return false;
-   const category=norm(ev.categoria),title=norm(ev.titolo),text=[ev.dataTesto,ev.descrizione].filter(Boolean).join(" ");
-   // Una festa per bambini o un laboratorio pomeridiano non è movida.
-   if(/\b(?:laboratori?\w*|festa|animazione)\b.*\b(?:bambin\w*|ragazz\w*)\b/.test(title))return false;
-   const start=text.match(/\b(?:dalle|start(?:\s+ore)?|inizio(?:\s+ore)?|ore|h)\s*([01]?\d|2[0-3])(?=[:.\s]|$)(?:[:.]([0-5]\d))?/i);
-   if(start)return Number(start[1])>=18 || Number(start[1])<=4&&/locali|serat/.test(category);
-   return /locali|serat/.test(category);
+   if(!ev||ev.tipoContenuto==="esperienza"||norm(ev.categoria)!=="locali serate")return false;
+   const title=norm(ev.titolo),note=norm(ev.dataTesto);
+   if(/\b(?:pranzo|brunch|matinee|laboratori?\w*|bambin\w*|sagra)\b/.test(title)||/\b(?:evento diurno|attivita diurna|solo diurno|mattina|pranzo|matinee)\b/.test(note))return false;
+   const start=fasciaOraria(ev)?.[0];
+   return !start||start>="18:00"||start<="04:00";
  }
+ // Stasera è un periodo, indipendente dalla categoria. Per i programmi
+ // plurimi conserviamo solo quelli con aperture serali documentate.
  function tonight(ev,day){
-   if(!overlaps(ev,day,day)||!evening(ev))return false;
-   // Una rassegna su più giorni non prova una serata in ciascuna data.
-   return ev.dataInizio===(ev.dataFine||ev.dataInizio)||/\b(?:ogni sera|tutte le sere|ogni giorno|tutti i giorni|quotidianamente)\b/i.test([ev.dataTesto,ev.descrizione].join(" "));
+   if(!ev||!overlaps(ev,day,day))return false;
+   const start=fasciaOraria(ev),testo=[ev.dataTesto,ev.descrizione].join(" ");
+   if(/\b(?:evento diurno|attivita diurna|solo diurno)\b/.test(norm(ev.dataTesto)))return false;
+   if(ev.dataInizio===(ev.dataFine||ev.dataInizio)){
+     if(start)return start[0]>="18:00"||Boolean(start[1]&&start[1]>="18:00")||(evening(ev)&&start[0]<="04:00");
+     return evening(ev)&&!/\b(?:pranzo|mattina|pomeriggio)\b/i.test(ev.titolo);
+   }
+   if(/\b(?:giorno|data)\s+(?:e\s+orario\s+)?da\s+confermare\b/i.test(testo))return false;
+   const range=/\b(?:dalle|ore)\s*(1[89]|2[0-3])[:.]([0-5]\d)\s*(?:alle|[–—-])\s*(?:ore\s*)?([01]?\d|2[0-3])[:.]([0-5]\d)/i;
+   // Programmi giornalieri e intervalli testuali verificati, non un orario di inaugurazione.
+   return (/\b(?:ogni sera|tutte le sere|ogni giorno|tutti i giorni|quotidianamente)\b/i.test(testo)&&
+      (evening(ev)||Boolean(start&&start[0]>="18:00")||range.test(testo)))||
+      (ev.fonteUrl==="https://www.viverecerignola.it/2026/12/11/cerignola-accende-le-feste-al-via-il-villaggio-di-babbo-natale-al-pala-dileo-e-natale-al-borgo-nel-centro-storico/228733/"&&norm(ev.titolo).startsWith("natale al borgo antico")&&day>="2026-12-14"&&day<="2026-12-17"&&range.test(testo));
  }
  function appEventUrl(ev,base){return base+"#evento="+encodeURIComponent(key(ev));}
  function shareUrl(ev,available,base){const candidate=base+"eventi/"+id(ev)+".html";return available.has(candidate)?candidate+"?apri=app":appEventUrl(ev,base);}
@@ -239,11 +278,7 @@ function strumenti(){
    const t=norm([ev.titolo,ev.luogo,ev.descrizione].join(" "));
    return /locali|serat/.test(norm(ev.categoria))&&/\b(?:discoteca|discoteche|club|dj|deejay|techno|house music|clubbing|dancefloor|dance floor|opening party|atrio22|aphelion|vyon)\b/.test(t);
  }
- function vitaNotturna(ev){
-   if(ev.tipoContenuto==="esperienza")return false;
-   const t=norm([ev.titolo,ev.luogo,ev.descrizione].join(" ")),cat=norm(ev.categoria);
-   return /locali|serat/.test(cat)||(/musica|concert|sagre|food|attivita/.test(cat)&&/\b(?:dj|karaoke|aperitivo musicale|cena spettacolo|live music|musica dal vivo|disco|discoteca|club night)\b/.test(t));
- }
+ function vitaNotturna(ev){return evening(ev);}
  // IN CORSO solo entro una fascia oraria esplicita, non da un semplice orario di inizio.
  function statoTemporale(ev,now=new Date()){
    const parti=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(now).map(p=>[p.type,p.value]));
@@ -274,6 +309,7 @@ function strumenti(){
    const titolo=norm(titoloVisibile(ev)).replace(/ (?:matinee |replica )?(?:per le scuole|scolastica|riservata alle scuole)$/,"");
    const luogo=norm(ev.luogo);
    if(!luogo||!titolo||!ev.citta)return "";
+   if(norm(ev.citta)==="cerignola"&&luogo==="ossobuco steakhouse restaurant"&&ev.fonteUrl==="https://www.instagram.com/p/DgfSaaqCFEt/"&&/^(?:menu di natale|pranzo di santo stefano|menu di capodanno) ossobuco\b/.test(titolo))return "cerignola|ossobuco|menu-festivita-2026";
    // Il calendario ufficiale del quiz include tappe in comuni diversi.
    if(titolo.startsWith("serata quiz il cervellone ")&&ev.fonteUrl?.startsWith("https://www.ilcervellone.it/dove-si-gioca/"))return "tour|il-cervellone";
    if(luogo==="teatro comunale lucio dalla"&&/^arlecchino( luana gramegna)?$/.test(titolo)&&
@@ -282,7 +318,7 @@ function strumenti(){
    if(!ricorrente&&!/teatro|spettacoli/.test(norm(ev.categoria))&&!/^teatro /.test(luogo))return "";
    return [norm(ev.citta),luogo,titolo].join("|");
  }
- return {serie,norm,slug,titoloVisibile,fasciaOraria,intervalloEvento,dataCompleta,incongruenzaGiorno,capodanno,key,id,publicAsset,overlaps,weekend,duplicate,dedup,quality,evening,tonight,appEventUrl,shareUrl,weekendShareUrl,weekendDigest,tappeWeekend,discoteca,vitaNotturna,statoTemporale,prioritaScoperta};
+ return {serie,norm,slug,titoloVisibile,luogoVisibile,prezzo,fasciaOraria,intervalloEvento,dataCompleta,incongruenzaGiorno,capodanno,key,id,publicAsset,overlaps,weekend,duplicate,dedup,quality,evening,tonight,appEventUrl,shareUrl,weekendShareUrl,weekendDigest,tappeWeekend,discoteca,vitaNotturna,statoTemporale,prioritaScoperta};
 }
 const CsfEventTools = strumenti();
 if (typeof module !== "undefined" && module.exports) module.exports=CsfEventTools;
