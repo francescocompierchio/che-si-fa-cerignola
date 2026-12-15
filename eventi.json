@@ -75,50 +75,6 @@
   },
   {
     "tipoContenuto": "evento",
-    "citta": "Andria",
-    "categoria": "Famiglie & Bambini",
-    "titolo": "Dal Villaggio di Babbo Natale al Concerto in Cattedrale: entra nel vivo il Natale del",
-    "dataTesto": "Mar 15 Dic 2026",
-    "dataInizio": "2026-12-15",
-    "dataFine": "2026-12-15",
-    "luogo": "pubblico",
-    "indirizzoMappa": "pubblico, Andria",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Dall’atmosfera magica del plesso Montessori agli incontri orientativi per le famiglie andriesi: tutti gli appuntamenti dell'istituto fino al 22 dicembre",
-    "fonteUrl": "https://www.andriaviva.it/notizie/apre-le-porte-il-villaggio-di-babbo-natale-poi-gli-open-day-e-il-concerto-in-cattedrale-entra-nel-vivo-il-natale-dell-i-c-jannuzzi-mons-di-donna-di-andria/"
-  },
-  {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/330201_20260915_083447.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Foggia",
-    "categoria": "Musica & Concerti",
-    "titolo": "Foggia | Christmas Vocal Harmony – SeiOttavi",
-    "dataTesto": "Mar 15 Dic 2026",
-    "dataInizio": "2026-12-15",
-    "dataFine": "2026-12-15",
-    "luogo": "Teatro Umberto Giordano",
-    "indirizzoMappa": "Teatro Umberto Giordano, Piazza Cesare Battisti, Foggia",
-    "costo": "A pagamento",
-    "descrizione": "La chiusura del secondo atto è affidata ai SeiOttavi – Orchestra a cappella con il progetto natalizio “Christmas Vocal Harmony”. Il concerto accompagnerà il pubblico in un viaggio nel pop internazionale e nelle…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/330209.html"
-  },
-  {
-    "raccoltaAutomatica": true,
-    "tipoContenuto": "evento",
-    "citta": "Manfredonia",
-    "categoria": "Locali & Serate",
-    "titolo": "Serata quiz Il Cervellone – SPRITZZERIA",
-    "dataTesto": "Mar 15 Dic 2026",
-    "dataInizio": "2026-12-15",
-    "dataFine": "2026-12-15",
-    "luogo": "SPRITZZERIA",
-    "indirizzoMappa": "SPRITZZERIA, Manfredonia",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=5&eventid=200136"
-  },
-  {
-    "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Attività diurne",
     "titolo": "Camper Europe Direct",
@@ -309,6 +265,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340833.html"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
     "categoria": "Locali & Serate",
@@ -320,10 +277,10 @@
     "indirizzoMappa": "COPA PAN PUB, Bisceglie",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=10&eventid=200250",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=10&eventid=200250"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -335,8 +292,7 @@
     "indirizzoMappa": "PAPONE 2.0, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=10&eventid=200282",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=10&eventid=200282"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338815_20261130_170221.jpg",
@@ -490,19 +446,19 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340764.html"
   },
   {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/332940_20261009_104621.jpg",
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340945_20261215_183724.jpg",
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "Foggia | Victoria Station con Gianmarco Saurino e Roberto Galano",
+    "titolo": "Foggia | Victoria Station – Gianmarco Saurino e Roberto Galano",
     "dataTesto": "Dal 18 Dic al 20 Dic 2026",
     "dataInizio": "2026-12-18",
     "dataFine": "2026-12-20",
     "luogo": "Teatro dei limoni",
     "indirizzoMappa": "Teatro dei limoni, Via Giardino 28, Foggia",
     "costo": "A pagamento",
-    "descrizione": "Fuori stagione arriva Victoria Station, con Gianmarco Saurino e Roberto Galano. Lo spettacolo si sviluppa attraverso una conversazione surreale tra un tassista e il suo radio-operatore, in un dialogo attraversato da…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332942.html"
+    "descrizione": "Victoria Station, tratto da Harold Pinter, torna sul palco del Teatro dei Limoni di Foggia con Gianmarco Saurino e Roberto Galano. Galano firma l’adattamento e la regia. Lo spettacolo è in programma venerdì 18 e sabato…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340945.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340769_20261214_135921.jpg",
