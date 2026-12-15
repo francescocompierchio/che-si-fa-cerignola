@@ -309,7 +309,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340833.html"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
     "categoria": "Locali & Serate",
@@ -321,10 +320,10 @@
     "indirizzoMappa": "COPA PAN PUB, Bisceglie",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=10&eventid=200250"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=10&eventid=200250",
+    "raccoltaAutomatica": true
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -336,7 +335,8 @@
     "indirizzoMappa": "PAPONE 2.0, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=10&eventid=200282"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=10&eventid=200282",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338815_20261130_170221.jpg",
