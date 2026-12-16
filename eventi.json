@@ -235,6 +235,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340774.html"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341013_20261216_120356.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Attività diurne",
+    "titolo": "Barletta | Nomenclature dello scarto",
+    "dataTesto": "Dal 17 Dic al 12 Gen 2027",
+    "dataInizio": "2026-12-17",
+    "dataFine": "2027-01-12",
+    "luogo": "Zerouno",
+    "indirizzoMappa": "Zerouno, Via Indipendenza, 27, Barletta",
+    "costo": "Ingresso libero",
+    "descrizione": "Il Bestiario Fantastico è una rassegna di opere immaginate e realizzate dalla poliedrica artista Arianna Loscialpo, pittrice, scultrice e maestra incisore che ha fatto dell'utilizzo del materiale povero una forma d'arte…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341013.html"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/337971_20261202_135504.jpg",
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
@@ -806,6 +821,20 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Orta Nova ospita domenica 20 dicembre 2026 la prima edizione de La Signora Settepanni, contest dedicato alla Pizza Dolce Settepanni, dolce della tradizione locale. L'appuntamento è in Largo ex Gesuitico a partire dalle…",
     "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/prima-edizione-della-signora-settepanni-215123"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Trani",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "A Carmelita arriva il Villaggio di Babbo Natale: una serata di festa per grandi e pic",
+    "dataTesto": "Dom 20 Dic 2026",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "luogo": "Piazza Cesare Battisti",
+    "indirizzoMappa": "Piazza Cesare Battisti, Trani",
+    "costo": "Gratuito",
+    "descrizione": "Il 20 dicembre animazione per i bambini e una proposta food per gli adulti, con spritz, panino con polpetta e stuzzicheria",
+    "fonteUrl": "https://www.traniviva.it/notizie/a-carmelita-arriva-il-villaggio-di-babbo-natale-una-serata-di-festa-per-grandi-e-piccini/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340714_20261214_125448.jpg",
