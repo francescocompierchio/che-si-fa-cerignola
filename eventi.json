@@ -431,6 +431,22 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340561.html"
   },
   {
+    "organizzatore": "UP Lounge Bar",
+    "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/fc71b607d8fe0a0f37bf2ada05630165b08e9c7d-1600x900.png?w=1200&h=630&fit=crop&q=80",
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Locali & Serate",
+    "titolo": "Ceniamo, Cantiamo & Balliamo – Cena spettacolo e DJ set all’UP",
+    "dataTesto": "Ven 18 Dic 2026 · Ore 20:30",
+    "dataInizio": "2026-12-18",
+    "dataFine": "2026-12-18",
+    "luogo": "Up Lounge Bar",
+    "indirizzoMappa": "Up Lounge Bar, Corso Manfredi 248, 71043 Manfredonia (FG), FG",
+    "costo": "Gratuito",
+    "descrizione": "Venerdì 18 dicembre 2026, l’UP Food & Cocktails Club di Manfredonia ospita 𝐂𝐞𝐧𝐢𝐚𝐦𝐨, 𝐂𝐚𝐧𝐭𝐢𝐚𝐦𝐨 & 𝐁𝐚𝐥𝐥𝐢𝐚𝐦𝐨, una serata organizzata in collaborazione con Enjoy Eventi, che unisce gastronomia, musica e intrattenimento. La…",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/ceniamo-cantiamo-balliamo-cena-spettacolo-e-dj-set-allup-manfredonia-18-dicembre-2026/"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/",
     "tipoContenuto": "evento",
     "citta": "Foggia",
@@ -535,6 +551,21 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Venerdì 18 dicembre, la giovane pianista pugliese sarà protagonista di una serata in cui la grande musica incontra la solidarietà",
     "fonteUrl": "https://www.traniviva.it/notizie/talenti-pugliesi-carmela-scarpa-in-concerto-per-la-solidarieta/"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340999_20261216_092237.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Attività diurne",
+    "titolo": "Cerignola | Ceripunk Atto 2 con Ozone Dehumanizer, Hambone e Rashco",
+    "dataTesto": "Sab 19 Dic 2026",
+    "dataInizio": "2026-12-19",
+    "dataFine": "2026-12-19",
+    "luogo": "Spazio Aperto Cerignola",
+    "indirizzoMappa": "Spazio Aperto Cerignola",
+    "costo": "Ingresso libero",
+    "descrizione": "Sabato 19 dicembre 2026, dalle ore 21, lo Spazio Aperto di Cerignola, presso il Cercat di via Urbe, angolo via La Spezia, ospita Ceripunk Atto 2, il primo appuntamento pubblico interamente ideato e autogestito da…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340999.html"
   },
   {
     "organizzatore": "Pro Loco Orta Nova APS",
@@ -883,6 +914,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338995.html"
   },
   {
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-karaparty-divine-2026-12-23.webp",
+    "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Locali & Serate",
+    "titolo": "Karaparty x 24 Mila Baci Karaoke",
+    "dataTesto": "Mer 23 Dic 2026",
+    "dataInizio": "2026-12-23",
+    "dataFine": "2026-12-23",
+    "luogo": "Divine Club",
+    "indirizzoMappa": "Divine Club, Bisceglie, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/karaparty-x-24-mila-baci-karaoke/"
+  },
+  {
     "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Andria",
@@ -910,6 +956,21 @@
     "costo": "Consulta la fonte",
     "descrizione": "Serata nel calendario ufficiale KODO con Deeza. Orari e condizioni di ingresso da verificare con il locale.",
     "fonteUrl": "https://www.kodocollective.it/"
+  },
+  {
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-futura-divine-2026-12-25.webp",
+    "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Locali & Serate",
+    "titolo": "Futura con Reznik",
+    "dataTesto": "Ven 25 Dic 2026 · Ore 23:00",
+    "dataInizio": "2026-12-25",
+    "dataFine": "2026-12-25",
+    "luogo": "Divine Club",
+    "indirizzoMappa": "Divine Club, Bisceglie, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/futura-con-reznik/"
   },
   {
     "raccoltaAutomatica": true,
@@ -970,6 +1031,21 @@
     "costo": "A pagamento",
     "descrizione": "Durante le festività il Teatro dei Limoni presenta I fantasmi di Dickens, nuovo testo di Christian Di Furia, già vincitore del Premio Riccione per il teatro e del Premio Hystrio. Lo spettacolo si inserisce nel percorso…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332943.html"
+  },
+  {
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-house-devotion-divine-2026-12-26.webp",
+    "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Locali & Serate",
+    "titolo": "House Devotion",
+    "dataTesto": "Sab 26 Dic 2026 · Ore 21:00",
+    "dataInizio": "2026-12-26",
+    "dataFine": "2026-12-26",
+    "luogo": "Divine Club",
+    "indirizzoMappa": "Divine Club, Bisceglie, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/house-devotion/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340685_20261214_001257.jpg",
@@ -1090,6 +1166,22 @@
     "costo": "A pagamento",
     "descrizione": "Concerto sinfonico di Capodanno inaugura la 43ª Stagione Musicale del Teatro Curci con l’Orchestra Sinfonica Suoni del Sud, diretta per la prima volta nella storia del teatro da Emilia Di Pasquale. L’appuntamento propone",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331494.html"
+  },
+  {
+    "organizzatore": "REMA aps e La Traccia Nascosta",
+    "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/5c0e3958d33c914f57d762005f887501cf333fd6-1600x900.png?w=1200&h=630&fit=crop&q=80",
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Locali & Serate",
+    "titolo": "Off the Groove – Live Music & DJ Set a La Traccia Nascosta",
+    "dataTesto": "Mer 30 Dic 2026 · Ore 21:00",
+    "dataInizio": "2026-12-30",
+    "dataFine": "2026-12-30",
+    "luogo": "La Traccia Nascosta",
+    "indirizzoMappa": "La Traccia Nascosta, Via San Francesco 66, 71043 Manfredonia (FG), FG",
+    "costo": "Gratuito",
+    "descrizione": "Mercoledì 30 dicembre 2026, dalle ore 21:00, 𝐋𝐚 𝐓𝐫𝐚𝐜𝐜𝐢𝐚 𝐍𝐚𝐬𝐜𝐨𝐬𝐭𝐚 di Manfredonia ospita 𝐎𝐟𝐟 𝐭𝐡𝐞 𝐆𝐫𝐨𝐨𝐯𝐞, il format musicale prodotto da REMA APS che mette al centro gli artisti e le loro performance, in un’atmosfera…",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/off-the-groove-live-music-dj-set-a-la-traccia-nascosta-manfredonia-30-dicembre-2026/"
   },
   {
     "raccoltaAutomatica": true,
