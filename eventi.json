@@ -75,50 +75,6 @@
   },
   {
     "tipoContenuto": "evento",
-    "citta": "Andria",
-    "categoria": "Famiglie & Bambini",
-    "titolo": "Dal Villaggio di Babbo Natale al Concerto in Cattedrale: entra nel vivo il Natale del",
-    "dataTesto": "Mar 15 Dic 2026",
-    "dataInizio": "2026-12-15",
-    "dataFine": "2026-12-15",
-    "luogo": "pubblico",
-    "indirizzoMappa": "pubblico, Andria",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Dall’atmosfera magica del plesso Montessori agli incontri orientativi per le famiglie andriesi: tutti gli appuntamenti dell'istituto fino al 22 dicembre",
-    "fonteUrl": "https://www.andriaviva.it/notizie/apre-le-porte-il-villaggio-di-babbo-natale-poi-gli-open-day-e-il-concerto-in-cattedrale-entra-nel-vivo-il-natale-dell-i-c-jannuzzi-mons-di-donna-di-andria/"
-  },
-  {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/330201_20260915_083447.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Foggia",
-    "categoria": "Musica & Concerti",
-    "titolo": "Foggia | Christmas Vocal Harmony – SeiOttavi",
-    "dataTesto": "Mar 15 Dic 2026",
-    "dataInizio": "2026-12-15",
-    "dataFine": "2026-12-15",
-    "luogo": "Teatro Umberto Giordano",
-    "indirizzoMappa": "Teatro Umberto Giordano, Piazza Cesare Battisti, Foggia",
-    "costo": "A pagamento",
-    "descrizione": "La chiusura del secondo atto è affidata ai SeiOttavi – Orchestra a cappella con il progetto natalizio “Christmas Vocal Harmony”. Il concerto accompagnerà il pubblico in un viaggio nel pop internazionale e nelle…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/330209.html"
-  },
-  {
-    "raccoltaAutomatica": true,
-    "tipoContenuto": "evento",
-    "citta": "Manfredonia",
-    "categoria": "Locali & Serate",
-    "titolo": "Serata quiz Il Cervellone – SPRITZZERIA",
-    "dataTesto": "Mar 15 Dic 2026",
-    "dataInizio": "2026-12-15",
-    "dataFine": "2026-12-15",
-    "luogo": "SPRITZZERIA",
-    "indirizzoMappa": "SPRITZZERIA, Manfredonia",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=5&eventid=200136"
-  },
-  {
-    "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Attività diurne",
     "titolo": "Camper Europe Direct",
@@ -130,6 +86,20 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Quanto sono chiare le informazioni su questa pagina?",
     "fonteUrl": "https://comune.cerignola.fg.it/vivere-il-comune/eventi/camper-europe-direct/"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Attività diurne",
+    "titolo": "Il Marconi apre le porte alle famiglie: Open Day il 16 e 17 dicembre",
+    "dataTesto": "Mer 16 Dic 2026",
+    "dataInizio": "2026-12-16",
+    "dataFine": "2026-12-16",
+    "luogo": "corso delle due giornate le famiglie avranno anche",
+    "indirizzoMappa": "corso delle due giornate le famiglie avranno anche, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Due pomeriggi dedicati alla scuola dell'infanzia e alla primaria, con laboratori, attività e la possibilità di conoscere da vicino gli ambienti e l'offerta formativa dell'istituto",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/il-marconi-apre-le-porte-alle-famiglie-open-day-il-16-e-17-dicembre/"
   },
   {
     "raccoltaAutomatica": true,
@@ -178,6 +148,20 @@
   },
   {
     "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Musica & Concerti",
+    "titolo": "Concerto-meditazione per riscoprire il mistero del Natale alla Basilica San Giuseppe",
+    "dataTesto": "Mer 16 Dic 2026",
+    "dataInizio": "2026-12-16",
+    "dataFine": "2026-12-16",
+    "luogo": "Basilica San Giuseppe",
+    "indirizzoMappa": "Basilica San Giuseppe, Bisceglie",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "L'evento è promosso dalla fondazione Frammenti di Luce con Universo Salute",
+    "fonteUrl": "https://www.bisceglieviva.it/notizie/concerto-meditazione-riscoprire-mistero-natale-basilica-san-giuseppe/"
+  },
+  {
+    "tipoContenuto": "evento",
     "citta": "Andria",
     "categoria": "Attività diurne",
     "titolo": "Festival della Legalità di Andria – Anteprima 7ª Edizione - II Giornata della Traspar",
@@ -189,6 +173,20 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "“Trasparenza, buongoverno e valore pubblico”: in programma mercoledì 16 dicembre 2026",
     "fonteUrl": "https://www.andriaviva.it/notizie/festival-della-legalita-di-andria-anteprima-7-edizione-ii-giornata-della-trasparenza/"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Musica & Concerti",
+    "titolo": "Il gospel arriva in centro a Barletta: il Daunia Gospel Choir & Band in concerto",
+    "dataTesto": "Mer 16 Dic 2026",
+    "dataInizio": "2026-12-16",
+    "dataFine": "2026-12-16",
+    "luogo": "corso Vittorio Emanuele",
+    "indirizzoMappa": "corso Vittorio Emanuele, Barletta",
+    "costo": "Gratuito",
+    "descrizione": "Appuntamento domenica alle 12 alla Cassa Armonica, in corso Vittorio Emanuele, con la formazione diretta da Agostino Ruscillo",
+    "fonteUrl": "https://www.barlettaviva.it/notizie/il-gospel-arriva-in-centro-a-barletta-il-daunia-gospel-choir-band-in-concerto/"
   },
   {
     "organizzatore": "Tartaruga Bar & Games",
@@ -236,6 +234,20 @@
     "fonteUrl": "https://www.cerignolaviva.it/notizie/torre-alemanna-accende-il-natale-di-borgo-liberta-un-mese-di-magie-e-sorprese/"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Attività diurne",
+    "titolo": "Il Marconi apre le porte alle famiglie: Open Day il 16 e 17 dicembre",
+    "dataTesto": "Gio 17 Dic 2026",
+    "dataInizio": "2026-12-17",
+    "dataFine": "2026-12-17",
+    "luogo": "corso delle due giornate le famiglie avranno anche",
+    "indirizzoMappa": "corso delle due giornate le famiglie avranno anche, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Due pomeriggi dedicati alla scuola dell'infanzia e alla primaria, con laboratori, attività e la possibilità di conoscere da vicino gli ambienti e l'offerta formativa dell'istituto",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/il-marconi-apre-le-porte-alle-famiglie-open-day-il-16-e-17-dicembre/"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340774_20261214_143530.jpg",
     "tipoContenuto": "evento",
     "citta": "Barletta",
@@ -249,6 +261,21 @@
     "costo": "Ingresso libero",
     "descrizione": "La scrittrice Anna Vera Viva presenta il suo ultimo libro. Edizioni Garzanti...",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340774.html"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341013_20261216_120356.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Attività diurne",
+    "titolo": "Barletta | Nomenclature dello scarto",
+    "dataTesto": "Dal 17 Dic al 12 Gen 2027",
+    "dataInizio": "2026-12-17",
+    "dataFine": "2027-01-12",
+    "luogo": "Zerouno",
+    "indirizzoMappa": "Zerouno, Via Indipendenza, 27, Barletta",
+    "costo": "Ingresso libero",
+    "descrizione": "Il Bestiario Fantastico è una rassegna di opere immaginate e realizzate dalla poliedrica artista Arianna Loscialpo, pittrice, scultrice e maestra incisore che ha fatto dell'utilizzo del materiale povero una forma d'arte…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341013.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/337971_20261202_135504.jpg",
@@ -293,7 +320,7 @@
     "indirizzoMappa": "COPA PAN PUB, Bisceglie",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=10&eventid=200250"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=7&eventid=200250"
   },
   {
     "raccoltaAutomatica": true,
@@ -308,7 +335,7 @@
     "indirizzoMappa": "PAPONE 2.0, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=10&eventid=200282"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=7&eventid=200282"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338815_20261130_170221.jpg",
@@ -387,6 +414,21 @@
     "fonteUrl": "https://www.cerignolaviva.it/notizie/rocco-hunt-protagonista-del-concerto-finale-de-la-notte-fantastica-2026-a-cerignola/"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340926_20261215_181557.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Andria",
+    "categoria": "Musica & Concerti",
+    "titolo": "Andria | CONCERTI A CORTE - De.Stradis + Bouganville Live",
+    "dataTesto": "Ven 18 Dic 2026",
+    "dataInizio": "2026-12-18",
+    "dataFine": "2026-12-18",
+    "luogo": "Officina San Domenico",
+    "indirizzoMappa": "Officina San Domenico, via Sant'Angelo dei Meli, 36, Andria",
+    "costo": "10 €",
+    "descrizione": "🏰 CONCERTI A CORTE De.Stradis Live Bouganville Live Cuenzo selezione musicale Nel Medioevo chi conosceva la fame e la fatica sognava il Paese della Cuccagna. Noi è lì che vogliamo passare questo Natale, a rovesciare il…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340926.html"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340711_20261214_124823.jpg",
     "tipoContenuto": "evento",
     "citta": "Andria",
@@ -432,6 +474,22 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340561.html"
   },
   {
+    "organizzatore": "UP Lounge Bar",
+    "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/fc71b607d8fe0a0f37bf2ada05630165b08e9c7d-1600x900.png?w=1200&h=630&fit=crop&q=80",
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Locali & Serate",
+    "titolo": "Ceniamo, Cantiamo & Balliamo – Cena spettacolo e DJ set all’UP",
+    "dataTesto": "Ven 18 Dic 2026 · Ore 20:30",
+    "dataInizio": "2026-12-18",
+    "dataFine": "2026-12-18",
+    "luogo": "Up Lounge Bar",
+    "indirizzoMappa": "Up Lounge Bar, Corso Manfredi 248, 71043 Manfredonia (FG), FG",
+    "costo": "Gratuito",
+    "descrizione": "Venerdì 18 dicembre 2026, l’UP Food & Cocktails Club di Manfredonia ospita 𝐂𝐞𝐧𝐢𝐚𝐦𝐨, 𝐂𝐚𝐧𝐭𝐢𝐚𝐦𝐨 & 𝐁𝐚𝐥𝐥𝐢𝐚𝐦𝐨, una serata organizzata in collaborazione con Enjoy Eventi, che unisce gastronomia, musica e intrattenimento. La…",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/ceniamo-cantiamo-balliamo-cena-spettacolo-e-dj-set-allup-manfredonia-18-dicembre-2026/"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/",
     "tipoContenuto": "evento",
     "citta": "Foggia",
@@ -447,19 +505,19 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340764.html"
   },
   {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/332940_20261009_104621.jpg",
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340945_20261215_183724.jpg",
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "Foggia | Victoria Station con Gianmarco Saurino e Roberto Galano",
+    "titolo": "Foggia | Victoria Station – Gianmarco Saurino e Roberto Galano",
     "dataTesto": "Dal 18 Dic al 20 Dic 2026",
     "dataInizio": "2026-12-18",
     "dataFine": "2026-12-20",
     "luogo": "Teatro dei limoni",
     "indirizzoMappa": "Teatro dei limoni, Via Giardino 28, Foggia",
     "costo": "A pagamento",
-    "descrizione": "Fuori stagione arriva Victoria Station, con Gianmarco Saurino e Roberto Galano. Lo spettacolo si sviluppa attraverso una conversazione surreale tra un tassista e il suo radio-operatore, in un dialogo attraversato da…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332942.html"
+    "descrizione": "Victoria Station, tratto da Harold Pinter, torna sul palco del Teatro dei Limoni di Foggia con Gianmarco Saurino e Roberto Galano. Galano firma l’adattamento e la regia. Lo spettacolo è in programma venerdì 18 e sabato…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340945.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340769_20261214_135921.jpg",
@@ -521,7 +579,7 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=16&eventid=200342"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=12&eventid=200342"
   },
   {
     "tipoContenuto": "evento",
@@ -536,6 +594,26 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Venerdì 18 dicembre, la giovane pianista pugliese sarà protagonista di una serata in cui la grande musica incontra la solidarietà",
     "fonteUrl": "https://www.traniviva.it/notizie/talenti-pugliesi-carmela-scarpa-in-concerto-per-la-solidarieta/"
+  },
+  {
+    "artisti": [
+      "Ozone Dehumanizer",
+      "Hambone",
+      "Rashco"
+    ],
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340999_20261216_092237.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Musica & Concerti",
+    "titolo": "Cerignola | Ceripunk Atto 2 con Ozone Dehumanizer, Hambone e Rashco",
+    "dataTesto": "Sab 19 Dic 2026 · Ore 21:00",
+    "dataInizio": "2026-12-19",
+    "dataFine": "2026-12-19",
+    "luogo": "Spazio Aperto Cerignola",
+    "indirizzoMappa": "Cercat, via Urbe angolo via La Spezia, Cerignola",
+    "costo": "Ingresso libero",
+    "descrizione": "Concerto rap con Ozone Dehumanizer, Hambone e Rashco, organizzato dal collettivo Ceripunk allo Spazio Aperto.",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340999.html"
   },
   {
     "organizzatore": "Pro Loco Orta Nova APS",
@@ -689,7 +767,7 @@
     "fonteUrl": "https://experience-app.com/evento/2411"
   },
   {
-    "locandinaUrl": "https://images.xceed.me/events/banners/the-peak-1-barletta-xceed-square-1ac0.jpg?w=1920&h=1080&ar=16:9&fm=auto",
+    "locandinaUrl": "https://images.xceed.me/events/banners/the-peak-1-barletta-xceed-square-0f8b.jpg?w=1920&h=1080&ar=16:9&fm=auto",
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -702,6 +780,21 @@
     "costo": "Consulta la biglietteria",
     "descrizione": "Serata in club.",
     "fonteUrl": "https://xceed.me/it/barletta/event/the-peak-1/256420"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340984_20261215_202107.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Troia",
+    "categoria": "Attività diurne",
+    "titolo": "Troia | Festa del Volontariato",
+    "dataTesto": "Dal 19 Dic al 20 Dic 2026",
+    "dataInizio": "2026-12-19",
+    "dataFine": "2026-12-20",
+    "luogo": "Piazza Episcopio Troia",
+    "indirizzoMappa": "Piazza Episcopio Troia",
+    "costo": "A pagamento",
+    "descrizione": "La seconda edizione della Festa del Volontariato, promossa dal CSV Foggia con il patrocinio del Comune di Troia, si svolgerà sabato 19 e domenica 20 dicembre 2026 in Piazza Episcopio. Due giornate dedicate alla…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340984.html"
   },
   {
     "tipoContenuto": "evento",
@@ -745,6 +838,50 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Il Palazzo Gesuitico di Orta Nova ospita le opere del Concorso \"Il Presepe\": presepi originali e fatti a mano, realizzati da chi partecipa e messi in mostra per tutto il periodo delle feste. L'esposizione apre il 7…",
     "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/concorso-il-presepe-170003"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Canosa di Puglia",
+    "categoria": "Attività diurne",
+    "titolo": "Domani, presso le scuole \"Carella\" e \"Giovanni Paolo II\", ritorna la maratona Teletho",
+    "dataTesto": "Dom 20 Dic 2026",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "luogo": "piazza Ferrara",
+    "indirizzoMappa": "piazza Ferrara, Canosa di Puglia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "L'iniziativa proseguirà anche sabato 19 e domenica 20 dicembre 2026 in piazza Ferrara con nuove occasioni per sostenere la raccolta fondi",
+    "fonteUrl": "https://www.canosaviva.it/notizie/domani-presso-le-scuole-carella-e-giovanni-paolo-ii-ritorna-la-maratona-telethon/"
+  },
+  {
+    "organizzatore": "Comune di Orta Nova e Pro Loco",
+    "locandinaUrl": "https://puglia.piazzainfesta.it/locandina/41403",
+    "tipoContenuto": "evento",
+    "citta": "Orta Nova",
+    "categoria": "Attività diurne",
+    "titolo": "Prima edizione della Signora Settepanni",
+    "dataTesto": "Dom 20 Dic 2026 · Ore 10:30",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "luogo": "Largo ex Gesuitico",
+    "indirizzoMappa": "Largo ex Gesuitico, Orta Nova, Puglia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Orta Nova ospita domenica 20 dicembre 2026 la prima edizione de La Signora Settepanni, contest dedicato alla Pizza Dolce Settepanni, dolce della tradizione locale. L'appuntamento è in Largo ex Gesuitico a partire dalle…",
+    "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/prima-edizione-della-signora-settepanni-215123"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Trani",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "A Carmelita arriva il Villaggio di Babbo Natale: una serata di festa per grandi e pic",
+    "dataTesto": "Dom 20 Dic 2026",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "luogo": "Piazza Cesare Battisti",
+    "indirizzoMappa": "Piazza Cesare Battisti, Trani",
+    "costo": "Gratuito",
+    "descrizione": "Il 20 dicembre animazione per i bambini e una proposta food per gli adulti, con spritz, panino con polpetta e stuzzicheria",
+    "fonteUrl": "https://www.traniviva.it/notizie/a-carmelita-arriva-il-villaggio-di-babbo-natale-una-serata-di-festa-per-grandi-e-piccini/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340714_20261214_125448.jpg",
@@ -823,6 +960,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331506.html"
   },
   {
+    "raccoltaAutomatica": true,
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Locali & Serate",
+    "titolo": "Serata quiz Il Cervellone – SPRITZZERIA",
+    "dataTesto": "Mar 22 Dic 2026",
+    "dataInizio": "2026-12-22",
+    "dataFine": "2026-12-22",
+    "luogo": "SPRITZZERIA",
+    "indirizzoMappa": "SPRITZZERIA, Manfredonia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=20&eventid=200562"
+  },
+  {
     "locandinaUrl": "https://cerignola.gocity.it/library/foto/2016/calendario_eventi_natale_insieme_a_torre_alemanna.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
@@ -853,6 +1005,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338995.html"
   },
   {
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-karaparty-divine-2026-12-23.webp",
+    "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Locali & Serate",
+    "titolo": "Karaparty x 24 Mila Baci Karaoke",
+    "dataTesto": "Mer 23 Dic 2026",
+    "dataInizio": "2026-12-23",
+    "dataFine": "2026-12-23",
+    "luogo": "Divine Club",
+    "indirizzoMappa": "Divine Club, Bisceglie, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/karaparty-x-24-mila-baci-karaoke/"
+  },
+  {
     "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Andria",
@@ -880,6 +1047,21 @@
     "costo": "Consulta la fonte",
     "descrizione": "Serata nel calendario ufficiale KODO con Deeza. Orari e condizioni di ingresso da verificare con il locale.",
     "fonteUrl": "https://www.kodocollective.it/"
+  },
+  {
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-futura-divine-2026-12-25.webp",
+    "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Locali & Serate",
+    "titolo": "Futura con Reznik",
+    "dataTesto": "Ven 25 Dic 2026 · Ore 23:00",
+    "dataInizio": "2026-12-25",
+    "dataFine": "2026-12-25",
+    "luogo": "Divine Club",
+    "indirizzoMappa": "Divine Club, Bisceglie, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/futura-con-reznik/"
   },
   {
     "raccoltaAutomatica": true,
@@ -912,6 +1094,21 @@
     "fonteUrl": "https://bandtop.it/events/incanto-acustico-live-bclub-sport-bar-25-dicembre-2026/"
   },
   {
+    "locandinaUrl": "https://images.xceed.me/events/banners/luma-club-presents-la-casa-del-perreo-barletta-xceed-square-a3df.png?w=1920&h=1080&ar=16:9&fm=auto",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Locali & Serate",
+    "titolo": "Luma Club presents LA CASA DEL PERREO",
+    "dataTesto": "Ven 25 Dic 2026 · Ore 23:59",
+    "dataInizio": "2026-12-25",
+    "dataFine": "2026-12-25",
+    "luogo": "Luma Club",
+    "indirizzoMappa": "Viale Regina Elena 100, Barletta",
+    "costo": "Consulta la biglietteria",
+    "descrizione": "Serata in club.",
+    "fonteUrl": "https://xceed.me/it/barletta/event/luma-club-presents-la-casa-del-perreo/256662"
+  },
+  {
     "locandinaUrl": "https://images.xceed.me/events/banners/venerdi-25-dicembre-natale-atrio22-con-deeza-peppe-dipace-barletta-xceed-square-3927.jpg?w=1920&h=1080&ar=16:9&fm=auto",
     "tipoContenuto": "evento",
     "citta": "Barletta",
@@ -940,6 +1137,21 @@
     "costo": "A pagamento",
     "descrizione": "Durante le festività il Teatro dei Limoni presenta I fantasmi di Dickens, nuovo testo di Christian Di Furia, già vincitore del Premio Riccione per il teatro e del Premio Hystrio. Lo spettacolo si inserisce nel percorso…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332943.html"
+  },
+  {
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-house-devotion-divine-2026-12-26.webp",
+    "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Locali & Serate",
+    "titolo": "House Devotion",
+    "dataTesto": "Sab 26 Dic 2026 · Ore 21:00",
+    "dataInizio": "2026-12-26",
+    "dataFine": "2026-12-26",
+    "luogo": "Divine Club",
+    "indirizzoMappa": "Divine Club, Bisceglie, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/house-devotion/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340685_20261214_001257.jpg",
@@ -1047,6 +1259,20 @@
     "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/concorso-il-presepe-170003"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Attività diurne",
+    "titolo": "Abìlia apre le porte a Barletta: il 29 dicembre open day dedicato alla fisioterapia e",
+    "dataTesto": "Mar 29 Dic 2026",
+    "dataInizio": "2026-12-29",
+    "dataFine": "2026-12-29",
+    "luogo": "via Brunelleschi 34",
+    "indirizzoMappa": "via Brunelleschi 34, Barletta",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "In via Brunelleschi 34, la dottoressa Antonella Tatò presenterà il suo studio e il proprio approccio personalizzato",
+    "fonteUrl": "https://www.barlettaviva.it/notizie/abilia-apre-le-porte-a-barletta-il-29-dicembre-open-day-dedicato-alla-fisioterapia-e-al-benessere-della-colonna/"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/331494_20260925_172652.jpg",
     "tipoContenuto": "evento",
     "citta": "Barletta",
@@ -1060,6 +1286,22 @@
     "costo": "A pagamento",
     "descrizione": "Concerto sinfonico di Capodanno inaugura la 43ª Stagione Musicale del Teatro Curci con l’Orchestra Sinfonica Suoni del Sud, diretta per la prima volta nella storia del teatro da Emilia Di Pasquale. L’appuntamento propone",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331494.html"
+  },
+  {
+    "organizzatore": "REMA aps e La Traccia Nascosta",
+    "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/5c0e3958d33c914f57d762005f887501cf333fd6-1600x900.png?w=1200&h=630&fit=crop&q=80",
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Locali & Serate",
+    "titolo": "Off the Groove – Live Music & DJ Set a La Traccia Nascosta",
+    "dataTesto": "Mer 30 Dic 2026 · Ore 21:00",
+    "dataInizio": "2026-12-30",
+    "dataFine": "2026-12-30",
+    "luogo": "La Traccia Nascosta",
+    "indirizzoMappa": "La Traccia Nascosta, Via San Francesco 66, 71043 Manfredonia (FG), FG",
+    "costo": "Gratuito",
+    "descrizione": "Mercoledì 30 dicembre 2026, dalle ore 21:00, 𝐋𝐚 𝐓𝐫𝐚𝐜𝐜𝐢𝐚 𝐍𝐚𝐬𝐜𝐨𝐬𝐭𝐚 di Manfredonia ospita 𝐎𝐟𝐟 𝐭𝐡𝐞 𝐆𝐫𝐨𝐨𝐯𝐞, il format musicale prodotto da REMA APS che mette al centro gli artisti e le loro performance, in un’atmosfera…",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/off-the-groove-live-music-dj-set-a-la-traccia-nascosta-manfredonia-30-dicembre-2026/"
   },
   {
     "raccoltaAutomatica": true,
@@ -1228,6 +1470,21 @@
     "costo": "Consulta la biglietteria",
     "descrizione": "Serata in club.",
     "fonteUrl": "https://xceed.me/it/barletta/event/luma-new-years-eve/254346"
+  },
+  {
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-red-carpet-divine-2026-12-31.webp",
+    "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Locali & Serate",
+    "titolo": "New Year’s Eve – Red Carpet",
+    "dataTesto": "Gio 31 Dic 2026 · Ore 21:00",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "luogo": "Divine Club",
+    "indirizzoMappa": "Divine Club, Bisceglie, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/new-years-eve-red-carpet/"
   },
   {
     "tipoContenuto": "evento",
