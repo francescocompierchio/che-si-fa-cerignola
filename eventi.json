@@ -148,6 +148,20 @@
   },
   {
     "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Musica & Concerti",
+    "titolo": "Concerto-meditazione per riscoprire il mistero del Natale alla Basilica San Giuseppe",
+    "dataTesto": "Mer 16 Dic 2026",
+    "dataInizio": "2026-12-16",
+    "dataFine": "2026-12-16",
+    "luogo": "Basilica San Giuseppe",
+    "indirizzoMappa": "Basilica San Giuseppe, Bisceglie",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "L'evento è promosso dalla fondazione Frammenti di Luce con Universo Salute",
+    "fonteUrl": "https://www.bisceglieviva.it/notizie/concerto-meditazione-riscoprire-mistero-natale-basilica-san-giuseppe/"
+  },
+  {
+    "tipoContenuto": "evento",
     "citta": "Andria",
     "categoria": "Attività diurne",
     "titolo": "Festival della Legalità di Andria – Anteprima 7ª Edizione - II Giornata della Traspar",
@@ -805,6 +819,20 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Il Palazzo Gesuitico di Orta Nova ospita le opere del Concorso \"Il Presepe\": presepi originali e fatti a mano, realizzati da chi partecipa e messi in mostra per tutto il periodo delle feste. L'esposizione apre il 7…",
     "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/concorso-il-presepe-170003"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Canosa di Puglia",
+    "categoria": "Attività diurne",
+    "titolo": "Domani, presso le scuole \"Carella\" e \"Giovanni Paolo II\", ritorna la maratona Teletho",
+    "dataTesto": "Dom 20 Dic 2026",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "luogo": "piazza Ferrara",
+    "indirizzoMappa": "piazza Ferrara, Canosa di Puglia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "L'iniziativa proseguirà anche sabato 19 e domenica 20 dicembre 2026 in piazza Ferrara con nuove occasioni per sostenere la raccolta fondi",
+    "fonteUrl": "https://www.canosaviva.it/notizie/domani-presso-le-scuole-carella-e-giovanni-paolo-ii-ritorna-la-maratona-telethon/"
   },
   {
     "organizzatore": "Comune di Orta Nova e Pro Loco",

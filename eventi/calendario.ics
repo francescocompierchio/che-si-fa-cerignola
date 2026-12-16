@@ -253,6 +253,25 @@ URL:https://chesifacerignola.it/eventi/trani-2026-12-05-trani-sere-d-incant
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:bisceglie-2026-12-16-concerto-meditazione-per-riscoprire-il-mistero-del
+ -natale-alla-basilica-san-giuseppe@chesifacerignola
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Concerto-meditazione per riscoprire il mistero del Natale alla Basi
+ lica San Giuseppe – Bisceglie
+LOCATION:Basilica San Giuseppe\, Bisceglie
+DESCRIPTION:mercoledì 16 dicembre 2026 · Orario non comunicato\nL'evento 
+ è promosso dalla fondazione Frammenti di Luce con Universo Salute\nAccess
+ o: Non specificato nella fonte\nVerifica variazioni\, orari e fonte nella 
+ scheda.\nhttps://chesifacerignola.it/eventi/bisceglie-2026-12-16-concerto-
+ meditazione-per-riscoprire-il-mistero-del-natale-alla-basilica-san-giusepp
+ e.html
+URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-16-concerto-medita
+ zione-per-riscoprire-il-mistero-del-natale-alla-basilica-san-giuseppe.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-17-candle-night-concerto-a-lume-di-candela@chesifacer
  ignola
 DTSTAMP:20261216T000000Z
@@ -1050,6 +1069,26 @@ DESCRIPTION:domenica 20 dicembre 2026 · Orario non comunicato\nConcerto di
  le.html
 URL:https://chesifacerignola.it/eventi/san-ferdinando-di-puglia-2026-12-20-
  concerto-di-natale.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:canosa-di-puglia-2026-12-20-domani-presso-le-scuole-carella-e-giovanni-
+ paolo-ii-ritorna-la-maratona-teletho@chesifacerignola
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Domani\, presso le scuole "Carella" e "Giovanni Paolo II"\, ritorna
+  la maratona Teletho – Canosa di Puglia
+LOCATION:piazza Ferrara\, Canosa di Puglia
+DESCRIPTION:domenica 20 dicembre 2026 · Orario non comunicato\nL'iniziativ
+ a proseguirà anche sabato 19 e domenica 20 dicembre 2026 in piazza Ferrar
+ a con nuove occasioni per sostenere la raccolta fondi\nAccesso: Non specif
+ icato nella fonte\nVerifica variazioni\, orari e fonte nella scheda.\nhttp
+ s://chesifacerignola.it/eventi/canosa-di-puglia-2026-12-20-domani-presso-l
+ e-scuole-carella-e-giovanni-paolo-ii-ritorna-la-maratona-teletho.html
+URL:https://chesifacerignola.it/eventi/canosa-di-puglia-2026-12-20-domani-p
+ resso-le-scuole-carella-e-giovanni-paolo-ii-ritorna-la-maratona-teletho.ht
+ ml
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
