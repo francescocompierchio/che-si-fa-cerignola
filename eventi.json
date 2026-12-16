@@ -596,18 +596,23 @@
     "fonteUrl": "https://www.traniviva.it/notizie/talenti-pugliesi-carmela-scarpa-in-concerto-per-la-solidarieta/"
   },
   {
+    "artisti": [
+      "Ozone Dehumanizer",
+      "Hambone",
+      "Rashco"
+    ],
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340999_20261216_092237.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
-    "categoria": "Attività diurne",
+    "categoria": "Musica & Concerti",
     "titolo": "Cerignola | Ceripunk Atto 2 con Ozone Dehumanizer, Hambone e Rashco",
-    "dataTesto": "Sab 19 Dic 2026",
+    "dataTesto": "Sab 19 Dic 2026 · Ore 21:00",
     "dataInizio": "2026-12-19",
     "dataFine": "2026-12-19",
     "luogo": "Spazio Aperto Cerignola",
-    "indirizzoMappa": "Spazio Aperto Cerignola",
+    "indirizzoMappa": "Cercat, via Urbe angolo via La Spezia, Cerignola",
     "costo": "Ingresso libero",
-    "descrizione": "Sabato 19 dicembre 2026, dalle ore 21, lo Spazio Aperto di Cerignola, presso il Cercat di via Urbe, angolo via La Spezia, ospita Ceripunk Atto 2, il primo appuntamento pubblico interamente ideato e autogestito da…",
+    "descrizione": "Concerto rap con Ozone Dehumanizer, Hambone e Rashco, organizzato dal collettivo Ceripunk allo Spazio Aperto.",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340999.html"
   },
   {
