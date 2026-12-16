@@ -1166,6 +1166,23 @@ URL:https://chesifacerignola.it/eventi/barletta-2026-12-22-barletta-my-way-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:manfredonia-2026-12-22-serata-quiz-il-cervellone-spritzzeria@chesifacer
+ ignola
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Serata quiz Il Cervellone – SPRITZZERIA – Manfredonia
+LOCATION:SPRITZZERIA\, Manfredonia
+DESCRIPTION:martedì 22 dicembre 2026 · Orario non comunicato\nQuiz dal vi
+ vo Il Cervellone. Orari e modalità di accesso da verificare presso il loc
+ ale.\nAccesso: Non specificato nella fonte\nVerifica variazioni\, orari e 
+ fonte nella scheda.\nhttps://chesifacerignola.it/eventi/manfredonia-2026-1
+ 2-22-serata-quiz-il-cervellone-spritzzeria.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-22-serata-quiz-i
+ l-cervellone-spritzzeria.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-23-luna-park-e-truccabimbi-torre-alemanna@chesifaceri
  gnola
 DTSTAMP:20261216T000000Z

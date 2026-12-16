@@ -955,6 +955,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331506.html"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Locali & Serate",
+    "titolo": "Serata quiz Il Cervellone – SPRITZZERIA",
+    "dataTesto": "Mar 22 Dic 2026",
+    "dataInizio": "2026-12-22",
+    "dataFine": "2026-12-22",
+    "luogo": "SPRITZZERIA",
+    "indirizzoMappa": "SPRITZZERIA, Manfredonia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=20&eventid=200562",
+    "raccoltaAutomatica": true
+  },
+  {
     "locandinaUrl": "https://cerignola.gocity.it/library/foto/2016/calendario_eventi_natale_insieme_a_torre_alemanna.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
