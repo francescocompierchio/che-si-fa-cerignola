@@ -1496,6 +1496,25 @@ URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-29-concorso-il-pre
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2026-12-29-abilia-apre-le-porte-a-barletta-il-29-dicembre-open
+ -day-dedicato-alla-fisioterapia-e@chesifacerignola
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Abìlia apre le porte a Barletta: il 29 dicembre open day dedicato 
+ alla fisioterapia e – Barletta
+LOCATION:via Brunelleschi 34\, Barletta
+DESCRIPTION:martedì 29 dicembre 2026 · Orario non comunicato\nIn via Brun
+ elleschi 34\, la dottoressa Antonella Tatò presenterà il suo studio e il
+  proprio approccio personalizzato\nAccesso: Non specificato nella fonte\nV
+ erifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola
+ .it/eventi/barletta-2026-12-29-abilia-apre-le-porte-a-barletta-il-29-dicem
+ bre-open-day-dedicato-alla-fisioterapia-e.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-29-abilia-apre-le-p
+ orte-a-barletta-il-29-dicembre-open-day-dedicato-alla-fisioterapia-e.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-12-29-barletta-concerto-sinfonico-di-capodanno-emilia-di-
  pasquale@chesifacerignola
 DTSTAMP:20261216T000000Z
@@ -1718,6 +1737,21 @@ DESCRIPTION:giovedì 31 dicembre 2026 · Ore 21:00\nCena a base di pesce co
  -days.html
 URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-31-cenone-con-musi
  ca-dal-vivo-happy-days.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bisceglie-2026-12-31-new-year-s-eve-red-carpet@chesifacerignola
+DTSTAMP:20261216T000000Z
+DTSTART:20261231T200000Z
+SUMMARY:New Year’s Eve – Red Carpet – Bisceglie
+LOCATION:Divine Club\, Bisceglie\, BT\, Italia
+DESCRIPTION:giovedì 31 dicembre 2026 · Ore 21:00\nSerata pubblicata sul c
+ alendario Nightz. Verifica condizioni di ingresso e disponibilità con il 
+ locale.\nAccesso: Consulta la fonte\nVerifica variazioni\, orari e fonte n
+ ella scheda.\nhttps://chesifacerignola.it/eventi/bisceglie-2026-12-31-new-
+ year-s-eve-red-carpet.html
+URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-31-new-year-s-eve-
+ red-carpet.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
