@@ -175,6 +175,20 @@
     "fonteUrl": "https://www.andriaviva.it/notizie/festival-della-legalita-di-andria-anteprima-7-edizione-ii-giornata-della-trasparenza/"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Musica & Concerti",
+    "titolo": "Il gospel arriva in centro a Barletta: il Daunia Gospel Choir & Band in concerto",
+    "dataTesto": "Mer 16 Dic 2026",
+    "dataInizio": "2026-12-16",
+    "dataFine": "2026-12-16",
+    "luogo": "corso Vittorio Emanuele",
+    "indirizzoMappa": "corso Vittorio Emanuele, Barletta",
+    "costo": "Gratuito",
+    "descrizione": "Appuntamento domenica alle 12 alla Cassa Armonica, in corso Vittorio Emanuele, con la formazione diretta da Agostino Ruscillo",
+    "fonteUrl": "https://www.barlettaviva.it/notizie/il-gospel-arriva-in-centro-a-barletta-il-daunia-gospel-choir-band-in-concerto/"
+  },
+  {
     "organizzatore": "Tartaruga Bar & Games",
     "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/74d6a1601e3df109e628e7268c804ee429ca5cf2-1672x941.png?w=1200&h=630&fit=crop&q=80",
     "tipoContenuto": "evento",
@@ -748,7 +762,7 @@
     "fonteUrl": "https://experience-app.com/evento/2411"
   },
   {
-    "locandinaUrl": "https://images.xceed.me/events/banners/the-peak-1-barletta-xceed-square-1ac0.jpg?w=1920&h=1080&ar=16:9&fm=auto",
+    "locandinaUrl": "https://images.xceed.me/events/banners/the-peak-1-barletta-xceed-square-0f8b.jpg?w=1920&h=1080&ar=16:9&fm=auto",
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -1058,6 +1072,21 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Musica dal vivo. Per eventuali variazioni e informazioni consultare il calendario della fonte.",
     "fonteUrl": "https://bandtop.it/events/incanto-acustico-live-bclub-sport-bar-25-dicembre-2026/"
+  },
+  {
+    "locandinaUrl": "https://images.xceed.me/events/banners/luma-club-presents-la-casa-del-perreo-barletta-xceed-square-a3df.png?w=1920&h=1080&ar=16:9&fm=auto",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Locali & Serate",
+    "titolo": "Luma Club presents LA CASA DEL PERREO",
+    "dataTesto": "Ven 25 Dic 2026 · Ore 23:59",
+    "dataInizio": "2026-12-25",
+    "dataFine": "2026-12-25",
+    "luogo": "Luma Club",
+    "indirizzoMappa": "Viale Regina Elena 100, Barletta",
+    "costo": "Consulta la biglietteria",
+    "descrizione": "Serata in club.",
+    "fonteUrl": "https://xceed.me/it/barletta/event/luma-club-presents-la-casa-del-perreo/256662"
   },
   {
     "locandinaUrl": "https://images.xceed.me/events/banners/venerdi-25-dicembre-natale-atrio22-con-deeza-peppe-dipace-barletta-xceed-square-3927.jpg?w=1920&h=1080&ar=16:9&fm=auto",

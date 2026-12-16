@@ -178,6 +178,25 @@ URL:https://chesifacerignola.it/eventi/barletta-2026-12-16-barletta-il-lago
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2026-12-16-il-gospel-arriva-in-centro-a-barletta-il-daunia-gos
+ pel-choir-band-in-concerto@chesifacerignola
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Il gospel arriva in centro a Barletta: il Daunia Gospel Choir & Ban
+ d in concerto – Barletta
+LOCATION:corso Vittorio Emanuele\, Barletta
+DESCRIPTION:mercoledì 16 dicembre 2026 · Orario non comunicato\nAppuntame
+ nto domenica alle 12 alla Cassa Armonica\, in corso Vittorio Emanuele\, co
+ n la formazione diretta da Agostino Ruscillo\nAccesso: Gratuito\nVerifica 
+ variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/even
+ ti/barletta-2026-12-16-il-gospel-arriva-in-centro-a-barletta-il-daunia-gos
+ pel-choir-band-in-concerto.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-16-il-gospel-arriva
+ -in-centro-a-barletta-il-daunia-gospel-choir-band-in-concerto.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:andria-2026-12-16-andria-i-promessi-sposi-opera-moderna-con-la-regia-di
  -graziano-galatone@chesifacerignola
 DTSTAMP:20261216T000000Z
@@ -1371,6 +1390,22 @@ DESCRIPTION:venerdì 25 dicembre 2026 · Orario non comunicato\nSerata nel
  026-12-25-deeza-dj-set.html
 URL:https://chesifacerignola.it/eventi/barletta-2026-12-25-deeza-dj-set.htm
  l
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barletta-2026-12-25-luma-club-presents-la-casa-del-perreo@chesifacerign
+ ola
+DTSTAMP:20261216T000000Z
+DTSTART:20261225T225900Z
+SUMMARY:Luma Club presents LA CASA DEL PERREO – Barletta
+LOCATION:Luma Club – Viale Regina Elena 100\, Barletta
+DESCRIPTION:venerdì 25 dicembre 2026 · Ore 23:59\nLuma Club presents LA C
+ ASA DEL PERREO è in programma al Luma Club di Barletta.\nAccesso: Consult
+ a la biglietteria\nVerifica variazioni\, orari e fonte nella scheda.\nhttp
+ s://chesifacerignola.it/eventi/barletta-2026-12-25-luma-club-presents-la-c
+ asa-del-perreo.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-25-luma-club-presen
+ ts-la-casa-del-perreo.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
