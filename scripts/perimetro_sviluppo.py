@@ -109,7 +109,7 @@ LISTE_VERIFICATE_RAW = (
 
 # PR #359, solo le modalità, i percorsi e i blob revisionati dal titolare.
 AUDIT_BRANCH = "sviluppo/agenda-audit-20261215"
-AUDIT_DIFF = "6c321836c16449f1d0fc652963e76efd36582a26287e328a960e65297fe10856"
+AUDIT_DIFF = "8dee1d17ac7ce9706a13707d82dfb25e51f907b9d69f81f3f49cb7d38bf93899"
 RTDB_BRANCH = "sviluppo/protezione-rtdb-20261215"
 RTDB_DIFF = "38bdec3780d23028c8c4f84bb4ab17fb6fba8a7ec92e5a7cff412f2ffc6a0a25"
 
