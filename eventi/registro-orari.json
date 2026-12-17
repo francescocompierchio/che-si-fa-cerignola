@@ -12,5 +12,53 @@
     "verifica": "2026-12-12",
     "precedente": "20:00",
     "ora": "20:30"
+  },
+  {
+    "id": "cerignola-2026-12-17-il-marconi-apre-le-porte-alle-famiglie-open-day-il-16-e-17-dicembre",
+    "precedente": null,
+    "ora": "16:30–18:30",
+    "verifica": "2026-12-17",
+    "fonte": "https://www.cerignolaviva.it/notizie/il-marconi-apre-le-porte-alle-famiglie-open-day-il-16-e-17-dicembre/",
+    "metodo": "confronto automatico degli archivi"
+  },
+  {
+    "id": "cerignola-2026-12-12-cerignola-apre-il-villaggio-di-babbo-natale-magia-per-i-piu-piccoli",
+    "precedente": null,
+    "ora": "19:00–22:00",
+    "verifica": "2026-12-17",
+    "fonte": "https://www.cerignolaviva.it/notizie/cerignola-apre-il-villaggio-di-babbo-natale-magia-per-i-piu-piccoli/",
+    "metodo": "confronto automatico degli archivi"
+  },
+  {
+    "id": "cerignola-2026-12-17-biagio-izzo-finche-giudice-non-ci-separi",
+    "precedente": null,
+    "ora": "21:00",
+    "verifica": "2026-12-17",
+    "fonte": "https://romateatrocinema.it/?mec-events=finche-giudice-non-ci-separi&occurrence=2026-12-17",
+    "metodo": "confronto automatico degli archivi"
+  },
+  {
+    "id": "andria-2026-12-18-andria-dj-fest-day-1",
+    "precedente": null,
+    "ora": "19:30–23:30",
+    "verifica": "2026-12-17",
+    "fonte": "https://iltaccodibacco.it/puglia/eventi/340711.html",
+    "metodo": "confronto automatico degli archivi"
+  },
+  {
+    "id": "foggia-2026-12-18-foggia-vs-leggende-della-musica-christmas-edition-con-supremo-e-roberta-di-greg",
+    "precedente": null,
+    "ora": "21:00",
+    "verifica": "2026-12-17",
+    "fonte": "https://iltaccodibacco.it/puglia/eventi/340769.html",
+    "metodo": "confronto automatico degli archivi"
+  },
+  {
+    "id": "andria-2026-12-20-torna-la-musica-e-vita-il-20-dicembre-due-concerti-per-il-calcit-ad-andria",
+    "precedente": null,
+    "ora": "18:00",
+    "verifica": "2026-12-17",
+    "fonte": "https://www.andriaviva.it/notizie/torna-la-musica-e-vita-il-20-dicembre-due-concerti-per-il-calcit-ad-andria/",
+    "metodo": "confronto automatico degli archivi"
   }
 ]
