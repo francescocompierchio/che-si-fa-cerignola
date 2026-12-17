@@ -373,6 +373,7 @@ async function verificaPianoESeguiti(browser, errors) {
       ["Aperitivo · Apericena test","Cena · Cena spettacolo test","DJ set · DJ set test"]);
     await piano.getByRole("button",{name:"Salva le tappe"}).click();
     assert.ok(await piano.getByRole("button",{name:"Tappe già nei Salvati"}).isDisabled());
+    page.once("dialog",async d=>{assert.match(d.message(),/dal weekend ai salvati/);await d.accept();});
     await page.locator("#dock-saved").click();
     await piano.getByRole("heading",{name:"Il tuo programma salvato"}).waitFor();
     assert.equal(await piano.locator("li").count(),3);
@@ -941,6 +942,10 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.setViewportSize({width:393,height:852});
     await page.locator("#dock-weekend").click();
     assert.equal(await page.locator("#dock-weekend").getAttribute("aria-pressed"), "true");
+    page.once("dialog",async d=>{assert.match(d.message(),/dal weekend ai salvati/);await d.dismiss();});
+    await page.locator("#dock-saved").click();
+    assert.equal(await page.locator("#dock-weekend").getAttribute("aria-pressed"), "true");
+    page.once("dialog",async d=>{assert.match(d.message(),/dal weekend ai salvati/);await d.accept();});
     await page.locator("#dock-saved").click();
     assert.equal(await page.locator("#dock-saved").getAttribute("aria-pressed"), "true");
     await page.locator("#dock-home").click();
@@ -1484,6 +1489,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.reload(); await page.locator("#events-container details").first().waitFor();
     await page.locator("#dock-saved").click();
     assert.equal(await page.locator("#events-container details").count(),1);
+    page.once("dialog",async d=>{assert.match(d.message(),/dai salvati al weekend/);await d.accept();});
     await page.locator("#dock-weekend").click();
     assert.ok(await page.locator("#weekend-share").isVisible());
     assert.ok(await page.locator("#events-container details").filter({hasText:"Il Sabato di ADE"}).count());

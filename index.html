@@ -4120,6 +4120,8 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     document.querySelectorAll(".smart-filter-btn").forEach(b=>b.addEventListener("click",()=>impostaFiltroSmart(b.dataset.smartFilter)));
     function impostaModalitaRapida(m){
       if(m==="WEEKEND"){
+        if(modalitaRapida==="WEEKEND")return;
+        if(modalitaRapida==="FAVORITES"&&!window.confirm("Vuoi passare dai salvati al weekend?"))return;
         if(!preparaDataFutura())return;
         if(dataSelezionata&&!window.confirm("Vuoi sostituire la data selezionata con il weekend?"))return;
         modalitaRapida=m;dataSelezionata=fineDataSelezionata="";
