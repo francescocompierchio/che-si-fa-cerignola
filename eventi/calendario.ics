@@ -1036,6 +1036,25 @@ URL:https://chesifacerignola.it/eventi/andria-2026-12-20-andria-dj-fest-day
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:andria-2026-12-20-torna-la-musica-e-vita-il-20-dicembre-due-concerti-pe
+ r-il-calcit-ad-andria@chesifacerignola
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Torna “La musica è vita”: il 20 dicembre due concerti per il C
+ ALCIT ad Andria – Andria
+LOCATION:via Saliceti\, Andria
+DESCRIPTION:domenica 20 dicembre 2026 · Orario non comunicato\nElia ed Emm
+ anuele Sardano e la loro band all’auditorium "Mons. Di Donna" per la sol
+ idarietà\nAccesso: Non specificato nella fonte\nVerifica variazioni\, ora
+ ri e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/andria-2026-1
+ 2-20-torna-la-musica-e-vita-il-20-dicembre-due-concerti-per-il-calcit-ad-a
+ ndria.html
+URL:https://chesifacerignola.it/eventi/andria-2026-12-20-torna-la-musica-e-
+ vita-il-20-dicembre-due-concerti-per-il-calcit-ad-andria.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:trani-2026-12-20-a-carmelita-arriva-il-villaggio-di-babbo-natale-una-se
  rata-di-festa-per-grandi-e-pic@chesifacerignola
 DTSTAMP:20261217T000000Z

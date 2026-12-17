@@ -859,6 +859,20 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/noche-de-gala-christmas-edition-by-sabor-diferente-academy-manfredonia-20-dicembre-2026/"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Andria",
+    "categoria": "Musica & Concerti",
+    "titolo": "Torna “La musica è vita”: il 20 dicembre due concerti per il CALCIT ad Andria",
+    "dataTesto": "Dom 20 Dic 2026",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "luogo": "via Saliceti",
+    "indirizzoMappa": "via Saliceti, Andria",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Elia ed Emmanuele Sardano e la loro band all’auditorium \"Mons. Di Donna\" per la solidarietà",
+    "fonteUrl": "https://www.andriaviva.it/notizie/torna-la-musica-e-vita-il-20-dicembre-due-concerti-per-il-calcit-ad-andria/"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/331506_20260925_172631.jpg",
     "tipoContenuto": "evento",
     "citta": "Barletta",
