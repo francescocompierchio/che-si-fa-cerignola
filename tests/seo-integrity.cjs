@@ -316,10 +316,13 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
   assert.ok(!completa({...esempio,dataFine:"2026-12-17"}).dataTesto);
   assert.equal(verifica([esempio],u)[0].motivo,"Orario da confermare");
   const titoli=[["Venerdì 25 Dicembre - Natale ATRIO22 con DEEZA & PEPPE DIPACE","Deeza DJ Set"],["Trani | Gospel Italian Singers e Sacha Thomas","Trani si accende con la musica Gospel: in piazza Duomo il concerto dei Gospel Italian"],
-    ["Hermosa – Puro Perreo","Hermosa Dj Kii / Don Rafaelo at Vyon Club"]];
+    ["Hermosa – Puro Perreo","Hermosa Dj Kii / Don Rafaelo at Vyon Club"],
+    ["Concerto di Natale con Ceralacca live + aftershow - Domenica 20 Dicembre 2026", "L'Altra Scena – Concerto di Natale con Ceralacca Band"],
+    ["Futura – Reznik / Dirty Channels", "Futura con Reznik"],
+    ["New Year's Eve – Capodanno 2027 al Divine Club", "New Year’s Eve – Red Carpet"]];
   for(const [i,p] of coppie.entries()){
     const [a,b]=[p.conserva,p.rinvia].map(([fonteUrl,luogo],j)=>({...esempio,titolo:titoli[i][j],citta:p.comune,
-      dataInizio:p.data||"2026-12-12",dataFine:p.data||"2026-12-12",dataTesto:j&&p.oraRinviataAssente?"":"Ore "+p.ora,fonteUrl,luogo}));
+      dataInizio:p.data||"2026-12-12",dataFine:p.data||"2026-12-12",dataTesto:j&&p.oraRinviataAssente?"":"Ore "+(j&&p.oraSecondaria||p.ora),fonteUrl,luogo}));
     assert.equal(riconcilia([b]).rinvii.size,0);
     assert.equal(riconcilia([a,{...b,luogo:"Altra sede"}]).rinvii.size,0);
     assert.equal(riconcilia([a,{...b,dataTesto:"Ore 18:15"}]).rinvii.size,0);

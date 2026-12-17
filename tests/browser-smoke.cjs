@@ -477,6 +477,15 @@ async function verificaFiltriListeStatiche(browser){
       return route.abort();
     });
     const cards=()=>page.locator("main > .cards:visible > li > a > strong").allTextContents();
+    await page.route(sito+"agenda.html",route=>route.fulfill({path:"agenda.html"}));
+    await page.route(sito+"weekend.html",route=>route.fulfill({path:"weekend.html"}));
+    await page.route(sito+"capodanno/",route=>route.fulfill({path:"capodanno/index.html",contentType:"text/html"}));
+    await page.route(sito+"eventi/",route=>route.fulfill({body:pages["eventi/index.html"],contentType:"text/html"}));
+    for(const [from,to] of [["agenda.html","eventi/"],["weekend.html","eventi/weekend.html"],["capodanno/","eventi/hub-capodanno.html"]]){
+      await page.goto(sito+from,{waitUntil:"commit"});
+      await page.waitForURL(sito+to,{timeout:5000});
+      assert.ok(await page.locator("footer a[href$='hub-capodanno.html']").isVisible());
+    }
     await page.goto(sito+"eventi/hub-capodanno.html");
     assert.ok(await page.locator("[data-csf-countdown]").isVisible());
     assert.match(await page.locator("[data-csf-filter-status]").textContent(),/3 eventi/);
@@ -1205,6 +1214,9 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.equal(await page.locator(".author-card, #btn-author-ig, a[href*='francesco_c_92']").count(),0);
     assert.ok((await firma.boundingBox()).height <= 72,"La firma deve restare compatta su mobile");
     assert.equal(await page.locator(".footer-links a:not([data-csf-public-page])").count(),8);
+    assert.ok(await page.locator(".footer-links a[href='eventi/hub-capodanno.html']").isVisible());
+    const pill=await page.locator("#csf-music-toggle").boundingBox();
+    assert.ok(pill&&pill.width>pill.height&&pill.height>=40,"Comando musica orizzontale");
     assert.equal(await page.getByRole("link",{name:"Sicurezza e segnalazioni",exact:true}).getAttribute("href"),"community-privacy.html#sicurezza-minori");
     assert.equal(await page.getByRole("link", {name: "Agenda degli eventi a Cerignola"}).getAttribute("href"), "eventi/cerignola.html");
     assert.equal(await page.getByRole("link", {name: "Serate e locali a Cerignola e dintorni"}).getAttribute("href"), "eventi/hub-serate.html");

@@ -60,6 +60,25 @@ const coppie=[
     rinvia:["https://www.ticketsms.it/event/Hermosa-Dj-Kii--Don-Rafaelo-At-Vyon-Club-Bisceglie-Idol-Club-12-12-2026","Idol Club","bisceglie-2026-12-12-hermosa-dj-kii-don-rafaelo-at-vyon-club"],
     conflitto:true
   }
+,
+  {
+    comune:"Barletta", data:"2026-12-20", ora:"21:00", oraSecondaria:"19:00",
+    conserva:["https://xceed.me/it/barletta/event/concerto-di-natale-con-ceralacca-live-aftershow-domenica-20-dicembre-2026/256316", "Atrio22", "barletta-2026-12-20-concerto-di-natale-con-ceralacca-live-aftershow-domenica-20-dicembre-2026"],
+    rinvia:["https://nightoutz.it/eventi/laltra-scena-concerto-di-natale-con-ceralacca-band/", "Atrio 22", "barletta-2026-12-20-l-altra-scena-concerto-di-natale-con-ceralacca-band"],
+    nota:"Concerto di Natale con i Ceralacca e aftershow. Xceed indica le 21:00, Nightoutz segnala le 19:00. Verifica l’apertura con Atrio22."
+  },
+  {
+    comune:"Bisceglie", data:"2026-12-25", ora:"21:30", oraSecondaria:"23:00",
+    conserva:["https://www.ticketsms.it/it/event/Futura-Reznik--Dirty-Channels-Bisceglie-Divine-Club-Invernale-25-12-2026", "Divine Club – Invernale", "bisceglie-2026-12-25-futura-reznik-dirty-channels"],
+    rinvia:["https://nightoutz.it/eventi/futura-con-reznik/", "Divine Club", "bisceglie-2026-12-25-futura-con-reznik"],
+    nota:"Futura con Reznik, Dirty Channels e Picca & Mars. TicketSms indica le 21:30, Nightoutz le 23:00. Verifica l’ingresso con il Divine Club."
+  },
+  {
+    comune:"Bisceglie", data:"2026-12-31", ora:"21:30", oraSecondaria:"21:00",
+    conserva:["https://www.ticketsms.it/it/event/New-Years-Eve-Capodanno-2027-Bisceglie-Divine-Club-Invernale-31-12-2026", "Divine Club – Invernale", "bisceglie-2026-12-31-new-year-s-eve-capodanno-2027-al-divine-club"],
+    rinvia:["https://nightoutz.it/eventi/new-years-eve-red-carpet/", "Divine Club", "bisceglie-2026-12-31-new-year-s-eve-red-carpet"],
+    nota:"Red Carpet al Divine Club con cena spettacolo e festa. Nightoutz indica le 21:00 e TicketSms le 21:30. Verifica con il locale l’orario della cena e cosa comprende il biglietto."
+  }
 ];
 
 function completa(ev){
@@ -76,11 +95,16 @@ function riconcilia(visibili){
   for(const p of coppie){
     const trova=([url,sede,id],secondario=false)=>visibili.find(e=>e.fonteUrl===url&&e.citta===p.comune&&e.luogo===sede&&
       e.dataInizio===(p.data||"2026-12-12")&&e.dataFine===e.dataInizio&&tools.id(e)===id&&
-      (tools.fasciaOraria(e)?.[0]===p.ora||(secondario&&p.oraRinviataAssente&&!tools.fasciaOraria(e))));
+      (tools.fasciaOraria(e)?.[0]===(secondario&&p.oraSecondaria||p.ora)||(secondario&&p.oraRinviataAssente&&!tools.fasciaOraria(e))));
     const a=trova(p.conserva), b=trova(p.rinvia,true);
     if(!a||!b)continue;
     const esito={...a};
     if(b.inEvidenza)esito.inEvidenza=true;
+    if(p.nota){
+      esito.descrizione=p.nota;
+      esito.fonteSecondaria=b.fonteUrl;
+      if(!esito.locandinaUrl&&b.locandinaUrl)esito.locandinaUrl=b.locandinaUrl;
+    }
     if(p.conflitto){
       esito.dataTesto="Orario da verificare · TicketSms 22:00 / Nightoutz 23:00";
       esito.descrizione="DJ Kii e Don Rafaelo a Bisceglie, in via Copenaghen 2. Nightoutz e il titolo su TicketSms indicano Vyon Club. Il campo del locale su TicketSms riporta Idol Club. Verifica l’orario di ingresso con il locale.";
@@ -123,13 +147,26 @@ function revisiona(originale){
      indirizzoMappa:"Via Chiesa Madre, Cerignola",descrizione:"Inaugurazione in via Chiesa Madre con il gruppo Abbasce e il presepe vivente di Neverland. Dal 14 al 17 dicembre le scuole animano il Borgo dalle 18:00 alle 20:00."});
  }
  if(ev.fonteUrl==="https://buzzeventmap.com/event/ade92b92-9080-4b5d-92fd-a8b90da25540"&&ev.dataInizio==="2026-12-17"&&ev.citta==="Cerignola"){
-   Object.assign(ev,{dataTesto:"Ore 21:00 · Apertura porte 20:30",costo:"A pagamento",luogo:"Roma Teatro Cinema",indirizzoMappa:"Roma Teatro Cinema, Corso Roma 49, Cerignola",fonteUrl:"https://romateatrocinema.it/?mec-events=finche-giudice-non-ci-separi&occurrence=2026-12-17",descrizione:"Biagio Izzo in una commedia in due atti diretta da Augusto Fornari, durata 90 minuti. Apertura porte alle 20:30, sipario alle 21:00. Biglietti tramite il sito del teatro; importo da verificare."});
+   Object.assign(ev,{dataTesto:"Ore 21:00 · Apertura porte 20:30",costo:"A pagamento · tutto esaurito",fonteSecondaria:"https://www.lanotiziaweb.it/biagio-izzo-al-roma-teatro-di-cerignola-doppio-sold-out-il-16-e-17-dicembre/",luogo:"Roma Teatro Cinema",indirizzoMappa:"Roma Teatro Cinema, Corso Roma 49, Cerignola",fonteUrl:"https://romateatrocinema.it/?mec-events=finche-giudice-non-ci-separi&occurrence=2026-12-17",descrizione:"Biagio Izzo in una commedia in due atti diretta da Augusto Fornari, durata 90 minuti. Apertura porte alle 20:30, sipario alle 21:00. Tutto esaurito secondo il comunicato del 15 dicembre."});
  }
  if(ev.citta==="Cerignola"&&ev.luogo==="Roma Teatro Cinema E…"&&ev.indirizzoMappa?.includes("Corso Roma, 49")){
    ev.luogo="Roma Teatro Cinema";
    ev.indirizzoMappa="Roma Teatro Cinema, Corso Roma 49, Cerignola";
  }
  if(ev.fonteUrl==="https://experience-app.com/evento/2411"&&ev.indirizzoMappa?.startsWith("Teatro Umberto Giordano,"))ev.luogo="Teatro Umberto Giordano";
+ // Correzioni vincolate all'edizione e alla fonte. Il titolo grezzo identifica ancora il permalink.
+ if(ev.fonteUrl==="https://iltaccodibacco.it/puglia/eventi/340711.html"&&ev.dataInizio==="2026-12-18")
+   Object.assign(ev,{dataTesto:"Ore 19:30–23:30",luogo:"Piazza Toniolo",costo:"Ingresso libero"});
+ if(ev.fonteUrl==="https://iltaccodibacco.it/puglia/eventi/340714.html"&&ev.dataInizio==="2026-12-20")
+   Object.assign(ev,{dataTesto:"Orario da confermare · programma 18:30, riepilogo 18:45",costo:"Ingresso libero"});
+ if(ev.fonteUrl==="https://iltaccodibacco.it/puglia/eventi/340769.html"&&ev.dataInizio==="2026-12-18")
+   Object.assign(ev,{dataTesto:"Ore 21:00 · Apertura porte 20:00",luogo:"Sala San Francesco, Chiesa Gesù e Maria"});
+ if(ev.fonteUrl==="https://iltaccodibacco.it/puglia/eventi/340485.html"&&ev.dataInizio==="2026-12-17"&&tools.norm(ev.titolo)==="putignano candle harmony")
+   Object.assign(ev,{citta:"Putignano",luogo:"Piazza Teatro",indirizzoMappa:"Piazza Teatro, Putignano",dataTesto:"Turni 18:00–19:00 e 20:45–21:45",costo:"Gratis con prenotazione",descrizione:"Concerto a lume di candela con quartetto d’archi. Prenotazione per i posti a sedere."});
+ if(ev.fonteUrl==="https://vivoeventi.com/prodotto/gran-cenone-di-capodanno-con-delitto-tettuccio-barletta/"&&ev.dataInizio==="2026-12-31")
+   Object.assign(ev,{descrizione:"Indagine a tavola da Tettuccio a Barletta. Dei 90 € a persona, 30 € si pagano online e 60 € al ristorante.",luogo:"Tettuccio"});
+ if(ev.fonteUrl==="https://vivoeventi.com/prodotto/gran-cenone-di-capodanno-con-delitto-da-italo-1966-foggia/"&&ev.dataInizio==="2026-12-31")
+   Object.assign(ev,{descrizione:"Cenone con indagine interattiva al ristorante Da Italo 1966 di Foggia. Prenotazioni tramite Vivo Eventi.",luogo:"Da Italo 1966"});
  const sede=tools.norm(ev.luogo),titolo=tools.norm(ev.titolo);
  const sospendi=motivo=>({motivo,id});
  // Fonte originale dell'edizione 2016, non una conferma del 2027.

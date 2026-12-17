@@ -1754,6 +1754,9 @@ main .nav-shortcuts .nav-tool {box-shadow:none;background:transparent;color:var(
   .csf-home-options .csf-new-year-shortcut:not([hidden]){min-height:50px}
   #events-container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}
   #events-container>details{min-width:0;margin:0}
+  #events-container:not(:has(>details[open]))>details{align-self:stretch}
+  #events-container:not(:has(>details[open]))>details:not([open]) summary:has(.csf-event-cover){height:100%;grid-template-rows:auto auto 1fr auto auto auto}
+  #events-container:not(:has(>details[open]))>details:not([open]) .toggle-hint{align-self:end}
   #events-container>.empty-state{grid-column:1/-1}
 }
 /* Instagram Locali: identità cromatica indipendente dal tema generale. */
@@ -2045,7 +2048,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         <a href="eventi/cerignola.html">Cerignola</a>
         <a href="eventi/weekend.html">Weekend</a>
         <a href="eventi/hub-serate.html">Serate e locali a Cerignola e dintorni</a>
-        <a href="eventi/hub-capodanno.html" data-csf-public-page="eventi/hub-capodanno.html" hidden>Capodanno</a>
+        <a href="eventi/hub-capodanno.html" data-csf-public-page="eventi/hub-capodanno.html">Capodanno</a>
         <a href="eventi/calendari.html">Calendari</a>
         <a href="collabora.html">Collabora con l’agenda</a>
         <a href="privacy.html">Privacy &amp; Cookie Policy</a>
@@ -2821,7 +2824,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     }
     function etichettaDistanza(ev){
       const km=distanzaAgenda(ev.citta);
-      if(km===Number.MAX_SAFE_INTEGER)return comuneAgenda(ev.citta)==="bari"?"Fuori raggio · Bari":"Distanza da verificare";
+      if(km===Number.MAX_SAFE_INTEGER)return ["bari","putignano"].includes(comuneAgenda(ev.citta))?"Fuori raggio · "+ev.citta:"Distanza da verificare";
       const distanza=km>50&&km<51?km.toFixed(1).replace(".",","):Math.round(km);
       return (km>50?"Fuori raggio · ":"")+"≈ "+distanza+" km da Cerignola (linea d’aria)";
     }
@@ -3481,7 +3484,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     let pagineEventoPubbliche = new Set();
     function collegaPaginaPubblica(link){
       const percorso = link.dataset.csfPublicPage;
-      const pubblicata = pagineEventoPubbliche.has(APP_URL + percorso);
+      const pubblicata = percorso==="eventi/hub-capodanno.html" || pagineEventoPubbliche.has(APP_URL + percorso);
       if(pubblicata) link.setAttribute("href", percorso);
       else link.removeAttribute("href");
       link.hidden = !pubblicata;
@@ -4111,14 +4114,24 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       if(modo==="FAMILY")filtroFamiglie=!filtroFamiglie;
       else if(modo==="FREE")filtroGratis=!filtroGratis;
       else if(modo==="NIGHT")filtroSerate=!filtroSerate;
-      else{const periodo=["NEXT7","TONIGHT","TOMORROW"].includes(modo);if(filtroSmart!==modo&&filtroSmart!=="ALL"&&!window.confirm("Vuoi sostituire il filtro "+({TONIGHT:"Stasera",TOMORROW:"Domani",NEXT7:"7 giorni",NATURE:"Natura",COUPLE:"A due",FRIENDS:"Con amici",CULTURE:"Cultura"}[filtroSmart]||filtroSmart)+"?"))return;if(periodo&&(dataSelezionata||modalitaRapida==="WEEKEND"||filtroOggi)&&!window.confirm("Vuoi sostituire il periodo già selezionato?"))return;filtroSmart=filtroSmart===modo?"ALL":modo;if(periodo){modalitaRapida="ALL";dataSelezionata="";fineDataSelezionata="";filtroOggi=false;}}
+      else{const periodo=["NEXT7","TONIGHT","TOMORROW"].includes(modo);if(filtroSmart!==modo&&filtroSmart!=="ALL"&&!window.confirm("Vuoi sostituire il filtro "+({TONIGHT:"Stasera",TOMORROW:"Domani",NEXT7:"7 giorni",NATURE:"Natura",COUPLE:"A due",FRIENDS:"Con amici",CULTURE:"Cultura"}[filtroSmart]||filtroSmart)+"?"))return;if(periodo&&(dataSelezionata||modalitaRapida==="WEEKEND"||filtroOggi)&&!window.confirm("Vuoi sostituire il periodo già selezionato?"))return;filtroSmart=filtroSmart===modo?"ALL":modo;if(periodo){if(modalitaRapida==="WEEKEND")modalitaRapida="ALL";dataSelezionata="";fineDataSelezionata="";filtroOggi=false;}}
       aggiornaComandiRapidi();renderEventi();
     }
     document.querySelectorAll(".smart-filter-btn").forEach(b=>b.addEventListener("click",()=>impostaFiltroSmart(b.dataset.smartFilter)));
-    function impostaModalitaRapida(m){modalitaRapida=m;filtroSmart="ALL";filtroAttivo=filtroCategoria=filtroRaggio="ALL";filtroSerate=filtroFamiglie=filtroGratis=filtroOggi=false;dataSelezionata="";fineDataSelezionata="";document.querySelectorAll(".filter-btn").forEach((b,i)=>b.classList.toggle("active",i===0));aggiornaComandiRapidi();renderEventi();}
+    function impostaModalitaRapida(m){
+      if(m==="WEEKEND"){
+        if(!preparaDataFutura())return;
+        if(dataSelezionata&&!window.confirm("Vuoi sostituire la data selezionata con il weekend?"))return;
+        modalitaRapida=m;dataSelezionata=fineDataSelezionata="";
+        aggiornaComandiRapidi();renderEventi();return;
+      }
+      modalitaRapida=m;filtroSmart="ALL";filtroAttivo=filtroCategoria=filtroRaggio="ALL";filtroSerate=filtroFamiglie=filtroGratis=filtroOggi=false;dataSelezionata="";fineDataSelezionata="";document.querySelectorAll(".filter-btn").forEach((b,i)=>b.classList.toggle("active",i===0));aggiornaComandiRapidi();renderEventi();}
     document.getElementById("quick-all").addEventListener("click",()=>impostaModalitaRapida("ALL"));
     document.getElementById("quick-weekend").addEventListener("click",()=>impostaModalitaRapida("WEEKEND"));
-    function apriSalvati(){queryRicerca="";searchInput.value="";impostaModalitaRapida("FAVORITES");vaiAiRisultati();}
+    function apriSalvati(){
+      if(modalitaRapida==="WEEKEND"&&!window.confirm("Vuoi passare dal weekend ai salvati?"))return;
+      modalitaRapida="FAVORITES";aggiornaComandiRapidi();renderEventi();vaiAiRisultati();
+    }
     document.getElementById("quick-favorites").addEventListener("click",apriSalvati);
     document.getElementById("dock-home").addEventListener("click",()=>document.getElementById("btn-home").click());
     document.getElementById("dock-weekend").addEventListener("click",()=>{impostaModalitaRapida("WEEKEND");document.getElementById("events-container").scrollIntoView({behavior:"smooth"});});
@@ -5183,8 +5196,8 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
           if(item.id==="ALL")modalitaRapida = "ALL";
           if(item.id==="ALL"){filtroAttivo=filtroCategoria=filtroRaggio=filtroSmart="ALL";filtroSerate=filtroFamiglie=filtroGratis=filtroOggi=false;}
           else if(item.id==="OGGI"){
-            if(!filtroOggi&&(dataSelezionata||["TOMORROW","NEXT7"].includes(filtroSmart))&&!window.confirm("Vuoi sostituire il periodo già selezionato con Oggi?"))return;
-            filtroOggi=!filtroOggi;if(filtroOggi){dataSelezionata=fineDataSelezionata="";if(filtroSmart==="TOMORROW"||filtroSmart==="NEXT7")filtroSmart="ALL";}
+            if(!filtroOggi&&(dataSelezionata||modalitaRapida==="WEEKEND"||["TOMORROW","NEXT7"].includes(filtroSmart))&&!window.confirm("Vuoi sostituire il periodo già selezionato con Oggi?"))return;
+            filtroOggi=!filtroOggi;if(filtroOggi){if(modalitaRapida==="WEEKEND")modalitaRapida="ALL";dataSelezionata=fineDataSelezionata="";if(filtroSmart==="TOMORROW"||filtroSmart==="NEXT7")filtroSmart="ALL";}
           } else if(item.id.startsWith("CAT:"))filtroCategoria=filtroCategoria===item.id?"ALL":item.id;
           else if(["ENTRO_25_KM","RAGGIO_50_KM"].includes(item.id))filtroRaggio=filtroRaggio===item.id?"ALL":item.id;
           else filtroAttivo=filtroAttivo===item.id?"ALL":item.id;
@@ -5312,7 +5325,11 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const primaEvidenza = filtroCategoria==="CAT:Sport" ||
         Boolean(dataSelezionata&&(!fineDataSelezionata||fineDataSelezionata===dataSelezionata));
       filtrati.sort((a,b)=> (esplorazione ? Number(localeImminente(b))-Number(localeImminente(a)) : 0) || (["TONIGHT","TOMORROW"].includes(filtroSmart) ? Number(comuneAgenda(b.citta)==="cerignola")-Number(comuneAgenda(a.citta)==="cerignola") || prioritaMovida(a)-prioritaMovida(b) || (comuneAgenda(a.citta)==="cerignola" ? 0 : interesseVetrina(a)-interesseVetrina(b)) : 0) || ordinaEventiAgenda(a,b,giornoRiferimento,primaEvidenza));
-      if(fineDataSelezionata&&!queryRicerca.trim()){const area=ev=>distanzaAgenda(ev.citta)===0?0:distanzaAgenda(ev.citta)<=50?1:2;filtrati.sort((a,b)=>area(a)-area(b)||ordinaEventiAgenda(a,b,giornoRiferimento));}
+      if(fineDataSelezionata&&!queryRicerca.trim()){
+        const area=ev=>distanzaAgenda(ev.citta)===0?0:distanzaAgenda(ev.citta)<=50?1:2;
+        const ora=ev=>CsfEventTools.fasciaOraria(ev)?.[0]||"23:59";
+        filtrati.sort((a,b)=>area(a)-area(b)||a.dataInizio.localeCompare(b.dataInizio)||ora(a).localeCompare(ora(b))||distanzaAgenda(a.citta)-distanzaAgenda(b.citta)||a.citta.localeCompare(b.citta,"it")||a.titolo.localeCompare(b.titolo,"it"));
+      }
       if(queryRicerca.trim()){
         // Un titolo esatto migliora il punteggio senza escludere altre città o repliche.
         const q=CsfEventTools.norm(queryRicerca);
@@ -5345,7 +5362,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       riepilogo.hidden=!attivi.length&&!queryRicerca.trim();
       riepilogo.textContent=(queryRicerca.trim()?"Ricerca: «"+queryRicerca.trim()+"»":"")+(attivi.length?(queryRicerca.trim()?" · ":"")+"Filtri attivi: "+attivi.join(" + "):"");
       const numEsperienze=filtrati.filter(ev=>ev.tipoContenuto==="esperienza").length;
-      document.getElementById("csf-list-composition").textContent=(esiti.hidden?"In elenco: ":"Risultati filtrati: ")+(filtrati.length-numEsperienze)+" eventi · "+numEsperienze+" esperienze. "+(fineDataSelezionata?"Ordine: Cerignola, dintorni entro 50 km, poi fuori raggio.":"Ordine: data e distanza; gli imminenti di Cerignola hanno precedenza in Esplora.")+" I luoghi sono in una sezione separata.";
+      document.getElementById("csf-list-composition").textContent=(esiti.hidden?"In elenco: ":"Risultati filtrati: ")+(filtrati.length-numEsperienze)+" eventi · "+numEsperienze+" esperienze. "+(fineDataSelezionata?"Capodanno del 31 dicembre e 1° gennaio con data confermata. Per data e ora in ogni zona, da Cerignola ai dintorni entro 50 km, poi fuori raggio.":"Per data e distanza. In Esplora hanno precedenza le prossime date a Cerignola.")+" I luoghi sono in una sezione separata.";
       const contestoRicerca=document.getElementById("csf-search-context"), criteri=[];
       if(queryRicerca.trim()){
         const periodo=({TODAY:"Oggi",TONIGHT:"Stasera",TOMORROW:"Domani",WEEKEND:"Weekend",WEEKDAY:["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"][intento.giorno]})[intento.modo];
@@ -5474,7 +5491,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
             altre.append(link);
           }
           serieLinks=altre;
-          const nDate=document.createElement("span");nDate.className="csf-series-count";nDate.textContent=(date.length-1)+" altre date · apri la scheda";info.append(nDate);
+          const nDate=document.createElement("span");nDate.className="csf-series-count";nDate.textContent=(date.length===2?"1 altra data":(date.length-1)+" altre date")+" · apri la scheda";info.append(nDate);
         }
         const place = document.createElement("span");
         place.className = "csf-event-place";
@@ -5489,7 +5506,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
           info.append(prezzo);
         }
         const km=distanzaAgenda(ev.citta);
-        if(km>0)info.append(voceCard("csf-card-distance",etichettaDistanza(ev)));
+        info.append(voceCard("csf-card-distance",km===0?"In città · 0 km":etichettaDistanza(ev)));
         if (ev.tipoContenuto === "esperienza" && ev.adattoA) info.append(` · ${ev.adattoA}`);
 
         const hint = document.createElement("span");
@@ -5515,7 +5532,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         if (isSafeHttpUrl(locandina)||CsfQuick.safeImage(locandina)) {
           const poster = document.createElement("img");
           poster.className = ev.inEvidenza ? "event-poster event-poster-full" : "event-poster";
-          poster.alt = "Locandina: " + ev.titolo;
+          poster.alt = "Locandina: " + CsfEventTools.titoloVisibile(ev);
           // Lo scroll della scheda decide quando avviare il download: niente secondo lazy-load su un elemento nascosto.
           poster.loading = "eager";
           poster.decoding = "async";

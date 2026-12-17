@@ -35,7 +35,7 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  const distanza=ev=>distanze[CsfEventTools.norm(ev.citta)];
  const dove=ev=>{
    const km=distanza(ev);
-   if(!Number.isFinite(km))return CsfEventTools.norm(ev.citta)==="bari"?"Fuori raggio · Bari":"Distanza da verificare";
+   if(!Number.isFinite(km))return ["bari","putignano"].includes(CsfEventTools.norm(ev.citta))?"Fuori raggio · "+ev.citta:"Distanza da verificare";
    const n=km>50&&km<51?km.toFixed(1).replace(".",","):Math.round(km);
    return (km>50?"Fuori raggio · ":"")+"≈ "+n+" km in linea d’aria";
  };
@@ -117,7 +117,7 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  if(stato==="nascosto"){rimossi.add(path);continue;}
  if(rinvii.has(originale))continue;
  const canonical=rows.find(row=>CsfEventTools.duplicate(row.ev,ev));
- if(canonical){alias.push({path,canonical:canonical.url,title:ev.titolo});continue;}
+ if(canonical){alias.push({path,canonical:canonical.url,title:CsfEventTools.titoloVisibile(ev)});continue;}
  const titoloPulito=CsfEventTools.titoloVisibile(ev).trim().replace(/\s+/g," ");
  const luogoPulito=String(CsfEventTools.luogoVisibile(ev)).trim();
  const citaCitta=slug(titoloPulito).split("-").join(" ").includes(slug(ev.citta).split("-").join(" "));
@@ -128,12 +128,12 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  const titoloSeo=grandapulia?"GrandApulia 71100 Run a Foggia | 10 km, 20 dicembre 2026":breve(titoloPulito,Math.max(20,60-suffix.length))+suffix;
  const prefix=breve(titoloPulito,Math.max(25,74-suffix.length))+suffix+": "+(quando(ev))+", "+luogoPulito+".";
  const description=grandapulia?breve(ev.descrizione||prefix,155):breve(prefix+" "+String(ev.descrizione||""),155);
- const schema={"@context":"https://schema.org","@type":"Event",name:titoloPulito,startDate:ev.dataInizio,endDate:ev.dataFine,location:{"@type":"Place",name:ev.luogo,address:{"@type":"PostalAddress",addressLocality:ev.citta,addressCountry:"IT"}},description:ev.descrizione||description,url};
+ const schema={"@context":"https://schema.org","@type":"Event",name:titoloPulito,startDate:ev.dataInizio,endDate:ev.dataFine,location:{"@type":"Place",name:luogoPulito,address:{"@type":"PostalAddress",addressLocality:ev.citta,addressCountry:"IT"}},description:ev.descrizione||description,url};
  const image=safe(CsfEventTools.publicAsset(ev.locandinaUrl));
  if(grandapulia)schema.organizer={"@type":"SportsOrganization",name:"ASD 71100 Running Team"};
  if(image)schema.image=[image];
  const costo=String(ev.costo||"").trim();
- if(/^(?:ingresso libero|gratuito|ingresso gratuito)$/i.test(costo))schema.isAccessibleForFree=true;
+ if(gratis(ev))schema.isAccessibleForFree=true;
  // Solo tariffa unica esplicita, senza supplementi o più prezzi.
  const prezzo=costo.match(/^(\d+(?:[,.]\d{1,2})?)\s*€(?:\s+a persona)?$/i);
  if(prezzo&&Number(prezzo[1].replace(",","."))>0&&safe(ev.prenotazioniUrl)){
@@ -156,11 +156,13 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  if(galleryItems.length>1)schema.image=[...new Set(galleryItems.map(x=>x.url))];
  const schemaTag=(schemaIdoneo?jsonld(schema):"")+breadcrumbs([...crumbsAgenda,[titoloPulito,url]]);
  const galleryHtml=galleryItems.length>1?'<section class="csf-static-gallery" aria-label="Locandine dell’evento"><p>Scorri lateralmente · '+galleryItems.length+' locandine</p><div class="csf-static-gallery-track" tabindex="0" role="region" aria-label="Galleria immagini">'+galleryItems.map((x,i)=>'<figure id="csf-locandina-'+(i+1)+'"><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(x.url)+'" alt="'+esc(x.label)+'" loading="lazy" decoding="async"></a><figcaption>'+esc(x.label)+'</figcaption></figure>').join("")+'</div><nav aria-label="Scegli locandina">'+galleryItems.map((x,i)=>'<a href="#csf-locandina-'+(i+1)+'" aria-label="'+esc(x.label)+'">'+(i+1)+'</a>').join("")+'</nav></section>':image?'<img src="'+esc(image)+'" alt="Locandina: '+esc(ev.titolo)+'" loading="lazy">':"";
- const body=`<article id="csf-event-page" data-moderazione-evento data-title="${esc(ev.titolo)}" data-city="${esc(ev.citta)}" data-venue="${esc(ev.luogo)}" data-date="${esc(ev.dataInizio)}" data-category="${esc(ev.categoria)}">${ev.inEvidenza?'<strong class="featured">★ IN EVIDENZA</strong>':""}<p class="muted">${esc(ev.citta)} · ${esc(ev.categoria)}</p><h1>${esc(titoloPulito)}</h1><p class="csf-quando"><strong>${esc(quando(ev))}</strong></p><p>📍 ${esc(CsfEventTools.luogoVisibile(ev))} — ${esc(ev.citta)}</p><p class="muted">${esc(dove(ev))}</p>${ev.indirizzoMappa?`<p class="muted">Indirizzo: ${esc(ev.indirizzoMappa)}</p>`:""}${galleryHtml}<p>${esc(ev.descrizione||(manuale?"Evento pubblicato nell’agenda. Verifica i dettagli con l’organizzatore.":"Consulta la fonte per ulteriori informazioni."))}</p><p>Accesso: ${esc(prezzoLista(ev).label)}</p><p class="csf-event-time-status" data-csf-event-time="${esc(orario?.start||"")}" hidden></p><p class="actions">${mappa(ev,true).replace(">Naviga<",">Indicazioni<")}${salva(ev)}${segui(ev)}${fonte(ev,true)}<!--CSF_EVENT_ICS--><button type="button" id="csf-share-event" hidden>Condividi evento</button> <a class="btn" id="csf-open-event-app" href="${esc(CsfEventTools.appEventUrl(ev,base))}">Apri nell’app</a></p><p class="muted">Verifica con l'organizzatore eventuali variazioni di orario o programma.</p><a class="btn" data-csf-install href="${base}?installa=1">Installa gratis l’app</a> <a href="${base}">Tutti gli eventi sull'app</a></article><p><a href="${base}eventi/">Altri eventi in programma</a></p>`;
+ const body=`<article id="csf-event-page" data-moderazione-evento data-title="${esc(ev.titolo)}" data-city="${esc(ev.citta)}" data-venue="${esc(ev.luogo)}" data-date="${esc(ev.dataInizio)}" data-category="${esc(ev.categoria)}">${ev.inEvidenza?'<strong class="featured">★ IN EVIDENZA</strong>':""}<p class="muted">${esc(ev.citta)} · ${esc(ev.categoria)}</p><h1>${esc(titoloPulito)}</h1><p class="csf-quando"><strong>${esc(quando(ev))}</strong></p><p>📍 ${esc(CsfEventTools.luogoVisibile(ev))} — ${esc(ev.citta)}</p><p class="muted">${esc(dove(ev))}</p>${ev.indirizzoMappa?`<p class="muted">Indirizzo: ${esc(ev.indirizzoMappa)}</p>`:""}${galleryHtml}<p>${esc(ev.descrizione||(manuale?"Evento pubblicato nell’agenda. Verifica i dettagli con l’organizzatore.":"Consulta la fonte per ulteriori informazioni."))}</p><p>Accesso: ${esc(prezzoLista(ev).label)}</p><p class="csf-event-time-status" data-csf-event-time="${esc(orario?.start||"")}" hidden></p><p class="actions">${mappa(ev,true).replace(">Naviga<",">Indicazioni<")}${salva(ev)}${segui(ev)}${fonte(ev,true)}${safe(ev.fonteSecondaria)?`<a href="${esc(safe(ev.fonteSecondaria))}" rel="noopener noreferrer">Altra fonte</a>`:""}<!--CSF_EVENT_ICS--><button type="button" id="csf-share-event" hidden>Condividi evento</button> <a class="btn" id="csf-open-event-app" href="${esc(CsfEventTools.appEventUrl(ev,base))}">Apri nell’app</a></p><p class="muted">Verifica con l'organizzatore eventuali variazioni di orario o programma.</p><a class="btn" data-csf-install href="${base}?installa=1">Installa gratis l’app</a> <a href="${base}">Tutti gli eventi sull'app</a></article><p><a href="${base}eventi/">Altri eventi in programma</a></p>`;
  const avvisoModerazione=`<p id="csf-evento-rimosso" hidden>Evento non disponibile. <a href="${base}eventi/">Apri l’agenda aggiornata</a></p>`;
  const controlloModerazione=`<script src="${base}event-moderation.js?v=1" defer></script>`;
  files[path]=layout(titoloSeo,description,url,avvisoModerazione+body+"<!--CSF_RELATED-->",schemaTag+controlloModerazione,image);
  rows.push({path,ev,url});
+ if(CsfEventTools.id(originale)!==id)
+   alias.push({path:"eventi/"+CsfEventTools.id(originale)+".html",canonical:url,title:titoloPulito});
  }
  for(const record of moderazione){
    if(record.stato==="nascosto"&&record.dataInizio>=oggi)rimossi.add("eventi/"+CsfEventTools.id(record)+".html");
@@ -177,7 +179,7 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
    const path="eventi/"+coppia.rinvia[2]+".html";
    if(!dest&&rimossi.has("eventi/"+coppia.conserva[2]+".html")&&!files[path])alias.push({path,canonical:base+"eventi/"+coppia.conserva[2]+".html",title:"Evento in revisione"});
    if(dest&&!files[path]&&!alias.some(x=>x.path===path)&&(seen.has(coppia.rinvia[2])||precedenti.includes(path.slice(7))))
-     alias.push({path,canonical:dest.url,title:dest.ev.titolo});
+     alias.push({path,canonical:dest.url,title:CsfEventTools.titoloVisibile(dest.ev)});
  }
  for(const a of alias){files[a.path]=`<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${esc(a.canonical)}"><meta http-equiv="refresh" content="0;url=${esc(a.canonical)}"><title>${esc(a.title)}</title></head><body><p>Evento unificato: <a href="${esc(a.canonical)}">apri la scheda aggiornata</a>.</p></body></html>\n`;}
  const dataOrdine=ev=>(ev.dataInizio<oggi?oggi:ev.dataInizio)+"T"+(CsfEventTools.fasciaOraria(ev)?.[0]||"23:59");
@@ -189,7 +191,7 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
    const ev=x.ev,poster=safe(CsfEventTools.publicAsset(ev.locandinaUrl)),cost=prezzoLista(ev),km=distanza(ev),orario=CsfEventTools.intervalloEvento(ev);
    const dataLista=dal&&ev.dataInizio<dal?dal:ev.dataInizio;
    const [giorno,...orari]=quando(ev).split(" · ");
-   const dataLabel=dataLista===ev.dataInizio?giorno:"In corso fino a "+fmt(ev.dataFine);
+   const dataLabel=dataLista===ev.dataInizio?(ev.dataInizio<oggi&&ev.dataFine>=oggi?"In corso · ":"")+giorno:"In corso fino a "+fmt(ev.dataFine);
    const mese=new Intl.DateTimeFormat("it-IT",{month:"short",timeZone:"UTC"}).format(new Date(dataLista));
    const segno=`<span class="date-tile" aria-hidden="true"><b>${dataLista.slice(8)}</b>${esc(mese)}</span>`;
    const foto=poster?`<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="${esc(poster)}">`:"";
@@ -208,7 +210,7 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  }
  // Risposte dirette basate solo sui dati pubblici, con date leggibili e link alla scheda.
  const todayRows=items=>items.filter(x=>CsfEventTools.overlaps(x.ev,oggi,oggi));
- const compact=items=>'<details><summary>Vedi elenco ('+items.length+')</summary><ul>'+items.map(x=>'<li><a href="'+esc(x.url)+'">'+esc(x.ev.titolo)+'</a> · '+esc(x.ev.citta)+' · '+esc(quando(x.ev))+' · '+esc(x.ev.luogo)+"</li>").join("")+"</ul></details>";
+ const compact=items=>'<details><summary>Vedi elenco ('+items.length+')</summary><ul>'+items.map(x=>'<li><a href="'+esc(x.url)+'">'+esc(CsfEventTools.titoloVisibile(x.ev))+'</a> · '+esc(x.ev.citta)+' · '+esc(quando(x.ev))+' · '+esc(CsfEventTools.luogoVisibile(x.ev))+"</li>").join("")+"</ul></details>";
  const oggiBox=(items,heading,empty)=>{
    const active=todayRows(items);
    return "<section><h2>"+esc(heading)+"</h2>"+(active.length?"<p>"+esc(fmt(oggi))+" · "+active.length+(active.length===1?" appuntamento pubblicato.":" appuntamenti pubblicati.")+"</p>"+compact(active):"<p>"+esc(empty)+"</p>")+"</section>";
@@ -275,7 +277,7 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
    const dintorni=capodanno.filter(x=>slug(x.ev.citta)!=="cerignola"&&Number.isFinite(distanza(x.ev))&&distanza(x.ev)<=50);
    const esterni=capodanno.filter(x=>!locali.includes(x)&&!dintorni.includes(x));
    const ordine=(a,b)=>dataOrdine(a.ev).localeCompare(dataOrdine(b.ev))||(distanza(a.ev)??Infinity)-(distanza(b.ev)??Infinity)||a.ev.citta.localeCompare(b.ev.citta,"it");
-   const body="<h1>"+esc(titolo)+"</h1><p>Cenoni, veglioni, feste e pranzi del 31 dicembre e 1° gennaio con data confermata. Prima Cerignola, poi entro 50 km e infine le proposte fuori raggio o con distanza da verificare. Le date non confermate restano nell’agenda generale.</p><p>"+capodanno.length+" eventi pubblicati.</p><p data-csf-countdown=\""+esc(fineAnno)+"\" hidden></p>"+filtriListe(capodanno,"capodanno")+
+   const body="<h1>"+esc(titolo)+"</h1><p>Cenoni, veglioni, feste, concerti e pranzi di Capodanno del 31 dicembre e 1° gennaio con data confermata. Prima Cerignola, poi entro 50 km e infine le proposte fuori raggio o con distanza da verificare. Le date non confermate restano nell’agenda generale.</p><p>"+capodanno.length+" eventi pubblicati.</p><p data-csf-countdown=\""+esc(fineAnno)+"\" hidden></p>"+filtriListe(capodanno,"capodanno")+
      "<h2>Capodanno a Cerignola</h2>"+(locali.length?lista(locali.sort(ordine)):"<p>Al momento non risultano appuntamenti pubblicati per Capodanno in città. L'agenda non comprende necessariamente tutte le iniziative.</p>")+
      "<h2>Capodanno nei dintorni (entro 50 km)</h2>"+(dintorni.length?lista(dintorni.sort(ordine)):"<p>Al momento non risultano appuntamenti pubblicati nei dintorni.</p>")+(esterni.length?"<h2>Fuori raggio o distanza da verificare</h2>"+lista(esterni.sort(ordine)):"")+
      '<p><a href="'+base+'eventi/">Consulta tutti gli eventi</a> · <a href="'+base+'?installa=1" data-csf-install>Installa l’app</a></p>';
@@ -284,7 +286,7 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  }
  const navTemi=hubs.filter(h=>h.url===base+"eventi/hub-serate.html"||h.url===capUrl).map(h=>' · <a href="'+esc(h.url)+'">'+esc(h.url===capUrl?"Capodanno "+annoNuovo+" a Cerignola":"Serate e locali a Cerignola")+'</a>').join("");
  const nav=`<p><a href="${base}eventi/cerignola.html">Eventi a Cerignola</a> · <a href="${base}eventi/weekend.html">Cosa fare nel weekend</a>${navTemi}</p>`;
- const staseraVicino=rows.filter(x=>slug(x.ev.citta)!=="cerignola"&&CsfEventTools.tonight(x.ev,oggi)).slice(0,6);
+ const staseraVicino=rows.filter(x=>slug(x.ev.citta)!=="cerignola"&&CsfEventTools.evening(x.ev)&&CsfEventTools.tonight(x.ev,oggi)).slice(0,6);
  const alternativeStasera=staseraVicino.length?"<section><h2>Serate di oggi nei dintorni di Cerignola</h2>"+compact(staseraVicino)+"</section>":"";
 
  const navHub=hubs.length?`<details aria-label="Esplora per argomento o comune"><summary>Esplora gli eventi per argomento e comune</summary><ul>${hubs.map(h=>`<li><a href="${esc(h.url)}">${esc(h.label)}</a></li>`).join("")}</ul></details>`:"";
@@ -304,7 +306,7 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  // Feed RSS per lettori e aggregatori. GUID = pagina canonica; nessuna data di
  // pubblicazione inventata: le date degli appuntamenti sono nella descrizione.
  const xml=v=>esc(String(v??"").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,""));
- const rss=(name,file,items)=>'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>'+xml(name)+'</title><link>'+base+'eventi/</link><description>Appuntamenti futuri pubblicati da Che Si Fa Cerignola. Date e disponibilità da verificare sulla fonte indicata nella scheda.</description><language>it-IT</language><atom:link href="'+base+file+'" rel="self" type="application/rss+xml"/>'+items.slice(0,100).map(({ev,url})=>'<item><title>'+xml(ev.titolo+" – "+ev.citta)+'</title><link>'+xml(url)+'</link><guid isPermaLink="true">'+xml(url)+'</guid><category>'+xml(ev.categoria||"Evento")+'</category><description>'+xml([quando(ev),ev.luogo+", "+ev.citta,breve(ev.descrizione,300),"Consulta la scheda per fonte, variazioni e installazione gratuita dell’app."].filter(Boolean).join(" · "))+'</description></item>').join("\n")+'</channel></rss>\n';
+ const rss=(name,file,items)=>'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>'+xml(name)+'</title><link>'+base+'eventi/</link><description>Appuntamenti futuri pubblicati da Che Si Fa Cerignola. Date e disponibilità da verificare sulla fonte indicata nella scheda.</description><language>it-IT</language><atom:link href="'+base+file+'" rel="self" type="application/rss+xml"/>'+items.slice(0,100).map(({ev,url})=>'<item><title>'+xml(CsfEventTools.titoloVisibile(ev)+" – "+ev.citta)+'</title><link>'+xml(url)+'</link><guid isPermaLink="true">'+xml(url)+'</guid><category>'+xml(ev.categoria||"Evento")+'</category><description>'+xml([quando(ev),CsfEventTools.luogoVisibile(ev)+", "+ev.citta,breve(ev.descrizione,300),"Consulta la scheda per fonte, variazioni e installazione gratuita dell’app."].filter(Boolean).join(" · "))+'</description></item>').join("\n")+'</channel></rss>\n';
  files["eventi/feed.xml"]=rss("Che Si Fa Cerignola – Eventi","eventi/feed.xml",rows);
  files["eventi/serate.xml"]=rss("Che Si Fa Cerignola – Serate e locali","eventi/serate.xml",rows.filter(x=>CsfEventTools.evening(x.ev)));
  // Un solo orario di Roma per la pagina, i dati strutturati e i calendari.
@@ -316,12 +318,12 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
    "BEGIN:VEVENT","UID:"+path.replace(/^eventi\//,"").replace(/\.html$/,"")+"@chesifacerignola",
    "DTSTAMP:"+icsDate(oggi)+"T000000Z",...(CsfEventTools.intervalloEvento(ev)?.ics||
      ["DTSTART;VALUE=DATE:"+icsDate(ev.dataInizio),"DTEND;VALUE=DATE:"+icsDate(dayAfter(ev.dataFine))]),
-   "SUMMARY:"+icsEsc(CsfEventTools.titoloVisibile(ev)+" – "+ev.citta),"LOCATION:"+icsEsc(ev.indirizzoMappa&&!ev.indirizzoMappa.includes(ev.luogo)?ev.luogo+" – "+ev.indirizzoMappa:ev.indirizzoMappa||ev.luogo+", "+ev.citta),
+   "SUMMARY:"+icsEsc(CsfEventTools.titoloVisibile(ev)+" – "+ev.citta),"LOCATION:"+icsEsc(ev.indirizzoMappa&&!ev.indirizzoMappa.includes(CsfEventTools.luogoVisibile(ev))?CsfEventTools.luogoVisibile(ev)+" – "+ev.indirizzoMappa:ev.indirizzoMappa||CsfEventTools.luogoVisibile(ev)+", "+ev.citta),
    "DESCRIPTION:"+icsEsc([quando(ev),breve(ev.descrizione,400),"Accesso: "+prezzoLista(ev).label,"Verifica variazioni, orari e fonte nella scheda.",url].filter(Boolean).join("\n")),
    "URL:"+url,"TRANSP:TRANSPARENT","END:VEVENT"]),"END:VCALENDAR"].map(fold).join("\r\n")+"\r\n";
  for(const row of rows){
    // La data di creazione viene aggiunta al momento del download, non a ogni rigenerazione HTML.
-   const ics=encodeURIComponent(calendar("Che Si Fa Cerignola – "+row.ev.titolo,[row]).replace(/^DTSTAMP:[^\r\n]*\r\n/m,""));
+   const ics=encodeURIComponent(calendar("Che Si Fa Cerignola – "+CsfEventTools.titoloVisibile(row.ev),[row]).replace(/^DTSTAMP:[^\r\n]*\r\n/m,""));
    files[row.path]=files[row.path].replace("<!--CSF_EVENT_ICS-->",()=>'<button type="button" data-csf-event-ics="'+esc(ics)+'" hidden>Aggiungi al calendario</button>');
  }
  const calendars=[
@@ -332,7 +334,7 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  for(const [file,label,items] of calendars)files["eventi/"+file]=calendar("Che Si Fa Cerignola – "+label,items);
  const calendarBody='<h1>Calendari di eventi di Cerignola e dintorni</h1><p><strong>'+rows.length+' eventi = '+local.length+' a Cerignola + '+(rows.length-local.length)+' nei dintorni e fuori raggio.</strong> Serate e locali comprende soltanto gli appuntamenti classificati Locali &amp; Serate con fascia serale o da confermare, escludendo eventi diurni, pranzi e attività per bambini. Le date delle serie contano singolarmente. Le esperienze senza data e i luoghi sono elenchi separati ed esclusi dal totale.</p><p>Scegli un calendario pubblico da sottoscrivere gratuitamente. Gli appuntamenti vengono aggiornati con l’archivio pubblico; i tempi di sincronizzazione dipendono dal servizio utilizzato. Gli orari confermati seguono il fuso italiano. Per le rassegne e gli appuntamenti senza un orario certo, consulta i dettagli nella descrizione.</p>'+calendars.map(([file,label,items])=>{
    const url=base+"eventi/"+file;
-    const preview=items.slice().sort((a,b)=>a.ev.dataInizio.localeCompare(b.ev.dataInizio)).slice(0,3);
+    const preview=items.slice(0,3);
     return '<section><h2>📅 '+esc(label)+'</h2><p>'+items.length+' appuntamenti nell’archivio pubblico.</p><p><a class="btn" data-csf-calendar href="'+esc(url.replace("https://","webcal://"))+'">Sottoscrivi calendario</a> <a href="'+esc(url)+'" data-csf-calendar>Apri o scarica ICS</a> <button type="button" data-csf-copy-calendar="'+esc(url)+'" hidden>Copia indirizzo</button></p><p class="csf-calendar-copy-status" role="status"></p>'+(preview.length?'<h3>Prossimi appuntamenti</h3><ul>'+preview.map(x=>'<li><a href="'+esc(x.url)+'">'+esc(CsfEventTools.titoloVisibile(x.ev))+'</a> · '+esc(quando(x.ev))+'</li>').join("")+'</ul>':"")+'</section>';
  }).join("")+'<h2>Come aggiungerlo</h2><p>Apple Calendar: apri il collegamento di sottoscrizione. Google Calendar da computer: Altri calendari → Da URL, incolla l’indirizzo HTTPS. Outlook sul web: Aggiungi calendario → Sottoscrivi dal Web. Se scarichi il file e lo importi, sarà una copia e non si aggiornerà automaticamente.</p><p>Non sono incluse notifiche o prenotazioni. Il calendario non garantisce la disponibilità degli eventi; verifica sempre con l’organizzatore.</p><p><a class="btn" data-csf-install href="'+base+'?installa=1">Installa gratis l’app</a></p>';
  files["eventi/calendari.html"]=layout("Calendari eventi a Cerignola e dintorni","Sottoscrivi gratuitamente i calendari aggiornati di eventi a Cerignola, serate e appuntamenti nei dintorni.",base+"eventi/calendari.html",calendarBody,breadcrumbs([...crumbsAgenda,["Calendari",base+"eventi/calendari.html"]]));

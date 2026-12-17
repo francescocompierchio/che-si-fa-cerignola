@@ -3,8 +3,26 @@ function strumenti(){
  const norm=v=>String(v??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
  const slug=v=>norm(v).replace(/ /g,"-");
  // Solo presentazione: chiavi, permalink e deduplicazione conservano il titolo originale.
+ const titoliBrevi=new Map([
+   ["https://www.cerignolaviva.it/notizie/il-circo-delle-meraviglie-al-pala-dileo-un-ora-di-spettacolo-dedicata-ai-piu-piccoli/", "Il Circo delle Meraviglie al Pala Dileo"],
+   ["https://iltaccodibacco.it/puglia/eventi/337971.html", "American Christmas Gospel – The Women of God e l’Orchestra ICO della Magna Grecia"],
+   ["https://iltaccodibacco.it/puglia/eventi/340769.html", "VS – Leggende della musica con Supremo e Roberta Di Gregorio"],
+   ["https://www.canosaviva.it/notizie/domani-presso-le-scuole-carella-e-giovanni-paolo-ii-ritorna-la-maratona-telethon/", "Maratona Telethon in piazza Ferrara"],
+   ["https://www.traniviva.it/notizie/a-carmelita-arriva-il-villaggio-di-babbo-natale-una-serata-di-festa-per-grandi-e-piccini/", "Villaggio di Babbo Natale a Carmelita"],
+   ["https://www.barlettaviva.it/notizie/abilia-apre-le-porte-a-barletta-il-29-dicembre-open-day-dedicato-alla-fisioterapia-e-al-benessere-della-colonna/", "Open day di Abìlia dedicato alla fisioterapia e al benessere della colonna"],
+   ["https://iltaccodibacco.it/puglia/eventi/335527.html", "Arrivano i dunque – Alessandro Bergonzoni"],
+   ["https://xceed.me/it/barletta/event/classic-saturday-sabato-19-dicembre-2026/255598", "Classic Saturday"],
+   ["https://iltaccodibacco.it/puglia/eventi/340711.html", "DJ Fest – Day 1"],
+   ["https://iltaccodibacco.it/puglia/eventi/340714.html", "DJ Fest – Day 3"],
+   ["https://www.ticketsms.it/it/event/New-Years-Eve-Capodanno-2027-Bisceglie-Divine-Club-Invernale-31-12-2026", "Red Carpet – Capodanno al Divine Club"],
+   ["https://2night.it/8ddcba-/capodanno-2026-atrio-22.html", "Black & White Party – Atrio22"],
+   ["https://www.cerignolaviva.it/notizie/rocco-hunt-protagonista-del-concerto-finale-de-la-notte-fantastica-2026-a-cerignola/", "Rocco Hunt – La Notte Fantastica a Cerignola"],
+   ["https://vivoeventi.com/prodotto/gran-cenone-di-capodanno-con-delitto-tettuccio-barletta/", "Gran Cenone di Capodanno con Delitto – Tettuccio"],
+   ["https://vivoeventi.com/prodotto/gran-cenone-di-capodanno-con-delitto-da-italo-1966-foggia/", "Gran Cenone di Capodanno con Delitto – Da Italo 1966"]
+ ]);
  function titoloVisibile(ev){
-   const titolo=String(ev?.titolo??"");
+   if(titoliBrevi.has(ev?.fonteUrl))return titoliBrevi.get(ev.fonteUrl);
+   const titolo=String(ev?.titolo??"").replace(/,([A-Za-zÀ-ÿ])/g,", $1");
    const separatore=titolo.indexOf("|");
    let out=separatore>=0&&norm(ev?.citta)&&norm(titolo.slice(0,separatore))===norm(ev.citta)&&titolo.slice(separatore+1).trim()?titolo.slice(separatore+1).trim():titolo;
    // Modifica solo la visualizzazione, non il permalink o l'identità di moderazione.
@@ -13,12 +31,18 @@ function strumenti(){
    if(ev?.fonteUrl==="https://www.andriaviva.it/notizie/apre-le-porte-il-villaggio-di-babbo-natale-poi-gli-open-day-e-il-concerto-in-cattedrale-entra-nel-vivo-il-natale-dell-i-c-jannuzzi-mons-di-donna-di-andria/")return "Open day – Scuola Mons. Di Donna";
    if(norm(out)==="concerto di natale"||norm(out)==="capodanno in piazza")out+=" – "+(ev.luogo||ev.citta);
    if(ev?.citta==="Cerignola"&&norm(out)==="biagio izzo finche giudice non ci separi")return "Biagio Izzo – Finché giudice non ci separi";
-   return out;
+   // Gli estratti del raccoglitore possono terminare al carattere 85.
+   if(ev.titolo?.length===85&&/\p{L}$/u.test(ev.titolo)&&!/[.!?]$/.test(out))
+     out=out.replace(/\s+\S+$/u,"")+"…";
+   return out.replace(/\bTHE PEAK\b/g,"The Peak").replace(/\bLA CASA DEL PERREO\b/g,"La Casa del Perreo")
+     .replace(/\bKAMIKAZE\b/g,"Kamikaze").replace(/\bILLUMINA\b/g,"Illumina").replace("LUMA - NEW YEAR'S EVE","Luma – New Year’s Eve")
+     .replace(/\s+/g," ");
  }
  function luogoVisibile(ev){
    const l=norm(ev?.luogo);
    if(l.replace(/ /g,"")==="atrio22")return "Atrio22";
-   if(l==="divine club invernale")return "Divine Club – Invernale";
+   if(l==="divine club invernale"||l==="divine club")return "Divine Club";
+   if(l==="centro storico"||l==="sala consiliare")return ev.luogo+" di "+ev.citta;
    if(!l||l==="pubblico")return "Luogo da confermare";
    return ev.luogo;
  }
@@ -26,9 +50,12 @@ function strumenti(){
    const t=String(ev?.costo||"").replace(/\s+/g," ").trim();
    if(/^(?:gratis|gratuit[oa]|ingresso (?:libero|gratuito))$/i.test(t))return {label:"Gratis",min:0};
    if(/^gratuit[oa]; alcuni incontri a numero chiuso$/i.test(t))return {label:"Gratis · alcuni incontri a numero chiuso",min:0};
+   if(/^gratis con prenotazione$/i.test(t))return {label:"Gratis · prenotazione per i posti a sedere",min:0};
+   if(/^a pagamento · tutto esaurito$/i.test(t))return {label:"A pagamento · tutto esaurito",min:null};
+   if(/^prezzo non indicato · contattare il locale$/i.test(t))return {label:"Prezzo su richiesta",min:null};
    if(/^(?:prezzo )?su richiesta\b/i.test(t))return {label:"Prezzo su richiesta",min:null};
    if(/^(?:a pagamento|ingresso a pagamento|consulta (?:la )?biglietteria)\b/i.test(t)&&!/\d+\s*€/.test(t))return {label:"A pagamento · importo da verificare",min:null};
-   const euro=t.replace(/€\s*(\d+(?:[.,]\d+)?)/g,"$1 €").replace(/(\d)\s*(?:€|euro\b)/gi,"$1 €");
+   const euro=t.replace(/^(?:da )/i,"Da ").replace(/(\d)\.(\d{2})(?=\s*€)/g,"$1,$2").replace(/€\s*(\d+(?:[.,]\d+)?)/g,"$1 €").replace(/(\d)\s*(?:€|euro\b)/gi,"$1 €");
    if(/\d+\s*€/.test(euro)){
      const m=euro.match(/^(?:da )?(\d+(?:[.,]\d+)?)\s*€/i);
      return {label:euro,min:m?Number(m[1].replace(",",".")):null};
@@ -78,6 +105,7 @@ function strumenti(){
  }
  function intervalloEvento(ev){
    const fascia=fasciaOraria(ev),inizio=ev.dataInizio,fine=ev.dataFine||inizio;
+   if(/^(?:turni|repliche)\b/i.test(ev.dataTesto))return null;
    if(!fascia||!validDate(inizio)||!validDate(fine))return null;
    const [da,a]=fascia;
    const domani=new Date(Date.parse(inizio)+86400000).toISOString().slice(0,10);
@@ -102,7 +130,7 @@ function strumenti(){
      const ora=parti[0].search(/\b(?:ore|dalle|alle|inizio|start|h)\s*\d|\b\d{1,2}:\d\d\b|\borari(?:o)?\b/i);
      if(ora<0)parti.shift();else parti[0]=parti[0].slice(ora);
    }
-   const note=parti.filter(Boolean).join(" · ");
+   const note=parti.filter(Boolean).join(" · ").replace(/orario (?:di ingresso )?(?:non comunicato|da annunciare|da verificare|da confermare)/ig,"Orario da confermare");
    return giorni+(note?" · "+note.replace(/\bOrario (?:non comunicato|da annunciare|da verificare)\b/gi,"Orario da confermare"):"")+(!fasciaOraria(ev)&&!/\borari(?:o)?\b|\b\d{1,2}:\d\d\b/i.test(note)?" · Orario da confermare":"");
  }
  function incongruenzaGiorno(ev){
@@ -198,10 +226,13 @@ function strumenti(){
    const start=fasciaOraria(ev),testo=[ev.dataTesto,ev.descrizione].join(" ");
    if(/\b(?:evento diurno|attivita diurna|solo diurno)\b/.test(norm(ev.dataTesto)))return false;
    if(ev.dataInizio===(ev.dataFine||ev.dataInizio)){
+     if(/^Turni /i.test(ev.dataTesto)&&/\b(?:1[89]|2[0-3]):[0-5]\d\b/.test(ev.dataTesto))return true;
      if(start)return start[0]>="18:00"||Boolean(start[1]&&start[1]>="18:00")||(evening(ev)&&start[0]<="04:00");
      return evening(ev)&&!/\b(?:pranzo|mattina|pomeriggio)\b/i.test(ev.titolo);
    }
    if(/\b(?:giorno|data)\s+(?:e\s+orario\s+)?da\s+confermare\b/i.test(testo))return false;
+   if(ev.fonteUrl==="https://www.cerignolaviva.it/notizie/cerignola-apre-il-villaggio-di-babbo-natale-magia-per-i-piu-piccoli/")
+     return day>="2026-12-14"&&day<="2026-12-23";
    const range=/\b(?:dalle|ore)\s*(1[89]|2[0-3])[:.]([0-5]\d)\s*(?:alle|[–—-])\s*(?:ore\s*)?([01]?\d|2[0-3])[:.]([0-5]\d)/i;
    // Programmi giornalieri e intervalli testuali verificati, non un orario di inaugurazione.
    return (/\b(?:ogni sera|tutte le sere|ogni giorno|tutti i giorni|quotidianamente)\b/i.test(testo)&&
