@@ -759,8 +759,7 @@ async function verificaStaseraCerignola(browser, errors) {
     const esiti = await page.evaluate(({fixture,giorno})=>fixture.map(ev=>serataDisponibile(ev,giorno,Date.now())), {fixture:finite,giorno});
     assert.deepEqual(esiti,[false,true,true],"Esclude solo fine accertata, non inventa un orario di chiusura");
     await page.evaluate(fixture=>renderSerateCerignola(fixture),finite);
-    assert.equal(await anteprime.getByText("Aperitivo terminato test").count(),0);
-    assert.equal(await anteprime.getByText("DJ set in corso test").count(),1);
+    assert.deepEqual(await anteprime.locator("strong").allTextContents(), ["DJ set in corso test", "Concerto senza fine test"], "Una sola anteprima per evento, nessuna serata conclusa");
     const ricercaArtista = await page.evaluate(()=>{
       const ev={titolo:"Concerto",artisti:["Rocco Hunt"],luogo:"Piazza",citta:"Cerignola",dataInizio:"2032-01-03",dataFine:"2032-01-03"};
       return corrispondeRicercaAgenda(ev,intentoRicercaAgenda("concerto di Rocco Hunt",["Cerignola"]),"2032-01-02");
