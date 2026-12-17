@@ -9,6 +9,18 @@ import aggiorna_eventi as crawler
 
 
 class QualitaEventiTests(unittest.TestCase):
+    def test_drwhy_calendario_provinciale_data_sede_e_territorio(self):
+        ref=crawler.datetime(2026,11,28,12)
+        url="https://rankings.drwhyquizlive.com/events/find?district=16&province=110"
+        def riga(nome,indirizzo,stato,ident="6aff274d7796b311c8fa7523"):
+            return f'<tr><td><a href="/events/pub/{ident}?lang=it">{nome}</a><a href="/events/pub/{ident}?lang=it">Visualizza</a></td><td>{indirizzo}</td><td></td><td>{stato}</td><td></td></tr>'
+        html='<table><tr><th>Nome pub</th><th>Indirizzo</th><th>Contatti</th><th>Si gioca</th><th>Ottieni</th></tr>'+riga("La Taverna del Cappio","Via Roma 76, Trinitapoli, Italy, 76015 - Trinitapoli","Inaugurazione il 01/12/2026")+riga("Al Posto Giusto","Via Bruno, 10 - Foggia","Prossimo evento 02/12/2026","6ab2891a7796b034e4d06c9d")+riga("Jon Bull","Via Torre 3 - Manfredonia","Venerdì")+riga("Fuori area","Via Foggia 10 - San Severo","Prossimo evento 02/12/2026")+riga("Scaduto","Via Roma 10 - Trinitapoli","Prossimo evento 01/11/2026")+riga("Data ambigua","Via Roma 10 - Trinitapoli","Prossimo evento 31/11/2026")+'</table>'
+        esiti=crawler.analizza_calendario_drwhy(html,url,ref)
+        self.assertEqual([(e["citta"],e["dataInizio"]) for e in esiti],[("Trinitapoli","2026-12-01"),("Foggia","2026-12-02")])
+        self.assertTrue(all(e["categoria"]=="Locali & Serate" and "Ore" not in e["dataTesto"] for e in esiti))
+        self.assertTrue(all(e["costo"]=="Non specificato nella fonte" for e in esiti))
+        self.assertFalse(crawler.analizza_calendario_drwhy(html,url.replace("rankings.drwhyquizlive.com","example.org"),ref))
+
     def test_vivoeventi_data_e_prezzo_totale(self):
         ref=crawler.datetime(2026,11,28,12)
         url="https://vivoeventi.com/prodotto/gran-cenone-di-capodanno-con-delitto-da-italo-1966-foggia/"
