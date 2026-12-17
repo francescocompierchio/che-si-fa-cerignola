@@ -4,6 +4,9 @@ function strumenti(){
  const slug=v=>norm(v).replace(/ /g,"-");
  // Solo presentazione: chiavi, permalink e deduplicazione conservano il titolo originale.
  const titoliBrevi=new Map([
+   ["https://www.cerignolaviva.it/notizie/il-marconi-apre-le-porte-alle-famiglie-open-day-il-16-e-17-dicembre/", "Open day della scuola dell’infanzia Marconi"],
+   ["https://www.andriaviva.it/notizie/torna-la-musica-e-vita-il-20-dicembre-due-concerti-per-il-calcit-ad-andria/", "La musica è vita – Due concerti per il CALCIT"],
+   ["https://www.barlettaviva.it/notizie/concerto-di-largo-ariosto-del-5-gennaio-ci-sara-anna-tatangelo/", "Anna Tatangelo e Neja in concerto"],
    ["https://www.cerignolaviva.it/notizie/il-circo-delle-meraviglie-al-pala-dileo-un-ora-di-spettacolo-dedicata-ai-piu-piccoli/", "Il Circo delle Meraviglie al Pala Dileo"],
    ["https://iltaccodibacco.it/puglia/eventi/337971.html", "American Christmas Gospel – The Women of God e l’Orchestra ICO della Magna Grecia"],
    ["https://iltaccodibacco.it/puglia/eventi/340769.html", "VS – Leggende della musica con Supremo e Roberta Di Gregorio"],

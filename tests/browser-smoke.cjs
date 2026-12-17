@@ -726,6 +726,11 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.equal(await quickTomorrow.getAttribute("aria-pressed"),"false");
     await page.locator("#quick-weekend").click();
     const lunedi = agenda.locator(".agenda-date-btn").nth(3);
+    const cittaLocale=page.locator('#filters [data-filter-id="CITY:Cerignola"]');
+    assert.equal(await cittaLocale.getAttribute("aria-pressed"),"true","Weekend conserva il comune scelto");
+    assert.match(await lunedi.innerText(), /0 eventi/, "Il lunedì di Foggia non è a Cerignola");
+    await cittaLocale.click();
+    assert.equal(await page.locator("#quick-weekend").getAttribute("aria-pressed"),"true");
     assert.match(await lunedi.innerText(), /1 evento/, "Il conteggio include anche i giorni fuori dal weekend attivo");
     page.once("dialog",async d=>{assert.match(d.message(),/sostituirlo con la nuova data/);await d.accept();});
     await lunedi.click();

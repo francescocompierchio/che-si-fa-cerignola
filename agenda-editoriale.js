@@ -59,8 +59,7 @@ const coppie=[
     conserva:["https://nightoutz.it/eventi/hermosa-puro-perreo/","Vyon Club","bisceglie-2026-12-12-hermosa-puro-perreo"],
     rinvia:["https://www.ticketsms.it/event/Hermosa-Dj-Kii--Don-Rafaelo-At-Vyon-Club-Bisceglie-Idol-Club-12-12-2026","Idol Club","bisceglie-2026-12-12-hermosa-dj-kii-don-rafaelo-at-vyon-club"],
     conflitto:true
-  }
-,
+  },
   {
     comune:"Barletta", data:"2026-12-20", ora:"21:00", oraSecondaria:"19:00",
     conserva:["https://xceed.me/it/barletta/event/concerto-di-natale-con-ceralacca-live-aftershow-domenica-20-dicembre-2026/256316", "Atrio22", "barletta-2026-12-20-concerto-di-natale-con-ceralacca-live-aftershow-domenica-20-dicembre-2026"],
@@ -154,6 +153,12 @@ function revisiona(originale){
    ev.indirizzoMappa="Roma Teatro Cinema, Corso Roma 49, Cerignola";
  }
  if(ev.fonteUrl==="https://experience-app.com/evento/2411"&&ev.indirizzoMappa?.startsWith("Teatro Umberto Giordano,"))ev.luogo="Teatro Umberto Giordano";
+ if(ev.fonteUrl==="https://www.cerignolaviva.it/notizie/il-marconi-apre-le-porte-alle-famiglie-open-day-il-16-e-17-dicembre/"&&ev.dataInizio==="2026-12-17"&&ev.citta==="Cerignola")
+   Object.assign(ev,{luogo:"Plesso Aldo Moro – Circolo Marconi",indirizzoMappa:"Piazza della Repubblica, Cerignola",dataTesto:"Dalle 16:30 alle 18:30",descrizione:"Laboratori per bambini e famiglie della scuola dell’infanzia. Ingresso e uscita da Piazza della Repubblica."});
+ if(ev.fonteUrl==="https://www.andriaviva.it/notizie/torna-la-musica-e-vita-il-20-dicembre-due-concerti-per-il-calcit-ad-andria/"&&ev.dataInizio==="2026-12-20"&&ev.citta==="Andria")
+   Object.assign(ev,{luogo:"Auditorium Mons. G. Di Donna",indirizzoMappa:"Auditorium Mons. G. Di Donna, via Saliceti, Andria",dataTesto:"Turni alle 18:00 e alle 20:30",costo:"A pagamento",fonteSecondaria:"https://www.csvbari.com/la-musica-e-vita/"});
+ if(ev.fonteUrl==="https://www.barlettaviva.it/notizie/concerto-di-largo-ariosto-del-5-gennaio-ci-sara-anna-tatangelo/"&&ev.dataInizio==="2027-01-05"&&ev.citta==="Barletta")
+   Object.assign(ev,{descrizione:"In Largo Ariosto si esibiscono Anna Tatangelo, Neja, Pippo Pelo e Adriana Petro."});
  // Correzioni vincolate all'edizione e alla fonte. Il titolo grezzo identifica ancora il permalink.
  if(ev.fonteUrl==="https://iltaccodibacco.it/puglia/eventi/340711.html"&&ev.dataInizio==="2026-12-18")
    Object.assign(ev,{dataTesto:"Ore 19:30–23:30",luogo:"Piazza Toniolo",costo:"Ingresso libero"});
