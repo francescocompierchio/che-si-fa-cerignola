@@ -4101,9 +4101,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     }
     document.getElementById("clear-selected-date").addEventListener("click",()=>selezionaData(""));
     function preparaDataFutura(){
-      // Mantiene gli altri filtri, chiede conferma prima di sostituire un periodo.
-      const attivi=modalitaRapida==="WEEKEND"||["NEXT7","TONIGHT","TOMORROW"].includes(filtroSmart)||filtroOggi;
-      if(attivi&&!window.confirm("Hai già selezionato un periodo. Vuoi sostituirlo con la nuova data?"))return false;
+      // Il cambio di periodo è immediato e mantiene tutti gli altri filtri.
       if(modalitaRapida==="WEEKEND")modalitaRapida="ALL";
       if(["NEXT7","TONIGHT","TOMORROW"].includes(filtroSmart))filtroSmart="ALL";
       filtroOggi=false;
@@ -4129,7 +4127,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       if(modo==="FAMILY")filtroFamiglie=!filtroFamiglie;
       else if(modo==="FREE")filtroGratis=!filtroGratis;
       else if(modo==="NIGHT")filtroSerate=!filtroSerate;
-      else{const periodo=["NEXT7","TONIGHT","TOMORROW"].includes(modo);if(filtroSmart!==modo&&filtroSmart!=="ALL"&&!window.confirm("Vuoi sostituire il filtro "+({TONIGHT:"Stasera",TOMORROW:"Domani",NEXT7:"7 giorni",NATURE:"Natura",COUPLE:"A due",FRIENDS:"Con amici",CULTURE:"Cultura"}[filtroSmart]||filtroSmart)+"?"))return;if(periodo&&(dataSelezionata||modalitaRapida==="WEEKEND"||filtroOggi)&&!window.confirm("Vuoi sostituire il periodo già selezionato?"))return;filtroSmart=filtroSmart===modo?"ALL":modo;if(periodo){if(modalitaRapida==="WEEKEND")modalitaRapida="ALL";dataSelezionata="";fineDataSelezionata="";filtroOggi=false;}}
+      else{const periodo=["NEXT7","TONIGHT","TOMORROW"].includes(modo);filtroSmart=filtroSmart===modo?"ALL":modo;if(periodo){if(modalitaRapida==="WEEKEND")modalitaRapida="ALL";dataSelezionata="";fineDataSelezionata="";filtroOggi=false;}}
       aggiornaComandiRapidi();renderEventi();
     }
     document.querySelectorAll(".smart-filter-btn").forEach(b=>b.addEventListener("click",()=>impostaFiltroSmart(b.dataset.smartFilter)));
@@ -4138,7 +4136,6 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         if(modalitaRapida==="WEEKEND")return;
         if(modalitaRapida==="FAVORITES"&&!window.confirm("Vuoi passare dai salvati al weekend?"))return;
         if(!preparaDataFutura())return;
-        if(dataSelezionata&&!window.confirm("Vuoi sostituire la data selezionata con il weekend?"))return;
         modalitaRapida=m;dataSelezionata=fineDataSelezionata="";
         aggiornaComandiRapidi();renderEventi();return;
       }
@@ -5213,7 +5210,6 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
           if(item.id==="ALL")modalitaRapida = "ALL";
           if(item.id==="ALL"){filtroAttivo=filtroCategoria=filtroRaggio=filtroSmart="ALL";filtroSerate=filtroFamiglie=filtroGratis=filtroOggi=false;}
           else if(item.id==="OGGI"){
-            if(!filtroOggi&&(dataSelezionata||modalitaRapida==="WEEKEND"||["TOMORROW","NEXT7"].includes(filtroSmart))&&!window.confirm("Vuoi sostituire il periodo già selezionato con Oggi?"))return;
             filtroOggi=!filtroOggi;if(filtroOggi){if(modalitaRapida==="WEEKEND")modalitaRapida="ALL";dataSelezionata=fineDataSelezionata="";if(filtroSmart==="TOMORROW"||filtroSmart==="NEXT7")filtroSmart="ALL";}
           } else if(item.id.startsWith("CAT:"))filtroCategoria=filtroCategoria===item.id?"ALL":item.id;
           else if(["ENTRO_25_KM","RAGGIO_50_KM"].includes(item.id))filtroRaggio=filtroRaggio===item.id?"ALL":item.id;
