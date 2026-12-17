@@ -4014,6 +4014,21 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         b.classList.toggle("active",attivo);b.setAttribute("aria-pressed",String(attivo));
       });
     }
+    function eventoConcluso(ev,now=Date.now()){
+      const intervallo=ev&&CsfEventTools.intervalloEvento(ev);
+      return Boolean(intervallo?.end&&Date.parse(intervallo.end)<=Number(now));
+    }
+    function serataDisponibile(ev,giorno,now=Date.now()){
+      return CsfEventTools.tonight(ev,giorno)&&!eventoConcluso(ev,now);
+    }
+    function intentoRicercaAgenda(query,comuni){
+      const intento=CsfExtras.interpretaRicerca?.(query,comuni)||{modo:"",parole:normalizzaRicerca(query).split(/\s+/).filter(Boolean)};
+      return {...intento,parole:intento.parole.filter(p=>!/^(?:del|della|delle|dei|degli|dello|e)$/.test(p))};
+    }
+    function corrispondeRicercaAgenda(ev,intento,giorno){
+      const record={...ev,descrizione:[ev.descrizione,ev.artisti,ev.organizzatore,ev.indirizzoMappa].filter(Boolean).join(" ")};
+      return (intento.modo!=="TONIGHT"||serataDisponibile(ev,giorno))&&CsfExtras.corrispondeRicerca(record,intento,giorno,CsfEventTools,{comune:comuneAgenda,distanza:distanzaAgenda});
+    }
     function normalizzaRicerca(v){return String(v||"").toLocaleLowerCase("it").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();}
     function spostaGiorniISO(data,giorni){const [a,m,g]=data.split("-").map(Number),d=new Date(a,m-1,g,12);d.setDate(d.getDate()+giorni);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
     function contaEventiGiorno(data,eventi){return eventi.filter(ev=>ev.tipoContenuto!=="esperienza"&&ev.dataInizio&&ev.dataInizio<=data&&(ev.dataFine||ev.dataInizio)>=data).length;}
@@ -4225,7 +4240,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         if(!CsfEventTools.overlaps(ev,da,a))return false;
         const intervallo=CsfEventTools.intervalloEvento(ev);
         if(intervallo&&(intervallo.end?Date.parse(intervallo.end)<=now:Date.parse(intervallo.start)<now))return false;
-        if(quando==="TONIGHT"&&!CsfEventTools.tonight(ev,oggi)&&!(intervallo&&ev.dataInizio===oggi&&CsfEventTools.fasciaOraria(ev)?.[0]>="18:00"))return false;
+        if(quando==="TONIGHT"&&!serataDisponibile(ev,oggi,now)&&!(intervallo&&ev.dataInizio===oggi&&CsfEventTools.fasciaOraria(ev)?.[0]>="18:00"))return false;
         const km=distanzaAgenda(ev.citta);
         if(raggio!==""&&km>Number(raggio))return false;
         if(!CsfExtras.corrispondeRicerca(ev,criteri,oggi,CsfEventTools,{comune:comuneAgenda,distanza:distanzaAgenda}))return false;
@@ -4285,7 +4300,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       riepilogoSerate.hidden = true;
       if (!home) return;
 
-      const serateDiOggi = eventi.filter(ev => serataMovida(ev) && CsfEventTools.tonight(ev, oggi));
+      const serateDiOggi = eventi.filter(ev => serataMovida(ev) && serataDisponibile(ev, oggi));
       // Priorità di presentazione, non prova che un evento sia ancora in corso.
       // Solo un orario di inizio esplicito, non un orario dedotto dalla descrizione.
       const prioritaDopocena = ev => {
@@ -5211,12 +5226,15 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       aggiornaComandiRapidi();
     }
 
+    let improntaConclusi="";
     function aggiornaBadgeTemporali(){
       const eventi = new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));
       container.querySelectorAll("[data-temporal-key]").forEach(badge=>{
         const ev=eventi.get(badge.dataset.temporalKey);
         if(ev){const stato=CsfEventTools.statoTemporale(ev);if(stato&&badge.textContent!==stato)badge.textContent=stato;}
       });
+      const conclusi=tuttiEventiAttivi.filter(ev=>eventoConcluso(ev)).map(chiaveEvento).sort().join("\n");
+      if(conclusi!==improntaConclusi){improntaConclusi=conclusi;if(archivioAutomaticoCaricato)renderEventi();}
     }
 
     function eventoNatura(ev) {
@@ -5256,7 +5274,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const schedeAperte = new Set([...container.querySelectorAll("details[open][data-event-key]")].map(el=>el.dataset.eventKey));
       container.innerHTML = "";
       const comuniRicerca=[...new Set(["Cerignola",...tuttiEventiAttivi.map(ev=>ev.citta)])];
-      const intento=CsfExtras.interpretaRicerca?.(queryRicerca,comuniRicerca)||{modo:"",parole:normalizzaRicerca(queryRicerca).split(/\s+/).filter(Boolean)};
+      const intento=intentoRicercaAgenda(queryRicerca,comuniRicerca);
       const candidatiAgenda = tuttiEventiAttivi.filter(ev => {
         const cittaEv = (ev.citta || "").toLowerCase().trim();
         const fascia = getFasciaCerchioCerignola(cittaEv);
@@ -5289,7 +5307,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         }
         if (queryRicerca.trim() !== "") {
           if(CsfExtras.corrispondeRicerca&&CsfEventTools.discoteca){
-            if(!CsfExtras.corrispondeRicerca(ev,intento,oggi,CsfEventTools,{comune:comuneAgenda,distanza:distanzaAgenda}))return false;
+            if(!corrispondeRicercaAgenda(ev,intento,oggi))return false;
           }else{
             const testoCompleto=normalizzaRicerca([ev.titolo,ev.citta,ev.luogo,ev.descrizione,ev.categoria].join(" "));
             if(!intento.parole.every(parola=>testoCompleto.includes(parola)))return false;
@@ -5302,7 +5320,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const filtraPerPeriodo = {
         WEEKEND: eWeekend,
         NEXT7: entroSetteGiorni,
-        TONIGHT: ev=>CsfEventTools.tonight(ev,oggi),
+        TONIGHT: ev=>serataDisponibile(ev,oggi),
         TOMORROW: ev=>CsfEventTools.overlaps(ev,spostaGiorniISO(oggi,1),spostaGiorniISO(oggi,1)),
         OGGI: ev=>ev.tipoContenuto!=="esperienza"&&oggi>=ev.dataInizio&&oggi<=ev.dataFine
       };
