@@ -1818,6 +1818,24 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
 .csf-install-steps li strong{font-size:.89rem;line-height:1.3}
 .csf-install-steps li>span{font-size:.79rem;line-height:1.4;color:var(--muted)}
 .csf-install-done{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--border);background:var(--premium-selected);border-radius:12px;margin:0 0 12px;font-size:.84rem}
+/* Privacy: pannello leggero, indipendente dalla posizione assegnata da metrics.js. */
+#csf-consent-shortcut{display:none!important}
+#csf-consent[hidden]{display:none!important}
+#csf-consent:not([hidden]){
+  position:fixed;z-index:181;right:20px;bottom:20px;width:min(380px,calc(100vw - 24px));
+  box-sizing:border-box;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;
+  margin:0!important;padding:14px!important;border:1px solid var(--border)!important;border-radius:16px!important;
+  background:var(--card)!important;color:var(--text)!important;box-shadow:0 6px 26px #14213d30!important;
+  max-height:calc(100dvh - 32px);overflow:auto;
+}
+#csf-consent .csf-privacy-title{grid-column:1;grid-row:1;margin:0;font-size:.95rem;font-weight:800;line-height:1.3;text-align:left}
+#csf-consent p{grid-column:1/-1;grid-row:2;margin:0!important;font-size:.78rem!important;line-height:1.4!important;text-align:left}
+#csf-consent .footer-actions{grid-column:1/-1;grid-row:3;gap:8px!important;margin:0!important}
+#csf-consent .footer-actions button{min-height:44px!important;border-radius:10px!important;background:var(--premium-surface)!important;color:var(--text)!important;border:1px solid var(--border)!important;font-size:.8rem!important;box-shadow:none!important}
+#csf-consent > a{grid-column:2;grid-row:1;margin:0!important;color:var(--accent)!important;font-size:.72rem!important}
+@media(max-width:600px){
+  #csf-consent:not([hidden]){right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 100px - env(safe-area-inset-bottom,0px));padding:12px!important}
+}
 </style>
   <link rel="stylesheet" href="community.css?v=13">
 </head>
@@ -2017,7 +2035,8 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
   </aside>
 
   <footer>
-    <section id="csf-consent" class="install-strip" hidden aria-label="Preferenze statistiche">
+    <section id="csf-consent" class="install-strip" hidden aria-labelledby="csf-privacy-title">
+      <h2 class="csf-privacy-title" id="csf-privacy-title">Privacy e cookie</h2>
       <p>I contatori pubblici Firebase e Cloudflare Web Analytics misurano aperture e connessioni in forma aggregata, senza cookie statistici aggiuntivi. Puoi rifiutare tutte le statistiche oppure consentire anche quelle dettagliate di Google Analytics.</p>
       <div class="footer-actions">
         <button type="button" class="btn btn-soft" id="csf-consent-yes">Consenti statistiche</button>
@@ -2040,7 +2059,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
 
     <div class="footer-meta">
       <div class="footer-preferences">
-        <button type="button" class="btn-strip btn-strip-soft" id="csf-consent-settings">Preferenze statistiche</button>
+        <button type="button" class="btn-strip btn-strip-soft" id="csf-consent-settings" aria-controls="csf-consent">Privacy e cookie</button>
         <button type="button" class="btn-strip btn-strip-soft" id="csf-weekend-reminder">Promemoria weekend</button>
       </div>
       <nav class="footer-links" aria-label="Risorse e informazioni">

@@ -167,6 +167,40 @@ async function verificaAnalytics(browser) {
       }finally{await page.close();}
     }
   }
+  // Usa CSS e markup reali della home con il gestore del consenso invariato.
+  const home=await readFile("index.html","utf8");
+  const stileHome=home.match(/<style>[\s\S]*?<\/style>/)?.[0];
+  const pannelloHome=home.match(/<section id="csf-consent"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(stileHome&&pannelloHome,"Pannello privacy della home presente");
+  const privacyHome='<html><head><meta name="viewport" content="width=device-width, initial-scale=1">'+stileHome+'<script src="/metrics.js"></script></head><body><header class="hero"><a class="csf-hero-kicker">Agenda degli eventi</a></header><main><div class="csf-search-wrap">Ricerca</div><div style="min-height:110vh">Eventi</div></main><footer>'+pannelloHome+'<button id="csf-consent-settings">Privacy e cookie</button></footer><nav class="mobile-dock" style="min-height:56px">Esplora</nav></body></html>';
+  for(const viewport of [{width:320,height:568},{width:393,height:852},{width:1280,height:800}]){
+    const page=await browser.newPage({viewport,serviceWorkers:"block"});
+    try{
+      await page.route("**/*",route=>route.abort());
+      await page.route(site,route=>route.fulfill({contentType:"text/html",body:privacyHome}));
+      await page.route(site+"metrics.js",route=>route.fulfill({path:"metrics.js"}));
+      await page.goto(site);
+      assert.ok(await page.locator("#csf-consent-shortcut").isHidden(),"Niente preferenze nel titolo");
+      const banner=page.locator("#csf-consent");
+      assert.ok(await banner.isVisible());
+      assert.equal(await banner.locator("h2").innerText(),"Privacy e cookie");
+      assert.equal(await banner.evaluate(el=>getComputedStyle(el).position),"fixed");
+      const bounds=await banner.boundingBox();
+      assert.ok(bounds.x>=0&&bounds.y>=0&&bounds.x+bounds.width<=viewport.width+1&&bounds.y+bounds.height<=viewport.height+1,"Pannello entro lo schermo");
+      if(viewport.width<=600){
+        const dock=await page.locator(".mobile-dock").boundingBox();
+        assert.ok(bounds.y+bounds.height<=dock.y,"Il pannello non copre la navigazione");
+      }
+      const buttons=await banner.locator("button").evaluateAll(els=>els.map(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.color,s.minHeight,s.fontWeight]}));
+      assert.deepEqual(buttons[0],buttons[1],"Accetta e Rifiuta con pari evidenza");
+      assert.equal(buttons[0][2],"44px");
+      await Promise.all([page.waitForNavigation({waitUntil:"load"}),banner.locator("#csf-consent-no").click()]);
+      assert.ok(await banner.isHidden(),"Dopo il rifiuto la home resta libera");
+      await page.locator("#csf-consent-settings").click();
+      assert.ok(await banner.isVisible(),"Preferenze modificabili dal footer");
+    }finally{await page.close();}
+  }
+
 }
 
 async function verificaLinkEventoNellApp(browser) {
