@@ -509,6 +509,7 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/la-tombolata-sociale-con-andrea-cubano-e-gianni-nenna-villa-artemide-manfredonia-18-dicembre-2026/"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -520,8 +521,7 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=9&eventid=200342",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=9&eventid=200342"
   },
   {
     "tipoContenuto": "evento",
