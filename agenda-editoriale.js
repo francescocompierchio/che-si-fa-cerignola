@@ -56,7 +56,23 @@ const coppie=[
   }
 ];
 
+// Registro editoriale: rettifica puntuale verificata il 12/12/2026.
+// Conservare i valori osservati e le fonti finché l'organizzatore risolve il conflitto.
+const rettificaVillaggio=Object.freeze({
+  verificatoIl:"2026-12-12",
+  valoriPrecedenti:["17:00","20:00"],
+  fonti:[
+    {data:"2026-12-07",ora:"20:00",url:"https://www.cerignolaviva.it/notizie/la-magia-del-natale-arriva-a-cerignola-al-paladileo-apre-il-villaggio-di-babbo-natale/"},
+    {data:"2026-12-10",ora:"20:30",url:"https://www.cerignolaviva.it/notizie/la-magia-del-natale-arriva-a-cerignola-appuntamenti-tra-pala-dileo-e-centro-storico/"}
+  ],
+  nota:"Le 17:00 sono un turno del Circo delle Meraviglie, non l'inaugurazione.",
+  dataTesto:"Orario da verificare · Ultimo programma: ore 20:30 (precedente: 20:00)"
+});
 function completa(ev){
+  if(ev&&ev.titolo==="Inaugurazione del Villaggio di Babbo Natale"&&ev.citta==="Cerignola"&&
+     ev.luogo==="PalaDileo"&&ev.dataInizio==="2026-12-12"&&ev.dataFine===ev.dataInizio&&
+     rettificaVillaggio.fonti.some(f=>f.url===ev.fonteUrl))
+    return {...ev,dataTesto:rettificaVillaggio.dataTesto};
   if(!ev||!tools.dataCompleta(ev).includes("Orario non comunicato")||/da confermare|da verificare/i.test(ev.dataTesto))return ev;
   const dato=orari.get(ev.fonteUrl);
   if(dato&&ev.dataInizio===dato[0]&&ev.dataFine===dato[0])

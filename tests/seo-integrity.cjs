@@ -299,6 +299,32 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
   console.log("OK URL, alias, orari italiani, ICS e segnalazione del giorno discordante.");
 }
 
+// Il dato verificato prevale sui tre valori grezzi; nessuna precisione fittizia.
+{
+  const {completa}=require("../agenda-editoriale.js");
+  const e={...ev,titolo:"Inaugurazione del Villaggio di Babbo Natale",citta:"Cerignola",
+    luogo:"PalaDileo",indirizzoMappa:"Via dei Mandorli, Cerignola",categoria:"Famiglie & Bambini",
+    dataInizio:"2026-12-12",dataFine:"2026-12-12",costo:"Gratuito",
+    fonteUrl:"https://www.cerignolaviva.it/notizie/la-magia-del-natale-arriva-a-cerignola-al-paladileo-apre-il-villaggio-di-babbo-natale/"};
+  for(const ora of ["17:00","20:00","20:30"]){
+    const raw={...e,dataTesto:"Ore "+ora},corretto=completa(raw);
+    assert.match(corretto.dataTesto,/Orario da verificare.*20:30/);
+    assert.equal(u.intervalloEvento(corretto),null);
+    assert.equal(u.id(corretto),u.id(raw));
+    assert.equal(raw.dataTesto,"Ore "+ora);
+    const out=archivioPubblico.prepara([],[],[],"2026-12-12",[],[],[raw]);
+    assert.equal(out.numeroEventi,1);
+    const p=out.pagine, agenda=JSON.parse(p["eventi/agenda.json"]);
+    assert.equal(agenda[0].dataTesto,corretto.dataTesto);
+    assert.ok(p["eventi/"+u.id(e)+".html"].includes("Orario da verificare"));
+    assert.ok(p["eventi/index.html"].includes("Orario da verificare"));
+    assert.ok(p["eventi/calendario.ics"].includes("DTSTART;VALUE=DATE:20261212"));
+    assert.ok(!/DTSTART:20261212T/.test(p["eventi/calendario.ics"]));
+    assert.ok(p["sitemap.xml"].includes(u.id(e)));
+  }
+  assert.equal(completa({...e,dataInizio:"2026-12-13",dataFine:"2026-12-13",dataTesto:"Ore 17:00"}).dataTesto,"Ore 17:00");
+}
+
 // I riscontri editoriali non sono regole generiche di fusione.
 {
   const {completa,riconcilia,coppie}=require("../agenda-editoriale.js");
