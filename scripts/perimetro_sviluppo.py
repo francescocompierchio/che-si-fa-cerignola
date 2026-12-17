@@ -108,11 +108,14 @@ LISTE_VERIFICATE_RAW = (
 )
 
 # PR #359, solo le modalità, i percorsi e i blob revisionati dal titolare.
+AUDIT_BRANCH = "sviluppo/agenda-audit-20261215"
+AUDIT_DIFF = "8dee1d17ac7ce9706a13707d82dfb25e51f907b9d69f81f3f49cb7d38bf93899"
 RTDB_BRANCH = "sviluppo/protezione-rtdb-20261215"
 RTDB_DIFF = "38bdec3780d23028c8c4f84bb4ab17fb6fba8a7ec92e5a7cff412f2ffc6a0a25"
 
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
+    audit = branch == AUDIT_BRANCH and hashlib.sha256(raw).hexdigest() == AUDIT_DIFF
     rtdb = branch == RTDB_BRANCH and hashlib.sha256(raw).hexdigest() == RTDB_DIFF
     migration = branch == MIGRATION_BRANCH and hashlib.sha256(raw).hexdigest() == MIGRATION_DIFF
     # PR #187: eccezione una tantum, limitata al singolo workflow e ai blob esatti.
@@ -154,7 +157,7 @@ def validate_raw(raw, branch=""):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
         if ((path not in ALLOWED and not migration and not counters and not moderation and
-             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb) or new != "100644" or
+             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
                 path in changed):
             raise ValueError("Modifica fuori perimetro: " + repr(path))

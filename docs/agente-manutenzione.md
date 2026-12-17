@@ -155,3 +155,9 @@ Prima del rilascio sono richiesti la revisione del titolare, il riallineamento a
 La proposta per la PR #359 è limitata al ramo indicato in RTDB_BRANCH e ai 17 file del diff raw esatto in RTDB_DIFF. Riguarda soltanto i due contatori cumulativi, la separazione fra il registro editoriale riservato e la visibilità pubblica, la sincronizzazione, la documentazione e i test associati. Non estende il perimetro ordinario né modifica la configurazione delle credenziali.
 
 Il titolare esamina questa proposta separatamente dal codice. Dopo la sua approvazione riallineare la PR a main a diff invariato, ripetere tutte le verifiche sullo SHA aggiornato e confermare la sincronizzazione della vista prima di chiudere la lettura del registro. Il merge non applica le regole Firebase. Prima di pubblicarle verificare il database corretto e confrontare il diff con la versione attiva.
+
+## Proposta per la revisione dell’agenda del 17 dicembre 2026 (#361)
+
+La proposta riguarda solo il candidato 58acc489150c166f905f2dad6899a53f5ac9840e del ramo sviluppo/agenda-audit-20261215. AUDIT_DIFF vincola i 15 percorsi, le modalità e i blob prima e dopo. Comprende filtri, dati editoriali e fusioni sui derivati, reindirizzamenti, modelli pubblici, aggiornamento della versione della cache e test. In test-frontend.yml cambia soltanto la prova di generazione che verifica anche i due hub stabili con pochi eventi, esclusi dalla sitemap e dall’indicizzazione. Nessun cambiamento a permessi, credenziali, Firebase, raccolta o ambito ordinario dell’agente.
+
+È richiesta la revisione separata del titolare prima dell’integrazione. Riallineare la #361 al ramo principale mantenendo il diff identico, ripetere tutte le verifiche e confrontare i rendering sul candidato aggiornato. Dopo il merge controllare rigenerazione e pubblicazione sul dominio. Restano obbligatori i controlli sulla home e tutte le protezioni di GitHub.
