@@ -80,6 +80,22 @@ URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-17-bisceglie-ameri
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:bisceglie-2026-12-17-karaoke-food-cantatu@chesifacerignola
+DTSTAMP:20261217T000000Z
+DTSTART:20261217T200000Z
+SUMMARY:Karaoke & Food – Cantatu! – Bisceglie
+LOCATION:Arte Cocktail Bar & Cucina\, Via della Repubblica 56/A\, Bisceglie
+ \, BT\, Italia
+DESCRIPTION:giovedì 17 dicembre 2026 · Ore 21:00\nSerata pubblicata sul c
+ alendario Nightz. Verifica condizioni di ingresso e disponibilità con il 
+ locale.\nAccesso: Consulta la fonte\nVerifica variazioni\, orari e fonte n
+ ella scheda.\nhttps://chesifacerignola.it/eventi/bisceglie-2026-12-17-kara
+ oke-food-cantatu.html
+URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-17-karaoke-food-ca
+ ntatu.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:trani-2026-12-17-trani-la-jam-session-del-santo-graal@chesifacerignola
 DTSTAMP:20261217T000000Z
 DTSTART:20261217T203000Z
@@ -195,6 +211,25 @@ DESCRIPTION:lunedì 30 novembre 2026 – mercoledì 23 dicembre 2026 · Dat
  1-30-natale-in-biblioteca-calendario-delle-attivita.html
 URL:https://chesifacerignola.it/eventi/cerignola-2026-11-30-natale-in-bibli
  oteca-calendario-delle-attivita.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barletta-2026-12-17-la-magia-del-natale-in-musica-nuovo-concerto-a-barl
+ etta@chesifacerignola
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:“La magia del Natale in musica”: nuovo concerto a Barletta – 
+ Barletta
+LOCATION:Corso Vittorio Emanuele\, Barletta
+DESCRIPTION:giovedì 17 dicembre 2026 · Orario non comunicato\n“La magia
+  del Natale in musica”: nuovo concerto a Barletta presso Corso Vittorio 
+ Emanuele (Barletta).\nAccesso: Non specificato nella fonte\nVerifica varia
+ zioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/ba
+ rletta-2026-12-17-la-magia-del-natale-in-musica-nuovo-concerto-a-barletta.
+ html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-17-la-magia-del-nat
+ ale-in-musica-nuovo-concerto-a-barletta.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

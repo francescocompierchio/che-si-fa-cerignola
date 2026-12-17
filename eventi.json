@@ -206,6 +206,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340833.html"
   },
   {
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-karaoke-food-cantatu-2026-12-17.webp",
+    "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Locali & Serate",
+    "titolo": "Karaoke & Food – Cantatu!",
+    "dataTesto": "Gio 17 Dic 2026 · Ore 21:00",
+    "dataInizio": "2026-12-17",
+    "dataFine": "2026-12-17",
+    "luogo": "Arte Cocktail Bar & Cucina",
+    "indirizzoMappa": "Arte Cocktail Bar & Cucina, Via della Repubblica 56/A, Bisceglie, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/karaoke-food-cantatu/"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340485_20261211_124037.jpg",
     "tipoContenuto": "evento",
     "citta": "Candela",
@@ -293,6 +308,20 @@
     "costo": "€ 15,00",
     "descrizione": "Storia di un brigante che si fece generale Natale ad Arte 2026 Giovedì 17 dicembre alle ore 21:00 a Palazzo delle Arti Beltrani Un uomo, le sue scelte, le sue ferite e le contraddizioni di un’epoca che ha segnato…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338136.html"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Musica & Concerti",
+    "titolo": "“La magia del Natale in musica”: nuovo concerto a Barletta",
+    "dataTesto": "Gio 17 Dic 2026",
+    "dataInizio": "2026-12-17",
+    "dataFine": "2026-12-17",
+    "luogo": "Corso Vittorio Emanuele",
+    "indirizzoMappa": "Corso Vittorio Emanuele, Barletta",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "“La magia del Natale in musica”: nuovo concerto a Barletta presso Corso Vittorio Emanuele (Barletta).",
+    "fonteUrl": "https://www.barlettaviva.it/notizie/la-magia-del-natale-in-musica-nuovo-appuntamento-concerto-a-barletta/"
   },
   {
     "tipoContenuto": "evento",

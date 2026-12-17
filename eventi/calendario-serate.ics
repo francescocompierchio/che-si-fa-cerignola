@@ -80,6 +80,22 @@ URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-17-bisceglie-ameri
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:bisceglie-2026-12-17-karaoke-food-cantatu@chesifacerignola
+DTSTAMP:20261217T000000Z
+DTSTART:20261217T200000Z
+SUMMARY:Karaoke & Food – Cantatu! – Bisceglie
+LOCATION:Arte Cocktail Bar & Cucina\, Via della Repubblica 56/A\, Bisceglie
+ \, BT\, Italia
+DESCRIPTION:giovedì 17 dicembre 2026 · Ore 21:00\nSerata pubblicata sul c
+ alendario Nightz. Verifica condizioni di ingresso e disponibilità con il 
+ locale.\nAccesso: Consulta la fonte\nVerifica variazioni\, orari e fonte n
+ ella scheda.\nhttps://chesifacerignola.it/eventi/bisceglie-2026-12-17-kara
+ oke-food-cantatu.html
+URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-17-karaoke-food-ca
+ ntatu.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:trani-2026-12-17-trani-la-jam-session-del-santo-graal@chesifacerignola
 DTSTAMP:20261217T000000Z
 DTSTART:20261217T203000Z
