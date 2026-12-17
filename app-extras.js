@@ -108,7 +108,7 @@ function util(){
      const nome=normalizza(area).replace(/[^a-z0-9]+/g,"[^a-z0-9]+");
      q=q.replace(new RegExp("\\b"+nome+"\\b")," ");
    }
-   q=q.replace(/\b(?:a|ad|in|nel|nella|al|alla|il|lo|i|le|gli|un|una|di|del|della|delle|dei|degli|dello|e|per|con|questo|questa|prossimo|prossima)\b/g," ");
+   q=q.replace(/\b(?:a|ad|in|nel|nella|al|alla|il|lo|i|le|gli|un|una|di|per|con|questo|questa|prossimo|prossima)\b/g," ");
    if(richiesta||tema||budget||distanza)q=q.replace(/\b(?:eventi|evento|appuntamenti|appuntamento|organizzano|organizza|organizzati|disponibili|ci sono|sono|fanno|spendendo|spendere|vorrei|trovare)\b/g," ");
    const out={modo,parole:q.match(/[a-z0-9]+/g)||[]};
    if(tipo&&!(tipo==="NIGHT"&&tema))out.tipo=tipo;
@@ -141,7 +141,7 @@ function util(){
      corta[i]===lunga[i+1]&&corta[i+1]===lunga[i]&&corta.slice(i+2)===lunga.slice(i+2);
  }
  function corrispondeRicerca(ev,intento,oggi,tools,geografia={}){
-   const text=tools.norm([ev.titolo,ev.citta,ev.luogo,ev.descrizione,ev.categoria,ev.adattoA,ev.tipoEsperienza,ev.artisti,ev.organizzatore,ev.indirizzoMappa].join(" "));
+   const text=tools.norm([ev.titolo,ev.citta,ev.luogo,ev.descrizione,ev.categoria,ev.adattoA,ev.tipoEsperienza].join(" "));
    const comune=geografia.comune||tools.norm;
    if(intento.comune&&comune(ev.citta)!==comune(intento.comune))return false;
    if(intento.raggio&&(!geografia.distanza||geografia.distanza(ev.citta)>intento.raggio))return false;
@@ -159,7 +159,7 @@ function util(){
    if(intento.tema==="APERITIVO_MUSICA"&&(!/\b(?:aperitiv[oi]|apericen[ae])\b/.test(text)||!/\b(?:music\w*|dj|live|jam session)\b/.test(text)))return false;
    const shift=n=>{const d=new Date(oggi+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
    const has=(start,end=start)=>tools.overlaps(ev,start,end);
-   if(intento.modo==="TONIGHT"&&!tools.tonight(ev,oggi,geografia.now))return false;
+   if(intento.modo==="TONIGHT"&&!tools.tonight(ev,oggi))return false;
    if(intento.modo==="TODAY"&&!has(oggi))return false;
    if(intento.modo==="TOMORROW"&&!has(shift(1)))return false;
    if(intento.modo==="WEEKEND"){const [s,e]=tools.weekend(oggi);if(!has(oggi>s?oggi:s,e))return false;}
