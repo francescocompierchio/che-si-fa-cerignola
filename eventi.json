@@ -221,6 +221,20 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340485.html"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Melfi",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Sagra della Sfogliatella e Mercatini di Natale, migliaia le presenze",
+    "dataTesto": "Gio 17 Dic 2026",
+    "dataInizio": "2026-12-17",
+    "dataFine": "2026-12-17",
+    "luogo": "Piazza Vittorio Veneto e i Mercatini di Natale",
+    "indirizzoMappa": "Piazza Vittorio Veneto e i Mercatini di Natale, Melfi",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "I ringraziamenti dell'Amministrazione Comunale",
+    "fonteUrl": "https://www.canosaviva.it/notizie/sagra-della-sfogliatella-e-mercatini-di-natale-migliaia-le-presenze/"
+  },
+  {
     "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
@@ -495,7 +509,6 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/la-tombolata-sociale-con-andrea-cubano-e-gianni-nenna-villa-artemide-manfredonia-18-dicembre-2026/"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -507,7 +520,8 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=12&eventid=200342"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=9&eventid=200342",
+    "raccoltaAutomatica": true
   },
   {
     "tipoContenuto": "evento",

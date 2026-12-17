@@ -251,6 +251,24 @@ URL:https://chesifacerignola.it/eventi/candela-2026-12-17-putignano-candle-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:melfi-2026-12-17-sagra-della-sfogliatella-e-mercatini-di-natale-migliai
+ a-le-presenze@chesifacerignola
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Sagra della Sfogliatella e Mercatini di Natale\, migliaia le presen
+ ze – Melfi
+LOCATION:Piazza Vittorio Veneto e i Mercatini di Natale\, Melfi
+DESCRIPTION:giovedì 17 dicembre 2026 · Orario non comunicato\nI ringrazia
+ menti dell'Amministrazione Comunale\nAccesso: Non specificato nella fonte\
+ nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerigno
+ la.it/eventi/melfi-2026-12-17-sagra-della-sfogliatella-e-mercatini-di-nata
+ le-migliaia-le-presenze.html
+URL:https://chesifacerignola.it/eventi/melfi-2026-12-17-sagra-della-sfoglia
+ tella-e-mercatini-di-natale-migliaia-le-presenze.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:foggia-2026-11-25-foggia-mario-schifano-e-gli-altri@chesifacerignola
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20261125
