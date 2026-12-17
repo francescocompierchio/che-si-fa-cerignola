@@ -240,7 +240,16 @@ jobs:
           const genera = require("./genera_pagine_eventi.js");
           const ev = {titolo:"Test <script>",citta:"Cerignola",luogo:"Piazza",categoria:"Locali & Serate",dataInizio:"2030-01-01",dataFine:"2030-01-01",fonteUrl:"https://example.org/evento",descrizione:"Test </script>"};
           const files=genera([ev,ev,{...ev,dataInizio:"2020-01-01",dataFine:"2020-01-01"}],[],"2026-11-24");
-          assert.equal(Object.keys(files).length,11);
+          assert.equal(Object.keys(files).length,13);
+          // I due hub hanno URL stabili anche con meno eventi del minimo SEO.
+          for (const hub of ["hub-serate.html","hub-capodanno.html"]) {
+            const url = "https://chesifacerignola.it/eventi/" + hub;
+            const html = files["eventi/" + hub];
+            assert.ok(html, "Hub stabile mancante: " + hub);
+            assert.ok(html.includes('name="robots" content="noindex,follow"'), "Hub scarso indicizzabile: " + hub);
+            assert.ok(html.includes('<link rel="canonical" href="' + url + '">'), "Canonical errato: " + hub);
+            assert.ok(!files["sitemap.xml"].includes("<loc>" + url + "</loc>"), "Hub noindex in sitemap: " + hub);
+          }
           const page=files["eventi/cerignola-2030-01-01-test-script.html"];
           assert.ok(page.includes("Test &lt;script&gt;"));
           assert.ok(page.includes('application/ld+json'));

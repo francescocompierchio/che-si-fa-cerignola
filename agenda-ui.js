@@ -64,7 +64,7 @@
         const d=el.querySelector("[data-csf-card]").dataset;
         const km=metric(el,"distance");
         if(zone==="locale"&&km!==0||zone==="vicino"&&km>25||zone==="raggio"&&km>50||zone==="esterno"&&d.out!=="true")return false;
-        return (!day||(d.start<=day&&d.end>=day))&&(!city||d.city===city)&&(!cat||d.category===cat)&&(!type||d.type.split(" ").includes(type))&&(!free||d.price==="0");
+        return (!day||(d.start<=day&&d.end>=day))&&(!city||d.city===city)&&(!cat||(cat==="Locali & Serate"?d.evening==="true":d.category===cat))&&(!type||d.type.split(" ").includes(type))&&(!free||d.price==="0");
       });
       if(sort)filtered.sort((a,b)=>{
         const av=metric(a,sort),bv=metric(b,sort);
@@ -75,21 +75,22 @@
         card.querySelector(".csf-series-links")?.remove();
       }
       const series=new Map();
-      for(const card of filtered){
+      const ordineSerie=(a,b)=>{const da=a.querySelector("[data-csf-card]").dataset,db=b.querySelector("[data-csf-card]").dataset;return da.start.localeCompare(db.start)||(da.hour||"23:59").localeCompare(db.hour||"23:59")||(metric(a,"distance")-metric(b,"distance")||0)||a.querySelector("strong").textContent.localeCompare(b.querySelector("strong").textContent,"it");};
+      for(const card of [...filtered].sort(ordineSerie)){
         const id=card.querySelector("[data-csf-card]").dataset.series;
         if(!id)continue;
         if(!series.has(id)){series.set(id,card);continue;}
         const first=series.get(id);
         let links=first.querySelector(".csf-series-links");
         if(!links){
-          links=document.createElement("div");links.className="csf-series-links";
-          links.append("Altre date della serie");
+          links=document.createElement("details");links.className="csf-series-links";
+          const summary=document.createElement("summary");summary.textContent="Altre date della serie";links.append(summary);
           first.querySelector(".csf-list-cost").after(links);
         }
         const link=document.createElement("a");
         link.href=card.querySelector("a").href;
-        link.textContent=[...card.querySelectorAll(".csf-list-meta > *")].map(x=>x.textContent).concat(card.querySelector(".csf-list-cost").textContent).join(" · ");
-        links.append(link);card.hidden=true;
+        link.textContent=[card.querySelector("strong").textContent,...[...card.querySelectorAll(".csf-list-meta > *")].map(x=>x.textContent),card.querySelector(".csf-list-cost").textContent].join(" · ");
+        links.append(link);links.querySelector("summary").textContent=(links.children.length-1)+" altre date della serie";card.hidden=true;
       }
       for(const group of groups){
         group.list.hidden=active||group.cards.every(c=>c.hidden);
@@ -104,7 +105,12 @@
         result.replaceChildren();result.hidden=true;
         status.textContent=all.length+" eventi pubblicati.";
       }
-      if(filtered.some(card=>card.hidden))status.textContent+=" Le date delle serie sono raggruppate.";
+      if(filtered.some(card=>card.hidden))status.textContent+=" "+filtered.filter(card=>!card.hidden).length+" schede: le altre date delle serie sono raggruppate.";
+      if(zone&&city){
+        const sameCity=all.filter(el=>el.querySelector("[data-csf-card]").dataset.city===city);
+        const compatible=sameCity.some(el=>{const km=metric(el,"distance"),d=el.querySelector("[data-csf-card]").dataset;return zone==="locale"?km===0:zone==="vicino"?km<=25:zone==="raggio"?km<=50:zone==="esterno"?d.out==="true":true;});
+        if(sameCity.length&&!compatible)status.textContent="Zona e città sono incompatibili: "+city+" non appartiene alla zona selezionata. Modifica uno dei due filtri; entrambe le selezioni sono conservate.";
+      }
     }
     form.addEventListener("submit",ev=>ev.preventDefault());
     form.addEventListener("change",update);

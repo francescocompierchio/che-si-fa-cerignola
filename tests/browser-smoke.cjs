@@ -373,6 +373,7 @@ async function verificaPianoESeguiti(browser, errors) {
       ["Aperitivo · Apericena test","Cena · Cena spettacolo test","DJ set · DJ set test"]);
     await piano.getByRole("button",{name:"Salva le tappe"}).click();
     assert.ok(await piano.getByRole("button",{name:"Tappe già nei Salvati"}).isDisabled());
+    page.once("dialog",async d=>{assert.match(d.message(),/dal weekend ai salvati/);await d.accept();});
     await page.locator("#dock-saved").click();
     await piano.getByRole("heading",{name:"Il tuo programma salvato"}).waitFor();
     assert.equal(await piano.locator("li").count(),3);
@@ -477,6 +478,15 @@ async function verificaFiltriListeStatiche(browser){
       return route.abort();
     });
     const cards=()=>page.locator("main > .cards:visible > li > a > strong").allTextContents();
+    await page.route(sito+"agenda.html",route=>route.fulfill({path:"agenda.html"}));
+    await page.route(sito+"weekend.html",route=>route.fulfill({path:"weekend.html"}));
+    await page.route(sito+"capodanno/",route=>route.fulfill({path:"capodanno/index.html",contentType:"text/html"}));
+    await page.route(sito+"eventi/",route=>route.fulfill({body:pages["eventi/index.html"],contentType:"text/html"}));
+    for(const [from,to] of [["agenda.html","eventi/"],["weekend.html","eventi/weekend.html"],["capodanno/","eventi/hub-capodanno.html"]]){
+      await page.goto(sito+from,{waitUntil:"commit"});
+      await page.waitForURL(sito+to,{timeout:5000});
+      assert.ok(await page.locator("footer a[href$='hub-capodanno.html']").isVisible());
+    }
     await page.goto(sito+"eventi/hub-capodanno.html");
     assert.ok(await page.locator("[data-csf-countdown]").isVisible());
     assert.match(await page.locator("[data-csf-filter-status]").textContent(),/3 eventi/);
@@ -501,6 +511,11 @@ async function verificaFiltriListeStatiche(browser){
     await page.goto(sito+"eventi/index.html");
     assert.equal(await page.locator("main > h2").first().innerText(),"Oggi a Cerignola");
     await page.locator('[name="zona"]').selectOption("locale");
+    await page.locator('[name="citta"]').selectOption("Trani");
+    assert.match(await page.locator("[data-csf-filter-status]").textContent(),/Zona e città sono incompatibili/);
+    assert.equal(await page.locator('[name="zona"]').inputValue(),"locale");
+    assert.equal(await page.locator('[name="citta"]').inputValue(),"Trani");
+    await page.locator('[name="citta"]').selectOption("");
     await page.locator('[name="categoria"]').selectOption("Musica & Concerti");
     await page.locator('[name="gratis"]').check();
     assert.deepEqual(await cards(),[ev.titolo]);
@@ -687,6 +702,7 @@ async function verificaStaseraCerignola(browser, errors) {
       "L’agenda conta gli eventi di domani anche partendo da Stasera filtrato per Cerignola");
     assert.match(await pulsanteDomani.innerText(), /Domani/i);
     await pulsanteDomani.focus();
+    page.once("dialog",async d=>{assert.match(d.message(),/sostituirlo con la nuova data/);await d.accept();});
     await page.keyboard.press("Enter");
     assert.equal(await pulsanteDomani.getAttribute("aria-pressed"), "true");
     assert.ok(await pulsanteDomani.evaluate(el => document.activeElement === el),
@@ -700,6 +716,7 @@ async function verificaStaseraCerignola(browser, errors) {
     const quickTomorrow=page.locator('[data-smart-filter="TOMORROW"]');
     assert.equal(await page.locator('[data-smart-filter="FREE"]').count(),1);
     assert.equal(await page.locator('[data-smart-filter="FREE"]').getAttribute("aria-pressed"),"false");
+    page.once("dialog",async d=>{assert.match(d.message(),/periodo già selezionato/);await d.accept();});
     await quickTomorrow.click();
     assert.equal(await quickTomorrow.getAttribute("aria-pressed"),"true");
     assert.equal(await page.locator("#csf-events-title").innerText(),"Cosa fare domani");
@@ -709,7 +726,13 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.equal(await quickTomorrow.getAttribute("aria-pressed"),"false");
     await page.locator("#quick-weekend").click();
     const lunedi = agenda.locator(".agenda-date-btn").nth(3);
+    const cittaLocale=page.locator('#filters [data-filter-id="CITY:Cerignola"]');
+    assert.equal(await cittaLocale.getAttribute("aria-pressed"),"true","Weekend conserva il comune scelto");
+    assert.match(await lunedi.innerText(), /0 eventi/, "Il lunedì di Foggia non è a Cerignola");
+    await cittaLocale.click();
+    assert.equal(await page.locator("#quick-weekend").getAttribute("aria-pressed"),"true");
     assert.match(await lunedi.innerText(), /1 evento/, "Il conteggio include anche i giorni fuori dal weekend attivo");
+    page.once("dialog",async d=>{assert.match(d.message(),/sostituirlo con la nuova data/);await d.accept();});
     await lunedi.click();
     assert.equal(await page.locator("#quick-weekend").getAttribute("aria-pressed"), "false");
     assert.deepEqual(await page.locator("#events-container details h3").allTextContents(), ["Evento di lunedì"]);
@@ -924,6 +947,10 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.setViewportSize({width:393,height:852});
     await page.locator("#dock-weekend").click();
     assert.equal(await page.locator("#dock-weekend").getAttribute("aria-pressed"), "true");
+    page.once("dialog",async d=>{assert.match(d.message(),/dal weekend ai salvati/);await d.dismiss();});
+    await page.locator("#dock-saved").click();
+    assert.equal(await page.locator("#dock-weekend").getAttribute("aria-pressed"), "true");
+    page.once("dialog",async d=>{assert.match(d.message(),/dal weekend ai salvati/);await d.accept();});
     await page.locator("#dock-saved").click();
     assert.equal(await page.locator("#dock-saved").getAttribute("aria-pressed"), "true");
     await page.locator("#dock-home").click();
@@ -1197,6 +1224,9 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.equal(await page.locator(".author-card, #btn-author-ig, a[href*='francesco_c_92']").count(),0);
     assert.ok((await firma.boundingBox()).height <= 72,"La firma deve restare compatta su mobile");
     assert.equal(await page.locator(".footer-links a:not([data-csf-public-page])").count(),8);
+    assert.ok(await page.locator(".footer-links a[href='eventi/hub-capodanno.html']").isVisible());
+    const pill=await page.locator("#csf-music-toggle").boundingBox();
+    assert.ok(pill&&pill.width>pill.height&&pill.height>=40,"Comando musica orizzontale");
     assert.equal(await page.getByRole("link",{name:"Sicurezza e segnalazioni",exact:true}).getAttribute("href"),"community-privacy.html#sicurezza-minori");
     assert.equal(await page.getByRole("link", {name: "Agenda degli eventi a Cerignola"}).getAttribute("href"), "eventi/cerignola.html");
     assert.equal(await page.getByRole("link", {name: "Serate e locali a Cerignola e dintorni"}).getAttribute("href"), "eventi/hub-serate.html");
@@ -1265,6 +1295,13 @@ async function verificaStaseraCerignola(browser, errors) {
       }));
     }
     await allFilter.click();
+    for(const order of [[nightButton,tonightButton],[tonightButton,nightButton]]){
+      await allFilter.click();
+      for(const button of order)await button.click();
+      for(const button of order)assert.equal(await button.getAttribute("aria-pressed"),"true");
+      assert.equal(await page.locator("#events-container details").filter({hasText:"Test filtro serale"}).count(),1);
+    }
+    await allFilter.click();
     // Filtri indipendenti e ricerca recuperabile senza cancellare il termine.
     await page.evaluate(()=>{
       const fixture={tipoContenuto:"evento",titolo:"Test Gospel combinato",citta:"Cerignola",categoria:"Famiglie & Bambini",dataInizio:oggi,dataFine:oggi,dataTesto:"Ore 21:00",luogo:"Sala test",descrizione:"Per famiglie",costo:"Gratis",fonteUrl:"https://example.test/gospel"};
@@ -1307,6 +1344,7 @@ async function verificaStaseraCerignola(browser, errors) {
       return {a:{top:a.top,right:a.right,height:a.height},b:{top:b.top,left:b.left,height:b.height}};
     });
     assert.ok(Math.abs(shortcutsLayout.a.top-shortcutsLayout.b.top)<2&&shortcutsLayout.a.right<=shortcutsLayout.b.left&&shortcutsLayout.a.height>=44&&shortcutsLayout.b.height>=44,"Data e Capodanno affiancati");
+    page.once("dialog",async d=>{assert.match(d.message(),/sostituirlo con la nuova data/);await d.accept();});
     await capodannoRapido.click();
     assert.equal(await capodannoRapido.getAttribute("aria-pressed"),"true");
     assert.equal(await page.locator("#agenda-new-year").getAttribute("aria-pressed"),"true");
@@ -1334,7 +1372,8 @@ async function verificaStaseraCerignola(browser, errors) {
     }),"Classificazione tematica e date precise");
     await cityButton.click();
     assert.ok(await page.locator("#events-container details").filter({hasText:"La Notte di Hermes"}).count(),"Hermes a Cerignola");
-    assert.ok(await page.locator("#events-container details").filter({hasText:"Menù di Capodanno – Ossobuco"}).count(),"Ossobuco a Cerignola");
+    assert.equal(await page.locator("#events-container details").filter({hasText:"Menù di Capodanno – Ossobuco"}).count(),0,"Ossobuco: giorno non confermato, fuori dal filtro Capodanno");
+    assert.ok(await page.evaluate(()=>tuttiEventiAttivi.some(ev=>ev.titolo.includes("Menù di Capodanno – Ossobuco"))),"Ossobuco rimane nell’agenda generale");
     assert.equal(await page.locator("#csf-new-year-count").textContent(),await page.locator("#events-container details").count()+" eventi");
     await allFilter.click();
     await page.locator("#clear-selected-date").click();
@@ -1399,8 +1438,8 @@ async function verificaStaseraCerignola(browser, errors) {
       ];
       return {order:items.sort(ordinaEventiAgenda).map(e=>e.titolo),vetrina:items.filter(serataMovida).map(e=>e.titolo)};
     });
-    assert.deepEqual(movida.order,["A ieri","Z DJ set","A mostra","Pranzo","Karaoke","A teatro","Z live music","A concerto"]);
-    assert.deepEqual(movida.vetrina,["Z DJ set","Karaoke","Z live music"]);
+    assert.deepEqual(movida.order,["A ieri","Z DJ set","A mostra","Pranzo","Karaoke","A teatro","A concerto","Z live music"]);
+    assert.deepEqual(movida.vetrina,["Z DJ set","Karaoke"],"La categoria Serate non include Musica & Concerti non riclassificati");
     assert.ok(await page.evaluate(()=>{
       const map=new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));
       const visibili=[...document.querySelectorAll("#events-container details")].map(el=>map.get(el.dataset.eventKey)).filter(Boolean);
@@ -1455,6 +1494,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.reload(); await page.locator("#events-container details").first().waitFor();
     await page.locator("#dock-saved").click();
     assert.equal(await page.locator("#events-container details").count(),1);
+    page.once("dialog",async d=>{assert.match(d.message(),/dai salvati al weekend/);await d.accept();});
     await page.locator("#dock-weekend").click();
     assert.ok(await page.locator("#weekend-share").isVisible());
     assert.ok(await page.locator("#events-container details").filter({hasText:"Il Sabato di ADE"}).count());

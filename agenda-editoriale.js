@@ -44,6 +44,12 @@ const orari=new Map([
 
 const coppie=[
   {
+    comune:"Barletta", data:"2026-12-25", ora:"22:00",
+    conserva:["https://xceed.me/it/barletta/event/venerdi-25-dicembre-natale-atrio22-con-deeza-peppe-dipace/252261","Atrio22","barletta-2026-12-25-venerdi-25-dicembre-natale-atrio22-con-deeza-peppe-dipace"],
+    rinvia:["https://www.kodocollective.it/","Atrio22","barletta-2026-12-25-deeza-dj-set"],
+    oraRinviataAssente:true
+  },
+  {
     comune:"Trani", ora:"20:30",
     conserva:["https://iltaccodibacco.it/puglia/eventi/340137.html","Piazza Duomo Trani","trani-2026-12-12-trani-gospel-italian-singers-e-sacha-thomas"],
     rinvia:["https://www.traniviva.it/notizie/trani-si-accende-con-la-musica-gospel-in-piazza-duomo-il-concerto-dei-gospel-italian/","piazza Duomo","trani-2026-12-12-trani-si-accende-con-la-musica-gospel-in-piazza-duomo-il-concerto-dei-gospel-italian"]
@@ -53,11 +59,29 @@ const coppie=[
     conserva:["https://nightoutz.it/eventi/hermosa-puro-perreo/","Vyon Club","bisceglie-2026-12-12-hermosa-puro-perreo"],
     rinvia:["https://www.ticketsms.it/event/Hermosa-Dj-Kii--Don-Rafaelo-At-Vyon-Club-Bisceglie-Idol-Club-12-12-2026","Idol Club","bisceglie-2026-12-12-hermosa-dj-kii-don-rafaelo-at-vyon-club"],
     conflitto:true
+  },
+  {
+    comune:"Barletta", data:"2026-12-20", ora:"21:00", oraSecondaria:"19:00",
+    conserva:["https://xceed.me/it/barletta/event/concerto-di-natale-con-ceralacca-live-aftershow-domenica-20-dicembre-2026/256316", "Atrio22", "barletta-2026-12-20-concerto-di-natale-con-ceralacca-live-aftershow-domenica-20-dicembre-2026"],
+    rinvia:["https://nightoutz.it/eventi/laltra-scena-concerto-di-natale-con-ceralacca-band/", "Atrio 22", "barletta-2026-12-20-l-altra-scena-concerto-di-natale-con-ceralacca-band"],
+    nota:"Concerto di Natale con i Ceralacca e aftershow. Xceed indica le 21:00, Nightoutz segnala le 19:00. Verifica l’apertura con Atrio22."
+  },
+  {
+    comune:"Bisceglie", data:"2026-12-25", ora:"21:30", oraSecondaria:"23:00",
+    conserva:["https://www.ticketsms.it/it/event/Futura-Reznik--Dirty-Channels-Bisceglie-Divine-Club-Invernale-25-12-2026", "Divine Club – Invernale", "bisceglie-2026-12-25-futura-reznik-dirty-channels"],
+    rinvia:["https://nightoutz.it/eventi/futura-con-reznik/", "Divine Club", "bisceglie-2026-12-25-futura-con-reznik"],
+    nota:"Futura con Reznik, Dirty Channels e Picca & Mars. TicketSms indica le 21:30, Nightoutz le 23:00. Verifica l’ingresso con il Divine Club."
+  },
+  {
+    comune:"Bisceglie", data:"2026-12-31", ora:"21:30", oraSecondaria:"21:00",
+    conserva:["https://www.ticketsms.it/it/event/New-Years-Eve-Capodanno-2027-Bisceglie-Divine-Club-Invernale-31-12-2026", "Divine Club – Invernale", "bisceglie-2026-12-31-new-year-s-eve-capodanno-2027-al-divine-club"],
+    rinvia:["https://nightoutz.it/eventi/new-years-eve-red-carpet/", "Divine Club", "bisceglie-2026-12-31-new-year-s-eve-red-carpet"],
+    nota:"Red Carpet al Divine Club con cena spettacolo e festa. Nightoutz indica le 21:00 e TicketSms le 21:30. Verifica con il locale l’orario della cena e cosa comprende il biglietto."
   }
 ];
 
 function completa(ev){
-  if(!ev||!tools.dataCompleta(ev).includes("Orario non comunicato")||/da confermare|da verificare/i.test(ev.dataTesto))return ev;
+  if(!ev||!tools.dataCompleta(ev).includes("Orario da confermare")||/da confermare|da verificare/i.test(ev.dataTesto))return ev;
   const dato=orari.get(ev.fonteUrl);
   if(dato&&ev.dataInizio===dato[0]&&ev.dataFine===dato[0])
     return {...ev,dataTesto:[ev.dataTesto,"Ore "+dato[1]].filter(Boolean).join(" · ")};
@@ -68,12 +92,18 @@ function completa(ev){
 function riconcilia(visibili){
   const rinvii=new Map(), rettifiche=new Map();
   for(const p of coppie){
-    const trova=([url,sede,id])=>visibili.find(e=>e.fonteUrl===url&&e.citta===p.comune&&e.luogo===sede&&
-      e.dataInizio==="2026-12-12"&&e.dataFine===e.dataInizio&&tools.id(e)===id&&tools.fasciaOraria(e)?.[0]===p.ora);
-    const a=trova(p.conserva), b=trova(p.rinvia);
+    const trova=([url,sede,id],secondario=false)=>visibili.find(e=>e.fonteUrl===url&&e.citta===p.comune&&e.luogo===sede&&
+      e.dataInizio===(p.data||"2026-12-12")&&e.dataFine===e.dataInizio&&tools.id(e)===id&&
+      (tools.fasciaOraria(e)?.[0]===(secondario&&p.oraSecondaria||p.ora)||(secondario&&p.oraRinviataAssente&&!tools.fasciaOraria(e))));
+    const a=trova(p.conserva), b=trova(p.rinvia,true);
     if(!a||!b)continue;
     const esito={...a};
     if(b.inEvidenza)esito.inEvidenza=true;
+    if(p.nota){
+      esito.descrizione=p.nota;
+      esito.fonteSecondaria=b.fonteUrl;
+      if(!esito.locandinaUrl&&b.locandinaUrl)esito.locandinaUrl=b.locandinaUrl;
+    }
     if(p.conflitto){
       esito.dataTesto="Orario da verificare · TicketSms 22:00 / Nightoutz 23:00";
       esito.descrizione="DJ Kii e Don Rafaelo a Bisceglie, in via Copenaghen 2. Nightoutz e il titolo su TicketSms indicano Vyon Club. Il campo del locale su TicketSms riporta Idol Club. Verifica l’orario di ingresso con il locale.";
@@ -104,6 +134,9 @@ const sintesi=new Map([
 ]);
 function revisiona(originale){
  const ev={...originale},id=tools.id(ev);
+ if(id==="cerignola-2026-12-12-cerignola-apre-il-villaggio-di-babbo-natale-magia-per-i-piu-piccoli"&&ev.fonteUrl==="https://www.cerignolaviva.it/notizie/cerignola-apre-il-villaggio-di-babbo-natale-magia-per-i-piu-piccoli/"&&ev.dataFine==="2026-12-23"){
+   Object.assign(ev,{dataTesto:"Dal 14 al 23 dicembre, ogni sera dalle 19:00 alle 22:00",luogo:"Pala Dileo",indirizzoMappa:"Pala Dileo, via dei Mandorli, Cerignola",costo:"Ingresso gratuito",descrizione:"Villaggio natalizio a ingresso gratuito. Dal 14 al 23 dicembre apertura ogni sera dalle 19:00 alle 22:00. Casa di Babbo Natale, laboratori e attrazioni. Programma pubblicato il 10 dicembre da CerignolaViva: https://www.cerignolaviva.it/notizie/la-magia-del-natale-arriva-a-cerignola-appuntamenti-tra-pala-dileo-e-centro-storico/"});
+ }
  if(id===villaggio&&tools.norm(ev.luogo).replace(/ /g,"")==="paladileo"&&ev.dataFine===ev.dataInizio){
    Object.assign(ev,{dataTesto:"Taglio del nastro alle ore 20:30",fonteUrl:fonteNatale,costo:"Gratuito",
      descrizione:"Taglio del nastro alle 20:30 al Pala Dileo di via dei Mandorli. Dopo i saluti istituzionali si esibiranno i Sing Joy Gospel e i Kumanta e aprirà l’area food. Ingresso gratuito."});
@@ -112,13 +145,41 @@ function revisiona(originale){
    Object.assign(ev,{dataTesto:"Inaugurazione 13 dicembre ore 20:30",fonteUrl:fonteNatale,costo:"Gratuito",
      indirizzoMappa:"Via Chiesa Madre, Cerignola",descrizione:"Inaugurazione in via Chiesa Madre con il gruppo Abbasce e il presepe vivente di Neverland. Dal 14 al 17 dicembre le scuole animano il Borgo dalle 18:00 alle 20:00."});
  }
+ if(ev.fonteUrl==="https://buzzeventmap.com/event/ade92b92-9080-4b5d-92fd-a8b90da25540"&&ev.dataInizio==="2026-12-17"&&ev.citta==="Cerignola"){
+   Object.assign(ev,{dataTesto:"Ore 21:00 · Apertura porte 20:30",costo:"A pagamento · tutto esaurito",fonteSecondaria:"https://www.lanotiziaweb.it/biagio-izzo-al-roma-teatro-di-cerignola-doppio-sold-out-il-16-e-17-dicembre/",luogo:"Roma Teatro Cinema",indirizzoMappa:"Roma Teatro Cinema, Corso Roma 49, Cerignola",fonteUrl:"https://romateatrocinema.it/?mec-events=finche-giudice-non-ci-separi&occurrence=2026-12-17",descrizione:"Biagio Izzo in una commedia in due atti diretta da Augusto Fornari, durata 90 minuti. Apertura porte alle 20:30, sipario alle 21:00. Tutto esaurito secondo il comunicato del 15 dicembre."});
+ }
  if(ev.citta==="Cerignola"&&ev.luogo==="Roma Teatro Cinema E…"&&ev.indirizzoMappa?.includes("Corso Roma, 49")){
    ev.luogo="Roma Teatro Cinema";
    ev.indirizzoMappa="Roma Teatro Cinema, Corso Roma 49, Cerignola";
  }
  if(ev.fonteUrl==="https://experience-app.com/evento/2411"&&ev.indirizzoMappa?.startsWith("Teatro Umberto Giordano,"))ev.luogo="Teatro Umberto Giordano";
+ if(ev.fonteUrl==="https://www.cerignolaviva.it/notizie/il-marconi-apre-le-porte-alle-famiglie-open-day-il-16-e-17-dicembre/"&&ev.dataInizio==="2026-12-17"&&ev.citta==="Cerignola")
+   Object.assign(ev,{luogo:"Plesso Aldo Moro – Circolo Marconi",indirizzoMappa:"Piazza della Repubblica, Cerignola",dataTesto:"Dalle 16:30 alle 18:30",descrizione:"Laboratori per bambini e famiglie della scuola dell’infanzia. Ingresso e uscita da Piazza della Repubblica."});
+ if(ev.fonteUrl==="https://www.andriaviva.it/notizie/torna-la-musica-e-vita-il-20-dicembre-due-concerti-per-il-calcit-ad-andria/"&&ev.dataInizio==="2026-12-20"&&ev.citta==="Andria")
+   Object.assign(ev,{luogo:"Auditorium Mons. G. Di Donna",indirizzoMappa:"Auditorium Mons. G. Di Donna, via Saliceti, Andria",dataTesto:"Turni alle 18:00 e alle 20:30",costo:"A pagamento",fonteSecondaria:"https://www.csvbari.com/la-musica-e-vita/"});
+ if(ev.fonteUrl==="https://www.barlettaviva.it/notizie/concerto-di-largo-ariosto-del-5-gennaio-ci-sara-anna-tatangelo/"&&ev.dataInizio==="2027-01-05"&&ev.citta==="Barletta")
+   Object.assign(ev,{descrizione:"In Largo Ariosto si esibiscono Anna Tatangelo, Neja, Pippo Pelo e Adriana Petro."});
+ // Correzioni vincolate all'edizione e alla fonte. Il titolo grezzo identifica ancora il permalink.
+ if(ev.fonteUrl==="https://iltaccodibacco.it/puglia/eventi/340711.html"&&ev.dataInizio==="2026-12-18")
+   Object.assign(ev,{dataTesto:"Ore 19:30–23:30",luogo:"Piazza Toniolo",costo:"Ingresso libero"});
+ if(ev.fonteUrl==="https://iltaccodibacco.it/puglia/eventi/340714.html"&&ev.dataInizio==="2026-12-20")
+   Object.assign(ev,{dataTesto:"Orario da confermare · programma 18:30, riepilogo 18:45",costo:"Ingresso libero"});
+ if(ev.fonteUrl==="https://iltaccodibacco.it/puglia/eventi/340769.html"&&ev.dataInizio==="2026-12-18")
+   Object.assign(ev,{dataTesto:"Ore 21:00 · Apertura porte 20:00",luogo:"Sala San Francesco, Chiesa Gesù e Maria"});
+ if(ev.fonteUrl==="https://iltaccodibacco.it/puglia/eventi/340485.html"&&ev.dataInizio==="2026-12-17"&&tools.norm(ev.titolo)==="putignano candle harmony")
+   Object.assign(ev,{citta:"Putignano",luogo:"Piazza Teatro",indirizzoMappa:"Piazza Teatro, Putignano",dataTesto:"Turni 18:00–19:00 e 20:45–21:45",costo:"Gratis con prenotazione",descrizione:"Concerto a lume di candela con quartetto d’archi. Prenotazione per i posti a sedere."});
+ if(ev.fonteUrl==="https://vivoeventi.com/prodotto/gran-cenone-di-capodanno-con-delitto-tettuccio-barletta/"&&ev.dataInizio==="2026-12-31")
+   Object.assign(ev,{descrizione:"Indagine a tavola da Tettuccio a Barletta. Dei 90 € a persona, 30 € si pagano online e 60 € al ristorante.",luogo:"Tettuccio"});
+ if(ev.fonteUrl==="https://vivoeventi.com/prodotto/gran-cenone-di-capodanno-con-delitto-da-italo-1966-foggia/"&&ev.dataInizio==="2026-12-31")
+   Object.assign(ev,{descrizione:"Cenone con indagine interattiva al ristorante Da Italo 1966 di Foggia. Prenotazioni tramite Vivo Eventi.",luogo:"Da Italo 1966"});
  const sede=tools.norm(ev.luogo),titolo=tools.norm(ev.titolo);
  const sospendi=motivo=>({motivo,id});
+ // Fonte originale dell'edizione 2016, non una conferma del 2027.
+ if(ev.fonteUrl==="https://www.andriaviva.it/eventi/579-fiera-d-aprile/"&&ev.dataInizio==="2027-04-23")return sospendi("Edizione 2016: data 2027 non confermata");
+ if(ev.fonteUrl==="https://www.andriaviva.it/notizie/festival-della-legalita-di-andria-anteprima-7-edizione-ii-giornata-della-trasparenza/"&&ev.dataInizio==="2026-12-16")return sospendi("Incontro istituzionale per il personale comunale, fuori perimetro editoriale");
+ if(ev.fonteUrl==="https://www.andriaviva.it/notizie/apre-le-porte-il-villaggio-di-babbo-natale-poi-gli-open-day-e-il-concerto-in-cattedrale-entra-nel-vivo-il-natale-dell-i-c-jannuzzi-mons-di-donna-di-andria/"&&ev.dataInizio==="2026-12-15"){
+   Object.assign(ev,{luogo:"Scuola secondaria Mons. Di Donna",indirizzoMappa:"Scuola secondaria Mons. Di Donna, Andria",dataTesto:"Turni 16:30–18:00 e 18:00–19:30",descrizione:"Open day dell’istituto comprensivo Jannuzzi – Mons. Di Donna per famiglie e futuri alunni, con due turni pomeridiani. Il Villaggio di Babbo Natale è terminato il 14 dicembre; il concerto in Cattedrale è previsto il 19 dicembre."});
+ }
  if(/^(?:via (?:le )?candidature|via cambio|corso degli anni|quando\b|dove\b|a partire da\b|per informazioni\b|si terra\b|l evento\b|in occasione di\b)/.test(sede)||
     /\b(?:ospitera|si svolgera|vi aspettiamo|in programma|si esibira)\b/.test(sede))return sospendi("Sede da verificare");
  if(/\b(?:affidamento (?:diretto|del servizio|dei lavori)|gara d appalto|bando di gara|avviso pubblico per|cerca comparse|via (?:le )?candidature|indagine di mercato|determina dirigenziale|aggiudicazione|comunicato di servizio)\b/.test(titolo))return sospendi("Avviso non destinato agli spettatori");
