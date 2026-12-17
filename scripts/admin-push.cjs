@@ -33,6 +33,9 @@ function computeChanges(state,recipient,current){
   const previous=new Set(pending);
   return {first:false,newCount:current.filter(k=>!previous.has(k)).length};
 }
+function checkSummary(current,changes){
+  return "Coda osservata: "+current.length+" richieste; nuove rispetto allo stato salvato: "+changes.newCount+"; inizializzazione: "+(changes.first?"sì":"no")+".";
+}
 function message(token,count,test=false){
   if(typeof token!=="string"||token.length<50||token.length>4096||/\s/.test(token))throw Error("invalid-recipient");
   const body=test?"Notifica di prova. Apri il pannello admin.":count===1?"Nuovo evento da approvare.":count+" nuovi eventi da approvare.";
@@ -85,6 +88,7 @@ async function run(){
     const previous=(await ref.get()).val();
     const recipient=hash(token);
     const changes=computeChanges(previous,recipient,current);
+    console.log(checkSummary(current,changes));
     stage="invio-FCM";
     if(changes.newCount>0)await getMessaging(app).send(message(token,changes.newCount));
     // Keep previous state if delivery request fails. At-least-once if state save fails.
@@ -93,5 +97,5 @@ async function run(){
     console.log(changes.first?"Inizializzazione: nessuna notifica per lo storico.":changes.newCount>0?"Richiesta di notifica accettata da FCM.":"Nessuna nuova richiesta.");
   }finally{await deleteApp(app);}
 }
-module.exports={privateStateRules,pendingHashes,computeChanges,message,safeDiagnostic};
+module.exports={privateStateRules,pendingHashes,computeChanges,message,safeDiagnostic,checkSummary};
 if(require.main===module)run().catch(error=>{console.error("Invio sospeso. Fase: "+stage+"; codice: "+safeDiagnostic(error)+". Nessun dato sensibile nei log.");process.exitCode=1;});
