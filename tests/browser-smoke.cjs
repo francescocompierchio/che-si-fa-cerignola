@@ -756,14 +756,14 @@ async function verificaStaseraCerignola(browser, errors) {
       evento("Concerto senza fine test", "Cerignola", giorno, "Ore 21:00")
     ];
     await page.clock.setFixedTime(new Date(giorno+"T23:30:00+01:00"));
-    const esiti = await page.evaluate(({fixture,giorno})=>fixture.map(ev=>CsfEventTools.tonight(ev,giorno,Date.now())), {fixture:finite,giorno});
+    const esiti = await page.evaluate(({fixture,giorno})=>fixture.map(ev=>serataDisponibile(ev,giorno,Date.now())), {fixture:finite,giorno});
     assert.deepEqual(esiti,[false,true,true],"Esclude solo fine accertata, non inventa un orario di chiusura");
     await page.evaluate(fixture=>renderSerateCerignola(fixture),finite);
     assert.equal(await anteprime.getByText("Aperitivo terminato test").count(),0);
     assert.equal(await anteprime.getByText("DJ set in corso test").count(),1);
     const ricercaArtista = await page.evaluate(()=>{
       const ev={titolo:"Concerto",artisti:["Rocco Hunt"],luogo:"Piazza",citta:"Cerignola",dataInizio:"2032-01-03",dataFine:"2032-01-03"};
-      return CsfExtras.corrispondeRicerca(ev,CsfExtras.interpretaRicerca("concerto di Rocco Hunt",["Cerignola"]),"2032-01-02",CsfEventTools);
+      return corrispondeRicercaAgenda(ev,intentoRicercaAgenda("concerto di Rocco Hunt",["Cerignola"]),"2032-01-02");
     });
     assert.equal(ricercaArtista,true,"Ricerca composta anche nel campo artisti");
     await page.clock.setFixedTime(new Date(giorno+"T18:00:00+01:00"));
