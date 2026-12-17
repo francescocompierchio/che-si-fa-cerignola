@@ -61,9 +61,24 @@ jobs:
               await page.goto(site,{waitUntil:"domcontentloaded",timeout:30000});
               assert.equal(await page.evaluate(()=>window.CsfMetrics?.allowed()),false);
               assert.equal(await page.evaluate(()=>window.CsfMetrics?.aggregateAllowed()),true);
-              for(const id of ["views-pill","live-pill"])await page.locator("#"+id).waitFor({state:"visible",timeout:25000});
+              await page.locator("#views-pill").waitFor({state:"visible",timeout:25000});
+              await page.locator("#live-pill").waitFor({state:"attached",timeout:25000});
               assert.equal(await page.locator("#visits-pill").count(),0,"Il contatore visite non deve comparire");
               const home=await until(s=>s.visite>before.visite&&s.visualizzazioni>before.visualizzazioni&&s.online>=1);
+              // La soglia è 3: confronta il badge con lo snapshot della stessa
+              // connessione Firebase usata dall'app, senza creare presenze extra.
+              await page.waitForFunction(async()=>{
+                const db=window.firebase?.database();
+                if(!db)return false;
+                const connected=(await db.ref(".info/connected").once("value")).val()===true;
+                if(!connected)return false;
+                const n=(await db.ref("statistiche/utentiOnline").once("value")).numChildren();
+                const pill=document.getElementById("live-pill");
+                const label=document.getElementById("online-users-count");
+                if(!pill||!label)return false;
+                const visible=pill.getClientRects().length>0&&getComputedStyle(pill).visibility!=="hidden";
+                return visible===(n>=3)&&label.textContent.trim()===(n>=3?n.toLocaleString("it-IT"):"");
+              },null,{timeout:25000,polling:500});
               await page.waitForFunction(n=>Number(document.getElementById("total-views-count").textContent.replace(/\D/g,""))>=n,home.visualizzazioni+1367,{timeout:20000});
               console.log("HOME "+JSON.stringify(home));
               const visualizzazioniMostrate=Number((await page.locator("#total-views-count").textContent()).replace(/\D/g,""));
