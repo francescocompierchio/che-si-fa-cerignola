@@ -120,6 +120,20 @@
   {
     "tipoContenuto": "evento",
     "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Il Circo delle Meraviglie al Pala Dileo, un'ora di spettacolo dedicata ai più piccoli",
+    "dataTesto": "Gio 17 Dic 2026",
+    "dataInizio": "2026-12-17",
+    "dataFine": "2026-12-17",
+    "luogo": "Pala Dileo",
+    "indirizzoMappa": "Pala Dileo, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Il Villaggio di Babbo Natale al Pala Dileo ha ospitato anche il Circo delle Meraviglie, uno spettacolo allestito all'interno di una struttura gonfiabile e rivolto principalmente ai più piccoli.",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/il-circo-delle-meraviglie-al-pala-dileo-un-ora-di-spettacolo-dedicata-ai-piu-piccoli/"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
     "categoria": "Attività diurne",
     "titolo": "Il Marconi apre le porte alle famiglie: Open Day il 16 e 17 dicembre",
     "dataTesto": "Gio 17 Dic 2026",
