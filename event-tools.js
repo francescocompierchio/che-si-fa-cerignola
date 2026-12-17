@@ -224,8 +224,12 @@ function strumenti(){
  }
  // Stasera è un periodo, indipendente dalla categoria. Per i programmi
  // plurimi conserviamo solo quelli con aperture serali documentate.
- function tonight(ev,day){
-   if(!ev||!overlaps(ev,day,day))return false;
+ function concluso(ev,now=Date.now()){
+   const intervallo=ev&&intervalloEvento(ev);
+   return Boolean(intervallo?.end&&Date.parse(intervallo.end)<=Number(now));
+ }
+ function tonight(ev,day,now){
+   if(!ev||!overlaps(ev,day,day)||(now!==undefined&&concluso(ev,now)))return false;
    const start=fasciaOraria(ev),testo=[ev.dataTesto,ev.descrizione].join(" ");
    if(/\b(?:evento diurno|attivita diurna|solo diurno)\b/.test(norm(ev.dataTesto)))return false;
    if(ev.dataInizio===(ev.dataFine||ev.dataInizio)){
@@ -352,7 +356,7 @@ function strumenti(){
    if(!ricorrente&&!/teatro|spettacoli/.test(norm(ev.categoria))&&!/^teatro /.test(luogo))return "";
    return [norm(ev.citta),luogo,titolo].join("|");
  }
- return {serie,norm,slug,titoloVisibile,luogoVisibile,prezzo,fasciaOraria,intervalloEvento,dataCompleta,incongruenzaGiorno,capodanno,key,id,publicAsset,overlaps,weekend,duplicate,dedup,quality,evening,tonight,appEventUrl,shareUrl,weekendShareUrl,weekendDigest,tappeWeekend,discoteca,vitaNotturna,statoTemporale,prioritaScoperta};
+ return {serie,norm,slug,titoloVisibile,luogoVisibile,prezzo,fasciaOraria,intervalloEvento,dataCompleta,incongruenzaGiorno,capodanno,key,id,publicAsset,overlaps,weekend,duplicate,dedup,quality,evening,tonight,concluso,appEventUrl,shareUrl,weekendShareUrl,weekendDigest,tappeWeekend,discoteca,vitaNotturna,statoTemporale,prioritaScoperta};
 }
 const CsfEventTools = strumenti();
 if (typeof module !== "undefined" && module.exports) module.exports=CsfEventTools;
