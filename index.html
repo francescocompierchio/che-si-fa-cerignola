@@ -15,7 +15,7 @@
     };
     window.csfFeedIniziale = Promise.all([window.csfFeedPubblico("eventi/agenda.json"),window.csfFeedPubblico("esperienze.json")]);
   </script>
-  <script src="app-extras.js?v=5"></script>
+  <script src="app-extras.js?v=6"></script>
   <script src="quick-report.js?v=6"></script>
   <script src="metrics.js?v=36"></script>
 
@@ -2195,7 +2195,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     </div>
   </div>
 
-  <script src="event-tools.js?v=51"></script>
+  <script src="event-tools.js?v=52"></script>
   <script src="event-moderation.js?v=1"></script>
   <!-- Avvia il lettore locale prima degli SDK esterni. -->
   <script src="event-page.js?v=74"></script>
@@ -4225,7 +4225,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         if(!CsfEventTools.overlaps(ev,da,a))return false;
         const intervallo=CsfEventTools.intervalloEvento(ev);
         if(intervallo&&(intervallo.end?Date.parse(intervallo.end)<=now:Date.parse(intervallo.start)<now))return false;
-        if(quando==="TONIGHT"&&!CsfEventTools.tonight(ev,oggi)&&!(intervallo&&ev.dataInizio===oggi&&CsfEventTools.fasciaOraria(ev)?.[0]>="18:00"))return false;
+        if(quando==="TONIGHT"&&!CsfEventTools.tonight(ev,oggi,now)&&!(intervallo&&ev.dataInizio===oggi&&CsfEventTools.fasciaOraria(ev)?.[0]>="18:00"))return false;
         const km=distanzaAgenda(ev.citta);
         if(raggio!==""&&km>Number(raggio))return false;
         if(!CsfExtras.corrispondeRicerca(ev,criteri,oggi,CsfEventTools,{comune:comuneAgenda,distanza:distanzaAgenda}))return false;
@@ -4285,7 +4285,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       riepilogoSerate.hidden = true;
       if (!home) return;
 
-      const serateDiOggi = eventi.filter(ev => serataMovida(ev) && CsfEventTools.tonight(ev, oggi));
+      const serateDiOggi = eventi.filter(ev => serataMovida(ev) && CsfEventTools.tonight(ev, oggi, Date.now()));
       // Priorità di presentazione, non prova che un evento sia ancora in corso.
       // Solo un orario di inizio esplicito, non un orario dedotto dalla descrizione.
       const prioritaDopocena = ev => {
@@ -5211,12 +5211,15 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       aggiornaComandiRapidi();
     }
 
+    let improntaConclusi="";
     function aggiornaBadgeTemporali(){
       const eventi = new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));
       container.querySelectorAll("[data-temporal-key]").forEach(badge=>{
         const ev=eventi.get(badge.dataset.temporalKey);
         if(ev){const stato=CsfEventTools.statoTemporale(ev);if(stato&&badge.textContent!==stato)badge.textContent=stato;}
       });
+      const conclusi=tuttiEventiAttivi.filter(ev=>CsfEventTools.concluso(ev)).map(chiaveEvento).sort().join("\n");
+      if(conclusi!==improntaConclusi){improntaConclusi=conclusi;if(archivioAutomaticoCaricato)renderEventi();}
     }
 
     function eventoNatura(ev) {
@@ -5289,7 +5292,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         }
         if (queryRicerca.trim() !== "") {
           if(CsfExtras.corrispondeRicerca&&CsfEventTools.discoteca){
-            if(!CsfExtras.corrispondeRicerca(ev,intento,oggi,CsfEventTools,{comune:comuneAgenda,distanza:distanzaAgenda}))return false;
+            if(!CsfExtras.corrispondeRicerca(ev,intento,oggi,CsfEventTools,{comune:comuneAgenda,distanza:distanzaAgenda,now:Date.now()}))return false;
           }else{
             const testoCompleto=normalizzaRicerca([ev.titolo,ev.citta,ev.luogo,ev.descrizione,ev.categoria].join(" "));
             if(!intento.parole.every(parola=>testoCompleto.includes(parola)))return false;
@@ -5302,7 +5305,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const filtraPerPeriodo = {
         WEEKEND: eWeekend,
         NEXT7: entroSetteGiorni,
-        TONIGHT: ev=>CsfEventTools.tonight(ev,oggi),
+        TONIGHT: ev=>CsfEventTools.tonight(ev,oggi,Date.now()),
         TOMORROW: ev=>CsfEventTools.overlaps(ev,spostaGiorniISO(oggi,1),spostaGiorniISO(oggi,1)),
         OGGI: ev=>ev.tipoContenuto!=="esperienza"&&oggi>=ev.dataInizio&&oggi<=ev.dataFine
       };
