@@ -843,6 +843,20 @@
     "fonteUrl": "https://xceed.me/it/barletta/event/concerto-di-natale-con-ceralacca-live-aftershow-domenica-20-dicembre-2026/256316"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Locali & Serate",
+    "titolo": "L'Altra Scena – Concerto di Natale con Ceralacca Band",
+    "dataTesto": "Dom 20 Dic 2026 · Ore 19:00",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "luogo": "Atrio 22",
+    "indirizzoMappa": "Atrio 22, Via Leonardo da Vinci 15, Barletta, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/laltra-scena-concerto-di-natale-con-ceralacca-band/"
+  },
+  {
     "organizzatore": "Sabor Diferente Academy ASD",
     "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/3154819f10871852812aa8c259f14dfa84ed464f-1600x900.png?w=1200&h=630&fit=crop&q=80",
     "tipoContenuto": "evento",
