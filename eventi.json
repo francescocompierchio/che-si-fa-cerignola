@@ -830,6 +830,7 @@
     "fonteUrl": "https://www.cerignolaviva.it/notizie/torre-alemanna-accende-il-natale-di-borgo-liberta-un-mese-di-magie-e-sorprese/"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Locali & Serate",
@@ -841,8 +842,7 @@
     "indirizzoMappa": "GOLD FASHION, Cerignola",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=15&eventid=200608",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=15&eventid=200608"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/338994_20261202_070105.jpg",
@@ -858,6 +858,21 @@
     "costo": "A pagamento",
     "descrizione": "Il Daunia Gospel Choir & Band presenta My Jesus 4.0, spettacolo diretto musicalmente da Agostino Ruscillo e dedicato alla forza espressiva del gospel afroamericano contemporaneo. Voci e musica dal vivo La formazione…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338995.html"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341295_20261218_134634.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Attività diurne",
+    "titolo": "Foggia | Diventerai uomo – Leonardo Mendolicchio",
+    "dataTesto": "Mer 23 Dic 2026",
+    "dataInizio": "2026-12-23",
+    "dataFine": "2026-12-23",
+    "luogo": "Fondazione dei Monti Uniti di Foggia",
+    "indirizzoMappa": "Fondazione dei Monti Uniti di Foggia, Via Arpi, 152, Foggia",
+    "costo": "Ingresso libero",
+    "descrizione": "Lo psichiatra e psicoanalista foggiano Leonardo Mendolicchio torna nella sua città per presentare il saggio “Diventerai uomo. Crescere un figlio oltre il mito della virilità” (Mondadori, 2026). L’incontro si terrà…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341295.html"
   },
   {
     "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-karaparty-divine-2026-12-23.webp",
@@ -1355,6 +1370,21 @@
     "costo": "Consulta la fonte",
     "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
     "fonteUrl": "https://nightoutz.it/eventi/new-years-eve-red-carpet/"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/01/341294_20261218_125755.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Locali & Serate",
+    "titolo": "Barletta | She's a Rainbow Live BluesRock!",
+    "dataTesto": "Ven 01 Gen 2027",
+    "dataInizio": "2027-01-01",
+    "dataFine": "2027-01-01",
+    "luogo": "Saint Patrick Irish Pub",
+    "indirizzoMappa": "Saint Patrick Irish Pub, via cialdini 15/17, Barletta",
+    "costo": "Ingresso libero",
+    "descrizione": "She's a Rainbow Live BluesRock! Line Up: Raffaella Distaso - voce Giuseppe Jimi Ray Piazzolla – chitarra, voce Fabio Chiarazzo - basso, cori Paolo Ormas – batteria Raffaella Distaso featuring Rainbow Bridge. Repertorio…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341294.html"
   },
   {
     "tipoContenuto": "evento",
