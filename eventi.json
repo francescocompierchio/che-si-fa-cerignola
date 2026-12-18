@@ -379,6 +379,20 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341034.html"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Musica & Concerti",
+    "titolo": "“Christmas in the City”, a Barletta il concerto che unisce pop e musica classica",
+    "dataTesto": "Ven 18 Dic 2026",
+    "dataInizio": "2026-12-18",
+    "dataFine": "2026-12-18",
+    "luogo": "Cassa Armonica",
+    "indirizzoMappa": "Cassa Armonica, Barletta",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Appuntamento alle 20 alla Cassa Armonica di corso Vittorio Emanuele con l’Apulia Sinfonietta Band",
+    "fonteUrl": "https://www.barlettaviva.it/notizie/christmas-in-the-city-a-barletta-il-concerto-che-unisce-pop-e-musica-classica/"
+  },
+  {
     "artisti": [
       "Ozone Dehumanizer",
       "Hambone",
@@ -888,6 +902,36 @@
     "costo": "Consulta la fonte",
     "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
     "fonteUrl": "https://nightoutz.it/eventi/karaparty-x-24-mila-baci-karaoke/"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Locali & Serate",
+    "titolo": "Serata quiz Il Cervellone – COPA PAN PUB",
+    "dataTesto": "Gio 24 Dic 2026",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "luogo": "COPA PAN PUB",
+    "indirizzoMappa": "COPA PAN PUB, Bisceglie",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=19&eventid=200649",
+    "raccoltaAutomatica": true
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Locali & Serate",
+    "titolo": "Serata quiz Il Cervellone – PAPONE 2.0",
+    "dataTesto": "Gio 24 Dic 2026",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "luogo": "PAPONE 2.0",
+    "indirizzoMappa": "PAPONE 2.0, Foggia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=19&eventid=200679",
+    "raccoltaAutomatica": true
   },
   {
     "raccoltaAutomatica": true,
