@@ -178,6 +178,23 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-23-luna-park-e-tru
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-23-serata-quiz-il-cervellone-gold-fashion@chesifaceri
+ gnola
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Serata quiz Il Cervellone – GOLD FASHION – Cerignola
+LOCATION:GOLD FASHION\, Cerignola
+DESCRIPTION:mercoledì 23 dicembre 2026 · Orario da confermare\nQuiz dal v
+ ivo Il Cervellone. Orari e modalità di accesso da verificare presso il lo
+ cale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte 
+ nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12-23-ser
+ ata-quiz-il-cervellone-gold-fashion.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-23-serata-quiz-il-
+ cervellone-gold-fashion.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-24-xmas-in-plaza@chesifacerignola
 DTSTAMP:20261218T000000Z
 DTSTART;VALUE=DATE:20261224
