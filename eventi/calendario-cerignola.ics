@@ -93,6 +93,26 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-19-natale-in-gusto
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-19-notte-bianca-cerignola-si-riempie-di-gente-rocco-h
+ unt-fa-ballare-piazza-repubblica@chesifacerignola
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Notte Bianca\, Cerignola si riempie di gente. Rocco Hunt fa ballare
+  Piazza Repubblica – Cerignola
+LOCATION:corso della serata\, Cerignola
+DESCRIPTION:sabato 19 dicembre 2026 · Orario da confermare\nNegozi aperti\
+ , artisti di strada e spettacoli nel centro cittadino. Gran finale con il 
+ concerto del rapper salernitano\, tra i suoi brani più conosciuti e le hi
+ t che hanno accompagnato la sua carriera\nAccesso: Prezzo da verificare\nV
+ erifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola
+ .it/eventi/cerignola-2026-12-19-notte-bianca-cerignola-si-riempie-di-gente
+ -rocco-hunt-fa-ballare-piazza-repubblica.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-19-notte-bianca-ce
+ rignola-si-riempie-di-gente-rocco-hunt-fa-ballare-piazza-repubblica.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-20-mercatini-straordinari-la-cicogna@chesifacerignola
 DTSTAMP:20261219T000000Z
 DTSTART:20261220T060000Z
