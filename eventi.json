@@ -903,6 +903,7 @@
     "fonteUrl": "https://xceed.me/it/barletta/event/luma-club-presents-la-casa-del-perreo/256662"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -914,8 +915,7 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=18&eventid=200738",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=18&eventid=200738"
   },
   {
     "locandinaUrl": "https://images.xceed.me/events/banners/venerdi-25-dicembre-natale-atrio22-con-deeza-peppe-dipace-barletta-xceed-square-3927.jpg?w=1920&h=1080&ar=16:9&fm=auto",
@@ -946,6 +946,20 @@
     "costo": "A pagamento",
     "descrizione": "Durante le festività il Teatro dei Limoni presenta I fantasmi di Dickens, nuovo testo di Christian Di Furia, già vincitore del Premio Riccione per il teatro e del Premio Hystrio. Lo spettacolo si inserisce nel percorso…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332943.html"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Locali & Serate",
+    "titolo": "Hola Chica X-Mas Edition",
+    "dataTesto": "Sab 26 Dic 2026 · Ore 23:00",
+    "dataInizio": "2026-12-26",
+    "dataFine": "2026-12-26",
+    "luogo": "Idol Club",
+    "indirizzoMappa": "Idol Club, Bisceglie",
+    "costo": "Consulta la biglietteria",
+    "descrizione": "Serata in discoteca pubblicata in biglietteria. Verifica disponibilità e condizioni di ingresso.",
+    "fonteUrl": "https://www.ticketsms.it/event/Hola-Chica-X-Mas-Edition-Bisceglie-Idol-Club-26-12-2026"
   },
   {
     "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-house-devotion-divine-2026-12-26.webp",
@@ -1335,7 +1349,7 @@
     "dataFine": "2027-01-01",
     "luogo": "Saint Patrick Irish Pub",
     "indirizzoMappa": "Saint Patrick Irish Pub, via cialdini 15/17, Barletta",
-    "costo": "Ingresso libero",
+    "costo": "€70,00",
     "descrizione": "She's a Rainbow Live BluesRock! Line Up: Raffaella Distaso - voce Giuseppe Jimi Ray Piazzolla – chitarra, voce Fabio Chiarazzo - basso, cori Paolo Ormas – batteria Raffaella Distaso featuring Rainbow Bridge. Repertorio…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341294.html"
   },
