@@ -175,15 +175,15 @@
     "tipoContenuto": "evento",
     "citta": "Orta Nova",
     "categoria": "Attività diurne",
-    "titolo": "Grande Parata Natalizia",
+    "titolo": "La Grande Parata di Natale",
     "dataTesto": "Sab 19 Dic 2026 · Ore 19:30",
     "dataInizio": "2026-12-19",
     "dataFine": "2026-12-19",
     "luogo": "Largo Ex Gesuitico",
     "indirizzoMappa": "Largo Ex Gesuitico, Orta Nova, Puglia",
     "costo": "Non specificato nella fonte",
-    "descrizione": "La Grande Parata Natalizia attraversa le strade di Orta Nova sabato 19 dicembre 2026, con partenza alle 19:30 da Largo Ex Gesuitico. Il corteo è animato dalle mascotte di Daniel Sound e dalle esibizioni degli allievi di…",
-    "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/grande-parata-natalizia-211151"
+    "descrizione": "La Grande Parata di Natale arriva a Orta Nova sabato 19 dicembre 2026 con partenza alle 19:30 da Largo Ex Gesuitico. Il corteo attraversa le strade della città animato dalle mascotte di Daniel Sound e dalle esibizioni…",
+    "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/la-grande-parata-di-natale-211151"
   },
   {
     "tipoContenuto": "evento",
@@ -768,7 +768,6 @@
     "fonteUrl": "https://nightoutz.it/eventi/karaparty-x-24-mila-baci-karaoke/"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
     "categoria": "Locali & Serate",
@@ -780,10 +779,10 @@
     "indirizzoMappa": "COPA PAN PUB, Bisceglie",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=19&eventid=200649"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=15&eventid=200649",
+    "raccoltaAutomatica": true
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -795,7 +794,8 @@
     "indirizzoMappa": "PAPONE 2.0, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=19&eventid=200679"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=15&eventid=200679",
+    "raccoltaAutomatica": true
   },
   {
     "raccoltaAutomatica": true,
@@ -1320,7 +1320,7 @@
     "dataFine": "2027-01-01",
     "luogo": "Saint Patrick Irish Pub",
     "indirizzoMappa": "Saint Patrick Irish Pub, via cialdini 15/17, Barletta",
-    "costo": "Ingresso libero",
+    "costo": "€70,00",
     "descrizione": "She's a Rainbow Live BluesRock! Line Up: Raffaella Distaso - voce Giuseppe Jimi Ray Piazzolla – chitarra, voce Fabio Chiarazzo - basso, cori Paolo Ormas – batteria Raffaella Distaso featuring Rainbow Bridge. Repertorio…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341294.html"
   },
