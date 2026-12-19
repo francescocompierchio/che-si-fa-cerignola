@@ -836,6 +836,23 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-23-serata-quiz-il-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2026-12-23-barletta-a-violet-pine-live@chesifacerignola
+DTSTAMP:20261219T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:A Violet Pine Live! – Barletta
+LOCATION:Caffè Letterario\, Via Geremia di Scanno\, 94\, Barletta
+DESCRIPTION:mercoledì 23 dicembre 2026 · Orario da confermare\nA VIOLET P
+ INE live presents “Nothing Safe” "Nothing Safe" è il nuovo\, quinto d
+ isco degli AVP\, il terzo dalla line up rinnovata con Again del 2019.\nAcc
+ esso: Gratis\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://c
+ hesifacerignola.it/eventi/barletta-2026-12-23-barletta-a-violet-pine-live.
+ html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-23-barletta-a-viole
+ t-pine-live.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:andria-2026-12-23-andria-umarell-hunter-fatima-xdxschx-live@chesifaceri
  gnola
 DTSTAMP:20261219T000000Z
