@@ -224,6 +224,20 @@
   },
   {
     "tipoContenuto": "evento",
+    "citta": "Andria",
+    "categoria": "Musica & Concerti",
+    "titolo": "\"Voci e suoni di Natale”: concerto del Coro dell’I.C. “Oberdan-Pertini” e della Banda",
+    "dataTesto": "Dom 20 Dic 2026",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "luogo": "Teatro del Centro di Aggregazione",
+    "indirizzoMappa": "Teatro del Centro di Aggregazione, Andria",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Protagonisti di un emozionante momento musicale al Teatro del Centro di Aggregazione “Don Pino Puglisi” di Andria",
+    "fonteUrl": "https://www.andriaviva.it/notizie/voci-e-suoni-di-natale-concerto-del-coro-dell-i-c-oberdan-pertini-e-della-banda-citta-di-andria/"
+  },
+  {
+    "tipoContenuto": "evento",
     "citta": "Trani",
     "categoria": "Famiglie & Bambini",
     "titolo": "A Carmelita arriva il Villaggio di Babbo Natale: una serata di festa per grandi e pic",
@@ -1163,7 +1177,7 @@
     "dataFine": "2027-01-01",
     "luogo": "Saint Patrick Irish Pub",
     "indirizzoMappa": "Saint Patrick Irish Pub, via cialdini 15/17, Barletta",
-    "costo": "Ingresso libero",
+    "costo": "€70,00",
     "descrizione": "She's a Rainbow Live BluesRock! Line Up: Raffaella Distaso - voce Giuseppe Jimi Ray Piazzolla – chitarra, voce Fabio Chiarazzo - basso, cori Paolo Ormas – batteria Raffaella Distaso featuring Rainbow Bridge. Repertorio…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341294.html"
   },
