@@ -616,7 +616,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331506.html"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Locali & Serate",
@@ -628,7 +627,8 @@
     "indirizzoMappa": "SPRITZZERIA, Manfredonia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=12&eventid=200562"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=8&eventid=200562",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341351_20261218_180148.jpg",
@@ -661,7 +661,6 @@
     "fonteUrl": "https://www.cerignolaviva.it/notizie/torre-alemanna-accende-il-natale-di-borgo-liberta-un-mese-di-magie-e-sorprese/"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Locali & Serate",
@@ -673,7 +672,8 @@
     "indirizzoMappa": "GOLD FASHION, Cerignola",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=15&eventid=200608"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=11&eventid=200608",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341404_20261218_213833.jpg",
@@ -796,6 +796,22 @@
     "fonteUrl": "https://europuglia.regione.puglia.it/web/press-regione/-/-segui-le-stelle.-festeggia-in-puglia-presentata-la-campagna-regionale-e-il-programma-delle-feste-negli-otto-capoluoghi-della-regione",
     "indirizzoMappa": "Largo Torneo, Andria",
     "costo": "Non specificato nella fonte"
+  },
+  {
+    "organizzatore": "Civicocinque Americanbar",
+    "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/769dfc4f7f4ed6b4df57df86c3301c25cb6e0ae9-1200x900.png?w=1200&h=630&fit=crop&q=80",
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Locali & Serate",
+    "titolo": "Back to Frullati – Made in Italy Live & Paz Vinyl DJ Set | CivicoCinque American Bar",
+    "dataTesto": "Ven 25 Dic 2026 · Ore 19:30",
+    "dataInizio": "2026-12-25",
+    "dataFine": "2026-12-25",
+    "luogo": "Civicocinque Americanbar",
+    "indirizzoMappa": "Civicocinque Americanbar, Via del Rivellino 5, 71043 Manfredonia (FG), FG",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Ci sono luoghi, canzoni e serate che hanno accompagnato intere generazioni. Il giorno di Natale, a Manfredonia, è tempo di ritrovarsi con 𝗕𝗮𝗰𝗸 𝘁𝗼 𝗙𝗿𝘂𝗹𝗹𝗮𝘁𝗶. Venerdì 25 dicembre 2026, dalle ore 19:30, il Civico Cinque…",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/back-to-frullati-made-in-italy-live-paz-vinyl-dj-set-civicocinque-american-bar-manfredonia-25-dicembre-2026/"
   },
   {
     "tipoContenuto": "evento",
