@@ -575,6 +575,19 @@ async function verificaFiltriListeStatiche(browser){
     assert.match(ics,/DTSTAMP:20261212T110000Z/);
     assert.match(ics,/DTSTART:20261212T200000Z/);
     assert.match(ics,/END:VEVENT/);
+    const liberi=["Ingresso gratuito al villaggio","Ingresso gratuito fino a esaurimento posti","Ingresso libero · consumazioni con ticket"];
+    const riservati=["Ingresso riservato ai soci","Ingresso solo su invito","Biglietto in prevendita","Pacchetto con pernottamento, tariffa da confermare"];
+    const costi=[...liberi,...riservati,"Gratis per i bambini","Prenotazione gratuita","Ingresso libero con consumazione obbligatoria","15 €",""];
+    const esempi=costi.map((costo,i)=>({...ev,titolo:"Serata di prova "+i,luogo:"Sala "+i,fonteUrl:sito+"fonte-"+i,costo}));
+    const elenco=genera(esempi,[],oggi)["eventi/index.html"];
+    await page.route(sito+"eventi/index.html",r=>r.fulfill({contentType:"text/html",body:elenco}));
+    await page.goto(sito+"eventi/index.html");
+    const prezziVisibili=()=>page.locator("main > .cards:visible > li:visible .csf-list-cost").allTextContents();
+    const prima=await prezziVisibili();
+    assert.equal(prima.length,costi.length);
+    for(const testo of riservati)assert.ok(prima.includes(testo));
+    await page.locator('[name="gratis"]').check();
+    assert.deepEqual((await prezziVisibili()).sort(),[...liberi].sort(),"Il filtro conserva i limiti sull’ingresso e non confonde extra o agevolazioni con l’accesso gratuito");
     console.log("OK filtri statici Capodanno/Weekend, prezzo, countdown, copia, seguito e ICS singolo.");
   }finally{await page.close();}
 }
