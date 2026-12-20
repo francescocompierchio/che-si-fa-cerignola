@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "1a479b4c-66e8-4822-82be-3851a7b8bf5b",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Anatomia di una minestra – Pranzo di Santo Stefano",
+    "citta": "Manfredonia",
+    "categoria": "Sagre & Food",
+    "luogo": "Villa Artemide",
+    "dataInizio": "2026-12-26",
+    "dataFine": "2026-12-26",
+    "dataTesto": "Ore 13:00",
+    "indirizzoMappa": "Vicolo dei Noci 2, San Salvatore, Manfredonia",
+    "descrizione": "Lo chef Leonardo Rinaldi reinterpreta la minestra verde della tradizione. Inclusa una bottiglia di vino ogni quattro persone.",
+    "costo": "50 € a persona",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/pranzo-di-santo-stefano-anatomia-di-una-minestra-villa-artemide-manfredonia-26-dicembre-2026/",
+    "inEvidenza": false
+  },
+  "poster": "ff435da452aed7bdd83913dce06aff53be1e4fd6120d95f9424d7bfd9f76a0f8"
+}
