@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "0b39bd5d-a49c-4345-89fc-4b85d18a0e7e",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Pranzo di Natale al Moody al Campanile",
+    "citta": "Manfredonia",
+    "categoria": "Sagre & Food",
+    "luogo": "Moody al Campanile",
+    "dataInizio": "2026-12-25",
+    "dataFine": "2026-12-25",
+    "dataTesto": "Ore 13:00",
+    "indirizzoMappa": "Via Campanile 65, Manfredonia",
+    "descrizione": "Benvenuto con prosecco, antipasti, due primi, secondo e dolci natalizi. Entrambe le proposte includono coperto, acqua, vino e caffè.",
+    "costo": "65 € menu di terra · 70 € menu di mare",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/pranzo-di-natale-2026-moody-al-campanile-manfredonia-25-dicembre-2026/",
+    "inEvidenza": false
+  },
+  "poster": "7bebd4982af20addfb3681d30078285a47f6d250a5f469f32c2bf77a3b5b7727"
+}
