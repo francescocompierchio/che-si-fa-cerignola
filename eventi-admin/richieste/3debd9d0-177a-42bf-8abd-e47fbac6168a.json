@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "3debd9d0-177a-42bf-8abd-e47fbac6168a",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Jingle Bear & Xmas Songs al Parco dell’Orso",
+    "citta": "Manfredonia",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Parco Giochi dell’Orso",
+    "dataInizio": "2026-12-23",
+    "dataFine": "2026-12-23",
+    "dataTesto": "Ore 10:00",
+    "indirizzoMappa": "Piazzale Brunelleschi, Manfredonia",
+    "descrizione": "Concerto natalizio per famiglie con gli allievi della scuola di musica MusicAll, insieme ad Angeli 2021 e Ideal APS.",
+    "costo": "Ingresso libero",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/jingle-bear-xmas-songs-concerto-di-natale-al-parco-giochi-dellorso-manfredonia-23-dicembre-2026/",
+    "inEvidenza": false
+  },
+  "poster": "7a493b54d81807f36c9215c0024c6f86ff881a60cb30cfcf11829fd123f06a78"
+}
