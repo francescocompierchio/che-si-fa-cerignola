@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "3f301222-be04-406b-9755-b00146ed9acc",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Tombola umana – Cristalli di Natale",
+    "citta": "Margherita di Savoia",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Atrio del Palazzo di Città",
+    "dataInizio": "2026-12-27",
+    "dataFine": "2026-12-27",
+    "dataTesto": "Ore 10:00",
+    "indirizzoMappa": "Palazzo di Città, Margherita di Savoia",
+    "descrizione": "Quinta edizione della tombola umana nel municipio di Margherita di Savoia. Appuntamento della rassegna della Pro Loco dedicata alle famiglie.",
+    "costo": "Ingresso gratuito",
+    "fonteUrl": "https://www.margheritaviva.it/notizie/a-margherita-di-savoia-si-accende-la-magia-presentato-il-calendario-degli-eventi-natalizi/",
+    "inEvidenza": false
+  }
+}
