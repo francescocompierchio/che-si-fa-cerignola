@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "5dfbe101-0f88-4477-9a7f-bdb2d544116b",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Christmas Live Music allo Slow Park",
+    "citta": "Foggia",
+    "categoria": "Musica & Concerti",
+    "luogo": "Slow Park",
+    "dataInizio": "2026-12-26",
+    "dataFine": "2026-12-26",
+    "dataTesto": "Ore 20:30–23:00",
+    "indirizzoMappa": "Slow Park, viale Manfredi, Foggia",
+    "descrizione": "Serata di musica dal vivo nel parco di viale Manfredi, accanto al nodo intermodale. Il cartellone prevede due date, il 26 e il 29 dicembre.",
+    "costo": "Ingresso gratuito",
+    "fonteUrl": "https://www.blog.puglia.it/eventi-natale-2026-foggia-slow-park/",
+    "inEvidenza": false
+  },
+  "poster": "b0852c260bf4cba61e88bf52900ae4948f5281c85b27ddf084522b3be38083ac"
+}
