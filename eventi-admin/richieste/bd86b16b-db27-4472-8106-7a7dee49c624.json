@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "bd86b16b-db27-4472-8106-7a7dee49c624",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Arriva la Befana allo Slow Park",
+    "citta": "Foggia",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Slow Park",
+    "dataInizio": "2027-01-06",
+    "dataFine": "2027-01-06",
+    "dataTesto": "Ore 11:00–13:00",
+    "indirizzoMappa": "Slow Park, viale Manfredi, Foggia",
+    "descrizione": "Giochi, sorprese e incontro con la Befana per chiudere il programma natalizio dello Slow Park.",
+    "costo": "Ingresso gratuito",
+    "fonteUrl": "https://www.blog.puglia.it/eventi-natale-2026-foggia-slow-park/",
+    "inEvidenza": false
+  },
+  "poster": "b0852c260bf4cba61e88bf52900ae4948f5281c85b27ddf084522b3be38083ac"
+}
