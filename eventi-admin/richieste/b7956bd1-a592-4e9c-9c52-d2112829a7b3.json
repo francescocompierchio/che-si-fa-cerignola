@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "b7956bd1-a592-4e9c-9c52-d2112829a7b3",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Fritto d’Autore – Montanarine e musica dal vivo",
+    "citta": "Manfredonia",
+    "categoria": "Sagre & Food",
+    "luogo": "Café des Artistes",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "dataTesto": "Ore 11:30",
+    "indirizzoMappa": "Corso Manfredi 204, Manfredonia",
+    "descrizione": "Aperitivo della Vigilia con Il Tizz. Montanarine fritte al momento, al pomodoro e basilico oppure con mortadella e stracciatella. Musica dal vivo.",
+    "costo": "5 € due montanarine · 10 € con calice di vino",
+    "fonteUrl": "https://manfredoniaeventi.com/evento/fritto-dautore-il-gusto-della-vigilia-cafe-des-artistes-manfredonia-24-dicembre-2026/",
+    "inEvidenza": false
+  },
+  "poster": "ea244d2222ff6017e27287e9d6d5a8681afc846f35a2eb40491672cf8846cb16"
+}
