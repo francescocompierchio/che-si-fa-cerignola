@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "dd00b55a-6cd6-4278-a9e3-b91262111b07",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Capodanno in piazza Catuma – Facciamo Cena e Gran Galà Circus",
+    "citta": "Andria",
+    "categoria": "Teatro & Spettacoli",
+    "luogo": "Chapiteau Circo Zoè – Piazza Catuma",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "dataTesto": "Ore 19:00",
+    "indirizzoMappa": "Piazza Vittorio Emanuele II, Andria",
+    "descrizione": "Alle 19 Facciamo Cena con Food Policy Hub. Alle 22 il Circo Zoè porta in pista acrobati e musicisti per il Gran Galà di San Silvestro, con panettone e brindisi. Biglietti su Vivaticket e allo IAT di piazza Catuma 16. Il Comune non precisa se il biglietto comprenda la cena.",
+    "costo": "15 € serata speciale · verificare a parte la cena",
+    "fonteUrl": "https://www.comune.andria.bt.it/index.php/it/news/facciamo-pace-dal-19-dicembre-al-9-gennaio-torna-lo-chapiteau-in-piazza-catuma",
+    "inEvidenza": false
+  },
+  "poster": "ba81fccf0cda40814a1c6f32fc8687ef58b4bc5aee7a1e73217060767fc3d3c3"
+}
