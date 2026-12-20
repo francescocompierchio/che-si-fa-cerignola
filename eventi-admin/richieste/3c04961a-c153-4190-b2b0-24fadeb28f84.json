@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "3c04961a-c153-4190-b2b0-24fadeb28f84",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Sagra dei fagioli di Babbo Natale con i Cipurrid",
+    "citta": "Cerignola",
+    "categoria": "Sagre & Food",
+    "luogo": "Pala Dileo",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "dataTesto": "Ore 19:00–22:00",
+    "indirizzoMappa": "Pala Dileo, via dei Mandorli, Cerignola",
+    "descrizione": "Al Villaggio di Babbo Natale la sagra dei fagioli è accompagnata dalla musica dei Cipurrid. Aperte anche la casa di Babbo Natale e le attività degli elfi. Il programma non specifica il costo delle degustazioni.",
+    "costo": "Ingresso gratuito al villaggio",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/la-magia-del-natale-arriva-a-cerignola-appuntamenti-tra-pala-dileo-e-centro-storico/",
+    "inEvidenza": false
+  },
+  "poster": "bbb6b37cc87cf22c39f9fa5bfaf9d4439e4373355b03441e5b0d8c036c41e489"
+}
