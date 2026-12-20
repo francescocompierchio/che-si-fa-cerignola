@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "ed0e8af6-933f-499b-8863-dcadb85fe3a7",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Aspettando Natale – Live e DJ set in cinque piazze e strade",
+    "citta": "Barletta",
+    "categoria": "Musica & Concerti",
+    "luogo": "Centro storico – cinque aree",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "dataTesto": "Ore 11:00–14:00 e 16:00–21:00",
+    "indirizzoMappa": "Piazza Pescheria, Barletta",
+    "descrizione": "Musica dal vivo, DJ e proposte gastronomiche tra Mura San Cataldo, Piazza Pescheria, via Nazareth, Piazza Duomo e Piazza Federico II di Svevia. Pausa dalle 14 alle 16. Alcune esibizioni possono finire prima per le celebrazioni della Vigilia.",
+    "costo": "",
+    "fonteUrl": "https://www.barlettaviva.it/notizie/a-barletta-il-24-dicembre-cinque-aree-del-centro-cittadino-si-animeranno-con-live-musicali-dj-set-e-intrattenimento/",
+    "inEvidenza": false
+  },
+  "poster": "dd8f457bbc7dfe57301d6a91481526fb2d5d98b7dab9a0d5c93e50d60cefb27d"
+}
