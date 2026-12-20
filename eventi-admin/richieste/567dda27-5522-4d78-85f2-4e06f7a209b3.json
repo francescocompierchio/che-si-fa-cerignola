@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "567dda27-5522-4d78-85f2-4e06f7a209b3",
+  "action": "inserisci",
+  "event": {
+    "titolo": "PsicoSpritz – Babbo Natale in terapia",
+    "citta": "Manfredonia",
+    "categoria": "Locali & Serate",
+    "luogo": "Minami Restaurant & Lounge",
+    "dataInizio": "2026-12-23",
+    "dataFine": "2026-12-23",
+    "dataTesto": "Ore 20:00",
+    "indirizzoMappa": "Piazza Daino 1, Siponto, Manfredonia",
+    "descrizione": "Giochi interattivi davanti a uno spritz con Denise ed Elisa. Tema della serata, lo stress delle feste. Prenotazioni tramite le organizzatrici di PsicoSpritz.",
+    "costo": "",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/psicospritz-babbo-natale-in-terapia-al-minami-manfredonia-23-dicembre-2026/",
+    "inEvidenza": false
+  },
+  "poster": "c373c7ba0e4b740e72469db018e6d885f0b14c9d20b24bf0ef301f425ffd7b3b"
+}
