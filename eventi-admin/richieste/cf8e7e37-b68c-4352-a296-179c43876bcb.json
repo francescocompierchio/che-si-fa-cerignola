@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "cf8e7e37-b68c-4352-a296-179c43876bcb",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Gran Galà della Danza – Il Lago dei Cigni e l’incantesimo delle piume",
+    "citta": "Canosa di Puglia",
+    "categoria": "Teatro & Spettacoli",
+    "luogo": "Teatro Comunale Raffaele Lembo",
+    "dataInizio": "2026-12-22",
+    "dataFine": "2026-12-22",
+    "dataTesto": "Ore 20:00",
+    "indirizzoMappa": "Teatro Comunale Raffaele Lembo, Canosa di Puglia",
+    "descrizione": "Terza edizione del galà con le scuole di danza di Canosa. Coreografia di Mauro de Candia. Come indicato sulla locandina del Comune, il sipario si apre alle 20 e per entrare occorre l’invito.",
+    "costo": "Ingresso solo su invito",
+    "fonteUrl": "https://comune.canosa.bt.it/it/news/martedi-22-dicembre-presso-il-teatro-lembo-la-3-edizione-del-gran-gala-della-danza-promosso-dall-assessorato-allo-sport-del-comune-di-canosa",
+    "inEvidenza": false
+  },
+  "poster": "a29fa720007bef078d9eecfff26e04dd44466ce3264e79c6c8faec9fd3c0992e"
+}
