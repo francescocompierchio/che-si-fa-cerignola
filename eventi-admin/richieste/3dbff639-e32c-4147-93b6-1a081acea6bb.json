@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "3dbff639-e32c-4147-93b6-1a081acea6bb",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Pranzo di Capodanno con musica dal vivo da Aquae",
+    "citta": "Trani",
+    "categoria": "Sagre & Food",
+    "luogo": "Aquae Restaurant",
+    "dataInizio": "2027-01-01",
+    "dataFine": "2027-01-01",
+    "dataTesto": "Ore 12:30",
+    "indirizzoMappa": "Villa Comunale, Piazza Plebiscito, Trani",
+    "descrizione": "Pranzo vista mare alla Villa Comunale di Trani. Lo chef Mario Cimino propone un menu di cucina pugliese e specialità di mare. Musica dal vivo. Informazioni e prenotazioni al 351 8006511.",
+    "costo": "",
+    "fonteUrl": "https://2night.it/eabbd7-/capodanno-aquae-restaurant-trani.html",
+    "inEvidenza": false
+  }
+}
