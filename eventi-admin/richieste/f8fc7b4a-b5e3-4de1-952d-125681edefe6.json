@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "f8fc7b4a-b5e3-4de1-952d-125681edefe6",
+  "action": "inserisci",
+  "event": {
+    "titolo": "La favola dello Schiaccianoci al Teatro Giordano",
+    "citta": "Foggia",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Teatro Umberto Giordano",
+    "dataInizio": "2027-01-02",
+    "dataFine": "2027-01-02",
+    "dataTesto": "Ore 20:30",
+    "indirizzoMappa": "Teatro Umberto Giordano, Foggia",
+    "descrizione": "Spettacolo per le famiglie al Teatro Giordano, a cura di MAG nel programma del Comune di Foggia.",
+    "costo": "Ingresso libero",
+    "fonteUrl": "https://www.comune.foggia.it/s3/2821/allegati/programma-natale-a-foggia-2026.pdf",
+    "inEvidenza": false
+  },
+  "poster": "ecd99ba89bf3fe62703a000d1d0655fce191dae386dd2a37c00833b7db0c7b8c"
+}
