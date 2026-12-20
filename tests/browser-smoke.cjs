@@ -2016,6 +2016,19 @@ async function verificaFeedbackECondivisione(browser){
       await p.goto(origin);
       await p.locator("#events-container details").first().waitFor();
       await p.waitForFunction(()=>pagineEventoPubbliche.size>0);
+      if(native){
+        await p.locator("#csf-discovery-options > summary").click();
+        await p.evaluate(()=>document.documentElement.style.fontSize="200%");
+        for(const width of [320,360,432]){
+          await p.setViewportSize({width,height:740});
+          assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
+            [...document.querySelectorAll(".agenda-date-btn,#agenda-new-year")].every(e=>e.scrollWidth<=e.clientWidth+1&&e.clientHeight>=44)
+          ),"Agenda leggibile con testo al 200% a "+width);
+        }
+        await p.evaluate(()=>document.documentElement.style.removeProperty("font-size"));
+        await p.setViewportSize({width:360,height:740});
+        await p.locator("#csf-discovery-options > summary").click();
+      }
       const card=p.locator("#events-container details").filter({has:p.locator("a[data-csf-public-page][href]")}).first();
       await card.locator("summary").evaluate(s=>s.click());
       const rel=await card.locator("a[data-csf-public-page][href]").first().getAttribute("href");

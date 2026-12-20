@@ -1878,7 +1878,9 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     .top-nav #csf-music-toggle{height:auto;min-height:44px}
     #csf-decision :is(label,button,select),#csf-decision fieldset{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
     @media(max-width:600px){
-      .agenda-panel .agenda-date-buttons{grid-template-columns:repeat(auto-fit,minmax(min(100%,2.12rem),1fr))}
+      .agenda-panel .agenda-date-buttons{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(2.06rem,2.9rem - 14px)),1fr))}
+      .agenda-panel .agenda-date-weekday{text-transform:capitalize;letter-spacing:normal}
+      .agenda-panel .agenda-date-count{white-space:normal;line-height:1.1}
       .agenda-panel .agenda-more{grid-template-columns:repeat(auto-fit,minmax(min(100%,7.65rem),1fr))}
       .agenda-panel .agenda-special,.agenda-panel .agenda-picker,.agenda-heading,.csf-events-heading h2,#csf-result-count{overflow-wrap:anywhere;white-space:normal}
       .agenda-panel .agenda-heading{flex-wrap:wrap}
