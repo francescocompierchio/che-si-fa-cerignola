@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "bb0b9271-b592-4ffb-a79a-90d1f078982a",
+  "action": "inserisci",
+  "event": {
+    "titolo": "I giochi nel bosco e Welcome to the North Pole",
+    "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Pala Dileo",
+    "dataInizio": "2026-12-21",
+    "dataFine": "2026-12-21",
+    "dataTesto": "Ore 19:00–22:00",
+    "indirizzoMappa": "Pala Dileo, via dei Mandorli, Cerignola",
+    "descrizione": "Giochi con il gruppo Scout Cerignola 1 e canti e strumenti sulle melodie natalizie. Le attività si svolgono durante l’apertura serale del Villaggio di Babbo Natale.",
+    "costo": "Ingresso gratuito",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/la-magia-del-natale-arriva-a-cerignola-appuntamenti-tra-pala-dileo-e-centro-storico/",
+    "inEvidenza": false
+  },
+  "poster": "bbb6b37cc87cf22c39f9fa5bfaf9d4439e4373355b03441e5b0d8c036c41e489"
+}
