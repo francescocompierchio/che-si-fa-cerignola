@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "7f9df59e-6ced-4d4d-9674-fb0a5e2699b4",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Natale con Francesco – Presepe vivente nel centro storico",
+    "citta": "Trani",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Centro storico – ingresso da via Beltrani",
+    "dataInizio": "2026-12-27",
+    "dataFine": "2026-12-27",
+    "dataTesto": "Ore 17:00–20:00",
+    "indirizzoMappa": "Via Beltrani, Trani",
+    "descrizione": "Percorso guidato a gruppi con 120 figuranti, cinque scene recitate e venti quadri della Natività. Si entra da via Beltrani fino alle 20.",
+    "costo": "",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341304.html",
+    "inEvidenza": false
+  },
+  "poster": "f67fc401e087dd84d61954b1bdd1063e873ba7cd49b8f93cbd1d83f99e01ac70"
+}
