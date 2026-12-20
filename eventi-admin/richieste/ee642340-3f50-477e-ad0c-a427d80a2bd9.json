@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "ee642340-3f50-477e-ad0c-a427d80a2bd9",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Villaggio di Babbo Natale a Canosa",
+    "citta": "Canosa di Puglia",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Piazza Vittorio Veneto",
+    "dataInizio": "2027-01-03",
+    "dataFine": "2027-01-03",
+    "dataTesto": "Ore 18:00–21:00",
+    "indirizzoMappa": "Piazza Vittorio Veneto, Canosa di Puglia",
+    "descrizione": "Attività per i più piccoli e le famiglie nel villaggio allestito in piazza dal Comune di Canosa di Puglia.",
+    "costo": "",
+    "fonteUrl": "https://www.canosaviva.it/notizie/il-villaggio-di-babbo-natale-in-piazza-vittorio-veneto-il-19-26-27-dicembre-2026-e-il-3-gennaio-2027/",
+    "inEvidenza": false
+  }
+}
