@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "32a6ed6f-5af1-4779-b0f0-eac524c97c36",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Naufragata – Circo Zoè in piazza Catuma",
+    "citta": "Andria",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Chapiteau Circo Zoè – Piazza Catuma",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "dataTesto": "Ore 14:30",
+    "indirizzoMappa": "Piazza Vittorio Emanuele II, Andria",
+    "descrizione": "Spettacolo della Vigilia con acrobazie aeree e musica dal vivo. Biglietti su Vivaticket e al botteghino IAT in piazza Catuma 16. Orario del 24 dicembre indicato nel programma comunale Le Radici del Natale.",
+    "costo": "7 € biglietto unico",
+    "fonteUrl": "https://www.comune.andria.bt.it/index.php/it/news/facciamo-pace-dal-19-dicembre-al-9-gennaio-torna-lo-chapiteau-in-piazza-catuma",
+    "inEvidenza": false
+  },
+  "poster": "ba81fccf0cda40814a1c6f32fc8687ef58b4bc5aee7a1e73217060767fc3d3c3"
+}
