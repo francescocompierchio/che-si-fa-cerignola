@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "c2ef8630-a10f-499d-9ad1-c6981e45d34d",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Meridia – Vigilia in piazza con Onde Radio Italia",
+    "citta": "Manfredonia",
+    "categoria": "Musica & Concerti",
+    "luogo": "Piazza del Popolo",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "dataTesto": "Ore 11:00–19:00",
+    "indirizzoMappa": "Piazza del Popolo, Manfredonia",
+    "descrizione": "La band Onde Radio Italia suona in piazza per la Vigilia. Degustazioni dei ristoratori locali, vini e bollicine, casetta di Babbo Natale e spazi per bambini.",
+    "costo": "Ingresso libero · consumazioni con ticket",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/meridia-food-wine-christmas-experience-la-festa-della-vigilia-a-manfredonia-manfredonia-24-dicembre-2026/",
+    "inEvidenza": false
+  },
+  "poster": "41c76d576fc495cb800e64a414762028e0555cf37a841395690745f56cb82142"
+}
