@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "ddb2cb5d-37fd-49d6-999c-7b7a7daabd2f",
+  "action": "inserisci",
+  "event": {
+    "titolo": "KaraOK con Pedro all’Officina",
+    "citta": "Andria",
+    "categoria": "Locali & Serate",
+    "luogo": "Officina San Domenico",
+    "dataInizio": "2026-12-30",
+    "dataFine": "2026-12-30",
+    "dataTesto": "Ore 21:30",
+    "indirizzoMappa": "Via Sant’Angelo dei Meli 36, Andria",
+    "descrizione": "Serata di karaoke con la selezione musicale di Pedro. Ingresso gratuito per i soci.",
+    "costo": "Ingresso riservato ai soci",
+    "fonteUrl": "https://andria.news24.city/2026/12/19/al-via-il-sando-natale-di-officina-san-domenico/",
+    "inEvidenza": false
+  }
+}
