@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "dcf335b3-b81e-4676-8a2d-6ce9b128bb72",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Presepe vivente di Lavello – La notte della Vigilia",
+    "citta": "Lavello",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Chiesa di San Mauro Martire",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "dataTesto": "Ore 23:00",
+    "indirizzoMappa": "Chiesa di San Mauro Martire, Lavello",
+    "descrizione": "La sera della Vigilia la rappresentazione della Natività si tiene dentro la chiesa di San Mauro Martire. Il percorso itinerante nel borgo è previsto il 23 dicembre.",
+    "costo": "",
+    "fonteUrl": "https://artebasilicata.it/eventi/presepe-vivente-a-lavello-nel-cuore-sacro-del-natale/",
+    "inEvidenza": false
+  }
+}
