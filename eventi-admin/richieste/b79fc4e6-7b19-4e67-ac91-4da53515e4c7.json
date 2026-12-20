@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "b79fc4e6-7b19-4e67-ac91-4da53515e4c7",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Dante’s Christmas Fest – Festa di fine anno in via Dante",
+    "citta": "Foggia",
+    "categoria": "Locali & Serate",
+    "luogo": "Via Dante",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "dataTesto": "Ore 11:00–19:30",
+    "indirizzoMappa": "Via Dante, Foggia",
+    "descrizione": "Le attività commerciali di via Dante organizzano la festa di San Silvestro dalla tarda mattinata alle 19:30. Appuntamento diurno nel programma del Comune di Foggia.",
+    "costo": "",
+    "fonteUrl": "https://www.comune.foggia.it/s3/2821/allegati/programma-natale-a-foggia-2026.pdf",
+    "inEvidenza": false
+  },
+  "poster": "450fb1e6d529f7e62eea80d290873a4ba8fb2a2d73754e2537f2cdaf8a3ce3fd"
+}
