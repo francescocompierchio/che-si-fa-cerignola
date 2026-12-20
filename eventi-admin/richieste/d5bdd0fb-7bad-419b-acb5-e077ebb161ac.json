@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "d5bdd0fb-7bad-419b-acb5-e077ebb161ac",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Dove la storia diventa emozione – Presepe vivente al Borgo",
+    "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Borgo Antico",
+    "dataInizio": "2026-12-21",
+    "dataFine": "2026-12-21",
+    "dataTesto": "Ore 18:00–20:00",
+    "indirizzoMappa": "Via Chiesa Madre, Cerignola",
+    "descrizione": "Il presepe vivente di Neverland anima i vicoli del centro storico di Cerignola. Accesso da via Chiesa Madre.",
+    "costo": "Ingresso gratuito",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/la-magia-del-natale-arriva-a-cerignola-appuntamenti-tra-pala-dileo-e-centro-storico/",
+    "inEvidenza": false
+  },
+  "poster": "bbb6b37cc87cf22c39f9fa5bfaf9d4439e4373355b03441e5b0d8c036c41e489"
+}
