@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "321a934e-3e59-4aaf-9a99-acdb043b96d4",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Transumanze – Storie e suoni di Sud",
+    "citta": "Foggia",
+    "categoria": "Teatro & Spettacoli",
+    "luogo": "Chiesa del Purgatorio",
+    "dataInizio": "2027-01-06",
+    "dataFine": "2027-01-06",
+    "dataTesto": "Ore 20:00",
+    "indirizzoMappa": "Chiesa del Purgatorio, Foggia",
+    "descrizione": "Teatri diversi e Rione Junno portano in scena un intreccio di racconti e musica del Sud la sera dell’Epifania.",
+    "costo": "",
+    "fonteUrl": "https://www.comune.foggia.it/s3/2821/allegati/programma-natale-a-foggia-2026.pdf",
+    "inEvidenza": false
+  },
+  "poster": "ecd99ba89bf3fe62703a000d1d0655fce191dae386dd2a37c00833b7db0c7b8c"
+}
