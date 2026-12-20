@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "1a40666e-1055-427f-b5dd-e13ca00a4e13",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Pranzo di Natale a Villa Artemide",
+    "citta": "Manfredonia",
+    "categoria": "Sagre & Food",
+    "luogo": "Villa Artemide",
+    "dataInizio": "2026-12-25",
+    "dataFine": "2026-12-25",
+    "dataTesto": "Ore 13:00",
+    "indirizzoMappa": "Vicolo dei Noci 2, San Salvatore, Manfredonia",
+    "descrizione": "Pranzo di Natale in località San Salvatore. Il menu prevede una bottiglia di vino ogni quattro commensali.",
+    "costo": "50 € a persona",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/pranzo-di-natale-2026-villa-artemide-manfredonia-25-dicembre-2026/",
+    "inEvidenza": false
+  },
+  "poster": "9619901e715487ded633fa00fd2d9ae8137a8411dbd4f7eb7d50593607084230"
+}
