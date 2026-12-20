@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "7a492c31-2da0-42b3-b00c-161ec135f90d",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Concerto degli auguri di Natale della DAM",
+    "citta": "Manfredonia",
+    "categoria": "Musica & Concerti",
+    "luogo": "Ex Fabbriche San Francesco",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "dataTesto": "Ore 11:30",
+    "indirizzoMappa": "Via San Francesco, Manfredonia",
+    "descrizione": "Mattinata musicale con l’Accademia DAM e l’associazione J27 APS. Il concerto fa parte della rassegna comunale Le Lampare di Natale.",
+    "costo": "Ingresso libero",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/concerto-degli-auguri-di-natale-dam-accademia-musicale-le-lampare-di-natale-manfredonia-20-dicembre-2026/",
+    "inEvidenza": false
+  },
+  "poster": "26713f13d9c594d0dda482175846c5a50fbb41789d09908c86b881a81f1f2f4c"
+}
