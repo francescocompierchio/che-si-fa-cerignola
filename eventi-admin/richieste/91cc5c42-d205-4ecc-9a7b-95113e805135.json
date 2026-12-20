@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "91cc5c42-d205-4ecc-9a7b-95113e805135",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Natale in Banda – Orchestra di fiati Gioacchino Ligonzo",
+    "citta": "Orta Nova",
+    "categoria": "Musica & Concerti",
+    "luogo": "Chiesa della Beata Vergine Maria Addolorata",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "dataTesto": "Ore 20:00",
+    "indirizzoMappa": "Chiesa della Beata Vergine Maria Addolorata, Orta Nova",
+    "descrizione": "Angelo Schirinzi dirige i 42 musicisti della formazione di Conversano. In programma melodramma italiano, colonne sonore e brani natalizi per Orta Nova Sound Lab.",
+    "costo": "Ingresso gratuito",
+    "fonteUrl": "https://www.statoquotidiano.it/18/12/2026/orta-nova-la-grande-orchestra-di-fiati-gioacchino-ligonzo-protagonista-del-concerto-natale-in-banda/",
+    "inEvidenza": false
+  }
+}
