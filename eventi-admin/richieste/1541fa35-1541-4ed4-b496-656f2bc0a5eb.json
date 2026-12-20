@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "1541fa35-1541-4ed4-b496-656f2bc0a5eb",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Antonino e l’Orchestra Suoni del Sud in concerto",
+    "citta": "Manfredonia",
+    "categoria": "Musica & Concerti",
+    "luogo": "Teatro Comunale Lucio Dalla",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "dataTesto": "Ore 21:00",
+    "indirizzoMappa": "Via della Croce 14, Manfredonia",
+    "descrizione": "Christmas Tour 2026 con Antonino e l’Orchestra Suoni del Sud. In programma classici natalizi italiani e internazionali. Serata presentata dalla Bottega degli Apocrifi.",
+    "costo": "",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/antonino-in-concerto-christmas-con-lorchestra-suoni-del-sud-manfredonia-20-dicembre-2026/",
+    "inEvidenza": false
+  },
+  "poster": "a3537498bc4098a532a640ca24efc8b11627bdbc8ecb45880f97c1597a20e014"
+}
