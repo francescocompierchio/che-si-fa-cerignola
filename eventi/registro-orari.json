@@ -60,5 +60,13 @@
     "verifica": "2026-12-17",
     "fonte": "https://www.andriaviva.it/notizie/torna-la-musica-e-vita-il-20-dicembre-due-concerti-per-il-calcit-ad-andria/",
     "metodo": "confronto automatico degli archivi"
+  },
+  {
+    "id": "andria-2026-12-20-dj-fest-daniele-baldelli-double-s",
+    "precedente": "18:45",
+    "ora": null,
+    "verifica": "2026-12-20",
+    "fonte": "https://nightoutz.it/eventi/dj-fest-daniele-baldelli-double-s/",
+    "metodo": "confronto automatico degli archivi"
   }
 ]

@@ -8,22 +8,6 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:andria-2026-12-20-dj-fest-daniele-baldelli-double-s@chesifacerignola
-DTSTAMP:20261220T000000Z
-DTSTART:20261220T174500Z
-SUMMARY:DJ Fest – Daniele Baldelli + Double S – Andria
-LOCATION:Officina San Domenico\, Via Sant’Angelo dei Meli 36\, Andria\, B
- T\, Italia
-DESCRIPTION:domenica 20 dicembre 2026 · Ore 18:45\nSerata pubblicata sul c
- alendario Nightz. Verifica condizioni di ingresso e disponibilità con il 
- locale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e font
- e nella scheda.\nhttps://chesifacerignola.it/eventi/andria-2026-12-20-dj-f
- est-daniele-baldelli-double-s.html
-URL:https://chesifacerignola.it/eventi/andria-2026-12-20-dj-fest-daniele-ba
- ldelli-double-s.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:manfredonia-2026-12-20-noche-de-gala-christmas-edition-by-sabor-diferen
  te-academy@chesifacerignola
 DTSTAMP:20261220T000000Z
@@ -58,6 +42,24 @@ DESCRIPTION:domenica 20 dicembre 2026 · Ore 21:00\nConcerto di Natale con
  ca-live-aftershow-domenica-20-dicembre-2026.html
 URL:https://chesifacerignola.it/eventi/barletta-2026-12-20-concerto-di-nata
  le-con-ceralacca-live-aftershow-domenica-20-dicembre-2026.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:andria-2026-12-20-dj-fest-daniele-baldelli-double-s@chesifacerignola
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:DJ Fest – Daniele Baldelli + Double S – Andria
+LOCATION:Officina San Domenico\, Via Sant’Angelo dei Meli 36\, Andria\, B
+ T\, Italia
+DESCRIPTION:domenica 20 dicembre 2026 · Orario da confermare · programma 
+ 18:30\, riepilogo 18:45\nTerza giornata di DJ Fest con Daniele Baldelli e 
+ DJ Double S. Il programma indica le 18:30\, il riepilogo e Nightoutz le 18
+ :45.\nAccesso: Gratis\nVerifica variazioni\, orari e fonte nella scheda.\n
+ https://chesifacerignola.it/eventi/andria-2026-12-20-dj-fest-daniele-balde
+ lli-double-s.html
+URL:https://chesifacerignola.it/eventi/andria-2026-12-20-dj-fest-daniele-ba
+ ldelli-double-s.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1035,10 +1037,9 @@ LOCATION:Saint Patrick Irish Pub\, via cialdini 15/17\, Barletta
 DESCRIPTION:venerdì 1 gennaio 2027 · Orario da confermare\nShe's a Rainbo
  w Live BluesRock! Line Up: Raffaella Distaso - voce Giuseppe Jimi Ray Piaz
  zolla – chitarra\, voce Fabio Chiarazzo - basso\, cori Paolo Ormas – b
- atteria Raffaella Distaso featuring Rainbow Bridge.\nAccesso: 70\,00 €\n
- Verifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignol
- a.it/eventi/barletta-2027-01-01-barletta-she-s-a-rainbow-live-bluesrock.ht
- ml
+ atteria Raffaella Distaso featuring Rainbow Bridge.\nAccesso: Gratis\nVeri
+ fica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it
+ /eventi/barletta-2027-01-01-barletta-she-s-a-rainbow-live-bluesrock.html
 URL:https://chesifacerignola.it/eventi/barletta-2027-01-01-barletta-she-s-a
  -rainbow-live-bluesrock.html
 TRANSP:TRANSPARENT
