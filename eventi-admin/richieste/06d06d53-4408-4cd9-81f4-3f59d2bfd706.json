@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "06d06d53-4408-4cd9-81f4-3f59d2bfd706",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Presepe vivente di ANFFAS nel chiostro del Comune",
+    "citta": "Manfredonia",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Chiostro di Palazzo San Domenico",
+    "dataInizio": "2027-01-05",
+    "dataFine": "2027-01-05",
+    "dataTesto": "Ore 18:00",
+    "indirizzoMappa": "Piazza del Popolo, Manfredonia",
+    "descrizione": "Rappresentazione della Natività a cura di ANFFAS Manfredonia nel chiostro di Palazzo San Domenico, in piazza del Popolo.",
+    "costo": "Ingresso libero",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/presepe-vivente-anffas-le-lampare-di-natale-manfredonia-5-gennaio-2027/",
+    "inEvidenza": false
+  },
+  "poster": "26713f13d9c594d0dda482175846c5a50fbb41789d09908c86b881a81f1f2f4c"
+}
