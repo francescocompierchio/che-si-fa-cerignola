@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "027cb232-689d-4460-875f-c9fc4ffcebbf",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Sarà perché ti amo – Capodanno 2027 in piazza",
+    "citta": "Venosa",
+    "categoria": "Musica & Concerti",
+    "luogo": "Centro storico di Venosa",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "dataTesto": "Ore 23:00",
+    "indirizzoMappa": "Centro storico, Venosa",
+    "descrizione": "Festa all’aperto con musica italiana. Prima di partire verifica la piazza con il Comune. Basilicata Turistica indica Piazza Umberto I, mentre la locandina di Vivi il Natale a Venosa riporta Piazza Castello. Entrambe indicano le 23.",
+    "costo": "Ingresso gratuito",
+    "fonteUrl": "https://artebasilicata.it/eventi/una-festa-dal-sound-italiano-a-venosa-a-capodanno-sara-perche-ti-amo/",
+    "inEvidenza": false
+  },
+  "poster": "5a6e4b110b5f9789d6f812a988f05ce2de9be6705d78e970a4b62fd5248e95a6"
+}
