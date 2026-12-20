@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "823fe3a5-3ab7-4b62-9c8f-28888c490e68",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Magie di carta – Laboratorio di riuso creativo",
+    "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Biblioteca di Comunità Nicola Zingarelli",
+    "dataInizio": "2026-12-22",
+    "dataFine": "2026-12-22",
+    "dataTesto": "Ore 17:00",
+    "indirizzoMappa": "Via Cesare Battisti 11-13, Cerignola",
+    "descrizione": "Laboratorio per ragazze e ragazzi dagli 11 ai 15 anni. Si parte dalla carta per sperimentare il riuso creativo. Per disponibilità e prenotazioni contattare la biblioteca allo 0885 410355.",
+    "costo": "Ingresso gratuito",
+    "fonteUrl": "https://comune.cerignola.fg.it/vivere-il-comune/eventi/natale-in-biblioteca/",
+    "inEvidenza": false
+  },
+  "poster": "ee6e4e599538e890e64dbb30136c23a5586c1ab1f98a35d3dbe9bdacf4cca310"
+}
