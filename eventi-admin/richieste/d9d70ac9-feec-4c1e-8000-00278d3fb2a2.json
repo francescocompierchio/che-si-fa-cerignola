@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "d9d70ac9-feec-4c1e-8000-00278d3fb2a2",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Mastercek 90 Festival Edition – Dance anni 90 e 2000",
+    "citta": "Andria",
+    "categoria": "Locali & Serate",
+    "luogo": "Largo Torneo",
+    "dataInizio": "2026-12-27",
+    "dataFine": "2026-12-27",
+    "dataTesto": "Ore 21:00",
+    "indirizzoMappa": "Largo Torneo, Andria",
+    "descrizione": "Una serata in largo Torneo con i successi dance degli anni Novanta e Duemila, dal programma radiofonico Mastercek90 di Ritmo80.",
+    "costo": "",
+    "fonteUrl": "https://old.comune.andria.bt.it/Le_Radici_del_Natale_2026/Programma_Le_Radici_del_Natale_2026.pdf?v=20261216b#page=25",
+    "inEvidenza": false
+  },
+  "poster": "cc18050636c0264d27c9656ac78e0c2db5bf6eab89daa7b174d70e993584a870"
+}
