@@ -916,6 +916,7 @@ async function verificaStaseraCerignola(browser, errors) {
   assert.match(homeSource, /<link rel="icon" href="csf-icon-v2\.svg" type="image\/svg\+xml" sizes="any"/);
   const browser = await chromium.launch();
   try {
+    await verificaGuidaAndroid(browser);
     await verificaVillaggi(browser);
     const page = await browser.newPage({viewport:{width:393,height:852},isMobile:true,hasTouch:true,serviceWorkers:"block",timezoneId:"Europe/Rome",userAgent:"Mozilla/5.0 (Linux; Android 16; Pixel 9; wv) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36"});
     const errors = []; page.on("pageerror", e => errors.push(e.message));
@@ -1949,4 +1950,50 @@ async function verificaVillaggi(browser){
     }finally{await p.close();}
   }
   console.log("OK Villaggi, ricerca e refuso, ICS, Sorprendimi, Decidi e musica su mobile e desktop.");
+}
+
+async function verificaGuidaAndroid(browser){
+  for(const width of [360,432]){
+    const p=await browser.newPage({viewport:{width,height:width===360?740:936},isMobile:true,hasTouch:true,serviceWorkers:"block",userAgent:"Mozilla/5.0 (Linux; Android 16; wv) Chrome/140 Mobile CSFAndroid/1.4"});
+    try{
+      const url="http://127.0.0.1:8765/";
+      await p.route("**/*",r=>r.request().url().startsWith(url)?r.continue():r.abort());
+      await p.goto(url+"?vista=weekend");
+      assert.ok(await p.locator("#csf-tour").isHidden());
+      await p.goto(url);
+      const tour=p.locator("#csf-tour"),back=()=>p.evaluate(()=>window.csfAndroidBack());
+      assert.ok(await tour.isVisible());
+      assert.ok(await p.evaluate(()=>document.querySelector(".stats-row").getBoundingClientRect().bottom<=document.querySelector("#csf-tour").getBoundingClientRect().top));
+      await p.locator("#tour-skip").click();
+      await p.reload();
+      assert.ok(await tour.isHidden());
+      await p.locator("#btn-add-home").click();
+      await p.locator("#tour-replay").click();
+      await p.addStyleTag({content:"html{font-size:200%!important}"});
+      for(let n=1;n<=4;n++){
+        assert.equal(await p.locator("#tour-step").innerText(),"Guida · "+n+" di 4");
+        assert.ok(await tour.evaluate(t=>t.scrollWidth<=t.clientWidth));
+        assert.equal(await p.locator("#tour-next").textContent(),n===4?"Inizia":"Avanti");
+        await p.locator("#tour-next").evaluate(b=>b.scrollIntoView({block:"center",behavior:"instant"}));
+        await p.locator("#tour-next").click();
+      }
+      await p.reload();
+      assert.ok(await tour.isHidden());
+      await p.locator('[data-smart-filter="FREE"]').click();
+      await p.locator("#csf-decide-open").click();
+      assert.equal(await back(),"handled");
+      assert.ok(await p.locator("#csf-decision").isHidden());
+      assert.equal(await p.locator('[data-smart-filter="FREE"]').getAttribute("aria-pressed"),"true");
+      assert.equal(await back(),"handled");
+      assert.equal(await back(),"confirm");
+      await p.locator("#events-container details summary").first().evaluate(s=>s.click());
+      assert.equal(await back(),"handled");
+      assert.equal(await p.locator("#events-container details[open]").count(),0);
+      await p.locator("#btn-add-home").click();
+      await p.locator("#tour-confirm-exit").uncheck();
+      assert.equal(await back(),"handled");
+      await p.reload();
+      assert.equal(await back(),"exit");
+    }finally{await p.close();}
+  }
 }
