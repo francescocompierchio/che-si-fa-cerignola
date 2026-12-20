@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "56443b4f-e62c-49ce-99f7-0fcd79ff03d2",
+  "action": "inserisci",
+  "event": {
+    "titolo": "L’aperitivo della Vigilia da Bottega Signorini",
+    "citta": "Manfredonia",
+    "categoria": "Sagre & Food",
+    "luogo": "Bottega Signorini",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "dataTesto": "Ore 12:00",
+    "indirizzoMappa": "Via Campanile 69, Manfredonia",
+    "descrizione": "Aperitivo in centro storico con assaggi di terra e mare, tra cui polpetta di baccalà, gambero croccante e caciocavallo con capocollo. Info 388 4620806.",
+    "costo": "12 € al piatto, bevande escluse",
+    "fonteUrl": "https://manfredoniaeventi.com/evento/laperitivo-della-vigilia-bottega-signorini-manfredonia-24-dicembre-2026/",
+    "inEvidenza": false
+  },
+  "poster": "825eaf32a4390b671948698c8ae31087dd07d33f3cd5ff373a7e00bfc2e81fa0"
+}
