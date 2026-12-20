@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "48a4151a-6264-44e4-8036-b71bf75e6901",
+  "action": "inserisci",
+  "event": {
+    "titolo": "In Die Natalis Federici – Falconeria, fuoco e degustazioni",
+    "citta": "Andria",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Porta Sant’Andrea e centro storico",
+    "dataInizio": "2026-12-26",
+    "dataFine": "2026-12-26",
+    "dataTesto": "Ore 18:30",
+    "indirizzoMappa": "Porta Sant’Andrea, Andria",
+    "descrizione": "Corteo medievale da Porta Sant’Andrea alle 18:30. Alle 20 in piazza Duomo spettacolo con falconieri, sbandieratori e mangiafuoco. Dalle 20:30 degustazioni in largo Grotte.",
+    "costo": "",
+    "fonteUrl": "https://old.comune.andria.bt.it/Le_Radici_del_Natale_2026/Programma_Le_Radici_del_Natale_2026.pdf?v=20261216b#page=25",
+    "inEvidenza": false
+  },
+  "poster": "cc18050636c0264d27c9656ac78e0c2db5bf6eab89daa7b174d70e993584a870"
+}
