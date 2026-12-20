@@ -311,6 +311,21 @@
     "fonteUrl": "https://xceed.me/it/barletta/event/concerto-di-natale-con-ceralacca-live-aftershow-domenica-20-dicembre-2026/256316"
   },
   {
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-dj-fest-daniele-baldelli-double-s-2026-12-20.webp",
+    "tipoContenuto": "evento",
+    "citta": "Andria",
+    "categoria": "Locali & Serate",
+    "titolo": "DJ Fest – Daniele Baldelli + Double S",
+    "dataTesto": "Dom 20 Dic 2026 · Ore 18:45",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "luogo": "Officina San Domenico",
+    "indirizzoMappa": "Officina San Domenico, Via Sant’Angelo dei Meli 36, Andria, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/dj-fest-daniele-baldelli-double-s/"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341377_20261218_204545.jpg",
     "tipoContenuto": "evento",
     "citta": "Foggia",
@@ -324,6 +339,20 @@
     "costo": "Ingresso libero",
     "descrizione": "Domenica 20 dicembre 2026, alle ore 16.30, nella Basilica Cattedrale di Foggia, si svolge “Quanne nascette Ninno”, un omaggio musicale a Sant’Alfonso Maria de’ Liguori inserito nel programma di Natale Solidale 2026…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341377.html"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Trani",
+    "categoria": "Attività diurne",
+    "titolo": "Il mercatino natalizio della U.I.L.D.M: artigianato e solidarietà a Trani per sostene",
+    "dataTesto": "Dom 20 Dic 2026",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "luogo": "Piazza della Repubblica",
+    "indirizzoMappa": "Piazza della Repubblica, Trani",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Anche oggi in Piazza della Repubblica dalle 10:00 alle 13:00",
+    "fonteUrl": "https://www.traniviva.it/notizie/il-mercatino-natalizio-della-u-i-l-d-m-artigianato-e-solidarieta-a-trani-per-sostenere-l-inclusione/"
   },
   {
     "tipoContenuto": "evento",
@@ -1177,7 +1206,7 @@
     "dataFine": "2027-01-01",
     "luogo": "Saint Patrick Irish Pub",
     "indirizzoMappa": "Saint Patrick Irish Pub, via cialdini 15/17, Barletta",
-    "costo": "€70,00",
+    "costo": "Ingresso libero",
     "descrizione": "She's a Rainbow Live BluesRock! Line Up: Raffaella Distaso - voce Giuseppe Jimi Ray Piazzolla – chitarra, voce Fabio Chiarazzo - basso, cori Paolo Ormas – batteria Raffaella Distaso featuring Rainbow Bridge. Repertorio…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341294.html"
   },
