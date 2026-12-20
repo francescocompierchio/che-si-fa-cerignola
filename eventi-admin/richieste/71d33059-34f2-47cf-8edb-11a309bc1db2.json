@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "71d33059-34f2-47cf-8edb-11a309bc1db2",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Festa di Natale in ludoteca con Babbo Natale",
+    "citta": "Manfredonia",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Ludoteca Hakuna Matata",
+    "dataInizio": "2026-12-22",
+    "dataFine": "2026-12-22",
+    "dataTesto": "Ore 17:00–19:30",
+    "indirizzoMappa": "Viale Giuseppe Di Vittorio 229, Manfredonia",
+    "descrizione": "Giochi, attività a tema, merenda e incontro con Babbo Natale. Ingresso solo con biglietto acquistato in anticipo alla ludoteca. Info 349 4549098.",
+    "costo": "Biglietto in prevendita",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/festa-di-natale-con-babbo-natale-ludoteca-hakuna-matata-manfredonia-22-dicembre-2026/",
+    "inEvidenza": false
+  },
+  "poster": "5116e3241fb2d726f45211b5c3e2208aab962bf6feb9c8aa2c08ada3aab37b8b"
+}
