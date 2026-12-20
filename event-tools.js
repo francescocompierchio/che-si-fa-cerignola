@@ -52,6 +52,9 @@ function strumenti(){
  function prezzo(ev){
    const t=String(ev?.costo||"").replace(/\s+/g," ").trim();
    if(/^(?:gratis|gratuit[oa]|ingresso (?:libero|gratuito))$/i.test(t))return {label:"Gratis",min:0};
+   // Il filtro riguarda l'ingresso. Mantieni visibili i limiti e gli eventuali extra.
+   if(/^ingresso (?:libero|gratuito) (?:fino ad? esaurimento posti|al villaggio|· consumazioni con ticket)$/i.test(t))return {label:t,min:0};
+   if(/^(?:ingresso (?:riservato ai soci|solo su invito)|biglietto in prevendita|pacchetto con pernottamento, tariffa da confermare)$/i.test(t))return {label:t,min:null};
    if(/^gratuit[oa]; alcuni incontri a numero chiuso$/i.test(t))return {label:"Gratis · alcuni incontri a numero chiuso",min:0};
    if(/^gratis con prenotazione$/i.test(t))return {label:"Gratis · prenotazione per i posti a sedere",min:0};
    if(/^a pagamento · tutto esaurito$/i.test(t))return {label:"A pagamento · tutto esaurito",min:null};
