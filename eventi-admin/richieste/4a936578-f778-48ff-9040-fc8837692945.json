@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "4a936578-f778-48ff-9040-fc8837692945",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Slinky Man Show allo Slow Park",
+    "citta": "Foggia",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Slow Park",
+    "dataInizio": "2026-12-30",
+    "dataFine": "2026-12-30",
+    "dataTesto": "Ore 11:00–13:00",
+    "indirizzoMappa": "Slow Park, viale Manfredi, Foggia",
+    "descrizione": "Acrobazie e giocoleria per bambini e famiglie, con mascotte e numeri di spettacolo nel parco di viale Manfredi.",
+    "costo": "Ingresso gratuito",
+    "fonteUrl": "https://www.blog.puglia.it/eventi-natale-2026-foggia-slow-park/",
+    "inEvidenza": false
+  },
+  "poster": "b0852c260bf4cba61e88bf52900ae4948f5281c85b27ddf084522b3be38083ac"
+}
