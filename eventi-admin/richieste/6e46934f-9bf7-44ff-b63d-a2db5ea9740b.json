@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "6e46934f-9bf7-44ff-b63d-a2db5ea9740b",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Le vie del Natale – Vigilia tra musica e sapori",
+    "citta": "Trani",
+    "categoria": "Locali & Serate",
+    "luogo": "Piazza Tomaselli e piazza Marconi",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "dataTesto": "Ore 11:00",
+    "indirizzoMappa": "Piazza Tomaselli, Trani",
+    "descrizione": "Band, DJ set e assaggi di specialità natalizie tra piazza Tomaselli e piazza Marconi. In programma anche animazione per i bambini e laboratori inclusivi.",
+    "costo": "",
+    "fonteUrl": "https://www.comune.trani.bt.it/it/news/136212/natale-a-trani-2026-dal-4-dicembre-al-6-gennaio-tanti-appuntamenti-in-citta",
+    "inEvidenza": false
+  },
+  "poster": "6927a046a011b483514be7b8a71392aae8e8b524c88949f19dac0d8a3e95c168"
+}
