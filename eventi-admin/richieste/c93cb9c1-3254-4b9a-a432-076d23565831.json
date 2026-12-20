@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "c93cb9c1-3254-4b9a-a432-076d23565831",
+  "action": "modifica",
+  "target": "gh-1ba0279e9a915b5f73e193d9c5eb550fc724dc02",
+  "expected": "1b7ffc3146ea89cafffaa2e006252ed518a95a8c70e7b20a22cd2786ae388f8f",
+  "event": {
+    "titolo": "Presepe vivente nella pineta di Borgo Tressanti",
+    "citta": "Cerignola",
+    "luogo": "Pineta di Borgo Tressanti",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "dataTesto": "Ore 20:00",
+    "indirizzoMappa": "Pineta, Borgo Tressanti, Cerignola",
+    "descrizione": "Sesta edizione del presepe vivente tra gli alberi della pineta, con un percorso enogastronomico dedicato alla tradizione del borgo. L’ingresso è libero. Il programma non indica il costo degli assaggi.",
+    "costo": "Ingresso libero",
+    "fonteUrl": "https://www.foggiareporter.it/il-natale-prende-vita-la-magia-del-presepe-vivente-nella-pineta-di-borgo-tressanti.html",
+    "categoria": "Famiglie & Bambini",
+    "inEvidenza": false
+  },
+  "poster": "188c7cc4fb66476c1f87310d5a166fa7f62d78ee138c8727dbd21fb0eb11203e"
+}
