@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "209464dc-c5a6-422d-9123-35c082f2fa8b",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Natale in Villa – Tributo agli 883",
+    "citta": "Foggia",
+    "categoria": "Musica & Concerti",
+    "luogo": "Villa comunale",
+    "dataInizio": "2026-12-22",
+    "dataFine": "2026-12-22",
+    "dataTesto": "Ore 21:00",
+    "indirizzoMappa": "Villa comunale, Foggia",
+    "descrizione": "La tribute band degli 883 suona dal vivo nella Villa comunale per la rassegna Natale in Villa.",
+    "costo": "",
+    "fonteUrl": "https://www.comune.foggia.it/s3/2821/allegati/programma-natale-a-foggia-2026.pdf",
+    "inEvidenza": false
+  },
+  "poster": "cf586bd569472a4b42c7ce5e38224bcc2c01d7fce1ebc543ceba8fef8be42456"
+}
