@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "9409cbdc-aa26-4417-bcdb-f88f6c5f8843",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Festa del Mattoncino allo Slow Park",
+    "citta": "Foggia",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Slow Park",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "dataTesto": "Ore 11:00–13:00",
+    "indirizzoMappa": "Slow Park, viale Manfredi, Foggia",
+    "descrizione": "Due ore di giochi di costruzione, laboratori e sfide creative per bambini e famiglie.",
+    "costo": "Ingresso gratuito",
+    "fonteUrl": "https://www.blog.puglia.it/eventi-natale-2026-foggia-slow-park/",
+    "inEvidenza": false
+  },
+  "poster": "b0852c260bf4cba61e88bf52900ae4948f5281c85b27ddf084522b3be38083ac"
+}
