@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "89d6ec24-d4ba-40c4-bc4e-5dc620120297",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Insolito Pop – Concerto alle Ex Fabbriche San Francesco",
+    "citta": "Manfredonia",
+    "categoria": "Musica & Concerti",
+    "luogo": "Ex Fabbriche San Francesco",
+    "dataInizio": "2026-12-28",
+    "dataFine": "2026-12-28",
+    "dataTesto": "Ore 20:30",
+    "indirizzoMappa": "Via San Francesco, Manfredonia",
+    "descrizione": "Un ensemble tutto al femminile accosta il repertorio pop a voce e strumenti classici. Serata della rassegna Le Lampare di Natale.",
+    "costo": "Ingresso libero",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/insolito-pop-concerto-alle-ex-fabbriche-san-francesco-le-lampare-di-natale-manfredonia-28-dicembre-2026/",
+    "inEvidenza": false
+  },
+  "poster": "26713f13d9c594d0dda482175846c5a50fbb41789d09908c86b881a81f1f2f4c"
+}
