@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "c4112953-d21d-4c40-857c-a8e806c29f31",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Biblio-Game – Giochi da tavolo in biblioteca",
+    "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Biblioteca di Comunità Nicola Zingarelli",
+    "dataInizio": "2026-12-21",
+    "dataFine": "2026-12-21",
+    "dataTesto": "Ore 17:30",
+    "indirizzoMappa": "Via Cesare Battisti 11-13, Cerignola",
+    "descrizione": "Tavoli di gioco per giovani e adulti alla Biblioteca di Comunità. Per disponibilità e prenotazioni contattare la biblioteca allo 0885 410355.",
+    "costo": "Ingresso gratuito",
+    "fonteUrl": "https://comune.cerignola.fg.it/vivere-il-comune/eventi/natale-in-biblioteca/",
+    "inEvidenza": false
+  },
+  "poster": "ee6e4e599538e890e64dbb30136c23a5586c1ab1f98a35d3dbe9bdacf4cca310"
+}
