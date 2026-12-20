@@ -75,10 +75,10 @@ LOCATION:Pala Dileo\, via dei Mandorli\, Cerignola
 DESCRIPTION:domenica 20 dicembre 2026 · Ore 19:00–22:00\nAl Villaggio di
   Babbo Natale la sagra dei fagioli è accompagnata dalla musica dei Cipurr
  id. Aperte anche la casa di Babbo Natale e le attività degli elfi. Il pro
- gramma non specifica il costo delle degustazioni.\nAccesso: Prezzo da veri
- ficare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifa
- cerignola.it/eventi/cerignola-2026-12-20-sagra-dei-fagioli-di-babbo-natale
- -con-i-cipurrid.html
+ gramma non specifica il costo delle degustazioni.\nAccesso: Ingresso gratu
+ ito al villaggio\nVerifica variazioni\, orari e fonte nella scheda.\nhttps
+ ://chesifacerignola.it/eventi/cerignola-2026-12-20-sagra-dei-fagioli-di-ba
+ bbo-natale-con-i-cipurrid.html
 URL:https://chesifacerignola.it/eventi/cerignola-2026-12-20-sagra-dei-fagio
  li-di-babbo-natale-con-i-cipurrid.html
 TRANSP:TRANSPARENT
@@ -108,10 +108,10 @@ SUMMARY:Presepe vivente nella pineta di Borgo Tressanti – Cerignola
 LOCATION:Pineta di Borgo Tressanti – Pineta\, Borgo Tressanti\, Cerignola
 DESCRIPTION:domenica 20 dicembre 2026 · Ore 20:00\nSesta edizione del pres
  epe vivente tra gli alberi della pineta\, con un percorso enogastronomico 
- dedicato alla tradizione del borgo.\nAccesso: Prezzo da verificare\nVerifi
- ca variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/e
- venti/cerignola-2026-12-20-presepe-vivente-nella-pineta-di-borgo-tressanti
- .html
+ dedicato alla tradizione del borgo. L’ingresso è libero. Il programma n
+ on indica il costo degli assaggi.\nAccesso: Gratis\nVerifica variazioni\, 
+ orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-
+ 2026-12-20-presepe-vivente-nella-pineta-di-borgo-tressanti.html
 URL:https://chesifacerignola.it/eventi/cerignola-2026-12-20-presepe-vivente
  -nella-pineta-di-borgo-tressanti.html
 TRANSP:TRANSPARENT
@@ -162,6 +162,23 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-19-natale-in-gusto
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-21-biblio-game-giochi-da-tavolo-in-biblioteca@chesifa
+ cerignola
+DTSTAMP:20261220T000000Z
+DTSTART:20261221T163000Z
+SUMMARY:Biblio-Game – Giochi da tavolo in biblioteca – Cerignola
+LOCATION:Biblioteca di Comunità Nicola Zingarelli – Via Cesare Battisti 
+ 11-13\, Cerignola
+DESCRIPTION:lunedì 21 dicembre 2026 · Ore 17:30\nTavoli di gioco per giov
+ ani e adulti alla Biblioteca di Comunità. Per disponibilità e prenotazio
+ ni contattare la biblioteca allo 0885 410355.\nAccesso: Gratis\nVerifica v
+ ariazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/event
+ i/cerignola-2026-12-21-biblio-game-giochi-da-tavolo-in-biblioteca.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-21-biblio-game-gio
+ chi-da-tavolo-in-biblioteca.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-21-dove-la-storia-diventa-emozione-presepe-vivente-al
  -borgo@chesifacerignola
 DTSTAMP:20261220T000000Z
@@ -198,6 +215,24 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-21-i-giochi-nel-bo
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-22-magie-di-carta-laboratorio-di-riuso-creativo@chesi
+ facerignola
+DTSTAMP:20261220T000000Z
+DTSTART:20261222T160000Z
+SUMMARY:Magie di carta – Laboratorio di riuso creativo – Cerignola
+LOCATION:Biblioteca di Comunità Nicola Zingarelli – Via Cesare Battisti 
+ 11-13\, Cerignola
+DESCRIPTION:martedì 22 dicembre 2026 · Ore 17:00\nLaboratorio per ragazze
+  e ragazzi dagli 11 ai 15 anni. Si parte dalla carta per sperimentare il r
+ iuso creativo. Per disponibilità e prenotazioni contattare la biblioteca 
+ allo 0885 410355.\nAccesso: Gratis\nVerifica variazioni\, orari e fonte ne
+ lla scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12-22-magie
+ -di-carta-laboratorio-di-riuso-creativo.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-22-magie-di-carta-
+ laboratorio-di-riuso-creativo.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-22-wanted-chorus-the-sound-of-christmas@chesifacerign
  ola
 DTSTAMP:20261220T000000Z
@@ -229,6 +264,24 @@ DESCRIPTION:mercoledì 23 dicembre 2026 · Ore 17:30\nAnimazione per bambin
  na.html
 URL:https://chesifacerignola.it/eventi/cerignola-2026-12-23-luna-park-e-tru
  ccabimbi-torre-alemanna.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-23-un-libro-con-te-scambio-di-libri-in-biblioteca@che
+ sifacerignola
+DTSTAMP:20261220T000000Z
+DTSTART:20261223T163000Z
+SUMMARY:Un libro con tè – Scambio di libri in biblioteca – Cerignola
+LOCATION:Biblioteca di Comunità Nicola Zingarelli – Via Cesare Battisti 
+ 11-13\, Cerignola
+DESCRIPTION:mercoledì 23 dicembre 2026 · Ore 17:30\nScambio di libri tra 
+ lettori\, con tè caldo e chiacchiere. Ultima giornata del programma Natal
+ e in Biblioteca. Per disponibilità e prenotazioni contattare la bibliotec
+ a allo 0885 410355.\nAccesso: Gratis\nVerifica variazioni\, orari e fonte 
+ nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12-23-un-
+ libro-con-te-scambio-di-libri-in-biblioteca.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-23-un-libro-con-te
+ -scambio-di-libri-in-biblioteca.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -350,6 +403,25 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-26-pranzo-di-santo
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-27-natale-a-palazzo-concerto-gospel-a-palazzo-fornari
+ @chesifacerignola
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Natale a Palazzo – Concerto gospel a Palazzo Fornari – Cerignol
+ a
+LOCATION:Palazzo Fornari – Cerignola\, Piazzale San Rocco 32
+DESCRIPTION:domenica 27 dicembre 2026 · Orario da confermare\nConcerto gos
+ pel nella sala di Palazzo Fornari per la quarta edizione della rassegna na
+ talizia del Comune di Cerignola.\nAccesso: Prezzo da verificare\nVerifica 
+ variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/even
+ ti/cerignola-2026-12-27-natale-a-palazzo-concerto-gospel-a-palazzo-fornari
+ .html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-27-natale-a-palazz
+ o-concerto-gospel-a-palazzo-fornari.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-28-laboratorio-di-angeli-natalizi-torre-alemanna@ches
  ifacerignola
 DTSTAMP:20261220T000000Z
@@ -363,6 +435,63 @@ DESCRIPTION:lunedì 28 dicembre 2026 · Ore 16:30\nLaboratorio creativo per
  -28-laboratorio-di-angeli-natalizi-torre-alemanna.html
 URL:https://chesifacerignola.it/eventi/cerignola-2026-12-28-laboratorio-di-
  angeli-natalizi-torre-alemanna.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-28-natale-a-palazzo-laboratori-per-bambini-e-famiglie
+ @chesifacerignola
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Natale a Palazzo – Laboratori per bambini e famiglie – Cerignol
+ a
+LOCATION:Palazzo Fornari – Cerignola\, Piazzale San Rocco 32
+DESCRIPTION:lunedì 28 dicembre 2026 · Orario da confermare\nA Palazzo For
+ nari la rassegna alterna letture\, attività creative e cinema per bambini
+ . Verificare con gli organizzatori il laboratorio del giorno e i posti dis
+ ponibili.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fo
+ nte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12-28
+ -natale-a-palazzo-laboratori-per-bambini-e-famiglie.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-28-natale-a-palazz
+ o-laboratori-per-bambini-e-famiglie.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-29-natale-a-palazzo-laboratori-per-bambini-e-famiglie
+ @chesifacerignola
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Natale a Palazzo – Laboratori per bambini e famiglie – Cerignol
+ a
+LOCATION:Palazzo Fornari – Cerignola\, Piazzale San Rocco 32
+DESCRIPTION:martedì 29 dicembre 2026 · Orario da confermare\nA Palazzo Fo
+ rnari la rassegna alterna letture\, attività creative e cinema per bambin
+ i. Verificare con gli organizzatori il laboratorio del giorno e i posti di
+ sponibili.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e f
+ onte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12-2
+ 9-natale-a-palazzo-laboratori-per-bambini-e-famiglie.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-29-natale-a-palazz
+ o-laboratori-per-bambini-e-famiglie.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-30-natale-a-palazzo-laboratori-per-bambini-e-famiglie
+ @chesifacerignola
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Natale a Palazzo – Laboratori per bambini e famiglie – Cerignol
+ a
+LOCATION:Palazzo Fornari – Cerignola\, Piazzale San Rocco 32
+DESCRIPTION:mercoledì 30 dicembre 2026 · Orario da confermare\nA Palazzo 
+ Fornari la rassegna alterna letture\, attività creative e cinema per bamb
+ ini. Verificare con gli organizzatori il laboratorio del giorno e i posti 
+ disponibili.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e
+  fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12
+ -30-natale-a-palazzo-laboratori-per-bambini-e-famiglie.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-30-natale-a-palazz
+ o-laboratori-per-bambini-e-famiglie.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -491,6 +620,25 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-01-02-gran-gala-di-ca
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-01-04-natale-a-palazzo-laboratori-per-bambini-e-famiglie
+ @chesifacerignola
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Natale a Palazzo – Laboratori per bambini e famiglie – Cerignol
+ a
+LOCATION:Palazzo Fornari – Cerignola\, Piazzale San Rocco 32
+DESCRIPTION:lunedì 4 gennaio 2027 · Orario da confermare\nA Palazzo Forna
+ ri la rassegna alterna letture\, attività creative e cinema per bambini. 
+ Verificare con gli organizzatori il laboratorio del giorno e i posti dispo
+ nibili.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e font
+ e nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2027-01-04-n
+ atale-a-palazzo-laboratori-per-bambini-e-famiglie.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-04-natale-a-palazz
+ o-laboratori-per-bambini-e-famiglie.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-01-05-laboratorio-di-biscotti-e-pizza-a-7-sfoglie-torre-
  alemanna@chesifacerignola
 DTSTAMP:20261220T000000Z
@@ -506,6 +654,24 @@ DESCRIPTION:martedì 5 gennaio 2027 · Ore 18:00\nLaboratorio creativo di b
  foglie-torre-alemanna.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-01-05-laboratorio-di-
  biscotti-e-pizza-a-7-sfoglie-torre-alemanna.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-01-05-natale-a-palazzo-escape-room-della-befana@chesifac
+ erignola
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Natale a Palazzo – Escape room della Befana – Cerignola
+LOCATION:Palazzo Fornari – Cerignola\, Piazzale San Rocco 32
+DESCRIPTION:martedì 5 gennaio 2027 · Orario da confermare\nGioco di squad
+ ra per le famiglie a Palazzo Fornari\, alla vigilia dell’Epifania. Verif
+ icare turni e modalità di accesso con gli organizzatori.\nAccesso: Prezzo
+  da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps:/
+ /chesifacerignola.it/eventi/cerignola-2027-01-05-natale-a-palazzo-escape-r
+ oom-della-befana.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-05-natale-a-palazz
+ o-escape-room-della-befana.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

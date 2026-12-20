@@ -317,6 +317,38 @@ URL:https://chesifacerignola.it/eventi/barletta-2026-12-25-serata-quiz-il-c
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2026-12-25-xmas-ritual@chesifacerignola
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Xmas Ritual – Barletta
+LOCATION:Atrio22 – Atrio 22\, Via Leonardo da Vinci 15\, Barletta\, BT\, 
+ Italia
+DESCRIPTION:venerdì 25 dicembre 2026 · Orario da confermare\nSerata pubbl
+ icata sul calendario Nightz. Verifica condizioni di ingresso e disponibili
+ tà con il locale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, o
+ rari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/barletta-20
+ 26-12-25-xmas-ritual.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-25-xmas-ritual.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:andria-2026-12-26-aldola-chivala-concerto-di-santo-stefano@chesifacerig
+ nola
+DTSTAMP:20261220T000000Z
+DTSTART:20261226T200000Z
+SUMMARY:Aldolà Chivalà – Concerto di Santo Stefano – Andria
+LOCATION:Officina San Domenico – Via Sant’Angelo dei Meli 36\, Andria
+DESCRIPTION:sabato 26 dicembre 2026 · Ore 21:00\nLive tra poesia e ritmi e
+ lettronici\, seguito da una selezione musicale. Biglietti disponibili su D
+ ICE.\nAccesso: 6 €\nVerifica variazioni\, orari e fonte nella scheda.\nh
+ ttps://chesifacerignola.it/eventi/andria-2026-12-26-aldola-chivala-concert
+ o-di-santo-stefano.html
+URL:https://chesifacerignola.it/eventi/andria-2026-12-26-aldola-chivala-con
+ certo-di-santo-stefano.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:bisceglie-2026-12-26-house-devotion@chesifacerignola
 DTSTAMP:20261220T000000Z
 DTSTART:20261226T200000Z
@@ -344,6 +376,53 @@ DESCRIPTION:sabato 26 dicembre 2026 · Ore 23:00\nSerata in discoteca pubbl
  12-26-hola-chica-x-mas-edition.html
 URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-26-hola-chica-x-ma
  s-edition.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:andria-2026-12-27-mastercek-90-festival-edition-dance-anni-90-e-2000@ch
+ esifacerignola
+DTSTAMP:20261220T000000Z
+DTSTART:20261227T200000Z
+SUMMARY:Mastercek 90 Festival Edition – Dance anni 90 e 2000 – Andria
+LOCATION:Largo Torneo\, Andria
+DESCRIPTION:domenica 27 dicembre 2026 · Ore 21:00\nUna serata in largo Tor
+ neo con i successi dance degli anni Novanta e Duemila\, dal programma radi
+ ofonico Mastercek90 di Ritmo80.\nAccesso: Prezzo da verificare\nVerifica v
+ ariazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/event
+ i/andria-2026-12-27-mastercek-90-festival-edition-dance-anni-90-e-2000.htm
+ l
+URL:https://chesifacerignola.it/eventi/andria-2026-12-27-mastercek-90-festi
+ val-edition-dance-anni-90-e-2000.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:andria-2026-12-28-lipso-friends-live-battle-e-dj-set@chesifacerignola
+DTSTAMP:20261220T000000Z
+DTSTART:20261228T193000Z
+SUMMARY:Lipso & Friends – Live\, battle e DJ set – Andria
+LOCATION:Officina San Domenico – Via Sant’Angelo dei Meli 36\, Andria
+DESCRIPTION:lunedì 28 dicembre 2026 · Ore 20:30\nLipso con la band\, Puni
+ \, Sip.for.nell e la battle GKEY. Selezione musicale di Andrisound. Per i 
+ soci l’ingresso è gratuito.\nAccesso: Ingresso riservato ai soci\nVerif
+ ica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/
+ eventi/andria-2026-12-28-lipso-friends-live-battle-e-dj-set.html
+URL:https://chesifacerignola.it/eventi/andria-2026-12-28-lipso-friends-live
+ -battle-e-dj-set.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:andria-2026-12-30-karaok-con-pedro-all-officina@chesifacerignola
+DTSTAMP:20261220T000000Z
+DTSTART:20261230T203000Z
+SUMMARY:KaraOK con Pedro all’Officina – Andria
+LOCATION:Officina San Domenico – Via Sant’Angelo dei Meli 36\, Andria
+DESCRIPTION:mercoledì 30 dicembre 2026 · Ore 21:30\nSerata di karaoke con
+  la selezione musicale di Pedro. Ingresso gratuito per i soci.\nAccesso: I
+ ngresso riservato ai soci\nVerifica variazioni\, orari e fonte nella sched
+ a.\nhttps://chesifacerignola.it/eventi/andria-2026-12-30-karaok-con-pedro-
+ all-officina.html
+URL:https://chesifacerignola.it/eventi/andria-2026-12-30-karaok-con-pedro-a
+ ll-officina.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -694,6 +773,45 @@ URL:https://chesifacerignola.it/eventi/san-ferdinando-di-puglia-2026-12-31-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:canosa-di-puglia-2026-12-31-gran-cenone-di-san-silvestro-al-twins-con-d
+ j-armando-distefano@chesifacerignola
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Gran cenone di San Silvestro al Twins’ con DJ Armando Distefano 
+ – Canosa di Puglia
+LOCATION:Twins’ Risto Show – Canosa di Puglia\, Via Lavello 42
+DESCRIPTION:giovedì 31 dicembre 2026 · Orario da confermare\nCena di fine
+  anno con la musica di Armando Distefano. Prenotazione obbligatoria.\nAcce
+ sso: 120 € a persona\nVerifica variazioni\, orari e fonte nella scheda.\
+ nhttps://chesifacerignola.it/eventi/canosa-di-puglia-2026-12-31-gran-cenon
+ e-di-san-silvestro-al-twins-con-dj-armando-distefano.html
+URL:https://chesifacerignola.it/eventi/canosa-di-puglia-2026-12-31-gran-cen
+ one-di-san-silvestro-al-twins-con-dj-armando-distefano.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:margherita-di-savoia-2026-12-31-veglione-di-capodanno-con-pernottamento
+ -da-ciccio-bacco@chesifacerignola
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Veglione di Capodanno con pernottamento da Ciccio Bacco – Margher
+ ita di Savoia
+LOCATION:Ciccio Bacco Onde & Sapori – Margherita di Savoia\, Via Barletta
+  10\, lato mare
+DESCRIPTION:giovedì 31 dicembre 2026 · Orario da confermare\nCenone\, bal
+ li\, brindisi e tombolata. Il pacchetto comprende anche notte\, colazione 
+ e pranzo del primo gennaio. Chiedere la tariffa aggiornata alla struttura.
+ \nAccesso: Pacchetto con pernottamento\, tariffa da confermare\nVerifica v
+ ariazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/event
+ i/margherita-di-savoia-2026-12-31-veglione-di-capodanno-con-pernottamento-
+ da-ciccio-bacco.html
+URL:https://chesifacerignola.it/eventi/margherita-di-savoia-2026-12-31-vegl
+ ione-di-capodanno-con-pernottamento-da-ciccio-bacco.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-12-31-luma-new-year-s-eve@chesifacerignola
 DTSTAMP:20261220T000000Z
 DTSTART:20261231T225900Z
@@ -726,6 +844,44 @@ URL:https://chesifacerignola.it/eventi/foggia-2026-12-31-capodanno-in-piazz
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:foggia-2026-12-31-cenone-di-san-silvestro-con-dj-set-a-villa-giannini@c
+ hesifacerignola
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Cenone di San Silvestro con DJ set a Villa Giannini – Foggia
+LOCATION:Ai Tre Archi – Villa Giannini – Foggia\, Viale Virgilio 2
+DESCRIPTION:giovedì 31 dicembre 2026 · Orario da confermare\nCena al rist
+ orante Ai Tre Archi con animazione e DJ set. Disponibile il menu per i bam
+ bini.\nAccesso: 80 € adulti · 40 € bambini\nVerifica variazioni\, ora
+ ri e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/foggia-2026-1
+ 2-31-cenone-di-san-silvestro-con-dj-set-a-villa-giannini.html
+URL:https://chesifacerignola.it/eventi/foggia-2026-12-31-cenone-di-san-silv
+ estro-con-dj-set-a-villa-giannini.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:foggia-2026-12-31-gran-gala-di-capodanno-cenone-spettacolo-con-leonardo
+ -cici@chesifacerignola
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Gran Galà di Capodanno – Cenone spettacolo con Leonardo Cici –
+  Foggia
+LOCATION:Acquolina Food Drink Eventi – Mirage Village – Foggia\, Via Ca
+ mporeale 48
+DESCRIPTION:giovedì 31 dicembre 2026 · Orario da confermare\nMenu di mare
+  con lo chef ospite Leonardo Cici. Inclusi vini\, brindisi\, parcheggio\, 
+ guardaroba e dopocena. Il menu bambini comprende il servizio di babysittin
+ g.\nAccesso: Entro il 23 dicembre 95 € adulti e 30 € bambini\, poi 105
+  € e 35 €\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://
+ chesifacerignola.it/eventi/foggia-2026-12-31-gran-gala-di-capodanno-cenone
+ -spettacolo-con-leonardo-cici.html
+URL:https://chesifacerignola.it/eventi/foggia-2026-12-31-gran-gala-di-capod
+ anno-cenone-spettacolo-con-leonardo-cici.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:manfredonia-2026-12-31-gran-cenone-di-capodanno-2027-grill-event@chesif
  acerignola
 DTSTAMP:20261220T000000Z
@@ -741,6 +897,96 @@ DESCRIPTION:giovedì 31 dicembre 2026 · Orario da confermare\nGrill Event
  -grill-event.html
 URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-31-gran-cenone-d
  i-capodanno-2027-grill-event.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:trani-2026-12-31-cenone-di-san-silvestro-alle-lampare-al-fortino@chesif
+ acerignola
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Cenone di San Silvestro alle Lampare al Fortino – Trani
+LOCATION:Le Lampare al Fortino – Trani\, Via Tiepolo\, Molo Sant’Antoni
+ o
+DESCRIPTION:giovedì 31 dicembre 2026 · Orario da confermare\nCena sul mar
+ e con abbinamenti di Franciacorta e Champagne. Il menu è consultabile dal
+ la pagina dell’evento.\nAccesso: Prezzo da verificare\nVerifica variazio
+ ni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/trani
+ -2026-12-31-cenone-di-san-silvestro-alle-lampare-al-fortino.html
+URL:https://chesifacerignola.it/eventi/trani-2026-12-31-cenone-di-san-silve
+ stro-alle-lampare-al-fortino.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:trani-2026-12-31-cenone-vegetale-di-san-silvestro-da-fefino@chesifaceri
+ gnola
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Cenone vegetale di San Silvestro da Fefino – Trani
+LOCATION:Fefino – Trani\, Via Mario Pagano 176/178
+DESCRIPTION:giovedì 31 dicembre 2026 · Orario da confermare\nMenu interam
+ ente vegetale con raviolone ai carciofi\, risotto alla batata e una rivisi
+ tazione del cotechino con lenticchie.\nAccesso: 65 € a persona\nVerifica
+  variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eve
+ nti/trani-2026-12-31-cenone-vegetale-di-san-silvestro-da-fefino.html
+URL:https://chesifacerignola.it/eventi/trani-2026-12-31-cenone-vegetale-di-
+ san-silvestro-da-fefino.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:trani-2026-12-31-gran-cenone-di-capodanno-a-villa-alea-con-dj-set@chesi
+ facerignola
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Gran cenone di Capodanno a Villa Alea con DJ set – Trani
+LOCATION:Villa Alea – Trani\, SS 16\, 72
+DESCRIPTION:giovedì 31 dicembre 2026 · Orario da confermare\nBuffet con c
+ asaro dal vivo e pettole\, cena e DJ set. Spazio con animazione per bambin
+ i.\nAccesso: 120 € a persona\nVerifica variazioni\, orari e fonte nella 
+ scheda.\nhttps://chesifacerignola.it/eventi/trani-2026-12-31-gran-cenone-d
+ i-capodanno-a-villa-alea-con-dj-set.html
+URL:https://chesifacerignola.it/eventi/trani-2026-12-31-gran-cenone-di-capo
+ danno-a-villa-alea-con-dj-set.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bisceglie-2026-12-31-cenone-di-san-silvestro-hawaiian-show-al-wide-bist
+ rot@chesifacerignola
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Cenone di San Silvestro – Hawaiian Show al Wide Bistrot – Bisce
+ glie
+LOCATION:Wide Mercy Bistrot – Bisceglie\, Largo Misericordia 1
+DESCRIPTION:giovedì 31 dicembre 2026 · Orario da confermare\nCena spettac
+ olo in bianco. Mario Grilli in consolle durante la cena\, poi DJ set di Um
+ berto Sestino.\nAccesso: 60 € a persona\nVerifica variazioni\, orari e f
+ onte nella scheda.\nhttps://chesifacerignola.it/eventi/bisceglie-2026-12-3
+ 1-cenone-di-san-silvestro-hawaiian-show-al-wide-bistrot.html
+URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-31-cenone-di-san-s
+ ilvestro-hawaiian-show-al-wide-bistrot.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lucera-2026-12-31-cenone-e-soggiorno-di-capodanno-al-grand-hotel-vigna-
+ nocelli@chesifacerignola
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Cenone e soggiorno di Capodanno al Grand Hotel Vigna Nocelli – Lu
+ cera
+LOCATION:Grand Hotel Vigna Nocelli – Lucera\, SS 17 km 329
+DESCRIPTION:giovedì 31 dicembre 2026 · Orario da confermare\nPacchetto co
+ n pernottamento\, cenone\, band dal vivo\, animazione e DJ set. Incluso un
+  percorso SPA di 60 minuti per la coppia. Il prezzo riguarda il soggiorno.
+ \nAccesso: Da 420 € a coppia per una notte in mezza pensione\nVerifica v
+ ariazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/event
+ i/lucera-2026-12-31-cenone-e-soggiorno-di-capodanno-al-grand-hotel-vigna-n
+ ocelli.html
+URL:https://chesifacerignola.it/eventi/lucera-2026-12-31-cenone-e-soggiorno
+ -di-capodanno-al-grand-hotel-vigna-nocelli.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -760,6 +1006,52 @@ DESCRIPTION:venerdì 1 gennaio 2027 · Orario da confermare\nShe's a Rainbo
  ml
 URL:https://chesifacerignola.it/eventi/barletta-2027-01-01-barletta-she-s-a
  -rainbow-live-bluesrock.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:andria-2027-01-03-la-domenica-del-villaggio-della-cuccagna@chesifacerig
+ nola
+DTSTAMP:20261220T000000Z
+DTSTART:20270103T170000Z
+SUMMARY:La domenica del Villaggio della Cuccagna – Andria
+LOCATION:Officina San Domenico – Via Sant’Angelo dei Meli 36\, Andria
+DESCRIPTION:domenica 3 gennaio 2027 · Ore 18:00\nGea\, Tartaglianeuro e Pe
+ ppe Leone Framedrum con la selezione musicale di El Maximo del Sur. Ingres
+ so gratuito per i soci.\nAccesso: Ingresso riservato ai soci\nVerifica var
+ iazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/
+ andria-2027-01-03-la-domenica-del-villaggio-della-cuccagna.html
+URL:https://chesifacerignola.it/eventi/andria-2027-01-03-la-domenica-del-vi
+ llaggio-della-cuccagna.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:andria-2027-01-05-svergognat-con-pan-dan-e-barbarella@chesifacerignola
+DTSTAMP:20261220T000000Z
+DTSTART:20270105T193000Z
+SUMMARY:Svergognat* con Pan Dan e Barbarella – Andria
+LOCATION:Officina San Domenico – Via Sant’Angelo dei Meli 36\, Andria
+DESCRIPTION:martedì 5 gennaio 2027 · Ore 20:30\nPan Dan e Barbarella all
+ ’Officina San Domenico per la serata della vigilia dell’Epifania. Bigl
+ ietti su DICE.\nAccesso: A pagamento · importo da verificare\nVerifica va
+ riazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi
+ /andria-2027-01-05-svergognat-con-pan-dan-e-barbarella.html
+URL:https://chesifacerignola.it/eventi/andria-2027-01-05-svergognat-con-pan
+ -dan-e-barbarella.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:andria-2027-01-06-epifania-con-karaok-all-officina@chesifacerignola
+DTSTAMP:20261220T000000Z
+DTSTART:20270106T203000Z
+SUMMARY:Epifania con KaraOK all’Officina – Andria
+LOCATION:Officina San Domenico – Via Sant’Angelo dei Meli 36\, Andria
+DESCRIPTION:mercoledì 6 gennaio 2027 · Ore 21:30\nUltima serata della ras
+ segna SanDo Natale con il karaoke della Befana. Ingresso gratuito per i so
+ ci.\nAccesso: Ingresso riservato ai soci\nVerifica variazioni\, orari e fo
+ nte nella scheda.\nhttps://chesifacerignola.it/eventi/andria-2027-01-06-ep
+ ifania-con-karaok-all-officina.html
+URL:https://chesifacerignola.it/eventi/andria-2027-01-06-epifania-con-karao
+ k-all-officina.html
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
