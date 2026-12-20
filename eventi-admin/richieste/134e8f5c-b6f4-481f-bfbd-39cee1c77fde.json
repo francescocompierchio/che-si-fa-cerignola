@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "134e8f5c-b6f4-481f-bfbd-39cee1c77fde",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Natale al Borgo – Arriva la Befana",
+    "citta": "Foggia",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Borgo Incoronata",
+    "dataInizio": "2027-01-06",
+    "dataFine": "2027-01-06",
+    "dataTesto": "Ore 18:00",
+    "indirizzoMappa": "Borgo Incoronata, Foggia",
+    "descrizione": "Giochi e intrattenimento per le famiglie nel giorno dell’Epifania a chiusura del programma di Natale al Borgo.",
+    "costo": "",
+    "fonteUrl": "https://www.comune.foggia.it/index.php/it/news/143808/natale-al-borgo-torna-lappuntamento-a-incoronata-allinsegna-degli-eventi-della-tradizione-e-della-partecipazione",
+    "inEvidenza": false
+  },
+  "poster": "ecd99ba89bf3fe62703a000d1d0655fce191dae386dd2a37c00833b7db0c7b8c"
+}
