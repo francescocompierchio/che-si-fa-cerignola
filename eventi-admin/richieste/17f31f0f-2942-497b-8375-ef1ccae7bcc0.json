@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "17f31f0f-2942-497b-8375-ef1ccae7bcc0",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Pranzo di Capodanno al Salsello con DJ Pamix",
+    "citta": "Bisceglie",
+    "categoria": "Sagre & Food",
+    "luogo": "Ristorante Hotel Salsello",
+    "dataInizio": "2027-01-01",
+    "dataFine": "2027-01-01",
+    "dataTesto": "Ore 13:30",
+    "indirizzoMappa": "Via Vito Siciliani 41/42, Bisceglie",
+    "descrizione": "Aperitivo con pettole e rustici, due primi e branzino. Musica con DJ Pamix. Il ristorante pubblica anche una variante di terra. Prenotazioni allo 080 3955785.",
+    "costo": "75 € a persona",
+    "fonteUrl": "https://hotelsalsello.it/it/offerte/pranzo-di-capodanno-2027",
+    "inEvidenza": false
+  },
+  "poster": "451abbd63104f82f5f977d3e75d2833cd0fabb9b46a59cfe273dc99a0c39fdad"
+}
