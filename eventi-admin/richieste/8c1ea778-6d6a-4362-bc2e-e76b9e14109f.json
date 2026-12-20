@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "8c1ea778-6d6a-4362-bc2e-e76b9e14109f",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Pranzo comunitario di Santo Stefano all’Officina",
+    "citta": "Andria",
+    "categoria": "Sagre & Food",
+    "luogo": "Officina San Domenico",
+    "dataInizio": "2026-12-26",
+    "dataFine": "2026-12-26",
+    "dataTesto": "Ore 12:00",
+    "indirizzoMappa": "Via Sant’Angelo dei Meli 36, Andria",
+    "descrizione": "Una tavolata aperta alla comunità il giorno di Santo Stefano. Per informazioni sulla disponibilità rivolgersi all’Officina San Domenico.",
+    "costo": "Ingresso libero",
+    "fonteUrl": "https://andria.news24.city/2026/12/19/al-via-il-sando-natale-di-officina-san-domenico/",
+    "inEvidenza": false
+  }
+}
