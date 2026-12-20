@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "516c908d-da56-4660-b0e5-ab0ac71e0efb",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Note di Natale – Gli Accorati in concerto",
+    "citta": "Canosa di Puglia",
+    "categoria": "Musica & Concerti",
+    "luogo": "Parrocchia San Giovanni Battista",
+    "dataInizio": "2027-01-06",
+    "dataFine": "2027-01-06",
+    "dataTesto": "Ore 19:30",
+    "indirizzoMappa": "Parrocchia San Giovanni Battista, Canosa di Puglia",
+    "descrizione": "Concerto dell’Epifania con il coro Accorati di Andria, diretto da Valeria Maria Rosaria Di Maria, nell’ambito di Nativitas Puglia.",
+    "costo": "",
+    "fonteUrl": "https://arcopu.com/it/cosa-facciamo/nativitas-puglia-2026/calendario-dei-concerti",
+    "inEvidenza": false
+  },
+  "poster": "51b7a626c3b7c515d2afb69f89258b448ad4c39e96ea40f7b949395ffc6d175d"
+}
