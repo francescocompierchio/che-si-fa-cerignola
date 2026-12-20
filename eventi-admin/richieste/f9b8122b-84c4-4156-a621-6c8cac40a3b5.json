@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "f9b8122b-84c4-4156-a621-6c8cac40a3b5",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Lipso & Friends – Live, battle e DJ set",
+    "citta": "Andria",
+    "categoria": "Locali & Serate",
+    "luogo": "Officina San Domenico",
+    "dataInizio": "2026-12-28",
+    "dataFine": "2026-12-28",
+    "dataTesto": "Ore 20:30",
+    "indirizzoMappa": "Via Sant’Angelo dei Meli 36, Andria",
+    "descrizione": "Lipso con la band, Puni, Sip.for.nell e la battle GKEY. Selezione musicale di Andrisound. Per i soci l’ingresso è gratuito.",
+    "costo": "Ingresso riservato ai soci",
+    "fonteUrl": "https://andria.news24.city/2026/12/19/al-via-il-sando-natale-di-officina-san-domenico/",
+    "inEvidenza": false
+  }
+}
