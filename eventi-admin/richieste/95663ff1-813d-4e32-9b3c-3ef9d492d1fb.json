@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "95663ff1-813d-4e32-9b3c-3ef9d492d1fb",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Pranzo di Natale al Saint Patrick",
+    "citta": "Barletta",
+    "categoria": "Sagre & Food",
+    "luogo": "Saint Patrick Irish Pub",
+    "dataInizio": "2026-12-25",
+    "dataFine": "2026-12-25",
+    "dataTesto": "Ore 12:30",
+    "indirizzoMappa": "Via Enrico Cialdini 15, Barletta",
+    "descrizione": "Antipasti misti, un primo di pesce e uno di carne, grigliata e pandoro con gelato. Crudi di mare facoltativi a 25 € su prenotazione. Info 0883 347157.",
+    "costo": "50 € · 60 € con bevande e vini · 25 € bambini",
+    "fonteUrl": "https://2night.it/20711c-/natale-capodanno-al-saint-patrick-di-barletta.html",
+    "inEvidenza": false
+  }
+}
