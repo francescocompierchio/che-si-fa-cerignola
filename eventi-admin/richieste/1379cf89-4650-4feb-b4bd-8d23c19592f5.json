@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "1379cf89-4650-4feb-b4bd-8d23c19592f5",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Concerto di Natale con la Corale Santa Cecilia e l’Orchestra da Camera",
+    "citta": "Lucera",
+    "categoria": "Musica & Concerti",
+    "luogo": "Basilica di San Francesco – Santuario di San Francesco Fasani",
+    "dataInizio": "2026-12-26",
+    "dataFine": "2026-12-26",
+    "dataTesto": "Ore 19:00",
+    "indirizzoMappa": "Basilica di San Francesco, Lucera",
+    "descrizione": "La corale Santa Cecilia – don E. Di Giovine e l’Orchestra da Camera di Lucera si esibiscono insieme la sera di Santo Stefano.",
+    "costo": "",
+    "fonteUrl": "https://arcopu.com/it/cosa-facciamo/nativitas-puglia-2026/calendario-dei-concerti",
+    "inEvidenza": false
+  },
+  "poster": "51b7a626c3b7c515d2afb69f89258b448ad4c39e96ea40f7b949395ffc6d175d"
+}
