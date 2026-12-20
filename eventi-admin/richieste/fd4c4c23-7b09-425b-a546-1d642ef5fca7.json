@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "fd4c4c23-7b09-425b-a546-1d642ef5fca7",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Le fiabe di Babbo Natale a Palazzo Beltrani",
+    "citta": "Trani",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Palazzo delle Arti Beltrani",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "dataTesto": "Ore 17:00–19:00",
+    "indirizzoMappa": "Palazzo delle Arti Beltrani, Trani",
+    "descrizione": "Babbo Natale legge le fiabe delle feste, ascolta i desideri dei bambini e si presta per una foto ricordo. Ultimo incontro della rassegna.",
+    "costo": "Ingresso gratuito",
+    "fonteUrl": "https://palazzodelleartibeltrani.com/index.php/component/content/article/291-le-fiabe-di-babbo-natale-trani-2026-12-24?catid=8",
+    "inEvidenza": false
+  },
+  "poster": "77e457b0cb89ddf18c95d15ad6a444ac30ccd4796c4aeb33f0abcb86c1a65180"
+}
