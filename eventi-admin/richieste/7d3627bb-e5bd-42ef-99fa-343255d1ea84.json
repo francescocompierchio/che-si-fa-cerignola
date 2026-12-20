@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "7d3627bb-e5bd-42ef-99fa-343255d1ea84",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Natale al Borgo – Vigilia con gospel e DJ set",
+    "citta": "Foggia",
+    "categoria": "Musica & Concerti",
+    "luogo": "Borgo Incoronata",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "dataTesto": "Ore 11:00–17:00",
+    "indirizzoMappa": "Borgo Incoronata, Foggia",
+    "descrizione": "Mercatino dalle 11 e area giochi dalle 11:30. Concerto gospel alle 12:30 e DJ set alle 14. Alle 16 la premiazione dei presepi e dei balconi luminosi.",
+    "costo": "",
+    "fonteUrl": "https://www.comune.foggia.it/index.php/it/news/143808/natale-al-borgo-torna-lappuntamento-a-incoronata-allinsegna-degli-eventi-della-tradizione-e-della-partecipazione",
+    "inEvidenza": false
+  },
+  "poster": "92f59725e28dcecf4d4fd4fa4316e8016f0d6cc71d9865a4e85ed0a7621d6eba"
+}
