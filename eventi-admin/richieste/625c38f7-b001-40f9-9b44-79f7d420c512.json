@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "625c38f7-b001-40f9-9b44-79f7d420c512",
+  "action": "inserisci",
+  "event": {
+    "titolo": "SunDrip Christmas Eve – DJ set della Vigilia",
+    "citta": "Foggia",
+    "categoria": "Musica & Concerti",
+    "luogo": "Slow Park",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "dataTesto": "Ore 11:00–18:00",
+    "indirizzoMappa": "Slow Park, viale Manfredi, Foggia",
+    "descrizione": "Morea, Gioele e Fenrir alla consolle per la Vigilia. Dalle 11 alle 13 anche un incontro con Babbo Natale per i bambini.",
+    "costo": "Ingresso gratuito",
+    "fonteUrl": "https://www.blog.puglia.it/eventi-natale-2026-foggia-slow-park/",
+    "inEvidenza": false
+  },
+  "poster": "b0852c260bf4cba61e88bf52900ae4948f5281c85b27ddf084522b3be38083ac"
+}
