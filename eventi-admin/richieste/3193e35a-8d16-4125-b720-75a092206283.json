@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "3193e35a-8d16-4125-b720-75a092206283",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Vigilia in musica al Bar Gusto",
+    "citta": "Andria",
+    "categoria": "Locali & Serate",
+    "luogo": "Bar Gusto",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "dataTesto": "Ore 16:00–18:00",
+    "indirizzoMappa": "Via Vittor Pisani 12, Andria",
+    "descrizione": "Concerto dal vivo nello spazio davanti al Bar Gusto, nel pomeriggio della Vigilia di Natale.",
+    "costo": "",
+    "fonteUrl": "https://old.comune.andria.bt.it/Le_Radici_del_Natale_2026/Programma_Le_Radici_del_Natale_2026.pdf?v=20261216b#page=15",
+    "inEvidenza": false
+  },
+  "poster": "9162b14bb3d32739defc7121cbd583d02784f6df0351cae3862a2e1caafbf519"
+}
