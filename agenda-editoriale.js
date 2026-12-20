@@ -144,6 +144,10 @@ const sintesi=new Map([
 ]);
 function revisiona(originale){
  const ev={...originale},id=tools.id(ev);
+ // Un percorso immagine vuoto può essere stato risolto come homepage della fonte.
+ if(/^https?:\/\/iltaccodibacco\.it\/?$/i.test(ev.locandinaUrl||""))delete ev.locandinaUrl;
+ if(!ev.locandinaUrl&&ev.fonteUrl==="https://iltaccodibacco.it/puglia/eventi/338059.html"&&ev.citta==="Andria"&&ev.dataInizio==="2027-05-16"&&/KAMIKAZE/i.test(ev.titolo))
+   ev.locandinaUrl="https://iltaccodibacco.it/img_eventi/2026/03/314695_20260206_105502.jpg";
  if(id==="cerignola-2026-12-12-cerignola-apre-il-villaggio-di-babbo-natale-magia-per-i-piu-piccoli"&&ev.fonteUrl==="https://www.cerignolaviva.it/notizie/cerignola-apre-il-villaggio-di-babbo-natale-magia-per-i-piu-piccoli/"&&ev.dataFine==="2026-12-23"){
    Object.assign(ev,{dataTesto:"Dal 14 al 23 dicembre, ogni sera dalle 19:00 alle 22:00",luogo:"Pala Dileo",indirizzoMappa:"Pala Dileo, via dei Mandorli, Cerignola",costo:"Ingresso gratuito",descrizione:"Villaggio natalizio a ingresso gratuito. Dal 14 al 23 dicembre apertura ogni sera dalle 19:00 alle 22:00. Casa di Babbo Natale, laboratori e attrazioni. Programma pubblicato il 10 dicembre da CerignolaViva: https://www.cerignolaviva.it/notizie/la-magia-del-natale-arriva-a-cerignola-appuntamenti-tra-pala-dileo-e-centro-storico/"});
  }
