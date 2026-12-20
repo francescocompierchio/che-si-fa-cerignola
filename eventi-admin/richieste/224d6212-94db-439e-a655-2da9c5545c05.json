@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "224d6212-94db-439e-a655-2da9c5545c05",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Pranzo di Natale con tombolata, karaoke e balli da Billà",
+    "citta": "Bisceglie",
+    "categoria": "Sagre & Food",
+    "luogo": "Billà Ristorante",
+    "dataInizio": "2026-12-25",
+    "dataFine": "2026-12-25",
+    "dataTesto": "Ore 12:30",
+    "indirizzoMappa": "Via Giovanni Bovio 53, ingresso Parco, Bisceglie",
+    "descrizione": "Al pranzo di Natale seguono una tombola a premi, karaoke e balli. Prenotazioni al 333 2816241 o al 338 1397886.",
+    "costo": "50 € a persona",
+    "fonteUrl": "https://2night.it/5e0f64-/pranzo-di-natale-2026-billa-bisceglie.html",
+    "inEvidenza": false
+  }
+}
