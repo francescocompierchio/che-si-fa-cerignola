@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "5ceb8070-814e-4e49-9052-87fb7e29bec9",
+  "action": "inserisci",
+  "event": {
+    "titolo": "So This Is Christmas – Concerto swing a Palazzo Beltrani",
+    "citta": "Trani",
+    "categoria": "Musica & Concerti",
+    "luogo": "Palazzo delle Arti Beltrani",
+    "dataInizio": "2027-01-03",
+    "dataFine": "2027-01-03",
+    "dataTesto": "Ore 21:00",
+    "indirizzoMappa": "Palazzo delle Arti Beltrani, Trani",
+    "descrizione": "Patty Lomuscio e Gaetano Pistillo portano lo swing nella rassegna Natale in Musica.",
+    "costo": "",
+    "fonteUrl": "https://www.comune.trani.bt.it/it/news/136212/natale-a-trani-2026-dal-4-dicembre-al-6-gennaio-tanti-appuntamenti-in-citta",
+    "inEvidenza": false
+  },
+  "poster": "6927a046a011b483514be7b8a71392aae8e8b524c88949f19dac0d8a3e95c168"
+}
