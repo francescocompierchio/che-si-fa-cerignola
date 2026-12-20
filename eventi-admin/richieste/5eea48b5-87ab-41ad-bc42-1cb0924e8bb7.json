@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "5eea48b5-87ab-41ad-bc42-1cb0924e8bb7",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Natale al Borgo – I Cantori di Civitate in concerto",
+    "citta": "Foggia",
+    "categoria": "Musica & Concerti",
+    "luogo": "Borgo Incoronata",
+    "dataInizio": "2026-12-30",
+    "dataFine": "2026-12-30",
+    "dataTesto": "Ore 19:00",
+    "indirizzoMappa": "Borgo Incoronata, Foggia",
+    "descrizione": "Concerto dei Cantori di Civitate con un brindisi anticipato per salutare l’anno che si chiude.",
+    "costo": "",
+    "fonteUrl": "https://www.comune.foggia.it/index.php/it/news/143808/natale-al-borgo-torna-lappuntamento-a-incoronata-allinsegna-degli-eventi-della-tradizione-e-della-partecipazione",
+    "inEvidenza": false
+  },
+  "poster": "450fb1e6d529f7e62eea80d290873a4ba8fb2a2d73754e2537f2cdaf8a3ce3fd"
+}
