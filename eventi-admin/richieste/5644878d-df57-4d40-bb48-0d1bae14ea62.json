@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "5644878d-df57-4d40-bb48-0d1bae14ea62",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Giordano in Jazz – Rebecca Ferguson in Cattedrale",
+    "citta": "Foggia",
+    "categoria": "Musica & Concerti",
+    "luogo": "Cattedrale di Foggia",
+    "dataInizio": "2026-12-22",
+    "dataFine": "2026-12-22",
+    "dataTesto": "Ore 21:00",
+    "indirizzoMappa": "Cattedrale di Santa Maria Assunta, Foggia",
+    "descrizione": "Unica data italiana della cantante britannica. La rassegna Giordano in Jazz porta il suo repertorio soul e jazz in Cattedrale.",
+    "costo": "Ingresso gratuito fino a esaurimento posti",
+    "fonteUrl": "https://www.comune.foggia.it/it/news/natale-a-foggia-il-cartellone-natalizio-allestito-dallamministrazione-comunale-per-le-festivita?type=2",
+    "inEvidenza": false
+  },
+  "poster": "cf586bd569472a4b42c7ce5e38224bcc2c01d7fce1ebc543ceba8fef8be42456"
+}
