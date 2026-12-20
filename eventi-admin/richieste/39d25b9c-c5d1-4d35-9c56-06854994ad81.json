@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "39d25b9c-c5d1-4d35-9c56-06854994ad81",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Pranzo di Natale al Salsello",
+    "citta": "Bisceglie",
+    "categoria": "Sagre & Food",
+    "luogo": "Ristorante Hotel Salsello",
+    "dataInizio": "2026-12-25",
+    "dataFine": "2026-12-25",
+    "dataTesto": "Ore 13:30",
+    "indirizzoMappa": "Via Vito Siciliani 41/42, Bisceglie",
+    "descrizione": "Pranzo del 25 dicembre con menu di mare o di terra, vino rosato e dolci natalizi. Entrambi i menu sono disponibili nella pagina del ristorante. Prenotazioni allo 080 3955785.",
+    "costo": "80 € a persona",
+    "fonteUrl": "https://hotelsalsello.it/it/offerte/pranzo-di-natale-al-salsello",
+    "inEvidenza": false
+  },
+  "poster": "221879b53a82b902c419d6bc32e0781b8874ab8958c89304df2eeb084c25f721"
+}
