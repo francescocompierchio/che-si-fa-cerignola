@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "1e5a8c11-90c9-4adc-a5e5-f6a116320675",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Pranzo di Capodanno alla Tenuta Santa Lucia",
+    "citta": "San Giovanni Rotondo",
+    "categoria": "Sagre & Food",
+    "luogo": "Tenuta Santa Lucia",
+    "dataInizio": "2027-01-01",
+    "dataFine": "2027-01-01",
+    "dataTesto": "Ore 13:00",
+    "indirizzoMappa": "Tenuta Santa Lucia, SS 89 Manfredonia–Foggia km 180, contrada Posta Tuori, San Giovanni Rotondo",
+    "descrizione": "Baccalà in pastella, ravioli di burrata, pesce spada e frutta con gelato. Nel prezzo sono compresi vini della tenuta, acqua, bibite e caffè. La sede è sulla strada tra Manfredonia e Foggia.",
+    "costo": "55 € a persona, bevande incluse",
+    "fonteUrl": "https://manfredoniaeventi.com/evento/pranzo-di-capodanno-2027-tenuta-santa-lucia-manfredonia-1-gennaio-2027/",
+    "inEvidenza": false
+  },
+  "poster": "b71aacf408f7fa94a9382b72cc53d2077ab19530ffd9de34d5a8af68944a1a7a"
+}
