@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "5a52d000-2eb2-4d7d-beb4-3d34af4fd170",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Presepe vivente di Lavello – Arrivano i Re Magi",
+    "citta": "Lavello",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Chiesa di San Mauro Martire",
+    "dataInizio": "2027-01-06",
+    "dataFine": "2027-01-06",
+    "dataTesto": "Ore 18:30",
+    "indirizzoMappa": "Chiesa di San Mauro Martire, Lavello",
+    "descrizione": "Appuntamento davanti alla chiesa di San Mauro Martire per la scena della Natività e l’arrivo dei Magi. È l’ultima rappresentazione della 43ª edizione del presepe vivente.",
+    "costo": "",
+    "fonteUrl": "https://artebasilicata.it/eventi/presepe-vivente-a-lavello-nel-cuore-sacro-del-natale/",
+    "inEvidenza": false
+  }
+}
