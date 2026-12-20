@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "742dbde7-2656-446e-8ffe-ad98564cd91a",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Cenone di Capodanno 2027 con Matteo Marasco al sax",
+    "citta": "San Giovanni Rotondo",
+    "categoria": "Locali & Serate",
+    "luogo": "Tenuta Santa Lucia",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "dataTesto": "Ore 20:30",
+    "indirizzoMappa": "Tenuta Santa Lucia, SS 89 Manfredonia–Foggia km 180, contrada Posta Tuori, San Giovanni Rotondo",
+    "descrizione": "Aperitivo con bollicine e musica dal vivo di Matteo Marasco. A scelta, millefoglie di zucca e filetto di vitello oppure risotto alle ostriche seguito da seppia e gamberone alla piastra. A mezzanotte brindisi con cotechino e lenticchie. La tenuta si trova sulla strada tra Manfredonia e Foggia.",
+    "costo": "95 € menu di terra · 110 € menu di mare, bevande incluse",
+    "fonteUrl": "https://manfredoniaeventi.com/evento/cenone-di-capodanno-2027-con-matteo-marasco-sax-tenuta-santa-lucia-manfredonia-31-dicembre-2026/",
+    "inEvidenza": false
+  },
+  "poster": "0ec507440429c436a81a315d2a70e771de76950f57940447927a76f2fdc05a08"
+}
