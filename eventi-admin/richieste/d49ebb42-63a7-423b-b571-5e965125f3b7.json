@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "d49ebb42-63a7-423b-b571-5e965125f3b7",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Svergognat* con Pan Dan e Barbarella",
+    "citta": "Andria",
+    "categoria": "Locali & Serate",
+    "luogo": "Officina San Domenico",
+    "dataInizio": "2027-01-05",
+    "dataFine": "2027-01-05",
+    "dataTesto": "Ore 20:30",
+    "indirizzoMappa": "Via Sant’Angelo dei Meli 36, Andria",
+    "descrizione": "Pan Dan e Barbarella all’Officina San Domenico per la serata della vigilia dell’Epifania. Biglietti su DICE.",
+    "costo": "A pagamento",
+    "fonteUrl": "https://andria.news24.city/2026/12/19/al-via-il-sando-natale-di-officina-san-domenico/",
+    "inEvidenza": false
+  }
+}
