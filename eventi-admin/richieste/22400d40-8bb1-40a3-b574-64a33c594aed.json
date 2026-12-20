@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "22400d40-8bb1-40a3-b574-64a33c594aed",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Le mani in pasta – Dolci natalizi per bambini",
+    "citta": "Andria",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Laboratorio Adesso Cucino Io",
+    "dataInizio": "2026-12-27",
+    "dataFine": "2026-12-27",
+    "dataTesto": "Ore 11:00–12:30 e 17:30–19:00",
+    "indirizzoMappa": "Via Reggio Calabria 58, Andria",
+    "descrizione": "Due turni di cucina e pasticceria tradizionale per bambini da 4 a 12 anni, a cura dell’associazione Noi x Voi. Info e prenotazioni al 389 9848738.",
+    "costo": "",
+    "fonteUrl": "https://old.comune.andria.bt.it/Le_Radici_del_Natale_2026/Programma_Le_Radici_del_Natale_2026.pdf?v=20261216b#page=16",
+    "inEvidenza": false
+  },
+  "poster": "fdae56fa4dbcbc9d1a180d6e2456baec2437b4ab682323d82cc62776d03eb911"
+}
