@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "2c23f007-8bb2-4cd3-90b0-45b97ab589d4",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Aldolà Chivalà – Concerto di Santo Stefano",
+    "citta": "Andria",
+    "categoria": "Locali & Serate",
+    "luogo": "Officina San Domenico",
+    "dataInizio": "2026-12-26",
+    "dataFine": "2026-12-26",
+    "dataTesto": "Ore 21:00",
+    "indirizzoMappa": "Via Sant’Angelo dei Meli 36, Andria",
+    "descrizione": "Live tra poesia e ritmi elettronici, seguito da una selezione musicale. Biglietti disponibili su DICE.",
+    "costo": "6 €",
+    "fonteUrl": "https://puglia.piazzainfesta.it/andria/aldola-chivala-live-selezione-musicale-213862",
+    "inEvidenza": false
+  }
+}
