@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "baa66f72-cc7e-45a7-a73b-ed80d5c84e51",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Salutiamo Babbo Natale in auto d’epoca",
+    "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Pala Dileo",
+    "dataInizio": "2026-12-23",
+    "dataFine": "2026-12-23",
+    "dataTesto": "Ore 19:00–22:00",
+    "indirizzoMappa": "Pala Dileo, via dei Mandorli, Cerignola",
+    "descrizione": "Ultima sera del villaggio. Babbo Natale saluta le famiglie a bordo di una vettura storica con il club Cerignola in Auto e Moto d’Epoca. L’orario indicato è quello di apertura del villaggio.",
+    "costo": "Ingresso gratuito",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/la-magia-del-natale-arriva-a-cerignola-appuntamenti-tra-pala-dileo-e-centro-storico/",
+    "inEvidenza": false
+  },
+  "poster": "bbb6b37cc87cf22c39f9fa5bfaf9d4439e4373355b03441e5b0d8c036c41e489"
+}
