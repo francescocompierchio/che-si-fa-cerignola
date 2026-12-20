@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "6e5c0fd0-6588-4603-8c2f-b8d4255a90ce",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Et pastores erant – Concerto dei Polimniae Voces",
+    "citta": "Trani",
+    "categoria": "Musica & Concerti",
+    "luogo": "Chiesa di San Francesco",
+    "dataInizio": "2026-12-27",
+    "dataFine": "2026-12-27",
+    "dataTesto": "Ore 20:15",
+    "indirizzoMappa": "Chiesa di San Francesco, Trani",
+    "descrizione": "Il coro Polimniae Voces di Trani è diretto da Bartolomeo Di Lernia. Il concerto fa parte di Nativitas Puglia.",
+    "costo": "",
+    "fonteUrl": "https://arcopu.com/it/cosa-facciamo/nativitas-puglia-2026/calendario-dei-concerti",
+    "inEvidenza": false
+  },
+  "poster": "51b7a626c3b7c515d2afb69f89258b448ad4c39e96ea40f7b949395ffc6d175d"
+}
