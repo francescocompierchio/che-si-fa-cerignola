@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "b7f96dcd-4428-4445-8eb0-a91fa0da920b",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Salmo in concerto in piazza Cavour",
+    "citta": "Foggia",
+    "categoria": "Musica & Concerti",
+    "luogo": "Piazza Cavour",
+    "dataInizio": "2026-12-30",
+    "dataFine": "2026-12-30",
+    "dataTesto": "Ore 22:00",
+    "indirizzoMappa": "Piazza Cavour, Foggia",
+    "descrizione": "Il 30 dicembre Salmo sale sul palco di piazza Cavour. DJ set prima e dopo il concerto.",
+    "costo": "Ingresso libero",
+    "fonteUrl": "https://www.comune.foggia.it/s3/2821/allegati/programma-natale-a-foggia-2026.pdf",
+    "inEvidenza": false
+  },
+  "poster": "9b74c034b4e261b5bf0e06dc620ac45a9b8df764ff93710d9ea6c70eab3d393a"
+}
