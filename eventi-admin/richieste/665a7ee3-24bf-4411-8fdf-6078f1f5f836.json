@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "665a7ee3-24bf-4411-8fdf-6078f1f5f836",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Crudo Sound – Reality Grey, The Oneiric Tide e Susta’s",
+    "citta": "Andria",
+    "categoria": "Musica & Concerti",
+    "luogo": "Officina San Domenico",
+    "dataInizio": "2026-12-22",
+    "dataFine": "2026-12-22",
+    "dataTesto": "Ore 21:00",
+    "indirizzoMappa": "Via Sant’Angelo dei Meli 36, Andria",
+    "descrizione": "Tre progetti dal vivo nella rassegna SanDo Natale. Biglietti in vendita su DICE.",
+    "costo": "A pagamento",
+    "fonteUrl": "https://andria.news24.city/2026/12/19/al-via-il-sando-natale-di-officina-san-domenico/",
+    "inEvidenza": false
+  }
+}
