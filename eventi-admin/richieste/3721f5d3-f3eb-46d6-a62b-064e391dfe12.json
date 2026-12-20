@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "3721f5d3-f3eb-46d6-a62b-064e391dfe12",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Tra corde e anima – Roberta Gentile e Michele Liso",
+    "citta": "Trani",
+    "categoria": "Musica & Concerti",
+    "luogo": "Palazzo delle Arti Beltrani",
+    "dataInizio": "2026-12-27",
+    "dataFine": "2026-12-27",
+    "dataTesto": "Ore 21:00",
+    "indirizzoMappa": "Palazzo delle Arti Beltrani, Trani",
+    "descrizione": "Roberta Gentile alla voce e Michele Liso alla chitarra tra soul, jazz e flamenco. In scaletta brani di Chimera e riletture di canzoni di Vanoni, Dalla e Pino Daniele.",
+    "costo": "",
+    "fonteUrl": "https://www.comune.trani.bt.it/it/news/136212/natale-a-trani-2026-dal-4-dicembre-al-6-gennaio-tanti-appuntamenti-in-citta",
+    "inEvidenza": false
+  },
+  "poster": "6927a046a011b483514be7b8a71392aae8e8b524c88949f19dac0d8a3e95c168"
+}
