@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "1d59a54e-8ea6-4cb7-b5bd-605a64c997b0",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Un libro con tè – Scambio di libri in biblioteca",
+    "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Biblioteca di Comunità Nicola Zingarelli",
+    "dataInizio": "2026-12-23",
+    "dataFine": "2026-12-23",
+    "dataTesto": "Ore 17:30",
+    "indirizzoMappa": "Via Cesare Battisti 11-13, Cerignola",
+    "descrizione": "Scambio di libri tra lettori, con tè caldo e chiacchiere. Ultima giornata del programma Natale in Biblioteca. Per disponibilità e prenotazioni contattare la biblioteca allo 0885 410355.",
+    "costo": "Ingresso gratuito",
+    "fonteUrl": "https://comune.cerignola.fg.it/vivere-il-comune/eventi/natale-in-biblioteca/",
+    "inEvidenza": false
+  },
+  "poster": "ee6e4e599538e890e64dbb30136c23a5586c1ab1f98a35d3dbe9bdacf4cca310"
+}
