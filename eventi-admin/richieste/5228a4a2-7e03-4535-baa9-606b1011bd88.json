@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "5228a4a2-7e03-4535-baa9-606b1011bd88",
+  "action": "inserisci",
+  "event": {
+    "titolo": "La casetta di Babbo Natale in piazza",
+    "citta": "Trani",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Piazza della Repubblica",
+    "dataInizio": "2026-12-23",
+    "dataFine": "2026-12-23",
+    "dataTesto": "Ore 10:00–13:00 e 17:30–21:30",
+    "indirizzoMappa": "Piazza della Repubblica, Trani",
+    "descrizione": "Laboratorio delle letterine con gli elfi nella baita. All’esterno si esibiscono mascotte, Schiaccianoci timpanisti e giocolieri con luci a LED.",
+    "costo": "",
+    "fonteUrl": "https://www.comune.trani.bt.it/it/news/136212/natale-a-trani-2026-dal-4-dicembre-al-6-gennaio-tanti-appuntamenti-in-citta",
+    "inEvidenza": false
+  },
+  "poster": "6927a046a011b483514be7b8a71392aae8e8b524c88949f19dac0d8a3e95c168"
+}
