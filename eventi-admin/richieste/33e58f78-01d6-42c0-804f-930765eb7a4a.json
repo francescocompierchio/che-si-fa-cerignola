@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "33e58f78-01d6-42c0-804f-930765eb7a4a",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Pranzo di Natale con Alex e Rita a Tenuta Santa Lucia",
+    "citta": "San Giovanni Rotondo",
+    "categoria": "Sagre & Food",
+    "luogo": "Tenuta Santa Lucia",
+    "dataInizio": "2026-12-25",
+    "dataFine": "2026-12-25",
+    "dataTesto": "Ore 13:00",
+    "indirizzoMappa": "Tenuta Santa Lucia, SS 89 Manfredonia–Foggia km 180, contrada Posta Tuori, San Giovanni Rotondo",
+    "descrizione": "Musica con Alex e Rita. Tra le portate, pancotto nella pagnotta, risotto con porcini, zucca e castagne ed entrecôte di Black Angus.",
+    "costo": "70 € a persona, bevande incluse",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/pranzo-di-natale-2026-con-alex-rita-tenuta-santa-lucia-manfredonia-25-dicembre-2026/",
+    "inEvidenza": false
+  },
+  "poster": "b3b1b4bf69f1a2b818a705b3f7eab353d40895373da442bd426bb1c7831ce787"
+}
