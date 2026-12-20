@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "b91a12de-25b3-460a-accb-118d89e4b030",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Aperitivo di mare della Vigilia al Faro",
+    "citta": "Manfredonia",
+    "categoria": "Sagre & Food",
+    "luogo": "Bar al Faro",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "dataTesto": "Ore 11:00",
+    "indirizzoMappa": "Molo di Levante, Manfredonia",
+    "descrizione": "Crudo di mare e pastellati con un calice di prosecco o uno spritz sul Molo di Levante. Prenotazione obbligatoria al 348 6986857.",
+    "costo": "15 € a persona",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/aperitivo-di-mare-della-vigilia-al-bar-al-faro-manfredonia-24-dicembre-2026/",
+    "inEvidenza": false
+  },
+  "poster": "a878c4d60ddb70fd3ab53aa9306a7cdb012c62168d98ee206348ba906f181d52"
+}
