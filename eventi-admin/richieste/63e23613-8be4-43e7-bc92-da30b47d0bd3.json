@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "63e23613-8be4-43e7-bc92-da30b47d0bd3",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Sagra del Carciofo Violetto – Musica e fuochi per il gran finale",
+    "citta": "Trinitapoli",
+    "categoria": "Sagre & Food",
+    "luogo": "Viale Vittorio Veneto",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "dataTesto": "Ore 09:00–23:00",
+    "indirizzoMappa": "Viale Vittorio Veneto, Trinitapoli",
+    "descrizione": "Ultima giornata della 17ª edizione. Tra gli stand gastronomici ci saranno artisti di strada e musica con Donato Francone. In serata suonano i Friskys, poi lo spettacolo folk di Taranterra e i fuochi alle 23:00.",
+    "costo": "",
+    "fonteUrl": "https://www.batmagazine.it/notizie/2026/12/17/trinitapoli-presentata-la-17a-sagra-del-carciofo-tre-giorni-di-eventi-gusto-e-promozione-delle-eccellenze-locali/",
+    "inEvidenza": false
+  },
+  "poster": "352f4fba6893c75eedba12a1c65e0510cc715aaeceab3d78e37212b13bbb4d04"
+}
