@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "97c921cf-aa0e-457b-9079-9472e30bc3b1",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Gran cenone di Capodanno con musica al Covo delle Sirene",
+    "citta": "Barletta",
+    "categoria": "Locali & Serate",
+    "luogo": "Il Covo delle Sirene",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "dataTesto": "Ore 20:00",
+    "indirizzoMappa": "Piazza Castello 1, Barletta",
+    "descrizione": "Cenone con musica e animazione, antipasti di mare, pasta ripiena, gamberoni e dolci. Acqua, vino e bibite inclusi. Prenotazione solo online su Vivo Eventi. Per stare allo stesso tavolo serve una prenotazione unica.",
+    "costo": "100 € a persona · 10 € di acconto online inclusi nel totale",
+    "fonteUrl": "https://vivoeventi.com/prodotto/gran-cenone-di-capodanno-covo-delle-sirene-barletta/",
+    "inEvidenza": false
+  },
+  "poster": "7878c514f4ef7a4229d9a7113cb3e136b1e353f74d73aa8fd3a3c2553886cdf5"
+}
