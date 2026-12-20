@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "39b52de2-87b9-403f-8264-e46cf03d8166",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Gran cenone di San Silvestro con DJ Pamix al Salsello",
+    "citta": "Bisceglie",
+    "categoria": "Locali & Serate",
+    "luogo": "Ristorante Hotel Salsello",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "dataTesto": "Ore 21:00",
+    "indirizzoMappa": "Via Vito Siciliani 41/42, Bisceglie",
+    "descrizione": "Cena con DJ Pamix e cotillon. Il menu di mare include branzino e zampone con lenticchie. Nella pagina del ristorante è disponibile anche il menu di terra. Prenotazioni allo 080 3955785.",
+    "costo": "100 € adulti · 0–4 anni gratis · 5–8 anni 40 € · 9–12 anni 50 €",
+    "fonteUrl": "https://hotelsalsello.it/it/offerte/cenone-di-san-silvestro-2026",
+    "inEvidenza": false
+  },
+  "poster": "bc5a7dcecd5190a5c313f55eae2986f1c9c2c4009337061d0e90dee262c6f4ed"
+}
