@@ -916,6 +916,7 @@ async function verificaStaseraCerignola(browser, errors) {
   assert.match(homeSource, /<link rel="icon" href="csf-icon-v2\.svg" type="image\/svg\+xml" sizes="any"/);
   const browser = await chromium.launch();
   try {
+    await verificaFeedbackECondivisione(browser);
     await verificaGuidaAndroid(browser);
     await verificaVillaggi(browser);
     const page = await browser.newPage({viewport:{width:393,height:852},isMobile:true,hasTouch:true,serviceWorkers:"block",timezoneId:"Europe/Rome",userAgent:"Mozilla/5.0 (Linux; Android 16; Pixel 9; wv) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36"});
@@ -1994,6 +1995,77 @@ async function verificaGuidaAndroid(browser){
       assert.equal(await back(),"handled");
       await p.reload();
       assert.equal(await back(),"exit");
+    }finally{await p.close();}
+  }
+}
+
+async function verificaFeedbackECondivisione(browser){
+  const origin="http://127.0.0.1:8765/";
+  for(const native of [true,false]){
+    const p=await browser.newPage({viewport:{width:360,height:740},isMobile:true,hasTouch:true,serviceWorkers:"block",userAgent:"Mozilla/5.0 (Android 16; wv) Chrome/141 Mobile"+(native?" CSFAndroid/1.5":"")});
+    try{
+      await p.route("**/*",r=>r.request().url().startsWith(origin)?r.continue():r.abort());
+      await p.addInitScript(()=>{
+        localStorage.setItem("csf_guida_v1","1");
+        Object.defineProperty(navigator,"share",{value:async d=>{window.sent=d;}});
+        document.addEventListener("click",e=>{
+          const link=e.target.closest("#csf-feedback a");
+          if(link){e.preventDefault();window.pending=link.href;}
+        },true);
+      });
+      await p.goto(origin);
+      await p.locator("#events-container details").first().waitFor();
+      await p.waitForFunction(()=>pagineEventoPubbliche.size>0);
+      const card=p.locator("#events-container details").filter({has:p.locator("a[data-csf-public-page][href]")}).first();
+      await card.locator("summary").evaluate(s=>s.click());
+      const rel=await card.locator("a[data-csf-public-page][href]").first().getAttribute("href");
+      const url="https://chesifacerignola.it/"+rel;
+      await card.locator(".csf-correction").click();
+      assert.equal(await p.locator("#feedback-kind option").count(),4);
+      assert.equal(await p.locator("#feedback-kind").inputValue(),"Errore in un evento");
+      assert.ok(await p.locator("#feedback-context").isVisible());
+      await p.locator("#feedback-text").fill("Controllo orario");
+      await p.context().setOffline(true);
+      await p.locator("#csf-feedback [type=submit]").click();
+      assert.match(await p.locator("#csf-feedback [role=status]").innerText(),/offline/);
+      assert.equal(await p.evaluate(()=>window.pending),undefined);
+      await p.context().setOffline(false);
+      await p.locator("#csf-feedback [type=submit]").click();
+      const dest=new URL(await p.evaluate(()=>window.pending));
+      assert.equal(dest.origin,"https://wa.me");
+      const body=dest.searchParams.get("text").split("\n");
+      assert.ok(body[1].length>0&&body[2]===url&&body[3]==="Controllo orario");
+      assert.doesNotMatch(await p.locator("#csf-feedback [role=status]").innerText(),/inviato|ricevuto/i);
+      await p.locator("#feedback-close").click();
+      await card.locator(".csf-card-share").click();
+      const grid=p.locator("#csf-share-dialog");
+      assert.equal(await grid.locator('a[href*="instagram.com"]').count(),0);
+      const phone=grid.getByText("Condividi con le app del telefono");
+      if(native){
+        const uri=new URL(await phone.getAttribute("href"));
+        assert.equal(uri.protocol,"csfshare:");
+        assert.ok(uri.searchParams.get("url").startsWith(url));
+        assert.equal(uri.searchParams.get("text").split("\n")[0],body[1]);
+      }else{
+        await phone.click();
+        const payload=await p.evaluate(()=>window.sent);
+        assert.equal(payload.title,body[1]);assert.ok(payload.url.startsWith(url));
+        assert.equal(payload.text.split("\n").length,3);
+      }
+      await p.route("https://chesifacerignola.it/event-page.js?*",r=>r.fulfill({path:"event-page.js",contentType:"application/javascript"}));
+      await p.goto(origin+rel);
+      await p.getByRole("button",{name:"Segnala un errore",exact:true}).click();
+      assert.match(await p.locator("#feedback-context").innerText(),/Evento/);
+      await p.goto(origin);
+      await p.locator("#btn-add-home").click();
+      await p.locator("#feedback-open").click();
+      await p.locator("#feedback-kind").selectOption({index:1});
+      assert.ok(await p.locator("#feedback-event option").count()>1);
+      await p.locator("#feedback-event").selectOption({index:1});
+      assert.ok(await p.locator("#feedback-context").isVisible());
+      await p.evaluate(()=>window.csfAndroidBack());
+      assert.ok(await p.locator("#csf-feedback").isHidden());
+      assert.ok(await p.locator("#install-box").isVisible());
     }finally{await p.close();}
   }
 }
