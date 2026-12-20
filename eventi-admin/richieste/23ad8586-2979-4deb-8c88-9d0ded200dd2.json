@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "23ad8586-2979-4deb-8c88-9d0ded200dd2",
+  "action": "inserisci",
+  "event": {
+    "titolo": "D’Auria Xmas – Natale con DJ set a Palazzo D’Auria",
+    "citta": "Lucera",
+    "categoria": "Locali & Serate",
+    "luogo": "Palazzo D’Auria",
+    "dataInizio": "2026-12-25",
+    "dataFine": "2026-12-25",
+    "dataTesto": "Ore 20:00",
+    "indirizzoMappa": "Palazzo D’Auria, Lucera",
+    "descrizione": "La sera di Natale con Alex Caso, Paolo Mascolo e Nicola Annecchino alla consolle. In programma pettole, cocktail e un primo dello chef. Prenotazioni al 320 0203517.",
+    "costo": "20 €",
+    "fonteUrl": "https://www.ngos1.com/IT/Foggia/1068090296686920/Enjoy-Events-(Eventi)",
+    "inEvidenza": false
+  }
+}
