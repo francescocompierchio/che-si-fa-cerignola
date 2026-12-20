@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "c3269a08-db22-47af-899a-0ec9cd95efe8",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Aspettando il nuovo anno – DJ set e live allo Slow Park",
+    "citta": "Foggia",
+    "categoria": "Musica & Concerti",
+    "luogo": "Slow Park",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "dataTesto": "Ore 11:00–18:00",
+    "indirizzoMappa": "Slow Park, viale Manfredi, Foggia",
+    "descrizione": "Festa diurna di fine anno il 31 dicembre con musica dal vivo e DJ set. Lo Slow Park si trova accanto al nodo intermodale. La musica termina alle 18.",
+    "costo": "Ingresso gratuito",
+    "fonteUrl": "https://www.blog.puglia.it/eventi-natale-2026-foggia-slow-park/",
+    "inEvidenza": false
+  },
+  "poster": "b0852c260bf4cba61e88bf52900ae4948f5281c85b27ddf084522b3be38083ac"
+}
