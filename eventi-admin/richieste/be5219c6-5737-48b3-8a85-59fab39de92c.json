@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "be5219c6-5737-48b3-8a85-59fab39de92c",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Dante’s Christmas Fest – La Vigilia in via Dante",
+    "citta": "Foggia",
+    "categoria": "Locali & Serate",
+    "luogo": "Via Dante",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "dataTesto": "Ore 11:00–19:30",
+    "indirizzoMappa": "Via Dante, Foggia",
+    "descrizione": "Festa di strada della Vigilia di Natale a cura delle attività commerciali di via Dante. Si prosegue fino alle 19:30.",
+    "costo": "",
+    "fonteUrl": "https://www.comune.foggia.it/s3/2821/allegati/programma-natale-a-foggia-2026.pdf",
+    "inEvidenza": false
+  },
+  "poster": "92f59725e28dcecf4d4fd4fa4316e8016f0d6cc71d9865a4e85ed0a7621d6eba"
+}
