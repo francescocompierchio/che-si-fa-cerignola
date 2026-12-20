@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "2faba41b-7d34-4f43-a5a6-0785b5a07567",
+  "action": "inserisci",
+  "event": {
+    "titolo": "La domenica del Villaggio della Cuccagna",
+    "citta": "Andria",
+    "categoria": "Locali & Serate",
+    "luogo": "Officina San Domenico",
+    "dataInizio": "2027-01-03",
+    "dataFine": "2027-01-03",
+    "dataTesto": "Ore 18:00",
+    "indirizzoMappa": "Via Sant’Angelo dei Meli 36, Andria",
+    "descrizione": "Gea, Tartaglianeuro e Peppe Leone Framedrum con la selezione musicale di El Maximo del Sur. Ingresso gratuito per i soci.",
+    "costo": "Ingresso riservato ai soci",
+    "fonteUrl": "https://andria.news24.city/2026/12/19/al-via-il-sando-natale-di-officina-san-domenico/",
+    "inEvidenza": false
+  }
+}
