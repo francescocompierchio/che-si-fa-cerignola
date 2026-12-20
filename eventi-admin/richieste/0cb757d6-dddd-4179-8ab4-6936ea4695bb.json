@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "0cb757d6-dddd-4179-8ab4-6936ea4695bb",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Play Christmas – Giochi e animazione al LUC",
+    "citta": "Manfredonia",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "LUC – Laboratorio Urbano Culturale",
+    "dataInizio": "2026-12-28",
+    "dataFine": "2026-12-28",
+    "dataTesto": "Ore 10:00",
+    "indirizzoMappa": "Lungomare Sauro 37, Manfredonia",
+    "descrizione": "Giochi e animazione alla Fabbrica dei Giocattoli del LUC per le vacanze scolastiche. Iniziativa del programma Le Lampare di Natale.",
+    "costo": "Ingresso libero",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/play-christmas-giochi-e-animazione-al-luc-le-lampare-di-natale-manfredonia-28-dicembre-2026/",
+    "inEvidenza": false
+  },
+  "poster": "26713f13d9c594d0dda482175846c5a50fbb41789d09908c86b881a81f1f2f4c"
+}
