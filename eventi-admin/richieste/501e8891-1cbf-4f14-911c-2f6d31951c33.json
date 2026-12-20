@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "501e8891-1cbf-4f14-911c-2f6d31951c33",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Natale al Borgo – Mercatini, laboratorio e DJ set per bambini",
+    "citta": "Foggia",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Borgo Incoronata",
+    "dataInizio": "2026-12-22",
+    "dataFine": "2026-12-22",
+    "dataTesto": "Ore 18:00–22:00",
+    "indirizzoMappa": "Borgo Incoronata, Foggia",
+    "descrizione": "Alle 19 area giochi e laboratorio sulle conserve con prenotazione gratuita su Eventbrite. Alle 20 videomapping di Hermes Mangialardo, poi DJ set per i bambini alle 20:30.",
+    "costo": "",
+    "fonteUrl": "https://www.comune.foggia.it/index.php/it/news/143808/natale-al-borgo-torna-lappuntamento-a-incoronata-allinsegna-degli-eventi-della-tradizione-e-della-partecipazione",
+    "inEvidenza": false
+  },
+  "poster": "cf586bd569472a4b42c7ce5e38224bcc2c01d7fce1ebc543ceba8fef8be42456"
+}
