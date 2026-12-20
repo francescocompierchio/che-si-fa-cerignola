@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "cc5f13bf-35c8-408b-b4e4-98f5a6b2be62",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Secret Comic Sando – Stand-up comedy",
+    "citta": "Andria",
+    "categoria": "Teatro & Spettacoli",
+    "luogo": "Officina San Domenico",
+    "dataInizio": "2026-12-27",
+    "dataFine": "2026-12-27",
+    "dataTesto": "Ore 21:30",
+    "indirizzoMappa": "Via Sant’Angelo dei Meli 36, Andria",
+    "descrizione": "Spettacolo comico a sorpresa, con i nomi degli artisti svelati sul palco. Biglietti su DICE.",
+    "costo": "A pagamento",
+    "fonteUrl": "https://puglia.piazzainfesta.it/andria/secret-comic-sando-213865",
+    "inEvidenza": false
+  }
+}
