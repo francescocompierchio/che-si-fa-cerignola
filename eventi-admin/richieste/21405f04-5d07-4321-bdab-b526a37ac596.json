@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "21405f04-5d07-4321-bdab-b526a37ac596",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Pranzo di Natale al Maiorano Boutique Hotel",
+    "citta": "Manfredonia",
+    "categoria": "Sagre & Food",
+    "luogo": "Maiorano Boutique Hotel",
+    "dataInizio": "2026-12-25",
+    "dataFine": "2026-12-25",
+    "dataTesto": "Ore 13:00",
+    "indirizzoMappa": "Viale Eunostides 20, Manfredonia",
+    "descrizione": "Pranzo del 25 dicembre con un percorso di più portate fino ai dolci della tradizione locale. Il menu completo è nella scheda della struttura.",
+    "costo": "60 € a persona",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/il-pranzo-di-natale-maiorano-boutique-hotel-manfredonia-25-dicembre-2026/",
+    "inEvidenza": false
+  },
+  "poster": "dc87b7548ccbcbe7800ae8c10352cc2f09b531e71109313646bdb220b6ce7e4d"
+}
