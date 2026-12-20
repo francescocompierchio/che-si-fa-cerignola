@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "31b2aee4-4514-4922-8468-2a08155343e9",
+  "action": "inserisci",
+  "event": {
+    "titolo": "La Fabbrica dei Sogni – Musical per famiglie",
+    "citta": "Manfredonia",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Teatro Comunale Lucio Dalla",
+    "dataInizio": "2026-12-28",
+    "dataFine": "2026-12-28",
+    "dataTesto": "Ore 19:00",
+    "indirizzoMappa": "Via della Croce 14, Manfredonia",
+    "descrizione": "Musical originale del Centro Polivalente Matteo Tricarico della Cooperativa Santa Chiara. Questa rappresentazione si svolge al Teatro Comunale Lucio Dalla.",
+    "costo": "",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/la-fabbrica-dei-sogni-il-musical-inedito-manfredonia-28-dicembre-2026/",
+    "inEvidenza": false
+  },
+  "poster": "5544df6dfd138c83df4e21db93175655248f950d6271643e72b4908bd56e09d7"
+}
