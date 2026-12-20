@@ -1864,6 +1864,11 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     #csf-list-composition p {margin:0 0 10px;font-size:.94rem;line-height:1.45}
   </style>
   <style>
+    @media(max-width:350px){
+      .top-nav-inner{column-gap:4px}
+      .top-nav #csf-music-toggle,.top-nav .home-btn{padding-inline:6px}
+      .top-nav .nav-actions{gap:4px}
+    }
     .drawer-close-btn,.csf-side-footer,.csf-correction,.modal-close {min-height:48px;min-width:48px}
     :is(.smart-filter-btn,.filter-btn,.csf-new-year-shortcut,.agenda-date-btn)[aria-pressed="true"] {text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
     .smart-filter-btn[aria-pressed="true"] span:last-child{text-decoration:underline;text-underline-offset:3px}
@@ -1888,7 +1893,8 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       .hero p{font-size:.8rem}
       .hero .stats-row{flex-wrap:wrap}
       .top-nav .nav-actions{min-width:0;flex-wrap:wrap}
-      .top-nav-inner{flex-wrap:wrap}
+      .top-nav #csf-music-toggle{max-width:100%;min-width:0}
+      .top-nav #csf-music-toggle::after{white-space:normal;overflow-wrap:anywhere}
       main .nav-shortcuts .nav-tool{min-height:46px;height:auto;white-space:normal;overflow-wrap:anywhere}
       main .nav-shortcuts .nav-tool-copy strong{font-size:.84rem;white-space:normal}
       main .nav-shortcuts .nav-tool-copy small{font-size:.71rem}
