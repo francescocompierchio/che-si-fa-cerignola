@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "d901c1d6-b65e-4558-aca9-ac19a049bb91",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Concerto di Natale dell’Ensemble Vocale Apulia Cantat",
+    "citta": "Andria",
+    "categoria": "Musica & Concerti",
+    "luogo": "Santuario Santa Maria dei Miracoli",
+    "dataInizio": "2026-12-27",
+    "dataFine": "2026-12-27",
+    "dataTesto": "Ore 20:00–21:30",
+    "indirizzoMappa": "Santuario Santa Maria dei Miracoli, Andria",
+    "descrizione": "Concerto dell’ensemble di Andria diretto da Antonio Alessandro Fortunato nel calendario corale di Nativitas Puglia.",
+    "costo": "",
+    "fonteUrl": "https://arcopu.com/it/cosa-facciamo/nativitas-puglia-2026/calendario-dei-concerti",
+    "inEvidenza": false
+  },
+  "poster": "51b7a626c3b7c515d2afb69f89258b448ad4c39e96ea40f7b949395ffc6d175d"
+}
