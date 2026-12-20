@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "8fb936f8-77de-4206-bd8f-7a888304c8f8",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Pranzo di Capodanno al Saint Patrick",
+    "citta": "Barletta",
+    "categoria": "Sagre & Food",
+    "luogo": "Saint Patrick Irish Pub",
+    "dataInizio": "2027-01-01",
+    "dataFine": "2027-01-01",
+    "dataTesto": "Ore 12:30",
+    "indirizzoMappa": "Via Enrico Cialdini 15, Barletta",
+    "descrizione": "Antipasti di terra e mare, due primi, spigola al sale e torta di ricotta, amarene e mandorle. Crudi di mare facoltativi a 25 € su prenotazione. Info 0883 347157.",
+    "costo": "50 € · 60 € con bevande e vini · 25 € bambini",
+    "fonteUrl": "https://2night.it/20711c-/natale-capodanno-al-saint-patrick-di-barletta.html",
+    "inEvidenza": false
+  }
+}
