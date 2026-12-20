@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "fafed51a-04ab-4288-bc5e-b60b10a319d9",
+  "action": "inserisci",
+  "event": {
+    "titolo": "La Sanda Vigilia – Andrisound, MAT|TONI e Amarena999",
+    "citta": "Andria",
+    "categoria": "Locali & Serate",
+    "luogo": "Officina San Domenico",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "dataTesto": "Ore 12:00–20:00",
+    "indirizzoMappa": "Via Sant’Angelo dei Meli 36, Andria",
+    "descrizione": "Otto ore di musica all’Officina San Domenico. In consolle si alternano Andrisound, MAT|TONI e Amarena999.",
+    "costo": "",
+    "fonteUrl": "https://andria.news24.city/2026/12/19/al-via-il-sando-natale-di-officina-san-domenico/",
+    "inEvidenza": false
+  }
+}
