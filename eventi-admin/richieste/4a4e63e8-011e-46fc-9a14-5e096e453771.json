@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "4a4e63e8-011e-46fc-9a14-5e096e453771",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Concerto di Natale di ProgettÒrchestra",
+    "citta": "Andria",
+    "categoria": "Musica & Concerti",
+    "luogo": "Chapiteau Circo Zoè – Piazza Catuma",
+    "dataInizio": "2026-12-26",
+    "dataFine": "2026-12-26",
+    "dataTesto": "Ore 11:30",
+    "indirizzoMappa": "Piazza Vittorio Emanuele II, Andria",
+    "descrizione": "L’orchestra ritmico-sinfonica di Andria in concerto con Luciana Negroponte e Patty Lomuscio. Dirige Vito Andrea Morra. In programma brani natalizi, italiani e internazionali.",
+    "costo": "Ingresso gratuito fino a esaurimento posti",
+    "fonteUrl": "https://www.comune.andria.bt.it/index.php/it/news/facciamo-pace-dal-19-dicembre-al-9-gennaio-torna-lo-chapiteau-in-piazza-catuma",
+    "inEvidenza": false
+  },
+  "poster": "ba81fccf0cda40814a1c6f32fc8687ef58b4bc5aee7a1e73217060767fc3d3c3"
+}
