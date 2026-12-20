@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "4b478471-bb71-42ca-b2c2-354556fdc057",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Aperisushi della Vigilia al Minami",
+    "citta": "Manfredonia",
+    "categoria": "Sagre & Food",
+    "luogo": "Minami Restaurant & Lounge",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "dataTesto": "Ore 11:00",
+    "indirizzoMappa": "Piazza Daino 1, Siponto, Manfredonia",
+    "descrizione": "Aperitivo di Natale a Siponto con sushi e spritz. Per il menu e le prenotazioni rivolgersi al Minami.",
+    "costo": "",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/aperisushi-xmas-eve-la-vigilia-di-natale-al-minami-manfredonia-24-dicembre-2026/",
+    "inEvidenza": false
+  },
+  "poster": "1e472f4509dc74149d262dd5c72f4acb10b053c61f7e5a50e9a98dce67423fd6"
+}
