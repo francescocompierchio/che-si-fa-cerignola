@@ -44,6 +44,14 @@ const orari=new Map([
 
 const coppie=[
   {
+    comune:"Andria", data:"2026-12-20", ora:"18:45", oraRinviataAssente:true,
+    conserva:["https://nightoutz.it/eventi/dj-fest-daniele-baldelli-double-s/","Officina San Domenico","andria-2026-12-20-dj-fest-daniele-baldelli-double-s"],
+    rinvia:["https://iltaccodibacco.it/puglia/eventi/340714.html","Officina San Domenico","andria-2026-12-20-andria-dj-fest-day-3"],
+    nota:"Terza giornata di DJ Fest con Daniele Baldelli e DJ Double S. Il programma indica le 18:30, il riepilogo e Nightoutz le 18:45.",
+    orarioIncerto:"Orario da confermare · programma 18:30, riepilogo 18:45",
+    costoVerificato:"Ingresso libero"
+  },
+  {
     comune:"Barletta", data:"2026-12-25", ora:"22:00",
     conserva:["https://xceed.me/it/barletta/event/venerdi-25-dicembre-natale-atrio22-con-deeza-peppe-dipace/252261","Atrio22","barletta-2026-12-25-venerdi-25-dicembre-natale-atrio22-con-deeza-peppe-dipace"],
     rinvia:["https://www.kodocollective.it/","Atrio22","barletta-2026-12-25-deeza-dj-set"],
@@ -104,6 +112,8 @@ function riconcilia(visibili){
       esito.fonteSecondaria=b.fonteUrl;
       if(!esito.locandinaUrl&&b.locandinaUrl)esito.locandinaUrl=b.locandinaUrl;
     }
+    if(p.orarioIncerto)esito.dataTesto=p.orarioIncerto;
+    if(p.costoVerificato)esito.costo=p.costoVerificato;
     if(p.conflitto){
       esito.dataTesto="Orario da verificare · TicketSms 22:00 / Nightoutz 23:00";
       esito.descrizione="DJ Kii e Don Rafaelo a Bisceglie, in via Copenaghen 2. Nightoutz e il titolo su TicketSms indicano Vyon Club. Il campo del locale su TicketSms riporta Idol Club. Verifica l’orario di ingresso con il locale.";
