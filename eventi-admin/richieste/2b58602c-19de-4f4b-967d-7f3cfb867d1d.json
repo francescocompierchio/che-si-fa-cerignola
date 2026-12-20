@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "2b58602c-19de-4f4b-967d-7f3cfb867d1d",
+  "action": "inserisci",
+  "event": {
+    "titolo": "The Smile Choir – Gospel Christmas Concert",
+    "citta": "Foggia",
+    "categoria": "Musica & Concerti",
+    "luogo": "Corso Vittorio Emanuele II",
+    "dataInizio": "2026-12-20",
+    "dataFine": "2026-12-20",
+    "dataTesto": "Ore 18:00",
+    "indirizzoMappa": "Corso Vittorio Emanuele II, Foggia",
+    "descrizione": "Concerto gospel sul corso con The Smile Choir, nel programma di Natale a Foggia.",
+    "costo": "",
+    "fonteUrl": "https://www.comune.foggia.it/s3/2821/allegati/programma-natale-a-foggia-2026.pdf",
+    "inEvidenza": false
+  },
+  "poster": "cf45b047e888dc82bc52d9bb3447ebccc1e7b376c51a6156550a9b2b06abcf1b"
+}
