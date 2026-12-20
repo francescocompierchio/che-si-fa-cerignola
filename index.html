@@ -1837,6 +1837,27 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
   #csf-consent:not([hidden]){right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 100px - env(safe-area-inset-bottom,0px));padding:12px!important}
 }
 </style>
+  <style>
+    #csf-tour,.tour-tools {overflow-wrap:anywhere;line-height:1.4}
+    #csf-tour {background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:18px;margin:0 0 12px;padding:14px;box-shadow:var(--csf-card-shadow)}
+    #csf-tour[hidden],#install-box .install-strip-row[hidden]{display:none!important}
+    #csf-tour h2 {margin:8px 0 3px;letter-spacing:-.02em;font-size:1.18rem;line-height:1.2}
+    #csf-tour p {font-size:1rem;margin:0 0 10px}
+    .tour-head,.tour-actions,.tour-tools {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+    .tour-head {font-size:.875rem;font-weight:700}
+    #tour-progress {height:9px;width:32%;accent-color:var(--accent)}
+    .tour-actions button,.tour-tools button {scroll-margin-block:110px;border:1px solid var(--border);background:var(--premium-surface);color:var(--text);border-radius:12px;padding:8px 16px;font:inherit;font-weight:700;min-height:48px;cursor:pointer;max-width:100%}
+    #tour-next {background:#f5d490;color:#142340;border-color:#deb35b;min-width:42%}
+    #tour-next::after {content:" →" / ""}
+    .tour-tools {margin:8px 0 14px}
+    .tour-tools button {width:100%}
+    .tour-tools label {min-height:48px;display:flex;align-items:center;gap:10px}
+    .tour-tools input {width:22px;height:22px;flex-shrink:0}
+    :is(#csf-tour,.tour-tools) :focus-visible {outline:3px solid var(--accent);outline-offset:2px}
+    #csf-list-composition {margin:0 0 6px;padding:0;border:0;background:none;color:var(--text)}
+    #csf-list-composition summary {cursor:pointer;display:list-item;padding:8px 1px;line-height:1.45;font-size:.86rem;font-weight:600;min-height:38px;white-space:normal}
+    #csf-list-composition p {margin:0 0 10px;font-size:.94rem;line-height:1.45}
+  </style>
   <link rel="stylesheet" href="community.css?v=13">
 </head>
 <body>
@@ -1877,6 +1898,17 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
   </header>
 
   <main>
+    <section id="csf-tour" hidden aria-label="Guida rapida">
+      <div aria-live="polite" aria-atomic="true">
+        <div class="tour-head"><span id="tour-step"></span><progress id="tour-progress" aria-label="Avanzamento guida" max="4"></progress></div>
+        <h2 tabindex="-1" id="tour-title"></h2>
+        <p id="tour-tip"></p>
+      </div>
+      <div class="tour-actions">
+        <button type="button" id="tour-skip">Salta</button>
+        <button type="button" id="tour-next">Avanti</button>
+      </div>
+    </section>
     
     <div class="csf-search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input type="search" id="search-input" class="search-box" placeholder="Cosa vuoi fare?" aria-label="Cerca eventi, locali o chiedi cosa fare" /><button type="button" class="csf-clear-search" id="csf-clear-search" aria-label="Cancella ricerca" title="Cancella ricerca">×</button><div id="csf-community-slot" hidden></div></div>
 
@@ -1958,7 +1990,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     <div class="csf-events-heading"><div><h2 id="csf-events-title">Eventi da scoprire</h2></div><span id="csf-result-count" role="status" hidden></span><button type="button" class="discovery-btn" id="csf-surprise-more">🎲 Sorprendimi</button><button type="button" class="csf-decide" id="csf-decide-open" aria-haspopup="dialog">✦ Decidi per me</button></div>
     <p id="csf-search-context" hidden></p>
     <p id="csf-active-filters" aria-live="polite" hidden></p>
-    <p id="csf-list-composition" class="agenda-selected-info"></p>
+    <details id="csf-list-composition" hidden><summary id="csf-list-total"></summary><p id="csf-list-order"></p></details>
     <div id="csf-surprise-result" class="agenda-selected-info" hidden><p id="csf-surprise-reason" role="status"></p><button type="button" class="btn btn-soft" id="csf-surprise-next">Un’altra proposta</button> <button type="button" class="btn btn-soft" id="csf-surprise-open" hidden>Vedi dettagli</button> <button type="button" class="btn btn-soft" id="csf-surprise-reset" hidden>Proponi ovunque</button></div>
     <div id="events-container"></div>
   </main>
@@ -1983,6 +2015,10 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
   <aside id="install-box" class="venues-drawer install-drawer" role="dialog" aria-modal="true" aria-labelledby="install-drawer-title" inert>
     <div class="drawer-header"><div><h2 id="install-drawer-title">Installa Che Si Fa</h2><p>Porta l’app sulla schermata Home del telefono</p></div><button type="button" class="drawer-close-btn" id="close-install-drawer" aria-label="Chiudi installazione">✕</button></div>
     <div class="drawer-body">
+      <div class="tour-tools">
+        <button type="button" id="tour-replay" aria-controls="csf-tour">Rivedi la guida</button>
+        <label id="tour-exit-option" hidden style="display:none"><input type="checkbox" checked id="tour-confirm-exit"> Chiedi conferma prima di uscire</label>
+      </div>
       <div class="install-strip-row">
         <p class="install-strip-text" id="install-title">📲 Installa l'app sul telefono</p>
         <div class="install-strip-actions">
@@ -2228,7 +2264,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     const isAndroid = /Android/i.test(ua);
     const isIOS = /iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
     const isSocialBrowser = /Instagram|FBAN|FBAV|FB_IAB|Messenger/i.test(ua);
-    const isAndroidApp = isAndroid && !isSocialBrowser && (/; wv\)/i.test(ua) || (document.referrer || "").startsWith("android-app://"));
+    const isAndroidApp = isAndroid && !isSocialBrowser && (/; wv\)|\bCSFAndroid\//i.test(ua) || (document.referrer || "").startsWith("android-app://"));
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
 
     const ADMIN_FLAG_KEY = "csf_escludi_visite";
@@ -5397,7 +5433,10 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       riepilogo.hidden=!attivi.length&&!queryRicerca.trim();
       riepilogo.textContent=(queryRicerca.trim()?"Ricerca: «"+queryRicerca.trim()+"»":"")+(attivi.length?(queryRicerca.trim()?" · ":"")+"Filtri attivi: "+attivi.join(" + "):"");
       const numEsperienze=filtrati.filter(ev=>ev.tipoContenuto==="esperienza").length;
-      document.getElementById("csf-list-composition").textContent=(esiti.hidden?"In elenco: ":"Risultati filtrati: ")+(filtrati.length-numEsperienze)+" eventi · "+numEsperienze+" esperienze. "+(fineDataSelezionata?"Capodanno del 31 dicembre e 1° gennaio con data confermata. Per data e ora in ogni zona, da Cerignola ai dintorni entro 50 km, poi fuori raggio.":"Per data e distanza. In Esplora hanno precedenza le prossime date a Cerignola.")+" I luoghi sono in una sezione separata.";
+      document.getElementById("csf-list-composition").hidden=!filtrati.length;
+      const nEventi=filtrati.length-numEsperienze;
+      document.getElementById("csf-list-total").textContent=nEventi+(nEventi===1?" evento":" eventi")+" · "+numEsperienze+(numEsperienze===1?" esperienza":" esperienze");
+      document.getElementById("csf-list-order").textContent=(fineDataSelezionata?"Capodanno del 31 dicembre e 1° gennaio con data confermata. Per data e ora in ogni zona, da Cerignola ai dintorni entro 50 km, poi fuori raggio.":"Per data e distanza. In Esplora hanno precedenza le prossime date a Cerignola.")+" I luoghi sono in una sezione separata.";
       const contestoRicerca=document.getElementById("csf-search-context"), criteri=[];
       if(queryRicerca.trim()){
         const periodo=({TODAY:"Oggi",TONIGHT:"Stasera",TOMORROW:"Domani",WEEKEND:"Weekend",WEEKDAY:["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"][intento.giorno]})[intento.modo];
@@ -5458,7 +5497,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         if(!serie.has(id))serie.set(id,[]);
         serie.get(id).push(ev);
       }
-      if(serie.size<filtrati.length)document.getElementById("csf-list-composition").append(" "+(serie.size-numEsperienze)+" schede evento rappresentano "+(filtrati.length-numEsperienze)+" appuntamenti: alcune schede raccolgono più date.");
+      if(serie.size<filtrati.length)document.getElementById("csf-list-order").append(" "+(serie.size-numEsperienze)+" schede evento rappresentano "+(filtrati.length-numEsperienze)+" appuntamenti: alcune schede raccolgono più date.");
       serie.forEach(date => {
         date.sort((a,b)=>a.dataInizio.localeCompare(b.dataInizio)||(CsfEventTools.fasciaOraria(a)?.[0]||"23:59").localeCompare(CsfEventTools.fasciaOraria(b)?.[0]||"23:59")||distanzaAgenda(a.citta)-distanzaAgenda(b.citta)||a.titolo.localeCompare(b.titolo,"it"));
         const ev=date.find(e=>CsfEventTools.key(e)===linkEventoDaAprire)||date[0];
@@ -5814,6 +5853,85 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     window.addEventListener("online",()=>aggiornaArchivio(true));
     setInterval(()=>{if(!document.hidden){aggiornaDataCorrente();aggiornaBadgeTemporali();}},60000);
     setInterval(()=>{if(!document.hidden){aggiornaDataCorrente();aggiornaArchivio();}},INTERVALLO_AGGIORNAMENTO_MS);
+    // La guida è nel flusso della pagina. Nessun blocco di scorrimento o di riproduzione.
+    (function installaGuida(){
+      const el=id=>document.getElementById(id);
+      const panel=el("csf-tour"),next=el("tour-next"),confirmExit=el("tour-confirm-exit");
+      const seen="csf_guida_v1",pref="csf_conferma_uscita";
+      const steps=[
+        ["Che si fa oggi?", "Trova eventi a Cerignola e dintorni. Cerca per nome, locale o città."],
+        ["Scegli quando e come", "Prova Stasera o Weekend. Combina Gratis e Serate, oppure scopri Capodanno."],
+        ["Non sai cosa scegliere?", "Tocca «Decidi per me» e scegli con chi esci, il budget e la distanza."],
+        ["Tieni il tuo programma", "Tocca la stella per salvare un evento. Apri la scheda per condividerlo o aggiungerlo al calendario."]
+      ];
+      let i=0;
+      function read(key){try{return localStorage.getItem(key);}catch(_){return null;}}
+      function save(key,value){try{localStorage.setItem(key,value);}catch(_){}}
+      function show(n){
+        i=n;
+        el("tour-step").textContent="Guida · "+(i+1)+" di "+steps.length;
+        el("tour-progress").value=i+1;
+        el("tour-title").textContent=steps[i][0];
+        el("tour-tip").textContent=steps[i][1];
+        next.textContent=i===steps.length-1?"Inizia":"Avanti";
+        panel.hidden=false;
+        save(seen,"1");
+      }
+      function done(){
+        const focused=panel.contains(document.activeElement);
+        panel.hidden=true;
+        if(focused)btnAddHome.focus({preventScroll:true});
+      }
+      el("tour-skip").onclick=done;
+      next.onclick=()=>i+1===steps.length?done():show(i+1);
+      el("tour-replay").onclick=()=>{
+        chiudiInstallazione(false);
+        show(0);
+        window.scrollTo(0,0);
+        el("tour-title").focus({preventScroll:true});
+      };
+      if(isAndroidApp||isStandalone){
+        btnAddHome.querySelector("strong").textContent="Guida e info";
+        btnAddHome.querySelector("small").textContent="Come funziona";
+        btnAddHome.title="Guida e informazioni";
+        btnAddHome.setAttribute("aria-label",btnAddHome.title);
+        el("install-drawer-title").textContent="Guida e informazioni";
+        installBox.querySelector(".drawer-header p").textContent="Che Si Fa Cerignola";
+        installBox.querySelector(".install-strip-row").hidden=true;
+        closeInstall.setAttribute("aria-label","Chiudi informazioni");
+        btnApkFooter.textContent="Guida e info";
+        if(!read(seen)&&!location.hash&&!location.search)show(0);
+      }
+      if(/\bCSFAndroid\//.test(ua)){
+        el("tour-exit-option").hidden=false;
+        el("tour-exit-option").style.removeProperty("display");
+        confirmExit.checked=read(pref)!=="0";
+        confirmExit.onchange=()=>save(pref,confirmExit.checked?"1":"0");
+      }
+      // La WebView chiede alla pagina se c'è uno stato interno da chiudere.
+      // La cronologia reale e l'uscita rimangono responsabilità di Android.
+      window.csfAndroidBack=()=>{
+        const dialog=document.querySelector("dialog[open]");
+        if(dialog){dialog.close();return "handled";}
+        if(modalSegnala.classList.contains("open")){el("btn-chiudi-modale").click();return "handled";}
+        if(installBox.classList.contains("open")){chiudiInstallazione();return "handled";}
+        if(el("venues-drawer").classList.contains("open")){chiudiDrawerLocali();return "handled";}
+        if(el("csfc-panel")&&!el("csfc-panel").hidden){el("csfc-toggle").click();return "handled";}
+        const opened=[...document.querySelectorAll("main details[open]")];
+        const last=document.activeElement?.closest("main details[open]")||opened.pop();
+        if(last){last.open=false;last.querySelector("summary")?.focus({preventScroll:true});return "handled";}
+        if(!el("csf-surprise-result").hidden){el("csf-surprise-result").hidden=true;return "handled";}
+        if(!el("csf-active-filters").hidden||searchInput.value){
+          clearTimeout(timerRicerca);
+          queryRicerca=searchInput.value="";
+          impostaModalitaRapida("ALL");
+          window.scrollTo(0,0);
+          return "handled";
+        }
+        if(!panel.hidden){done();return "handled";}
+        return confirmExit.checked?"confirm":"exit";
+      };
+    })();
     let timerRicerca;
     document.getElementById("csf-clear-search").addEventListener("click",()=>{
       searchInput.value="";
