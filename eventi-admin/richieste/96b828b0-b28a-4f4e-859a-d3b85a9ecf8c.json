@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "96b828b0-b28a-4f4e-859a-d3b85a9ecf8c",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Presepe vivente di Lavello – Cinque scene nel borgo",
+    "citta": "Lavello",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Largo Civita",
+    "dataInizio": "2026-12-23",
+    "dataFine": "2026-12-23",
+    "dataTesto": "Ore 20:30",
+    "indirizzoMappa": "Largo Civita, Lavello",
+    "descrizione": "Il percorso della 43ª edizione parte da Largo Civita ogni 15 minuti. Cinque scene recitate accompagnano il pubblico fino alla capanna in Largo Ricci. Stand e animazione vicino alla chiesa di San Mauro Martire.",
+    "costo": "",
+    "fonteUrl": "https://artebasilicata.it/eventi/presepe-vivente-a-lavello-nel-cuore-sacro-del-natale/",
+    "inEvidenza": false
+  }
+}
