@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "54a5cedc-0520-4e14-a90a-35fd5694784f",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Concerto di Natale della banda Città di Manfredonia",
+    "citta": "Manfredonia",
+    "categoria": "Musica & Concerti",
+    "luogo": "Chiesa di Santa Maria delle Grazie",
+    "dataInizio": "2026-12-22",
+    "dataFine": "2026-12-22",
+    "dataTesto": "Ore 20:00",
+    "indirizzoMappa": "Via Tribuna, Manfredonia",
+    "descrizione": "Il Concerto Bandistico Città di Manfredonia si esibisce a Santa Maria delle Grazie per la rassegna Le Lampare di Natale.",
+    "costo": "Ingresso libero",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/concerto-di-natale-del-concerto-bandistico-citta-di-manfredonia-le-lampare-di-natale-manfredonia-22-dicembre-2026/",
+    "inEvidenza": false
+  },
+  "poster": "26713f13d9c594d0dda482175846c5a50fbb41789d09908c86b881a81f1f2f4c"
+}
