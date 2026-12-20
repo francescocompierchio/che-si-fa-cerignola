@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "2c005e14-aa8b-44e1-bc9a-fbf4ffc4dc3f",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Wanted Chorus – The Sound of Christmas",
+    "citta": "Cerignola",
+    "categoria": "Musica & Concerti",
+    "luogo": "Roma Teatro Cinema",
+    "dataInizio": "2026-12-22",
+    "dataFine": "2026-12-22",
+    "dataTesto": "Ore 20:00",
+    "indirizzoMappa": "Corso Roma 49, Cerignola",
+    "descrizione": "Concerto gospel a Cerignola diretto da Vincenzo Schettini. Il programma “Dal silenzio, il gospel” fa parte della rassegna corale Nativitas Puglia.",
+    "costo": "",
+    "fonteUrl": "https://arcopu.com/it/cosa-facciamo/nativitas-puglia-2026/calendario-dei-concerti",
+    "inEvidenza": false
+  },
+  "poster": "51b7a626c3b7c515d2afb69f89258b448ad4c39e96ea40f7b949395ffc6d175d"
+}
