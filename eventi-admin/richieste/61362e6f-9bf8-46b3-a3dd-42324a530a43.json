@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "61362e6f-9bf8-46b3-a3dd-42324a530a43",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Natale in Villa – Spettacolo di magia",
+    "citta": "Foggia",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Villa comunale",
+    "dataInizio": "2026-12-21",
+    "dataFine": "2026-12-21",
+    "dataTesto": "Ore 19:00",
+    "indirizzoMappa": "Villa comunale, Foggia",
+    "descrizione": "Appuntamento con la magia per grandi e piccoli nel programma di Natale in Villa.",
+    "costo": "",
+    "fonteUrl": "https://www.comune.foggia.it/s3/2821/allegati/programma-natale-a-foggia-2026.pdf",
+    "inEvidenza": false
+  },
+  "poster": "cf586bd569472a4b42c7ce5e38224bcc2c01d7fce1ebc543ceba8fef8be42456"
+}
