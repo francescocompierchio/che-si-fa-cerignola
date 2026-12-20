@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "65129bc8-b778-4779-bb99-3b91d94d472f",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Mareàli, Sofia Ara ed Emmatuedio in concerto",
+    "citta": "Andria",
+    "categoria": "Musica & Concerti",
+    "luogo": "Officina San Domenico",
+    "dataInizio": "2026-12-29",
+    "dataFine": "2026-12-29",
+    "dataTesto": "Ore 20:30",
+    "indirizzoMappa": "Via Sant’Angelo dei Meli 36, Andria",
+    "descrizione": "Tre progetti tra pop alternativo, suoni elettronici e fiati nel cartellone SanDo Natale. Biglietti su DICE.",
+    "costo": "A pagamento",
+    "fonteUrl": "https://andria.news24.city/2026/12/19/al-via-il-sando-natale-di-officina-san-domenico/",
+    "inEvidenza": false
+  }
+}
