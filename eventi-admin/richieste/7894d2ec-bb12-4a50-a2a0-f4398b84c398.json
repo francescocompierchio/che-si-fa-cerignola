@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "7894d2ec-bb12-4a50-a2a0-f4398b84c398",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Epifania con KaraOK all’Officina",
+    "citta": "Andria",
+    "categoria": "Locali & Serate",
+    "luogo": "Officina San Domenico",
+    "dataInizio": "2027-01-06",
+    "dataFine": "2027-01-06",
+    "dataTesto": "Ore 21:30",
+    "indirizzoMappa": "Via Sant’Angelo dei Meli 36, Andria",
+    "descrizione": "Ultima serata della rassegna SanDo Natale con il karaoke della Befana. Ingresso gratuito per i soci.",
+    "costo": "Ingresso riservato ai soci",
+    "fonteUrl": "https://andria.news24.city/2026/12/19/al-via-il-sando-natale-di-officina-san-domenico/",
+    "inEvidenza": false
+  }
+}
