@@ -93,35 +93,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340764.html"
   },
   {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341093_20261217_095358.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Andria",
-    "categoria": "Famiglie & Bambini",
-    "titolo": "APPARATI EFFIMERI P.O.V. - spettacolo teatrale",
-    "dataTesto": "Lun 21 Dic 2026",
-    "dataInizio": "2026-12-21",
-    "dataFine": "2026-12-21",
-    "luogo": "Officina San Domenico",
-    "indirizzoMappa": "Officina San Domenico, via Sant'Angelo dei Meli, 36, Andria",
-    "costo": "10 €",
-    "descrizione": "🎭 APPARATI EFFIMERI P.O.V. | @compagnialicialanera A Natale si spostano i mobili per allungare le tavolate, per fare posto all’albero e al presepe. Nel nostro Paese della Cuccagna, invece, da una camera da letto viene…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341093.html"
-  },
-  {
-    "tipoContenuto": "evento",
-    "citta": "Barletta",
-    "categoria": "Famiglie & Bambini",
-    "titolo": "Settefrati si è trasformato in un villaggio di Natale: il Presepe Vivente tra storia,",
-    "dataTesto": "Lun 21 Dic 2026",
-    "dataInizio": "2026-12-21",
-    "dataFine": "2026-12-21",
-    "luogo": "via Palestro e via Boggiano hanno preso forma scene di vita",
-    "indirizzoMappa": "via Palestro e via Boggiano hanno preso forma scene di vita, Barletta",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Oltre 400 figuranti hanno animato il quartiere con antichi mestieri, rievocazioni storiche e il Villaggio di Babbo Natale",
-    "fonteUrl": "https://www.barlettaviva.it/notizie/settefrati-si-e-trasformato-in-un-villaggio-di-natale-il-presepe-vivente-tra-storia-fede-e-tradizione/"
-  },
-  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340536_20261211_202524.jpg",
     "tipoContenuto": "evento",
     "citta": "Andria",
@@ -152,6 +123,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331506.html"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Locali & Serate",
@@ -163,8 +135,7 @@
     "indirizzoMappa": "SPRITZZERIA, Manfredonia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=200562",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=4&eventid=200562"
   },
   {
     "locandinaUrl": "https://cerignola.gocity.it/library/foto/2016/calendario_eventi_natale_insieme_a_torre_alemanna.jpg",
@@ -209,8 +180,24 @@
     "indirizzoMappa": "GOLD FASHION, Cerignola",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=8&eventid=200608",
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=6&eventid=200608",
     "raccoltaAutomatica": true
+  },
+  {
+    "prenotazioniUrl": "https://iltaccodibacco.it/puglia/eventi/341420.html",
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341420_20261221_182500.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Musica & Concerti",
+    "titolo": "A Violet Pine Live!",
+    "dataTesto": "Mer 23 Dic 2026",
+    "dataInizio": "2026-12-23",
+    "dataFine": "2026-12-23",
+    "luogo": "Caffè Letterario",
+    "indirizzoMappa": "Caffè Letterario, Via Geremia di Scanno, 94, Barletta",
+    "costo": "Gratuito",
+    "descrizione": "A VIOLET PINE live presents “Nothing Safe” \"Nothing Safe\" è il nuovo, quinto disco degli AVP, il terzo dalla line up rinnovata con Again del 2019. Dopo l'esperimento shoegaze a due chitarre di Crown Shyness del 2022…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341420.html"
   },
   {
     "organizzatore": "Tucson Saloon Pub",
@@ -228,21 +215,6 @@
     "costo": "20 €",
     "descrizione": "Mercoledì 23 dicembre 2026, il Tucson Saloon di Manfredonia accende la notte che precede la Vigilia con 𝗔𝗽𝗲𝗿𝗶𝘁𝗶𝘃𝗼 𝗘𝗹𝗲𝘁𝘁𝗿𝗼𝗻𝗶𝗰𝗼: una grande festa prenatalizia tra food, cocktail, musica dal vivo e DJ set. Un aperitivo che…",
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/aperitivo-elettronico-ottanta-bit-live-dj-set-al-tucson-saloon-manfredonia-23-dicembre-2026/"
-  },
-  {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341420_20261219_101914.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Barletta",
-    "categoria": "Musica & Concerti",
-    "titolo": "Barletta | A Violet Pine Live!",
-    "dataTesto": "Mer 23 Dic 2026",
-    "dataInizio": "2026-12-23",
-    "dataFine": "2026-12-23",
-    "luogo": "Caffè Letterario",
-    "indirizzoMappa": "Caffè Letterario, Via Geremia di Scanno, 94, Barletta",
-    "costo": "Ingresso libero",
-    "descrizione": "A VIOLET PINE live presents “Nothing Safe” \"Nothing Safe\" è il nuovo, quinto disco degli AVP, il terzo dalla line up rinnovata con Again del 2019. Dopo l'esperimento shoegaze a due chitarre di Crown Shyness del 2022…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341420.html"
   },
   {
     "prenotazioniUrl": "https://iltaccodibacco.it/puglia/eventi/341295.html",
@@ -292,6 +264,21 @@
   },
   {
     "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Locali & Serate",
+    "titolo": "Serata quiz Dr. Why – Al Posto Giusto",
+    "dataTesto": "Mer 23 Dic 2026",
+    "dataInizio": "2026-12-23",
+    "dataFine": "2026-12-23",
+    "luogo": "Al Posto Giusto",
+    "indirizzoMappa": "Via Bruno, 10, Foggia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Quiz dal vivo Dr. Why. Orari e modalità di accesso da verificare presso il locale.",
+    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it",
+    "raccoltaAutomatica": true
+  },
+  {
+    "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
     "titolo": "Serata quiz Il Cervellone – UMAMI PIZZA",
@@ -302,7 +289,7 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=8&eventid=200738",
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=6&eventid=200738",
     "raccoltaAutomatica": true
   },
   {
@@ -321,6 +308,22 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341404.html"
   },
   {
+    "organizzatore": "UP Lounge Bar",
+    "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/330d9cf08e54d8e56117b6b50cd879e968ae80ad-1200x900.png?w=1200&h=630&fit=crop&q=80",
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Sagre & Food",
+    "titolo": "Aperitivo e pranzo della Vigilia con DJ Set Maurizio Florio | UP Lounge Bar",
+    "dataTesto": "Gio 24 Dic 2026 · Ore 12:00",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "luogo": "Up Lounge Bar",
+    "indirizzoMappa": "Up Lounge Bar, Corso Manfredi 248, 71043 Manfredonia (FG), FG",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "La Vigilia di Natale a Manfredonia inizia tra musica, brindisi e voglia di stare insieme. Giovedì 24 dicembre 2026, l'𝗨𝗣 𝗙𝗼𝗼𝗱 & 𝗖𝗼𝗰𝗸𝘁𝗮𝗶𝗹𝘀 𝗖𝗹𝘂𝗯, in Corso Manfredi, propone uno speciale appuntamento dedicato all'aperitivo…",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/aperitivo-e-pranzo-della-vigilia-con-dj-set-maurizio-florio-up-lounge-bar-manfredonia-24-dicembre-2026/"
+  },
+  {
     "prenotazioniUrl": "https://iltaccodibacco.it/puglia/eventi/339457.html",
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/339457_20261204_150641.jpg",
     "tipoContenuto": "evento",
@@ -335,6 +338,22 @@
     "costo": "Gratuito",
     "descrizione": "LE FIABE DI BABBO NATALE RACCONTI, MAGIA E INCONTRI PER TUTTA LA FAMIGLIA Mercoledì 9 dicembre; Venerdì 18 dicembre e giovedì 24 dicembre 2026 alle ore 17:00 a Palazzo delle Arti Beltrani La magia del Natale prende vita…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/339457.html"
+  },
+  {
+    "organizzatore": "Sottoscala Caffè",
+    "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/c416e4a16fde6559d944a0d5ed115b234890b448-1448x1086.png?w=1200&h=630&fit=crop&q=80",
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Locali & Serate",
+    "titolo": "Radio Star – Speciale Vigilia con Teo Valentini & Erny DJ Set | Sottoscala Caffè",
+    "dataTesto": "Gio 24 Dic 2026 · Ore 10:30",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "luogo": "Sottoscala Caffè",
+    "indirizzoMappa": "Sottoscala Caffè, Largo Diomede 9, 71043 Manfredonia (FG), FG",
+    "costo": "Ingresso\nlibero",
+    "descrizione": "La Vigilia di Natale a Manfredonia si accende fin dal mattino con 𝗥𝗮𝗱𝗶𝗼 𝗦𝘁𝗮𝗿, l'appuntamento musicale del Sottoscala Caffè, in Largo Diomede. Giovedì 24 dicembre 2026, due DJ set accompagneranno i festeggiamenti della…",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/radio-star-speciale-vigilia-con-teo-valentini-erny-dj-set-sottoscala-caffe-manfredonia-24-dicembre-2026/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341584_20261221_110243.jpg",
@@ -352,7 +371,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341584.html"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
     "categoria": "Locali & Serate",
@@ -364,7 +382,8 @@
     "indirizzoMappa": "COPA PAN PUB, Bisceglie",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=11&eventid=200649"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=9&eventid=200649",
+    "raccoltaAutomatica": true
   },
   {
     "raccoltaAutomatica": true,
@@ -685,6 +704,21 @@
     "costo": "A pagamento",
     "descrizione": "Durante le festività il Teatro dei Limoni presenta I fantasmi di Dickens, nuovo testo di Christian Di Furia, già vincitore del Premio Riccione per il teatro e del Premio Hystrio. Lo spettacolo si inserisce nel percorso…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332943.html"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341586_20261221_112648.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Andria",
+    "categoria": "Attività diurne",
+    "titolo": "IL PRANZO Del Paese Della CUCCAGNA",
+    "dataTesto": "Sab 26 Dic 2026 · Ore 13:00",
+    "dataInizio": "2026-12-26",
+    "dataFine": "2026-12-26",
+    "luogo": "Officina San Domenico",
+    "indirizzoMappa": "Officina San Domenico, via Sant'Angelo dei Meli, 36, Andria",
+    "costo": "Ingresso libero",
+    "descrizione": "IL PRANZO DEL PAESE DELLA CUCCAGNA “Ti fermi a mangiare con noi?” È quello che ti chiediamo per SanDo Stefano. Sabato 26 dicembre alle 13:00, in Officina, mettiamo i tavoli in fila e prepariamo il pranzo per chi ha…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341586.html"
   },
   {
     "tipoContenuto": "evento",
@@ -1508,6 +1542,22 @@
     "fonteUrl": "https://romateatrocinema.it/?mec-events=gran-gala-di-capodanno&occurrence=2027-01-02"
   },
   {
+    "organizzatore": "Civicocinque Americanbar",
+    "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/a36d08b33ece61f34952d5061c46a31133c68c3b-1448x1086.png?w=1200&h=630&fit=crop&q=80",
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Locali & Serate",
+    "titolo": "DJ Set con Teo Valentini | CivicoCinque",
+    "dataTesto": "Sab 02 Gen 2027 · Ore 12:00",
+    "dataInizio": "2027-01-02",
+    "dataFine": "2027-01-02",
+    "luogo": "Civicocinque Americanbar",
+    "indirizzoMappa": "Civicocinque Americanbar, Via del Rivellino 5, 71043 Manfredonia (FG), FG",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Il primo sabato del 2027 è all'insegna della musica al CivicoCinque American Bar di Manfredonia. Sabato 2 gennaio, 𝗧𝗲𝗼 𝗩𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗶 torna in console con il suo DJ set per accompagnare il primo weekend del nuovo anno. Un…",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/dj-set-con-teo-valentini-civicocinque-manfredonia-2-gennaio-2027/"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/01/332949_20261009_105513.jpg",
     "tipoContenuto": "evento",
     "citta": "Foggia",
@@ -1691,6 +1741,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335517.html"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/332940_20261009_104621.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "Carnage",
+    "dataTesto": "Dal 15 Gen al 17 Gen 2027",
+    "dataInizio": "2027-01-15",
+    "dataFine": "2027-01-17",
+    "luogo": "Teatro dei limoni",
+    "indirizzoMappa": "Teatro dei limoni, Via Giardino 28, Foggia",
+    "costo": "A pagamento",
+    "descrizione": "In Carnage due coppie di genitori si incontrano in un salotto borghese per affrontare una situazione apparentemente ordinaria. Il confronto, però, si trasforma rapidamente in una lite feroce, capace di far crollare la…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332944.html"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/335502_20261103_164919.jpg",
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
@@ -1733,6 +1798,21 @@
     "costo": "A pagamento",
     "descrizione": "Barbara Foria porta in scena Basta un filo di rossetto, scritto dalla stessa Foria insieme a Manuela D’Angelo e Marco Terenzi, che firma anche la regia. Lo spettacolo si presenta come il diario ironico di una donna…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331609.html"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/01/339332_20261203_230857.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Musica & Concerti",
+    "titolo": "The Beatles Show | Teatro Regio di Capitanata",
+    "dataTesto": "Sab 23 Gen 2027",
+    "dataInizio": "2027-01-23",
+    "dataFine": "2027-01-23",
+    "luogo": "Teatro Regio di Capitanata",
+    "indirizzoMappa": "Teatro Regio di Capitanata, Via Guglielmi, 8, Foggia",
+    "costo": "ore 20:30",
+    "descrizione": "La musica dei Beatles torna protagonista a Foggia con THE BEATLES Show, lo spettacolo dei The Blackpool – Beatles Tribute Band, in programma sabato 23 gennaio 2027 presso il Teatro Regio di Capitanata, in Via Guglielmi…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/339332.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/01/331610_20260928_111309.jpg",
@@ -1799,7 +1879,7 @@
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "Manfredonia | Antigone – Roberto Latini",
+    "titolo": "Antigone – Roberto Latini",
     "dataTesto": "Gio 04 Feb 2027",
     "dataInizio": "2027-02-04",
     "dataFine": "2027-02-04",
@@ -1839,26 +1919,11 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331611.html"
   },
   {
-    "locandinaUrl": "https://iltaccodibacco.it/",
-    "tipoContenuto": "evento",
-    "citta": "Barletta",
-    "categoria": "Musica & Concerti",
-    "titolo": "Barletta | Questione di Feeling",
-    "dataTesto": "Dom 28 Feb 2027",
-    "dataInizio": "2027-02-28",
-    "dataFine": "2027-02-28",
-    "luogo": "Teatro Curci",
-    "indirizzoMappa": "Teatro Curci, Corso Vittorio Emanuele II, 72, Barletta",
-    "costo": "A pagamento",
-    "descrizione": "Questione di Feeling è l’omaggio a Riccardo Cocciante. Il concerto vede la partecipazione dell’Orchestra Ritmico-Sinfonica Suoni del Sud, diretta da Agostino Ruscillo, con arrangiamenti di Mario Longo. Il programma riper",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331499.html"
-  },
-  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/335502_20261103_164919.jpg",
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "Manfredonia | Arlecchino – Luana Gramegna",
+    "titolo": "Arlecchino – Luana Gramegna",
     "dataTesto": "Dom 28 Feb 2027",
     "dataInizio": "2027-02-28",
     "dataFine": "2027-02-28",
@@ -1867,6 +1932,21 @@
     "costo": "A pagamento",
     "descrizione": "Arlecchino di Zaches Teatro, con Luana Gramegna, arriva in occasione del Carnevale. Tre Pulcinella si aggirano tra le macerie di un teatro in rovina e attendono l’arrivo di Arlecchino, in una situazione che richiama…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335523.html"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Musica & Concerti",
+    "titolo": "Questione di Feeling",
+    "dataTesto": "Dom 28 Feb 2027",
+    "dataInizio": "2027-02-28",
+    "dataFine": "2027-02-28",
+    "luogo": "Teatro Curci",
+    "indirizzoMappa": "Teatro Curci, Corso Vittorio Emanuele II, 72, Barletta",
+    "costo": "A pagamento",
+    "descrizione": "Questione di Feeling è l’omaggio a Riccardo Cocciante. Il concerto vede la partecipazione dell’Orchestra Ritmico-Sinfonica Suoni del Sud, diretta da Agostino Ruscillo, con arrangiamenti di Mario Longo. Il programma…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331499.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/335502_20261103_164919.jpg",
@@ -1933,7 +2013,7 @@
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "Manfredonia | Arrivano i dunque. (Avannotti, sole Blu e la storia della giovane Sarac",
+    "titolo": "Arrivano i dunque. (Avannotti, sole Blu e la storia della giovane Saracinesca) – Ales",
     "dataTesto": "Ven 12 Mar 2027",
     "dataInizio": "2027-03-12",
     "dataFine": "2027-03-12",
@@ -2067,7 +2147,7 @@
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "Manfredonia | Smile. Un sorriso e forse una lacrima",
+    "titolo": "Smile. Un sorriso e forse una lacrima",
     "dataTesto": "Lun 05 Apr 2027",
     "dataInizio": "2027-04-05",
     "dataFine": "2027-04-05",
@@ -2082,7 +2162,7 @@
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "Manfredonia | L’angelo del Focolare – Emma Dante",
+    "titolo": "L’angelo del Focolare – Emma Dante",
     "dataTesto": "Gio 08 Apr 2027",
     "dataInizio": "2027-04-08",
     "dataFine": "2027-04-08",

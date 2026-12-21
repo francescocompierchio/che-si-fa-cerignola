@@ -8,44 +8,27 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:cerignola-2026-12-21-biblio-game-giochi-da-tavolo-in-biblioteca@chesifa
- cerignola
-DTSTAMP:20261221T000000Z
-DTSTART:20261221T163000Z
-SUMMARY:Biblio-Game – Giochi da tavolo in biblioteca – Cerignola
+UID:cerignola-2026-12-22-magie-di-carta-laboratorio-di-riuso-creativo@chesi
+ facerignola
+DTSTAMP:20261222T000000Z
+DTSTART:20261222T160000Z
+SUMMARY:Magie di carta – Laboratorio di riuso creativo – Cerignola
 LOCATION:Biblioteca di Comunità Nicola Zingarelli – Via Cesare Battisti 
  11-13\, Cerignola
-DESCRIPTION:lunedì 21 dicembre 2026 · Ore 17:30\nTavoli di gioco per giov
- ani e adulti alla Biblioteca di Comunità. Per disponibilità e prenotazio
- ni contattare la biblioteca allo 0885 410355.\nAccesso: Gratis\nVerifica v
- ariazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/event
- i/cerignola-2026-12-21-biblio-game-giochi-da-tavolo-in-biblioteca.html
-URL:https://chesifacerignola.it/eventi/cerignola-2026-12-21-biblio-game-gio
- chi-da-tavolo-in-biblioteca.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:cerignola-2026-12-21-dove-la-storia-diventa-emozione-presepe-vivente-al
- -borgo@chesifacerignola
-DTSTAMP:20261221T000000Z
-DTSTART:20261221T170000Z
-DTEND:20261221T190000Z
-SUMMARY:Dove la storia diventa emozione – Presepe vivente al Borgo – Ce
- rignola
-LOCATION:Borgo Antico – Via Chiesa Madre\, Cerignola
-DESCRIPTION:lunedì 21 dicembre 2026 · Ore 18:00–20:00\nIl presepe viven
- te di Neverland anima i vicoli del centro storico di Cerignola. Accesso da
-  via Chiesa Madre.\nAccesso: Gratis\nVerifica variazioni\, orari e fonte n
- ella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12-21-dove
- -la-storia-diventa-emozione-presepe-vivente-al-borgo.html
-URL:https://chesifacerignola.it/eventi/cerignola-2026-12-21-dove-la-storia-
- diventa-emozione-presepe-vivente-al-borgo.html
+DESCRIPTION:martedì 22 dicembre 2026 · Ore 17:00\nLaboratorio per ragazze
+  e ragazzi dagli 11 ai 15 anni. Si parte dalla carta per sperimentare il r
+ iuso creativo. Per disponibilità e prenotazioni contattare la biblioteca 
+ allo 0885 410355.\nAccesso: Gratis\nVerifica variazioni\, orari e fonte ne
+ lla scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12-22-magie
+ -di-carta-laboratorio-di-riuso-creativo.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-22-magie-di-carta-
+ laboratorio-di-riuso-creativo.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-12-cerignola-apre-il-villaggio-di-babbo-natale-magia-
  per-i-piu-piccoli@chesifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261224
 SUMMARY:Cerignola\, apre il Villaggio di Babbo Natale: magia per i più pic
@@ -65,27 +48,26 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-12-cerignola-apre-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2026-12-21-i-giochi-nel-bosco-e-welcome-to-the-north-pole@che
- sifacerignola
-DTSTAMP:20261221T000000Z
-DTSTART:20261221T180000Z
-DTEND:20261221T210000Z
-SUMMARY:I giochi nel bosco e Welcome to the North Pole – Cerignola
-LOCATION:Pala Dileo\, via dei Mandorli\, Cerignola
-DESCRIPTION:lunedì 21 dicembre 2026 · Ore 19:00–22:00\nGiochi con il gr
- uppo Scout Cerignola 1 e canti e strumenti sulle melodie natalizie. Le att
- ività si svolgono durante l’apertura serale del Villaggio di Babbo Nata
- le.\nAccesso: Gratis\nVerifica variazioni\, orari e fonte nella scheda.\nh
- ttps://chesifacerignola.it/eventi/cerignola-2026-12-21-i-giochi-nel-bosco-
- e-welcome-to-the-north-pole.html
-URL:https://chesifacerignola.it/eventi/cerignola-2026-12-21-i-giochi-nel-bo
- sco-e-welcome-to-the-north-pole.html
+UID:cerignola-2026-12-22-wanted-chorus-the-sound-of-christmas@chesifacerign
+ ola
+DTSTAMP:20261222T000000Z
+DTSTART:20261222T190000Z
+SUMMARY:Wanted Chorus – The Sound of Christmas – Cerignola
+LOCATION:Roma Teatro Cinema – Corso Roma 49\, Cerignola
+DESCRIPTION:martedì 22 dicembre 2026 · Ore 20:00\nConcerto gospel a Cerig
+ nola diretto da Vincenzo Schettini. Il programma “Dal silenzio\, il gosp
+ el” fa parte della rassegna corale Nativitas Puglia.\nAccesso: Prezzo da
+  verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://ch
+ esifacerignola.it/eventi/cerignola-2026-12-22-wanted-chorus-the-sound-of-c
+ hristmas.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-22-wanted-chorus-t
+ he-sound-of-christmas.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-11-30-natale-in-biblioteca-calendario-delle-attivita@che
  sifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261224
 SUMMARY:Natale in Biblioteca – calendario delle attività – Cerignola
@@ -106,44 +88,9 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-11-30-natale-in-bibli
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2026-12-22-magie-di-carta-laboratorio-di-riuso-creativo@chesi
- facerignola
-DTSTAMP:20261221T000000Z
-DTSTART:20261222T160000Z
-SUMMARY:Magie di carta – Laboratorio di riuso creativo – Cerignola
-LOCATION:Biblioteca di Comunità Nicola Zingarelli – Via Cesare Battisti 
- 11-13\, Cerignola
-DESCRIPTION:martedì 22 dicembre 2026 · Ore 17:00\nLaboratorio per ragazze
-  e ragazzi dagli 11 ai 15 anni. Si parte dalla carta per sperimentare il r
- iuso creativo. Per disponibilità e prenotazioni contattare la biblioteca 
- allo 0885 410355.\nAccesso: Gratis\nVerifica variazioni\, orari e fonte ne
- lla scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12-22-magie
- -di-carta-laboratorio-di-riuso-creativo.html
-URL:https://chesifacerignola.it/eventi/cerignola-2026-12-22-magie-di-carta-
- laboratorio-di-riuso-creativo.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:cerignola-2026-12-22-wanted-chorus-the-sound-of-christmas@chesifacerign
- ola
-DTSTAMP:20261221T000000Z
-DTSTART:20261222T190000Z
-SUMMARY:Wanted Chorus – The Sound of Christmas – Cerignola
-LOCATION:Roma Teatro Cinema – Corso Roma 49\, Cerignola
-DESCRIPTION:martedì 22 dicembre 2026 · Ore 20:00\nConcerto gospel a Cerig
- nola diretto da Vincenzo Schettini. Il programma “Dal silenzio\, il gosp
- el” fa parte della rassegna corale Nativitas Puglia.\nAccesso: Prezzo da
-  verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://ch
- esifacerignola.it/eventi/cerignola-2026-12-22-wanted-chorus-the-sound-of-c
- hristmas.html
-URL:https://chesifacerignola.it/eventi/cerignola-2026-12-22-wanted-chorus-t
- he-sound-of-christmas.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:cerignola-2026-12-23-luna-park-e-truccabimbi-torre-alemanna@chesifaceri
  gnola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART:20261223T163000Z
 SUMMARY:Luna park e truccabimbi – Torre Alemanna – Cerignola
 LOCATION:Complesso Museale di Torre Alemanna – SP95\, Borgo Libertà\, Ce
@@ -160,7 +107,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-23-un-libro-con-te-scambio-di-libri-in-biblioteca@che
  sifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART:20261223T163000Z
 SUMMARY:Un libro con tè – Scambio di libri in biblioteca – Cerignola
 LOCATION:Biblioteca di Comunità Nicola Zingarelli – Via Cesare Battisti 
@@ -178,7 +125,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-23-salutiamo-babbo-natale-in-auto-d-epoca@chesifaceri
  gnola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART:20261223T180000Z
 DTEND:20261223T210000Z
 SUMMARY:Salutiamo Babbo Natale in auto d’epoca – Cerignola
@@ -196,7 +143,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-23-serata-quiz-il-cervellone-gold-fashion@chesifaceri
  gnola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Serata quiz Il Cervellone – GOLD FASHION – Cerignola
@@ -212,7 +159,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-24-xmas-in-plaza@chesifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Xmas in Plaza – Cerignola
@@ -230,7 +177,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-25-circo-citta-di-roma-spettacoli-delle-feste@chesifa
  cerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261230
 SUMMARY:Circo Città di Roma – spettacoli delle feste – Cerignola
@@ -253,7 +200,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-25-new-concept-boiler-room-di-natale-all-ade@chesifac
  erignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART:20261225T220000Z
 SUMMARY:New Concept – Boiler Room di Natale all’ADE – Cerignola
 LOCATION:ADE - Rooftop & Luxury Space – Via Tiro a Segno\, km 3\, Cerigno
@@ -270,7 +217,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-25-menu-di-natale-ossobuco@chesifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Menù di Natale – Ossobuco – Cerignola
@@ -291,7 +238,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-26-pranzo-di-santo-stefano-ossobuco@chesifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Pranzo di Santo Stefano – Ossobuco – Cerignola
@@ -314,7 +261,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-27-natale-a-palazzo-concerto-gospel-a-palazzo-fornari
  @chesifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:Natale a Palazzo – Concerto gospel a Palazzo Fornari – Cerignol
@@ -333,7 +280,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-28-laboratorio-di-angeli-natalizi-torre-alemanna@ches
  ifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART:20261228T153000Z
 SUMMARY:Laboratorio di angeli natalizi – Torre Alemanna – Cerignola
 LOCATION:Complesso Museale di Torre Alemanna – SP95\, Borgo Libertà\, Ce
@@ -349,7 +296,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-28-natale-a-palazzo-laboratori-per-bambini-e-famiglie
  @chesifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Natale a Palazzo – Laboratori per bambini e famiglie – Cerignol
@@ -368,7 +315,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-29-natale-a-palazzo-laboratori-per-bambini-e-famiglie
  @chesifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Natale a Palazzo – Laboratori per bambini e famiglie – Cerignol
@@ -387,7 +334,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-30-natale-a-palazzo-laboratori-per-bambini-e-famiglie
  @chesifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Natale a Palazzo – Laboratori per bambini e famiglie – Cerignol
@@ -406,7 +353,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-31-la-notte-di-hermes-cenone-di-capodanno-2027@chesif
  acerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270102
 SUMMARY:La Notte di Hermes – Cenone di Capodanno 2027 – Cerignola
@@ -428,7 +375,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-31-menu-di-capodanno-ossobuco-giorno-da-confermare@ch
  esifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270102
 SUMMARY:Menù di Capodanno – Ossobuco (giorno da confermare) – Cerignol
@@ -452,7 +399,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-31-shadow-gold-gran-gala-di-capodanno-2027-ade@chesif
  acerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270102
 SUMMARY:Shadow & Gold – Gran Galà di Capodanno 2027 – ADE – Cerignol
@@ -475,7 +422,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-31-viaggio-nella-valle-dell-ofanto-trekking-guidato@c
  hesifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270103
 SUMMARY:Viaggio nella Valle dell'Ofanto – trekking guidato – Cerignola
@@ -494,7 +441,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-01-circo-citta-di-roma-spettacoli-delle-feste@chesifa
  cerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270105
 SUMMARY:Circo Città di Roma – spettacoli delle feste – Cerignola
@@ -515,7 +462,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-02-gran-gala-di-capodanno-ico-suoni-del-sud@chesiface
  rignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART:20270102T200000Z
 SUMMARY:Gran Galà di Capodanno – ICO Suoni del Sud – Cerignola
 LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
@@ -531,7 +478,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-04-natale-a-palazzo-laboratori-per-bambini-e-famiglie
  @chesifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Natale a Palazzo – Laboratori per bambini e famiglie – Cerignol
@@ -550,7 +497,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-05-laboratorio-di-biscotti-e-pizza-a-7-sfoglie-torre-
  alemanna@chesifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART:20270105T170000Z
 SUMMARY:Laboratorio di biscotti e Pizza a 7 sfoglie – Torre Alemanna – 
  Cerignola
@@ -568,7 +515,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-05-natale-a-palazzo-escape-room-della-befana@chesifac
  erignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Natale a Palazzo – Escape room della Befana – Cerignola
@@ -586,7 +533,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-06-circo-citta-di-roma-spettacoli-delle-feste@chesifa
  cerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270111
 SUMMARY:Circo Città di Roma – spettacoli delle feste – Cerignola
@@ -608,7 +555,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-06-arrivo-della-befana-e-laboratorio-torre-alemanna@c
  hesifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Arrivo della Befana e laboratorio – Torre Alemanna – Cerignola
@@ -626,7 +573,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-20-basta-un-filo-di-rossetto-barbara-foria@chesifacer
  ignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART:20270120T200000Z
 SUMMARY:Basta un filo di rossetto – Barbara Foria – Cerignola
 LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
@@ -643,7 +590,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-01-29-mio-sempre-mio-andrea-sergio-rubini@chesifacerigno
  la
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART:20270129T200000Z
 SUMMARY:Mio\, sempre\, mio Andrea – Sergio Rubini – Cerignola
 LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
@@ -661,7 +608,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-02-02-c-era-una-volta-l-africa-bottega-degli-apocrifi@ch
  esifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART:20270202T200000Z
 SUMMARY:C’era una volta l’Africa – Bottega degli Apocrifi – Cerigno
  la
@@ -679,7 +626,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-02-23-la-mandragola-massimo-venturiello-e-maurizio-miche
  li@chesifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART:20270223T200000Z
 SUMMARY:La Mandragola – Massimo Venturiello e Maurizio Micheli – Cerign
  ola
@@ -697,7 +644,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-03-05-l-arrago-storia-di-una-baby-gang-teatri-di-bari@ch
  esifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART:20270305T200000Z
 SUMMARY:L’Arrago. Storia di una baby gang – Teatri di Bari – Cerignol
  a
@@ -715,7 +662,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-03-16-malinconico-moderatamente-felice-massimiliano-gall
  o@chesifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART:20270316T200000Z
 SUMMARY:Malinconico. Moderatamente felice – Massimiliano Gallo – Cerign
  ola
@@ -732,7 +679,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-03-31-il-sangue-mai-lavato@chesifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:“Il sangue mai lavato” – Cerignola
@@ -748,7 +695,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-04-02-ripetizioni-d-amore-ditemi-se-ho-capito-bene-angel
  o-mellone@chesifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART:20270402T190000Z
 SUMMARY:Ripetizioni d’amore: ditemi se ho capito bene! – Angelo Mellone
   – Cerignola
@@ -765,7 +712,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-04-14-come-il-brutto-anatroccolo-crest@chesifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART:20270414T190000Z
 SUMMARY:Come il brutto anatroccolo – Crest – Cerignola
 LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
@@ -782,7 +729,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri@chesifacerignol
  a
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART:20270417T190000Z
 SUMMARY:Kaos. La vita è quantica – Luca Perri – Cerignola
 LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
@@ -798,7 +745,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca-gianni-ciardo-e-franco-f
  errante@chesifacerignola
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART:20270506T190000Z
 SUMMARY:L’uomo dal fiore in bocca – Gianni Ciardo e Franco Ferrante –
   Cerignola
@@ -816,7 +763,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2027-06-09-workshop-gratuito-5-minuti-e-inizio@chesifacerigno
  la
-DTSTAMP:20261221T000000Z
+DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20270609
 DTEND;VALUE=DATE:20270610
 SUMMARY:Workshop gratuito “5 minuti e inizio” – Cerignola
