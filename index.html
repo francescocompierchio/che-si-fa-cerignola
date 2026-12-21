@@ -3816,6 +3816,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     let modalitaRapida = urlParams.get("vista")==="weekend"?"WEEKEND":"ALL", filtroSmart = "ALL";
     let dataSelezionata = "", fineDataSelezionata = "";
     let linkEventoDaAprire = "";
+    let apriNataleAde = urlParams.get("evento")==="ade-natale" && !location.hash;
     try { if (location.hash.startsWith("#evento=")) linkEventoDaAprire=decodeURIComponent(location.hash.slice(8)); } catch (_) {}
     let pagineEventoPubbliche = new Set();
     function collegaPaginaPubblica(link){
@@ -5670,6 +5671,14 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       if(!archivioAutomaticoCaricato)return;
       osservatoreLocandine?.disconnect();
       document.getElementById("csf-surprise-result").hidden=true;
+      // Il link breve apre la stessa scheda dell'agenda, senza riaprire
+      // l'evento a ogni cambio di filtro o alterare la cronologia.
+      if(apriNataleAde){
+        apriNataleAde=false;
+        const ade=tuttiEventiAttivi.find(ev=>ev.dataInizio==="2026-12-25" &&
+          CsfEventTools.id(ev)==="cerignola-2026-12-25-new-concept-boiler-room-di-natale-all-ade");
+        if(ade)linkEventoDaAprire=CsfEventTools.key(ade);
+      }
       if(linkEventoDaAprire){
         const destinazione=tuttiEventiAttivi.find(ev=>CsfEventTools.key(ev)===linkEventoDaAprire);
         if(destinazione){
