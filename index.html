@@ -744,7 +744,23 @@
     }
 
     footer > p { margin: 0 0 12px; }
-    .footer-signature { margin: 12px 0 0; font-size: 0.76rem; line-height: 1.5; color: var(--muted); text-align: center; user-select: none; }
+    .footer-signature {
+      display:grid; justify-items:center; gap:4px; margin:21px 0 0;
+      font-size:.76rem; line-height:1.35; color:var(--muted);
+      text-align:center; user-select:none;
+    }
+    .footer-signature .project-label {
+      display:flex; align-items:center; gap:10px; max-width:100%;
+      text-transform:uppercase; font-size:.66rem; font-weight:700; letter-spacing:.15em;
+    }
+    .footer-signature .project-label::before,.footer-signature .project-label::after {
+      content:""; width:clamp(24px,10vw,46px); height:1px; background:#bc8b35;
+    }
+    .footer-signature strong {
+      color:#123462; font-size:clamp(1.2rem,5.5vw,1.42rem); font-weight:750;
+      line-height:1.2; letter-spacing:-.02em; overflow-wrap:anywhere; max-width:100%;
+    }
+    html[data-csf-theme="dark"] .footer-signature strong {color:#ffdc94}
 
     .footer-actions {
       display: flex;
@@ -2286,7 +2302,8 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         <button type="button" class="csf-side-footer" id="csf-open-left">Scopri il territorio</button><button type="button" class="csf-side-footer" id="csf-open-right">Il tuo spazio</button>
       </nav>
       <p class="footer-update">Aggiornamento automatico</p>
-      <p class="footer-signature" id="author-signature">© 2026 Che Si Fa Cerignola<br>Un progetto di Francesco Compierchio</p>
+      <p class="footer-signature" id="author-signature"><span class="project-label">Un progetto di</span> <strong>Francesco Compierchio</strong>
+        <span>© 2026 Che Si Fa Cerignola</span></p>
     </div>
   </footer>
 
