@@ -815,6 +815,14 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.clock.setFixedTime(new Date(giorno+"T23:30:00+01:00"));
     const esiti = await page.evaluate(({fixture,giorno})=>fixture.map(ev=>serataDisponibile(ev,giorno,Date.now())), {fixture:finite,giorno});
     assert.deepEqual(esiti,[false,true,true],"Esclude solo fine accertata, non inventa un orario di chiusura");
+    const verificaAgenda=await page.evaluate(({giorno,ev})=>{
+      const cerca=(query,costo)=>corrispondeRicercaAgenda({...ev,citta:"Cerignola",titolo:"Gran Galà",costo,dataTesto:"Cenone e DJ set"},intentoRicercaAgenda(query,["Cerignola"]),giorno);
+      const serale={...ev,dataFine:spostaGiorniISO(giorno,3),dataTesto:"Ogni sera dalle 19:00 alle 22:00"};
+      return [cerca("gratis a Cerignola","Ingresso libero"),cerca("gratis a Cerignola","20 €"),cerca("cenone","20 €"),
+        serataDisponibile(serale,giorno,Date.parse(giorno+"T20:00:00+01:00")),
+        serataDisponibile(serale,giorno,Date.parse(giorno+"T23:30:00+01:00"))];
+    },{giorno,ev:finite[0]});
+    assert.deepEqual(verificaAgenda,[true,false,true,true,false]);
     await page.evaluate(fixture=>renderSerateCerignola(fixture),finite);
     assert.deepEqual(await anteprime.locator("strong").allTextContents(), ["DJ set in corso test", "Concerto senza fine test"], "Una sola anteprima per evento, nessuna serata conclusa");
     const ricercaArtista = await page.evaluate(()=>{
@@ -1568,8 +1576,9 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.evaluate(()=>renderEventi());
     assert.ok(await card.evaluate(el => el.open), "La scheda aperta deve sopravvivere al rendering");
     await card.locator(".favorite-toggle").click();
-    await page.locator("#search-input").fill("");
+    await page.locator("#search-input").fill("ricercasenzarisultati");
     await page.locator("#dock-saved").click();
+    assert.equal(await page.locator("#search-input").inputValue(),"");
     assert.equal(await page.locator("#events-container details").count(),1);
     await page.reload(); await page.locator("#events-container details").first().waitFor();
     await page.locator("#dock-saved").click();

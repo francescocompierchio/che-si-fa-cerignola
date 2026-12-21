@@ -1838,6 +1838,18 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
 }
 </style>
   <style>
+    @media(max-width:600px){
+      .hero .hero-inner>p{display:none}
+      main #csf-tour{padding:9px 12px;margin-bottom:8px}
+      main #csf-tour h2{margin:4px 0;font-size:1rem}
+      main #csf-tour p{font-size:.92rem;margin-bottom:6px}
+      #csf-tour:not([hidden]) ~ .nav-shortcuts,
+      #csf-tour:not([hidden]) ~ #csf-tonight,
+      #csf-tour:not([hidden]) ~ #csf-tendenze{display:none}
+      #csf-tonight .csf-tonight-list li button{padding-block:5px}
+      main #csf-tonight{padding-block:8px;margin-block:6px}
+      #events-container details{scroll-margin-block:82px 100px}
+    }
     #csf-tour,.tour-tools {overflow-wrap:anywhere;line-height:1.4}
     #csf-tour {background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:18px;margin:0 0 12px;padding:14px;box-shadow:var(--csf-card-shadow)}
     #csf-tour[hidden],#install-box .install-strip-row[hidden]{display:none!important}
@@ -4070,18 +4082,25 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       });
     }
     function eventoConcluso(ev,now=Date.now()){
-      const intervallo=ev&&CsfEventTools.intervalloEvento(ev);
+      // La chiusura di una singola sera non deve far scadere l'intero programma.
+      const giornaliero=ev?.dataInizio<ev?.dataFine && oggi>=ev.dataInizio && oggi<=ev.dataFine &&
+        /\bogni sera dalle \d{1,2}:\d{2} alle \d{1,2}:\d{2}\s*$/i.test(ev.dataTesto);
+      const intervallo=ev&&CsfEventTools.intervalloEvento(giornaliero?{...ev,dataInizio:oggi,dataFine:oggi}:ev);
       return Boolean(intervallo?.end&&Date.parse(intervallo.end)<=Number(now));
     }
     function serataDisponibile(ev,giorno,now=Date.now()){
       return CsfEventTools.tonight(ev,giorno)&&!eventoConcluso(ev,now);
     }
     function intentoRicercaAgenda(query,comuni){
+      const gratuito=/\b(?:gratis|gratuit[oaie]|ingresso libero)\b/gi;
+      const gratis=gratuito.test(query);
+      if(gratis)query=query.replace(gratuito," ").replace(/\bevent[oi]\b/gi," ").trim();
       const intento=CsfExtras.interpretaRicerca?.(query,comuni)||{modo:"",parole:normalizzaRicerca(query).split(/\s+/).filter(Boolean)};
-      return {...intento,parole:intento.parole.filter(p=>!/^(?:del|della|delle|dei|degli|dello|e)$/.test(p))};
+      return {...intento,gratis,parole:intento.parole.filter(p=>!/^(?:del|della|delle|dei|degli|dello|e)$/.test(p))};
     }
     function corrispondeRicercaAgenda(ev,intento,giorno){
-      const record={...ev,descrizione:[ev.descrizione,ev.artisti,ev.organizzatore,ev.indirizzoMappa].filter(Boolean).join(" ")};
+      if(intento.gratis&&CsfEventTools.prezzo(ev).min!==0)return false;
+      const record={...ev,descrizione:[ev.descrizione,intento.tema==="CENONE"?ev.dataTesto:"",ev.artisti,ev.organizzatore,ev.indirizzoMappa].filter(Boolean).join(" ")};
       return (intento.modo!=="TONIGHT"||serataDisponibile(ev,giorno))&&CsfExtras.corrispondeRicerca(record,intento,giorno,CsfEventTools,{comune:comuneAgenda,distanza:distanzaAgenda});
     }
     function normalizzaRicerca(v){return String(v||"").toLocaleLowerCase("it").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();}
@@ -4199,7 +4218,10 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     document.getElementById("quick-weekend").addEventListener("click",()=>impostaModalitaRapida("WEEKEND"));
     function apriSalvati(){
       if(modalitaRapida==="WEEKEND"&&!window.confirm("Vuoi passare dal weekend ai salvati?"))return;
-      modalitaRapida="FAVORITES";aggiornaComandiRapidi();renderEventi();vaiAiRisultati();
+      clearTimeout(timerRicerca);
+      queryRicerca=searchInput.value="";
+      impostaModalitaRapida("FAVORITES");
+      vaiAiRisultati();
     }
     document.getElementById("quick-favorites").addEventListener("click",apriSalvati);
     document.getElementById("dock-home").addEventListener("click",()=>document.getElementById("btn-home").click());
@@ -5442,6 +5464,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         const periodo=({TODAY:"Oggi",TONIGHT:"Stasera",TOMORROW:"Domani",WEEKEND:"Weekend",WEEKDAY:["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"][intento.giorno]})[intento.modo];
         const tema=({FAMILY:"Famiglie",APERITIVO_MUSICA:"Aperitivo con musica",CENONE:"Cenoni e veglioni",KARAOKE:"Karaoke",AMICI:"Con amici"})[intento.tema];
         if(periodo)criteri.push(periodo);
+        if(intento.gratis)criteri.push("Gratis");
         if(intento.comune)criteri.push(intento.comune);
         if(intento.raggio)criteri.push("Entro "+intento.raggio+" km da Cerignola");
         if(intento.tipo)criteri.push(intento.tipo==="DISCO"?"Discoteche e DJ set":"Serate e movida");
@@ -5859,7 +5882,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const panel=el("csf-tour"),next=el("tour-next"),confirmExit=el("tour-confirm-exit");
       const seen="csf_guida_v1",pref="csf_conferma_uscita";
       const steps=[
-        ["Che si fa oggi?", "Trova eventi a Cerignola e dintorni. Cerca per nome, locale o città."],
+        ["Che si fa oggi?", "Cerca un evento, un locale o una città."],
         ["Scegli quando e come", "Prova Stasera o Weekend. Combina Gratis e Serate, oppure scopri Capodanno."],
         ["Non sai cosa scegliere?", "Tocca «Decidi per me» e scegli con chi esci, il budget e la distanza."],
         ["Tieni il tuo programma", "Tocca la stella per salvare un evento. Apri la scheda per condividerlo o aggiungerlo al calendario."]
