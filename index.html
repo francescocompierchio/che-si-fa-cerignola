@@ -1843,7 +1843,9 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       main #csf-tour{padding:9px 12px;margin-bottom:8px}
       main #csf-tour h2{margin:4px 0;font-size:1rem}
       main #csf-tour p{font-size:.92rem;margin-bottom:6px}
-      #csf-tour:not([hidden]) ~ .nav-shortcuts,
+      #csf-tour:not([hidden]) ~ .nav-shortcuts .nav-tool{min-height:44px}
+      #csf-tour:not([hidden]) ~ .nav-shortcuts small{display:none}
+      #csf-tour:not([hidden]) ~ .csf-events-heading:not(:has(#csf-result-count:not([hidden])))>div:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
       #csf-tour:not([hidden]) ~ #csf-tonight,
       #csf-tour:not([hidden]) ~ #csf-tendenze{display:none}
       #csf-tonight .csf-tonight-list li button{padding-block:5px}
