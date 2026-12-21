@@ -1912,7 +1912,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     #csf-tonight .csf-tonight-event>span:last-child{font-size:1.35rem}
     html[data-csf-theme] #events-container details.is-today:not(.is-featured){border-left:3px solid var(--today)}
     #events-container details summary h3,.csf-events-heading h2{letter-spacing:-.022em;line-height:1.25}
-    #events-container details summary .summary-info b.csf-date-time{
+    #events-container details:not(.is-featured) summary .summary-info b.csf-date-time{
       background:transparent;padding:0;color:var(--agenda-ink);gap:1px
     }
     #events-container details summary .csf-event-cover{border-radius:14px}
@@ -5693,7 +5693,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
             altre.append(link);
           }
           serieLinks=altre;
-          const nDate=document.createElement("span");nDate.className="csf-series-count";nDate.textContent=(date.length===2?"1 altra data":(date.length-1)+" altre date")+" · apri la scheda";info.append(nDate);
+          const nDate=document.createElement("span");nDate.className="csf-series-count";nDate.textContent=(date.length===2?"1 altra data":(date.length-1)+" altre date");info.append(nDate);
         }
         const place = document.createElement("span");
         place.className = "csf-event-place";
