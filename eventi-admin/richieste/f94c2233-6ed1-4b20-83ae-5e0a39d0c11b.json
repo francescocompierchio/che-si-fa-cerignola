@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "f94c2233-6ed1-4b20-83ae-5e0a39d0c11b",
+  "action": "inserisci",
+  "event": {
+    "titolo": "New Concept – Boiler Room di Natale all’ADE",
+    "citta": "Cerignola",
+    "categoria": "Locali & Serate",
+    "luogo": "ADE - Rooftop & Luxury Space",
+    "dataInizio": "2026-12-25",
+    "dataFine": "2026-12-25",
+    "dataTesto": "Ore 23:00",
+    "indirizzoMappa": "Via Tiro a Segno, km 3, Cerignola (FG)",
+    "descrizione": "La notte di Natale all’ADE Rooftop & Luxury Space con il format New Concept – Boiler Room. Selezione musicale di De Palma e Maxime. Serata di ADE ed Enosi Events.",
+    "costo": "Ingresso libero",
+    "fonteUrl": "https://www.instagram.com/ade_rooftopluxuryspace/",
+    "inEvidenza": true
+  },
+  "poster": "a63af08b9180f6422f0608948c0696848d982d3d2d0112fd2585bb56703a1150"
+}
