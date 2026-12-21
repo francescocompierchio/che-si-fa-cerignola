@@ -44,6 +44,14 @@ const orari=new Map([
 
 const coppie=[
   {
+    comune:"Andria", data:"2026-12-24", ora:"12:00", oraRinviataAssente:true,
+    conserva:["https://andria.news24.city/2026/12/19/al-via-il-sando-natale-di-officina-san-domenico/","Officina San Domenico","andria-2026-12-24-la-sanda-vigilia-andrisound-mat-toni-e-amarena999"],
+    rinvia:["https://iltaccodibacco.it/puglia/eventi/341584.html","Officina San Domenico","andria-2026-12-24-andria-sanda-vigilia-andrisound-mat-toni-amarena"],
+    nota:"Auguri dalle 12 alle 14. Andrisound dalle 14:30, MAT|TONI dalle 17:30 e Amarena999 dalle 19 alle 20:30 secondo la scaletta aggiornata. Braccialetto gratuito per chi partecipa il 19, 21 o 23 e segue @capitalsud.aps.",
+    orarioVerificato:"Ore 12:00–20:30",
+    costoVerificato:"3 € · esenzioni in descrizione"
+  },
+  {
     comune:"Andria", data:"2026-12-20", ora:"18:45", oraRinviataAssente:true,
     conserva:["https://nightoutz.it/eventi/dj-fest-daniele-baldelli-double-s/","Officina San Domenico","andria-2026-12-20-dj-fest-daniele-baldelli-double-s"],
     rinvia:["https://iltaccodibacco.it/puglia/eventi/340714.html","Officina San Domenico","andria-2026-12-20-andria-dj-fest-day-3"],
@@ -112,6 +120,7 @@ function riconcilia(visibili){
       esito.fonteSecondaria=b.fonteUrl;
       if(!esito.locandinaUrl&&b.locandinaUrl)esito.locandinaUrl=b.locandinaUrl;
     }
+    if(p.orarioVerificato)esito.dataTesto=p.orarioVerificato;
     if(p.orarioIncerto)esito.dataTesto=p.orarioIncerto;
     if(p.costoVerificato)esito.costo=p.costoVerificato;
     if(p.conflitto){
@@ -188,6 +197,10 @@ function revisiona(originale){
    Object.assign(ev,{descrizione:"Cenone con indagine interattiva al ristorante Da Italo 1966 di Foggia. Prenotazioni tramite Vivo Eventi.",luogo:"Da Italo 1966"});
  const sede=tools.norm(ev.luogo),titolo=tools.norm(ev.titolo);
  const sospendi=motivo=>({motivo,id});
+ // BarlettaViva conferma il 19 dicembre, ore 17–20:30. Il 21 è uscito il resoconto.
+ if(ev.citta==="Barletta"&&ev.dataInizio==="2026-12-21"&&ev.dataFine===ev.dataInizio&&
+    ev.fonteUrl==="https://www.barlettaviva.it/notizie/settefrati-si-e-trasformato-in-un-villaggio-di-natale-il-presepe-vivente-tra-storia-fede-e-tradizione/")
+   return sospendi("Resoconto del presepe del 19 dicembre");
  // Fonte originale dell'edizione 2016, non una conferma del 2027.
  if(ev.fonteUrl==="https://www.andriaviva.it/eventi/579-fiera-d-aprile/"&&ev.dataInizio==="2027-04-23")return sospendi("Edizione 2016: data 2027 non confermata");
  if(ev.fonteUrl==="https://www.andriaviva.it/notizie/festival-della-legalita-di-andria-anteprima-7-edizione-ii-giornata-della-trasparenza/"&&ev.dataInizio==="2026-12-16")return sospendi("Incontro istituzionale per il personale comunale, fuori perimetro editoriale");

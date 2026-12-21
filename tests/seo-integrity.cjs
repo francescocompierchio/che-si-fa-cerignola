@@ -315,7 +315,13 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
   assert.equal(completa({...esempio,dataTesto:"Ore 11:00"}).dataTesto,"Ore 11:00");
   assert.ok(!completa({...esempio,dataFine:"2026-12-17"}).dataTesto);
   assert.equal(verifica([esempio],u)[0].motivo,"Orario da confermare");
-  const titoli=[["DJ Fest – Daniele Baldelli + Double S","Andria | DJ FEST - Day 3"],
+  const cronaca={...esempio,citta:"Barletta",dataInizio:"2026-12-21",dataFine:"2026-12-21",
+    fonteUrl:"https://www.barlettaviva.it/notizie/settefrati-si-e-trasformato-in-un-villaggio-di-natale-il-presepe-vivente-tra-storia-fede-e-tradizione/"};
+  const {revisiona}=require("../agenda-editoriale.js");
+  assert.match(revisiona(cronaca).motivo,/Resoconto/);
+  assert.ok(revisiona({...cronaca,dataInizio:"2026-12-19",dataFine:"2026-12-19"}).ev);
+  const titoli=[["La Sanda Vigilia – Andrisound, MAT|TONI e Amarena999","Andria | SANDA VIGILIA · Andrisound + MAT|TONI + Amarena"],
+    ["DJ Fest – Daniele Baldelli + Double S","Andria | DJ FEST - Day 3"],
     ["Venerdì 25 Dicembre - Natale ATRIO22 con DEEZA & PEPPE DIPACE","Deeza DJ Set"],["Trani | Gospel Italian Singers e Sacha Thomas","Trani si accende con la musica Gospel: in piazza Duomo il concerto dei Gospel Italian"],
     ["Hermosa – Puro Perreo","Hermosa Dj Kii / Don Rafaelo at Vyon Club"],
     ["Concerto di Natale con Ceralacca live + aftershow - Domenica 20 Dicembre 2026", "L'Altra Scena – Concerto di Natale con Ceralacca Band"],
@@ -331,6 +337,13 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
     const righe=JSON.parse(out["eventi/agenda.json"]);
     assert.equal(righe.length,p.conflitto?0:1);
     if(!p.conflitto)assert.equal(u.id(righe[0]),u.id(a));
+    if(p.rinvia[0]==="https://iltaccodibacco.it/puglia/eventi/341584.html"){
+      assert.deepEqual(u.fasciaOraria(righe[0]),["12:00","20:30"]);
+      assert.equal(righe[0].fonteSecondaria,b.fonteUrl);
+      assert.match(righe[0].costo,/3 €/);
+      assert.ok(!out["sitemap.xml"].includes(u.id(b)));
+      assert.ok(!out["eventi/calendario.ics"].includes(u.id(b)));
+    }
     if(p.rinvia[0]==="https://iltaccodibacco.it/puglia/eventi/340714.html"){
       assert.equal(righe[0].costo,"Ingresso libero");
       assert.equal(u.fasciaOraria(righe[0]),null);
