@@ -564,6 +564,9 @@ document.addEventListener("DOMContentLoaded",()=>{
 // Decorazioni condivise dalla home e dalle pagine dell'agenda.
 (function(){
   function init(){
+    // Evita il layer SVG animato a schermo intero sui dispositivi iOS/WebKit.
+    const appleMobile=/iPad|iPhone|iPod/i.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+    if(appleMobile)return;
     const footer=document.querySelector("footer");
     if(!footer || document.getElementById("csf-snow") ||
        !(document.getElementById("events-container") || location.pathname.includes("/eventi/")))return;
