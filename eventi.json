@@ -105,19 +105,18 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341093.html"
   },
   {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341454_20261219_120639.jpg",
     "tipoContenuto": "evento",
-    "citta": "Candela",
-    "categoria": "Musica & Concerti",
-    "titolo": "Brindisi | Christmas in Piano con FM Band",
+    "citta": "Barletta",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Settefrati si è trasformato in un villaggio di Natale: il Presepe Vivente tra storia,",
     "dataTesto": "Lun 21 Dic 2026",
     "dataInizio": "2026-12-21",
     "dataFine": "2026-12-21",
-    "luogo": "Centro di Brindisi Brindisi",
-    "indirizzoMappa": "Centro di Brindisi Brindisi, Centro di Brindisi, Brindisi, Candela",
-    "costo": "A pagamento",
-    "descrizione": "Christmas in Piano torna a Brindisi con due pianoforti a lume di candela, le luci soffuse e la musica dal vivo ad accompagnare il passeggio e gli ultimi acquisti prima di Natale. L’appuntamento, promosso…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341454.html"
+    "luogo": "via Palestro e via Boggiano hanno preso forma scene di vita",
+    "indirizzoMappa": "via Palestro e via Boggiano hanno preso forma scene di vita, Barletta",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Oltre 400 figuranti hanno animato il quartiere con antichi mestieri, rievocazioni storiche e il Villaggio di Babbo Natale",
+    "fonteUrl": "https://www.barlettaviva.it/notizie/settefrati-si-e-trasformato-in-un-villaggio-di-natale-il-presepe-vivente-tra-storia-fede-e-tradizione/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340536_20261211_202524.jpg",
@@ -315,6 +314,21 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
     "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=9&eventid=200738"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341584_20261221_110243.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Andria",
+    "categoria": "Sagre & Food",
+    "titolo": "Andria | SANDA VIGILIA · Andrisound + MAT|TONI + Amarena",
+    "dataTesto": "Gio 24 Dic 2026",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "luogo": "Officina San Domenico",
+    "indirizzoMappa": "Officina San Domenico, via Sant'Angelo dei Meli, 36, Andria",
+    "costo": "3 €",
+    "descrizione": "🥂 SANDA VIGILIA · Andrisound + MAT|TONI + Amarena La camicia buona del cenone quest’anno la mettiamo a mezzogiorno. Vale la pena vedere come se la cava con le pettole e, soprattutto, come balla. 🪩 Giovedì 24 dicembre ci…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341584.html"
   },
   {
     "raccoltaAutomatica": true,
