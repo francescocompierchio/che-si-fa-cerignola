@@ -1866,6 +1866,69 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       @keyframes csf-poster-in{from{opacity:.55}to{opacity:1}}
       #events-container details:not([open]) .csf-poster-stage:not([hidden]){animation:csf-poster-in .18s ease-out}
     }
+    /* Agenda di Cerignola. Il profilo della città resta dietro ai contatori. */
+    html[data-csf-theme] body{
+      --agenda-panel:#fff;--agenda-line:#dce4ef;--agenda-paper:#f4f6fa;--agenda-ink:#123462;
+      --agenda-shadow:0 3px 12px #0f2d5410;
+      background:var(--agenda-paper)
+    }
+    html[data-csf-theme="dark"] body{
+      --agenda-panel:#14223a;--agenda-line:#2b3d58;--agenda-paper:#091426;--agenda-ink:#f2f6ff;
+      --agenda-shadow:0 4px 14px #0002
+    }
+    html[data-csf-theme] .top-nav{background:var(--agenda-panel);box-shadow:0 1px 0 var(--agenda-line)}
+    html[data-csf-theme] .hero{
+      background:linear-gradient(112deg,#0b2045,#143669 65%,#20518a);
+      border-bottom:2px solid #e8c67f;box-shadow:none;border-radius:0 0 18px 18px
+    }
+    html[data-csf-theme="dark"] .hero{background:linear-gradient(112deg,#0c1e39,#15305a)}
+    .hero::after{display:none}
+    .hero .hero-inner{position:relative;isolation:isolate}
+    .hero .csf-skyline{position:absolute;right:0;bottom:-9px;z-index:-1;pointer-events:none;
+      height:105%;width:40%;color:#ffdc94;opacity:.76}
+    .hero h1{letter-spacing:-.032em;text-shadow:none}
+    .hero .stats-row>span{box-shadow:none}
+    .hero #views-pill,.hero #live-pill{background:#163965}
+    @media(max-width:600px){
+      .hero .csf-skyline{width:37%}
+      .hero .hero-inner h1{font-size:clamp(1.34rem,6.45vw,1.96rem)}
+    }
+    html[data-csf-theme] .top-nav button,html[data-csf-theme] main .nav-shortcuts .nav-tool,
+    html[data-csf-theme] main :is(.discovery-btn,.smart-filter-btn,#csf-surprise-more,#csf-decide-open){
+      box-shadow:none;border-radius:13px
+    }
+    html[data-csf-theme] main .smart-filters-row button.smart-filter-btn[data-smart-filter]:not(.active),
+    html[data-csf-theme] main .discovery-btn:not(.active),
+    html[data-csf-theme] main #csf-surprise-more,html[data-csf-theme] #btn-home{
+      background:var(--agenda-panel);border-color:var(--agenda-line);color:var(--agenda-ink)
+    }
+    html[data-csf-theme] main :is(#csf-tonight,.csf-search-wrap .search-box,.agenda-panel),
+    html[data-csf-theme] #events-container details:not(.is-featured){
+      background:var(--agenda-panel);box-shadow:var(--agenda-shadow);
+      border-color:var(--agenda-line);border-radius:17px
+    }
+    html[data-csf-theme] main #csf-tonight{border-left:3px solid #d5ab59}
+    #csf-tonight .csf-tonight-event{padding-inline:0;line-height:1.35}
+    #csf-tonight .csf-tonight-event>span:last-child{font-size:1.35rem}
+    html[data-csf-theme] #events-container details.is-today:not(.is-featured){border-left:3px solid var(--today)}
+    #events-container details summary h3,.csf-events-heading h2{letter-spacing:-.022em;line-height:1.25}
+    #events-container details:not(.is-featured) summary .summary-info b.csf-date-time{
+      background:transparent;padding:0;color:var(--agenda-ink);gap:1px
+    }
+    #events-container details summary .csf-event-cover{border-radius:14px}
+    .csf-nav-icon{width:19px;height:19px;vertical-align:middle;flex-shrink:0}
+    #btn-home .csf-nav-icon{width:16px}
+    @media(max-width:600px){
+      html[data-csf-theme] .mobile-dock .dock-btn:not(.active){
+        color:#f1f5ff;background:linear-gradient(160deg,#ffffff0b,#ffffff03);
+        border-color:transparent;box-shadow:inset 0 1px 0 #ffffff0a
+      }
+      html[data-csf-theme] .mobile-dock .dock-btn:focus-visible{outline-color:#ffdd91}
+      .mobile-dock .dock-btn.active .csf-nav-icon{color:#ffe09f}
+    }
+    @media(prefers-reduced-motion:no-preference){
+      .mobile-dock button,.top-nav button,.smart-filter-btn{transition:background-color .15s,color .15s,transform .15s}
+    }
     #csf-tour,.tour-tools {overflow-wrap:anywhere;line-height:1.4}
     #csf-tour {background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:18px;margin:0 0 12px;padding:14px;box-shadow:var(--csf-card-shadow)}
     #csf-tour[hidden],#install-box .install-strip-row[hidden]{display:none!important}
@@ -1893,7 +1956,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
   <nav class="top-nav" aria-label="Barra rapida">
     <div class="top-nav-inner">
       <button type="button" class="home-btn" id="btn-home">
-        <span>⌂</span>
+        <svg class="csf-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v11h-6v-7H9v7H3z"/></svg>
         <span>Home</span>
       </button>
       <div class="nav-actions">
@@ -1909,6 +1972,12 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
 
   <header class="hero">
     <div class="hero-inner">
+      <svg class="csf-skyline" viewBox="0 0 180 104" preserveAspectRatio="xMaxYMax meet" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path opacity=".5" d="M1 103V90h12v-8l9-5 9 5v8h10V67h12v27h9m88 0V80h11v-7l8-5 8 5v25M5 95h3m8-7h4m4 0h3m18-15h4m-4 5h4m116 3h7"/>
+        <path d="M61 104V77h8v-9h9V55h-3v-4h3q2-18 17-28v-6l3-4 3 4v6q15 10 17 28h3v4h-3v13h9v9h8v27M98 13V5m-3 3h6M95 23h6M78 51h40m-40 4h40M88 51q1-19 10-28 9 9 10 28M98 23v28M82 68v-6a2 2 0 014 0v6m24 0v-6a2 2 0 014 0v6M94 64v-3a4 4 0 018 0v3M69 68h20m18 0h20M76 78l22-15 22 15M79 104V78h38v26M61 77h15m44 0h15M92 104v-6a6 6 0 0112 0v6m-36 0V87a3 3 0 016 0v17m48 0V87a3 3 0 016 0v17"/>
+        <circle cx="98" cy="85" r="4"/>
+        <path d="M139 104V59l8-17 8 17v21m-16-21h16m-16 13h16m-11-4v-3a3 3 0 016 0v3M147 42v-6M49 32h8m-4-4v8m91-17h6m-3-3v6m-120 36h5m-2.5-2.5v5"/>
+      </svg>
       <a class="csf-hero-kicker" href="eventi/cerignola.html" aria-label="Agenda degli eventi a Cerignola">Agenda degli eventi</a>
       <h1>Che Si Fa Cerignola</h1>
       <p>Cerignola e dintorni · entro 50 km e appuntamenti fuori raggio.</p>
@@ -2144,7 +2213,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
   </footer>
 
 
-  <nav class="mobile-dock" aria-label="Navigazione rapida"><button type="button" class="dock-btn active" id="dock-home"><span>⌂</span><span>Esplora</span></button><button type="button" class="dock-btn" id="dock-weekend"><span aria-hidden="true">▦</span><span>Weekend</span></button><button type="button" class="dock-btn" id="dock-saved"><span>☆</span><span>Salvati</span></button><button type="button" class="dock-btn" id="dock-suggest"><span>＋</span><span>Pubblica</span></button></nav><div class="toast-message" id="app-toast" role="status" aria-live="polite"></div>
+  <nav class="mobile-dock" aria-label="Navigazione rapida"><button type="button" class="dock-btn active" id="dock-home"><svg class="csf-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v11h-6v-7H9v7H3z"/></svg><span>Esplora</span></button><button type="button" class="dock-btn" id="dock-weekend"><svg class="csf-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M3 10h18M8 3v4m8-4v4M8 15h2m4 0h2"/></svg><span>Weekend</span></button><button type="button" class="dock-btn" id="dock-saved"><svg class="csf-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4z"/></svg><span>Salvati</span></button><button type="button" class="dock-btn" id="dock-suggest"><svg class="csf-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0"/></svg><span>Pubblica</span></button></nav><div class="toast-message" id="app-toast" role="status" aria-live="polite"></div>
   <!-- MODALE SEGNALAZIONE EVENTI, SERATE, ATTIVITÀ E LUOGHI -->
   <div class="modal-backdrop" id="modal-segnala" hidden role="dialog" aria-modal="true" aria-labelledby="modal-segnala-title">
     <div class="modal-box">
@@ -3719,13 +3788,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         const ragione=document.createElement("small");
         ragione.textContent=motivo;
         pulsante.append(ragione);
-        pulsante.addEventListener("click",()=>{
-          const scheda=[...container.querySelectorAll("details[data-event-key]")].find(el=>el.dataset.eventKey===chiaveEvento(ev));
-          if(!scheda)return;
-          scheda.open=true;
-          scheda.querySelector("summary").focus({preventScroll:true});
-          scheda.scrollIntoView({block:"start"});
-        });
+        pulsante.addEventListener("click",()=>mostraSchedaAgenda(ev));
         riga.append(pulsante);
         return riga;
       }));
@@ -4310,8 +4373,8 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const motivi=[periodo,zona,gratis(ev)?"gratuito":noto(ev)?"con prezzo indicato":"prezzo da verificare",orario];
       reason.textContent=contesto+CsfEventTools.titoloVisibile(ev)+" — "+motivi.join(", ")+". "+CsfEventTools.dataCompleta(ev)+" · "+ev.luogo;
       link.hidden=false;
-      link.onclick=()=>{scelta.el.open=true;scelta.el.scrollIntoView({behavior:"smooth",block:"start"});};
-      host.scrollIntoView({block:"nearest"});
+      link.onclick=()=>mostraSchedaAgenda(ev);
+      mostraSchedaAgenda(ev);
     }
     document.getElementById("surprise-me").addEventListener("click",proponiSorpresa);
     document.getElementById("csf-surprise-next").addEventListener("click",proponiSorpresa);
@@ -4465,14 +4528,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         freccia.textContent = "›";
         testo.append(nome, info);
         bottone.append(testo, freccia);
-        bottone.addEventListener("click", () => {
-          const chiave = chiaveEvento(evento);
-          const scheda = [...container.querySelectorAll("details[data-event-key]")].find(el => el.dataset.eventKey === chiave);
-          if (!scheda) return;
-          scheda.open = true;
-          scheda.querySelector("summary").focus({preventScroll: true});
-          scheda.scrollIntoView({block: "start"});
-        });
+        bottone.addEventListener("click", () => mostraSchedaAgenda(evento));
         li.appendChild(bottone);
         listaSerate.appendChild(li);
       }
@@ -4491,11 +4547,21 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     let rilevazioneTendenze;
     function mostraSchedaAgenda(evento) {
       const chiave = chiaveEvento(evento);
-      const scheda = [...container.querySelectorAll("details[data-event-key]")].find(el => el.dataset.eventKey === chiave);
-      if (!scheda) return;
+      const cerca = () => [...container.querySelectorAll("details[data-event-key]")].find(el => el.dataset.eventKey === chiave);
+      let scheda = cerca();
+      // Una tappa può essere raggruppata sotto un altro locale o giorno.
+      // Selezionarla nella lista corrente mantiene ricerca e filtri attivi.
+      if (!scheda) {
+        renderEventi(chiave);
+        scheda = cerca();
+      }
+      if (!scheda) {
+        mostraToast("Evento non più disponibile nella lista corrente");
+        return;
+      }
       scheda.open = true;
       scheda.querySelector("summary").focus({preventScroll:true});
-      scheda.scrollIntoView({block:"start"});
+      scheda.scrollIntoView({block:"start",behavior:"instant"});
     }
     function renderTendenze(eventi) {
       contenitoreTendenze.hidden = true;
@@ -5367,7 +5433,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     }
 
     let osservatoreLocandine;
-    function renderEventi() {
+    function renderEventi(chiavePreferita = "") {
       if(!archivioAutomaticoCaricato)return;
       osservatoreLocandine?.disconnect();
       document.getElementById("csf-surprise-result").hidden=true;
@@ -5560,7 +5626,9 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       if(serie.size<filtrati.length)document.getElementById("csf-list-order").append(" "+(serie.size-numEsperienze)+" schede evento rappresentano "+(filtrati.length-numEsperienze)+" appuntamenti: alcune schede raccolgono più date.");
       serie.forEach(date => {
         date.sort((a,b)=>a.dataInizio.localeCompare(b.dataInizio)||(CsfEventTools.fasciaOraria(a)?.[0]||"23:59").localeCompare(CsfEventTools.fasciaOraria(b)?.[0]||"23:59")||distanzaAgenda(a.citta)-distanzaAgenda(b.citta)||a.titolo.localeCompare(b.titolo,"it"));
-        const ev=date.find(e=>CsfEventTools.key(e)===linkEventoDaAprire)||date[0];
+        const ev=date.find(e=>CsfEventTools.key(e)===linkEventoDaAprire) ||
+          date.find(e=>chiaveEvento(e)===chiavePreferita) ||
+          date.find(e=>schedeAperte.has(chiaveEvento(e))) || date[0];
         const isToday = ev.tipoContenuto !== "esperienza" && oggi >= ev.dataInizio && oggi <= ev.dataFine;
         const details = document.createElement("details");
         details.dataset.eventKey = chiaveEvento(ev);
@@ -5625,7 +5693,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
             altre.append(link);
           }
           serieLinks=altre;
-          const nDate=document.createElement("span");nDate.className="csf-series-count";nDate.textContent=(date.length===2?"1 altra data":(date.length-1)+" altre date")+" · apri la scheda";info.append(nDate);
+          const nDate=document.createElement("span");nDate.className="csf-series-count";nDate.textContent=(date.length===2?"1 altra data":(date.length-1)+" altre date");info.append(nDate);
         }
         const place = document.createElement("span");
         place.className = "csf-event-place";
