@@ -297,6 +297,11 @@ async function verificaAnteprimeLocandine(browser) {
     await card(1).locator("summary img[src]").evaluate(img=>img.decode());
     assert.equal(await card(1).evaluate(d=>d.open),false,"Anteprima visibile su una scheda ordinaria chiusa");
     assert.equal(await card(1).locator("img.event-poster").count(),1);
+    assert.ok(await card(1).evaluate(d=>{
+      const img=d.querySelector("summary img.event-poster").getBoundingClientRect();
+      const title=d.querySelector("h3").getBoundingClientRect();
+      return img.width>0 && img.right<=title.left+1 && d.scrollWidth<=d.clientWidth+1;
+    }),"La locandina non copre il titolo e non allarga la scheda");
     assert.ok(await poster.evaluate(img=>img.naturalWidth>0&&img.loading==="eager"));
     assert.equal(await card(31).locator("img").getAttribute("src"),null,"Locandina lontana senza richieste prima dello scroll");
     await card(2).locator("summary").scrollIntoViewIfNeeded();
@@ -419,6 +424,8 @@ async function verificaPianoESeguiti(browser, errors) {
     await page.reload();
     await consigli.waitFor();
     assert.match(await consigli.innerText(),/Karaoke test/);
+    assert.match(await consigli.locator("small").first().innerText(),/Dai tuoi salvati/);
+    assert.ok(await consigli.locator("button").count()<=2);
     await page.locator("#dock-saved").click();
     await page.locator("#csf-attiva-consigli").uncheck();
     await page.getByRole("button",{name:"Smetti di seguire Locale Beta",exact:true}).click();

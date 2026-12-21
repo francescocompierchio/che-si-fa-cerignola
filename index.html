@@ -1852,6 +1852,20 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       main #csf-tonight{padding-block:8px;margin-block:6px}
       #events-container details{scroll-margin-block:82px 100px}
     }
+    #csf-consigli button{display:block;width:100%;text-align:left;overflow-wrap:anywhere}
+    #csf-consigli button small{display:block;margin-top:4px;font-size:.81rem;line-height:1.35;font-weight:500;color:var(--text)}
+    #events-container details:not([open]) .csf-poster-stage:not([hidden]){
+      border-radius:14px;box-shadow:0 3px 10px #081e4221;overflow:hidden
+    }
+    @media(min-width:350px) and (max-width:600px){
+      #events-container details:not([open]) summary:has(.csf-poster-stage:not([hidden])){
+        grid-template-columns:clamp(100px,36%,158px) minmax(0,1fr);column-gap:11px
+      }
+    }
+    @media(prefers-reduced-motion:no-preference){
+      @keyframes csf-poster-in{from{opacity:.55}to{opacity:1}}
+      #events-container details:not([open]) .csf-poster-stage:not([hidden]){animation:csf-poster-in .18s ease-out}
+    }
     #csf-tour,.tour-tools {overflow-wrap:anywhere;line-height:1.4}
     #csf-tour {background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:18px;margin:0 0 12px;padding:14px;box-shadow:var(--csf-card-shadow)}
     #csf-tour[hidden],#install-box .install-strip-row[hidden]{display:none!important}
@@ -3668,22 +3682,43 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       if(!consigliaDaSalvati||modalitaRapida!=="ALL"||filtriBaseAttivi()||filtroSmart!=="ALL"||filtroSerate||filtroFamiglie||filtroGratis||filtroOggi||
         dataSelezionata||queryRicerca.trim()||location.hash.startsWith("#evento="))return;
       const salvati=eventi.filter(ev=>preferiti.has(chiaveEvento(ev)));
-      const categorie=new Set(salvati.map(ev=>ev.categoria).filter(Boolean));
-      const comuni=new Set(salvati.map(ev=>comuneAgenda(ev.citta)));
+      const frequenze=new Map(), luoghi=new Set(), comuni=new Set();
+      for(const e of salvati){
+        if(e.categoria)frequenze.set(e.categoria,(frequenze.get(e.categoria)||0)+1);
+        comuni.add(comuneAgenda(e.citta));
+        for(const x of seguitiEvento(e))if(x.tipo==="locale")luoghi.add(x.chiave);
+      }
       const fine=spostaGiorniISO(oggi,7);
-      const punteggio=ev=>5*Number(seguitiEvento(ev).some(x=>seguiti.has(x.chiave)))+
-        2*Number(categorie.has(ev.categoria))+Number(comuni.has(comuneAgenda(ev.citta)));
-      const consigli=eventi.filter(ev=>ev.tipoContenuto!=="esperienza"&&
-          CsfEventTools.overlaps(ev,oggi,fine)&&!preferiti.has(chiaveEvento(ev)))
-        .map(ev=>({ev,peso:punteggio(ev)})).filter(x=>x.peso>=2)
-        .sort((a,b)=>a.ev.citta===b.ev.citta?b.peso-a.peso:
-          Number(b.ev.citta==="Cerignola")-Number(a.ev.citta==="Cerignola")||b.peso-a.peso)
-        .slice(0,2);
+      const valuta=ev=>{
+        const entita=seguitiEvento(ev);
+        const seguito=entita.find(x=>seguiti.has(x.chiave));
+        const locale=entita.find(x=>x.tipo==="locale");
+        const noto=locale&&luoghi.has(locale.chiave);
+        const n=frequenze.get(ev.categoria)||0;
+        const motivo=seguito?"Segui "+seguito.nome:noto?"Hai salvato un evento qui":n?"Dai tuoi salvati · "+ev.categoria:"";
+        const peso=(seguito?10:0)+(noto?4:0)+Math.min(4,n*2)+Number(comuni.has(comuneAgenda(ev.citta)));
+        return {ev,peso,motivo,sede:locale?.chiave};
+      };
+      const candidati=eventi.filter(ev=>ev.tipoContenuto!=="esperienza"&&
+          CsfEventTools.overlaps(ev,oggi,fine)&&!preferiti.has(chiaveEvento(ev))&&!eventoConcluso(ev))
+        .map(valuta).filter(x=>x.motivo)
+        .sort((a,b)=>Number(b.ev.citta==="Cerignola")-Number(a.ev.citta==="Cerignola")||
+          b.peso-a.peso||a.ev.dataInizio.localeCompare(b.ev.dataInizio));
+      const consigli=candidati.slice(0,1);
+      if(candidati.length>1){
+        const prima=consigli[0];
+        const alternativa=candidati.slice(1).find(x=>(!prima.sede||x.sede!==prima.sede)&&
+          (candidati[1].ev.citta!=="Cerignola"||x.ev.citta==="Cerignola"));
+        consigli.push(alternativa||candidati[1]);
+      }
       if(!consigli.length)return;
-      document.getElementById("csf-consigli").replaceChildren(...consigli.map(({ev})=>{
+      document.getElementById("csf-consigli").replaceChildren(...consigli.map(({ev,motivo})=>{
         const riga=document.createElement("li"), pulsante=document.createElement("button");
         pulsante.type="button";
         pulsante.textContent=CsfEventTools.titoloVisibile(ev)+" · "+ev.citta;
+        const ragione=document.createElement("small");
+        ragione.textContent=motivo;
+        pulsante.append(ragione);
         pulsante.addEventListener("click",()=>{
           const scheda=[...container.querySelectorAll("details[data-event-key]")].find(el=>el.dataset.eventKey===chiaveEvento(ev));
           if(!scheda)return;
