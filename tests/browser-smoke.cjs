@@ -918,6 +918,22 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.match(date[1],/6 gennaio 2032 – .*7 gennaio 2032.*Ore 21:30/i);
     assert.match(date[2],/6 gennaio 2032.*Ore 21:30–04:00 del 7 gennaio/i);
     assert.equal(date[3],"Sempre disponibile");
+    // Il tour ha una sola scheda. L'anteprima locale deve aprire la seconda tappa.
+    await page.evaluate(()=>{
+      tuttiEventiAttivi=["Foggia","Cerignola"].map((citta,i)=>({
+        titolo:"Serata quiz Il Cervellone – Locale "+citta,citta,luogo:"Locale "+citta,
+        dataInizio:"2032-01-0"+(5+i),dataFine:"2032-01-0"+(5+i),dataTesto:"Ore 21:00",
+        categoria:"Locali & Serate",tipoContenuto:"evento",fonteUrl:"https://www.ilcervellone.it/dove-si-gioca/"+i
+      }));
+      impostaModalitaRapida("ALL");
+    });
+    const tourQuiz=page.locator("#events-container details");
+    assert.equal(await tourQuiz.count(),1);
+    assert.match(await tourQuiz.locator("h3").innerText(),/Foggia/);
+    await anteprime.first().click();
+    assert.match(await tourQuiz.locator("h3").innerText(),/Cerignola/);
+    assert.match(await tourQuiz.locator(".summary-info b").innerText(),/6 gennaio/);
+    assert.ok(await tourQuiz.evaluate(el=>el.open && el.querySelector("summary")===document.activeElement));
     assert.deepEqual(popupPeriodi,[],"Nessuna conferma nei cambi di periodo");
     console.log("OK Stasera a Cerignola: selezione, viewport, dettagli, filtri, data italiana, dintorni e weekend.");
   } finally {
@@ -1540,16 +1556,22 @@ async function verificaStaseraCerignola(browser, errors) {
       const visibili=[...document.querySelectorAll("#events-container details")].map(el=>map.get(el.dataset.eventKey)).filter(Boolean);
       return visibili.every((ev,i)=>i===0||ordinaEventiAgenda(visibili[i-1],ev)<=0);
     }),"La UI rispetta la stessa regola di ordinamento");
-    const apertePrima=await page.locator("#events-container details[open]").count();
+    const sorpresaAperta=()=>page.evaluate(()=>{
+      const key=document.getElementById("csf-surprise-result").dataset.eventKey;
+      const scheda=document.activeElement.closest("#events-container details[open]");
+      return scheda?.dataset.eventKey===key && scheda.getBoundingClientRect().top>=0 &&
+        scheda.getBoundingClientRect().top<innerHeight;
+    });
     await page.locator("#csf-surprise-more").click();
     const hostSorpresa=page.locator("#csf-surprise-result");
     assert.ok(await hostSorpresa.isVisible());
-    assert.equal(await page.locator("#events-container details[open]").count(),apertePrima,"Nessun salto automatico alla scheda");
+    assert.ok(await sorpresaAperta(),"Sorprendimi apre la proposta e la porta in vista al primo tocco");
     const primaSorpresa=await hostSorpresa.getAttribute("data-event-key");
     assert.match(await page.locator("#csf-surprise-reason").textContent(),/oggi|prossimi 7 giorni|entro 14 giorni/i);
     assert.ok(await page.locator("#csf-surprise-open").isVisible());
     if(await page.locator("#csf-surprise-next").isEnabled()){
       await page.locator("#csf-surprise-next").click();
+      assert.ok(await sorpresaAperta(),"Anche la proposta successiva si apre subito");
       assert.notEqual(primaSorpresa,await hostSorpresa.getAttribute("data-event-key"),"Sorprendimi non ripete subito");
     }
     assert.ok(await hostSorpresa.isVisible());
