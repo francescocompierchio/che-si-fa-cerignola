@@ -757,7 +757,7 @@
       content:""; width:clamp(24px,10vw,46px); height:1px; background:#bc8b35;
     }
     .footer-signature strong {
-      color:#123462; font-size:clamp(1.2rem,5.5vw,1.42rem); font-weight:750;
+      color:#123462; font-size:clamp(.96rem,4.4vw,1.14rem); font-weight:600;
       line-height:1.2; letter-spacing:-.02em; overflow-wrap:anywhere; max-width:100%;
     }
     html[data-csf-theme="dark"] .footer-signature strong {color:#ffdc94}
@@ -1972,7 +1972,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       --agenda-line:#c3d6ee;--agenda-panel:#f9fbff;
       --agenda-paper:#e7effb;
       --agenda-shadow:0 4px 12px #16396713,0 1px 2px #102e5612;
-      background:radial-gradient(ellipse at 100% 44%,#fff0d6 0,transparent 58%),
+      background:radial-gradient(ellipse at 100% 44%,#f9f4e8 0,transparent 58%),
         linear-gradient(155deg,#d2e5ff,#ebf2fc 55%,#dce9fb) fixed;
       background-attachment:fixed
     }
@@ -1986,20 +1986,45 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;
       background:#214e95;color:#fff;line-height:1
     }
-    html[data-csf-theme="light"] .smart-filters-row [data-smart-filter="NIGHT"]{--tone:#6842a1;--wash:#ece3ff}
-    html[data-csf-theme="light"] .smart-filters-row [data-smart-filter="TONIGHT"]{--tone:#945311;--wash:#ffedc5}
-    html[data-csf-theme="light"] .smart-filters-row [data-smart-filter="FAMILY"]{--tone:#a33062;--wash:#ffe3ee}
-    html[data-csf-theme="light"] .smart-filters-row [data-smart-filter="FREE"]{--tone:#06665f;--wash:#d5f4f3}
-    html[data-csf-theme="light"] .smart-filters-row [data-smart-filter="NATURE"]{--tone:#14624b;--wash:#daf2e4}
-    html[data-csf-theme="light"] .smart-filters-row [data-smart-filter="COUPLE"]{--tone:#ac304d;--wash:#ffe3ea}
-    html[data-csf-theme="light"] .smart-filters-row [data-smart-filter="FRIENDS"]{--tone:#6b429b;--wash:#ede5ff}
-    html[data-csf-theme="light"] .smart-filters-row [data-smart-filter="CULTURE"]{--tone:#954821;--wash:#ffebdb}
+    /* Un solo colore per le categorie. Il bordo oro distingue la selezione. */
     html[data-csf-theme="light"] main .smart-filters-row button.smart-filter-btn[data-smart-filter]:not(.active){
-      background:var(--wash,#dceaff);color:var(--tone,#134a9a);
-      border-color:color-mix(in srgb,currentColor 20%,transparent);box-shadow:0 2px 5px #1a35680e
+      background:#e8f1ff;color:#183e75;border-color:#bbcfeb;box-shadow:0 2px 5px #1a35680e
     }
+    html[data-csf-theme="light"] .smart-filters-row .smart-filter-btn.active{
+      background:#153d75;color:white;outline:2px solid #e6c47b;outline-offset:-3px
+    }
+    html[data-csf-theme="light"] #events-container{--today:#194980;--today-bg:#dfecff}
+    html[data-csf-theme="light"] #events-container .csf-event-cover[data-tone]{--cover-hue:215}
+    @media(max-width:600px){
+      html[data-csf-theme="light"] #events-container details:not([open]) .csf-cover-category{display:none}
+      html[data-csf-theme="light"] #events-container details:not([open]) .csf-cover-symbol{align-self:center;font-size:2rem}
+      html[data-csf-theme="light"] .csf-home-options #csf-new-year-shortcut small{flex-basis:100%;text-align:center}
+    }
+    html[data-csf-theme="light"] #btn-share-footer{
+      background:linear-gradient(140deg,#f7fbff,#dceaff);color:#163d76;border:1px solid #adc6e9;box-shadow:var(--agenda-shadow)
+    }
+    html[data-csf-theme="light"] main .nav-shortcuts #btn-open-venues,
+    html[data-csf-theme="light"] #venues-drawer :is(.drawer-header,.venues-city-heading,.btn-ig){
+      background:linear-gradient(125deg,#224e86,#112f58);border-color:#193f72;color:#fff;box-shadow:none
+    }
+    html[data-csf-theme="light"] main .nav-shortcuts #btn-open-venues svg{color:#ffdc94}
+    html[data-csf-theme="light"] main .nav-shortcuts #btn-open-venues:focus-visible,
+    html[data-csf-theme="light"] #venues-drawer .venues-search:focus{outline-color:#184780}
+    html[data-csf-theme="light"] #venues-drawer{
+      background:linear-gradient(150deg,#edf5ff,#dae8fa);color:var(--agenda-ink)
+    }
+    html[data-csf-theme="light"] #venues-drawer .venue-card{
+      background:linear-gradient(135deg,#fff,#f1f6ff);border-color:var(--agenda-line);box-shadow:var(--agenda-shadow)
+    }
+    html[data-csf-theme="light"] #venues-drawer .venue-name{color:var(--agenda-ink)}
+    html[data-csf-theme="light"] #venues-drawer :is(.venue-tag,.venues-empty),
+    html[data-csf-theme="light"] #venues-drawer .venues-search::placeholder{color:#425e83}
+    html[data-csf-theme="light"] #venues-drawer :is(.btn-soft,.venues-search){
+      background:#f7fbff;color:var(--agenda-ink);border-color:#aec6e8
+    }
+    html[data-csf-theme="light"] #venues-drawer .venues-check input{accent-color:#194980}
     html[data-csf-theme="light"] #csf-new-year-shortcut[aria-pressed="false"]{
-      background:radial-gradient(ellipse at 95% 0,#454e94,transparent 70%),linear-gradient(110deg,#10264f,#25376d);
+      background:radial-gradient(ellipse at 95% 0,#345f96,transparent 70%),linear-gradient(110deg,#10264f,#173966);
       color:#ffdf98;border-color:#e6bf74;box-shadow:var(--agenda-shadow)
     }
     html[data-csf-theme="light"] #csf-new-year-shortcut[aria-pressed="false"] small{color:#fff3d4}
