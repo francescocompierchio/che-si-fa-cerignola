@@ -24,6 +24,19 @@ class SviluppoScope(unittest.TestCase):
             with self.assertRaises(ValueError):
                 scope.validate_raw(value, name)
 
+    def test_rettifiche_ny_una_tantum(self):
+        diff = scope.RETTIFICHE_NY_RAW
+        branch = scope.RETTIFICHE_NY_BRANCH
+        self.assertEqual(scope.validate_raw(diff, branch), {
+            "agenda-editoriale.js", "genera_pagine_eventi.js", "tests/seo-integrity.cjs"})
+        for value, name in [(diff, branch + "-altro"), (diff + raw("ui.css"), branch),
+                            (diff.replace(b"100644", b"100755", 1), branch),
+                            (diff[diff.index(b"agenda-editoriale.js\0") + len(b"agenda-editoriale.js\0"):], branch),
+                            (diff.replace(b"796fe404", b"deadbeef", 1), branch),
+                            (diff.replace(b"ae545c1e", b"deadbeef", 1), branch)]:
+            with self.assertRaises(ValueError):
+                scope.validate_raw(value, name)
+
     def test_allowed(self):
         self.assertEqual(scope.validate_raw(raw("index.html") + raw("ui.css", "A", "000000")), {"index.html", "ui.css"})
     def test_protected(self):
