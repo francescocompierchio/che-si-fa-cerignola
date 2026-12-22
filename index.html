@@ -4348,10 +4348,21 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const gratis=gratuito.test(query);
       if(gratis)query=query.replace(gratuito," ").replace(/\bevent[oi]\b/gi," ").trim();
       const intento=CsfExtras.interpretaRicerca?.(query,comuni)||{modo:"",parole:normalizzaRicerca(query).split(/\s+/).filter(Boolean)};
-      return {...intento,gratis,parole:intento.parole.filter(p=>!/^(?:del|della|delle|dei|degli|dello|e)$/.test(p))};
+      const capodanno=intento.parole.includes("capodanno");
+      let parole=intento.parole.filter(p=>!/^(?:del|della|delle|dei|degli|dello|e)$/.test(p));
+      if(capodanno){
+        parole=parole.filter(p=>p!=="capodanno");
+        // Riconosci anche il comune senza preposizione, soltanto nella ricerca Capodanno.
+        if(!intento.comune){
+          const citta=[...new Set(comuni)].filter(c=>{const tokens=CsfEventTools.norm(c).split(" ");return tokens.length&&tokens.every(t=>parole.includes(t));});
+          if(citta.length===1){intento.comune=citta[0];const tokens=CsfEventTools.norm(citta[0]).split(" ");parole=parole.filter(p=>!tokens.includes(p));}
+        }
+      }
+      return {...intento,gratis,capodanno,parole};
     }
     function corrispondeRicercaAgenda(ev,intento,giorno){
       if(intento.gratis&&CsfEventTools.prezzo(ev).min!==0)return false;
+      if(intento.capodanno){const [inizio,fine]=dateCapodanno();if(!eventoCapodanno(ev,inizio,fine))return false;}
       const record={...ev,descrizione:[ev.descrizione,intento.tema==="CENONE"?ev.dataTesto:"",ev.artisti,ev.organizzatore,ev.indirizzoMappa].filter(Boolean).join(" ")};
       return (intento.modo!=="TONIGHT"||serataDisponibile(ev,giorno))&&CsfExtras.corrispondeRicerca(record,intento,giorno,CsfEventTools,{comune:comuneAgenda,distanza:distanzaAgenda});
     }
@@ -4390,16 +4401,19 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       }
       const nyActive=dataSelezionata===nyStart&&fineDataSelezionata===nyEnd;
       const nyCount=eventiCapodanno(eventi,nyStart,nyEnd).length;
-      if(ny){ny.setAttribute("aria-pressed",String(nyActive));ny.textContent="🎆 Capodanno · "+nyCount;ny.setAttribute("aria-label","Eventi di Capodanno nella zona selezionata: "+nyCount);}
+      const nyTotal=eventiCapodanno(tuttiEventiAttivi,nyStart,nyEnd).length;
+      const nyFiltered=nyCount!==nyTotal;
+      if(ny){ny.setAttribute("aria-pressed",String(nyActive));ny.textContent="🎆 Capodanno · "+nyCount;ny.setAttribute("aria-label",nyFiltered?"Eventi di Capodanno filtrati: "+nyCount+" su "+nyTotal:"Eventi di Capodanno: "+nyCount);}
       const quick=document.getElementById("csf-new-year-shortcut");
       if(quick){
         const mese=Number(oggi.slice(5,7));
         quick.hidden=!(mese>=11||oggi===nyEnd||nyActive);
         const count=nyCount;
         document.getElementById("csf-new-year-year").textContent=nyEnd.slice(0,4);
-        document.getElementById("csf-new-year-count").textContent=count+(count===1?" evento":" eventi");
+        const countLabel=count+(count===1?" evento":" eventi")+(nyFiltered?" su "+nyTotal:"");
+        document.getElementById("csf-new-year-count").textContent=countLabel;
         quick.setAttribute("aria-pressed",String(nyActive));
-        quick.setAttribute("aria-label","Capodanno "+nyEnd.slice(0,4)+": "+count+(count===1?" evento":" eventi"));
+        quick.setAttribute("aria-label","Capodanno "+nyEnd.slice(0,4)+": "+countLabel+(nyFiltered?", risultati filtrati":""));
       }
       if(info){
         info.hidden=!dataSelezionata;
@@ -5760,6 +5774,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         const periodo=({TODAY:"Oggi",TONIGHT:"Stasera",TOMORROW:"Domani",WEEKEND:"Weekend",WEEKDAY:["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"][intento.giorno]})[intento.modo];
         const tema=({FAMILY:"Famiglie",APERITIVO_MUSICA:"Aperitivo con musica",CENONE:"Cenoni e veglioni",KARAOKE:"Karaoke",AMICI:"Con amici"})[intento.tema];
         if(periodo)criteri.push(periodo);
+        if(intento.capodanno)criteri.push("Capodanno (31 dicembre e 1 gennaio)");
         if(intento.gratis)criteri.push("Gratis");
         if(intento.comune)criteri.push(intento.comune);
         if(intento.raggio)criteri.push("Entro "+intento.raggio+" km da Cerignola");
@@ -5794,10 +5809,28 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         if(filtroAttivo.startsWith("CITY:")&&filtroRaggio!=="ALL"&&distanzaAgenda(filtroAttivo.slice(5))>(filtroRaggio==="ENTRO_25_KM"?25:50))empty.textContent="La città e il raggio selezionati sono incompatibili. Cambia uno dei due filtri; nessuna selezione è stata rimossa.";
         if(queryRicerca.trim()){
           empty.textContent="0 risultati per «"+queryRicerca.trim()+"»"+(attivi.length?" con "+attivi.join(" + "):"")+".";
+          if(intento.capodanno&&intento.gratis&&intento.comune&&!intento.parole.length){
+            const [inizio,fine]=dateCapodanno(),tutte=eventiCapodanno(tuttiEventiAttivi,inizio,fine);
+            const locali=tutte.filter(ev=>comuneAgenda(ev.citta)===comuneAgenda(intento.comune));
+            if(!locali.some(ev=>CsfEventTools.prezzo(ev).min===0)){
+              empty.textContent="Nessun evento di Capodanno con ingresso gratuito confermato a "+intento.comune+".";
+              if(locali.length){
+                const btn=document.createElement("button");btn.type="button";btn.className="btn btn-map";btn.textContent="Vedi i "+locali.length+" eventi di Capodanno a "+intento.comune;
+                btn.addEventListener("click",()=>{clearTimeout(timerRicerca);queryRicerca=searchInput.value="capodanno a "+intento.comune;impostaModalitaRapida("ALL");});
+                empty.append(document.createTextNode(" In città: "+locali.map(ev=>CsfEventTools.titoloVisibile(ev)+" ("+CsfEventTools.prezzo(ev).label+")").join("; ")+"."),document.createElement("br"),btn);
+              }
+            }
+            const vicini=tutte.filter(ev=>CsfEventTools.prezzo(ev).min===0&&distanzaAgenda(ev.citta)<=50&&comuneAgenda(ev.citta)!==comuneAgenda(intento.comune));
+            if(vicini.length){
+              const btn=document.createElement("button");btn.type="button";btn.className="btn btn-map";btn.textContent="Vedi Capodanno gratis entro 50 km";
+              btn.addEventListener("click",()=>{clearTimeout(timerRicerca);queryRicerca=searchInput.value="capodanno gratis entro 50 km";impostaModalitaRapida("ALL");});
+              empty.append(document.createElement("br"),btn);
+            }
+          }
           if(attivi.length){
             const cerca=document.createElement("button");cerca.type="button";cerca.className="btn btn-map";cerca.textContent="Cerca "+queryRicerca.trim()+" ovunque";
             cerca.addEventListener("click",()=>impostaModalitaRapida("ALL"));empty.append(document.createElement("br"),cerca);
-          }else empty.append(document.createTextNode(" Prova un nome più breve o un altro termine."));
+          }else if(!(intento.capodanno&&intento.gratis&&intento.comune&&!intento.parole.length))empty.append(document.createTextNode(" Prova un nome più breve o un altro termine."));
         }
         const reset=document.createElement("button");reset.type="button";reset.className="btn btn-map";reset.textContent="Mostra tutte le proposte";reset.setAttribute("aria-description","Azzera ricerca e tutti i filtri");reset.addEventListener("click",()=>{queryRicerca="";searchInput.value="";dataSelezionata="";fineDataSelezionata="";filtroSmart="ALL";impostaModalitaRapida("ALL");});empty.appendChild(document.createElement("br"));empty.appendChild(reset);if(modalitaRapida!=="FAVORITES"){const nearby=document.createElement("button");nearby.type="button";nearby.className="btn btn-soft";nearby.textContent="Scopri le serate dei prossimi giorni";nearby.addEventListener("click",()=>{queryRicerca="";searchInput.value="";impostaModalitaRapida("ALL");impostaFiltroSmart("NIGHT");});empty.appendChild(nearby);}container.appendChild(empty);
         return;
