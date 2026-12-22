@@ -1722,6 +1722,24 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-26-pranzo-di-santo
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:andria-2026-12-26-concerti-a-corte-aldola-chivala-live-o-michello@chesi
+ facerignola
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:CONCERTI A CORTE · Aldolà Chivalà live + o! michello! – Andria
+LOCATION:Officina San Domenico\, via Sant'Angelo dei Meli\, 36\, Andria
+DESCRIPTION:sabato 26 dicembre 2026 · Orario da confermare\n🏰 CONCERTI 
+ A CORTE · Aldolà Chivalà live + o! michello! “Ci fermiamo pure a ball
+ are?” Nel Paese della Cuccagna ce lo possiamo chiedere già a pranzo.\nA
+ ccesso: A pagamento · importo da verificare\nVerifica variazioni\, orari 
+ e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/andria-2026-12-2
+ 6-concerti-a-corte-aldola-chivala-live-o-michello.html
+URL:https://chesifacerignola.it/eventi/andria-2026-12-26-concerti-a-corte-a
+ ldola-chivala-live-o-michello.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:foggia-2026-12-26-i-fantasmi-di-dickens@chesifacerignola
 DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261226
@@ -3968,8 +3986,7 @@ URL:https://chesifacerignola.it/eventi/barletta-2027-01-08-barletta-a-casa-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:manfredonia-2027-01-13-manfredonia-la-bambola-e-la-bambina@chesifacerig
- nola
+UID:manfredonia-2027-01-13-la-bambola-e-la-bambina@chesifacerignola
 DTSTAMP:20261222T000000Z
 DTSTART:20270113T090000Z
 SUMMARY:La bambola e la bambina – Manfredonia
@@ -3978,10 +3995,9 @@ DESCRIPTION:mercoledì 13 gennaio 2027 · Ore 10:00\nLa bambola e la bambin
  a è lo spettacolo proposto da Giallo Mare Minimal Teatro e La Luna nel Le
  tto nella sezione “Le mattine del teatro”.\nAccesso: Prezzo da verific
  are\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacer
- ignola.it/eventi/manfredonia-2027-01-13-manfredonia-la-bambola-e-la-bambin
- a.html
-URL:https://chesifacerignola.it/eventi/manfredonia-2027-01-13-manfredonia-l
- a-bambola-e-la-bambina.html
+ ignola.it/eventi/manfredonia-2027-01-13-la-bambola-e-la-bambina.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2027-01-13-la-bambola-e-
+ la-bambina.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -4169,7 +4185,7 @@ URL:https://chesifacerignola.it/eventi/barletta-2027-02-28-questione-di-fee
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:manfredonia-2027-03-01-manfredonia-arlecchino@chesifacerignola
+UID:manfredonia-2027-03-01-arlecchino@chesifacerignola
 DTSTAMP:20261222T000000Z
 DTSTART:20270301T090000Z
 SUMMARY:Arlecchino – Manfredonia
@@ -4177,10 +4193,10 @@ LOCATION:Teatro Comunale Lucio Dalla\, Via della Crocie\, Manfredonia
 DESCRIPTION:lunedì 1 marzo 2027 · Ore 10:00\nArlecchino di Zaches Teatro 
  è proposto alle scuole nella sezione “Le mattine del teatro”.\nAccess
  o: Prezzo da verificare\nVerifica variazioni\, orari e fonte nella scheda.
- \nhttps://chesifacerignola.it/eventi/manfredonia-2027-03-01-manfredonia-ar
- lecchino.html
-URL:https://chesifacerignola.it/eventi/manfredonia-2027-03-01-manfredonia-a
- rlecchino.html
+ \nhttps://chesifacerignola.it/eventi/manfredonia-2027-03-01-arlecchino.htm
+ l
+URL:https://chesifacerignola.it/eventi/manfredonia-2027-03-01-arlecchino.ht
+ ml
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -4420,7 +4436,7 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2027-04-08-l-angelo-del-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:manfredonia-2027-04-11-manfredonia-ahia@chesifacerignola
+UID:manfredonia-2027-04-11-ahia@chesifacerignola
 DTSTAMP:20261222T000000Z
 DTSTART:20270411T160000Z
 SUMMARY:Ahia! – Manfredonia
@@ -4429,13 +4445,12 @@ DESCRIPTION:domenica 11 aprile 2027 · Ore 18:00\nAhia! di Teatri di Bari |
   Progetto Senza Piume\, con la regia di Damiano Nirchio\, conclude la stag
  ione domenicale “Con gli occhi aperti”.\nAccesso: A pagamento · impor
  to da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps
- ://chesifacerignola.it/eventi/manfredonia-2027-04-11-manfredonia-ahia.html
-URL:https://chesifacerignola.it/eventi/manfredonia-2027-04-11-manfredonia-a
- hia.html
+ ://chesifacerignola.it/eventi/manfredonia-2027-04-11-ahia.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2027-04-11-ahia.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:manfredonia-2027-04-12-manfredonia-ahia@chesifacerignola
+UID:manfredonia-2027-04-12-ahia@chesifacerignola
 DTSTAMP:20261222T000000Z
 DTSTART:20270412T080000Z
 SUMMARY:Ahia! – Manfredonia
@@ -4444,9 +4459,8 @@ DESCRIPTION:lunedì 12 aprile 2027 · Ore 10:00\nAhia! di Teatri di Bari |
  Progetto Senza Piume\, diretto da Damiano Nirchio\, è l’ultimo appuntam
  ento della stagione scolastica “Le mattine del teatro”.\nAccesso: Prez
  zo da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps
- ://chesifacerignola.it/eventi/manfredonia-2027-04-12-manfredonia-ahia.html
-URL:https://chesifacerignola.it/eventi/manfredonia-2027-04-12-manfredonia-a
- hia.html
+ ://chesifacerignola.it/eventi/manfredonia-2027-04-12-ahia.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2027-04-12-ahia.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

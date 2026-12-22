@@ -169,6 +169,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341351.html"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Locali & Serate",
@@ -180,8 +181,7 @@
     "indirizzoMappa": "GOLD FASHION, Cerignola",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=6&eventid=200608",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=6&eventid=200608"
   },
   {
     "prenotazioniUrl": "https://iltaccodibacco.it/puglia/eventi/341420.html",
@@ -263,6 +263,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338995.html"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -274,10 +275,10 @@
     "indirizzoMappa": "Via Bruno, 10, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Dr. Why. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -289,8 +290,7 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=6&eventid=200738",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=6&eventid=200738"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341404_20261218_213833.jpg",
@@ -371,6 +371,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341584.html"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
     "categoria": "Locali & Serate",
@@ -382,8 +383,7 @@
     "indirizzoMappa": "COPA PAN PUB, Bisceglie",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=9&eventid=200649",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=9&eventid=200649"
   },
   {
     "raccoltaAutomatica": true,
@@ -660,6 +660,21 @@
     "costo": "Consulta la biglietteria",
     "descrizione": "Serata in club. ATRIO22 IS BACK. ✨ CLASSIC SATURDAY ✨ Il sabato di Atrio22 è un grande classico: atmosfera, good vibes e musica che accompagna tutta la notte. 🍸🎶 Il tuo sabato sera, il tuo posto preferito. ❤️‍🔥 🍽️ RE",
     "fonteUrl": "https://xceed.me/it/barletta/event/classic-saturday-sabato-26-dicembre-2026-1/257517"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341641_20261221_185904.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Andria",
+    "categoria": "Musica & Concerti",
+    "titolo": "CONCERTI A CORTE · Aldolà Chivalà live + o! michello!",
+    "dataTesto": "Sab 26 Dic 2026",
+    "dataInizio": "2026-12-26",
+    "dataFine": "2026-12-26",
+    "luogo": "Officina San Domenico",
+    "indirizzoMappa": "Officina San Domenico, via Sant'Angelo dei Meli, 36, Andria",
+    "costo": "A pagamento",
+    "descrizione": "🏰 CONCERTI A CORTE · Aldolà Chivalà live + o! michello! “Ci fermiamo pure a ballare?” Nel Paese della Cuccagna ce lo possiamo chiedere già a pranzo. Sabato 26 dicembre, dopo una giornata passata insieme in Officina…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341641.html"
   },
   {
     "tipoContenuto": "evento",
@@ -1730,7 +1745,7 @@
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "Manfredonia | La bambola e la bambina",
+    "titolo": "La bambola e la bambina",
     "dataTesto": "Mer 13 Gen 2027",
     "dataInizio": "2027-01-13",
     "dataFine": "2027-01-13",
@@ -1953,7 +1968,7 @@
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "Manfredonia | Arlecchino",
+    "titolo": "Arlecchino",
     "dataTesto": "Lun 01 Mar 2027",
     "dataInizio": "2027-03-01",
     "dataFine": "2027-03-01",
@@ -2177,6 +2192,21 @@
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Teatro & Spettacoli",
+    "titolo": "Ahia!",
+    "dataTesto": "Dom 11 Apr 2027",
+    "dataInizio": "2027-04-11",
+    "dataFine": "2027-04-11",
+    "luogo": "Teatro Comunale Lucio Dalla",
+    "indirizzoMappa": "Teatro Comunale Lucio Dalla, Via della Crocie, Manfredonia",
+    "costo": "A pagamento",
+    "descrizione": "Ahia! di Teatri di Bari | Progetto Senza Piume, con la regia di Damiano Nirchio, conclude la stagione domenicale “Con gli occhi aperti”. Lo spettacolo è pensato per bambini, famiglie e giovani spettatori e affronta con…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335535.html"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/335502_20261103_164919.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Teatro & Spettacoli",
     "titolo": "Manfredonia | Ahia!",
     "dataTesto": "Dom 11 Apr 2027",
     "dataInizio": "2027-04-11",
@@ -2186,6 +2216,21 @@
     "costo": "A pagamento",
     "descrizione": "Ahia! di Teatri di Bari | Progetto Senza Piume, con la regia di Damiano Nirchio, conclude la stagione domenicale “Con gli occhi aperti”. Lo spettacolo è pensato per bambini, famiglie e giovani spettatori e affronta con…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335535.html"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/335502_20261103_164919.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "Ahia!",
+    "dataTesto": "Lun 12 Apr 2027",
+    "dataInizio": "2027-04-12",
+    "dataFine": "2027-04-12",
+    "luogo": "Teatro Comunale Lucio Dalla",
+    "indirizzoMappa": "Teatro Comunale Lucio Dalla, Via della Crocie, Manfredonia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Ahia! di Teatri di Bari | Progetto Senza Piume, diretto da Damiano Nirchio, è l’ultimo appuntamento della stagione scolastica “Le mattine del teatro”. La proposta conclude il percorso 2026/2027 dedicato alle scuole…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335536.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/335502_20261103_164919.jpg",
