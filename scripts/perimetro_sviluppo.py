@@ -113,8 +113,17 @@ AUDIT_DIFF = "8dee1d17ac7ce9706a13707d82dfb25e51f907b9d69f81f3f49cb7d38bf93899"
 RTDB_BRANCH = "sviluppo/protezione-rtdb-20261215"
 RTDB_DIFF = "38bdec3780d23028c8c4f84bb4ab17fb6fba8a7ec92e5a7cff412f2ffc6a0a25"
 
+# Proposta #505, solo il diff integrale esatto delle due rettifiche documentate.
+RETTIFICHE_NY_BRANCH = "sviluppo/rettifiche-salmo-curci-20261222"
+RETTIFICHE_NY_RAW = (
+    b":100644 100644 796fe404772ad647fbbf6b9411ce2b337c0dc0a8 ae545c1e2f64bb5895c2bbaf21c1d88989b3ba8a M\0agenda-editoriale.js\0"
+    b":100644 100644 2f7967fb971f2c8f1011e696b407cd4638e9bc03 337fb8f6080d86ebc86ea669444ed604664bb261 M\0genera_pagine_eventi.js\0"
+    b":100644 100644 297c5fdb64fd475f6ab39a468cd8724adba3e7ed eb094d5b528846f2a135ab9d7fff5973266e708f M\0tests/seo-integrity.cjs\0"
+)
+
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
+    rettifiche_ny = branch == RETTIFICHE_NY_BRANCH and raw == RETTIFICHE_NY_RAW
     audit = branch == AUDIT_BRANCH and hashlib.sha256(raw).hexdigest() == AUDIT_DIFF
     rtdb = branch == RTDB_BRANCH and hashlib.sha256(raw).hexdigest() == RTDB_DIFF
     migration = branch == MIGRATION_BRANCH and hashlib.sha256(raw).hexdigest() == MIGRATION_DIFF
@@ -157,7 +166,7 @@ def validate_raw(raw, branch=""):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
         if ((path not in ALLOWED and not migration and not counters and not moderation and
-             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit) or new != "100644" or
+             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit and not rettifiche_ny) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
                 path in changed):
             raise ValueError("Modifica fuori perimetro: " + repr(path))
