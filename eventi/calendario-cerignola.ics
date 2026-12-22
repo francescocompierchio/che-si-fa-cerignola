@@ -26,6 +26,24 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-22-magie-di-carta-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-22-la-tombele-ceregnuloine-tombolata-di-comunita@ches
+ ifacerignola
+DTSTAMP:20261222T000000Z
+DTSTART:20261222T163000Z
+SUMMARY:La Tombele Ceregnuloine – Tombolata di Comunità – Cerignola
+LOCATION:Biblioteca di Comunità Nicola Zingarelli – Via Cesare Battisti 
+ 11-13\, Cerignola
+DESCRIPTION:martedì 22 dicembre 2026 · Ore 17:30\nTombolata della comunit
+ à con la tombola cerignolana di Ripalta Grillo (Tigrì)\, immagini e stor
+ ie del territorio. Nuova data confermata dal Comune. Info e prenotazioni: 
+ 0885 410355.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e
+  fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12
+ -22-la-tombele-ceregnuloine-tombolata-di-comunita.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-22-la-tombele-cere
+ gnuloine-tombolata-di-comunita.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-12-cerignola-apre-il-villaggio-di-babbo-natale-magia-
  per-i-piu-piccoli@chesifacerignola
 DTSTAMP:20261222T000000Z
@@ -172,6 +190,29 @@ DESCRIPTION:giovedì 24 dicembre 2026 · evento diurno\, Orario da conferma
  -2026-12-24-xmas-in-plaza.html
 URL:https://chesifacerignola.it/eventi/cerignola-2026-12-24-xmas-in-plaza.h
  tml
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-25-circo-citta-di-roma-debutto-natalizio-e-k-pop-trib
+ ute@chesifacerignola
+DTSTAMP:20261222T000000Z
+DTSTART:20261225T183000Z
+SUMMARY:Circo Città di Roma – Debutto natalizio e K-Pop Tribute – Ceri
+ gnola
+LOCATION:Circo Città di Roma – Viale Carlo Alberto Dalla Chiesa\, Cerign
+ ola
+DESCRIPTION:venerdì 25 dicembre 2026 · Ore 19:30\nSpettacolo circense dei
+  Fratelli Bizzarro e K-Pop Tribute. Debutto il 25/12 alle 19:30. Altri spe
+ ttacoli 26–29 dicembre\, 1–4 e 6–10 gennaio alle 17:00 e 19:30\; rip
+ oso 30 e 31 dicembre e 5 gennaio. Il prezzo promozionale del debutto è 7 
+ € + 1 € di commissione online per la poltrona\; per gli altri giorni c
+ onsultare la biglietteria ufficiale collegata al sito. Info: 351 3859884.\
+ nAccesso: 8 € (debutto\, poltrona con prenotazione online)\; altri setto
+ ri secondo biglietteria\nVerifica variazioni\, orari e fonte nella scheda.
+ \nhttps://chesifacerignola.it/eventi/cerignola-2026-12-25-circo-citta-di-r
+ oma-debutto-natalizio-e-k-pop-tribute.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-25-circo-citta-di-
+ roma-debutto-natalizio-e-k-pop-tribute.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -727,35 +768,37 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-04-14-come-il-brutto-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri@chesifacerignol
- a
+UID:cerignola-2027-04-17-la-vita-e-quantica@chesifacerignola
 DTSTAMP:20261222T000000Z
-DTSTART:20270417T190000Z
-SUMMARY:Kaos. La vita è quantica – Luca Perri – Cerignola
-LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
-DESCRIPTION:sabato 17 aprile 2027 · Ore 21:00\nLuca Perri conduce il pubbl
- ico in Kaos. La vita è quantica\, un viaggio tra fisica quantistica e bio
- logia quantistica.\nAccesso: A pagamento · importo da verificare\nVerific
- a variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/ev
- enti/cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri.html
-URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-kaos-la-vita-e-
- quantica-luca-perri.html
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:LA VITA È QUANTICA – Cerignola
+LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
+ te\, Piazza G. Matteotti\, 1\, Cerignola
+DESCRIPTION:sabato 17 aprile 2027 · Orario da confermare\nLA VITA È QUANT
+ ICA presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso: 12 €\nVe
+ rifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.
+ it/eventi/cerignola-2027-04-17-la-vita-e-quantica.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-la-vita-e-quant
+ ica.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca@chesifacerignola
+UID:cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca-gianni-ciardo-e-franco-f
+ errante@chesifacerignola
 DTSTAMP:20261222T000000Z
-DTSTART;VALUE=DATE:20270506
-DTEND;VALUE=DATE:20270507
-SUMMARY:L’UOMO DAL FIORE IN BOCCA – Cerignola
-LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
- te\, Piazza G. Matteotti\, 1\, Cerignola
-DESCRIPTION:giovedì 6 maggio 2027 · Orario da confermare\nL’UOMO DAL FI
- ORE IN BOCCA presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso: 1
- 2 €\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifac
- erignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca.html
+DTSTART:20270506T190000Z
+SUMMARY:L’uomo dal fiore in bocca – Gianni Ciardo e Franco Ferrante –
+  Cerignola
+LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
+DESCRIPTION:giovedì 6 maggio 2027 · Ore 21:00\nA chiudere la stagione è 
+ L’uomo dal fiore in bocca di Luigi Pirandello\, con Gianni Ciardo e Fran
+ co Ferrante e la regia dello stesso Ciardo.\nAccesso: A pagamento · impor
+ to da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps
+ ://chesifacerignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fiore-in-boc
+ ca-gianni-ciardo-e-franco-ferrante.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fior
- e-in-bocca.html
+ e-in-bocca-gianni-ciardo-e-franco-ferrante.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
