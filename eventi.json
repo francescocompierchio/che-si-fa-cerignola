@@ -93,19 +93,19 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340764.html"
   },
   {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/340536_20261211_202524.jpg",
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-crudo-sound-vol-11-2026-12-22.webp",
     "tipoContenuto": "evento",
     "citta": "Andria",
-    "categoria": "Musica & Concerti",
-    "titolo": "CRUDO SOUND Vol. 11",
-    "dataTesto": "Mar 22 Dic 2026",
+    "categoria": "Locali & Serate",
+    "titolo": "Crudo Sound Vol. 11",
+    "dataTesto": "Mar 22 Dic 2026 · Ore 21:00",
     "dataInizio": "2026-12-22",
     "dataFine": "2026-12-22",
     "luogo": "Officina San Domenico",
-    "indirizzoMappa": "Officina San Domenico, via Sant'Angelo dei Meli, 36, Andria",
-    "costo": "A pagamento",
-    "descrizione": "Martedì 22 dicembre Officina San Domenico - Andria Apertura porte ore 21 Inizio concerto ore 21.30!!! SUSTA'S - tornano con nostro grande piacere e portano sul palco il loro mix rock, stoner e doom metal. Gustatevi la…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/340536.html"
+    "indirizzoMappa": "Officina San Domenico, Via Sant’Angelo dei Meli 36, Andria, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/crudo-sound-vol-11/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/331506_20260925_172631.jpg",
@@ -169,6 +169,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341351.html"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Locali & Serate",
@@ -180,8 +181,7 @@
     "indirizzoMappa": "GOLD FASHION, Cerignola",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=6&eventid=200608",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=6&eventid=200608"
   },
   {
     "prenotazioniUrl": "https://iltaccodibacco.it/puglia/eventi/341420.html",
@@ -233,6 +233,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341295.html"
   },
   {
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-karaoke-food-christmas-edition-2026-12-23.webp",
+    "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Locali & Serate",
+    "titolo": "Karaoke & Food – Christmas Edition",
+    "dataTesto": "Mer 23 Dic 2026 · Ore 21:00",
+    "dataInizio": "2026-12-23",
+    "dataFine": "2026-12-23",
+    "luogo": "Arte Cocktail Bar & Cucina",
+    "indirizzoMappa": "Arte Cocktail Bar & Cucina, Via della Repubblica 56/A, Bisceglie, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/karaoke-food-christmas-edition/"
+  },
+  {
     "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-karaparty-divine-2026-12-23.webp",
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
@@ -278,6 +293,7 @@
     "raccoltaAutomatica": true
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -289,23 +305,22 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=6&eventid=200738",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=6&eventid=200738"
   },
   {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341404_20261218_213833.jpg",
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-umarell-hunter-fatima-e-xdxschx-2026-12-23.webp",
     "tipoContenuto": "evento",
     "citta": "Andria",
-    "categoria": "Musica & Concerti",
-    "titolo": "Umarell + Hunter Fatima + xdxschx live",
-    "dataTesto": "Mer 23 Dic 2026",
+    "categoria": "Locali & Serate",
+    "titolo": "Umarell, Hunter Fatima e xdxschx",
+    "dataTesto": "Mer 23 Dic 2026 · Ore 20:30",
     "dataInizio": "2026-12-23",
     "dataFine": "2026-12-23",
     "luogo": "Officina San Domenico",
-    "indirizzoMappa": "Officina San Domenico, via Sant'Angelo dei Meli, 36, Andria",
-    "costo": "A pagamento",
-    "descrizione": "🏰 CONCERTI A CORTE · Umarell + Hunter Fatima + xdxschx Chi ha invitato un violoncello a una festa electro-pop? Umarell, naturalmente. Mercoledì 23 dicembre, alla corte di Sando Natale, potrai sentire l’arco sfregare…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341404.html"
+    "indirizzoMappa": "Officina San Domenico, Via Sant’Angelo dei Meli 36, Andria, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/umarell-hunter-fatima-e-xdxschx/"
   },
   {
     "organizzatore": "UP Lounge Bar",
@@ -707,18 +722,19 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341641.html"
   },
   {
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-hola-chica-xmas-edition-2026-12-26.webp",
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
     "categoria": "Locali & Serate",
-    "titolo": "Hola Chica X-Mas Edition",
+    "titolo": "Hola Chica – Xmas Edition",
     "dataTesto": "Sab 26 Dic 2026 · Ore 23:00",
     "dataInizio": "2026-12-26",
     "dataFine": "2026-12-26",
-    "luogo": "Idol Club",
-    "indirizzoMappa": "Idol Club, Bisceglie",
-    "costo": "Consulta la biglietteria",
-    "descrizione": "Serata in discoteca pubblicata in biglietteria. Verifica disponibilità e condizioni di ingresso.",
-    "fonteUrl": "https://www.ticketsms.it/event/Hola-Chica-X-Mas-Edition-Bisceglie-Idol-Club-26-12-2026"
+    "luogo": "Vyon Club",
+    "indirizzoMappa": "Vyon Club, Via Copenaghen 2, Bisceglie, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/hola-chica-xmas-edition/"
   },
   {
     "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-house-devotion-divine-2026-12-26.webp",
@@ -2354,18 +2370,19 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331619.html"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/04/331614_20260928_111430.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "LA VITA È QUANTICA",
+    "titolo": "Kaos. La vita è quantica – Luca Perri",
     "dataTesto": "Sab 17 Apr 2027",
     "dataInizio": "2027-04-17",
     "dataFine": "2027-04-17",
-    "luogo": "Teatro Comunale S. Mercadante",
-    "indirizzoMappa": "Teatro Comunale Saverio Mercadante, Piazza G. Matteotti, 1, Cerignola",
-    "costo": "€ 12",
-    "descrizione": "LA VITA È QUANTICA presso Teatro Comunale S. Mercadante (Cerignola).",
-    "fonteUrl": "https://www.pugliaculture.it/evento/la-vita-e-quantica/"
+    "luogo": "Teatro Mercadante",
+    "indirizzoMappa": "Teatro Mercadante, P.zza Matteotti, 1, Cerignola",
+    "costo": "A pagamento",
+    "descrizione": "Luca Perri conduce il pubblico in Kaos. La vita è quantica, un viaggio tra fisica quantistica e biologia quantistica. Lo spettacolo intreccia scienza, meraviglia e interrogativi sulla realtà, proponendo una divulgazione…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331614.html"
   },
   {
     "tipoContenuto": "evento",
@@ -2410,19 +2427,18 @@
     "fonteUrl": "https://manfredoniaeventi.com/evento/pranzo-del-1-maggio-con-dj-set-di-daniele-marasco-calamarando-manfredonia-1-maggio-2026/"
   },
   {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/05/331615_20260928_111439.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "L’uomo dal fiore in bocca – Gianni Ciardo e Franco Ferrante",
+    "titolo": "L’UOMO DAL FIORE IN BOCCA",
     "dataTesto": "Gio 06 Mag 2027",
     "dataInizio": "2027-05-06",
     "dataFine": "2027-05-06",
-    "luogo": "Teatro Mercadante",
-    "indirizzoMappa": "Teatro Mercadante, P.zza Matteotti, 1, Cerignola",
-    "costo": "A pagamento",
-    "descrizione": "A chiudere la stagione è L’uomo dal fiore in bocca di Luigi Pirandello, con Gianni Ciardo e Franco Ferrante e la regia dello stesso Ciardo. Un incontro casuale in un bar vicino alla stazione diventa l’occasione per…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331615.html"
+    "luogo": "Teatro Comunale S. Mercadante",
+    "indirizzoMappa": "Teatro Comunale Saverio Mercadante, Piazza G. Matteotti, 1, Cerignola",
+    "costo": "€ 12",
+    "descrizione": "L’UOMO DAL FIORE IN BOCCA presso Teatro Comunale S. Mercadante (Cerignola).",
+    "fonteUrl": "https://www.pugliaculture.it/evento/luomo-dal-fiore-in-bocca/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/",
