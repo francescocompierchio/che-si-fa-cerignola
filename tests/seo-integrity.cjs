@@ -428,3 +428,30 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
  assert.deepEqual(u.prezzo({costo:"Ingresso gratuito"}),{label:"Gratis",min:0});
  assert.deepEqual(u.prezzo({costo:"6 € dalle 21:00"}),{label:"6 € dalle 21:00",min:6});
 }
+
+{
+ const oldSalmo={titolo:"Capodanno in piazza Cavour – musica e DJ set",citta:"Foggia",luogo:"Piazza Cavour",indirizzoMappa:"Piazza Cavour, Foggia",categoria:"Locali & Serate",tipoContenuto:"evento",dataInizio:"2026-12-31",dataFine:"2026-12-31",fonteUrl:"https://europuglia.regione.puglia.it/web/press-regione/-/-segui-le-stelle.-festeggia-in-puglia-presentata-la-campagna-regionale-e-il-programma-delle-feste-negli-otto-capoluoghi-della-regione",dataTesto:"Gio 31 Dic 2026"};
+ const oldCurci={...oldSalmo,titolo:"Capodanno al Curci – Dado, Angelo Mellone e Andrea Perroni",citta:"Barletta",luogo:"Teatro Curci",indirizzoMappa:"Teatro Curci, Corso Vittorio Emanuele II, 72, Barletta",categoria:"Teatro & Spettacoli",costo:"Ingresso libero",fonteUrl:"https://iltaccodibacco.it/puglia/eventi/331492.html"};
+ const out=archivioPubblico.prepara([oldCurci,oldSalmo],[],[],"2026-12-22",[],[],[]).pagine;
+ const agenda=JSON.parse(out["eventi/agenda.json"]);
+ const salmo=agenda.find(x=>x.citta==="Foggia"),curci=agenda.find(x=>x.citta==="Barletta");
+ assert.equal(agenda.length,2);
+ assert.equal(salmo.dataInizio,"2026-12-30");
+ assert.equal(u.fasciaOraria(salmo)[0],"22:00");
+ assert.equal(u.prezzo(salmo).min,0);
+ assert.ok(!u.capodanno(salmo,"2026-12-31","2027-01-01"));
+ assert.equal(u.id(oldCurci),u.id(curci));
+ assert.equal(u.prezzo(curci).min,60);
+ assert.equal(u.fasciaOraria(curci)[0],"22:00");
+ assert.ok(!out["eventi/"+u.id(curci)+".html"].includes('"isAccessibleForFree":true'));
+ assert.ok(out["eventi/"+u.id(oldSalmo)+".html"].includes('http-equiv="refresh"'));
+ assert.ok(!out["eventi/hub-capodanno.html"].includes(u.id(salmo)));
+ assert.ok(out["eventi/hub-capodanno.html"].includes(u.id(curci)));
+ assert.ok(!out["sitemap.xml"].includes(u.id(oldSalmo)));
+ assert.ok(out["sitemap.xml"].includes(u.id(salmo)));
+ assert.ok(out["eventi/calendario.ics"].includes("DTSTART:20261230T210000Z"));
+ const second=genera([salmo,curci],[],"2026-12-22",[u.id(oldSalmo)+".html"]);
+ assert.ok(second["eventi/"+u.id(oldSalmo)+".html"].includes('http-equiv="refresh"'));
+ const sameTitleOtherYear={...oldCurci,dataInizio:"2027-12-31",dataFine:"2027-12-31"};
+ assert.equal(require("../agenda-editoriale.js").revisiona(sameTitleOtherYear).ev.costo,"Ingresso libero");
+}
