@@ -169,7 +169,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341351.html"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Locali & Serate",
@@ -181,7 +180,8 @@
     "indirizzoMappa": "GOLD FASHION, Cerignola",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=6&eventid=200608"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=6&eventid=200608",
+    "raccoltaAutomatica": true
   },
   {
     "prenotazioniUrl": "https://iltaccodibacco.it/puglia/eventi/341420.html",
@@ -263,7 +263,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338995.html"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -275,10 +274,10 @@
     "indirizzoMappa": "Via Bruno, 10, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Dr. Why. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it"
+    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it",
+    "raccoltaAutomatica": true
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -290,7 +289,8 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=6&eventid=200738"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=6&eventid=200738",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341404_20261218_213833.jpg",
@@ -322,6 +322,22 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "La Vigilia di Natale a Manfredonia inizia tra musica, brindisi e voglia di stare insieme. Giovedì 24 dicembre 2026, l'𝗨𝗣 𝗙𝗼𝗼𝗱 & 𝗖𝗼𝗰𝗸𝘁𝗮𝗶𝗹𝘀 𝗖𝗹𝘂𝗯, in Corso Manfredi, propone uno speciale appuntamento dedicato all'aperitivo…",
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/aperitivo-e-pranzo-della-vigilia-con-dj-set-maurizio-florio-up-lounge-bar-manfredonia-24-dicembre-2026/"
+  },
+  {
+    "prenotazioniUrl": "https://iltaccodibacco.it/puglia/eventi/341708.html",
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341708_20261222_112701.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Attività diurne",
+    "titolo": "Incontriamoci allo Slow Park anche a Natale!",
+    "dataTesto": "Dal 24 Dic al 06 Gen 2027",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2027-01-06",
+    "luogo": "Slow Park Foggia",
+    "indirizzoMappa": "Slow Park Foggia, Viale Manfredi, 71121 Foggia FG, Italia, Foggia",
+    "costo": "Gratuito",
+    "descrizione": "Proseguono gli eventi del programma Incontriamoci allo Slow Park anche a Natale!, promosso dal consorzio di cooperative sociali Oltre, ente gestore della struttura del Comune di Foggia. Gli appuntamenti, con ingresso…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341708.html"
   },
   {
     "prenotazioniUrl": "https://iltaccodibacco.it/puglia/eventi/339457.html",
@@ -1679,6 +1695,21 @@
     "fonteUrl": "https://www.barlettaviva.it/notizie/concerto-di-largo-ariosto-del-5-gennaio-ci-sara-anna-tatangelo/"
   },
   {
+    "locandinaUrl": "https://images.xceed.me/events/banners/martedi-5-gennaio-toyroom-tour-ad-atrio22-barletta-xceed-square-36be.png?w=1920&h=1080&ar=16:9&fm=auto",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Locali & Serate",
+    "titolo": "Martedì 5 Gennaio - TOYROOM tour ad ATRIO22",
+    "dataTesto": "Mar 05 Gen 2027 · Ore 22:00",
+    "dataInizio": "2027-01-05",
+    "dataFine": "2027-01-05",
+    "luogo": "Atrio22",
+    "indirizzoMappa": "15 Via Leonardo da Vinci, Barletta",
+    "costo": "Consulta la biglietteria",
+    "descrizione": "Serata in club. 5 GENNAIO 2027 La grande festa dell'epifania ad ATRIO22 con il party internazionale TOYROOM Ingresso dalle 22:00 Music by UMILE DJ from Toyroom / Peppe Dipace / Michelangelo Santeramo",
+    "fonteUrl": "https://xceed.me/it/barletta/event/martedi-5-gennaio-toyroom-tour-ad-atrio22/257564"
+  },
+  {
     "organizzatore": "Comune di Manfredonia",
     "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/86ecd66c7ede5091ec44d7b64859c7e98e94f105-1672x941.png?w=1200&h=630&fit=crop&q=80",
     "tipoContenuto": "evento",
@@ -2323,19 +2354,18 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331619.html"
   },
   {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/04/331614_20260928_111430.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "Kaos. La vita è quantica – Luca Perri",
+    "titolo": "LA VITA È QUANTICA",
     "dataTesto": "Sab 17 Apr 2027",
     "dataInizio": "2027-04-17",
     "dataFine": "2027-04-17",
-    "luogo": "Teatro Mercadante",
-    "indirizzoMappa": "Teatro Mercadante, P.zza Matteotti, 1, Cerignola",
-    "costo": "A pagamento",
-    "descrizione": "Luca Perri conduce il pubblico in Kaos. La vita è quantica, un viaggio tra fisica quantistica e biologia quantistica. Lo spettacolo intreccia scienza, meraviglia e interrogativi sulla realtà, proponendo una divulgazione…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331614.html"
+    "luogo": "Teatro Comunale S. Mercadante",
+    "indirizzoMappa": "Teatro Comunale Saverio Mercadante, Piazza G. Matteotti, 1, Cerignola",
+    "costo": "€ 12",
+    "descrizione": "LA VITA È QUANTICA presso Teatro Comunale S. Mercadante (Cerignola).",
+    "fonteUrl": "https://www.pugliaculture.it/evento/la-vita-e-quantica/"
   },
   {
     "tipoContenuto": "evento",
@@ -2380,18 +2410,19 @@
     "fonteUrl": "https://manfredoniaeventi.com/evento/pranzo-del-1-maggio-con-dj-set-di-daniele-marasco-calamarando-manfredonia-1-maggio-2026/"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/05/331615_20260928_111439.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "L’UOMO DAL FIORE IN BOCCA",
+    "titolo": "L’uomo dal fiore in bocca – Gianni Ciardo e Franco Ferrante",
     "dataTesto": "Gio 06 Mag 2027",
     "dataInizio": "2027-05-06",
     "dataFine": "2027-05-06",
-    "luogo": "Teatro Comunale S. Mercadante",
-    "indirizzoMappa": "Teatro Comunale Saverio Mercadante, Piazza G. Matteotti, 1, Cerignola",
-    "costo": "€ 12",
-    "descrizione": "L’UOMO DAL FIORE IN BOCCA presso Teatro Comunale S. Mercadante (Cerignola).",
-    "fonteUrl": "https://www.pugliaculture.it/evento/luomo-dal-fiore-in-bocca/"
+    "luogo": "Teatro Mercadante",
+    "indirizzoMappa": "Teatro Mercadante, P.zza Matteotti, 1, Cerignola",
+    "costo": "A pagamento",
+    "descrizione": "A chiudere la stagione è L’uomo dal fiore in bocca di Luigi Pirandello, con Gianni Ciardo e Franco Ferrante e la regia dello stesso Ciardo. Un incontro casuale in un bar vicino alla stazione diventa l’occasione per…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331615.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/",
