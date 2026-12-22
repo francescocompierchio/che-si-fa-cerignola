@@ -465,6 +465,96 @@ function csfLinkPaginaTracciato(raw,source){
 }
 
 // Condivisione esplicita, senza SDK social né richieste di rete prima della scelta.
+// Un solo canale privato, già usato per le rettifiche. Non scrive nell'archivio eventi.
+window.CsfFeedback=(()=>{
+  function apri(scelto=null,opzioni=[]){
+    if(document.getElementById("csf-feedback"))return;
+    const origine=document.activeElement;
+    const dialog=document.createElement("dialog");
+    dialog.id="csf-feedback";
+    dialog.setAttribute("aria-labelledby","feedback-title");
+    dialog.innerHTML=`
+      <style>
+        #csf-feedback{box-sizing:border-box;width:min(94vw,440px);max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--border,#afc3df);border-radius:20px;padding:18px;background:var(--card,#fff);color:var(--text,#162544);font-size:1rem;line-height:1.45;overflow-wrap:anywhere;box-shadow:0 20px 70px #0005}
+        #csf-feedback::backdrop{background:#071526a8}
+        #csf-feedback h2{color:inherit;margin:0;font-size:1.23rem;letter-spacing:-.02em}
+        #csf-feedback label{display:block;color:inherit;font-weight:650;margin:12px 0 4px}
+        #csf-feedback :is(button,input,select,textarea){font:inherit;box-sizing:border-box;min-height:48px;width:100%;max-width:100%;min-width:0;padding:9px 10px;background:inherit;color:inherit;border:1px solid var(--border,#99aec9);border-radius:12px}
+        #csf-feedback option{color:#162544;background:#fff}
+        #csf-feedback textarea{display:block;resize:vertical}
+        #csf-feedback button{font-weight:700;cursor:pointer;margin-top:8px;white-space:normal}
+        #csf-feedback [type=submit]{background:#f5d490;color:#142340;border-color:#deb35b}
+        #csf-feedback :focus-visible{outline:3px solid var(--accent,#164693);outline-offset:2px}
+        #csf-feedback p{font-size:.92rem;margin:10px 0 0;color:inherit}
+        #csf-feedback [role=status]{font-weight:650}
+        #csf-feedback [hidden]{display:none}
+      </style>
+      <form>
+        <h2 id="feedback-title">Invia un suggerimento</h2>
+        <label for="feedback-kind">Di cosa si tratta?</label>
+        <select id="feedback-kind"><option>Suggerimento</option><option>Errore in un evento</option><option>Problema tecnico</option><option>Altro</option></select>
+        <div id="feedback-which" hidden><label for="feedback-event">Evento</label><select id="feedback-event"><option value="">Scegli dall’agenda</option></select></div>
+        <p id="feedback-context" hidden></p>
+        <label for="feedback-text">Messaggio</label>
+        <textarea id="feedback-text" rows="3" maxlength="600" required aria-describedby="feedback-note"></textarea>
+        <p id="feedback-note">Evita dati personali o sensibili. Il messaggio è privato. Verifica e invia su WhatsApp, dove il gestore vedrà il tuo numero.</p>
+        <button type="submit">Continua su WhatsApp</button>
+        <button type="button" id="feedback-copy">Copia il messaggio</button>
+        <p role="status" tabindex="-1"></p>
+        <button type="button" id="feedback-close">Chiudi</button>
+      </form>`;
+    const get=s=>dialog.querySelector(s),kind=get("select"),msg=get("textarea"),event=get("#feedback-event"),status=get("[role=status]");
+    const report=text=>{status.textContent=text;status.focus();};
+    function sync(){
+      status.textContent="";
+      const requireEvent=!scelto&&kind.selectedIndex===1;
+      get("#feedback-which").hidden=!requireEvent;
+      event.required=requireEvent;
+      if(requireEvent&&event.options.length===1){
+        opzioni.forEach((v,i)=>event.add(new Option(v.label,String(i))));
+      }
+      const current=scelto||(requireEvent&&event.value!==""?opzioni[Number(event.value)]:null);
+      get("#feedback-context").textContent=current?"Evento · "+current.label:"";
+      get("#feedback-context").hidden=!current;
+      return current;
+    }
+    if(scelto)kind.selectedIndex=1;
+    kind.onchange=event.onchange=sync;
+    msg.oninput=()=>{msg.setCustomValidity("");status.textContent="";};
+    sync();
+    function compose(){
+      const context=sync();
+      if(!msg.value.trim())msg.setCustomValidity("Scrivi un messaggio.");
+      if(!get("form").reportValidity())return;
+      if(kind.selectedIndex===1&&!context){report("Apri la scheda dell’evento e riprova.");return;}
+      return ["Che Si Fa Cerignola · "+kind.value,context?.title,context?.url,msg.value.trim()].filter(Boolean).join("\n");
+    }
+    get("form").onsubmit=e=>{
+      e.preventDefault();
+      const text=compose();
+      if(!text)return;
+      if(navigator.onLine===false){report("Sei offline. Copia il messaggio o riprova quando torni online.");return;}
+      const link=document.createElement("a");
+      link.href="https://wa.me/393474181072?text="+encodeURIComponent(text);
+      link.target="_blank";link.rel="noopener noreferrer";link.referrerPolicy="no-referrer";
+      report("Messaggio pronto. Completa l’invio in WhatsApp e controlla lì la consegna. Se non si apre, usa Copia il messaggio.");
+      try{dialog.append(link);link.click();}catch(_){report("Non riesco ad aprire WhatsApp. Copia il messaggio e riprova.");}
+      finally{link.remove();}
+    };
+    get("#feedback-copy").onclick=async()=>{
+      const text=compose();
+      if(!text)return;
+      try{await navigator.clipboard.writeText(text);report("Messaggio copiato. Devi ancora inviarlo al gestore.");}
+      catch(_){report("Copia automatica non disponibile. Seleziona il testo qui sotto.");const out=document.createElement("textarea");out.readOnly=true;out.setAttribute("aria-label","Testo da copiare");out.value=text;status.append(out);out.focus();out.select();}
+    };
+    get("#feedback-close").onclick=()=>dialog.close();
+    dialog.onclose=()=>{dialog.remove();if(origine?.isConnected)origine.focus({preventScroll:true});};
+    document.body.append(dialog);
+    dialog.showModal();
+  }
+  return {apri};
+})();
+
 window.CsfShare = (() => {
   function apri(titolo, testo, url, tracciamento=csfLinkPaginaTracciato){
     const old=document.getElementById("csf-share-dialog");
@@ -491,7 +581,21 @@ window.CsfShare = (() => {
     const link=(label,href)=>{
       const a=document.createElement("a");a.textContent=label;a.href=href;a.rel="noopener noreferrer";a.target="_blank";grid.append(a);
     };
-    if(typeof navigator.share==="function"){
+    const target=new URL(url,location.href);
+    const isEvent=target.origin==="https://chesifacerignola.it"&&
+      (target.searchParams.get("apri")==="app"&&/^\/eventi\/[a-z0-9-]+\.html$/.test(target.pathname)||target.hash.startsWith("#evento="));
+    const native=isEvent&&/\bCSFAndroid\/1\.5\b/.test(navigator.userAgent);
+    grid.style.gridTemplateColumns="repeat(auto-fit,minmax(min(100%,150px),1fr))";
+    grid.style.overflowWrap="anywhere";
+    if(native){
+      const uri="csfshare://event?url="+enc(target.href)+"&text="+enc(testo);
+      if(testo.length<=1024&&target.href.length<=3000&&uri.length<=16000){
+        link("Condividi con le app del telefono",uri);
+        const open=grid.lastChild;
+        open.target="_self";open.style.gridColumn="1/-1";
+        open.onclick=()=>{status.textContent="Se il menu non si apre, puoi copiare il link.";};
+      }
+    }else if(typeof navigator.share==="function"){
       button("Condividi con le app del telefono",async()=>{
         try{await navigator.share({title:titolo,text:testo,url:tracked("condivisione_app")});dialog.close();}
         catch(err){if(err?.name!=="AbortError")status.textContent="Menu di sistema non disponibile: scegli un social qui sotto.";}
@@ -514,8 +618,10 @@ window.CsfShare = (() => {
       status.textContent=copied?(nome?"Copiato. Apri "+nome+" dal pulsante qui sotto o dal telefono, scegli una chat e incolla il messaggio.":"Link copiato."):"Seleziona e copia manualmente il testo prima di aprire la chat.";
     }
     button("WhatsApp · copia messaggio",()=>copia("whatsapp",true));
-    button("Instagram Direct · copia messaggio",()=>copia("instagram",true));
-    link("Apri Direct","https://www.instagram.com/direct/inbox/");
+    if(!isEvent){
+      button("Instagram Direct · copia messaggio",()=>copia("instagram",true));
+      link("Apri Direct","https://www.instagram.com/direct/inbox/");
+    }
     button("Messenger · copia messaggio",()=>copia("messenger",true));
     link("Apri Messenger","https://www.messenger.com/");
     button("Copia link",()=>copia("link_copiato"));
@@ -554,10 +660,20 @@ document.addEventListener("DOMContentLoaded",()=>{
  window.CsfMetrics?.record("csf_event_open",ev);
  card.querySelectorAll("[data-csf-action]").forEach(a=>a.addEventListener("click",()=>window.CsfMetrics?.record(a.dataset.csfAction,ev)));
  const share=document.getElementById("csf-share-event");
+ const canonical=document.querySelector('link[rel="canonical"]')?.href;
+ if(share&&canonical&&new URL(canonical).origin==="https://chesifacerignola.it"&&typeof HTMLDialogElement!=="undefined"){
+   const report=document.createElement("button");
+   report.type="button";report.className=share.className;report.textContent="Segnala un errore";report.style.minHeight="48px";
+   report.setAttribute("aria-haspopup","dialog");
+   report.onclick=()=>CsfFeedback.apri({label:ev.titolo+" · "+ev.citta,title:ev.titolo,url:canonical});
+   card.append(report);
+ }
  if(share){share.hidden=false;share.addEventListener("click",async()=>{
    window.CsfMetrics?.record("csf_event_share",ev);
    const url=new URL(document.querySelector('link[rel="canonical"]')?.href||location.href);url.searchParams.set("apri","app");
-   window.CsfShare.apri(ev.titolo,ev.titolo+" – "+ev.citta,url.href);
+   const date=Array.from(card.querySelectorAll(".csf-quando strong span"),n=>n.textContent).join(" · ")||
+     card.querySelector(".csf-quando strong")?.textContent||ev.dataInizio;
+   window.CsfShare.apri(ev.titolo,[ev.titolo,date,[ev.luogo,ev.citta].filter(Boolean).join(", ")].filter(Boolean).join("\n"),url.href);
  });}
 });
 

@@ -2087,7 +2087,71 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     :is(#csf-tour,.tour-tools) :focus-visible {outline:3px solid var(--accent);outline-offset:2px}
     #csf-list-composition {margin:0 0 6px;padding:0;border:0;background:none;color:var(--text)}
     #csf-list-composition summary {cursor:pointer;display:list-item;padding:8px 1px;line-height:1.45;font-size:.86rem;font-weight:600;min-height:38px;white-space:normal}
+    #csf-list-composition summary::after{content:"⌄" / "";margin-inline-start:.6em;display:inline-block}
+    #csf-list-composition[open] summary::after{transform:rotate(180deg)}
+    #csf-list-composition summary{display:flex;align-items:center;min-height:44px}
+    #csf-list-composition summary::-webkit-details-marker{display:none}
+    #csf-list-composition {box-shadow:none}
     #csf-list-composition p {margin:0 0 10px;font-size:.94rem;line-height:1.45}
+  </style>
+  <style>
+    @media(max-width:350px){
+      .top-nav-inner{column-gap:4px}
+      .top-nav #csf-music-toggle,.top-nav .home-btn{padding-inline:6px}
+      .top-nav .nav-actions{gap:4px}
+    }
+    .drawer-close-btn,.csf-side-footer,.csf-correction,.modal-close {min-height:48px;min-width:48px}
+    :is(.smart-filter-btn,.filter-btn,.csf-new-year-shortcut,.agenda-date-btn)[aria-pressed="true"] {text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+    .smart-filter-btn[aria-pressed="true"] span:last-child{text-decoration:underline;text-underline-offset:3px}
+    .csf-home-options .csf-options-copy small,.csf-home-options .csf-new-year-shortcut small {font-size:.75rem;line-height:1.3}
+    .csf-home-options .csf-options-copy{min-width:0}
+    .csf-search-wrap .search-box{font-size:1rem}
+    #events-container .actions :is(button,a),.drawer-header h2,.csf-events-heading button,.csf-options-copy,.dock-btn{overflow-wrap:anywhere;white-space:normal;height:auto}
+    #csf-active-filters:not([hidden]){margin:2px 0;font-size:.93rem;line-height:1.45;overflow-wrap:anywhere}
+    #csf-active-filters button {font:inherit;font-weight:700;color:var(--accent);padding:0 8px;min-height:44px;border:0;background:transparent;text-decoration:underline;cursor:pointer}
+    :is(button,a,summary,input,select,textarea):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+    .top-nav #csf-music-toggle[data-music-state="error"]::after{content:"Riprova audio"}
+    .top-nav #csf-music-toggle{height:auto;min-height:44px}
+    #csf-decision :is(label,button),#csf-decision fieldset{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+    #csf-decision .csf-decision-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,11.5rem),1fr))}
+    #csf-decision .csf-decision-fields label:last-child:nth-child(odd){grid-column:1/-1}
+    #csf-decision .csf-decision-fields select{white-space:nowrap;max-width:100%;text-overflow:ellipsis;min-height:48px}
+    #csf-decision .csf-decision-fields label{min-width:0}
+    @media(max-width:600px){
+      .agenda-panel .agenda-date-buttons{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(2.06rem,2.9rem - 14px)),1fr))}
+      .agenda-panel .agenda-date-weekday{text-transform:capitalize;letter-spacing:normal}
+      .agenda-panel .agenda-date-count{white-space:normal;line-height:1.1}
+      .agenda-panel .agenda-more{grid-template-columns:repeat(auto-fit,minmax(min(100%,7.65rem),1fr))}
+      .agenda-panel .agenda-special,.agenda-panel .agenda-picker,.agenda-heading,.csf-events-heading h2,#csf-result-count{overflow-wrap:anywhere;white-space:normal}
+      .agenda-panel .agenda-heading{flex-wrap:wrap}
+      .mobile-dock .dock-btn{padding-inline:1px}
+      .hero p{font-size:.8rem}
+      .hero .stats-row{flex-wrap:wrap}
+      .top-nav .nav-actions{min-width:0;flex-wrap:wrap}
+      .top-nav #csf-music-toggle{max-width:100%;min-width:0}
+      .top-nav #csf-music-toggle::after{white-space:normal;overflow-wrap:anywhere}
+      main .nav-shortcuts .nav-tool{min-height:46px;height:auto;white-space:normal;overflow-wrap:anywhere}
+      main .nav-shortcuts .nav-tool-copy strong{font-size:.84rem;white-space:normal}
+      main .nav-shortcuts .nav-tool-copy small{font-size:.71rem}
+      .smart-filter-btn {min-height:48px;height:auto;font-size:.75rem}
+      .csf-events-heading :is(#csf-surprise-more,#csf-decide-open){min-height:48px;align-self:stretch}
+      .csf-events-heading:has(#csf-result-count[hidden])>div:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+      .csf-events-heading:has(#csf-result-count[hidden]) :is(#csf-surprise-more,#csf-decide-open){grid-row:1}
+      .csf-events-heading{margin-bottom:0}
+      .csf-home-options{align-items:stretch}
+      .csf-discovery-options:not([open])>summary{height:100%}
+      .csf-home-options .csf-discovery-options>summary{min-height:48px}
+      .csf-home-options .csf-new-year-shortcut:not([hidden]){min-height:48px;font-size:.82rem;flex-direction:column;flex-wrap:nowrap;overflow-wrap:anywhere}
+      #csf-list-composition{margin:0}
+      #csf-list-composition summary{font-size:.9rem}
+      .csf-tonight[data-nearby]{padding-block:5px}
+      .csf-tonight[data-nearby] h2{color:var(--text)}
+      .csf-tonight-event small{font-size:.8rem}
+      main .nav-shortcuts #btn-open-venues{background:linear-gradient(112deg,#fff1f6,#faf5ff);border:1px solid var(--border);color:var(--text);box-shadow:var(--csf-card-shadow)}
+      main .nav-shortcuts #btn-open-venues svg{color:#a62361}
+      html[data-csf-theme="dark"] main .nav-shortcuts #btn-open-venues{background:linear-gradient(112deg,#32233c,#222743)}
+      html[data-csf-theme="dark"] main .nav-shortcuts #btn-open-venues svg{color:#ffacd0}
+    }
   </style>
   <link rel="stylesheet" href="community.css?v=13">
 </head>
@@ -2125,7 +2189,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       </svg>
       <a class="csf-hero-kicker" href="eventi/cerignola.html" aria-label="Agenda degli eventi a Cerignola">Agenda degli eventi</a>
       <h1>Che Si Fa Cerignola</h1>
-      <p>Cerignola e dintorni · entro 50 km e appuntamenti fuori raggio.</p>
+      <p>Cerignola e dintorni · 50 km e oltre</p>
       <div class="stats-row">
         <span class="counter" id="event-counter" title="Eventi in programma">Caricamento…</span>
         <span class="live-pill" id="live-pill" style="display:none;">
@@ -2263,6 +2327,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     <div class="drawer-header"><div><h2 id="install-drawer-title">Installa Che Si Fa</h2><p>Porta l’app sulla schermata Home del telefono</p></div><button type="button" class="drawer-close-btn" id="close-install-drawer" aria-label="Chiudi installazione">✕</button></div>
     <div class="drawer-body">
       <div class="tour-tools">
+        <button type="button" id="feedback-open" aria-haspopup="dialog">Invia un suggerimento</button>
         <button type="button" id="tour-replay" aria-controls="csf-tour">Rivedi la guida</button>
         <label id="tour-exit-option" hidden style="display:none"><input type="checkbox" checked id="tour-confirm-exit"> Chiedi conferma prima di uscire</label>
       </div>
@@ -2353,6 +2418,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         <a href="eventi/hub-capodanno.html" data-csf-public-page="eventi/hub-capodanno.html">Capodanno</a>
         <a href="eventi/calendari.html">Calendari</a>
         <a href="collabora.html">Collabora con l’agenda</a>
+        <button type="button" class="csf-side-footer" id="feedback-footer" aria-haspopup="dialog">Invia un suggerimento</button>
         <a href="privacy.html">Privacy &amp; Cookie Policy</a>
         <a href="community-privacy.html#sicurezza-minori">Sicurezza e segnalazioni</a>
         <button type="button" class="csf-side-footer" id="csf-open-left">Scopri il territorio</button><button type="button" class="csf-side-footer" id="csf-open-right">Il tuo spazio</button>
@@ -4496,7 +4562,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         const orari=CsfEventTools.intervalloEvento(ev);
         return !orari||Date.parse(orari.end||orari.start)>=Date.now();
       });
-      const filtri=document.getElementById("csf-active-filters").textContent;
+      const filtri=document.getElementById("csf-active-filters").firstChild?.textContent||"";
       const contesto=filtri?filtri+". ":"";
       document.getElementById("csf-surprise-reset").hidden=!filtri;
       delete host.dataset.eventKey;
@@ -4707,6 +4773,10 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
           evento.titolo.slice(prefisso.length).trim() || evento.titolo : evento.titolo;
         const info = document.createElement("small");
         const data = vicina ? evento.dataTesto : testoDataEvento(evento);
+        if(vicina){
+          // La data estesa rimane nella riga dedicata.
+          nome.textContent=nome.textContent.replace(/\s+[-–]\s+(?:lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica) \d{1,2} [a-z]+ 20\d{2}$/i,"")||evento.titolo;
+        }
         info.textContent = [vicina ? evento.citta : "", evento.luogo, data].filter(Boolean).join(" · ");
         const freccia = document.createElement("span");
         freccia.setAttribute("aria-hidden", "true");
@@ -5750,10 +5820,20 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const riepilogo=document.getElementById("csf-active-filters");
       riepilogo.hidden=!attivi.length&&!queryRicerca.trim();
       riepilogo.textContent=(queryRicerca.trim()?"Ricerca: «"+queryRicerca.trim()+"»":"")+(attivi.length?(queryRicerca.trim()?" · ":"")+"Filtri attivi: "+attivi.join(" + "):"");
+      if(!riepilogo.hidden){
+        const clear=document.createElement("button");
+        clear.type="button";clear.textContent="Azzera filtri";
+        clear.onclick=()=>{
+          clearTimeout(timerRicerca);
+          queryRicerca=searchInput.value="";
+          impostaModalitaRapida("ALL");vaiAiRisultati();
+        };
+        riepilogo.append(" ",clear);
+      }
       const numEsperienze=filtrati.filter(ev=>ev.tipoContenuto==="esperienza").length;
       document.getElementById("csf-list-composition").hidden=!filtrati.length;
       const nEventi=filtrati.length-numEsperienze;
-      document.getElementById("csf-list-total").textContent=nEventi+(nEventi===1?" evento":" eventi")+" · "+numEsperienze+(numEsperienze===1?" esperienza":" esperienze");
+      document.getElementById("csf-list-total").textContent=nEventi+(nEventi===1?" evento":" eventi")+(numEsperienze?" · "+numEsperienze+(numEsperienze===1?" esperienza":" esperienze"):"");
       document.getElementById("csf-list-order").textContent=(fineDataSelezionata?"Capodanno del 31 dicembre e 1° gennaio con data confermata. Per data e ora in ogni zona, da Cerignola ai dintorni entro 50 km, poi fuori raggio.":"Per data e distanza. In Esplora hanno precedenza le prossime date a Cerignola.")+" I luoghi sono in una sezione separata.";
       const contestoRicerca=document.getElementById("csf-search-context"), criteri=[];
       if(queryRicerca.trim()){
@@ -5780,7 +5860,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       if(optionsStatus){
         const dateLabel = fineDataSelezionata ? "Capodanno" : dataSelezionata ? new Date(dataSelezionata+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"}) : filtroSmart==="TOMORROW" ? "Domani" : filtroSmart==="TONIGHT" ? "Stasera" : "Tutte le date";
         const areaLabel = [filtroAttivo.startsWith("CITY:")?filtroAttivo.slice(5):"",filtroRaggio==="ENTRO_25_KM"?"Entro 25 km":filtroRaggio==="RAGGIO_50_KM"?"Entro 50 km":"",filtroCategoria.startsWith("CAT:")?filtroCategoria.slice(4):""].filter(Boolean).join(" + ")||"Tutte le zone";
-        optionsStatus.textContent = dateLabel + " · " + areaLabel;
+        optionsStatus.textContent = dateLabel==="Tutte le date"&&areaLabel==="Tutte le zone"?"Date e zone":dateLabel+" · "+areaLabel;
       }
       const heading = document.getElementById("csf-events-title");
       if (heading) heading.textContent = modalitaRapida === "FAVORITES" ? "I tuoi salvati" : modalitaRapida === "WEEKEND" ? "Il tuo weekend" : filtroSmart === "TONIGHT" ? "Cosa fare stasera" : filtroSmart === "TOMORROW" ? "Cosa fare domani" : filtroSerate ? "Serate e movida" : fineDataSelezionata ? "Capodanno" : "Eventi da scoprire";
@@ -6052,9 +6132,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
           window.CsfMetrics?.record("csf_event_share",ev);
           condividiContenuto(
             ev.titolo,
-            ev.tipoContenuto === "esperienza"
-              ? `🌿 *${ev.titolo}*\n📍 ${ev.luogo}\n${ev.dataTesto}\n\nScopri idee per il tempo libero su Che Si Fa Cerignola:`
-              : `📅 *${ev.titolo}*\n🗓 ${testoDataEvento(ev)}\n📍 ${ev.luogo}\n\nTutti gli eventi su Che Si Fa Cerignola:`,
+            [ev.titolo,testoDataEvento(ev),[ev.luogo,ev.citta].filter(Boolean).join(", ")].filter(Boolean).join("\n"),
             CsfEventTools.shareUrl(ev,pagineEventoPubbliche,APP_URL)
           );
         };
@@ -6095,6 +6173,13 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
           pagina.dataset.csfPublicPage = "eventi/" + CsfEventTools.id(ev) + ".html";
           collegaPaginaPubblica(pagina);
           actions.appendChild(pagina);
+          const correction=document.createElement("button");
+          correction.type="button";correction.className="btn btn-soft csf-correction";
+          correction.textContent="Segnala un errore";
+          correction.setAttribute("aria-label","Segnala un errore in "+ev.titolo);
+          correction.setAttribute("aria-haspopup","dialog");
+          correction.onclick=()=>apriFeedback(ev);
+          actions.append(correction);
         }
         for(const entita of seguitiEvento(ev)){
           const pulsante=document.createElement("button");
@@ -6174,6 +6259,21 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     window.addEventListener("online",()=>aggiornaArchivio(true));
     setInterval(()=>{if(!document.hidden){aggiornaDataCorrente();aggiornaBadgeTemporali();}},60000);
     setInterval(()=>{if(!document.hidden){aggiornaDataCorrente();aggiornaArchivio();}},INTERVALLO_AGGIORNAMENTO_MS);
+    function riferimentoFeedback(ev){
+      const url=new URL(CsfEventTools.shareUrl(ev,pagineEventoPubbliche,APP_URL));
+      url.searchParams.delete("apri");
+      return {title:ev.titolo,url:url.href,label:[ev.titolo,ev.citta,testoDataEvento(ev)].filter(Boolean).join(" · ")};
+    }
+    function apriFeedback(ev){
+      if(!window.CsfFeedback||typeof HTMLDialogElement==="undefined"){
+        mostraToast("Aggiorna la pagina per aprire i suggerimenti.");return;
+      }
+      if(ev)CsfFeedback.apri(riferimentoFeedback(ev));
+      else CsfFeedback.apri(null,tuttiEventiAttivi.filter(x=>x.tipoContenuto!=="esperienza").map(riferimentoFeedback));
+    }
+    for(const id of ["feedback-open","feedback-footer"]){
+      document.getElementById(id).onclick=()=>apriFeedback();
+    }
     // La guida è nel flusso della pagina. Nessun blocco di scorrimento o di riproduzione.
     (function installaGuida(){
       const el=id=>document.getElementById(id);
