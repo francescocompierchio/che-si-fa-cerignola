@@ -1433,6 +1433,31 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.evaluate(()=>{for(let i=tuttiEventiAttivi.length-1;i>=0;i--)if(tuttiEventiAttivi[i].titolo.startsWith("Test Gospel "))tuttiEventiAttivi.splice(i,1);renderEventi();});
     await allFilter.click();
     await page.evaluate(()=>{const i=tuttiEventiAttivi.findIndex(ev=>ev.titolo==="Test filtro serale");if(i>=0)tuttiEventiAttivi.splice(i,1);renderEventi();});
+    // Capodanno: interpreta anche tutti e tre i termini senza preposizione.
+    await page.evaluate(()=>{
+      const fixture={tipoContenuto:"evento",titolo:"Capodanno Test CSF",citta:"Cerignola",categoria:"Locali & Serate",dataInizio:dateCapodanno()[0],dataFine:dateCapodanno()[0],dataTesto:"Ore 21:00",luogo:"Sala test",descrizione:"Festa di Capodanno",costo:"Prezzo su richiesta",fonteUrl:"https://example.test/ny"};
+      tuttiEventiAttivi.push(fixture,{...fixture,titolo:"Capodanno Test CSF Foggia",citta:"Foggia",costo:"Gratuito su prenotazione"},{...fixture,titolo:"Capodanno Test CSF fuori data",dataInizio:spostaGiorniISO(fixture.dataInizio,-1),dataFine:spostaGiorniISO(fixture.dataInizio,-1),costo:"Gratis"});
+      renderEventi();
+    });
+    const searchNY=page.locator("#search-input");
+    await searchNY.fill("capodanno gratis cerignola");
+    await page.locator(".empty-state").waitFor();
+    assert.match(await page.locator("#csf-search-context").textContent(),/Capodanno.*Gratis.*Cerignola/i);
+    assert.match(await page.locator(".empty-state").textContent(),/Nessun evento di Capodanno con ingresso gratuito confermato a Cerignola/i);
+    assert.match(await page.locator(".empty-state").textContent(),/Capodanno Test CSF/);
+    await page.getByRole("button",{name:/Vedi i .* eventi di Capodanno a Cerignola/}).click();
+    assert.equal(await page.locator("#events-container details").filter({hasText:"Capodanno Test CSF fuori data"}).count(),0);
+    assert.equal(await page.locator("#events-container details").filter({hasText:"Capodanno Test CSF"}).count(),1);
+    await searchNY.fill("capodanno gratis cerignola");
+    await page.locator(".empty-state").waitFor();
+    await page.getByRole("button",{name:"Vedi Capodanno gratis entro 50 km"}).click();
+    assert.equal(await page.locator("#events-container details").filter({hasText:"Capodanno Test CSF Foggia"}).count(),1);
+    assert.equal(await page.locator("#events-container details").filter({hasText:"Capodanno Test CSF fuori data"}).count(),0);
+    assert.equal(await page.evaluate(()=>CsfEventTools.prezzo({costo:"Gratuito su prenotazione"}).min),0);
+    assert.equal(await page.evaluate(()=>CsfEventTools.prezzo({costo:"Prezzo su richiesta"}).min),null);
+    await searchNY.fill("");
+    await page.evaluate(()=>{for(let i=tuttiEventiAttivi.length-1;i>=0;i--)if(tuttiEventiAttivi[i].titolo.startsWith("Capodanno Test CSF"))tuttiEventiAttivi.splice(i,1);renderEventi();});
+    await allFilter.click();
     // Una data oltre la settimana deve essere consultabile e mostrare solo eventi di quel giorno.
     await page.locator("#agenda-future-date").fill("2026-12-31");
     assert.ok(await page.locator("#events-container details").filter({hasText:"Capodanno in Piazza"}).count(),"Evento futuro già presente");
@@ -1459,7 +1484,11 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.deepEqual(popupCapodanno,[],"Capodanno cambia periodo senza popup");
     assert.equal(await capodannoRapido.getAttribute("aria-pressed"),"true");
     assert.equal(await page.locator("#agenda-new-year").getAttribute("aria-pressed"),"true");
-    assert.equal(await page.locator("#csf-new-year-count").textContent(),await page.locator("#events-container details").count()+" eventi");
+    {
+      const shownCount=await page.locator("#events-container details").count();
+      const totalCount=await page.evaluate(()=>eventiCapodanno(tuttiEventiAttivi,...dateCapodanno()).length);
+      assert.equal(await page.locator("#csf-new-year-count").textContent(),shownCount+(shownCount===1?" evento":" eventi")+(shownCount!==totalCount?" su "+totalCount:""));
+    }
     await page.locator("#csf-discovery-options").evaluate(el=>el.open=true);
     assert.ok(await page.locator("#events-container details").filter({hasText:"Regiohotel Manfredi"}).count(),"Cenoni e pranzi di Capodanno");
     assert.ok(await page.locator("#events-container details").filter({hasText:"Capodanno in Piazza"}).count(),"Include feste in piazza");
@@ -1485,7 +1514,11 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.ok(await page.locator("#events-container details").filter({hasText:"La Notte di Hermes"}).count(),"Hermes a Cerignola");
     assert.equal(await page.locator("#events-container details").filter({hasText:"Menù di Capodanno – Ossobuco"}).count(),0,"Ossobuco: giorno non confermato, fuori dal filtro Capodanno");
     assert.ok(await page.evaluate(()=>tuttiEventiAttivi.some(ev=>ev.titolo.includes("Menù di Capodanno – Ossobuco"))),"Ossobuco rimane nell’agenda generale");
-    assert.equal(await page.locator("#csf-new-year-count").textContent(),await page.locator("#events-container details").count()+" eventi");
+    {
+      const shownCount=await page.locator("#events-container details").count();
+      const totalCount=await page.evaluate(()=>eventiCapodanno(tuttiEventiAttivi,...dateCapodanno()).length);
+      assert.equal(await page.locator("#csf-new-year-count").textContent(),shownCount+(shownCount===1?" evento":" eventi")+(shownCount!==totalCount?" su "+totalCount:""));
+    }
     await allFilter.click();
     await page.locator("#clear-selected-date").click();
     assert.equal(await page.locator("#agenda-date-buttons button").count(),7);

@@ -57,6 +57,7 @@ function strumenti(){
    if(/^(?:ingresso (?:riservato ai soci|solo su invito)|biglietto in prevendita|pacchetto con pernottamento, tariffa da confermare)$/i.test(t))return {label:t,min:null};
    if(/^gratuit[oa]; alcuni incontri a numero chiuso$/i.test(t))return {label:"Gratis · alcuni incontri a numero chiuso",min:0};
    if(/^gratis con prenotazione$/i.test(t))return {label:"Gratis · prenotazione per i posti a sedere",min:0};
+   if(/^(?:gratis|gratuit[oa]|ingresso gratuito) su prenotazione$/i.test(t))return {label:"Gratis · su prenotazione",min:0};
    if(/^a pagamento · tutto esaurito$/i.test(t))return {label:"A pagamento · tutto esaurito",min:null};
    if(/^prezzo non indicato · contattare il locale$/i.test(t))return {label:"Prezzo su richiesta",min:null};
    if(/^(?:prezzo )?su richiesta\b/i.test(t))return {label:"Prezzo su richiesta",min:null};
