@@ -651,6 +651,23 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-24-radio-star-sp
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:trani-2026-12-24-natale-in-piazza-marconi-a-trani-una-vigilia-tra-music
+ a-danza-e-gastronomia@chesifacerignola
+DTSTAMP:20261222T000000Z
+DTSTART:20261224T093000Z
+SUMMARY:Natale in Piazza Marconi\, a Trani una Vigilia tra musica\, danza e
+  gastronomia – Trani
+LOCATION:Piazza Marconi\, Trani
+DESCRIPTION:giovedì 24 dicembre 2026 · Ore 10:30\nIl 24 dicembre\, dalle 
+ 10:30\, una giornata di festa organizzata da Futura APS\nAccesso: Prezzo d
+ a verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://c
+ hesifacerignola.it/eventi/trani-2026-12-24-natale-in-piazza-marconi-a-tran
+ i-una-vigilia-tra-musica-danza-e-gastronomia.html
+URL:https://chesifacerignola.it/eventi/trani-2026-12-24-natale-in-piazza-ma
+ rconi-a-trani-una-vigilia-tra-musica-danza-e-gastronomia.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-12-24-aspettando-natale-live-e-dj-set-in-cinque-piazze-e-
  strade@chesifacerignola
 DTSTAMP:20261222T000000Z
@@ -2311,6 +2328,23 @@ DESCRIPTION:martedì 29 dicembre 2026 · Orario da confermare\nA Palazzo Fo
  9-natale-a-palazzo-laboratori-per-bambini-e-famiglie.html
 URL:https://chesifacerignola.it/eventi/cerignola-2026-12-29-natale-a-palazz
  o-laboratori-per-bambini-e-famiglie.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:trinitapoli-2026-12-29-concerto-di-capodanno@chesifacerignola
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:CONCERTO DI CAPODANNO – Trinitapoli
+LOCATION:Auditorium dell' Assunta Trinitapoli
+DESCRIPTION:martedì 29 dicembre 2026 · Orario da confermare\n✨ La grand
+ e musica saluta il 2026 con l’Orchestra Filarmonica Pugliese! 🎶 Il 29
+  dicembre\, l’atmosfera delle feste si accende con le emozioni della gra
+ nde musica!\nAccesso: Gratis\nVerifica variazioni\, orari e fonte nella sc
+ heda.\nhttps://chesifacerignola.it/eventi/trinitapoli-2026-12-29-concerto-
+ di-capodanno.html
+URL:https://chesifacerignola.it/eventi/trinitapoli-2026-12-29-concerto-di-c
+ apodanno.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -4550,21 +4584,19 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2027-05-01-pranzo-del-1-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca-gianni-ciardo-e-franco-f
- errante@chesifacerignola
+UID:cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca@chesifacerignola
 DTSTAMP:20261222T000000Z
-DTSTART:20270506T190000Z
-SUMMARY:L’uomo dal fiore in bocca – Gianni Ciardo e Franco Ferrante –
-  Cerignola
-LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
-DESCRIPTION:giovedì 6 maggio 2027 · Ore 21:00\nA chiudere la stagione è 
- L’uomo dal fiore in bocca di Luigi Pirandello\, con Gianni Ciardo e Fran
- co Ferrante e la regia dello stesso Ciardo.\nAccesso: A pagamento · impor
- to da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps
- ://chesifacerignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fiore-in-boc
- ca-gianni-ciardo-e-franco-ferrante.html
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:L’UOMO DAL FIORE IN BOCCA – Cerignola
+LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
+ te\, Piazza G. Matteotti\, 1\, Cerignola
+DESCRIPTION:giovedì 6 maggio 2027 · Orario da confermare\nL’UOMO DAL FI
+ ORE IN BOCCA presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso: 1
+ 2 €\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifac
+ erignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fior
- e-in-bocca-gianni-ciardo-e-franco-ferrante.html
+ e-in-bocca.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
