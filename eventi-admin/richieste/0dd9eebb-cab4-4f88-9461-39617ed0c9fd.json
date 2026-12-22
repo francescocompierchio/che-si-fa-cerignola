@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "0dd9eebb-cab4-4f88-9461-39617ed0c9fd",
+  "action": "inserisci",
+  "event": {
+    "titolo": "La Tombele Ceregnuloine – Tombolata di Comunità",
+    "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Biblioteca di Comunità Nicola Zingarelli",
+    "dataInizio": "2026-12-22",
+    "dataFine": "2026-12-22",
+    "dataTesto": "Ore 17:30",
+    "indirizzoMappa": "Via Cesare Battisti 11-13, Cerignola",
+    "descrizione": "Tombolata della comunità con la tombola cerignolana di Ripalta Grillo (Tigrì), immagini e storie del territorio. Nuova data confermata dal Comune. Info e prenotazioni: 0885 410355.",
+    "costo": "Gratuito su prenotazione",
+    "fonteUrl": "https://comune.cerignola.fg.it/vivere-il-comune/eventi/la-tombele-ceregnuloine-2/",
+    "inEvidenza": false
+  },
+  "poster": "b676eacc604009de0a3c27c8aca0cb49d02b0c55bbe37143b35bd09c104a5e57"
+}
