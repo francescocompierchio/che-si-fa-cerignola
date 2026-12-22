@@ -121,8 +121,14 @@ RETTIFICHE_NY_RAW = (
     b":100644 100644 297c5fdb64fd475f6ab39a468cd8724adba3e7ed eb094d5b528846f2a135ab9d7fff5973266e708f M\0tests/seo-integrity.cjs\0"
 )
 
+
+# Proposta #507: riconciliazioni documentate e cinque URL brevi.
+QUALITA_DIC22_BRANCH = "sviluppo/agenda-qualita-20261222"
+QUALITA_DIC22_RAW = b':100644 100644 ae545c1e2f64bb5895c2bbaf21c1d88989b3ba8a c5c483a33d342b4f01a3e68ca67dee85eeeda421 M\x00agenda-editoriale.js\x00:000000 100644 0000000000000000000000000000000000000000 375c4ad4d653173dcbd86194d46495bf867e9929 A\x00calendari/index.html\x00:000000 100644 0000000000000000000000000000000000000000 22c61ed516b7319768cab340aeb8ec2ab939dc31 A\x00cerignola/index.html\x00:100644 100644 337fb8f6080d86ebc86ea669444ed604664bb261 22b9c4ea32f85ffb9ee0a570bb8e88db92aa6562 M\x00genera_pagine_eventi.js\x00:000000 100644 0000000000000000000000000000000000000000 106f06bdacc3edd4c290c8b92fce870a59964f4a A\x00hub-capodanno/index.html\x00:000000 100644 0000000000000000000000000000000000000000 9da721a2772fa945c2a928c359b7d448ab0bf74d A\x00hub-serate/index.html\x00:000000 100644 0000000000000000000000000000000000000000 21fbcd0ceaf04e471b02393730184ebb707583cf A\x00oggi/index.html\x00:100644 100644 eb094d5b528846f2a135ab9d7fff5973266e708f 6478dd1c5e37646ae984e767f5610c7eeaa2156c M\x00tests/seo-integrity.cjs\x00'
+
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
+    qualita_dic22 = branch == QUALITA_DIC22_BRANCH and raw == QUALITA_DIC22_RAW
     rettifiche_ny = branch == RETTIFICHE_NY_BRANCH and raw == RETTIFICHE_NY_RAW
     audit = branch == AUDIT_BRANCH and hashlib.sha256(raw).hexdigest() == AUDIT_DIFF
     rtdb = branch == RTDB_BRANCH and hashlib.sha256(raw).hexdigest() == RTDB_DIFF
@@ -166,7 +172,7 @@ def validate_raw(raw, branch=""):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
         if ((path not in ALLOWED and not migration and not counters and not moderation and
-             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit and not rettifiche_ny) or new != "100644" or
+             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit and not rettifiche_ny and not qualita_dic22) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
                 path in changed):
             raise ValueError("Modifica fuori perimetro: " + repr(path))
