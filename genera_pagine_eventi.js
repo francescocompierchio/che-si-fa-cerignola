@@ -181,6 +181,14 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
    if(dest&&!files[path]&&!alias.some(x=>x.path===path)&&(seen.has(coppia.rinvia[2])||precedenti.includes(path.slice(7))))
      alias.push({path,canonical:dest.url,title:CsfEventTools.titoloVisibile(dest.ev)});
  }
+ // URL già condivisi per le due rettifiche del 22 dicembre, anche dopo un nuovo ciclo.
+ for(const [oldId,newId,fonte] of [
+   ["foggia-2026-12-31-capodanno-in-piazza-cavour-musica-e-dj-set","foggia-2026-12-30-salmo-dj-set-concerto-di-fine-anno","https://www.pmeventiconcerti.it/eventi_2025/salmo-dj-set-foggia-30-dicembre-2026/"],
+   ["barletta-2026-12-31-barletta-capodanno-al-curci-dado-angelo-mellone-e-andrea-perroni","barletta-2026-12-31-capodanno-al-curci-dado-angelo-mellone-e-andrea-perroni","https://www.pugliaculture.it/evento/il-ripetente-mezzanotte-dautore/"]
+ ]){
+   const dest=rows.find(x=>CsfEventTools.id(x.ev)===newId&&x.ev.fonteUrl===fonte),path="eventi/"+oldId+".html";
+   if(dest&&!files[path]&&!alias.some(x=>x.path===path))alias.push({path,canonical:dest.url,title:CsfEventTools.titoloVisibile(dest.ev)});
+ }
  for(const a of alias){files[a.path]=`<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${esc(a.canonical)}"><meta http-equiv="refresh" content="0;url=${esc(a.canonical)}"><title>${esc(a.title)}</title></head><body><p>Evento unificato: <a href="${esc(a.canonical)}">apri la scheda aggiornata</a>.</p></body></html>\n`;}
  const dataOrdine=ev=>(ev.dataInizio<oggi?oggi:ev.dataInizio)+"T"+(CsfEventTools.fasciaOraria(ev)?.[0]||"23:59");
  rows.sort((a,b)=>dataOrdine(a.ev).localeCompare(dataOrdine(b.ev))||
