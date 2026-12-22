@@ -1084,4 +1084,21 @@ URL:https://chesifacerignola.it/eventi/andria-2027-01-06-epifania-con-karao
  k-all-officina.html
 TRANSP:TRANSPARENT
 END:VEVENT
+BEGIN:VEVENT
+UID:barletta-2027-01-08-serata-quiz-il-cervellone-umami-pizza@chesifacerign
+ ola
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Serata quiz Il Cervellone – UMAMI PIZZA – Barletta
+LOCATION:UMAMI PIZZA\, Barletta
+DESCRIPTION:venerdì 8 gennaio 2027 · Orario da confermare\nQuiz dal vivo 
+ Il Cervellone. Orari e modalità di accesso da verificare presso il locale
+ .\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte nell
+ a scheda.\nhttps://chesifacerignola.it/eventi/barletta-2027-01-08-serata-q
+ uiz-il-cervellone-umami-pizza.html
+URL:https://chesifacerignola.it/eventi/barletta-2027-01-08-serata-quiz-il-c
+ ervellone-umami-pizza.html
+TRANSP:TRANSPARENT
+END:VEVENT
 END:VCALENDAR

@@ -3986,6 +3986,23 @@ URL:https://chesifacerignola.it/eventi/barletta-2027-01-08-barletta-a-casa-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2027-01-08-serata-quiz-il-cervellone-umami-pizza@chesifacerign
+ ola
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Serata quiz Il Cervellone – UMAMI PIZZA – Barletta
+LOCATION:UMAMI PIZZA\, Barletta
+DESCRIPTION:venerdì 8 gennaio 2027 · Orario da confermare\nQuiz dal vivo 
+ Il Cervellone. Orari e modalità di accesso da verificare presso il locale
+ .\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte nell
+ a scheda.\nhttps://chesifacerignola.it/eventi/barletta-2027-01-08-serata-q
+ uiz-il-cervellone-umami-pizza.html
+URL:https://chesifacerignola.it/eventi/barletta-2027-01-08-serata-quiz-il-c
+ ervellone-umami-pizza.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:manfredonia-2027-01-13-la-bambola-e-la-bambina@chesifacerignola
 DTSTAMP:20261222T000000Z
 DTSTART:20270113T090000Z
@@ -4269,7 +4286,7 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2027-03-12-arrivano-i-du
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:manfredonia-2027-03-15-manfredonia-nini-e-la-balena@chesifacerignola
+UID:manfredonia-2027-03-15-nini-e-la-balena@chesifacerignola
 DTSTAMP:20261222T000000Z
 DTSTART:20270315T090000Z
 SUMMARY:Ninì e la Balena – Manfredonia
@@ -4278,9 +4295,9 @@ DESCRIPTION:lunedì 15 marzo 2027 · Ore 10:00\nNinì e la Balena della Com
  pagnia Crest\, con Michelangelo Campanale e Antonella Ruggiero\, è uno de
  gli appuntamenti dedicati alle scuole.\nAccesso: Prezzo da verificare\nVer
  ifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.i
- t/eventi/manfredonia-2027-03-15-manfredonia-nini-e-la-balena.html
-URL:https://chesifacerignola.it/eventi/manfredonia-2027-03-15-manfredonia-n
- ini-e-la-balena.html
+ t/eventi/manfredonia-2027-03-15-nini-e-la-balena.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2027-03-15-nini-e-la-bal
+ ena.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -4302,8 +4319,8 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-03-16-malinconico-mod
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:manfredonia-2027-03-20-manfredonia-dittico-africano-c-era-una-volta-l-a
- frica-racconto-personale@chesifacerignola
+UID:manfredonia-2027-03-20-dittico-africano-c-era-una-volta-l-africa-raccon
+ to-personale@chesifacerignola
 DTSTAMP:20261222T000000Z
 DTSTART:20270320T200000Z
 SUMMARY:Dittico Africano – C’era una volta l’Africa\, Racconto person
@@ -4313,14 +4330,14 @@ DESCRIPTION:sabato 20 marzo 2027 · Ore 21:00\nDittico Africano riunisce
  “C’era una volta l’Africa” e “Racconto personale”\, due spetta
  coli della compagnia Bottega degli Apocrifi.\nAccesso: A pagamento · impo
  rto da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttp
- s://chesifacerignola.it/eventi/manfredonia-2027-03-20-manfredonia-dittico-
- africano-c-era-una-volta-l-africa-racconto-personale.html
-URL:https://chesifacerignola.it/eventi/manfredonia-2027-03-20-manfredonia-d
- ittico-africano-c-era-una-volta-l-africa-racconto-personale.html
+ s://chesifacerignola.it/eventi/manfredonia-2027-03-20-dittico-africano-c-e
+ ra-una-volta-l-africa-racconto-personale.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2027-03-20-dittico-afric
+ ano-c-era-una-volta-l-africa-racconto-personale.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:manfredonia-2027-03-21-manfredonia-la-bicicletta-rossa@chesifacerignola
+UID:manfredonia-2027-03-21-la-bicicletta-rossa@chesifacerignola
 DTSTAMP:20261222T000000Z
 DTSTART:20270321T170000Z
 SUMMARY:La bicicletta rossa – Manfredonia
@@ -4329,10 +4346,10 @@ DESCRIPTION:domenica 21 marzo 2027 · Ore 18:00\nLa bicicletta rossa della
  Compagnia Principio Attivo Teatro\, con la regia di Giuseppe Semeraro\, pr
  osegue il calendario domenicale di “Con gli occhi aperti”.\nAccesso: A
   pagamento · importo da verificare\nVerifica variazioni\, orari e fonte n
- ella scheda.\nhttps://chesifacerignola.it/eventi/manfredonia-2027-03-21-ma
- nfredonia-la-bicicletta-rossa.html
-URL:https://chesifacerignola.it/eventi/manfredonia-2027-03-21-manfredonia-l
- a-bicicletta-rossa.html
+ ella scheda.\nhttps://chesifacerignola.it/eventi/manfredonia-2027-03-21-la
+ -bicicletta-rossa.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2027-03-21-la-bicicletta
+ -rossa.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

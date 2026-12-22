@@ -263,7 +263,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338995.html"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -275,7 +274,8 @@
     "indirizzoMappa": "Via Bruno, 10, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Dr. Why. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it"
+    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it",
+    "raccoltaAutomatica": true
   },
   {
     "raccoltaAutomatica": true,
@@ -1741,6 +1741,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335516.html"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Locali & Serate",
+    "titolo": "Serata quiz Il Cervellone – UMAMI PIZZA",
+    "dataTesto": "Ven 08 Gen 2027",
+    "dataInizio": "2027-01-08",
+    "dataFine": "2027-01-08",
+    "luogo": "UMAMI PIZZA",
+    "indirizzoMappa": "UMAMI PIZZA, Barletta",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=22&eventid=200794",
+    "raccoltaAutomatica": true
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/335502_20261103_164919.jpg",
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
@@ -2043,7 +2058,7 @@
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "Manfredonia | Ninì e la Balena",
+    "titolo": "Ninì e la Balena",
     "dataTesto": "Lun 15 Mar 2027",
     "dataInizio": "2027-03-15",
     "dataFine": "2027-03-15",
@@ -2073,7 +2088,7 @@
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "Manfredonia | Dittico Africano – C’era una volta l’Africa, Racconto personale",
+    "titolo": "Dittico Africano – C’era una volta l’Africa, Racconto personale",
     "dataTesto": "Sab 20 Mar 2027",
     "dataInizio": "2027-03-20",
     "dataFine": "2027-03-20",
@@ -2088,7 +2103,7 @@
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "Manfredonia | La bicicletta rossa",
+    "titolo": "La bicicletta rossa",
     "dataTesto": "Dom 21 Mar 2027",
     "dataInizio": "2027-03-21",
     "dataFine": "2027-03-21",
