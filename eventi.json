@@ -184,20 +184,19 @@
     "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=6&eventid=200608"
   },
   {
-    "prenotazioniUrl": "https://iltaccodibacco.it/puglia/eventi/341420.html",
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341420_20261221_182500.jpg",
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-a-violet-pine-live-2026-12-23.webp",
     "tipoContenuto": "evento",
     "citta": "Barletta",
-    "categoria": "Musica & Concerti",
-    "titolo": "A Violet Pine Live!",
-    "dataTesto": "Mer 23 Dic 2026",
+    "categoria": "Locali & Serate",
+    "titolo": "A Violet Pine live",
+    "dataTesto": "Mer 23 Dic 2026 · Ore 21:30",
     "dataInizio": "2026-12-23",
     "dataFine": "2026-12-23",
     "luogo": "Caffè Letterario",
-    "indirizzoMappa": "Caffè Letterario, Via Geremia di Scanno, 94, Barletta",
-    "costo": "Gratuito",
-    "descrizione": "A VIOLET PINE live presents “Nothing Safe” \"Nothing Safe\" è il nuovo, quinto disco degli AVP, il terzo dalla line up rinnovata con Again del 2019. Dopo l'esperimento shoegaze a due chitarre di Crown Shyness del 2022…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341420.html"
+    "indirizzoMappa": "Caffè Letterario, Via Geremia di Scanno 94, Barletta, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/a-violet-pine-live/"
   },
   {
     "organizzatore": "Tucson Saloon Pub",
@@ -278,6 +277,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/338995.html"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Foggia",
     "categoria": "Locali & Serate",
@@ -289,8 +289,7 @@
     "indirizzoMappa": "Via Bruno, 10, Foggia",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Dr. Why. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://rankings.drwhyquizlive.com/events/pub/6ab2891a7796b034e4d06c9d?lang=it"
   },
   {
     "raccoltaAutomatica": true,
@@ -401,19 +400,19 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/radio-star-speciale-vigilia-con-teo-valentini-erny-dj-set-sottoscala-caffe-manfredonia-24-dicembre-2026/"
   },
   {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341584_20261221_110243.jpg",
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-sanda-vigilia-andrisound-mat-toni-e-amarena-2026-12-24.webp",
     "tipoContenuto": "evento",
     "citta": "Andria",
-    "categoria": "Sagre & Food",
-    "titolo": "SANDA VIGILIA · Andrisound + MAT|TONI + Amarena",
-    "dataTesto": "Gio 24 Dic 2026",
+    "categoria": "Locali & Serate",
+    "titolo": "Sanda Vigilia – Andrisound, Mat|Toni e Amarena",
+    "dataTesto": "Gio 24 Dic 2026 · Ore 14:00",
     "dataInizio": "2026-12-24",
     "dataFine": "2026-12-24",
     "luogo": "Officina San Domenico",
-    "indirizzoMappa": "Officina San Domenico, via Sant'Angelo dei Meli, 36, Andria",
-    "costo": "3 €",
-    "descrizione": "🥂 SANDA VIGILIA · Andrisound + MAT|TONI + Amarena La camicia buona del cenone quest’anno la mettiamo a mezzogiorno. Vale la pena vedere come se la cava con le pettole e, soprattutto, come balla. 🪩 Giovedì 24 dicembre ci…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341584.html"
+    "indirizzoMappa": "Officina San Domenico, Via Sant’Angelo dei Meli 36, Andria, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/sanda-vigilia-andrisound-mattoni-e-amarena/"
   },
   {
     "raccoltaAutomatica": true,
@@ -444,6 +443,36 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
     "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=11&eventid=200679"
+  },
+  {
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-vigilia-con-narrow-2026-12-24.webp",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Locali & Serate",
+    "titolo": "Vigilia con Narrow",
+    "dataTesto": "Gio 24 Dic 2026 · Ore 11:30",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "luogo": "Caffè Letterario",
+    "indirizzoMappa": "Caffè Letterario, Via Geremia di Scanno 94, Barletta, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/vigilia-con-narrow/"
+  },
+  {
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-vigilia-da-bubbles-2026-12-24.webp",
+    "tipoContenuto": "evento",
+    "citta": "Trani",
+    "categoria": "Locali & Serate",
+    "titolo": "Vigilia da Bubbles",
+    "dataTesto": "Gio 24 Dic 2026 · Ore 12:00",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "luogo": "Bubbles",
+    "indirizzoMappa": "Bubbles, Piazza della Repubblica, Trani, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/vigilia-da-bubbles/"
   },
   {
     "contattoPrenotazioni": "0881 548109",
@@ -2370,19 +2399,18 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331619.html"
   },
   {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/04/331614_20260928_111430.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "Kaos. La vita è quantica – Luca Perri",
+    "titolo": "LA VITA È QUANTICA",
     "dataTesto": "Sab 17 Apr 2027",
     "dataInizio": "2027-04-17",
     "dataFine": "2027-04-17",
-    "luogo": "Teatro Mercadante",
-    "indirizzoMappa": "Teatro Mercadante, P.zza Matteotti, 1, Cerignola",
-    "costo": "A pagamento",
-    "descrizione": "Luca Perri conduce il pubblico in Kaos. La vita è quantica, un viaggio tra fisica quantistica e biologia quantistica. Lo spettacolo intreccia scienza, meraviglia e interrogativi sulla realtà, proponendo una divulgazione…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331614.html"
+    "luogo": "Teatro Comunale S. Mercadante",
+    "indirizzoMappa": "Teatro Comunale Saverio Mercadante, Piazza G. Matteotti, 1, Cerignola",
+    "costo": "€ 12",
+    "descrizione": "LA VITA È QUANTICA presso Teatro Comunale S. Mercadante (Cerignola).",
+    "fonteUrl": "https://www.pugliaculture.it/evento/la-vita-e-quantica/"
   },
   {
     "tipoContenuto": "evento",
@@ -2427,18 +2455,19 @@
     "fonteUrl": "https://manfredoniaeventi.com/evento/pranzo-del-1-maggio-con-dj-set-di-daniele-marasco-calamarando-manfredonia-1-maggio-2026/"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/05/331615_20260928_111439.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "L’UOMO DAL FIORE IN BOCCA",
+    "titolo": "L’uomo dal fiore in bocca – Gianni Ciardo e Franco Ferrante",
     "dataTesto": "Gio 06 Mag 2027",
     "dataInizio": "2027-05-06",
     "dataFine": "2027-05-06",
-    "luogo": "Teatro Comunale S. Mercadante",
-    "indirizzoMappa": "Teatro Comunale Saverio Mercadante, Piazza G. Matteotti, 1, Cerignola",
-    "costo": "€ 12",
-    "descrizione": "L’UOMO DAL FIORE IN BOCCA presso Teatro Comunale S. Mercadante (Cerignola).",
-    "fonteUrl": "https://www.pugliaculture.it/evento/luomo-dal-fiore-in-bocca/"
+    "luogo": "Teatro Mercadante",
+    "indirizzoMappa": "Teatro Mercadante, P.zza Matteotti, 1, Cerignola",
+    "costo": "A pagamento",
+    "descrizione": "A chiudere la stagione è L’uomo dal fiore in bocca di Luigi Pirandello, con Gianni Ciardo e Franco Ferrante e la regia dello stesso Ciardo. Un incontro casuale in un bar vicino alla stazione diventa l’occasione per…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331615.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/",
