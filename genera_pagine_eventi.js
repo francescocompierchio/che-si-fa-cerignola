@@ -79,7 +79,7 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  if(!ev||ev.tipoContenuto==="esperienza"||!date(ev.dataInizio)||!date(ev.dataFine)||ev.dataFine<oggi||ev.dataFine<ev.dataInizio||!ev.titolo||!ev.citta||!ev.luogo||(!manuale&&!safe(ev.fonteUrl))||String(ev.categoria||"").toLowerCase().includes("cultura"))continue;
  candidati.push({ev,manuale,stato});
  }
- const {rinvii,rettifiche}=editoriale.riconcilia(candidati.filter(x=>x.stato!=="nascosto").map(x=>x.ev));
+ const {rinvii,rettifiche}=editoriale.riconcilia(candidati.filter(x=>x.stato!=="nascosto").map(x=>x.ev),oggi);
  const fonte=(ev,singola=false)=>{
    const url=safe(ev.fonteUrl);
    if(!url)return '<span class="muted">Fonte esterna non disponibile</span>';
@@ -175,7 +175,11 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  }
  // Mantieni il rinvio anche nei cicli successivi se rimane solo la fonte primaria.
  for(const coppia of editoriale.coppie){
-   const dest=rows.find(x=>x.ev.fonteUrl===coppia.conserva[0]&&CsfEventTools.id(x.ev)===coppia.conserva[2]);
+   let dest=rows.find(x=>x.ev.fonteUrl===coppia.conserva[0]&&CsfEventTools.id(x.ev)===coppia.conserva[2]);
+   if(!dest&&coppia.replicaRichiesta&&oggi>coppia.data){
+     const [d,fonte,sede,id]=coppia.replicaRichiesta;
+     dest=rows.find(x=>x.ev.dataInizio===d&&x.ev.fonteUrl===fonte&&x.ev.luogo===sede&&CsfEventTools.id(x.ev)===id);
+   }
    const path="eventi/"+coppia.rinvia[2]+".html";
    if(!dest&&rimossi.has("eventi/"+coppia.conserva[2]+".html")&&!files[path])alias.push({path,canonical:base+"eventi/"+coppia.conserva[2]+".html",title:"Evento in revisione"});
    if(dest&&!files[path]&&!alias.some(x=>x.path===path)&&(seen.has(coppia.rinvia[2])||precedenti.includes(path.slice(7))))

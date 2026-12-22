@@ -327,7 +327,7 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
     ["Concerto di Natale con Ceralacca live + aftershow - Domenica 20 Dicembre 2026", "L'Altra Scena – Concerto di Natale con Ceralacca Band"],
     ["Futura – Reznik / Dirty Channels", "Futura con Reznik"],
     ["New Year's Eve – Capodanno 2027 al Divine Club", "New Year’s Eve – Red Carpet"]];
-  for(const [i,p] of coppie.entries()){
+  for(const [i,p] of coppie.slice(0,titoli.length).entries()){
     const [a,b]=[p.conserva,p.rinvia].map(([fonteUrl,luogo],j)=>({...esempio,titolo:titoli[i][j],citta:p.comune,
       dataInizio:p.data||"2026-12-12",dataFine:p.data||"2026-12-12",dataTesto:j&&p.oraRinviataAssente?"":"Ore "+(j&&p.oraSecondaria||p.ora),fonteUrl,luogo}));
     assert.equal(riconcilia([b]).rinvii.size,0);
@@ -454,4 +454,74 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
  assert.ok(second["eventi/"+u.id(oldSalmo)+".html"].includes('http-equiv="refresh"'));
  const sameTitleOtherYear={...oldCurci,dataInizio:"2027-12-31",dataFine:"2027-12-31"};
  assert.equal(require("../agenda-editoriale.js").revisiona(sameTitleOtherYear).ev.costo,"Ingresso libero");
+}
+
+{
+ const {coppie,riconcilia,revisiona}=require("../agenda-editoriale.js");
+ const titoli=[
+   ["La Sanda Vigilia – Andrisound, MAT|TONI e Amarena999","SANDA VIGILIA · Andrisound + MAT|TONI + Amarena"],
+   ["Crudo Sound – Reality Grey, The Oneiric Tide e Susta’s","CRUDO SOUND Vol. 11"],
+   ["Aldolà Chivalà – Concerto di Santo Stefano","CONCERTI A CORTE · Aldolà Chivalà live + o! michello!"],
+   ["Natale con Francesco – Presepe vivente nel centro storico","Trani | Presepe Vivente 21ª Edizione: \"Natale con Francesco\""]
+ ];
+ for(const [i,p] of coppie.slice(8,12).entries()){
+   const [a,b]=[p.conserva,p.rinvia].map(([fonteUrl,luogo],j)=>({titolo:titoli[i][j],citta:p.comune,categoria:"Musica & Concerti",tipoContenuto:"evento",
+      dataInizio:p.data,dataFine:j&&p.dataFineRinviata||p.data,dataTesto:j?"":"Ore "+p.ora,fonteUrl,luogo,costo:j?"A pagamento":"",descrizione:"Evento con programma pubblicato"}));
+   assert.equal(u.id(a),p.conserva[2]);
+   assert.equal(u.id(b),p.rinvia[2]);
+   const replica=p.replicaRichiesta?{...a,dataInizio:"2026-12-27",dataFine:"2026-12-27"}:null;
+   const input=replica?[a,b,replica]:[a,b];
+   assert.equal(riconcilia([b]).rinvii.size,0);
+   assert.equal(riconcilia(input.map(x=>x===b?{...b,luogo:"Altra sede"}:x)).rinvii.size,0);
+   const pgs=archivioPubblico.prepara(input,[],[],"2026-12-22",[],[],[]).pagine;
+   const righe=JSON.parse(pgs["eventi/agenda.json"]);
+   assert.equal(righe.length,replica?2:1);
+   assert.ok(pgs["eventi/"+u.id(b)+".html"].includes('content="0;url='+base+"eventi/"+u.id(a)+'.html"'));
+   assert.ok(!pgs["sitemap.xml"].includes(u.id(b)));
+   if(replica){
+     assert.ok(righe.some(x=>x.dataInizio==="2026-12-26")&&righe.some(x=>x.dataInizio==="2026-12-27"));
+     assert.equal(riconcilia([a,b],"2026-12-22").rinvii.size,0,"Non sopprimere il solo record che copre anche il 27");
+     assert.equal(riconcilia([b,replica],"2026-12-22").rinvii.size,0,"Non sopprimere il 26 ancora futuro");
+     const dopo=genera([b,replica],[],"2026-12-27",[u.id(b)+".html"]);
+     assert.ok(dopo["eventi/"+u.id(b)+".html"].includes('content="0;url='+base+"eventi/"+u.id(replica)+'.html"'));
+   }
+ }
+ const storici=[
+   ["Il sangue mai lavato","2027-03-31","https://comune.cerignola.fg.it/vivere-il-comune/eventi/il-sangue-mai-lavato/"],
+   ["Workshop gratuito 5 minuti e inizio","2027-06-09","https://comune.cerignola.fg.it/vivere-il-comune/eventi/workshop-gratuito-5-minuti-e-inizio/"]
+ ];
+ for(const [titolo,data,fonteUrl] of storici){
+   const x={titolo,citta:"Cerignola",luogo:"Sala",dataInizio:data,dataFine:data,fonteUrl};
+   assert.match(revisiona(x).motivo,/Edizione storica/);
+   assert.doesNotMatch(revisiona({...x,dataInizio:"2028-03-31",dataFine:"2028-03-31"}).motivo||"",/Edizione storica/);
+ }
+}
+
+{
+ const fs=require("node:fs");
+ const targets={"cerignola":"/eventi/cerignola.html","hub-serate":"/eventi/hub-serate.html","hub-capodanno":"/eventi/hub-capodanno.html","calendari":"/eventi/calendari.html","oggi":"/?vista=oggi"};
+ for(const [name,path] of Object.entries(targets)){
+   const h=fs.readFileSync(name+"/index.html","utf8");
+   assert.ok(h.includes('http-equiv="refresh" content="0;url=https://chesifacerignola.it'+path+'"'));
+   assert.ok(h.includes('href="https://chesifacerignola.it'+path+'"'));
+   assert.ok(h.includes('name="robots" content="noindex,follow"'));
+   assert.ok(!h.includes("github.io"));
+ }
+ assert.ok(fs.readFileSync("index.html","utf8").includes('urlParams.get("vista")==="oggi"'));
+}
+{
+ const {riconcilia,coppie}=require("../agenda-editoriale.js");
+ const p=coppie.at(-1),locandina="https://chesifacerignola.it/locandine/admin/circo-fixture.jpg";
+ const a={titolo:"Circo Città di Roma – spettacoli delle feste",tipoContenuto:"evento",categoria:"Famiglie & Bambini",citta:"Cerignola",luogo:"Circo Città di Roma",dataInizio:"2026-12-25",dataFine:"2026-12-29",dataTesto:p.testoConserva,fonteUrl:p.conserva[0],descrizione:"Spettacoli delle feste; riposo nelle date previste.",costo:"Debutto 8 € totali online"};
+ const b={...a,titolo:"Circo Città di Roma – Debutto natalizio e K-Pop Tribute",dataFine:a.dataInizio,dataTesto:"Ore 19:30",fonteUrl:p.rinvia[0],locandinaUrl:locandina};
+ const c={...a,dataInizio:"2027-01-01",dataFine:"2027-01-04",dataTesto:"1–4 gennaio · ogni giorno alle 17:00 e 19:30"};
+ const d={...a,dataInizio:"2027-01-06",dataFine:"2027-01-10",dataTesto:"6–10 gennaio · ogni giorno alle 17:00 e 19:30"};
+ const x=riconcilia([a,b,c,d],"2026-12-22");
+ assert.equal(x.rinvii.get(b),a);
+ for(const e of [a,c,d])assert.equal(x.rettifiche.get(e).locandinaUrl,locandina);
+ assert.equal(riconcilia([b,c,d],"2026-12-22").rinvii.size,0);
+ assert.equal(riconcilia([{...a,dataFine:"2026-12-26"},b,c,d],"2026-12-22").rinvii.size,0);
+ const out=archivioPubblico.prepara([a,b,c,d],[],[],"2026-12-22",[],[],[]).pagine;
+ assert.equal(JSON.parse(out["eventi/agenda.json"]).length,3);
+ assert.ok(out["eventi/"+u.id(b)+".html"].includes('content="0;url='+base+"eventi/"+u.id(a)+'.html"'));
 }
