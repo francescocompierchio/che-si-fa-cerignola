@@ -17,7 +17,7 @@
   </script>
   <script src="app-extras.js?v=5"></script>
   <script src="quick-report.js?v=6"></script>
-  <script src="metrics.js?v=36"></script>
+  <script src="metrics.js?v=37"></script>
 
   <meta charset="UTF-8" />
   <script>
@@ -1865,6 +1865,18 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
 @media(max-width:600px){
   #csf-consent:not([hidden]){right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 100px - env(safe-area-inset-bottom,0px));padding:12px!important}
 }
+/* Visualizzazioni per periodo: fascia compatta, separata dai tre badge originali. */
+.views-periods[hidden]{display:none!important}
+.views-periods{margin:8px auto 0;max-width:520px;color:#fff;text-align:center}
+.views-period-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.views-period-grid>div{border:1px solid #ffffff36;background:#0e24485e;border-radius:10px;padding:5px 3px;min-width:0}
+.views-period-grid small,.views-period-grid strong{display:block;color:#fff;line-height:1.15;overflow-wrap:anywhere}
+.views-period-grid small{font-size:.68rem}
+.views-period-grid strong{font-size:.91rem;margin-top:3px;font-variant-numeric:tabular-nums}
+.hero .views-period-trend{font-size:.75rem;line-height:1.25;color:#fff;margin:5px 0 0}
+.hero .views-period-trend strong{color:#ffe096;font-variant-numeric:tabular-nums}
+.hero .views-period-note{font-size:.66rem;line-height:1.2;color:#edf4ff;margin:3px auto 0;max-width:500px}
+@media(min-width:768px){.views-period-grid>div{padding:7px}.views-period-grid small{font-size:.75rem}.views-period-grid strong{font-size:1rem}}
 </style>
   <style>
     @media(max-width:600px){
@@ -2189,6 +2201,15 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
           <span title="1.367 visualizzazioni storiche GA4 fino al 24 novembre 2026 (possibili accessi admin inclusi) + aperture rilevate da Firebase dal 25 novembre, esclusi i dispositivi admin riconosciuti. Non persone uniche.">👁 <strong id="total-views-count">0</strong> visualizzazioni</span>
         </span>
       </div>
+      <section id="views-periods" class="views-periods" aria-label="Visualizzazioni per periodo" hidden>
+        <div class="views-period-grid">
+          <div><small>Oggi</small><strong id="views-today">in raccolta</strong></div>
+          <div><small>Ultimi 7 giorni</small><strong id="views-seven">in raccolta</strong></div>
+          <div><small>Ultimi 30 giorni</small><strong id="views-thirty">in raccolta</strong></div>
+        </div>
+        <p class="views-period-trend">Trend settimanale <strong id="views-trend">in raccolta</strong></p>
+        <p class="views-period-note">Aperture, non persone uniche · ora italiana, oggi incluso. Intervalli: storico incompleto. Trend: 7 giorni conclusi vs i 7 precedenti.</p>
+      </section>
     </div>
   </header>
 

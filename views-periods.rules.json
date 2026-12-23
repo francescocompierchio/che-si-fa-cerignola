@@ -1,0 +1,18 @@
+{
+  "rules": {
+    "periodiVisualizzazioni": {
+      ".read": true,
+      "meta": {".write": false},
+      "anchors": {".write": false},
+      "tracked": {
+        ".write": "root.child('statistiche/periodiVisualizzazioni/meta').exists() && newData.isNumber() && newData.getPriority() === null && newData.val() <= 9007199254739624 && newData.val() == (data.exists() ? data.val() + 1 : 1) && newData.parent().parent().child('visualizzazioniTotali').val() == (root.child('statistiche/visualizzazioniTotali').exists() ? root.child('statistiche/visualizzazioniTotali').val() + 1 : 1) && newData.parent().child('hours').child(((now - now % 3600000) / 3600000) + '').val() == (root.child('statistiche/periodiVisualizzazioni/hours').child(((now - now % 3600000) / 3600000) + '').exists() ? root.child('statistiche/periodiVisualizzazioni/hours').child(((now - now % 3600000) / 3600000) + '').val() + 1 : 1)"
+      },
+      "hours": {
+        "$hour": {
+          ".write": "root.child('statistiche/periodiVisualizzazioni/meta').exists() && $hour == (((now - now % 3600000) / 3600000) + '') && newData.isNumber() && newData.getPriority() === null && newData.val() <= 9007199254739624 && newData.val() == (data.exists() ? data.val() + 1 : 1) && newData.parent().parent().child('tracked').val() == (root.child('statistiche/periodiVisualizzazioni/tracked').exists() ? root.child('statistiche/periodiVisualizzazioni/tracked').val() + 1 : 1) && newData.parent().parent().parent().child('visualizzazioniTotali').val() == (root.child('statistiche/visualizzazioniTotali').exists() ? root.child('statistiche/visualizzazioniTotali').val() + 1 : 1)"
+        }
+      },
+      "$other": {".write": false}
+    }
+  }
+}
