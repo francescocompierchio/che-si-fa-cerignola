@@ -35,11 +35,19 @@ def main():
     with tempfile.TemporaryDirectory(dir=ROOT) as temp:
         for track in tracks:
             ident = track["id"]
-            if ident in seen or ident not in ["da-da-da-da-da-de-de-de-de-by-ende-dot-app","deep-house-underscore-006-by-ende-dot-app","shut-the-fuck-up-by-ende-dot-app"]:
+            authorized_artists = {"da-da-da-da-da-de-de-de-de-by-ende-dot-app": "Sascha Ende",
+                                  "deep-house-underscore-006-by-ende-dot-app": "Sascha Ende",
+                                  "shut-the-fuck-up-by-ende-dot-app": "Sascha Ende",
+                                  "cascada-by-1000-handz": "1000 Handz",
+                                  "dance-dance-by-1000-handz": "1000 Handz"}
+            authorized_sources = {'cascada-by-1000-handz': 'https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-dancehouse-instrumentals/cascada/', 'dance-dance-by-1000-handz': 'https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-dancehouse-instrumentals/dance-dance/'}
+            if ident in seen or ident not in authorized_artists:
                 raise ValueError("ID non autorizzato")
             seen.add(ident)
-            if track.get("artist") != "Sascha Ende" or track.get("license") != LICENSE:
+            if track.get("artist") != authorized_artists[ident] or track.get("license") != LICENSE:
                 raise ValueError("Licenza/autore inattesi")
+            if ident in authorized_sources and track.get("source") != authorized_sources[ident]:
+                raise ValueError("Fonte inattesa: " + ident)
             source = ROOT / (ident + ".mp3")
             original_sha = digest(source)
             if original_sha != track.get("sha256"):

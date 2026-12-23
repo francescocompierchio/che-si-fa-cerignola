@@ -3,7 +3,7 @@ const {chromium,webkit,devices}=require("playwright");
 const assert=require("node:assert/strict");
 const fs=require("node:fs"),crypto=require("node:crypto");
 const playlist=JSON.parse(fs.readFileSync("audio/playlist-v2.json","utf8"));
-assert.deepEqual(playlist.tracks.map(t=>t.id),["deep-house-underscore-006-by-ende-dot-app"]);
+assert.deepEqual(playlist.tracks.map(t=>t.id),["cascada-by-1000-handz","dance-dance-by-1000-handz"]);
 assert.ok(playlist.tracks.every(t=>t.license==="https://creativecommons.org/licenses/by/4.0/"));
 const fallback=fs.readFileSync("event-page.js","utf8").match(/const local=(\[[\s\S]*?\]);/);
 assert.ok(fallback,"Playlist immediata presente");
@@ -43,7 +43,7 @@ for(const track of playlist.tracks){
       await p.waitForFunction(({src,single})=>{const a=document.getElementById("csf-music-audio");return single?a.src===src&&!a.paused&&a.currentTime>.1&&a.currentTime<5:a.src!==src;},{src:before,single:playlist.tracks.length===1});
       await p.waitForFunction(()=>document.querySelector("#csf-music-toggle").dataset.musicState==="playing",null,{timeout:25000});
       assert.ok(await p.locator(".csf-music-credits").isVisible());
-      assert.match(await p.locator(".csf-music-credits").textContent(),/Sascha Ende/);
+      assert.match(await p.locator(".csf-music-credits").textContent(),/1000 Handz/);
       await button.tap();
       await p.waitForFunction(()=>document.querySelector("#csf-music-toggle").dataset.musicState==="off");
       assert.equal(await p.evaluate(()=>localStorage.getItem("csf_music_v1")),"off");
