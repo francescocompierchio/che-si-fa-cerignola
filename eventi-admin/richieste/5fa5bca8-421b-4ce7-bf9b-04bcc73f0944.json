@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "5fa5bca8-421b-4ce7-bf9b-04bcc73f0944",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Dado Show – Mercadante che ride",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "luogo": "Teatro Comunale Saverio Mercadante",
+    "dataInizio": "2027-01-02",
+    "dataFine": "2027-01-02",
+    "dataTesto": "02/01/2027 · Ore 19:00",
+    "indirizzoMappa": "Piazza Matteotti 1, Cerignola (FG)",
+    "descrizione": "Cabaret tra musica e parodie nella rassegna natalizia. Ingresso gratuito fino a esaurimento posti, prenotazione obbligatoria su Eventbrite dal 23 dicembre, massimo due posti per indirizzo e-mail. Disponibilità da verificare.",
+    "costo": "Gratis · prenotazione obbligatoria",
+    "fonteUrl": "https://www.foggiareporter.it/merignola-al-mercadante-tre-serate-gratuite-di-cabaret.html",
+    "inEvidenza": false
+  }
+}
