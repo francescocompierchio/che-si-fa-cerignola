@@ -2083,6 +2083,16 @@ async function verificaVigilia(browser){
       await p.locator("#csf-vigilia-summary").waitFor({state:"visible"});
       assert.doesNotMatch(await p.locator("#csf-vigilia-summary").innerText(),/un solo|attualmente pubblicati/i);
       assert.equal(await p.locator("#csf-vigilia-summary").getByRole("link",{name:"Scopri la Vigilia in città e nei dintorni"}).getAttribute("href"),"?q=vigilia%20cerignola");
+      assert.equal(await p.locator(".csf-new-year-hub-link").innerText(),"Guida Capodanno ›");
+      const primaScheda=p.locator("#events-container details").first();
+      assert.ok(await primaScheda.locator(".meta-top").isVisible());
+      assert.ok(await primaScheda.locator(".csf-card-city").isHidden());
+      await primaScheda.locator("summary").click({position:{x:12,y:12}});
+      assert.ok(await primaScheda.locator(".csf-card-city").isVisible());
+      const night=p.locator('[data-smart-filter="NIGHT"]'),tonight=p.locator('[data-smart-filter="TONIGHT"]'),free=p.locator('[data-smart-filter="FREE"]');
+      const colore=loc=>loc.evaluate(el=>getComputedStyle(el).backgroundColor);
+      assert.equal(await colore(night),await colore(free));assert.equal(await colore(tonight),await colore(free));
+      await night.click();assert.equal(await night.getAttribute("aria-pressed"),"true");assert.notEqual(await colore(night),await colore(free));
       await p.goto(base+"?q=vigilia%20cerignola");
       await p.locator("#events-container details").filter({hasText:"Xmas in Plaza"}).waitFor();
       assert.match(await p.locator("#csf-search-context").innerText(),/Vigilia di Natale.*24 dicembre.*Cerignola/);
