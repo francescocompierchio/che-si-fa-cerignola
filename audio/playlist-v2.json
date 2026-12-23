@@ -1,28 +1,28 @@
 {
   "tracks": [
     {
-      "id": "cascada-by-1000-handz",
-      "title": "Cascada",
-      "artist": "1000 Handz",
-      "source": "https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-dancehouse-instrumentals/cascada/",
+      "id": "body-in-motion-by-ende-dot-app",
+      "title": "Body in Motion",
+      "artist": "Sascha Ende",
+      "source": "https://ende.app/en/song/13346-body-in-motion",
       "license": "https://creativecommons.org/licenses/by/4.0/",
-      "year": 2026,
-      "sha256": "ad57dfd67111565dc9938e083b2ee3783287a076c43c5b1aa058b563d44a806f",
-      "originalSha256": "999990eb8258665ebb20c215108489bd1bd8a82678c079f0208e7120d638b9f6",
+      "year": 2025,
+      "sha256": "33fafb843c5d72620b281c1b9a542e74ceb5da200f9063ddf5b601cb6eaa6deb",
+      "originalSha256": "372574c745121b535b812223ec214935843af1dd931910ccfce432b8435131e1",
       "encoding": "mp3-128k-stereo-v1",
-      "durationSeconds": 161.254
+      "durationSeconds": 180.888
     },
     {
-      "id": "dance-dance-by-1000-handz",
-      "title": "Dance Dance",
-      "artist": "1000 Handz",
-      "source": "https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-dancehouse-instrumentals/dance-dance/",
+      "id": "we-own-the-night-by-ende-dot-app",
+      "title": "We Own The Night",
+      "artist": "Sascha Ende",
+      "source": "https://ende.app/en/song/12972-we-own-the-night",
       "license": "https://creativecommons.org/licenses/by/4.0/",
-      "year": 2026,
-      "sha256": "1da273addbe2bea5a028aaf0a65b8eb8a691c99e585e2568e9281cf2c466e6f8",
-      "originalSha256": "20aeb4dfcf3eefb06e0c1e5cd4cf87d0e89027ed1d6665918a96c17fc40376a7",
+      "year": 2025,
+      "sha256": "4810267ca9a15051bd900b39e7e8b716cb7f9b74923e4ed72c9af3dfa32b1aee",
+      "originalSha256": "8f35025961b92a8beb9c0c20c0efd6bd03c8854870b8ab0e218624caf852654b",
       "encoding": "mp3-128k-stereo-v1",
-      "durationSeconds": 118.23
+      "durationSeconds": 191.4
     }
   ]
 }

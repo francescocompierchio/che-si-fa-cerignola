@@ -1,3 +1,11 @@
+# Playlist Dance Pop — Sascha Ende (2025)
+
+Brani completi forniti dal fondatore, ricodificati MP3 128 kbps stereo senza tagli. Licenza CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ — condizioni dell’autore: https://ende.app/standard-license. Ricodifica senza tagli con attenuazione di 4,5 dB per limitare i picchi. Sottofondo di Che Si Fa Cerignola, non servizio di distribuzione musicale.
+
+- Body in Motion — Sascha Ende (https://ende.app/) — https://ende.app/en/song/13346-body-in-motion
+- We Own The Night — Sascha Ende (https://ende.app/) — https://ende.app/en/song/12972-we-own-the-night
+
+## Playlist precedente
 # Playlist Dance & House — 1000 Handz (2026)
 
 Registrazioni integrali pubblicate dall’autore su Free Music Archive, attribuzione 1000Handz.com, licenza CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Ricodifica MP3 128 kbps stereo senza tagli.

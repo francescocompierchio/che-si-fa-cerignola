@@ -181,16 +181,16 @@
   const root=new URL("audio/",document.currentScript?.src||document.baseURI);
   const local=[
   {
-    "id": "cascada-by-1000-handz",
-    "title": "Cascada",
-    "artist": "1000 Handz",
-    "source": "https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-dancehouse-instrumentals/cascada/"
+    "id": "body-in-motion-by-ende-dot-app",
+    "title": "Body in Motion",
+    "artist": "Sascha Ende",
+    "source": "https://ende.app/en/song/13346-body-in-motion"
   },
   {
-    "id": "dance-dance-by-1000-handz",
-    "title": "Dance Dance",
-    "artist": "1000 Handz",
-    "source": "https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-dancehouse-instrumentals/dance-dance/"
+    "id": "we-own-the-night-by-ende-dot-app",
+    "title": "We Own The Night",
+    "artist": "Sascha Ende",
+    "source": "https://ende.app/en/song/12972-we-own-the-night"
   }
 ];
   let tracks=local.slice(),index=0,media=null,button=null,credits=null,enabled=true,pending=false,playing=false,error=false,attempt=0,failed=0;
@@ -214,6 +214,8 @@
     const pool=remaining(list).filter(id=>id!==last);
     if(!pool.length)pool.push(...list.map(t=>t.id).filter(id=>id!==last));
     openingPending=true;
+    // Prima installazione della playlist: rispetta il primo brano scelto; poi ruota senza ripetizioni.
+    if(!list.some(t=>t.id===last))return list[0].id;
     return pool[Math.floor(Math.random()*pool.length)]||list[0].id;
   }
   function confirmOpening(){
