@@ -183,3 +183,20 @@ html[data-csf-theme="light"] #csfc-panel{--chat-bg:#eaf0fa;--chat-ink:#142c4c;--
 #csfc-feed .csfc-bubble:not(:has(.csfc-row button))>.csfc-message-actions:not([open]){
   position:absolute;right:3px;top:3px
 }
+/* Primo accesso: una conferma compatta anziché una stanza vuota.
+   Se si apre il menu sicurezza torna disponibile tutta l'altezza del pannello. */
+#csfc-panel:has(>form:not([hidden]) #csfc-rules-acceptance:not([hidden])):not(:has(.csfc-safety[open])){
+  height:auto;top:auto
+}
+#csfc-panel:has(>form:not([hidden]) #csfc-rules-acceptance:not([hidden])):not(:has(.csfc-safety[open])) #csfc-feed{
+  flex:0 0 auto;min-height:0;padding:10px 12px 2px;background-image:none
+}
+#csfc-panel:has(>form:not([hidden]) #csfc-rules-acceptance:not([hidden])) #csfc-feed .csfc-empty{
+  width:100%;max-width:none;margin:0;padding:4px 0;text-align:left;
+  background:transparent;color:var(--chat-ink);box-shadow:none;font-size:12px;line-height:1.4
+}
+#csfc-panel>form:has(#csfc-rules-acceptance:not([hidden])){padding:7px 12px 12px}
+/* Le informazioni sono link di servizio, non un avviso ingombrante. */
+#csfc-panel .csfc-note{background:var(--chat-bubble);color:var(--chat-muted)}
+#csfc-panel .csfc-note small,#csfc-panel .csfc-safety>summary{color:var(--chat-muted)}
+#csfc-panel>form:has(#csfc-rules-acceptance:not([hidden])) .csfc-acceptance{box-sizing:border-box}
