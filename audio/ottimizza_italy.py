@@ -39,8 +39,12 @@ def main():
                                   "deep-house-underscore-006-by-ende-dot-app": "Sascha Ende",
                                   "shut-the-fuck-up-by-ende-dot-app": "Sascha Ende",
                                   "cascada-by-1000-handz": "1000 Handz",
-                                  "dance-dance-by-1000-handz": "1000 Handz"}
-            authorized_sources = {'cascada-by-1000-handz': 'https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-dancehouse-instrumentals/cascada/', 'dance-dance-by-1000-handz': 'https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-dancehouse-instrumentals/dance-dance/'}
+                                  "dance-dance-by-1000-handz": "1000 Handz",
+                                  "body-in-motion-by-ende-dot-app": "Sascha Ende",
+                                  "we-own-the-night-by-ende-dot-app": "Sascha Ende"}
+            authorized_sources = {'cascada-by-1000-handz': 'https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-dancehouse-instrumentals/cascada/', 'dance-dance-by-1000-handz': 'https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-dancehouse-instrumentals/dance-dance/',
+                                  'body-in-motion-by-ende-dot-app': 'https://ende.app/en/song/13346-body-in-motion',
+                                  'we-own-the-night-by-ende-dot-app': 'https://ende.app/en/song/12972-we-own-the-night'}
             if ident in seen or ident not in authorized_artists:
                 raise ValueError("ID non autorizzato")
             seen.add(ident)
@@ -64,10 +68,11 @@ def main():
             if track.get("encoding"):
                 raise ValueError("Ricodifica precedente sconosciuta: " + ident)
             dest = Path(temp) / source.name
+            gain = ["-af", "volume=-4.5dB"] if ident in {"body-in-motion-by-ende-dot-app", "we-own-the-night-by-ende-dot-app"} else []
             subprocess.run([
                 "ffmpeg", "-v", "error", "-nostdin", "-y", "-i", str(source),
                 "-map", "0:a:0", "-vn", "-map_metadata", "0",
-                "-c:a", "libmp3lame", "-b:a", "128k", str(dest)],
+                *gain, "-c:a", "libmp3lame", "-b:a", "128k", str(dest)],
                 check=True, timeout=120)
             encoded = probe(dest)
             if encoded[:2] != original[:2] or abs(encoded[2] - original[2]) > 0.15:

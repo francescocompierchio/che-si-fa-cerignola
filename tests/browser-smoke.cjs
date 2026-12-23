@@ -12,7 +12,7 @@ async function verificaAutoplayRotazione(){
     assert.ok(lista.length>=1&&lista.every(t=>!/fuck|shit/i.test(t.id+" "+t.title)&&t.license==="https://creativecommons.org/licenses/by/4.0/"));
     assert.ok(!/shut-the-fuck-up/i.test(await readFile("event-page.js","utf8")),"Nessun fallback esplicito");
     const ids=lista.map(t=>t.id);
-    assert.deepEqual(ids,["cascada-by-1000-handz","dance-dance-by-1000-handz"],"Solo il brano scelto dal titolare");
+    assert.deepEqual(ids,["body-in-motion-by-ende-dot-app","we-own-the-night-by-ende-dot-app"],"Solo il brano scelto dal titolare");
     // Le evaluate di Chromium possono simulare un'attivazione: misura dal documento,
     // prima di qualsiasi evaluate o azione Playwright, al primo avanzamento reale del brano.
     await page.addInitScript(()=>{
@@ -39,6 +39,7 @@ async function verificaAutoplayRotazione(){
       assert.equal(proof.activated,false,"Riproduzione effettiva senza gesto quando permessa");
       tracks.push(new URL(proof.src).pathname.split("/").pop().replace(/\.mp3$/,""));
     }
+    assert.equal(tracks[0],ids[0],"Prima apertura: Body in Motion");
     assert.equal(new Set(tracks.slice(0,ids.length)).size,ids.length,"Tutti i brani ruotano a ogni apertura");
     assert.ok(tracks.every((id,i)=>ids.includes(id)&&(!i||ids.length===1||id!==tracks[i-1])),"Nessuna ripetizione tra aperture consecutive");
     // Ritorno immediato in PWA, anche senza ricaricare il documento.
