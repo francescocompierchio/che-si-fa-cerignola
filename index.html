@@ -1226,6 +1226,12 @@ html[data-csf-theme="dark"] .agenda-more input{color-scheme:dark}
 .agenda-special{flex:1 1 auto;cursor:pointer;white-space:nowrap}
 .agenda-special[aria-pressed="true"]{background:var(--accent);color:#fff}
 .agenda-selected-info{margin:10px 0 0;font-size:.77rem;color:var(--muted);font-weight:650}
+.csf-new-year-hub-link{grid-column:1/-1;justify-self:end;font-size:.78rem;color:var(--text);text-decoration:underline;text-underline-offset:2px;line-height:1.35}
+#csf-vigilia-summary,#csf-vigilia-nearby{padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font-size:.87rem;line-height:1.4}
+#csf-vigilia-summary h3,#csf-vigilia-nearby h3{margin:0 0 5px;font-size:.93rem}
+#csf-vigilia-summary p,#csf-vigilia-nearby ul{margin:0 0 6px}
+#csf-vigilia-nearby li+li{margin-top:5px}
+#csf-vigilia-nearby a{color:inherit;text-decoration:underline}
 
 /* Agenda compatta: nessuna seconda riga di ordinamento, bersagli di tocco >=44px. */
 .discovery-toolbar{margin-bottom:8px}
@@ -2233,7 +2239,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     <div class="filters" id="filters"></div>
     </div></details>
     <button type="button" id="csf-new-year-shortcut" class="csf-new-year-shortcut" aria-pressed="false" hidden><span><svg aria-hidden="true" style="vertical-align:-3px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3M4 9h.1M9 4h.1M15 4h.1M20 9h.1M20 15h.1M15 20h.1M9 20h.1M4 15h.1"/><circle cx="12" cy="12" r="1.2"/></svg> Capodanno <span id="csf-new-year-year"></span></span><small id="csf-new-year-count"></small></button>
-    <a class="btn btn-soft" href="eventi/hub-capodanno.html">Capodanno 2027 a Cerignola e dintorni</a>
+    <a class="csf-new-year-hub-link" href="eventi/hub-capodanno.html">Capodanno 2027 a Cerignola e dintorni</a>
     </div>
     <div class="csf-events-heading"><div><h2 id="csf-events-title">Eventi da scoprire</h2></div><span id="csf-result-count" role="status" hidden></span><button type="button" class="discovery-btn" id="csf-surprise-more">🎲 Sorprendimi</button><button type="button" class="csf-decide" id="csf-decide-open" aria-haspopup="dialog">✦ Decidi per me</button></div>
     <p id="csf-search-context" hidden></p>

@@ -121,8 +121,13 @@ RETTIFICHE_NY_RAW = (
     b":100644 100644 297c5fdb64fd475f6ab39a468cd8724adba3e7ed eb094d5b528846f2a135ab9d7fff5973266e708f M\0tests/seo-integrity.cjs\0"
 )
 
+# Proposta #510: perimetro esatto della qualità agenda del 23 dicembre.
+QUALITA_DIC23_BRANCH = "sviluppo/agenda-qualita-20261223"
+QUALITA_DIC23_RAW = b':100644 100644 ae545c1e2f64bb5895c2bbaf21c1d88989b3ba8a fb50e3e8149af160daa1329dc9bd858db8ee11bb M\x00agenda-editoriale.js\x00:000000 100644 0000000000000000000000000000000000000000 375c4ad4d653173dcbd86194d46495bf867e9929 A\x00calendari/index.html\x00:000000 100644 0000000000000000000000000000000000000000 106f06bdacc3edd4c290c8b92fce870a59964f4a A\x00capodanno-2026-27/index.html\x00:000000 100644 0000000000000000000000000000000000000000 22c61ed516b7319768cab340aeb8ec2ab939dc31 A\x00cerignola/index.html\x00:100644 100644 b61d26a9fea0bebe96b8f7eca6323ad38911979f 40171082241af913c3752f0688d048967608510c M\x00event-tools.js\x00:100644 100644 337fb8f6080d86ebc86ea669444ed604664bb261 1e45a3fb3c8c7455ce5c1095c6a876e3e3db8357 M\x00genera_pagine_eventi.js\x00:000000 100644 0000000000000000000000000000000000000000 106f06bdacc3edd4c290c8b92fce870a59964f4a A\x00hub-capodanno/index.html\x00:000000 100644 0000000000000000000000000000000000000000 9da721a2772fa945c2a928c359b7d448ab0bf74d A\x00hub-serate/index.html\x00:000000 100644 0000000000000000000000000000000000000000 21fbcd0ceaf04e471b02393730184ebb707583cf A\x00oggi/index.html\x00:100644 100644 eb094d5b528846f2a135ab9d7fff5973266e708f 4d390c40e2557a931fed80d91d287b1fe133bdb8 M\x00tests/seo-integrity.cjs\x00'
+
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
+    qualita_dic23 = branch == QUALITA_DIC23_BRANCH and raw == QUALITA_DIC23_RAW
     rettifiche_ny = branch == RETTIFICHE_NY_BRANCH and raw == RETTIFICHE_NY_RAW
     audit = branch == AUDIT_BRANCH and hashlib.sha256(raw).hexdigest() == AUDIT_DIFF
     rtdb = branch == RTDB_BRANCH and hashlib.sha256(raw).hexdigest() == RTDB_DIFF
@@ -166,7 +171,7 @@ def validate_raw(raw, branch=""):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
         if ((path not in ALLOWED and not migration and not counters and not moderation and
-             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit and not rettifiche_ny) or new != "100644" or
+             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit and not rettifiche_ny and not qualita_dic23) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
                 path in changed):
             raise ValueError("Modifica fuori perimetro: " + repr(path))
