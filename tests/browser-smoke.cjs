@@ -74,10 +74,12 @@ async function verificaAutoplayRotazione(){
     if(ids.length<=2)assert.equal(song,queued);
     const credits=await page.locator(".csf-music-credits").textContent();
     assert.ok(credits.includes(lista.find(t=>song.endsWith("/"+t.id+".mp3")).title)&&credits.includes("CC BY 4.0"));
+    await page.evaluate(()=>{document.getElementById("csf-music-audio").currentTime=30;});
     await page.evaluate(()=>location.assign("/tests/music-fixture.html?interno=1"));
     await page.waitForURL("**/music-fixture.html?interno=1");
     assert.equal(await page.locator("#csf-music-audio").getAttribute("src"),song);
     await page.waitForFunction(()=>document.getElementById("csf-music-toggle").dataset.musicState==="playing");
+    await page.waitForFunction(()=>document.getElementById("csf-music-audio").currentTime>=29);
     console.log("OK riapertura app, visita bloccata, crediti e link interno.");
     await page.locator("#csf-music-toggle").click();
     await page.reload();
@@ -949,6 +951,7 @@ async function verificaStaseraCerignola(browser, errors) {
   try {
     await verificaGuidaAndroid(browser);
     await verificaVillaggi(browser);
+    await verificaVigilia(browser);
     const page = await browser.newPage({viewport:{width:393,height:852},isMobile:true,hasTouch:true,serviceWorkers:"block",timezoneId:"Europe/Rome",userAgent:"Mozilla/5.0 (Linux; Android 16; Pixel 9; wv) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36"});
     const errors = []; page.on("pageerror", e => errors.push(e.message));
     await page.route("**/*", r => r.request().url().startsWith("http://127.0.0.1:8765/") ? r.continue() : r.abort());
@@ -2067,4 +2070,44 @@ async function verificaGuidaAndroid(browser){
       assert.equal(await back(),"exit");
     }finally{await p.close();}
   }
+}
+
+async function verificaVigilia(browser){
+  const base="http://127.0.0.1:8765/";
+  for(const viewport of [{width:393,height:852},{width:1280,height:800}]){
+    const p=await browser.newPage({viewport,serviceWorkers:"block"});
+    try{
+      await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+      await p.clock.setFixedTime(new Date("2026-12-23T09:00:00+01:00"));
+      await p.goto(base+"?q=vigilia%20cerignola");
+      await p.locator("#events-container details").filter({hasText:"Xmas in Plaza"}).waitFor();
+      assert.match(await p.locator("#csf-search-context").innerText(),/Vigilia di Natale.*24 dicembre.*Cerignola/);
+      assert.equal(await p.locator("#events-container details").filter({hasText:"Escape room della Befana"}).count(),0);
+      assert.match(await p.locator("#csf-vigilia-summary").innerText(),/appuntament[oi] in città/);
+      assert.ok(await p.locator("#csf-vigilia-nearby").isVisible());
+      for(const city of ["Andria","Trani","Barletta","Foggia"])assert.ok(await p.locator("#csf-vigilia-nearby").getByRole("link",{name:new RegExp("^"+city+":")}).count());
+      assert.equal(await p.getByRole("link",{name:"Capodanno 2027 a Cerignola e dintorni",exact:true}).getAttribute("href"),"eventi/hub-capodanno.html");
+      await p.locator("#search-input").fill("vigilia befana cerignola");
+      await p.locator("#events-container details").filter({hasText:"Escape room della Befana"}).waitFor();
+      assert.ok(await p.locator("#csf-vigilia-nearby").isHidden());
+      await p.locator("#search-input").fill("capodanno cerignola");
+      await p.locator("#events-container details").filter({hasText:"Shadow & Gold"}).waitFor();
+      assert.equal(await p.locator("#events-container details").filter({hasText:"Xmas in Plaza"}).count(),0);
+      await p.locator("#search-input").fill("capodanno gratis cerignola");
+      await p.locator(".empty-state").waitFor();
+      assert.match(await p.locator(".empty-state").innerText(),/Nessun evento di Capodanno con ingresso gratuito confermato a Cerignola/);
+    }finally{await p.close();}
+  }
+  // Il gesto non è sul comando audio: deve sbloccare anche un clic normale, senza intercettare il controllo.
+  const p=await browser.newPage({serviceWorkers:"block"});
+  try{
+    await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+    await p.goto(base+"tests/music-fixture.html");
+    await p.locator("header").click({position:{x:200,y:15}});
+    await p.waitForFunction(()=>{const a=document.querySelector("#csf-music-audio");return a&&!a.paused&&a.currentTime>.1;});
+    await p.locator("#csf-music-toggle").click();
+    await p.locator("header").click({position:{x:200,y:15}});
+    assert.equal(await p.locator("#csf-music-toggle").getAttribute("data-music-state"),"off");
+  }finally{await p.close();}
+  console.log("OK Vigilia Natale e separazione Befana, alternative, Capodanno, gesto non audio.");
 }
