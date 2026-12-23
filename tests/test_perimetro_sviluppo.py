@@ -10,6 +10,17 @@ def raw(path, status="M", old="100644", new="100644"):
     return f":{old} {new} abcdef1 abcdef2 {status}\0{path}\0".encode()
 
 class SviluppoScope(unittest.TestCase):
+    def test_views_period_one_time_only(self):
+        diff=scope.VIEWS_PERIOD_RAW
+        branch=scope.VIEWS_PERIOD_BRANCH
+        self.assertEqual(len(scope.validate_raw(diff,branch)),16)
+        self.assertIn("views-periods.rules.json",scope.validate_raw(diff,branch))
+        for value, name in [(diff,branch+"-altro"),(diff+raw("ui.css"),branch),
+                            (diff.replace(b"100644",b"100755",1),branch),
+                            (diff[:-1],branch),(diff[:32]+b"ff"+diff[34:],branch)]:
+            with self.assertRaises(ValueError):
+                scope.validate_raw(value,name)
+
     def test_liste_verificate(self):
         diff = scope.LISTE_VERIFICATE_RAW
         branch = scope.LISTE_VERIFICATE_BRANCH
