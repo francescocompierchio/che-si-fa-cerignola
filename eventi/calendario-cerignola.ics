@@ -298,6 +298,25 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-29-natale-a-palazz
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-30-pinuccio-alessio-giannone-mercadante-che-ride@ches
+ ifacerignola
+DTSTAMP:20261223T000000Z
+DTSTART:20261230T180000Z
+SUMMARY:Pinuccio (Alessio Giannone) – Mercadante che ride – Cerignola
+LOCATION:Teatro Comunale Saverio Mercadante – Piazza Matteotti 1\, Cerign
+ ola (FG)
+DESCRIPTION:mercoledì 30 dicembre 2026 · Ore 19:00\nApre la rassegna nata
+ lizia con uno spettacolo di cabaret. Ingresso gratuito fino a esaurimento 
+ posti\, prenotazione obbligatoria su Eventbrite dal 23 dicembre\, massimo 
+ due posti per indirizzo e-mail. Disponibilità da verificare.\nAccesso: Pr
+ ezzo da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhtt
+ ps://chesifacerignola.it/eventi/cerignola-2026-12-30-pinuccio-alessio-gian
+ none-mercadante-che-ride.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-30-pinuccio-alessi
+ o-giannone-mercadante-che-ride.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-30-natale-a-palazzo-laboratori-per-bambini-e-famiglie
  @chesifacerignola
 DTSTAMP:20261223T000000Z
@@ -426,6 +445,24 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-01-01-circo-citta-di-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-01-02-dado-show-mercadante-che-ride@chesifacerignola
+DTSTAMP:20261223T000000Z
+DTSTART:20270102T180000Z
+SUMMARY:Dado Show – Mercadante che ride – Cerignola
+LOCATION:Teatro Comunale Saverio Mercadante – Piazza Matteotti 1\, Cerign
+ ola (FG)
+DESCRIPTION:sabato 2 gennaio 2027 · Ore 19:00\nCabaret tra musica e parodi
+ e nella rassegna natalizia. Ingresso gratuito fino a esaurimento posti\, p
+ renotazione obbligatoria su Eventbrite dal 23 dicembre\, massimo due posti
+  per indirizzo e-mail. Disponibilità da verificare.\nAccesso: Prezzo da v
+ erificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://ches
+ ifacerignola.it/eventi/cerignola-2027-01-02-dado-show-mercadante-che-ride.
+ html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-02-dado-show-merca
+ dante-che-ride.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-01-02-gran-gala-di-capodanno-ico-suoni-del-sud@chesiface
  rignola
 DTSTAMP:20261223T000000Z
@@ -516,6 +553,25 @@ DESCRIPTION:mercoledì 6 gennaio 2027 – domenica 10 gennaio 2027 · ogni
  coli-delle-feste.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-01-06-circo-citta-di-
  roma-spettacoli-delle-feste.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-01-06-maria-pia-timo-mercadante-che-ride@chesifacerignol
+ a
+DTSTAMP:20261223T000000Z
+DTSTART:20270106T180000Z
+SUMMARY:Maria Pia Timo – Mercadante che ride – Cerignola
+LOCATION:Teatro Comunale Saverio Mercadante – Piazza Matteotti 1\, Cerign
+ ola (FG)
+DESCRIPTION:mercoledì 6 gennaio 2027 · Ore 19:00\nSerata conclusiva della
+  rassegna natalizia di cabaret. Ingresso gratuito fino a esaurimento posti
+ \, prenotazione obbligatoria su Eventbrite dal 23 dicembre\, massimo due p
+ osti per indirizzo e-mail. Disponibilità da verificare.\nAccesso: Prezzo 
+ da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://
+ chesifacerignola.it/eventi/cerignola-2027-01-06-maria-pia-timo-mercadante-
+ che-ride.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-06-maria-pia-timo-
+ mercadante-che-ride.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -678,37 +734,35 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-04-14-come-il-brutto-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-04-17-la-vita-e-quantica@chesifacerignola
+UID:cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri@chesifacerignol
+ a
 DTSTAMP:20261223T000000Z
-DTSTART;VALUE=DATE:20270417
-DTEND;VALUE=DATE:20270418
-SUMMARY:LA VITA È QUANTICA – Cerignola
-LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
- te\, Piazza G. Matteotti\, 1\, Cerignola
-DESCRIPTION:sabato 17 aprile 2027 · Orario da confermare\nLA VITA È QUANT
- ICA presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso: 12 €\nVe
- rifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.
- it/eventi/cerignola-2027-04-17-la-vita-e-quantica.html
-URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-la-vita-e-quant
- ica.html
+DTSTART:20270417T190000Z
+SUMMARY:Kaos. La vita è quantica – Luca Perri – Cerignola
+LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
+DESCRIPTION:sabato 17 aprile 2027 · Ore 21:00\nLuca Perri conduce il pubbl
+ ico in Kaos. La vita è quantica\, un viaggio tra fisica quantistica e bio
+ logia quantistica.\nAccesso: A pagamento · importo da verificare\nVerific
+ a variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/ev
+ enti/cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-kaos-la-vita-e-
+ quantica-luca-perri.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca-gianni-ciardo-e-franco-f
- errante@chesifacerignola
+UID:cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca@chesifacerignola
 DTSTAMP:20261223T000000Z
-DTSTART:20270506T190000Z
-SUMMARY:L’uomo dal fiore in bocca – Gianni Ciardo e Franco Ferrante –
-  Cerignola
-LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
-DESCRIPTION:giovedì 6 maggio 2027 · Ore 21:00\nA chiudere la stagione è 
- L’uomo dal fiore in bocca di Luigi Pirandello\, con Gianni Ciardo e Fran
- co Ferrante e la regia dello stesso Ciardo.\nAccesso: A pagamento · impor
- to da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps
- ://chesifacerignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fiore-in-boc
- ca-gianni-ciardo-e-franco-ferrante.html
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:L’UOMO DAL FIORE IN BOCCA – Cerignola
+LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
+ te\, Piazza G. Matteotti\, 1\, Cerignola
+DESCRIPTION:giovedì 6 maggio 2027 · Orario da confermare\nL’UOMO DAL FI
+ ORE IN BOCCA presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso: 1
+ 2 €\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifac
+ erignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fior
- e-in-bocca-gianni-ciardo-e-franco-ferrante.html
+ e-in-bocca.html
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
