@@ -79,7 +79,7 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  if(!ev||ev.tipoContenuto==="esperienza"||!date(ev.dataInizio)||!date(ev.dataFine)||ev.dataFine<oggi||ev.dataFine<ev.dataInizio||!ev.titolo||!ev.citta||!ev.luogo||(!manuale&&!safe(ev.fonteUrl))||String(ev.categoria||"").toLowerCase().includes("cultura"))continue;
  candidati.push({ev,manuale,stato});
  }
- const {rinvii,rettifiche}=editoriale.riconcilia(candidati.filter(x=>x.stato!=="nascosto").map(x=>x.ev));
+ const {rinvii,rettifiche}=editoriale.riconcilia(candidati.filter(x=>x.stato!=="nascosto").map(x=>x.ev),oggi);
  const fonte=(ev,singola=false)=>{
    const url=safe(ev.fonteUrl);
    if(!url)return '<span class="muted">Fonte esterna non disponibile</span>';
@@ -175,10 +175,14 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  }
  // Mantieni il rinvio anche nei cicli successivi se rimane solo la fonte primaria.
  for(const coppia of editoriale.coppie){
-   const dest=rows.find(x=>x.ev.fonteUrl===coppia.conserva[0]&&CsfEventTools.id(x.ev)===coppia.conserva[2]);
+   let dest=rows.find(x=>x.ev.fonteUrl===coppia.conserva[0]&&CsfEventTools.id(x.ev)===coppia.conserva[2]);
+   if(!dest&&coppia.replicaRichiesta&&oggi>coppia.data){
+     const [d,fonte,sede,id]=coppia.replicaRichiesta;
+     dest=rows.find(x=>x.ev.dataInizio===d&&x.ev.fonteUrl===fonte&&x.ev.luogo===sede&&CsfEventTools.id(x.ev)===id);
+   }
    const path="eventi/"+coppia.rinvia[2]+".html";
    if(!dest&&rimossi.has("eventi/"+coppia.conserva[2]+".html")&&!files[path])alias.push({path,canonical:base+"eventi/"+coppia.conserva[2]+".html",title:"Evento in revisione"});
-   if(dest&&!files[path]&&!alias.some(x=>x.path===path)&&(seen.has(coppia.rinvia[2])||precedenti.includes(path.slice(7))))
+   if(dest&&!files[path]&&!alias.some(x=>x.path===path)&&(coppia.sempreAlias||seen.has(coppia.rinvia[2])||precedenti.includes(path.slice(7))))
      alias.push({path,canonical:dest.url,title:CsfEventTools.titoloVisibile(dest.ev)});
  }
  // URL già condivisi per le due rettifiche del 22 dicembre, anche dopo un nuovo ciclo.
@@ -188,6 +192,114 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  ]){
    const dest=rows.find(x=>CsfEventTools.id(x.ev)===newId&&x.ev.fonteUrl===fonte),path="eventi/"+oldId+".html";
    if(dest&&!files[path]&&!alias.some(x=>x.path===path))alias.push({path,canonical:dest.url,title:CsfEventTools.titoloVisibile(dest.ev)});
+ }
+ // Permalink Mercadante già pubblicati: stessi spettacoli, sede, date e fonti verificate.
+ // Rinvio soltanto verso una scheda attiva e univoca, senza modificare ID, dati o sitemap.
+ for(const gruppo of [
+    {
+      "ids": [
+        "cerignola-2027-01-20-cerignola-basta-un-filo-di-rossetto-barbara-foria",
+        "cerignola-2027-01-20-basta-un-filo-di-rossetto-barbara-foria"
+      ],
+      "source": [
+        "https://iltaccodibacco.it/puglia/eventi/331609.html"
+      ]
+    },
+    {
+      "ids": [
+        "cerignola-2027-01-29-cerignola-mio-sempre-mio-andrea-sergio-rubini",
+        "cerignola-2027-01-29-mio-sempre-mio-andrea-sergio-rubini"
+      ],
+      "source": [
+        "https://iltaccodibacco.it/puglia/eventi/331610.html"
+      ]
+    },
+    {
+      "ids": [
+        "cerignola-2027-02-02-cerignola-c-era-una-volta-l-africa-bottega-degli-apocrifi",
+        "cerignola-2027-02-02-c-era-una-volta-l-africa-bottega-degli-apocrifi"
+      ],
+      "source": [
+        "https://iltaccodibacco.it/puglia/eventi/331617.html"
+      ]
+    },
+    {
+      "ids": [
+        "cerignola-2027-02-23-cerignola-la-mandragola-massimo-venturiello-e-maurizio-micheli",
+        "cerignola-2027-02-23-la-mandragola-massimo-venturiello-e-maurizio-micheli"
+      ],
+      "source": [
+        "https://iltaccodibacco.it/puglia/eventi/331611.html"
+      ]
+    },
+    {
+      "ids": [
+        "cerignola-2027-03-05-cerignola-l-arrago-storia-di-una-baby-gang-teatri-di-bari",
+        "cerignola-2027-03-05-l-arrago-storia-di-una-baby-gang-teatri-di-bari"
+      ],
+      "source": [
+        "https://iltaccodibacco.it/puglia/eventi/331618.html"
+      ]
+    },
+    {
+      "ids": [
+        "cerignola-2027-03-16-cerignola-malinconico-moderatamente-felice-massimiliano-gallo",
+        "cerignola-2027-03-16-malinconico-moderatamente-felice-massimiliano-gallo"
+      ],
+      "source": [
+        "https://iltaccodibacco.it/puglia/eventi/331612.html"
+      ]
+    },
+    {
+      "ids": [
+        "cerignola-2027-04-02-cerignola-ripetizioni-d-amore-ditemi-se-ho-capito-bene-angelo-mellone",
+        "cerignola-2027-04-02-ripetizioni-d-amore-ditemi-se-ho-capito-bene-angelo-mellone"
+      ],
+      "source": [
+        "https://iltaccodibacco.it/puglia/eventi/331613.html"
+      ]
+    },
+    {
+      "ids": [
+        "cerignola-2027-04-14-cerignola-come-il-brutto-anatroccolo-crest",
+        "cerignola-2027-04-14-come-il-brutto-anatroccolo-crest"
+      ],
+      "source": [
+        "https://iltaccodibacco.it/puglia/eventi/331619.html"
+      ]
+    },
+    {
+      "ids": [
+        "cerignola-2027-05-06-cerignola-l-uomo-dal-fiore-in-bocca-gianni-ciardo-e-franco-ferrante",
+        "cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca-gianni-ciardo-e-franco-ferrante",
+        "cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca"
+      ],
+      "source": [
+        "https://iltaccodibacco.it/puglia/eventi/331615.html",
+        "https://www.pugliaculture.it/evento/luomo-dal-fiore-in-bocca/"
+      ]
+    },
+    {
+      "ids": [
+        "cerignola-2027-04-17-cerignola-kaos-la-vita-e-quantica-luca-perri",
+        "cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri",
+        "cerignola-2027-04-17-la-vita-e-quantica"
+      ],
+      "source": [
+        "https://iltaccodibacco.it/puglia/eventi/331614.html",
+        "https://www.pugliaculture.it/evento/la-vita-e-quantica/"
+      ]
+    }
+  ]){
+   const matches=rows.filter(x=>gruppo.ids.includes(CsfEventTools.id(x.ev))&&gruppo.source.includes(x.ev.fonteUrl)&&
+     x.ev.citta==="Cerignola"&&x.ev.dataInizio===x.ev.dataFine&&
+     ["teatro mercadante","teatro comunale s mercadante"].includes(CsfEventTools.norm(x.ev.luogo)));
+   if(matches.length!==1)continue;
+   const dest=matches[0];
+   for(const id of gruppo.ids){
+     const path="eventi/"+id+".html";
+     if(!files[path]&&!alias.some(x=>x.path===path))alias.push({path,canonical:dest.url,title:CsfEventTools.titoloVisibile(dest.ev)});
+   }
  }
  for(const a of alias){files[a.path]=`<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${esc(a.canonical)}"><meta http-equiv="refresh" content="0;url=${esc(a.canonical)}"><title>${esc(a.title)}</title></head><body><p>Evento unificato: <a href="${esc(a.canonical)}">apri la scheda aggiornata</a>.</p></body></html>\n`;}
  const dataOrdine=ev=>(ev.dataInizio<oggi?oggi:ev.dataInizio)+"T"+(CsfEventTools.fasciaOraria(ev)?.[0]||"23:59");

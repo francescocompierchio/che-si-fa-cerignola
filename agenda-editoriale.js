@@ -47,7 +47,7 @@ const coppie=[
     comune:"Andria", data:"2026-12-24", ora:"12:00", oraRinviataAssente:true,
     conserva:["https://andria.news24.city/2026/12/19/al-via-il-sando-natale-di-officina-san-domenico/","Officina San Domenico","andria-2026-12-24-la-sanda-vigilia-andrisound-mat-toni-e-amarena999"],
     rinvia:["https://iltaccodibacco.it/puglia/eventi/341584.html","Officina San Domenico","andria-2026-12-24-andria-sanda-vigilia-andrisound-mat-toni-amarena"],
-    nota:"Auguri dalle 12 alle 14. Andrisound dalle 14:30, MAT|TONI dalle 17:30 e Amarena999 dalle 19 alle 20:30 secondo la scaletta aggiornata. Braccialetto gratuito per chi partecipa il 19, 21 o 23 e segue @capitalsud.aps.",
+    nota:"Programma: auguri dalle 12 alle 14 (il riepilogo della fonte indica le 13). Andrisound dalle 14:30, MAT|TONI dalle 17:30 e Amarena999 dalle 19 alle 20:30 secondo la scaletta aggiornata. Braccialetto gratuito per chi partecipa il 19, 21 o 23 e segue @capitalsud.aps.",
     orarioVerificato:"Ore 12:00–20:30",
     costoVerificato:"3 € · esenzioni in descrizione"
   },
@@ -96,6 +96,56 @@ const coppie=[
   }
 ];
 
+// Le URL precedenti della Sanda sono ancora condivise: accetta anche l'identità
+// reale senza prefisso "Andria" che il raccoglitore restituisce ora.
+coppie.push({...coppie[0], rinvia:[coppie[0].rinvia[0],coppie[0].rinvia[1],
+  "andria-2026-12-24-sanda-vigilia-andrisound-mat-toni-amarena"]});
+coppie.push(
+  {
+    comune:"Andria", data:"2026-12-22", ora:"21:00", oraRinviataAssente:true,
+    conserva:["https://andria.news24.city/2026/12/19/al-via-il-sando-natale-di-officina-san-domenico/","Officina San Domenico","andria-2026-12-22-crudo-sound-reality-grey-the-oneiric-tide-e-susta-s"],
+    rinvia:["https://iltaccodibacco.it/puglia/eventi/340536.html","Officina San Domenico","andria-2026-12-22-crudo-sound-vol-11"],
+    nota:"Reality Grey, The Oneiric Tide e Susta’s. Porte alle 21:00, concerti dalle 21:30. Biglietto indicato dall’organizzatore: 10 €.",
+    orarioVerificato:"Ore 21:00 · Concerti 21:30", costoVerificato:"10 €"
+  },
+  {
+    comune:"Andria", data:"2026-12-26", ora:"21:00", oraRinviataAssente:true,
+    conserva:["https://puglia.piazzainfesta.it/andria/aldola-chivala-live-selezione-musicale-213862","Officina San Domenico","andria-2026-12-26-aldola-chivala-concerto-di-santo-stefano"],
+    rinvia:["https://iltaccodibacco.it/puglia/eventi/341641.html","Officina San Domenico","andria-2026-12-26-concerti-a-corte-aldola-chivala-live-o-michello"],
+    nota:"Aldolà Chivalà dal vivo, a seguire selezione musicale di o! michello!. L’organizzatore indica 11 €; verificare la tariffa corrente sulla biglietteria DICE.",
+    orarioVerificato:"Ore 21:00", costoVerificato:"11 € indicati dall’organizzatore",
+    prenotazioniUrl:"https://dice.fm/event/2owgrm-aldola-chival-live-selezione-musicale-26th-dec-officina-san-domenico-andria-tickets?lng=it"
+  },
+  {
+    comune:"Trani", data:"2026-12-26", ora:"17:00", oraRinviataAssente:true, dataFineRinviata:"2026-12-27",
+    conserva:["https://iltaccodibacco.it/puglia/eventi/341304.html","Centro storico – ingresso da via Beltrani","trani-2026-12-26-natale-con-francesco-presepe-vivente-nel-centro-storico"],
+    rinvia:["https://iltaccodibacco.it/puglia/eventi/341304.html","Centro storico Trani","trani-2026-12-26-trani-presepe-vivente-21-edizione-natale-con-francesco"],
+    replicaRichiesta:["2026-12-27","https://iltaccodibacco.it/puglia/eventi/341304.html","Centro storico – ingresso da via Beltrani","trani-2026-12-27-natale-con-francesco-presepe-vivente-nel-centro-storico"],
+    nota:"Ventunesima edizione: percorso per gruppi dalle 17:00 alle 20:00, vie aperte fino alle 21:00. Accoglienza presso la chiesa di San Luigi, ingresso da via Beltrani; offerta volontaria di 2 € per le attività sociali.",
+    orarioVerificato:"Ore 17:00–20:00", costoVerificato:"Offerta volontaria 2 €"
+  },
+  {
+    comune:"Cerignola", data:"2026-12-25", dataFineConserva:"2026-12-29", ora:"19:30",
+    testoConserva:"25–29 dicembre · 25 alle 19:30; 26–29 alle 17:00 e 19:30",
+    conserva:["https://bigliettoprenotato.it/evento/circo-citta-di-roma-a-cerignola/","Circo Città di Roma","cerignola-2026-12-25-circo-citta-di-roma-spettacoli-delle-feste"],
+    rinvia:["https://www.circocittadiroma.com/2026/12/06/cerignola-dal-25-dicembre-al-10-gennaio/","Circo Città di Roma","cerignola-2026-12-25-circo-citta-di-roma-debutto-natalizio-e-k-pop-tribute"],
+    nota:"Locandina ufficiale della stessa tournée; preserva il programma di più giorni e i giorni di riposo.",
+    conservaDescrizione:true,
+    locandinaPerSerie:[["2027-01-01","2027-01-04","cerignola-2027-01-01-circo-citta-di-roma-spettacoli-delle-feste"],["2027-01-06","2027-01-10","cerignola-2027-01-06-circo-citta-di-roma-spettacoli-delle-feste"]]
+  }
+);
+
+// Varianti Nightoutz verificate il 22/12: il radar alterna le fonti della stessa edizione.
+const crudoTacco=coppie.find(p=>p.rinvia[0]==="https://iltaccodibacco.it/puglia/eventi/340536.html");
+coppie.push({...crudoTacco, oraRinviataAssente:false,
+  rinvia:["https://nightoutz.it/eventi/crudo-sound-vol-11/","Officina San Domenico","andria-2026-12-22-crudo-sound-vol-11"]});
+coppie.push({...coppie[0], oraRinviataAssente:false, oraSecondaria:"14:00",
+  rinvia:["https://nightoutz.it/eventi/sanda-vigilia-andrisound-mattoni-e-amarena/","Officina San Domenico","andria-2026-12-24-sanda-vigilia-andrisound-mat-toni-e-amarena"]});
+
+// Il riepilogo dell'organizzatore indica 13:00, mentre la scaletta esplicita parte dalle 12.
+for(const p of coppie.filter(x=>x.rinvia[0]==="https://iltaccodibacco.it/puglia/eventi/341584.html"))p.oraSecondaria="13:00";
+for(const p of coppie.filter(x=>x.data==="2026-12-24"&&x.conserva[2]==="andria-2026-12-24-la-sanda-vigilia-andrisound-mat-toni-e-amarena999"))p.sempreAlias=true;
+
 function completa(ev){
   if(!ev||!tools.dataCompleta(ev).includes("Orario da confermare")||/da confermare|da verificare/i.test(ev.dataTesto))return ev;
   const dato=orari.get(ev.fonteUrl);
@@ -105,30 +155,43 @@ function completa(ev){
 }
 
 // Solo coppie documentate, dopo la moderazione. Un singolo record non viene mai scartato.
-function riconcilia(visibili){
+function riconcilia(visibili,oggi=""){
   const rinvii=new Map(), rettifiche=new Map();
   for(const p of coppie){
     const trova=([url,sede,id],secondario=false)=>visibili.find(e=>e.fonteUrl===url&&e.citta===p.comune&&e.luogo===sede&&
-      e.dataInizio===(p.data||"2026-12-12")&&e.dataFine===e.dataInizio&&tools.id(e)===id&&
-      (tools.fasciaOraria(e)?.[0]===(secondario&&p.oraSecondaria||p.ora)||(secondario&&p.oraRinviataAssente&&!tools.fasciaOraria(e))));
-    const a=trova(p.conserva), b=trova(p.rinvia,true);
+      e.dataInizio===(p.data||"2026-12-12")&&e.dataFine===((secondario?p.dataFineRinviata:p.dataFineConserva)||e.dataInizio)&&tools.id(e)===id&&
+      (!secondario&&p.testoConserva?e.dataTesto===p.testoConserva:(tools.fasciaOraria(e)?.[0]===(secondario&&p.oraSecondaria||p.ora)||(secondario&&p.oraRinviataAssente&&!tools.fasciaOraria(e)))));
+    let a=trova(p.conserva);const b=trova(p.rinvia,true);
+    if(p.replicaRichiesta){
+      const [data,url,sede,id]=p.replicaRichiesta;
+      const replica=visibili.find(e=>e.citta===p.comune&&e.dataInizio===data&&e.dataFine===data&&e.fonteUrl===url&&e.luogo===sede&&tools.id(e)===id&&tools.fasciaOraria(e)?.[0]===p.ora);
+      if(!replica)continue;
+      if(!a&&oggi>p.data)a=replica;
+    }
     if(!a||!b)continue;
     const esito={...a};
     if(b.inEvidenza)esito.inEvidenza=true;
     if(p.nota){
-      esito.descrizione=p.nota;
+      if(!p.conservaDescrizione)esito.descrizione=p.nota;
       esito.fonteSecondaria=b.fonteUrl;
       if(!esito.locandinaUrl&&b.locandinaUrl)esito.locandinaUrl=b.locandinaUrl;
     }
     if(p.orarioVerificato)esito.dataTesto=p.orarioVerificato;
     if(p.orarioIncerto)esito.dataTesto=p.orarioIncerto;
     if(p.costoVerificato)esito.costo=p.costoVerificato;
+    if(p.prenotazioniUrl)esito.prenotazioniUrl=p.prenotazioniUrl;
     if(p.conflitto){
       esito.dataTesto="Orario da verificare · TicketSms 22:00 / Nightoutz 23:00";
       esito.descrizione="DJ Kii e Don Rafaelo a Bisceglie, in via Copenaghen 2. Nightoutz e il titolo su TicketSms indicano Vyon Club. Il campo del locale su TicketSms riporta Idol Club. Verifica l’orario di ingresso con il locale.";
       esito.prenotazioniUrl=b.fonteUrl;
     }
     rettifiche.set(a,esito);
+    if(p.locandinaPerSerie&&b.locandinaUrl){
+      for(const [d,f,id] of p.locandinaPerSerie){
+        const replica=visibili.find(e=>e.citta===p.comune&&e.dataInizio===d&&e.dataFine===f&&e.fonteUrl===p.conserva[0]&&e.luogo===p.conserva[1]&&tools.id(e)===id);
+        if(replica&&!replica.locandinaUrl)rettifiche.set(replica,{...replica,locandinaUrl:b.locandinaUrl,fonteSecondaria:b.fonteUrl});
+      }
+    }
     rinvii.set(b,a);
   }
   return {rinvii,rettifiche};
@@ -153,6 +216,20 @@ const sintesi=new Map([
 ]);
 function revisiona(originale){
  const ev={...originale},id=tools.id(ev);
+ // Contatto pubblicato sulla locandina Caffè Plaza, senza inferire ora o tariffa.
+ if(id==="cerignola-2026-12-24-xmas-in-plaza"&&ev.dataFine===ev.dataInizio&&ev.luogo==="Caffè Plaza"&&ev.locandinaUrl==="https://chesifacerignola.it/locandine/caffe-plaza-xmas-2026-12-24.jpg"&&!ev.descrizione?.includes("349 781 2215"))
+   ev.descrizione=(ev.descrizione||"")+" Per informazioni su orario e ingresso, contatto riportato sulla locandina: +39 349 781 2215.";
+ // Il sito ufficiale dà informazioni sul tesseramento, non conferma prezzo/orario del cenone.
+ if(id==="cerignola-2026-12-31-la-notte-di-hermes-cenone-di-capodanno-2027"&&ev.dataFine==="2027-01-01"&&ev.luogo==="Hermes Club"&&ev.fonteUrl==="https://www.instagram.com/hermesclub_official/"){
+   ev.fonteSecondaria="https://hermesclub.it/";
+   if(!ev.descrizione?.includes("hermesclub.it"))ev.descrizione=(ev.descrizione||"")+" Per informazioni contatta Hermes tramite il profilo ufficiale. Il sito https://hermesclub.it/ indica il tesseramento del club; verifica le condizioni della serata prima di prenotare.";
+ }
+ // Le due repliche del presepe sono documentate distintamente; stesso contributo volontario e fascia.
+ if(["trani-2026-12-26-natale-con-francesco-presepe-vivente-nel-centro-storico","trani-2026-12-27-natale-con-francesco-presepe-vivente-nel-centro-storico"].includes(id)&&ev.dataInizio===ev.dataFine&&ev.luogo==="Centro storico – ingresso da via Beltrani"&&ev.fonteUrl==="https://iltaccodibacco.it/puglia/eventi/341304.html"&&tools.fasciaOraria(ev)?.[0]==="17:00"){
+   ev.costo="Offerta volontaria 2 €";
+   if(!ev.descrizione?.includes("offerta volontaria"))ev.descrizione=(ev.descrizione||"")+" Prevista offerta volontaria di 2 € per le attività sociali; ingresso da via Beltrani fino alle 20.";
+ }
+
  // Un percorso immagine vuoto può essere stato risolto come homepage della fonte.
  if(/^https?:\/\/iltaccodibacco\.it\/?$/i.test(ev.locandinaUrl||""))delete ev.locandinaUrl;
  if(!ev.locandinaUrl&&ev.fonteUrl==="https://iltaccodibacco.it/puglia/eventi/338059.html"&&ev.citta==="Andria"&&ev.dataInizio==="2027-05-16"&&/KAMIKAZE/i.test(ev.titolo))
@@ -206,6 +283,17 @@ function revisiona(originale){
    Object.assign(ev,{descrizione:"Cenone con indagine interattiva al ristorante Da Italo 1966 di Foggia. Prenotazioni tramite Vivo Eventi.",luogo:"Da Italo 1966"});
  const sede=tools.norm(ev.luogo),titolo=tools.norm(ev.titolo);
  const sospendi=motivo=>({motivo,id});
+ // Le edizioni storiche documentate dal Comune non sono eventi futuri.
+ if(ev.citta==="Cerignola"&&ev.dataInizio===ev.dataFine&&[
+   ["2027-03-31","https://comune.cerignola.fg.it/vivere-il-comune/eventi/il-sangue-mai-lavato/","cerignola-2027-03-31-il-sangue-mai-lavato"],
+   ["2027-06-09","https://comune.cerignola.fg.it/vivere-il-comune/eventi/workshop-gratuito-5-minuti-e-inizio/","cerignola-2027-06-09-workshop-gratuito-5-minuti-e-inizio"]
+ ].some(([d,u,k])=>d===ev.dataInizio&&u===ev.fonteUrl&&k===id))return sospendi("Edizione storica: nessuna replica 2027 confermata");
+ if(ev.citta==="Trani"&&ev.fonteUrl==="https://iltaccodibacco.it/puglia/eventi/341304.html"&&ev.dataInizio===ev.dataFine&&
+   ["trani-2026-12-26-natale-con-francesco-presepe-vivente-nel-centro-storico","trani-2026-12-27-natale-con-francesco-presepe-vivente-nel-centro-storico"].includes(id)){
+   ev.costo="Offerta volontaria 2 €";
+   ev.fonteSecondaria="https://trani.news24.city/2026/12/20/il-26-e-27-dicembre-il-presepe-vivente-natale-con-francesco/";
+ }
+
  // BarlettaViva conferma il 19 dicembre, ore 17–20:30. Il 21 è uscito il resoconto.
  if(ev.citta==="Barletta"&&ev.dataInizio==="2026-12-21"&&ev.dataFine===ev.dataInizio&&
     ev.fonteUrl==="https://www.barlettaviva.it/notizie/settefrati-si-e-trasformato-in-un-villaggio-di-natale-il-presepe-vivente-tra-storia-fede-e-tradizione/")
