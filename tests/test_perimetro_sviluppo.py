@@ -37,6 +37,21 @@ class SviluppoScope(unittest.TestCase):
             with self.assertRaises(ValueError):
                 scope.validate_raw(value, name)
 
+    def test_qualita_dic23_una_tantum(self):
+        diff = scope.QUALITA_DIC23_RAW
+        branch = scope.QUALITA_DIC23_BRANCH
+        self.assertEqual(scope.validate_raw(diff, branch), {
+            "agenda-editoriale.js", "genera_pagine_eventi.js", "event-tools.js", "tests/seo-integrity.cjs",
+            "calendari/index.html", "cerignola/index.html", "hub-capodanno/index.html",
+            "hub-serate/index.html", "oggi/index.html", "capodanno-2026-27/index.html"})
+        for value, name in [(diff, branch + "-altro"), (diff + raw("ui.css"), branch),
+                            (diff.replace(b"100644", b"100755", 1), branch),
+                            (diff[diff.index(b"agenda-editoriale.js\0") + len(b"agenda-editoriale.js\0"):], branch),
+                            (diff.replace(b"ae545c1e", b"deadbeef", 1), branch),
+                            (diff.replace(b"fb50e3e8", b"deadbeef", 1), branch)]:
+            with self.assertRaises(ValueError):
+                scope.validate_raw(value, name)
+
     def test_allowed(self):
         self.assertEqual(scope.validate_raw(raw("index.html") + raw("ui.css", "A", "000000")), {"index.html", "ui.css"})
     def test_protected(self):
