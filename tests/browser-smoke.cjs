@@ -2079,11 +2079,16 @@ async function verificaVigilia(browser){
     try{
       await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
       await p.clock.setFixedTime(new Date("2026-12-23T09:00:00+01:00"));
+      await p.goto(base);
+      await p.locator("#csf-vigilia-summary").waitFor({state:"visible"});
+      assert.doesNotMatch(await p.locator("#csf-vigilia-summary").innerText(),/un solo|attualmente pubblicati/i);
+      assert.equal(await p.locator("#csf-vigilia-summary").getByRole("link",{name:"Scopri la Vigilia in città e nei dintorni"}).getAttribute("href"),"?q=vigilia%20cerignola");
       await p.goto(base+"?q=vigilia%20cerignola");
       await p.locator("#events-container details").filter({hasText:"Xmas in Plaza"}).waitFor();
       assert.match(await p.locator("#csf-search-context").innerText(),/Vigilia di Natale.*24 dicembre.*Cerignola/);
       assert.equal(await p.locator("#events-container details").filter({hasText:"Escape room della Befana"}).count(),0);
-      assert.match(await p.locator("#csf-vigilia-summary").innerText(),/appuntament[oi] in città/);
+      assert.equal(await p.locator("#csf-vigilia-summary").innerText(),"Vigilia di Natale a Cerignola · 24 dicembre");
+      assert.doesNotMatch(await p.locator("#csf-vigilia-summary").innerText(),/un solo|attualmente pubblicati/i);
       assert.ok(await p.locator("#csf-vigilia-nearby").isVisible());
       if(await p.locator("#events-container details").count()<=2){
         assert.ok(await p.locator("#csf-local-report").isVisible());

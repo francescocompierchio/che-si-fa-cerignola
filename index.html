@@ -1229,7 +1229,11 @@ html[data-csf-theme="dark"] .agenda-more input{color-scheme:dark}
 .csf-new-year-hub-link{grid-column:1/-1;justify-self:end;font-size:.78rem;color:var(--text);text-decoration:underline;text-underline-offset:2px;line-height:1.35}
 #csf-vigilia-summary,#csf-vigilia-nearby{padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font-size:.87rem;line-height:1.4}
 #csf-vigilia-summary h3,#csf-vigilia-nearby h3{margin:0 0 5px;font-size:.93rem}
-#csf-vigilia-summary p,#csf-vigilia-nearby ul{margin:0 0 6px}
+#csf-vigilia-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#csf-vigilia-summary[hidden]{display:none}
+#csf-vigilia-summary h3{margin:0;flex:1 1 175px}
+#csf-vigilia-summary .btn{min-height:44px;max-width:100%;white-space:normal;text-align:center}
+#csf-vigilia-nearby ul{margin:0 0 6px}
 #csf-vigilia-nearby li+li{margin-top:5px}
 #csf-vigilia-nearby a{color:inherit;text-decoration:underline}
 
@@ -5656,9 +5660,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       summary.hidden=nearby.hidden=true;summary.replaceChildren();nearby.replaceChildren();
       const vigilia=oggi.slice(0,4)+"-12-24";
       if(oggi>vigilia||oggi<spostaGiorniISO(vigilia,-1)||modalitaRapida!=="ALL")return;
-      const locale=ev=>comuneAgenda(ev.citta)==="cerignola";
       const giorno=ev=>ev.tipoContenuto!=="esperienza"&&CsfEventTools.overlaps(ev,vigilia,vigilia);
-      const localizzati=tuttiEventiAttivi.filter(ev=>locale(ev)&&giorno(ev));
       const soloZona=filtroAttivo==="ALL"||filtroAttivo.toLowerCase()==="city:cerignola";
       const pulito=soloZona&&filtroCategoria==="ALL"&&filtroRaggio==="ALL"&&!filtroFamiglie&&!filtroGratis&&!filtroSerate&&["ALL","TOMORROW"].includes(filtroSmart);
       const ricercaLocale=intento.vigiliaNatale&&comuneAgenda(intento.comune)==="cerignola"&&!intento.parole.length&&!intento.tipo&&!intento.gratis&&!intento.tema&&!intento.raggio&&!intento.budget&&!intento.modo;
@@ -5666,9 +5668,8 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const esplora=pulito&&filtroAttivo==="ALL"&&filtroSmart==="ALL"&&!queryRicerca.trim()&&!dataSelezionata&&!filtroOggi;
       if(!pulito||!(ricercaLocale||dataLocale||esplora))return;
       const heading=document.createElement("h3");heading.textContent="Vigilia di Natale a Cerignola · 24 dicembre";
-      const testo=document.createElement("p");testo.textContent=localizzati.length===1?"Al momento è pubblicato un solo appuntamento in città: "+CsfEventTools.titoloVisibile(localizzati[0])+". L’agenda è in aggiornamento.":localizzati.length+" appuntamenti in città attualmente pubblicati. L’agenda è in aggiornamento.";
-      summary.append(heading,testo);summary.hidden=false;
-      if(esplora){const a=document.createElement("a");a.className="btn btn-soft";a.href="?q=vigilia%20cerignola";a.textContent="Vedi la Vigilia e le alternative vicine";summary.append(a);return;}
+      summary.append(heading);summary.hidden=false;
+      if(esplora){const a=document.createElement("a");a.className="btn btn-soft";a.href="?q=vigilia%20cerignola";a.textContent="Scopri la Vigilia in città e nei dintorni";summary.append(a);return;}
       const h=document.createElement("h3");h.textContent="Alternative nei dintorni · sempre 24 dicembre";nearby.append(h);
       const ul=document.createElement("ul");
       for(const citta of ["Andria","Trani","Barletta","Foggia"]){
