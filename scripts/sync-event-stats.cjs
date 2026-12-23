@@ -34,6 +34,33 @@ const same=(a,b)=>JSON.stringify(canon(a))===JSON.stringify(canon(b));
   const confirmedDuration=await db.getRulesJSON();
   if(!same(confirmedDuration?.rules?.statisticheDurata,durationWanted))throw Error("Durata: regole non confermate");
   console.log("Regole durata privata verificate.");
+  // Nuovo figlio isolato: nessuna modifica alle regole dei contatori esistenti.
+  // Se un amministratore ha configurato qualcosa di diverso, conserva tutto.
+  try{
+    const periodWanted=JSON.parse(fs.readFileSync("views-periods.rules.json","utf8")).rules.periodiVisualizzazioni;
+    const totalWanted=JSON.parse(fs.readFileSync("docs/visibilita-contatori.fragment.json","utf8")).statistiche.visualizzazioniTotali;
+    const rulesNow=await db.getRulesJSON(),stats=rulesNow?.rules?.statistiche;
+    if(!stats||!same(stats.visualizzazioniTotali,totalWanted)||![undefined,false,"false"].includes(stats[".read"])||![undefined,false,"false"].includes(stats[".write"])||![undefined,false,"false"].includes(rulesNow.rules[".read"])||![undefined,false,"false"].includes(rulesNow.rules[".write"]))throw Error("Perimetro contatori inatteso");
+    if(stats.periodiVisualizzazioni!==undefined&&!same(stats.periodiVisualizzazioni,periodWanted))throw Error("Regole periodo differenti");
+    const marker=db.ref("statistiche/periodiVisualizzazioni/meta");
+    const meta=(await marker.get()).val();
+    if(meta===null){
+      const base=(await db.ref("statistiche/visualizzazioniTotali").get()).val();
+      if(!Number.isSafeInteger(base)||base<0)throw Error("Contatore cumulativo non valido");
+      // Non ricostruire il passato: il disallineamento prima dell'attivazione
+      // è conservativamente incluso nello scarto dei client precedenti.
+      const res=await marker.transaction(old=>old===null?{baseline:base,startedAt:Date.now()}:undefined);
+      if(!res.committed)throw Error("Marker non inizializzato");
+    }else if(!Number.isSafeInteger(meta.baseline)||meta.baseline<0||!Number.isSafeInteger(meta.startedAt)||meta.startedAt<=0)throw Error("Marker non valido");
+    if(stats.periodiVisualizzazioni===undefined){
+      const fresh=await db.getRulesJSON();
+      if(!same(fresh,rulesNow))throw Error("Regole concorrenti: attendere il prossimo ciclo");
+      await db.setRules(JSON.stringify({...fresh,rules:{...fresh.rules,statistiche:{...fresh.rules.statistiche,periodiVisualizzazioni:periodWanted}}}));
+    }
+    const verified=await db.getRulesJSON();
+    if(!same(verified?.rules?.statistiche?.periodiVisualizzazioni,periodWanted)||!same(verified.rules.statistiche.visualizzazioniTotali,totalWanted))throw Error("Regole periodo non confermate");
+    console.log("Rilevazione oraria pubblica verificata, contatore storico preservato.");
+  }catch(e){console.warn("Rilevazione periodo non attivata; conservato il contatore precedente:",String(e.message).slice(0,100));}
   const automatic=JSON.parse(fs.readFileSync("eventi.json","utf8"));
   const match=fs.readFileSync("index.html","utf8").match(/const eventiEditoriali = (\[[\s\S]*?\]);/);
   if(!Array.isArray(automatic)||!match)throw Error("Archivio non valido");

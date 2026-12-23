@@ -46,7 +46,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --no-package-lock --ignore-scripts firebase-admin@13.6.0
-      - name: Leggi soltanto i contatori e scrivi report privato
+      - name: Report privato e proiezione dei soli campioni pubblici
         env:
           EVENT_STATS_FIREBASE_SERVICE_ACCOUNT: ${{ secrets.EVENT_STATS_FIREBASE_SERVICE_ACCOUNT }}
         run: node scripts/statistiche-aggregate.cjs .private-report

@@ -73,6 +73,19 @@ function dashboard(rows,snap){
  lines.push("","## Altre misurazioni","","[Google Analytics GA4 — utenti consenzienti](https://analytics.google.com/analytics/web/#/p565298299/reports/intelligenthome) · [Tempo reale GA4](https://analytics.google.com/analytics/web/#/p565298299/realtime/overview) · [Cloudflare Web Analytics](https://dash.cloudflare.com/)","","Non sommare GA4 e Firebase: misurano popolazioni e metriche differenti. Non ricavare visitatori unici dai contatori.","");
  return lines.join("\n");
 }
+// Solo istanti e totali pubblici già osservati: niente durata, eventi, ID o
+// altre statistiche private. Il client mostra intervalli quando i campioni
+// non coincidono con l'inizio di un giorno.
+function publicViewAnchors(rows){
+ if(!Array.isArray(rows))throw Error("Storico non disponibile");
+ const values=rows.slice(-75).map(row=>{
+   const at=Date.parse(row.capturedAt);
+   if(!Number.isSafeInteger(at)||at<0||!valid(row.views))throw Error("Campione non valido");
+   return {at,views:row.views};
+ });
+ if(values.some((r,i)=>i>0&&(r.at<=values[i-1].at||r.views<values[i-1].views)))throw Error("Serie pubblica incoerente");
+ return values;
+}
 async function main(){
  const {initializeApp,cert,deleteApp}=require("firebase-admin/app");
  const {getDatabase}=require("firebase-admin/database");
@@ -100,7 +113,28 @@ async function main(){
   const tendenze = calcolaTendenze(precedente,osservata);
   fs.writeFileSync(snapshotFile,JSON.stringify({precedente,ultima:osservata},null,2)+"\n");
   fs.writeFileSync(path.join(dir,"tendenze.json"),JSON.stringify(tendenze)+"\n");
+  // Esponi esclusivamente la proiezione autorizzata del contatore già pubblico.
+  // Il report privato resta disponibile anche se il nuovo nodo non è pronto.
+  try{
+    const api=db.ref("statistiche/periodiVisualizzazioni");
+    const cfg=await db.getRulesJSON();
+    const actual=cfg?.rules?.statistiche?.periodiVisualizzazioni;
+    const expected=JSON.parse(fs.readFileSync("views-periods.rules.json","utf8")).rules.periodiVisualizzazioni;
+    const canon=x=>x&&typeof x==="object"?Array.isArray(x)?x.map(canon):Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):x;
+    if(actual!==undefined&&JSON.stringify(canon(actual))!==JSON.stringify(canon(expected)))throw Error("Nodo periodo non riconosciuto");
+    const anchors=publicViewAnchors(rows);
+    await api.child("anchors").set(anchors);
+    // Finestra pubblica oraria di 65 giorni; gli aggregati giornalieri restano
+    // nello storico privato. Non toccare il cumulativo o gli altri nodi.
+    if(actual!==undefined){
+      const cutoff=String(Math.floor(ora.getTime()/3600000)-65*24);
+      const old=(await api.child("hours").orderByKey().endAt(cutoff).limitToFirst(1600).get()).val()||{};
+      const prune=Object.fromEntries(Object.keys(old).filter(k=>/^\d{6,8}$/.test(k)&&Number(k)<=Number(cutoff)).map(k=>[k,null]));
+      if(Object.keys(prune).length)await api.child("hours").update(prune);
+    }
+    console.log("Proiezione pubblica: soli campioni del contatore visualizzazioni.");
+  }catch(e){console.warn("Proiezione pubblica non aggiornata:",String(e.message).slice(0,100));}
  }finally{await deleteApp(app);}
 }
-module.exports={summarize,history,dashboard,diff,intervalSummary};
+module.exports={summarize,history,dashboard,diff,intervalSummary,publicViewAnchors};
 if(require.main===module)main().catch(()=>{console.error("Rilevazione non completata: nessun valore da stimare.");process.exitCode=1;});

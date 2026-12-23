@@ -59,3 +59,11 @@ test("finestre reali, campioni mancanti e reset intermedi",()=>{
  assert.match(dashboard([a,b,c],c),/Installazioni, utenti unici e utenti di ritorno: non misurabili/);
  assert.equal(intervalSummary([a],c,1),null);
 });
+
+test("proiezione pubblica minima: nessuna statistica privata né identificativo",()=>{
+ const {publicViewAnchors}=require("../scripts/statistiche-aggregate.cjs");
+ const rows=[{capturedAt:"2026-12-22T12:00:00Z",views:825,visits:777,durationSeconds:900,top:{open:[{id:"privato"}]}},{capturedAt:"2026-12-23T12:00:00Z",views:904}];
+ assert.deepEqual(publicViewAnchors(rows),[{at:Date.parse(rows[0].capturedAt),views:825},{at:Date.parse(rows[1].capturedAt),views:904}]);
+ assert.throws(()=>publicViewAnchors([{...rows[0],views:1000},rows[1]]));
+ assert.throws(()=>publicViewAnchors([{capturedAt:"bad",views:1}]));
+});

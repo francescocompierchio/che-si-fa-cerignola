@@ -191,7 +191,7 @@ if(typeof module==="object"&&module.exports){module.exports={csfEventStatsKey,cs
      window.addEventListener("pageshow",()=>duration.step());
    }
    if(sitePage!==null&&/^(?:index\.html|eventi\/.*)?$/.test(sitePage)){
-     const views=document.createElement("script");views.src=basePath+"public-views.js?v=32";views.async=true;document.body.appendChild(views);
+     const views=document.createElement("script");views.src=basePath+"public-views.js?v=33";views.async=true;document.body.appendChild(views);
    }
    if(!banner)return;
    // Invito non modale, soltanto su pagine pubbliche e senza una scelta precedente.

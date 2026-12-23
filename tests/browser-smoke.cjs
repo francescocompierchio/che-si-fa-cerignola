@@ -106,6 +106,63 @@ async function verificaInstallazioneIphone(browser){
   }finally{await p.close();}
 }
 
+async function verificaVisualizzazioniPeriodi(browser){
+  const site="https://chesifacerignola.it/";
+  const source=await readFile("index.html","utf8");
+  const styles=[...source.matchAll(/<style[^>]*>[\s\S]*?<\/style>/g)].map(x=>x[0]).join("");
+  const row=source.match(/<div class="stats-row">[\s\S]*?<section id="views-periods"[\s\S]*?<\/section>/)[0];
+  const html='<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+styles+'</head><body><header class="hero"><div>'+row+'</div></header><script src="/public-views.js"></script></body></html>';
+  const page=await browser.newPage({viewport:{width:393,height:852},serviceWorkers:"block"});
+  try{
+    await page.route("**/*",route=>route.abort());
+    await page.route(site,route=>route.fulfill({contentType:"text/html; charset=utf-8",body:html}));
+    await page.route(site+"public-views.js",route=>route.fulfill({path:"public-views.js",contentType:"application/javascript; charset=utf-8"}));
+    await page.addInitScript(()=>{
+      Date.now=()=>Date.parse("2026-12-23T18:05:00Z");
+      const map={".info/serverTimeOffset":0,".info/connected":true,"statistiche/visualizzazioniTotali":956,
+        "statistiche/periodiVisualizzazioni/meta":{startedAt:Date.now()-1,baseline:956},
+        "statistiche/periodiVisualizzazioni/anchors":[
+          {at:Date.parse("2026-12-16T05:49:01Z"),views:550},
+          {at:Date.parse("2026-12-17T05:50:22Z"),views:573},
+          {at:Date.parse("2026-12-22T12:39:44Z"),views:825},
+          {at:Date.parse("2026-12-23T12:17:00Z"),views:904}]};
+      const subscriptions={};
+      const ref=path=>({
+        orderByKey(){return this;},limitToLast(){return this;},
+        on(_type,callback){subscriptions[path]=callback;queueMicrotask(()=>callback({val:()=>map[path]??null}));},
+        transaction(){throw Error("Non inviare scritture legacy durante il test");},
+        async update(changes){
+          window.testUpdates.push(Object.keys(changes));
+          if(path!=="statistiche")throw Error("Percorso inatteso");
+          map["statistiche/visualizzazioniTotali"]++;
+          subscriptions["statistiche/visualizzazioniTotali"]({val:()=>map["statistiche/visualizzazioniTotali"]});
+        }
+      });
+      const database=()=>({ref});database.ServerValue={increment:n=>({".sv":{increment:n}})};
+      window.firebase={apps:[{}],database};
+      window.testUpdates=[];window.testAllowed=false;window.CsfMetrics={aggregateAllowed:()=>window.testAllowed};
+    });
+    await page.goto(site);
+    await page.waitForFunction(()=>document.getElementById("views-today").textContent==="52–131");
+    assert.equal(await page.locator("#total-views-count").textContent(),"2.323");
+    assert.equal(await page.locator("#views-seven").textContent(),"383–406");
+    assert.equal(await page.locator("#views-thirty").textContent(),"1.079");
+    assert.equal(await page.locator("#views-trend").textContent(),"in raccolta");
+    assert.equal(await page.evaluate(()=>window.testUpdates.length),0);
+    for(const width of [320,360,393,430,1366]){
+      await page.setViewportSize({width,height:852});
+      const rects=await page.locator(".views-period-grid>div").evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,scroll:el.scrollWidth,client:el.clientWidth};}));
+      assert.equal(rects.length,3);assert.ok(rects.every(r=>r.left>=0&&r.right<=width&&r.top===rects[0].top&&r.scroll<=r.client),"Periodi fuori schermo "+width);
+    }
+    await page.evaluate(()=>{window.testAllowed=true;window.CsfPublicViews.aggiorna();});
+    await page.waitForFunction(()=>document.getElementById("total-views-count").textContent==="2.324");
+    assert.equal(await page.locator("#views-thirty").textContent(),"1.080");
+    await page.evaluate(()=>window.CsfPublicViews.aggiorna());
+    assert.equal(await page.evaluate(()=>window.testUpdates.length),1);
+    console.log("OK contatori periodo: storico, intervalli, consenso, aggiornamento live, 320–1366 px.");
+  }finally{await page.close();}
+}
+
 async function verificaAnalytics(browser) {
   const site="https://chesifacerignola.it/";
   const html='<html><head><script src="/metrics.js"></script></head><body><a class="csf-hero-kicker">Agenda degli eventi</a><section id="csf-consent" hidden><p>Statistiche</p><button id="csf-consent-yes">Consenti</button><button id="csf-consent-no">Rifiuta</button></section><button id="csf-consent-settings">Preferenze</button></body></html>';
@@ -1969,6 +2026,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await verificaAgendaPubblica(browser);
     await verificaFiltriListeStatiche(browser);
     await verificaAnalytics(browser);
+    await verificaVisualizzazioniPeriodi(browser);
     await verificaAutoplayRotazione();
     await verificaInstallazioneIphone(browser);
     await verificaModerazionePagina(browser);
