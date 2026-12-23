@@ -2233,13 +2233,16 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     <div class="filters" id="filters"></div>
     </div></details>
     <button type="button" id="csf-new-year-shortcut" class="csf-new-year-shortcut" aria-pressed="false" hidden><span><svg aria-hidden="true" style="vertical-align:-3px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3M4 9h.1M9 4h.1M15 4h.1M20 9h.1M20 15h.1M15 20h.1M9 20h.1M4 15h.1"/><circle cx="12" cy="12" r="1.2"/></svg> Capodanno <span id="csf-new-year-year"></span></span><small id="csf-new-year-count"></small></button>
+    <a class="btn btn-soft" href="eventi/hub-capodanno.html">Capodanno 2027 a Cerignola e dintorni</a>
     </div>
     <div class="csf-events-heading"><div><h2 id="csf-events-title">Eventi da scoprire</h2></div><span id="csf-result-count" role="status" hidden></span><button type="button" class="discovery-btn" id="csf-surprise-more">🎲 Sorprendimi</button><button type="button" class="csf-decide" id="csf-decide-open" aria-haspopup="dialog">✦ Decidi per me</button></div>
     <p id="csf-search-context" hidden></p>
     <p id="csf-active-filters" aria-live="polite" hidden></p>
     <details id="csf-list-composition" hidden><summary id="csf-list-total"></summary><p id="csf-list-order"></p></details>
     <div id="csf-surprise-result" class="agenda-selected-info" hidden><p id="csf-surprise-reason" role="status"></p><button type="button" class="btn btn-soft" id="csf-surprise-next">Un’altra proposta</button> <button type="button" class="btn btn-soft" id="csf-surprise-open" hidden>Vedi dettagli</button> <button type="button" class="btn btn-soft" id="csf-surprise-reset" hidden>Proponi ovunque</button></div>
+    <section id="csf-vigilia-summary" class="agenda-selected-info" hidden aria-label="Vigilia di Natale a Cerignola"></section>
     <div id="events-container"></div>
+    <section id="csf-vigilia-nearby" class="agenda-selected-info" hidden aria-label="Alternative della Vigilia nei dintorni"></section>
   </main>
 
   <dialog id="csf-decision" aria-labelledby="csf-decision-title">
@@ -2501,7 +2504,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
   <script src="event-tools.js?v=51"></script>
   <script src="event-moderation.js?v=1"></script>
   <!-- Avvia il lettore locale prima degli SDK esterni. -->
-  <script src="event-page.js?v=74"></script>
+  <script src="event-page.js?v=75"></script>
   <!-- SDK Firebase -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
@@ -4349,20 +4352,22 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       if(gratis)query=query.replace(gratuito," ").replace(/\bevent[oi]\b/gi," ").trim();
       const intento=CsfExtras.interpretaRicerca?.(query,comuni)||{modo:"",parole:normalizzaRicerca(query).split(/\s+/).filter(Boolean)};
       const capodanno=intento.parole.includes("capodanno");
+      const vigiliaNatale=intento.parole.includes("vigilia")&&!capodanno&&!intento.parole.some(p=>["befana","epifania","silvestro"].includes(p));
       let parole=intento.parole.filter(p=>!/^(?:del|della|delle|dei|degli|dello|e)$/.test(p));
-      if(capodanno){
-        parole=parole.filter(p=>p!=="capodanno");
-        // Riconosci anche il comune senza preposizione, soltanto nella ricerca Capodanno.
+      if(capodanno||vigiliaNatale){
+        parole=parole.filter(p=>capodanno?p!=="capodanno":!["vigilia","natale"].includes(p));
+        // Per le ricorrenze riconosci anche il comune senza preposizione.
         if(!intento.comune){
           const citta=[...new Set(comuni)].filter(c=>{const tokens=CsfEventTools.norm(c).split(" ");return tokens.length&&tokens.every(t=>parole.includes(t));});
           if(citta.length===1){intento.comune=citta[0];const tokens=CsfEventTools.norm(citta[0]).split(" ");parole=parole.filter(p=>!tokens.includes(p));}
         }
       }
-      return {...intento,gratis,capodanno,parole};
+      return {...intento,gratis,capodanno,vigiliaNatale,parole};
     }
     function corrispondeRicercaAgenda(ev,intento,giorno){
       if(intento.gratis&&CsfEventTools.prezzo(ev).min!==0)return false;
       if(intento.capodanno){const [inizio,fine]=dateCapodanno();if(!eventoCapodanno(ev,inizio,fine))return false;}
+      if(intento.vigiliaNatale&&(ev.tipoContenuto==="esperienza"||!CsfEventTools.overlaps(ev,giorno.slice(0,4)+"-12-24",giorno.slice(0,4)+"-12-24")))return false;
       const record={...ev,descrizione:[ev.descrizione,intento.tema==="CENONE"?ev.dataTesto:"",ev.artisti,ev.organizzatore,ev.indirizzoMappa].filter(Boolean).join(" ")};
       return (intento.modo!=="TONIGHT"||serataDisponibile(ev,giorno))&&CsfExtras.corrispondeRicerca(record,intento,giorno,CsfEventTools,{comune:comuneAgenda,distanza:distanzaAgenda});
     }
@@ -5632,6 +5637,37 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     }
 
     let osservatoreLocandine;
+    function aggiornaVigilia(intento,filtrati){
+      const summary=document.getElementById("csf-vigilia-summary"),nearby=document.getElementById("csf-vigilia-nearby");
+      summary.hidden=nearby.hidden=true;summary.replaceChildren();nearby.replaceChildren();
+      const vigilia=oggi.slice(0,4)+"-12-24";
+      if(oggi>vigilia||oggi<spostaGiorniISO(vigilia,-1)||modalitaRapida!=="ALL")return;
+      const locale=ev=>comuneAgenda(ev.citta)==="cerignola";
+      const giorno=ev=>ev.tipoContenuto!=="esperienza"&&CsfEventTools.overlaps(ev,vigilia,vigilia);
+      const localizzati=tuttiEventiAttivi.filter(ev=>locale(ev)&&giorno(ev));
+      const soloZona=filtroAttivo==="ALL"||filtroAttivo.toLowerCase()==="city:cerignola";
+      const pulito=soloZona&&filtroCategoria==="ALL"&&filtroRaggio==="ALL"&&!filtroFamiglie&&!filtroGratis&&!filtroSerate&&["ALL","TOMORROW"].includes(filtroSmart);
+      const ricercaLocale=intento.vigiliaNatale&&comuneAgenda(intento.comune)==="cerignola"&&!intento.parole.length&&!intento.tipo&&!intento.gratis&&!intento.tema&&!intento.raggio&&!intento.budget&&!intento.modo;
+      const dataLocale=filtroAttivo.toLowerCase()==="city:cerignola"&&!queryRicerca.trim()&&(dataSelezionata===vigilia&&!fineDataSelezionata||filtroSmart==="TOMORROW"&&spostaGiorniISO(oggi,1)===vigilia||filtroOggi&&oggi===vigilia);
+      const esplora=pulito&&filtroAttivo==="ALL"&&filtroSmart==="ALL"&&!queryRicerca.trim()&&!dataSelezionata&&!filtroOggi;
+      if(!pulito||!(ricercaLocale||dataLocale||esplora))return;
+      const heading=document.createElement("h3");heading.textContent="Vigilia di Natale a Cerignola · 24 dicembre";
+      const testo=document.createElement("p");testo.textContent=localizzati.length===1?"Al momento è pubblicato un solo appuntamento in città: "+CsfEventTools.titoloVisibile(localizzati[0])+". L’agenda è in aggiornamento.":localizzati.length+" appuntamenti in città attualmente pubblicati. L’agenda è in aggiornamento.";
+      summary.append(heading,testo);summary.hidden=false;
+      if(esplora){const a=document.createElement("a");a.className="btn btn-soft";a.href="?q=vigilia%20cerignola";a.textContent="Vedi la Vigilia e le alternative vicine";summary.append(a);return;}
+      const h=document.createElement("h3");h.textContent="Alternative nei dintorni · sempre 24 dicembre";nearby.append(h);
+      const ul=document.createElement("ul");
+      for(const citta of ["Andria","Trani","Barletta","Foggia"]){
+        const candidati=tuttiEventiAttivi.filter(ev=>giorno(ev)&&comuneAgenda(ev.citta)===comuneAgenda(citta));
+        if(!candidati.length)continue;
+        candidati.sort((a,b)=>Number(b.categoria==="Locali & Serate")-Number(a.categoria==="Locali & Serate")||(CsfEventTools.fasciaOraria(a)?.[0]||"23:59").localeCompare(CsfEventTools.fasciaOraria(b)?.[0]||"23:59"));
+        const ev=candidati[0],li=document.createElement("li"),a=document.createElement("a");
+        a.href=CsfEventTools.shareUrl(ev,pagineEventoPubbliche,APP_URL);a.textContent=citta+": "+CsfEventTools.titoloVisibile(ev);
+        li.append(a,document.createTextNode(" · "+CsfEventTools.dataCompleta(ev)+" · "+CsfEventTools.prezzo(ev).label+". "));
+        const altri=document.createElement("a");altri.href="?q="+encodeURIComponent("vigilia "+citta);altri.textContent="Altri appuntamenti";li.append(altri);ul.append(li);
+      }
+      if(ul.childElementCount){nearby.append(ul);nearby.hidden=false;}
+    }
     function renderEventi(chiavePreferita = "") {
       if(!archivioAutomaticoCaricato)return;
       osservatoreLocandine?.disconnect();
@@ -5775,6 +5811,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         const tema=({FAMILY:"Famiglie",APERITIVO_MUSICA:"Aperitivo con musica",CENONE:"Cenoni e veglioni",KARAOKE:"Karaoke",AMICI:"Con amici"})[intento.tema];
         if(periodo)criteri.push(periodo);
         if(intento.capodanno)criteri.push("Capodanno (31 dicembre e 1 gennaio)");
+        if(intento.vigiliaNatale)criteri.push("Vigilia di Natale (24 dicembre)");
         if(intento.gratis)criteri.push("Gratis");
         if(intento.comune)criteri.push(intento.comune);
         if(intento.raggio)criteri.push("Entro "+intento.raggio+" km da Cerignola");
@@ -5801,6 +5838,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       if (heading) heading.textContent = modalitaRapida === "FAVORITES" ? "I tuoi salvati" : modalitaRapida === "WEEKEND" ? "Il tuo weekend" : filtroSmart === "TONIGHT" ? "Cosa fare stasera" : filtroSmart === "TOMORROW" ? "Cosa fare domani" : filtroSerate ? "Serate e movida" : fineDataSelezionata ? "Capodanno" : "Eventi da scoprire";
       counterBadge.textContent = `${numeroEventi} ${numeroEventi === 1 ? "evento" : "eventi"}`;
       counterBadge.setAttribute("aria-label", `${numeroEventi} ${numeroEventi === 1 ? "evento in programma" : "eventi in programma"}`);
+      aggiornaVigilia(intento,filtrati);
 
       if (filtrati.length === 0) {
         const empty = document.createElement("div");
