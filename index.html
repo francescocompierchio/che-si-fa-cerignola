@@ -2429,22 +2429,24 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
   <div class="modal-backdrop" id="modal-segnala" hidden role="dialog" aria-modal="true" aria-labelledby="modal-segnala-title">
     <div class="modal-box">
       <div class="modal-head">
-        <h2 id="modal-segnala-title">Pubblica il tuo evento</h2>
+        <h2 id="modal-segnala-title">Pubblica o segnala un evento</h2>
         <button type="button" class="modal-close" id="btn-chiudi-modale" aria-label="Chiudi">✕</button>
       </div>
       <div id="seg-scelta">
         <p class="seg-intro">Eventi a Cerignola e dintorni (50 km). Pubblicazione dopo verifica.</p>
-        <button type="button" class="btn btn-map seg-full" id="seg-gestore">Sono un gestore · Pubblica evento</button>
-        <p class="seg-choice-note">Per locali e organizzatori: carica la locandina, verifica i dati e invia direttamente dall’app. Non occorre mandare messaggi privati.</p>
-        <button type="button" class="btn btn-soft seg-full" id="seg-social">Segnala un evento in pochi secondi</button>
-        <p class="seg-choice-note">Solo per chi segnala spontaneamente eventi altrui: nessun diritto alla pubblicazione, priorità, promozione o gestione dell’evento. Le richieste commerciali vanno nella prima modalità.</p>
-        <p class="seg-intro">L’amministratore verifica eventuali usi commerciali impropri e decide liberamente quali eventi mettere in evidenza.</p>
+        <button type="button" class="btn btn-map seg-full" id="seg-gestore">Gestori · Pubblica il tuo evento</button>
+        <p class="seg-choice-note">Per chi organizza o rappresenta l’evento: carica la locandina e indica il contatto ufficiale. Le richieste di promozione passano da qui.</p>
+        <button type="button" class="btn btn-soft seg-full" id="seg-social">Utenti · Segnala eventi di altri</button>
+        <p class="seg-choice-note">Per contribuire all’agenda con eventi scoperti da te. La segnalazione è editoriale e non dà diritto a priorità, promozione o gestione dell’evento.</p>
+        <p class="seg-intro">Le richieste vengono verificate. L’eventuale evidenza editoriale resta una scelta dell’amministratore.</p>
         <div class="seg-other"><button type="button" class="seg-link" id="seg-community">Parlane nella Community</button></div>
       </div>
       <form id="seg-rapida" hidden>
         <button type="button" class="seg-link" id="quick-indietro">‹ Indietro</button>
-        <p class="seg-intro">Hai visto un evento? Invia la locandina, uno screenshot oppure il link diretto all’annuncio pubblico. Non usare questa modalità per promuovere un evento che organizzi o rappresenti. Non dà diritto a pubblicazione, promozione o priorità; l’amministratore può comunque scegliere eventi meritevoli.</p>
-        <button type="button" class="btn btn-map seg-full" id="quick-upload-send">📷 Scegli locandina e invia</button>
+        <p class="seg-intro">Segnala un evento di altri: invia la locandina, uno screenshot o il link pubblico. La segnalazione non dà diritto a promozione o priorità.</p>
+        <p class="seg-intro"><strong>Premendo un pulsante di invio, confermi di non organizzare né rappresentare l’evento.</strong></p>
+        <p class="seg-intro">È un tuo evento o lavori per il locale? <button type="button" class="seg-link" id="quick-area-gestori">Vai all’area gestori</button></p>
+        <button type="button" class="btn btn-map seg-full" id="quick-upload-send">📷 Confermo · Scegli locandina e invia</button>
         <p class="quick-share-help">Scegli un annuncio pubblico senza dati privati: lo invieremo automaticamente per approvazione se completo. Se manca un dato essenziale, ti chiederemo solo quello.</p>
         <label class="quick-photo"><input type="file" id="quick-foto" accept="image/jpeg,image/png,image/webp" />Carica e controlla prima dell’invio</label>
         <img id="quick-preview" class="quick-preview" alt="Anteprima dello screenshot scelto" hidden />
@@ -2458,9 +2460,9 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         <div class="m-field" id="quick-details" hidden><p id="quick-draft-summary" class="quick-share-help" role="status"></p><button type="button" class="seg-link" id="quick-edit-draft">Modifica dati riconosciuti</button><div id="quick-fields"></div></div>
         <details class="m-field"><summary>Aggiungi una nota (facoltativa)</summary><textarea id="quick-nota" maxlength="500" rows="2" aria-label="Nota facoltativa" placeholder="Es. È a Cerignola"></textarea></details>
         <p class="quick-note">Invia solo annunci pubblici senza dati privati. Le immagini fino a 32 MB vengono ridimensionate e compresse automaticamente sul telefono. Il link è sufficiente solo se riusciamo a recuperare la locandina. Controlla che l’immagine non contenga informazioni private.</p>
-        <button type="submit" class="btn btn-map seg-full" id="quick-invia">Verifica e invia</button>
+        <button type="submit" class="btn btn-map seg-full" id="quick-invia">Confermo e invio</button>
         <p id="quick-esito" class="quick-status report-result" role="status" aria-live="polite" tabindex="-1" hidden></p>
-        <button type="button" class="seg-link" id="quick-wa" hidden>Invia invece via WhatsApp</button>
+        <button type="button" class="seg-link" id="quick-wa" hidden>Confermo · Invia via WhatsApp</button>
         <p class="quick-share-help">Su Android, se Che Si Fa è installata e compare tra le app di condivisione, puoi usare Condividi direttamente da Instagram. Altrimenti usa lo screenshot.</p>
       </form>
       <form id="form-segnalazione-pubblica" novalidate hidden>
@@ -5305,7 +5307,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       quickDetails.hidden=false;const missing=quickMissing();
       const names=CsfQuick.fields.filter(([k])=>missing.includes(k)).map(([,label])=>label);
       const dati=[quickDraft.titolo,quickDraft.luogo,quickDraft.citta,quickDraft.dataInizio,quickDraft.dataTesto].filter(Boolean).join(" · ");
-      document.getElementById("quick-draft-summary").textContent=(dati?"Dati rilevati: "+dati+". ":"")+(missing.length?"Completa soltanto: "+names.join(", ")+".":"Controlla il riepilogo e premi Verifica e invia.");
+      document.getElementById("quick-draft-summary").textContent=(dati?"Dati rilevati: "+dati+". ":"")+(missing.length?"Completa soltanto: "+names.join(", ")+".":"Controlla il riepilogo e premi Confermo e invio.");
       document.getElementById("quick-edit-draft").textContent=quickShowAll?"Mostra solo i dati mancanti":"Modifica dati riconosciuti (facoltativo)";
       for(const [key] of CsfQuick.fields){const f=document.getElementById("quick-data-"+key);f.value=quickDraft[key]||"";f.parentElement.hidden=!quickShowAll&&!missing.includes(key);f.setAttribute("aria-required",String(missing.includes(key)));}
     }
@@ -5356,6 +5358,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       else{reportMessage(quickStatus,"Completa i dati mancanti: soltanto quelli indicati sopra.",true);const first=document.getElementById("quick-data-"+quickMissing()[0]);first?.focus();first?.scrollIntoView({block:"center"});}
     }
     quickUploadSend.addEventListener("click",()=>{quickAutoChosen=true;quickFile.click();});
+    document.getElementById("quick-area-gestori").addEventListener("click",()=>{quickAutoChosen=false;apriModuloSegnalazione(false);});
     // L'alternativa di anteprima e la condivisione Android conservano la conferma manuale.
     quickFile.parentElement.addEventListener("click",e=>{if(e.target!==quickFile)quickAutoChosen=false;});
     quickFile.addEventListener("cancel",()=>{quickAutoChosen=false;});
@@ -5424,7 +5427,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       document.getElementById("seg-autorizzato").checked=false;
       document.getElementById("seg-istruzioni").textContent=social
         ?"Incolla il link all’annuncio. Puoi ricavare i dati dal testo o dalla locandina. La segnalazione sarà verificata prima della pubblicazione."
-        :"Pubblica direttamente dall’app in tre passaggi. Ti chiediamo solo i dati mancanti.";
+         :"Area gestori e organizzatori: pubblica il tuo evento in tre passaggi. Ti chiediamo solo i dati mancanti.";
       segShowFields(posterProfessionale?"missing":"closed");
       modalSegnala.querySelector(".modal-box").scrollTop=0;
       document.getElementById(soloGestori&&!social?"btn-chiudi-modale":"seg-indietro").focus({preventScroll:true});
