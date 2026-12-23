@@ -181,10 +181,16 @@
   const root=new URL("audio/",document.currentScript?.src||document.baseURI);
   const local=[
   {
-    "id": "deep-house-underscore-006-by-ende-dot-app",
-    "title": "Deep House Underscore 006",
-    "artist": "Sascha Ende",
-    "source": "https://ende.app/en/song/13947-deep-house-underscore-006"
+    "id": "cascada-by-1000-handz",
+    "title": "Cascada",
+    "artist": "1000 Handz",
+    "source": "https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-dancehouse-instrumentals/cascada/"
+  },
+  {
+    "id": "dance-dance-by-1000-handz",
+    "title": "Dance Dance",
+    "artist": "1000 Handz",
+    "source": "https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-dancehouse-instrumentals/dance-dance/"
   }
 ];
   let tracks=local.slice(),index=0,media=null,button=null,credits=null,enabled=true,pending=false,playing=false,error=false,attempt=0,failed=0;

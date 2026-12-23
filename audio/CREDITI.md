@@ -1,3 +1,11 @@
+# Playlist Dance & House — 1000 Handz (2026)
+
+Registrazioni integrali pubblicate dall’autore su Free Music Archive, attribuzione 1000Handz.com, licenza CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Ricodifica MP3 128 kbps stereo senza tagli.
+
+- Cascada — 1000 Handz (https://1000handz.com/) — https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-dancehouse-instrumentals/cascada/
+- Dance Dance — 1000 Handz (https://1000handz.com/) — https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-dancehouse-instrumentals/dance-dance/
+
+## Playlist precedente
 # Playlist Club — Sascha Ende (2026)
 
 Brani completi forniti dal fondatore, ricodificati MP3 128 kbps stereo senza tagli. Licenza CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ — condizioni dell'autore: https://ende.app/standard-license. Utilizzo come sottofondo di Che Si Fa Cerignola, non come servizio di distribuzione musicale.

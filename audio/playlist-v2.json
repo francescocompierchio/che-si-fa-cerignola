@@ -1,16 +1,28 @@
 {
   "tracks": [
     {
-      "id": "deep-house-underscore-006-by-ende-dot-app",
-      "title": "Deep House Underscore 006",
-      "artist": "Sascha Ende",
-      "source": "https://ende.app/en/song/13947-deep-house-underscore-006",
+      "id": "cascada-by-1000-handz",
+      "title": "Cascada",
+      "artist": "1000 Handz",
+      "source": "https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-dancehouse-instrumentals/cascada/",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "year": 2026,
-      "sha256": "2bca0e4ac27ca82b9bd43b2061df675b91f768761a1f3e1e8cc46d21486a8320",
-      "originalSha256": "c9e0f6038d2377a650da7602eb1199810dbcd96aad94714c85a27cb8648fd0de",
+      "sha256": "ad57dfd67111565dc9938e083b2ee3783287a076c43c5b1aa058b563d44a806f",
+      "originalSha256": "999990eb8258665ebb20c215108489bd1bd8a82678c079f0208e7120d638b9f6",
       "encoding": "mp3-128k-stereo-v1",
-      "durationSeconds": 219.24
+      "durationSeconds": 161.254
+    },
+    {
+      "id": "dance-dance-by-1000-handz",
+      "title": "Dance Dance",
+      "artist": "1000 Handz",
+      "source": "https://freemusicarchive.org/music/1000-handz/cc-by-free-to-use-dancehouse-instrumentals/dance-dance/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "year": 2026,
+      "sha256": "1da273addbe2bea5a028aaf0a65b8eb8a691c99e585e2568e9281cf2c466e6f8",
+      "originalSha256": "20aeb4dfcf3eefb06e0c1e5cd4cf87d0e89027ed1d6665918a96c17fc40376a7",
+      "encoding": "mp3-128k-stereo-v1",
+      "durationSeconds": 118.23
     }
   ]
 }

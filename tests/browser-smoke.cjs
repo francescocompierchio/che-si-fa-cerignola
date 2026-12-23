@@ -12,7 +12,7 @@ async function verificaAutoplayRotazione(){
     assert.ok(lista.length>=1&&lista.every(t=>!/fuck|shit/i.test(t.id+" "+t.title)&&t.license==="https://creativecommons.org/licenses/by/4.0/"));
     assert.ok(!/shut-the-fuck-up/i.test(await readFile("event-page.js","utf8")),"Nessun fallback esplicito");
     const ids=lista.map(t=>t.id);
-    assert.deepEqual(ids,["deep-house-underscore-006-by-ende-dot-app"],"Solo il brano scelto dal titolare");
+    assert.deepEqual(ids,["cascada-by-1000-handz","dance-dance-by-1000-handz"],"Solo il brano scelto dal titolare");
     // Le evaluate di Chromium possono simulare un'attivazione: misura dal documento,
     // prima di qualsiasi evaluate o azione Playwright, al primo avanzamento reale del brano.
     await page.addInitScript(()=>{
