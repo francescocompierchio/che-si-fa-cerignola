@@ -200,3 +200,38 @@ html[data-csf-theme="light"] #csfc-panel{--chat-bg:#eaf0fa;--chat-ink:#142c4c;--
 #csfc-panel .csfc-note{background:var(--chat-bubble);color:var(--chat-muted)}
 #csfc-panel .csfc-note small,#csfc-panel .csfc-safety>summary{color:var(--chat-muted)}
 #csfc-panel>form:has(#csfc-rules-acceptance:not([hidden])) .csfc-acceptance{box-sizing:border-box}
+/* Conversazione attiva: le informazioni restano accessibili da due icone
+   nell'intestazione, senza una fascia separata sopra i messaggi. */
+#csfc-panel:has(>form:not([hidden]) #csfc-rules-acceptance[hidden])>header{
+  padding-inline:10px;gap:4px
+}
+#csfc-panel:has(>form:not([hidden]) #csfc-rules-acceptance[hidden])>header .csfc-heading{
+  margin-right:88px
+}
+#csfc-panel:has(>form:not([hidden]) #csfc-rules-acceptance[hidden]) .csfc-note{
+  position:absolute;z-index:6;top:11px;right:58px;width:88px;height:44px;
+  display:flex;gap:0;align-items:center;padding:0;border:0;background:transparent;color:#fff
+}
+#csfc-panel:has(>form:not([hidden]) #csfc-rules-acceptance[hidden]):has(.csfc-logout:not([hidden])) .csfc-note{right:111px}
+#csfc-panel:has(>form:not([hidden]) #csfc-rules-acceptance[hidden]) #csfc-rules-notice{
+  width:44px;min-width:44px;height:44px;font-size:0;color:#fff;gap:0
+}
+#csfc-panel:has(>form:not([hidden]) #csfc-rules-acceptance[hidden]) #csfc-rules-notice a{
+  display:grid;place-items:center;width:44px;height:44px;border-radius:12px;
+  font-size:0;color:#fff;text-decoration:none
+}
+#csfc-panel:has(>form:not([hidden]) #csfc-rules-acceptance[hidden]) #csfc-rules-notice a::before{
+  content:"ⓘ";font-size:21px;line-height:1
+}
+#csfc-panel:has(>form:not([hidden]) #csfc-rules-acceptance[hidden]) .csfc-safety>summary{
+  display:grid;place-items:center;width:44px;min-width:44px;height:44px;
+  font-size:0;padding:0;border-radius:12px;color:#fff
+}
+#csfc-panel:has(>form:not([hidden]) #csfc-rules-acceptance[hidden]) .csfc-safety>summary::before{content:"\2699\FE0E";font-size:20px}
+#csfc-panel:has(>form:not([hidden]) #csfc-rules-acceptance[hidden]) .csfc-safety>summary::after{display:none}
+#csfc-panel:has(>form:not([hidden]) #csfc-rules-acceptance[hidden]) .csfc-safety>.csfc-safety-body{
+  top:calc(100% + 6px);right:0;width:min(270px,calc(100vw - 142px));max-height:220px
+}
+#csfc-panel:has(>form:not([hidden]) #csfc-rules-acceptance[hidden]) :is(#csfc-rules-notice a,.csfc-safety>summary):focus-visible{
+  outline:2px solid #ffe09a;outline-offset:-2px
+}
