@@ -2095,8 +2095,29 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     #csf-list-composition {margin:0 0 6px;padding:0;border:0;background:none;color:var(--text)}
     #csf-list-composition summary {cursor:pointer;display:list-item;padding:8px 1px;line-height:1.45;font-size:.86rem;font-weight:600;min-height:38px;white-space:normal}
     #csf-list-composition p {margin:0 0 10px;font-size:.94rem;line-height:1.45}
+    /* Solo desktop: meno margini e righe vuote, senza ridurre testo, locandine o azioni. */
+    @media(min-width:1100px){
+      .hero{margin-bottom:8px}
+      main>.csf-search-wrap,main>.nav-shortcuts{margin-bottom:6px}
+      .discovery-toolbar{margin-bottom:6px}
+      #csf-featured-night:not([hidden]){margin-bottom:6px}
+      main #csf-tonight{padding-block:6px;margin-bottom:8px}
+      .smart-filters{margin-bottom:7px;padding-bottom:2px}
+      .csf-home-options{gap:6px;margin-bottom:5px}
+      .csf-events-heading{margin-top:0;margin-bottom:5px}
+      #csf-list-composition{margin-bottom:2px}
+      #csf-vigilia-summary{padding-block:6px}
+      #events-container{gap:10px 14px}
+      #events-container>details:not([open]){padding-block:12px}
+      #events-container:not(:has(>details[open]))>details:not([open]) summary:has(.csf-event-cover){
+        height:auto;grid-template-rows:auto auto auto auto auto;row-gap:4px;align-content:start
+      }
+      #events-container>details:not([open]) summary:has(.csf-event-cover) :is(.csf-event-cover,.csf-poster-stage:not([hidden])){grid-row:2/span 4}
+      #events-container:not(:has(>details[open]))>details:not([open]) .toggle-hint{align-self:start}
+      #events-container>details:not([open]) :is(.favorite-toggle,.csf-card-share){top:12px}
+    }
   </style>
-  <link rel="stylesheet" href="community.css?v=13">
+  <link rel="stylesheet" href="community.css?v=14">
 </head>
 <body>
 
