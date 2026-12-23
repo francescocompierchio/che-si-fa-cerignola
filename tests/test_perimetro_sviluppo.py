@@ -125,6 +125,20 @@ class SviluppoScope(unittest.TestCase):
             with self.assertRaises(ValueError):
                 scope.validate_raw(altered, ref)
 
+    def test_views_exact_only(self):
+        candidate = scope.VIEWS_EXACT_RAW
+        branch = scope.VIEWS_EXACT_BRANCH
+        self.assertEqual(scope.validate_raw(candidate, branch), {
+            ".github/workflows/test-frontend.yml", "index.html", "metrics.js",
+            "public-views.js", "sw.js", "tests/browser-smoke.cjs", "tests/visualizzazioni.cjs",
+        })
+        for altered, ref in ((candidate, "sviluppo/altro"),
+                             (candidate.replace(b"21ef68e4", b"deadbeef", 1), branch),
+                             (candidate + raw("ui.css"), branch),
+                             (candidate.replace(b":100644 100644", b":100644 100755", 1), branch)):
+            with self.assertRaises(ValueError):
+                scope.validate_raw(altered, ref)
+
     def test_modes_deletion_rename_and_empty(self):
         for candidate in (raw("index.html", "D", "100644", "000000"), raw("ui.js", "A", "000000", "120000"),
                           raw("index.html", "M", "100644", "100755"), raw("index.html", "R100"),
