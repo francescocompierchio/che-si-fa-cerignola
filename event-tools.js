@@ -29,6 +29,7 @@ function strumenti(){
    const separatore=titolo.indexOf("|");
    let out=separatore>=0&&norm(ev?.citta)&&norm(titolo.slice(0,separatore))===norm(ev.citta)&&titolo.slice(separatore+1).trim()?titolo.slice(separatore+1).trim():titolo;
    // Modifica solo la visualizzazione, non il permalink o l'identità di moderazione.
+   if(ev?.citta==="Andria"&&ev.dataInizio==="2026-12-24"&&ev.dataFine===ev.dataInizio&&ev.luogo==="Officina San Domenico"&&ev.fonteUrl==="https://andria.news24.city/2026/12/19/al-via-il-sando-natale-di-officina-san-domenico/"&&norm(out)==="la sanda vigilia andrisound mat toni e amarena999")return "Sanda Vigilia – Andrisound, MAT|TONI e Amarena";
    if(ev?.fonteUrl==="https://xceed.me/it/barletta/event/venerdi-25-dicembre-natale-atrio22-con-deeza-peppe-dipace/252261")return "Natale Atrio22 – Deeza & Peppe Dipace";
    if(ev?.fonteUrl==="https://xceed.me/it/barletta/event/concerto-di-natale-con-ceralacca-live-aftershow-domenica-20-dicembre-2026/256316")return "Concerto di Natale con Ceralacca live e aftershow";
    if(ev?.fonteUrl==="https://www.andriaviva.it/notizie/apre-le-porte-il-villaggio-di-babbo-natale-poi-gli-open-day-e-il-concerto-in-cattedrale-entra-nel-vivo-il-natale-dell-i-c-jannuzzi-mons-di-donna-di-andria/")return "Open day – Scuola Mons. Di Donna";
