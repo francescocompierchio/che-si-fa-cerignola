@@ -180,3 +180,10 @@ Dopo approvazione e merge separato della presente policy, riallineare il candida
 ## Proposta puntuale playlist dance (#515, 23 dicembre 2026)
 
 Richiede revisione indipendente del titolare prima di qualsiasi integrazione. Limitata al ramo sviluppo/playlist-dance-20261223, candidato db15385848b0f6e4b13222ed7718ac8c07ac93c0, esattamente agli otto percorsi, modalità e blob Git prima/dopo del diff raw SHA-256 8fedf8bb7fe4328ab84e276b152fc76ef4f6311c1a2c42078360b4f394de19a8. Due MP3 di 1000 Handz (Cascada e Dance Dance), CC BY 4.0, crediti e hash verificati; solo identità/fallback della playlist, test e convalida esplicita dei due identificativi e delle fonti. Nessun cambiamento al meccanismo autoplay, contatori, privacy, workflow, sicurezza, altri dati o perimetro ordinario. La policy non è un via libera automatico: dopo revisione indipendente e integrazione separata, riallineare il candidato con diff invariato, ripetere tutte le verifiche pertinenti sullo SHA esatto e verificare la pubblicazione. Non forzare alcuna protezione.
+
+
+## Proposta puntuale playlist Body in Motion e We Own The Night (#517, 23 dicembre 2026)
+
+Revisione indipendente del titolare obbligatoria. Autorizzazione circoscritta al ramo sviluppo/playlist-body-weown-20261223 e al candidato 5cda2ce313aaa3d0d2ca8c0f91c32a362e36c17c: otto file, modalità e blob Git prima/dopo del diff raw SHA-256 01433d365d0398cb5ba479aa3de2da4544c9f786b878f19dcc0688e153dbccf1. I due MP3 integrali selezionati dal titolare, fonte Ende.app e licenza CC BY 4.0, hanno attribuzione, hash e durata verificati. Si aggiorna la playlist, il fallback, la prima riproduzione nell'ordine richiesto, la convalida esatta delle fonti e i test pertinenti. Autoplay, preferenza off, continuità tra pagine, contatore, privacy, workflow, sicurezza, altri dati e perimetro ordinario restano intatti. Nessun costo.
+
+Solo dopo approvazione e integrazione separata della policy, riallineare il candidato a main con diff identico, ripetere tutte le verifiche pertinenti sullo SHA esatto e verificare la pubblicazione. Non forzare alcuna protezione.

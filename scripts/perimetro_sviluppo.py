@@ -129,8 +129,13 @@ QUALITA_DIC23_RAW = b':100644 100644 ae545c1e2f64bb5895c2bbaf21c1d88989b3ba8a fb
 MUSIC_DANCE_BRANCH = "sviluppo/playlist-dance-20261223"
 MUSIC_DANCE_DIFF = "8fedf8bb7fe4328ab84e276b152fc76ef4f6311c1a2c42078360b4f394de19a8"
 
+# Proposta #517: playlist selezionata dal titolare, esclusivamente diff integrale esatto.
+MUSIC_BODY_BRANCH = "sviluppo/playlist-body-weown-20261223"
+MUSIC_BODY_DIFF = "01433d365d0398cb5ba479aa3de2da4544c9f786b878f19dcc0688e153dbccf1"
+
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
+    music_body = branch == MUSIC_BODY_BRANCH and hashlib.sha256(raw).hexdigest() == MUSIC_BODY_DIFF
     music_dance = branch == MUSIC_DANCE_BRANCH and hashlib.sha256(raw).hexdigest() == MUSIC_DANCE_DIFF
     qualita_dic23 = branch == QUALITA_DIC23_BRANCH and raw == QUALITA_DIC23_RAW
     rettifiche_ny = branch == RETTIFICHE_NY_BRANCH and raw == RETTIFICHE_NY_RAW
@@ -176,7 +181,7 @@ def validate_raw(raw, branch=""):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
         if ((path not in ALLOWED and not migration and not counters and not moderation and
-             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit and not rettifiche_ny and not qualita_dic23 and not music_dance) or new != "100644" or
+             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit and not rettifiche_ny and not qualita_dic23 and not music_dance and not music_body) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
                 path in changed):
             raise ValueError("Modifica fuori perimetro: " + repr(path))
