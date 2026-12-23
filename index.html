@@ -2117,6 +2117,31 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       #events-container>details:not([open]) :is(.favorite-toggle,.csf-card-share){top:12px}
     }
   </style>
+  <style>
+    /* Bacheca editoriale pubblica, indipendente dallo storico della Chat Live. */
+    #csf-community-slot #csfc-toggle[data-public-unread]{position:relative;inset:auto}
+    #csf-community-slot #csfc-toggle[data-public-unread]::after{
+      content:attr(data-public-unread);position:absolute;top:-5px;right:-4px;
+      min-width:17px;height:17px;display:grid;place-items:center;box-sizing:border-box;
+      padding:0 3px;border:1px solid #fff;border-radius:20px;background:#b42336;color:#fff;
+      font:750 11px/1 system-ui;pointer-events:none
+    }
+    #csfc-panel #csf-creator-announcement{
+      flex:none;margin:0;padding:9px 12px;border-bottom:1px solid var(--chat-stroke);
+      color:var(--chat-ink);background:var(--chat-bubble);max-height:min(190px,32dvh);overflow:auto
+    }
+    #csfc-panel #csf-creator-announcement[hidden]{display:none!important}
+    #csfc-panel:has(#csf-creator-announcement:not([hidden])):has(>form[hidden]){height:auto;top:auto}
+    #csfc-panel:has(#csf-creator-announcement:not([hidden])):has(>form[hidden]) #csfc-feed:empty{display:none}
+
+    #csfc-panel #csf-creator-announcement .csf-announcement-heading{
+      display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--chat-name)
+    }
+    #csfc-panel #csf-creator-announcement h3{margin:0;font-size:13px;font-weight:800;line-height:1.3}
+    #csfc-panel #csf-creator-announcement time{font-size:11px;color:var(--chat-muted)}
+    #csfc-panel #csf-creator-announcement p{margin:2px 0 0;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+    #csfc-panel #csf-creator-announcement button{width:44px;min-height:44px;flex:none;margin:-5px 0 -4px;border:0;background:transparent;color:var(--chat-muted);font-size:20px;padding:0}
+  </style>
   <link rel="stylesheet" href="community.css?v=15">
 </head>
 <body>
@@ -6393,6 +6418,48 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
   <script src="community.js?v=19"></script>
   <script>
     (()=>{const slot=document.getElementById("csf-community-slot"),root=document.getElementById("csfc"),toggle=document.getElementById("csfc-toggle");if(slot&&root&&toggle){root.classList.add("csf-community-docked");slot.hidden=false;slot.appendChild(toggle);}})();
+  </script>
+  <!-- Annunci editoriali esplicitamente autorizzati dal creatore. Non è lo storico UGC. -->
+  <template id="csf-creator-announcement-template">
+    <aside id="csf-creator-announcement" aria-labelledby="csf-creator-announcement-title" hidden>
+      <div class="csf-announcement-heading">
+        <div><h3 id="csf-creator-announcement-title">Annuncio pubblico del creatore</h3><time datetime="2026-12-23">23 dicembre</time></div>
+        <button type="button" aria-label="Chiudi annuncio">×</button>
+      </div>
+      <p>Ciao a tutti! 👋 Ho creato Che Si Fa Cerignola per farci scoprire eventi, serate e iniziative del territorio. L’app è in continuo miglioramento e il test Google Play è in corso. Segnalate qui idee e suggerimenti; per gli eventi usate il tasto Pubblica. Buon Natale a tutti! 🎄💙</p>
+    </aside>
+  </template>
+  <script>
+    (() => {
+      // Un annuncio editoriale, non un contatore dei messaggi della Community.
+      // Nessuna richiesta di rete, account, timer o lettura del feed privato.
+      const id="creatore-natale-2026",key="csf_official_announcement_seen_v1";
+      const from=Date.parse("2026-12-23T00:00:00+01:00"),until=Date.parse("2026-12-27T00:00:00+01:00");
+      const active=()=>Date.now()>=from&&Date.now()<until;
+      const panel=document.getElementById("csfc-panel"),toggle=document.getElementById("csfc-toggle"),tpl=document.getElementById("csf-creator-announcement-template");
+      if(!panel||!toggle||!tpl||!active())return;
+      const header=panel.querySelector("header");if(!header)return;
+      const notice=tpl.content.firstElementChild.cloneNode(true);
+      header.after(notice);
+      const oldLabel=toggle.getAttribute("aria-label"),oldTitle=toggle.getAttribute("title");
+      let seen=false;
+      try{seen=localStorage.getItem(key)===id;}catch{}
+      function badge(){
+        if(active()&&!seen){toggle.setAttribute("data-public-unread","1");toggle.setAttribute("aria-label","Chat Live, 1 annuncio del creatore non letto");toggle.title="1 annuncio pubblico del creatore";}
+        else{toggle.removeAttribute("data-public-unread");if(oldLabel===null)toggle.removeAttribute("aria-label");else toggle.setAttribute("aria-label",oldLabel);if(oldTitle===null)toggle.removeAttribute("title");else toggle.title=oldTitle;}
+      }
+      function openNotice(){
+        if(panel.hidden||!active()){notice.hidden=true;badge();return;}
+        if(!seen){notice.hidden=false;seen=true;try{localStorage.setItem(key,id);}catch{}badge();}
+      }
+      function afterClose(){if(panel.hidden)notice.hidden=true;}
+      toggle.addEventListener("click",openNotice);
+      panel.addEventListener("click",afterClose);panel.addEventListener("keydown",afterClose);
+      notice.querySelector("button").addEventListener("click",()=>{notice.hidden=true;header.querySelector('button[aria-label="Chiudi community"]')?.focus();});
+      window.addEventListener("storage",e=>{if(e.key===key&&e.newValue===id){seen=true;badge();}});
+      document.addEventListener("visibilitychange",()=>{badge();if(!active())notice.hidden=true;});
+      badge();openNotice();
+    })();
   </script>
   <script src="side-panels.js?v=7"></script>
   <script src="pull-refresh.js?v=3"></script>
