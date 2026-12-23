@@ -948,6 +948,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332989.html"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341860_20261223_182616.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Andria",
+    "categoria": "Attività diurne",
+    "titolo": "SECRET COMIC SANDO - stand up comedy",
+    "dataTesto": "Dom 27 Dic 2026",
+    "dataInizio": "2026-12-27",
+    "dataFine": "2026-12-27",
+    "luogo": "Officina San Domenico",
+    "indirizzoMappa": "Officina San Domenico, via Sant'Angelo dei Meli, 36, Andria",
+    "costo": "A pagamento",
+    "descrizione": "🎤 SECRET COMIC SANDO Uno dei più grandi stand-up comedian italiani torna in Officina San Domenico domenica 27 dicembre. Il nome ce lo teniamo per noi. Un indizio, però, possiamo darvelo: è già salito sul nostro palco…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341860.html"
+  },
+  {
     "locandinaUrl": "https://cerignola.gocity.it/library/foto/2016/calendario_eventi_natale_insieme_a_torre_alemanna.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
@@ -2414,19 +2429,18 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331619.html"
   },
   {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/04/331614_20260928_111430.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "Kaos. La vita è quantica – Luca Perri",
+    "titolo": "LA VITA È QUANTICA",
     "dataTesto": "Sab 17 Apr 2027",
     "dataInizio": "2027-04-17",
     "dataFine": "2027-04-17",
-    "luogo": "Teatro Mercadante",
-    "indirizzoMappa": "Teatro Mercadante, P.zza Matteotti, 1, Cerignola",
-    "costo": "A pagamento",
-    "descrizione": "Luca Perri conduce il pubblico in Kaos. La vita è quantica, un viaggio tra fisica quantistica e biologia quantistica. Lo spettacolo intreccia scienza, meraviglia e interrogativi sulla realtà, proponendo una divulgazione…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331614.html"
+    "luogo": "Teatro Comunale S. Mercadante",
+    "indirizzoMappa": "Teatro Comunale Saverio Mercadante, Piazza G. Matteotti, 1, Cerignola",
+    "costo": "€ 12",
+    "descrizione": "LA VITA È QUANTICA presso Teatro Comunale S. Mercadante (Cerignola).",
+    "fonteUrl": "https://www.pugliaculture.it/evento/la-vita-e-quantica/"
   },
   {
     "tipoContenuto": "evento",
@@ -2471,18 +2485,19 @@
     "fonteUrl": "https://manfredoniaeventi.com/evento/pranzo-del-1-maggio-con-dj-set-di-daniele-marasco-calamarando-manfredonia-1-maggio-2026/"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/05/331615_20260928_111439.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "L’UOMO DAL FIORE IN BOCCA",
+    "titolo": "L’uomo dal fiore in bocca – Gianni Ciardo e Franco Ferrante",
     "dataTesto": "Gio 06 Mag 2027",
     "dataInizio": "2027-05-06",
     "dataFine": "2027-05-06",
-    "luogo": "Teatro Comunale S. Mercadante",
-    "indirizzoMappa": "Teatro Comunale Saverio Mercadante, Piazza G. Matteotti, 1, Cerignola",
-    "costo": "€ 12",
-    "descrizione": "L’UOMO DAL FIORE IN BOCCA presso Teatro Comunale S. Mercadante (Cerignola).",
-    "fonteUrl": "https://www.pugliaculture.it/evento/luomo-dal-fiore-in-bocca/"
+    "luogo": "Teatro Mercadante",
+    "indirizzoMappa": "Teatro Mercadante, P.zza Matteotti, 1, Cerignola",
+    "costo": "A pagamento",
+    "descrizione": "A chiudere la stagione è L’uomo dal fiore in bocca di Luigi Pirandello, con Gianni Ciardo e Franco Ferrante e la regia dello stesso Ciardo. Un incontro casuale in un bar vicino alla stazione diventa l’occasione per…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331615.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/",
