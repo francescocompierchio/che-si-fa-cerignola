@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "6c2da2c7-edd7-43c9-b75b-4fa46726dc98",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Pinuccio (Alessio Giannone) – Mercadante che ride",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "luogo": "Teatro Comunale Saverio Mercadante",
+    "dataInizio": "2026-12-30",
+    "dataFine": "2026-12-30",
+    "dataTesto": "30/12/2026 · Ore 19:00",
+    "indirizzoMappa": "Piazza Matteotti 1, Cerignola (FG)",
+    "descrizione": "Apre la rassegna natalizia con uno spettacolo di cabaret. Ingresso gratuito fino a esaurimento posti, prenotazione obbligatoria su Eventbrite dal 23 dicembre, massimo due posti per indirizzo e-mail. Disponibilità da verificare.",
+    "costo": "Gratis · prenotazione obbligatoria",
+    "fonteUrl": "https://www.foggiareporter.it/merignola-al-mercadante-tre-serate-gratuite-di-cabaret.html",
+    "inEvidenza": false
+  }
+}
