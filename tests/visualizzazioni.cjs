@@ -52,6 +52,23 @@ p=periods(104,{meta:{baseline:100,startedAt:stamp("2027-01-02T00:00:00Z")},track
 assert.deepEqual(p.day,{low:4,high:4},"giorno civile italiano, mezzanotte");
 p=periods(107,{meta:{baseline:100,startedAt:stamp("2027-01-02T00:00:00Z")},tracked:4,hours:{[hour("2027-01-02T23:00:00Z")]:2,[hour("2027-01-03T08:00:00Z")]:2}},stamp("2027-01-03T12:00:00Z"));
 assert.deepEqual(p.day,{low:4,high:7},"legacy: intervallo anziche' numero inventato");
+// Scarto legacy verificato il 23/12 prima di mezzanotte, non attribuirlo a domani.
+const verifiedMeta={baseline:957,startedAt:1798050589646};
+const midnightNow=stamp("2026-12-24T11:00:00Z");
+const nextHours={[hour("2026-12-23T20:00:00Z")]:21,[hour("2026-12-24T10:00:00Z")]:4};
+p=periods(983,{meta:verifiedMeta,tracked:25,hours:nextHours},midnightNow);
+assert.deepEqual(p.day,{low:4,high:4},"scarto precedente certo escluso dal giorno");
+p=periods(984,{meta:verifiedMeta,tracked:25,hours:nextHours},midnightNow);
+assert.deepEqual(p.day,{low:4,high:5},"nuovo scarto non datato rimane indeterminato");
+p=periods(983,{meta:{...verifiedMeta,startedAt:verifiedMeta.startedAt+1},tracked:25,hours:nextHours},midnightNow);
+assert.deepEqual(p.day,{low:4,high:5},"marker diverso: nessun riuso dello scarto");
+const sampled={meta:{baseline:100,startedAt:stamp("2027-01-02T00:00:00Z")},tracked:9,
+  anchors:[{at:stamp("2027-01-02T21:30:00Z"),views:106}],
+  hours:{[hour("2027-01-02T21:00:00Z")]:5,[hour("2027-01-03T08:00:00Z")]:4}};
+p=periods(110,sampled,stamp("2027-01-03T12:00:00Z"));
+assert.deepEqual(p.day,{low:4,high:4},"campione storico dimostra lo scarto prima del giorno");
+p=periods(111,sampled,stamp("2027-01-03T12:00:00Z"));
+assert.deepEqual(p.day,{low:4,high:5},"uno scarto residuo rimane incerto");
 p=periods(150,{anchors:[{at:stamp("2026-12-23T09:00:00Z"),views:200}]},now);
 assert.equal(p.day,null,"rifiuta serie decrescente");
 const janNow=stamp("2027-01-22T12:00:00Z"), counts={};

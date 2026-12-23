@@ -19,6 +19,11 @@
   // Ancore documentate in GA4 prima del cambio di rilevazione; mai ricostruire
   // giorni non osservati. Totale storico integrato solo una volta.
   const GA_ANCHORS=[["2026-11-21",0],["2026-11-22",351],["2026-11-23",628],["2026-11-24",1244],["2026-11-25",1367]];
+  // Rilevazione pubblica verificata il 23/12 alle 22:24 italiane:
+  // cumulativo grezzo 979, tracciate 21, baseline 957. Una apertura legacy
+  // era già presente prima di questo istante. Non attribuirla ai giorni successivi.
+  // Il vincolo vale esclusivamente per il marker originale, mai dopo un reset.
+  const VERIFIED_GAP={at:Date.parse("2026-12-23T21:24:03.651Z"),baseline:957,startedAt:1798050589646,floor:1};
   function periods(raw,period,now=Date.now()){
     const current=totaleVisualizzazioni(raw);
     if(current===null||!valid(now)||!italy)return null;
@@ -56,8 +61,21 @@
       if(missing!==null&&start>=meta.startedAt&&start>=now-64*DAY){
         const measured=entries.reduce((sum,[h,n])=>Number(h)*HOUR>=start&&Number(h)*HOUR<=now?sum+n:sum,0);
         if(valid(measured)&&measured<=raw){
+          // Escludi dal margine le aperture legacy certamente precedenti
+          // al periodo. I campioni storici danno un limite inferiore usando
+          // soltanto bucket completamente successivi all'ora del campione.
+          let gapBefore=0;
+          if(meta.baseline===VERIFIED_GAP.baseline&&meta.startedAt===VERIFIED_GAP.startedAt&&VERIFIED_GAP.at<start&&VERIFIED_GAP.floor<=missing)gapBefore=VERIFIED_GAP.floor;
+          if(monotonic)for(const a of history){
+            if(a.at<meta.startedAt||a.at>=start)continue;
+            const later=entries.reduce((sum,[h,n])=>Number(h)*HOUR>Math.floor(a.at/HOUR)*HOUR&&Number(h)*HOUR<=now?sum+n:sum,0);
+            const upperTracked=tracked-later;
+            const floor=a.total-STORICO_GA4-meta.baseline-upperTracked;
+            if(valid(upperTracked)&&valid(floor)&&floor<=missing)gapBefore=Math.max(gapBefore,floor);
+          }
+          const remaining=missing-gapBefore;
           low=low===null?measured:Math.max(low,measured);
-          high=high===null?measured+missing:Math.min(high,measured+missing);
+          high=high===null?measured+remaining:Math.min(high,measured+remaining);
         }
       }
       if(low===null||high===null||!valid(low)||!valid(high)||low>high)return null;
@@ -179,11 +197,12 @@
     if(!result)return;
     const cell=(id,r)=>{
       const el=document.getElementById(id);
-      el.textContent=r?(r.low===r.high?fmt(r.low):fmt(r.low)+"–"+fmt(r.high)):"in raccolta";
+      el.textContent=r&&r.low===r.high?fmt(r.low):"—";
+      el.title=r&&r.low===r.high?"Visualizzazioni registrate":"Dati storici non sufficienti per un totale esatto";
     };
     cell("views-today",result.day);cell("views-seven",result.week);cell("views-thirty",result.month);
     const t=result.trend,sign=n=>(n>0?"+":"")+fmt(n)+"%";
-    document.getElementById("views-trend").textContent=t?(t.low===t.high?sign(t.low):sign(t.low)+" / "+sign(t.high)):"in raccolta";
+    document.getElementById("views-trend").textContent=t?.exact?sign(t.low):"—";
   }
   const mostra=n=>{
     if(!pill)return;rawLive=n;const totale=totaleVisualizzazioni(n);
