@@ -118,7 +118,7 @@ async function verificaVisualizzazioniPeriodi(browser){
     await page.route(site,route=>route.fulfill({contentType:"text/html; charset=utf-8",body:html}));
     await page.route(site+"public-views.js",route=>route.fulfill({path:"public-views.js",contentType:"application/javascript; charset=utf-8"}));
     await page.addInitScript(()=>{
-      Date.now=()=>Date.parse("2026-12-23T18:05:00Z");
+      let clock=Date.parse("2026-12-23T18:05:00Z");Date.now=()=>clock;
       const map={".info/serverTimeOffset":0,".info/connected":true,"statistiche/visualizzazioniTotali":956,
         "statistiche/periodiVisualizzazioni/meta":{startedAt:Date.now()-1,baseline:956},
         "statistiche/periodiVisualizzazioni/anchors":[
@@ -140,14 +140,20 @@ async function verificaVisualizzazioniPeriodi(browser){
       });
       const database=()=>({ref});database.ServerValue={increment:n=>({".sv":{increment:n}})};
       window.firebase={apps:[{}],database};
+      window.testPeriodData=(time,total,period)=>{
+        clock=Date.parse(time);
+        for(const [key,value] of Object.entries(period))map["statistiche/periodiVisualizzazioni/"+key]=value;
+        map["statistiche/visualizzazioniTotali"]=total;
+        for(const [path,cb] of Object.entries(subscriptions))cb({val:()=>map[path]??null});
+      };
       window.testUpdates=[];window.testAllowed=false;window.CsfMetrics={aggregateAllowed:()=>window.testAllowed};
     });
     await page.goto(site);
-    await page.waitForFunction(()=>document.getElementById("views-today").textContent==="52–131");
+    await page.waitForFunction(()=>document.getElementById("views-today").textContent==="—");
     assert.equal(await page.locator("#total-views-count").textContent(),"2.323");
-    assert.equal(await page.locator("#views-seven").textContent(),"383–406");
+    assert.equal(await page.locator("#views-seven").textContent(),"—");
     assert.equal(await page.locator("#views-thirty").textContent(),"1.079");
-    assert.equal(await page.locator("#views-trend").textContent(),"in raccolta");
+    assert.equal(await page.locator("#views-trend").textContent(),"—");
     assert.ok(await page.locator(".views-period-note").isHidden(),"La spiegazione non deve occupare la home");
     await page.locator(".views-period-info summary").click();
     assert.ok(await page.locator(".views-period-note").isVisible(),"Legenda accessibile su richiesta");
@@ -173,7 +179,42 @@ async function verificaVisualizzazioniPeriodi(browser){
     assert.equal(await page.locator("#views-thirty").textContent(),"1.080");
     await page.evaluate(()=>window.CsfPublicViews.aggiorna());
     assert.equal(await page.evaluate(()=>window.testUpdates.length),1);
-    console.log("OK contatori periodo: storico, intervalli, consenso, aggiornamento live, 320–1366 px.");
+    // Dopo la mezzanotte completa: valore intero reale, anche zero; nessuna stima se mancano aperture.
+    await page.evaluate(()=>window.testPeriodData("2026-12-24T11:00:00Z",960,{
+      meta:{startedAt:Date.parse("2026-12-23T18:00:00Z"),baseline:956},tracked:4,
+      hours:{[Math.floor(Date.parse("2026-12-24T08:00:00Z")/3600000)]:4}
+    }));
+    assert.equal(await page.locator("#views-today").textContent(),"4");
+    assert.equal(await page.locator("#views-seven").textContent(),"—");
+    await page.evaluate(()=>window.testPeriodData("2026-12-24T11:00:00Z",961,{
+      meta:{startedAt:Date.parse("2026-12-23T18:00:00Z"),baseline:956},tracked:4,
+      hours:{[Math.floor(Date.parse("2026-12-24T08:00:00Z")/3600000)]:4}
+    }));
+    assert.equal(await page.locator("#views-today").textContent(),"—","Non attribuire al giorno aperture legacy non datate");
+    await page.evaluate(()=>window.testPeriodData("2026-12-25T00:01:00Z",960,{
+      meta:{startedAt:Date.parse("2026-12-23T18:00:00Z"),baseline:956},tracked:4,
+      hours:{[Math.floor(Date.parse("2026-12-24T08:00:00Z")/3600000)]:4}
+    }));
+    assert.equal(await page.locator("#views-today").textContent(),"0","Zero solo se misurato");
+    await page.evaluate(()=>{
+      const hours={};
+      const day0=Date.parse("2027-01-21T23:00:00Z");
+      for(let i=1;i<=14;i++)hours[Math.floor((day0-i*86400000+10*3600000)/3600000)]=i<=7?4:2;
+      window.testPeriodData("2027-01-22T11:00:00Z",998,{
+        meta:{startedAt:Date.parse("2026-12-23T18:00:00Z"),baseline:956},tracked:42,hours,anchors:[]
+      });
+    });
+    assert.equal(await page.locator("#views-trend").textContent(),"+100%");
+    await page.evaluate(()=>{
+      const hours={};
+      const day0=Date.parse("2027-01-21T23:00:00Z");
+      for(let i=1;i<=14;i++)hours[Math.floor((day0-i*86400000+10*3600000)/3600000)]=i<=7?4:2;
+      window.testPeriodData("2027-01-22T11:00:00Z",999,{
+        meta:{startedAt:Date.parse("2026-12-23T18:00:00Z"),baseline:956},tracked:42,hours,anchors:[]
+      });
+    });
+    assert.equal(await page.locator("#views-trend").textContent(),"—","Nessun trend approssimato");
+    console.log("OK contatori periodo: solo cifre esatte, storico incompleto, mezzanotte, consenso, aggiornamento live, 320–1366 px.");
   }finally{await page.close();}
 }
 
