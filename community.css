@@ -235,3 +235,10 @@ html[data-csf-theme="light"] #csfc-panel{--chat-bg:#eaf0fa;--chat-ink:#142c4c;--
 #csfc-panel:has(>form:not([hidden]) #csfc-rules-acceptance[hidden]) :is(#csfc-rules-notice a,.csfc-safety>summary):focus-visible{
   outline:2px solid #ffe09a;outline-offset:-2px
 }
+
+/* Solo al creatore autenticato, copie private da rivedere. */
+#csfc-panel>#csfc-creator-held{max-height:24%;overflow:auto;padding:6px 12px;border-top:1px solid var(--csfc-border,#c5d5e8);font-size:.86rem}
+#csfc-creator-held summary{cursor:pointer;font-weight:700}
+.csfc-held-item{margin:5px 0;padding:5px 0;border-bottom:1px solid var(--csfc-border,#c5d5e8)}
+.csfc-held-item p{margin:2px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.csfc-held-item button{margin:3px 4px 3px 0}

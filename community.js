@@ -37,6 +37,9 @@
   const send=$("button","Invia",{type:"submit",class:"csfc-primary","aria-label":"Invia messaggio"});
   const form=$("form",null,{hidden:""});const composer=$("div",null,{class:"csfc-composer"});composer.append(msg,send);form.append(identity,composer);
   const mod=$("div",null,{id:"csfc-moderation",hidden:"","aria-label":"Segnalazioni"});
+  const heldBox=$("details",null,{id:"csfc-creator-held",hidden:"","aria-label":"Messaggi del creatore da rivedere"});
+  const heldTitle=$("summary","I tuoi messaggi da rivedere"),heldList=$("div",null,{class:"csfc-held-list"});
+  heldBox.append(heldTitle,heldList);
   const note=$("div",null,{class:"csfc-note"});note.append(info,rulesNotice);
   const controls=$("details",null,{class:"csfc-safety"});
   controls.append($("summary","Sicurezza e dati"));
@@ -49,7 +52,7 @@
   const acceptCheck=$("input",null,{type:"checkbox",required:"","aria-label":"Confermo di avere almeno 18 anni e accetto le regole della chat"});
   acceptance.append(acceptCheck,document.createTextNode(" Ho almeno 18 anni e accetto le "),$("a","regole della chat",{href:"community-privacy.html#regole",target:"_blank",rel:"noopener noreferrer"}),document.createTextNode("."));
   form.prepend(acceptance);
-  panel.append(header,note,older,feed,status,login,browserHint,form,mod);
+  panel.append(header,note,older,feed,status,login,browserHint,form,heldBox,mod);
   root.append(toggle,panel);document.body.append(root);
   let app,auth,db,user,authUnsub,off=[],generation=0,opening=false,moderator=false,blocked=false;
   let authInit,persistenceLimited=false,feedReady=false;
@@ -81,7 +84,7 @@
       status.textContent="Segnalazione inviata al moderatore.";
     }catch{status.textContent="Segnalazione non inviata. Riprova o contatta il gestore da Sicurezza e dati → Sicurezza minori e segnalazioni.";}
   }
-  const stop=()=>{feedReady=false;renderSafety=()=>{};generation++;for(const f of off.splice(0))f();feed.replaceChildren();older.hidden=true;mod.replaceChildren();if(db)db.goOffline();};
+  const stop=()=>{feedReady=false;renderSafety=()=>{};generation++;for(const f of off.splice(0))f();feed.replaceChildren();older.hidden=true;mod.replaceChildren();heldBox.hidden=true;heldBox.open=false;heldList.replaceChildren();if(db)db.goOffline();};
   const error=()=>{status.textContent="Chat non disponibile. Riprova.";connection.textContent="Non connessa";connection.setAttribute("data-connected","false");};
   const listen=(q,cb,onError=error)=>{q.on("value",cb,onError);const cancel=()=>{q.off("value",cb);const i=off.indexOf(cancel);if(i>=0)off.splice(i,1);};off.push(cancel);return cancel;};
   function button(label,fn){const n=$("button",label,{type:"button"});n.addEventListener("click",async()=>{n.disabled=true;try{await fn();}catch{error();}finally{n.disabled=false;}});return n;}
@@ -228,7 +231,26 @@
         });
       }
       older.onclick=()=>{const index=desiredPages-1;const before=bounds.get(index);if(!before||older.hidden)return;older.hidden=true;desiredPages++;subscribePage(index+1,before);};
-      renderSafety=()=>renderFeed(false);
+      let heldRecords=[];
+      function renderCreatorHeld(){
+        heldList.replaceChildren();
+        heldBox.hidden=!moderator||!acceptedRules||!heldRecords.length;
+        if(heldBox.hidden)return;
+        heldTitle.textContent="I tuoi messaggi da rivedere ("+heldRecords.length+")";
+        for(const [id,v] of heldRecords){
+          if(!v||typeof v.text!=="string")continue;
+          const item=$("article",null,{class:"csfc-held-item"});
+          item.append($("p",v.text),button("Riprendi bozza",async()=>{
+            if(!acceptedRules||!moderator||panel.hidden)return;
+            msg.value=v.text;heldBox.open=false;msg.focus();status.textContent="Bozza ripristinata. Rivedila e invia quando vuoi.";
+          }),button("Elimina copia privata",async()=>{
+            if(!confirm("Vuoi eliminare definitivamente questa copia privata?"))return;
+            await db.ref("creatorHeld/"+id).remove();
+          }));
+          heldList.append(item);
+        }
+      }
+      renderSafety=()=>{renderFeed(false);renderCreatorHeld();};
       subscribePage(0,null);
       // Identità del creatore verificata dal server; nessuna UID pubblicata.
       listen(db.ref("settings/creatorAliases"),s=>{
@@ -243,6 +265,11 @@
         else if(v?.state==="rejected")status.textContent="Messaggio non pubblicato. Puoi riprovare o chiedere un riesame."
       });
       if(moderator){
+        // Il server permette la lettura soltanto al titolare verificato; altri moderatori non vedono nulla.
+        listen(db.ref("creatorHeld").orderByKey().limitToLast(40),s=>{
+          if(g!==generation||panel.hidden)return;
+          heldRecords=Object.entries(s.val()||{}).reverse();renderCreatorHeld();
+        },()=>{heldRecords=[];renderCreatorHeld();});
         mod.hidden=false;
         let reports=[];
         const render=()=>{
