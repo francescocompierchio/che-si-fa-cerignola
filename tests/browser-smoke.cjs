@@ -1657,7 +1657,7 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.ok(await page.locator("#form-segnalazione-pubblica").isHidden());
     await page.locator("#seg-gestore").click();
     assert.ok(await page.locator("#form-segnalazione-pubblica").isVisible());
-    assert.equal(await page.locator("#btn-invia-segnalazione").textContent(),"Pubblica in evidenza");
+    assert.equal(await page.locator("#btn-invia-segnalazione").textContent(),"Invia per verifica");
     const richiestaApprovazione = await page.evaluate(async () => {
       const richiesta = {titolo:"Evento professionale di prova"};
       return inviaRichiestaProfessionale({ref:percorso=>({push:dati=>({percorso,dati})})}, richiesta);
@@ -2085,6 +2085,13 @@ async function verificaVigilia(browser){
       assert.equal(await p.locator("#events-container details").filter({hasText:"Escape room della Befana"}).count(),0);
       assert.match(await p.locator("#csf-vigilia-summary").innerText(),/appuntament[oi] in città/);
       assert.ok(await p.locator("#csf-vigilia-nearby").isVisible());
+      if(await p.locator("#events-container details").count()<=2){
+        assert.ok(await p.locator("#csf-local-report").isVisible());
+        await p.locator("#csf-local-report-open").click();
+        assert.ok(await p.locator("#seg-rapida").isVisible());
+        assert.ok(await p.locator("#quick-foto").isVisible());
+        await p.locator("#btn-chiudi-modale").click();
+      }
       for(const city of ["Andria","Trani","Barletta","Foggia"])assert.ok(await p.locator("#csf-vigilia-nearby").getByRole("link",{name:new RegExp("^"+city+":")}).count());
       assert.equal(await p.getByRole("link",{name:"Capodanno 2027 a Cerignola e dintorni",exact:true}).getAttribute("href"),"eventi/hub-capodanno.html");
       await p.locator("#search-input").fill("vigilia befana cerignola");
@@ -2096,6 +2103,14 @@ async function verificaVigilia(browser){
       await p.locator("#search-input").fill("capodanno gratis cerignola");
       await p.locator(".empty-state").waitFor();
       assert.match(await p.locator(".empty-state").innerText(),/Nessun evento di Capodanno con ingresso gratuito confermato a Cerignola/);
+      assert.ok(await p.locator("#csf-local-report").isVisible());
+      await p.locator("#csf-local-report-open").click();
+      assert.ok(await p.locator("#seg-rapida").isVisible());
+      await p.locator("#btn-chiudi-modale").click();
+      await p.goto(base+"?pubblica=gestore&segnala=1&luogo=Caff%C3%A8%20Plaza&citta=Cerignola");
+      assert.ok(await p.locator("#form-segnalazione-pubblica").isVisible());
+      assert.equal(await p.locator("#seg-luogo").inputValue(),"Caffè Plaza");
+      assert.equal(await p.locator("#seg-citta").inputValue(),"Cerignola");
     }finally{await p.close();}
   }
   // Il gesto non è sul comando audio: deve sbloccare anche un clic normale, senza intercettare il controllo.

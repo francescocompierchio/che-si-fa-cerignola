@@ -2248,6 +2248,10 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     <div id="csf-surprise-result" class="agenda-selected-info" hidden><p id="csf-surprise-reason" role="status"></p><button type="button" class="btn btn-soft" id="csf-surprise-next">Un’altra proposta</button> <button type="button" class="btn btn-soft" id="csf-surprise-open" hidden>Vedi dettagli</button> <button type="button" class="btn btn-soft" id="csf-surprise-reset" hidden>Proponi ovunque</button></div>
     <section id="csf-vigilia-summary" class="agenda-selected-info" hidden aria-label="Vigilia di Natale a Cerignola"></section>
     <div id="events-container"></div>
+    <section id="csf-local-report" class="agenda-selected-info" hidden aria-label="Completa l’agenda di Cerignola">
+      <button type="button" class="btn btn-soft" id="csf-local-report-open">Conosci un evento a Cerignola che manca? Segnalalo</button>
+      <p>Allega la locandina o una fonte pubblica. Prima della pubblicazione verifichiamo la segnalazione.</p>
+    </section>
     <section id="csf-vigilia-nearby" class="agenda-selected-info" hidden aria-label="Alternative della Vigilia nei dintorni"></section>
   </main>
 
@@ -2501,7 +2505,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         </details>
         <label class="seg-dichiarazione"><input type="checkbox" id="seg-autorizzato" required /> <span id="seg-autorizzato-testo">Dichiaro di essere il gestore o un organizzatore autorizzato.</span></label>
         <p id="seg-invio-esito" class="report-result" role="status" aria-live="polite" hidden></p>
-        <button type="submit" class="btn btn-map seg-full" id="btn-invia-segnalazione">Pubblica in evidenza</button>
+        <button type="submit" class="btn btn-map seg-full" id="btn-invia-segnalazione">Invia per verifica</button>
         <p class="seg-intro" style="margin-top:5px;">La richiesta arriva direttamente nell’app per la verifica e la pubblicazione. Non occorre inviarla anche sui social.</p>
       </form>
     </div>
@@ -5358,7 +5362,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
 
       }
       modalitaSocial=social;
-      document.getElementById("btn-invia-segnalazione").textContent=social?"3. Invia evento":"Pubblica in evidenza";
+      document.getElementById("btn-invia-segnalazione").textContent=social?"3. Invia evento":"Invia per verifica";
       quickForm.hidden=true;segScelta.hidden=true;segForm.hidden=false;
       document.getElementById("seg-indietro").hidden=soloGestori&&!social;
       segFonte.required=social;
@@ -5417,6 +5421,10 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       if(toggle.getAttribute("aria-expanded")!=="true")toggle.click();
     });
 
+    document.getElementById("csf-local-report-open").addEventListener("click",()=>{
+      document.getElementById("btn-segnala-evento").click();
+      if(!soloGestori)apriRapida();
+    });
     document.getElementById("btn-segnala-evento").addEventListener("click", () => {
       window.CsfMetrics?.action?.("csf_report_open");
       aggiornaCampiTipoSegnalazione();
@@ -5500,7 +5508,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         inviatoIl: new Date().toISOString()
       };
 
-      if(modalitaSocial&&tuttiEventiAttivi.some(ev=>sonoEventiDuplicatiClient(ev,segnalazione))){
+      if(tuttiEventiAttivi.some(ev=>modalitaSocial?sonoEventiDuplicatiClient(ev,segnalazione):CsfQuick.sameEvent(ev,segnalazione))){
         reportMessage(segEsito,"Questo evento è già nell’agenda. Non occorre inviarlo di nuovo; usa WhatsApp se devi comunicare una modifica.",true);
         btn.disabled=false;btn.textContent=testoPulsante;
         return;
@@ -5845,6 +5853,8 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       counterBadge.textContent = `${numeroEventi} ${numeroEventi === 1 ? "evento" : "eventi"}`;
       counterBadge.setAttribute("aria-label", `${numeroEventi} ${numeroEventi === 1 ? "evento in programma" : "eventi in programma"}`);
       aggiornaVigilia(intento,filtrati);
+      const localeEsplicito=(filtroAttivo.toLowerCase()==="city:cerignola"||comuneAgenda(intento.comune)==="cerignola");
+      document.getElementById("csf-local-report").hidden=!(localeEsplicito&&modalitaRapida!=="FAVORITES"&&nEventi<=2);
 
       if (filtrati.length === 0) {
         const empty = document.createElement("div");
@@ -6351,7 +6361,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     }
 
     // Il link per gestori apre il modulo, senza conferire autorizzazioni.
-    if(soloGestori){document.getElementById("btn-segnala-evento").click();}
+    if(soloGestori&&!precompilazione){document.getElementById("btn-segnala-evento").click();}
     importaBozzaSocial();
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
