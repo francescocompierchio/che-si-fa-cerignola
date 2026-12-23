@@ -110,8 +110,8 @@ async function verificaVisualizzazioniPeriodi(browser){
   const site="https://chesifacerignola.it/";
   const source=await readFile("index.html","utf8");
   const styles=[...source.matchAll(/<style[^>]*>[\s\S]*?<\/style>/g)].map(x=>x[0]).join("");
-  const row=source.match(/<div class="stats-row">[\s\S]*?<section id="views-periods"[\s\S]*?<\/section>/)[0];
-  const html='<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+styles+'</head><body><header class="hero"><div>'+row+'</div></header><script src="/public-views.js"></script></body></html>';
+  const row=source.match(/<header class="hero">[\s\S]*?<\/header>/)[0];
+  const html='<html data-csf-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+styles+'</head><body>'+row+'<script src="/public-views.js"></script></body></html>';
   const page=await browser.newPage({viewport:{width:393,height:852},serviceWorkers:"block"});
   try{
     await page.route("**/*",route=>route.abort());
@@ -148,11 +148,25 @@ async function verificaVisualizzazioniPeriodi(browser){
     assert.equal(await page.locator("#views-seven").textContent(),"383–406");
     assert.equal(await page.locator("#views-thirty").textContent(),"1.079");
     assert.equal(await page.locator("#views-trend").textContent(),"in raccolta");
+    assert.ok(await page.locator(".views-period-note").isHidden(),"La spiegazione non deve occupare la home");
+    await page.locator(".views-period-info summary").click();
+    assert.ok(await page.locator(".views-period-note").isVisible(),"Legenda accessibile su richiesta");
+    await page.locator(".views-period-info summary").click();
+    assert.ok(await page.locator(".views-period-note").isHidden());
+
     assert.equal(await page.evaluate(()=>window.testUpdates.length),0);
-    for(const width of [320,360,393,430,1366]){
+    for(const width of [320,360,393,430,601,768,1024,1366]){
       await page.setViewportSize({width,height:852});
       const rects=await page.locator(".views-period-grid>div").evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,scroll:el.scrollWidth,client:el.clientWidth};}));
       assert.equal(rects.length,3);assert.ok(rects.every(r=>r.left>=0&&r.right<=width&&r.top===rects[0].top&&r.scroll<=r.client),"Periodi fuori schermo "+width);
+      const layout=await page.evaluate(()=>{
+        const bounds=sel=>{const r=document.querySelector(sel).getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};};
+        return {period:bounds("#views-periods"),skyline:bounds(".csf-skyline"),badges:bounds(".stats-row")};
+      });
+      const {period,skyline,badges}=layout;
+      assert.ok(period.top>=badges.bottom,"La fascia non deve coprire i badge "+width);
+      assert.ok(period.bottom-period.top<=64,"Fascia troppo alta "+width+" "+JSON.stringify(layout));
+      assert.ok(period.right<=skyline.left+1||period.top>=skyline.bottom-1,"Fascia sovrapposta alla cattedrale "+width+" "+JSON.stringify(layout));
     }
     await page.evaluate(()=>{window.testAllowed=true;window.CsfPublicViews.aggiorna();});
     await page.waitForFunction(()=>document.getElementById("total-views-count").textContent==="2.324");
