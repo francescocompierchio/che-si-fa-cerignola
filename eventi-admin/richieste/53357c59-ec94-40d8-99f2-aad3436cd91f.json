@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "53357c59-ec94-40d8-99f2-aad3436cd91f",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Deeza DJ Set – Vigilia di Natale",
+    "citta": "Cerignola",
+    "categoria": "Locali & Serate",
+    "luogo": "Piazza Mezza Luna",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "dataTesto": "Gio 24 Dic 2026 · Ore 19:00",
+    "indirizzoMappa": "Piazza Mezza Luna, Cerignola",
+    "descrizione": "DJ set di Deeza per la Vigilia di Natale. Il calendario ufficiale KODO conferma la tappa a Cerignola il 24 dicembre; la locandina del profilo ufficiale dell’artista indica Piazza Mezza Luna dalle 19:00. Prezzo e modalità di accesso non comunicati.",
+    "costo": "Prezzo da verificare",
+    "fonteUrl": "https://www.kodocollective.it/",
+    "inEvidenza": true
+  },
+  "poster": "ad76db4391860c6f2885d8d7d56efc740e9d81237335a2af99457eb035e1b721"
+}
