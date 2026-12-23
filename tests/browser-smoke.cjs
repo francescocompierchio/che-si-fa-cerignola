@@ -1676,7 +1676,15 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.locator("#seg-indietro").click();
     await page.locator("#seg-social").click();
     assert.ok(await page.locator("#seg-rapida").isVisible());
-    assert.equal(await page.locator("#quick-invia").textContent(),"Verifica e invia");
+    assert.equal(await page.locator("#quick-invia").textContent(),"Confermo e invio");
+    assert.match(await page.locator("#seg-rapida").textContent(),/non organizzare né rappresentare/);
+    await page.locator("#quick-area-gestori").click();
+    assert.ok(await page.locator("#form-segnalazione-pubblica").isVisible());
+    assert.ok(await page.locator("#seg-rapida").isHidden());
+    assert.ok(await page.locator("#seg-contatto").evaluate(el=>el.required));
+    await page.locator("#seg-indietro").click();
+    await page.locator("#seg-social").click();
+    assert.ok(await page.locator("#seg-rapida").isVisible());
     assert.ok(await page.locator("#form-segnalazione-pubblica").isHidden());
     await page.locator("#quick-invia").click();
     assert.match(await page.locator("#quick-esito").textContent(),/Manca la prova/);
