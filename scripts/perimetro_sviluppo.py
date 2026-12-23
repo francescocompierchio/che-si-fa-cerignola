@@ -143,8 +143,12 @@ CREATOR_HELD_RAW = b':100644 100644 d5ad5f462cce9dc60705f2d8ea9e06c4832997e3 ba2
 VIEWS_PERIOD_BRANCH = "sviluppo/statistiche-periodi-20261223"
 VIEWS_PERIOD_RAW = b':100644 100644 065953692a885ccee76713d257b4c831ec876ebe 49f9099c5e69d04e8217c6a229c11d3acf5c85e2 M\x00.github/workflows/statistiche-aggregate.yml\x00:100644 100644 f1396b4a327b7f3c6933d1a84c05a939fd1601e3 49394f42fe66761f34c98c15a22addb7d5923d62 M\x00.github/workflows/sync-event-stats.yml\x00:100644 100644 2e9f7ff26e8daaaf70b7f429d40cdcd959594959 93421e07ae900e0091696324bffd7cc5b3db0132 M\x00.github/workflows/test-event-stats.yml\x00:100644 100644 072001ccb354ae1d1dc46d87aca52a37147463e6 e09b3e983db1029a8393973023b247f1b5ffee52 M\x00.github/workflows/test-frontend.yml\x00:100644 100644 5a77bc32199dc400d42b9b951ca3aef6c8b91968 588b130f96340ee3a487abae0190c0dd0f70f5ba M\x00index.html\x00:100644 100644 08a15f0268b5782e6d742e3d2eca597a9861ab34 4f19aee257c979cecb0ad6702627125d1cfd07ae M\x00metrics.js\x00:100644 100644 4db8c04717312b64213e211d30889a85f32513f9 9569393491809388902f5db2b408ce6186199b16 M\x00privacy.html\x00:100644 100644 0288294ebbac6929a230ef0c874a662398177521 ebc82968b75922e3226982068cf3146dbef08d8b M\x00public-views.js\x00:100644 100644 189d7bd0e00b908900d2aed2e244e1f3b6602e67 bae743305afe82cb68bea24b39011e362f530325 M\x00scripts/statistiche-aggregate.cjs\x00:100644 100644 7383fcf05aad200e27cdbf35d080a28f66db77f7 6c8331c6744cff99e8d639cbb97897af20c73ceb M\x00scripts/sync-event-stats.cjs\x00:100644 100644 25fa9f3d21e5cb8fd3b5f6fa6c75ce6cd7b95e02 7baaf49c773566eaa1b3357ad1adf89df66d4f17 M\x00sw.js\x00:100644 100644 11d0f6da0c4ef0cc077dbbd53bb92ec8a30b21ab a7412068a2bac370ee75cd6a68da5cecdbba158f M\x00tests/browser-smoke.cjs\x00:100644 100644 99c1cae9d5b583acc9eb516a66f57e20d4c6d032 2bd57aec8e57a5d6503208899b0f22a239007694 M\x00tests/statistiche-aggregate.cjs\x00:000000 100644 0000000000000000000000000000000000000000 46b748ab279f3647d6db089c697ce16e2e1b9d3a A\x00tests/view-period-rules.cjs\x00:100644 100644 5298efd9155636a955d2fea1e4106173dbfe16be af891792e7ed11ae6e0f59c44aaf02526a31971c M\x00tests/visualizzazioni.cjs\x00:000000 100644 0000000000000000000000000000000000000000 155e33474dc9b0be6a7fc4dd0e025fa024e2ccba A\x00views-periods.rules.json\x00'
 
+VIEWS_EXACT_BRANCH = "sviluppo/visualizzazioni-solo-esatte-20261223"
+VIEWS_EXACT_RAW = b':100644 100644 e09b3e983db1029a8393973023b247f1b5ffee52 16eef2d85cecf73968b29955c96f7033343692f5 M\x00.github/workflows/test-frontend.yml\x00:100644 100644 4647b0090b1bae52eebfa4ef9d19b7054af6313a d8a31c1a64e846991742d628f8c785736492f837 M\x00index.html\x00:100644 100644 4f19aee257c979cecb0ad6702627125d1cfd07ae 6ee8ae482ca163323c3c015e56290ceca584da1c M\x00metrics.js\x00:100644 100644 ebc82968b75922e3226982068cf3146dbef08d8b 21ef68e40831fd90f903d5d81bdbd5c5ddf7d4a4 M\x00public-views.js\x00:100644 100644 7baaf49c773566eaa1b3357ad1adf89df66d4f17 9292f0a0afad6397e7f6b39cb9cd0e1754f62efb M\x00sw.js\x00:100644 100644 3a791511c4c168d3d2b5132b05826b0e2eda3251 6d14f4bca7043a2516ded5ad3c78ea28738d031a M\x00tests/browser-smoke.cjs\x00:100644 100644 af891792e7ed11ae6e0f59c44aaf02526a31971c 83dd4d216791a2caa428d7c9c2bb47af4e7b8b52 M\x00tests/visualizzazioni.cjs\x00'
+
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
+    exact_views = branch == VIEWS_EXACT_BRANCH and raw == VIEWS_EXACT_RAW
     period_views = branch == VIEWS_PERIOD_BRANCH and raw == VIEWS_PERIOD_RAW
     creator_held = branch == CREATOR_HELD_BRANCH and raw == CREATOR_HELD_RAW
     chat_activity = branch == CHAT_ACTIVITY_BRANCH and raw == CHAT_ACTIVITY_RAW
@@ -194,7 +198,7 @@ def validate_raw(raw, branch=""):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
         if ((path not in ALLOWED and not migration and not counters and not moderation and
-             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit and not rettifiche_ny and not qualita_dic23 and not music_dance and not music_body and not chat_activity and not creator_held and not period_views) or new != "100644" or
+             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit and not rettifiche_ny and not qualita_dic23 and not music_dance and not music_body and not chat_activity and not creator_held and not period_views and not exact_views) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
                 path in changed):
             raise ValueError("Modifica fuori perimetro: " + repr(path))
@@ -235,7 +239,7 @@ def protected_values(html):
     parser.feed(html)
     return archive, config.group(0), parser.external, parser.protected
 
-def validate_index(before, after, migration=False, chat_activity=False, creator_held=False, period_views=False):
+def validate_index(before, after, migration=False, chat_activity=False, creator_held=False, period_views=False, exact_views=False):
     expected = protected_values(before)
     archive, config, external, scripts = protected_values(after)
     if migration:
@@ -253,6 +257,10 @@ def validate_index(before, after, migration=False, chat_activity=False, creator_
         if scripts.count("metrics.js?v=37") != 1:
             raise ValueError("Script contatore periodo non corrispondente al candidato")
         scripts = ["metrics.js?v=36" if src == "metrics.js?v=37" else src for src in scripts]
+    if exact_views:
+        if scripts.count("metrics.js?v=38") != 1:
+            raise ValueError("Script contatore esatto non corrispondente al candidato")
+        scripts = ["metrics.js?v=37" if src == "metrics.js?v=38" else src for src in scripts]
     if expected != (archive, config, external, scripts):
         raise ValueError("Archivio editoriale, configurazione Firebase o script protetti modificati")
 
@@ -268,7 +276,7 @@ def main():
     migration = branch == MIGRATION_BRANCH and hashlib.sha256(raw).hexdigest() == MIGRATION_DIFF
     if "index.html" in changed:
         validate_index(git("show", "origin/main:index.html").decode("utf-8"),
-                       git("show", "HEAD:index.html").decode("utf-8"), migration=migration, chat_activity=(branch == CHAT_ACTIVITY_BRANCH and raw == CHAT_ACTIVITY_RAW), creator_held=(branch == CREATOR_HELD_BRANCH and raw == CREATOR_HELD_RAW), period_views=(branch == VIEWS_PERIOD_BRANCH and raw == VIEWS_PERIOD_RAW))
+                       git("show", "HEAD:index.html").decode("utf-8"), migration=migration, chat_activity=(branch == CHAT_ACTIVITY_BRANCH and raw == CHAT_ACTIVITY_RAW), creator_held=(branch == CREATOR_HELD_BRANCH and raw == CREATOR_HELD_RAW), period_views=(branch == VIEWS_PERIOD_BRANCH and raw == VIEWS_PERIOD_RAW), exact_views=(branch == VIEWS_EXACT_BRANCH and raw == VIEWS_EXACT_RAW))
     print("Perimetro sviluppo valido:", ", ".join(sorted(changed)))
 
 if __name__ == "__main__":
