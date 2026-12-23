@@ -121,6 +121,12 @@
         }
       }
     },
+    "creatorHeld": {
+      ".read": "(auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && root.child('settings/creatorUid').val() == auth.uid && root.child('moderators').child(auth.uid).val() == true && root.child('bans').child(auth.uid).val() != true) && query.orderByKey == true && query.limitToLast != null && query.limitToLast <= 40",
+      "$id": {
+        ".write": "(auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && root.child('settings/creatorUid').val() == auth.uid && root.child('moderators').child(auth.uid).val() == true && root.child('bans').child(auth.uid).val() != true) && data.exists() && !newData.exists()"
+      }
+    },
     "guestPublished": {
       ".read": "((auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true) || (auth != null && auth.token.firebase.sign_in_provider == 'anonymous')) && root.child('settings/open').val() == true && root.child('settings/guestOpen').val() == true && root.child('bans').child(auth.uid).val() != true && query.orderByKey == true && query.limitToLast != null && query.limitToLast <= 40",
       "$id": {

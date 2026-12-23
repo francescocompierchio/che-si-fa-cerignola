@@ -32,8 +32,8 @@ test("config Community separata e disattivazione sicura: nessun accesso DOM o Fi
 test("modulo collegato senza modificare la logica eventi",()=>{
   const h=read("index.html");
   assert.ok(h.includes('src="community-config.js?v=4"'));
-  assert.ok(h.includes('src="community.js?v=20"'));
-  assert.ok(h.indexOf('src="community-config.js?v=4"')<h.indexOf('src="community.js?v=20"'));
+  assert.ok(h.includes('src="community.js?v=21"'));
+  assert.ok(h.indexOf('src="community-config.js?v=4"')<h.indexOf('src="community.js?v=21"'));
 });
 test("conformità chat: sorgenti compilabili, accettazione, segnalazione esistente e percorso di cancellazione",()=>{
   const c=read("community.js"),privacy=read("community-privacy.html");
@@ -399,4 +399,32 @@ test("badge DOM: somma annuncio e messaggi, nessun accesso al feed o credenziali
   doc.hidden=true;handlers.get("doc:visibilitychange")();assert.equal(timers.size,0);
   doc.hidden=false;handlers.get("doc:visibilitychange")();const [second,next]=[...timers][0];timers.delete(second);await next.fn();assert.equal(calls,1);
   handlers.get("win:pagehide")();assert.equal(timers.size,0);
+});
+
+test("creatore: coda privata riservata al titolare verificato e sola cancellazione", {skip:process.env.CSFC_EMULATOR!=="1"},async()=>{
+  assert.match(process.env.FIREBASE_DATABASE_EMULATOR_HOST||"",/^127\.0\.0\.1:\d+$/);
+  const {initializeTestEnvironment,assertSucceeds,assertFails}=require("@firebase/rules-unit-testing");
+  const {ref,set,get,query,orderByKey,limitToLast}=require("firebase/database");
+  const [host,port]=process.env.FIREBASE_DATABASE_EMULATOR_HOST.split(":");
+  const env=await initializeTestEnvironment({projectId:"demo-csf-community",database:{host,port:Number(port),rules}});
+  const id="a".repeat(20),record={text:"Annuncio ufficiale fittizio",createdAt:1700000000000,heldAt:1700000000001};
+  const claims={email_verified:true,firebase:{sign_in_provider:"google.com"}};
+  try{
+    await env.withSecurityRulesDisabled(async ctx=>{await set(ref(ctx.database()),{settings:{open:true,guestOpen:true,creatorUid:"owner"},moderators:{owner:true,other:true},creatorHeld:{[id]:record}});});
+    const owner=env.authenticatedContext("owner",claims).database();
+    const others=[env.unauthenticatedContext().database(),env.authenticatedContext("other",claims).database(),env.authenticatedContext("owner",{firebase:{sign_in_provider:"anonymous"}}).database(),env.authenticatedContext("guest",claims).database()];
+    const held=db=>query(ref(db,"creatorHeld"),orderByKey(),limitToLast(40));
+    assert.deepEqual((await assertSucceeds(get(held(owner)))).val(),{[id]:record});
+    for(const db of others){
+      await assertFails(get(held(db)));await assertFails(set(ref(db,"creatorHeld/"+id),null));
+    }
+    await assertFails(get(ref(owner,"creatorHeld")));
+    await assertFails(set(ref(owner,"creatorHeld/"+id),{...record,text:"Sostituzione"}));
+    await assertFails(set(ref(owner,"creatorHeld/"+"b".repeat(20)),record));
+    await env.withSecurityRulesDisabled(async ctx=>{await set(ref(ctx.database(),"moderators/owner"),false);});
+    await assertFails(get(held(owner)));
+    await env.withSecurityRulesDisabled(async ctx=>{await set(ref(ctx.database(),"moderators/owner"),true);});
+    await assertSucceeds(set(ref(owner,"creatorHeld/"+id),null));
+    assert.equal((await assertSucceeds(get(held(owner)))).exists(),false);
+  }finally{await env.cleanup();}
 });
