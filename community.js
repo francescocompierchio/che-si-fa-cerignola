@@ -52,7 +52,12 @@
   panel.append(header,note,older,feed,status,login,browserHint,form,mod);
   root.append(toggle,panel);document.body.append(root);
   let app,auth,db,user,authUnsub,off=[],generation=0,opening=false,moderator=false,blocked=false;
-  let authInit,persistenceLimited=false;
+  let authInit,persistenceLimited=false,feedReady=false;
+  const activity=guestMode?window.CsfCommunityUnread?.start({
+    win:window,doc:document,toggle,databaseURL:config.firebase.databaseURL,
+    canRead:()=>!panel.hidden&&acceptedRules&&guestActive&&!blocked&&feedReady&&connection.getAttribute("data-connected")==="true"&&feed.scrollHeight-feed.scrollTop-(feed.clientHeight||0)<100
+  }):null;
+  feed.addEventListener("scroll",()=>activity?.markRead(),{passive:true});
   let safetyKey="",acceptedRules=false,blockedAliases=new Set(),hiddenMessages=new Set(),renderSafety=()=>{};
   function readSafety(uid){
     const key="csfc_safety_v1:"+uid;
@@ -76,7 +81,7 @@
       status.textContent="Segnalazione inviata al moderatore.";
     }catch{status.textContent="Segnalazione non inviata. Riprova o contatta il gestore da Sicurezza e dati → Sicurezza minori e segnalazioni.";}
   }
-  const stop=()=>{renderSafety=()=>{};generation++;for(const f of off.splice(0))f();feed.replaceChildren();older.hidden=true;mod.replaceChildren();if(db)db.goOffline();};
+  const stop=()=>{feedReady=false;renderSafety=()=>{};generation++;for(const f of off.splice(0))f();feed.replaceChildren();older.hidden=true;mod.replaceChildren();if(db)db.goOffline();};
   const error=()=>{status.textContent="Chat non disponibile. Riprova.";connection.textContent="Non connessa";connection.setAttribute("data-connected","false");};
   const listen=(q,cb,onError=error)=>{q.on("value",cb,onError);const cancel=()=>{q.off("value",cb);const i=off.indexOf(cancel);if(i>=0)off.splice(i,1);};off.push(cancel);return cancel;};
   function button(label,fn){const n=$("button",label,{type:"button"});n.addEventListener("click",async()=>{n.disabled=true;try{await fn();}catch{error();}finally{n.disabled=false;}});return n;}
@@ -163,7 +168,7 @@
       status.textContent=liveActive?"":persistenceLimited?"Accesso riuscito. Il browser potrebbe non conservare la sessione.":"Controllo automatico prima della pubblicazione.";form.hidden=false;send.disabled=false;
       const feedPath="guestPublished";
       // I messaggi non vengono mostrati prima dell’accettazione delle regole aggiornate.
-      listen(db.ref(".info/connected"),s=>{if(g!==generation||panel.hidden)return;const connected=s.val()===true;connection.textContent=connected?(liveActive?"● In diretta":"● Connessa"):"Riconnessione…";connection.setAttribute("data-connected",String(connected));});
+      listen(db.ref(".info/connected"),s=>{if(g!==generation||panel.hidden)return;const connected=s.val()===true;connection.textContent=connected?(liveActive?"● In diretta":"● Connessa"):"Riconnessione…";connection.setAttribute("data-connected",String(connected));if(connected)activity?.markRead();});
       // Pagine limitate e ascoltate in tempo reale: nessun azzeramento alla chiusura dell'app.
       const pages=new Map(),bounds=new Map(),pageSizes=new Map(),pageSubs=new Map();let desiredPages=1;
       function renderFeed(scrollBottom){
@@ -172,7 +177,7 @@
         const previousHeight=feed.scrollHeight,previousTop=feed.scrollTop;
         const nearBottom=previousHeight-previousTop-(feed.clientHeight||0)<100;
         feed.replaceChildren();
-        if(!acceptedRules){older.hidden=true;feed.append($("div","Chat riservata ai maggiorenni. Accetta le regole per visualizzare e partecipare.",{class:"csfc-empty"}));return;}
+        if(!acceptedRules){feedReady=false;older.hidden=true;feed.append($("div","Chat riservata ai maggiorenni. Accetta le regole per visualizzare e partecipare.",{class:"csfc-empty"}));return;}
         const lastPage=Math.max(0,...pages.keys());
         older.hidden=(pageSizes.get(lastPage)||0)<40||!liveActive||pages.size<desiredPages;
         if(!rows.length){feed.append($("div","Inizia la conversazione! Quali eventi consigli?",{class:"csfc-empty"}));return;}
@@ -204,6 +209,7 @@
         }
         if(!feed.childElementCount)feed.append($("div","Nessun messaggio visibile. Gestisci i blocchi da Sicurezza e dati.",{class:"csfc-empty"}));
         if(scrollBottom&&nearBottom)feed.scrollTop=feed.scrollHeight;else feed.scrollTop=Math.max(0,previousTop+feed.scrollHeight-previousHeight);
+        feedReady=pages.has(0);activity?.markRead();
       }
       function subscribePage(index,before){
         const prior=pageSubs.get(index);if(prior&&prior.before===before)return;

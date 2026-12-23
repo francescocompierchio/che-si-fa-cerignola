@@ -32,8 +32,8 @@ test("config Community separata e disattivazione sicura: nessun accesso DOM o Fi
 test("modulo collegato senza modificare la logica eventi",()=>{
   const h=read("index.html");
   assert.ok(h.includes('src="community-config.js?v=4"'));
-  assert.ok(h.includes('src="community.js?v=19"'));
-  assert.ok(h.indexOf('src="community-config.js?v=4"')<h.indexOf('src="community.js?v=19"'));
+  assert.ok(h.includes('src="community.js?v=20"'));
+  assert.ok(h.indexOf('src="community-config.js?v=4"')<h.indexOf('src="community.js?v=20"'));
 });
 test("conformità chat: sorgenti compilabili, accettazione, segnalazione esistente e percorso di cancellazione",()=>{
   const c=read("community.js"),privacy=read("community-privacy.html");
@@ -323,4 +323,80 @@ test("chat live: pubblicazione atomica visibile a due utenti, identità, storico
     await env.withSecurityRulesDisabled(async ctx=>{await set(ref(ctx.database(),"bans/live-b"),true);});
     await assertFails(update(ref(bob),payload("live-b",id3,alias2,"Ciao",false)));
   }finally{await env.cleanup();}
+});
+
+test("badge messaggi verificati: solo contatore valido, aggiornamento e lettura dopo consenso",async()=>{
+  const {valid,unread,label,controller}=require("../community-unread.js");
+  let time=500000*3600000,visible=true,consent=false,seen=null,value=0,fetches=0,fail=false;
+  const meta=(seq,n=seq)=>({version:1,seq,buckets:{"500000":Math.min(10,n)}});
+  let data=meta(3);
+  assert.equal(valid(data),true);
+  assert.equal(unread(data,null,time),3);assert.equal(unread(data,{version:1,seq:1},time),2);
+  assert.equal(unread(meta(100),null,time),10);assert.equal(label(10),"9+");
+  assert.equal(unread(data,null,time+24*3600000),0);
+  assert.equal(unread({...data,uid:"x"},null,time),0);
+  assert.equal(unread({...data,seq:-1},null,time),0);
+  assert.equal(unread({...data,buckets:{"500000":11}},null,time),0);
+  assert.equal(unread({...data,buckets:{"500000":5}},null,time),0);
+  const c=controller({fetchActivity:async()=>{fetches++;if(fail)throw Error("no");return data;},visible:()=>visible,canRead:()=>consent,readSeen:()=>seen,writeSeen:x=>{seen=x;},render:x=>{value=x;},now:()=>time});
+  assert.equal(await c.check(),true);assert.equal(value,3);assert.equal(seen,null);
+  assert.equal(await c.check(),false);assert.equal(fetches,1);
+  assert.equal(c.markRead(),false);assert.equal(value,3);assert.equal(seen,null);
+  consent=true;assert.equal(c.markRead(),true);assert.equal(value,0);assert.deepEqual(seen,{version:1,seq:3});
+  consent=false;data=meta(5);time+=180000;assert.equal(await c.check(),true);assert.equal(value,2);
+  visible=false;c.hide();assert.equal(value,0);assert.equal(await c.check(),false);
+  visible=true;time+=180000;assert.equal(await c.check(),true);assert.equal(value,2);
+  seen={version:1,seq:4};c.storage();assert.equal(value,1);
+  time+=180000;fail=true;assert.equal(await c.check(),false);assert.equal(value,0);
+  time+=180000;fail=false;data={version:2,seq:5,buckets:{"500000":5}};await c.check();assert.equal(value,0);assert.equal(c.markRead(),false);
+});
+
+test("emulatore badge: solo aggregato pubblico, nessuna scrittura o estensione dei dati", {skip:process.env.CSFC_EMULATOR!=="1"},async()=>{
+  assert.match(process.env.FIREBASE_DATABASE_EMULATOR_HOST||"",/^127\.0\.0\.1:\d+$/);
+  const {initializeTestEnvironment,assertSucceeds,assertFails}=require("@firebase/rules-unit-testing");
+  const {ref,set,get,query,orderByKey,limitToLast}=require("firebase/database");
+  const [host,port]=process.env.FIREBASE_DATABASE_EMULATOR_HOST.split(":");
+  const env=await initializeTestEnvironment({projectId:"demo-csf-community",database:{host,port:Number(port),rules}});
+  const path="settings/publicChatActivity",id="a".repeat(20),meta={version:1,seq:3,buckets:{"500000":3}};
+  try{
+    await env.withSecurityRulesDisabled(async ctx=>{await set(ref(ctx.database()),{settings:{open:true,guestOpen:true,liveOpen:true,creatorAliases:{"abcdef123456":true},creatorUid:"owner",publicChatActivity:meta},guestPublished:{[id]:{nick:"Ospite abcdef123456",text:"Fixture",createdAt:1700000000000}},authors:{[id]:"owner"},moderators:{owner:true}});});
+    const publicDb=env.unauthenticatedContext().database();
+    const anon=env.authenticatedContext("guest",{firebase:{sign_in_provider:"anonymous"}}).database();
+    const owner=env.authenticatedContext("owner",{email_verified:true,firebase:{sign_in_provider:"google.com"}}).database();
+    assert.deepEqual((await assertSucceeds(get(ref(publicDb,path)))).val(),meta);
+    for(const forbidden of ["settings","settings/open","settings/creatorAliases","settings/creatorUid","authors","authors/"+id,"moderators","guestPublished","liveReview","submissions"])await assertFails(get(ref(publicDb,forbidden)));
+    await assertFails(get(query(ref(publicDb,"guestPublished"),orderByKey(),limitToLast(40))));
+    for(const db of [publicDb,anon,owner]){
+      await assertFails(set(ref(db,path),{...meta,seq:99}));
+      await assertFails(set(ref(db,path+"/seq"),99));
+      await assertFails(set(ref(db,path),null));
+    }
+    await env.withSecurityRulesDisabled(async ctx=>{await set(ref(ctx.database(),"settings/guestOpen"),false);});
+    await assertFails(get(ref(publicDb,path)));
+    await env.withSecurityRulesDisabled(async ctx=>{await set(ref(ctx.database(),"settings/guestOpen"),true);await set(ref(ctx.database(),"settings/open"),false);});
+    await assertFails(get(ref(publicDb,path)));
+  }finally{await env.cleanup();}
+});
+
+test("badge DOM: somma annuncio e messaggi, nessun accesso al feed o credenziali",async()=>{
+  const {start}=require("../community-unread.js");
+  const handlers=new Map(),attributes=new Map([["data-official-unread","1"]]),timers=new Map(),store=new Map();
+  let id=0,calls=0,canRead=false;
+  const toggle={setAttribute:(k,v)=>attributes.set(k,v),getAttribute:k=>attributes.get(k)??null,removeAttribute:k=>attributes.delete(k),addEventListener:(k,fn)=>handlers.set("toggle:"+k,fn)};
+  const doc={hidden:false,addEventListener:(k,fn)=>handlers.set("doc:"+k,fn)};
+  const win={AbortController,setTimeout:(fn,delay)=>{timers.set(++id,{fn,delay});return id;},clearTimeout:key=>timers.delete(key),addEventListener:(k,fn)=>handlers.set("win:"+k,fn),localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},fetch:async(url,opts)=>{
+    calls++;assert.equal(url,"https://che-si-fa-community-default-rtdb.europe-west1.firebasedatabase.app/settings/publicChatActivity.json");
+    assert.equal(opts.credentials,"omit");assert.equal(opts.referrerPolicy,"no-referrer");assert.equal(opts.redirect,"error");
+    return {ok:true,text:async()=>JSON.stringify({version:1,seq:3,buckets:{[Math.floor(Date.now()/3600000)]:3}})};
+  }};
+  const wrong=start({win,doc,toggle,canRead:()=>canRead,databaseURL:"https://example.com"});assert.equal(wrong,null);
+  const api=start({win,doc,toggle,canRead:()=>canRead,databaseURL:"https://che-si-fa-community-default-rtdb.europe-west1.firebasedatabase.app"});
+  const [first,task]=[...timers][0];timers.delete(first);await task.fn();
+  assert.equal(calls,1);assert.equal(attributes.get("data-public-unread"),"4");
+  attributes.delete("data-official-unread");handlers.get("toggle:csfc-official-unread")();assert.equal(attributes.get("data-public-unread"),"3");
+  assert.equal(api.markRead(),false);assert.equal(store.size,0);
+  canRead=true;assert.equal(api.markRead(),true);assert.equal(store.size,1);assert.equal(attributes.has("data-public-unread"),false);
+  doc.hidden=true;handlers.get("doc:visibilitychange")();assert.equal(timers.size,0);
+  doc.hidden=false;handlers.get("doc:visibilitychange")();const [second,next]=[...timers][0];timers.delete(second);await next.fn();assert.equal(calls,1);
+  handlers.get("win:pagehide")();assert.equal(timers.size,0);
 });

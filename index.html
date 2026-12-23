@@ -6415,7 +6415,8 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
   </script>
   <script src="community-config.js?v=4"></script>
   <script src="community-auth-flow.js?v=2"></script>
-  <script src="community.js?v=19"></script>
+  <script src="community-unread.js?v=1"></script>
+  <script src="community.js?v=20"></script>
   <script>
     (()=>{const slot=document.getElementById("csf-community-slot"),root=document.getElementById("csfc"),toggle=document.getElementById("csfc-toggle");if(slot&&root&&toggle){root.classList.add("csf-community-docked");slot.hidden=false;slot.appendChild(toggle);}})();
   </script>
@@ -6445,8 +6446,9 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       let seen=false;
       try{seen=localStorage.getItem(key)===id;}catch{}
       function badge(){
-        if(active()&&!seen){toggle.setAttribute("data-public-unread","1");toggle.setAttribute("aria-label","Chat Live, 1 annuncio del creatore non letto");toggle.title="1 annuncio pubblico del creatore";}
-        else{toggle.removeAttribute("data-public-unread");if(oldLabel===null)toggle.removeAttribute("aria-label");else toggle.setAttribute("aria-label",oldLabel);if(oldTitle===null)toggle.removeAttribute("title");else toggle.title=oldTitle;}
+        if(active()&&!seen){toggle.setAttribute("data-official-unread","1");toggle.setAttribute("data-public-unread","1");toggle.setAttribute("aria-label","Chat Live, 1 annuncio del creatore non letto");toggle.title="1 annuncio pubblico del creatore";}
+        else{toggle.removeAttribute("data-official-unread");toggle.removeAttribute("data-public-unread");if(oldLabel===null)toggle.removeAttribute("aria-label");else toggle.setAttribute("aria-label",oldLabel);if(oldTitle===null)toggle.removeAttribute("title");else toggle.title=oldTitle;}
+        toggle.dispatchEvent(new Event("csfc-official-unread"));
       }
       function openNotice(){
         if(panel.hidden||!active()){notice.hidden=true;badge();return;}
