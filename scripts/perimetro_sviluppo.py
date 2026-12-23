@@ -136,8 +136,12 @@ MUSIC_BODY_DIFF = "01433d365d0398cb5ba479aa3de2da4544c9f786b878f19dcc0688e153dbc
 CHAT_ACTIVITY_BRANCH = "sviluppo/chat-notifiche-reali-20261223"
 CHAT_ACTIVITY_RAW = b':100644 100644 d4293da8e3b555f3c4333cda85e3ff1a9637de13 d5ad5f462cce9dc60705f2d8ea9e06c4832997e3 M\x00community-database.rules.json\x00:100644 100644 aa7404fc940160a36b50ca1334fdd930b7f38362 74d2980c10a493a8c5cd8639d46799edb10fe8e7 M\x00community-privacy.html\x00:000000 100644 0000000000000000000000000000000000000000 9bb407d8f95d3b1586977626f513eb8576a5d768 A\x00community-unread.js\x00:100644 100644 44f87b0446e90727bafb5f17f0a0395011e210c5 1e646bcb7387541940ec10350839e24a55bad392 M\x00community.js\x00:000000 100644 0000000000000000000000000000000000000000 d4293da8e3b555f3c4333cda85e3ff1a9637de13 A\x00docs/community-database.rules.before-public-activity.json\x00:100644 100644 e43baa17a01bd968767a760dba528fbec779c46c 7c787bbf0ffde8da46381980bceda93ba3efb212 M\x00index.html\x00:100644 100644 793b6c7f416d6ae310d0bfc35d99022a9efb8d26 e9ebdbe54d5f5e025c978fe0aeec62111245adbf M\x00scripts/community_moderator.py\x00:100644 100644 2f3d86bda5c077ad5bb3abcc07a60f545b018374 0e67305e8fd5be7af9594c1e18003d0945027a8a M\x00tests/community-security.cjs\x00'
 
+CREATOR_HELD_BRANCH = "sviluppo/chat-riconoscimento-creatore-20261223"
+CREATOR_HELD_RAW = b':100644 100644 d5ad5f462cce9dc60705f2d8ea9e06c4832997e3 ba289c12d78964b5bfd49c4c133d00ded690265d M\x00community-database.rules.json\x00:100644 100644 74d2980c10a493a8c5cd8639d46799edb10fe8e7 011e32311b6e269f17786afd53ef3b027b0f2d67 M\x00community-privacy.html\x00:100644 100644 e58e2091b57b65a204c72ee4f10121ec8fe50ee5 9e0ece846de44ec6c10ec3223fa4a00fbf4e393c M\x00community.css\x00:100644 100644 1e646bcb7387541940ec10350839e24a55bad392 47a36a8765c6df9926854fca52bcf1ae4e57afac M\x00community.js\x00:000000 100644 0000000000000000000000000000000000000000 d5ad5f462cce9dc60705f2d8ea9e06c4832997e3 A\x00docs/community-database.rules.before-creator-held.json\x00:100644 100644 a77f847f46d814d8d42cfb128fc8192d100c9a3b 5a77bc32199dc400d42b9b951ca3aef6c8b91968 M\x00index.html\x00:100644 100644 e9ebdbe54d5f5e025c978fe0aeec62111245adbf 522c3f4eecab643befdee8725ba84d0d3c7b52dc M\x00scripts/community_moderator.py\x00:100644 100644 0e67305e8fd5be7af9594c1e18003d0945027a8a 1c6cae36969ba1ce22d1e195867fafc0082ce23f M\x00tests/community-security.cjs\x00'
+
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
+    creator_held = branch == CREATOR_HELD_BRANCH and raw == CREATOR_HELD_RAW
     chat_activity = branch == CHAT_ACTIVITY_BRANCH and raw == CHAT_ACTIVITY_RAW
     music_body = branch == MUSIC_BODY_BRANCH and hashlib.sha256(raw).hexdigest() == MUSIC_BODY_DIFF
     music_dance = branch == MUSIC_DANCE_BRANCH and hashlib.sha256(raw).hexdigest() == MUSIC_DANCE_DIFF
@@ -185,7 +189,7 @@ def validate_raw(raw, branch=""):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
         if ((path not in ALLOWED and not migration and not counters and not moderation and
-             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit and not rettifiche_ny and not qualita_dic23 and not music_dance and not music_body and not chat_activity) or new != "100644" or
+             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit and not rettifiche_ny and not qualita_dic23 and not music_dance and not music_body and not chat_activity and not creator_held) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
                 path in changed):
             raise ValueError("Modifica fuori perimetro: " + repr(path))
@@ -226,7 +230,7 @@ def protected_values(html):
     parser.feed(html)
     return archive, config.group(0), parser.external, parser.protected
 
-def validate_index(before, after, migration=False, chat_activity=False):
+def validate_index(before, after, migration=False, chat_activity=False, creator_held=False):
     expected = protected_values(before)
     archive, config, external, scripts = protected_values(after)
     if migration:
@@ -236,6 +240,10 @@ def validate_index(before, after, migration=False, chat_activity=False):
             raise ValueError("Script badge non corrispondenti al candidato revisionato")
         scripts = ["community.js?v=19" if src == "community.js?v=20" else src
                    for src in scripts if src != "community-unread.js?v=1"]
+    if creator_held:
+        if scripts.count("community.js?v=21") != 1:
+            raise ValueError("Script Creatore non corrispondente al candidato revisionato")
+        scripts = ["community.js?v=20" if src == "community.js?v=21" else src for src in scripts]
     if expected != (archive, config, external, scripts):
         raise ValueError("Archivio editoriale, configurazione Firebase o script protetti modificati")
 
@@ -251,7 +259,7 @@ def main():
     migration = branch == MIGRATION_BRANCH and hashlib.sha256(raw).hexdigest() == MIGRATION_DIFF
     if "index.html" in changed:
         validate_index(git("show", "origin/main:index.html").decode("utf-8"),
-                       git("show", "HEAD:index.html").decode("utf-8"), migration=migration, chat_activity=(branch == CHAT_ACTIVITY_BRANCH and raw == CHAT_ACTIVITY_RAW))
+                       git("show", "HEAD:index.html").decode("utf-8"), migration=migration, chat_activity=(branch == CHAT_ACTIVITY_BRANCH and raw == CHAT_ACTIVITY_RAW), creator_held=(branch == CREATOR_HELD_BRANCH and raw == CREATOR_HELD_RAW))
     print("Perimetro sviluppo valido:", ", ".join(sorted(changed)))
 
 if __name__ == "__main__":
