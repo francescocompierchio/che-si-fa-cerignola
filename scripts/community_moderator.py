@@ -182,6 +182,31 @@ def pending(root):
                 items.append((uid,record))
     return sorted(items,key=lambda item:item[1]["createdAt"])[:LIMIT]
 
+def bump_public_activity(root, count, now):
+    """Metadati minimi; nessun contenuto, UID, alias o chiave messaggio pubblico."""
+    if type(count) is not int or count < 1:
+        return
+    settings=root.get("settings")
+    if not isinstance(settings,dict) or settings.get("open") is not True or settings.get("guestOpen") is not True:
+        return
+    hour=now//3600000
+    current=settings.get("publicChatActivity")
+    if current is None:
+        current={"version":1,"seq":0,"buckets":{}}
+    if not isinstance(current,dict) or current.get("version")!=1 or type(current.get("seq")) is not int:
+        return  # una forma sconosciuta non interrompe la moderazione e non azzera il contatore
+    seq=current["seq"]
+    buckets=current.get("buckets")
+    if seq<0 or seq+count>9007199254740991 or not isinstance(buckets,dict):
+        return
+    recent={}
+    for k,v in buckets.items():
+        if isinstance(k,str) and k.isdigit() and len(k)<=8 and type(v) is int and 0<v<=10 and hour-23<=int(k)<=hour:
+            recent[k]=v
+    key=str(hour)
+    recent[key]=min(10,recent.get(key,0)+count)
+    settings["publicChatActivity"]={"version":1,"seq":seq+count,"buckets":recent}
+
 def apply_decisions(root, decisions, now):
     """CAS sul database Community: non sovrascrive aggiornamenti concorrenti."""
     if root.get("settings",{}).get("open") is not True:return 0
@@ -198,6 +223,7 @@ def apply_decisions(root, decisions, now):
                 continue
             root.setdefault("guestPublished" if guest else "published",{})[mid]={"nick":alias,"text":current["text"],"createdAt":now}
             root.setdefault("authors",{})[mid]=uid
+            if guest:bump_public_activity(root,1,now)
         elif decision!="rejected":continue
         current["state"]=decision
         count+=1
@@ -211,7 +237,8 @@ def pending_live(root):
     authors=root.get("authors") or {}
     return [(mid,feed.get(mid),authors.get(mid)) for mid,marker in sorted(review.items()) if marker is True][:LIMIT]
 
-def apply_live_decisions(root,decisions):
+def apply_live_decisions(root,decisions,now=None):
+    if now is None:now=int(time.time()*1000)
     review=root.get("liveReview") or {}
     count=0
     for mid,original,author,decision in decisions:
@@ -223,6 +250,7 @@ def apply_live_decisions(root,decisions):
             (root.get("guestPublished") or {}).pop(mid,None)
             (root.get("authors") or {}).pop(mid,None)
         elif decision!="approved":continue
+        else:bump_public_activity(root,1,now)
         review.pop(mid,None);count+=1
     return count
 
@@ -284,7 +312,7 @@ def identity_rules(session,install=False):
     # Rifiuta ogni configurazione sconosciuta. Mai sovrascrivere regole modificate altrove.
     folder=Path(__file__).resolve().parent.parent
     candidate=json.loads((folder/"community-database.rules.json").read_text())
-    versions=("community-database.rules.previous.json","community-database.rules.before-private-chat.json","community-database.rules.before-creator.json")
+    versions=("community-database.rules.previous.json","community-database.rules.before-private-chat.json","community-database.rules.before-creator.json","community-database.rules.before-public-activity.json")
     previous=[json.loads((folder/"docs"/name).read_text()) for name in versions]
     endpoint=URL+"/.settings/rules.json"
     response=session.get(endpoint,timeout=30)
@@ -404,7 +432,8 @@ def run(session):
     # ETag impedisce di sovrascrivere utenti/ruoli/ban o pubblicazioni cambiati durante l'analisi.
     for _ in range(5):
         latest,etag=snapshot(session)
-        count=apply_decisions(latest,decisions,int(time.time()*1000))+apply_live_decisions(latest,live_decisions)
+        now=int(time.time()*1000)
+        count=apply_decisions(latest,decisions,now)+apply_live_decisions(latest,live_decisions,now)
         if not count:print("Community: nessun invio ancora applicabile.");return
         response=session.put(URL+"/.json",headers={"If-Match":etag},json=latest,timeout=30)
         if response.status_code==200:
@@ -484,6 +513,21 @@ def self_test():
     assert live["guestPublished"]=={a:record} and live["authors"]=={a:"a"} and not live["liveReview"]
     live["liveReview"][a]=True
     assert apply_live_decisions(live,[(a,dict(record,text="Altro"),"a","rejected")])==0
+    # Attività: solo approvati, nessun identificativo nell'aggregato, CAS idempotente.
+    hour=1700000000000//3600000
+    now=hour*3600000
+    fixture={"settings":{"open":True,"guestOpen":True},"guestPublished":{a:record.copy(),b:record.copy()},"authors":{a:"a",b:"b"},"liveReview":{a:True,b:True}}
+    assert apply_live_decisions(fixture,[(a,record,"a","approved"),(b,record,"b","rejected")],now)==2
+    assert fixture["settings"]["publicChatActivity"]=={"version":1,"seq":1,"buckets":{str(hour):1}}
+    assert apply_live_decisions(fixture,[(a,record,"a","approved")],now)==0
+    assert fixture["settings"]["publicChatActivity"]["seq"]==1
+    bump_public_activity(fixture,20,now)
+    assert fixture["settings"]["publicChatActivity"]=={"version":1,"seq":21,"buckets":{str(hour):10}}
+    bump_public_activity(fixture,1,now+24*3600000)
+    assert fixture["settings"]["publicChatActivity"]=={"version":1,"seq":22,"buckets":{str(hour+24):1}}
+    fixture["settings"]["guestOpen"]=False
+    bump_public_activity(fixture,1,now+24*3600000)
+    assert fixture["settings"]["publicChatActivity"]["seq"]==22
     print("Test deterministici: superati.")
 
 def model_test():

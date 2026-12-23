@@ -12,6 +12,10 @@
       "liveOpen": {
         ".read": "((auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true) || (auth != null && auth.token.firebase.sign_in_provider == 'anonymous'))"
       },
+      "publicChatActivity": {
+        ".read": "root.child('settings/open').val() == true && root.child('settings/guestOpen').val() == true",
+        ".write": false
+      },
       "creatorAliases": {
         ".read": "((auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true) || (auth != null && auth.token.firebase.sign_in_provider == 'anonymous'))",
         ".write": false
