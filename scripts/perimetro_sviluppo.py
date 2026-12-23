@@ -133,8 +133,12 @@ MUSIC_DANCE_DIFF = "8fedf8bb7fe4328ab84e276b152fc76ef4f6311c1a2c42078360b4f394de
 MUSIC_BODY_BRANCH = "sviluppo/playlist-body-weown-20261223"
 MUSIC_BODY_DIFF = "01433d365d0398cb5ba479aa3de2da4544c9f786b878f19dcc0688e153dbccf1"
 
+CHAT_ACTIVITY_BRANCH = "sviluppo/chat-notifiche-reali-20261223"
+CHAT_ACTIVITY_RAW = b':100644 100644 d4293da8e3b555f3c4333cda85e3ff1a9637de13 d5ad5f462cce9dc60705f2d8ea9e06c4832997e3 M\x00community-database.rules.json\x00:100644 100644 aa7404fc940160a36b50ca1334fdd930b7f38362 74d2980c10a493a8c5cd8639d46799edb10fe8e7 M\x00community-privacy.html\x00:000000 100644 0000000000000000000000000000000000000000 9bb407d8f95d3b1586977626f513eb8576a5d768 A\x00community-unread.js\x00:100644 100644 44f87b0446e90727bafb5f17f0a0395011e210c5 1e646bcb7387541940ec10350839e24a55bad392 M\x00community.js\x00:000000 100644 0000000000000000000000000000000000000000 d4293da8e3b555f3c4333cda85e3ff1a9637de13 A\x00docs/community-database.rules.before-public-activity.json\x00:100644 100644 e43baa17a01bd968767a760dba528fbec779c46c 7c787bbf0ffde8da46381980bceda93ba3efb212 M\x00index.html\x00:100644 100644 793b6c7f416d6ae310d0bfc35d99022a9efb8d26 e9ebdbe54d5f5e025c978fe0aeec62111245adbf M\x00scripts/community_moderator.py\x00:100644 100644 2f3d86bda5c077ad5bb3abcc07a60f545b018374 0e67305e8fd5be7af9594c1e18003d0945027a8a M\x00tests/community-security.cjs\x00'
+
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
+    chat_activity = branch == CHAT_ACTIVITY_BRANCH and raw == CHAT_ACTIVITY_RAW
     music_body = branch == MUSIC_BODY_BRANCH and hashlib.sha256(raw).hexdigest() == MUSIC_BODY_DIFF
     music_dance = branch == MUSIC_DANCE_BRANCH and hashlib.sha256(raw).hexdigest() == MUSIC_DANCE_DIFF
     qualita_dic23 = branch == QUALITA_DIC23_BRANCH and raw == QUALITA_DIC23_RAW
@@ -181,7 +185,7 @@ def validate_raw(raw, branch=""):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
         if ((path not in ALLOWED and not migration and not counters and not moderation and
-             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit and not rettifiche_ny and not qualita_dic23 and not music_dance and not music_body) or new != "100644" or
+             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit and not rettifiche_ny and not qualita_dic23 and not music_dance and not music_body and not chat_activity) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
                 path in changed):
             raise ValueError("Modifica fuori perimetro: " + repr(path))
@@ -205,7 +209,7 @@ class Scripts(HTMLParser):
         if u.scheme or u.netloc:
             self.external.append(src)
         elif u.path.lstrip("./") in {"metrics.js", "public-views.js", "quick-report.js",
-              "community-config.js", "community-auth-flow.js", "community-auth-callback.js", "community.js"}:
+              "community-config.js", "community-auth-flow.js", "community-auth-callback.js", "community.js", "community-unread.js"}:
             self.protected.append(src)
 
 def protected_values(html):
@@ -222,11 +226,16 @@ def protected_values(html):
     parser.feed(html)
     return archive, config.group(0), parser.external, parser.protected
 
-def validate_index(before, after, migration=False):
+def validate_index(before, after, migration=False, chat_activity=False):
     expected = protected_values(before)
     archive, config, external, scripts = protected_values(after)
     if migration:
         scripts = [MIGRATION_SCRIPT_VERSIONS.get(src, src) for src in scripts]
+    if chat_activity:
+        if scripts.count("community-unread.js?v=1") != 1 or scripts.count("community.js?v=20") != 1:
+            raise ValueError("Script badge non corrispondenti al candidato revisionato")
+        scripts = ["community.js?v=19" if src == "community.js?v=20" else src
+                   for src in scripts if src != "community-unread.js?v=1"]
     if expected != (archive, config, external, scripts):
         raise ValueError("Archivio editoriale, configurazione Firebase o script protetti modificati")
 
@@ -242,7 +251,7 @@ def main():
     migration = branch == MIGRATION_BRANCH and hashlib.sha256(raw).hexdigest() == MIGRATION_DIFF
     if "index.html" in changed:
         validate_index(git("show", "origin/main:index.html").decode("utf-8"),
-                       git("show", "HEAD:index.html").decode("utf-8"), migration=migration)
+                       git("show", "HEAD:index.html").decode("utf-8"), migration=migration, chat_activity=(branch == CHAT_ACTIVITY_BRANCH and raw == CHAT_ACTIVITY_RAW))
     print("Perimetro sviluppo valido:", ", ".join(sorted(changed)))
 
 if __name__ == "__main__":
