@@ -2092,7 +2092,9 @@ async function verificaVigilia(browser){
       const night=p.locator('[data-smart-filter="NIGHT"]'),tonight=p.locator('[data-smart-filter="TONIGHT"]'),free=p.locator('[data-smart-filter="FREE"]');
       const colore=loc=>loc.evaluate(el=>getComputedStyle(el).backgroundColor);
       assert.equal(await colore(night),await colore(free));assert.equal(await colore(tonight),await colore(free));
-      await night.click();assert.equal(await night.getAttribute("aria-pressed"),"true");assert.notEqual(await colore(night),await colore(free));
+      await night.click();assert.equal(await night.getAttribute("aria-pressed"),"true");
+      await p.waitForFunction(()=>getComputedStyle(document.querySelector('[data-smart-filter="NIGHT"]')).backgroundColor!==getComputedStyle(document.querySelector('[data-smart-filter="FREE"]')).backgroundColor,null,{timeout:3000});
+      assert.notEqual(await colore(night),await colore(free));
       await p.goto(base+"?q=vigilia%20cerignola");
       await p.locator("#events-container details").filter({hasText:"Xmas in Plaza"}).waitFor();
       assert.match(await p.locator("#csf-search-context").innerText(),/Vigilia di Natale.*24 dicembre.*Cerignola/);
