@@ -52,6 +52,28 @@ class SviluppoScope(unittest.TestCase):
             with self.assertRaises(ValueError):
                 scope.validate_raw(value, name)
 
+    def test_chat_activity_esatta(self):
+        diff, branch = scope.CHAT_ACTIVITY_RAW, scope.CHAT_ACTIVITY_BRANCH
+        self.assertEqual(scope.validate_raw(diff, branch), {
+            "community-database.rules.json", "community-privacy.html", "community-unread.js",
+            "community.js", "docs/community-database.rules.before-public-activity.json",
+            "index.html", "scripts/community_moderator.py", "tests/community-security.cjs"})
+        for value, name in [(diff, branch+"-altro"), (diff+raw("ui.css"), branch),
+                            (diff.replace(b"100644", b"100755", 1), branch),
+                            (diff[:18]+b"ff"+diff[20:], branch)]:
+            with self.assertRaises(ValueError):
+                scope.validate_raw(value, name)
+        with self.assertRaises(ValueError):
+            scope.validate_raw(raw("community-unread.js"))
+        before = (Path(__file__).resolve().parents[1] / "index.html").read_text()
+        after = before.replace('src="community.js?v=19"', 'src="community-unread.js?v=1"></script><script src="community.js?v=20"')
+        if 'src="community.js?v=19"' in before:
+            scope.validate_index(before, after, chat_activity=True)
+            with self.assertRaises(ValueError):
+                scope.validate_index(before, after)
+            with self.assertRaises(ValueError):
+                scope.validate_index(before, after.replace("community-unread.js?v=1", "community-unread.js?v=2"), chat_activity=True)
+
     def test_allowed(self):
         self.assertEqual(scope.validate_raw(raw("index.html") + raw("ui.css", "A", "000000")), {"index.html", "ui.css"})
     def test_protected(self):
