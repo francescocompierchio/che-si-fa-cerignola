@@ -152,7 +152,7 @@ VIGILIA_DATA_RAW = b':100644 100644 fb50e3e8149af160daa1329dc9bd858db8ee11bb d3e
 
 # PR #551: candidata specifica, nessuna estensione del perimetro ordinario.
 CREATOR_REVIEWED_BRANCH = "sviluppo/creatore-annunci-verificati-20261224"
-CREATOR_REVIEWED_RAW = b':100644 100644 522c3f4eecab643befdee8725ba84d0d3c7b52dc 08513ee52b59a2aaca05f5e40df06d224c48e874 M\x00scripts/community_moderator.py\x00'
+CREATOR_REVIEWED_RAW = b':100644 100644 522c3f4eecab643befdee8725ba84d0d3c7b52dc 92706ca5a2df4eb52feffa73fdd41229faac310c M\x00scripts/community_moderator.py\x00'
 
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""

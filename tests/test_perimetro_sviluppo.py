@@ -130,7 +130,7 @@ class SviluppoScope(unittest.TestCase):
         branch = scope.CREATOR_REVIEWED_BRANCH
         self.assertEqual(scope.validate_raw(candidate, branch), {"scripts/community_moderator.py"})
         for altered, ref in ((candidate, "sviluppo/altro"),
-                             (candidate.replace(b"08513ee5", b"deadbeef", 1), branch),
+                             (candidate.replace(b"92706ca5", b"deadbeef", 1), branch),
                              (candidate + raw("ui.css"), branch),
                              (candidate.replace(b":100644 100644", b":100644 100755", 1), branch)):
             with self.assertRaises(ValueError):
