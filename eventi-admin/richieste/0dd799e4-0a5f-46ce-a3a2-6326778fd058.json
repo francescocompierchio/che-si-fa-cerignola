@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "0dd799e4-0a5f-46ce-a3a2-6326778fd058",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Tussy Opening Party",
+    "citta": "Bisceglie",
+    "categoria": "Locali & Serate",
+    "luogo": "Vyra Club",
+    "dataInizio": "2026-12-26",
+    "dataFine": "2026-12-27",
+    "dataTesto": "Sab 26 Dic 2026 · Ore 23:59–04:30 del 27/12",
+    "indirizzoMappa": "Via M.R. Imbriani, 340, Bisceglie",
+    "descrizione": "Opening party del format Tussy al Vyra Club. Apertura cancelli ore 23:45. La biglietteria indica ingresso a partire dai 21 anni e biglietto con una consumazione inclusa.",
+    "costo": "Da 21,50 € secondo la biglietteria",
+    "fonteUrl": "https://www.ticketsms.it/it/event/Tussy-Opening-Party-Bisceglie-Vyra-Club-26-12-2026",
+    "inEvidenza": false
+  }
+}
