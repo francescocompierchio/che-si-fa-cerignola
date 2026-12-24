@@ -8,6 +8,43 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:cerignola-2026-12-24-vigilia-al-baraonda-capri-band-e-dj-set@chesifacer
+ ignola
+DTSTAMP:20261224T000000Z
+DTSTART:20261224T100000Z
+DTEND:20261224T200000Z
+SUMMARY:Vigilia al Baraonda – Capri Band e DJ set – Cerignola
+LOCATION:Baraonda – Via Aurelio Saffi\, 36\, Cerignola
+DESCRIPTION:giovedì 24 dicembre 2026 · Ore 11:00–21:00\nFesta della Vig
+ ilia dalle 11 alle 21. Alle 13:00 pranzo spettacolo con la Capri Band\, da
+ lle 17:30 Beppe Martire DJ set con Ema Vocalist. Nel programma anche esibi
+ zioni da Panzotto\, Plaza e Silvio Store. Prezzo e condizioni di prenotazi
+ one non pubblicati.\nAccesso: Prezzo da verificare\nVerifica variazioni\, 
+ orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-
+ 2026-12-24-vigilia-al-baraonda-capri-band-e-dj-set.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-24-vigilia-al-bara
+ onda-capri-band-e-dj-set.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-24-vigilia-in-musica-bar-gorizia-e-jamie-lewis@chesif
+ acerignola
+DTSTAMP:20261224T000000Z
+DTSTART:20261224T103000Z
+SUMMARY:Vigilia in musica – Bar Gorizia e Jamie Lewis – Cerignola
+LOCATION:Bar Gorizia\; tappe in città – Bar Gorizia\, Cerignola
+DESCRIPTION:giovedì 24 dicembre 2026 · Dalle ore 11:30\nAperitivo con DJ 
+ set al Bar Gorizia dalle 11:30. Il programma prosegue con animazione per b
+ ambini alla Villa Comunale\, tappe al Bar Reale e Bar La Villetta e conclu
+ sione da Dolci Momenti con Jamie Lewis. Orari delle singole tappe e prezzi
+  non pubblicati.\nAccesso: Prezzo da verificare\nVerifica variazioni\, ora
+ ri e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-202
+ 6-12-24-vigilia-in-musica-bar-gorizia-e-jamie-lewis.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-24-vigilia-in-musi
+ ca-bar-gorizia-e-jamie-lewis.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-24-deeza-dj-set-vigilia-di-natale@chesifacerignola
 DTSTAMP:20261224T000000Z
 DTSTART:20261224T180000Z
@@ -22,25 +59,6 @@ DESCRIPTION:giovedì 24 dicembre 2026 · Ore 19:00\nDJ set di Deeza per la
  eza-dj-set-vigilia-di-natale.html
 URL:https://chesifacerignola.it/eventi/cerignola-2026-12-24-deeza-dj-set-vi
  gilia-di-natale.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:cerignola-2026-12-24-vigilia-di-natale-a-cerignola-musica-e-divertiment
- o-con-due-grandi-appuntamenti-in-c@chesifacerignola
-DTSTAMP:20261224T000000Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:Vigilia di Natale a Cerignola\, musica e divertimento con due grand
- i appuntamenti in… – Cerignola
-LOCATION:prevista\, via\, Cerignola
-DESCRIPTION:giovedì 24 dicembre 2026 · Orario da confermare\nDal Bar Gori
- zia al Baraonda\, una giornata di festa tra DJ set\, spettacoli\, animazio
- ne e ospiti speciali\nAccesso: Prezzo da verificare\nVerifica variazioni\,
-  orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola
- -2026-12-24-vigilia-di-natale-a-cerignola-musica-e-divertimento-con-due-gr
- andi-appuntamenti-in-c.html
-URL:https://chesifacerignola.it/eventi/cerignola-2026-12-24-vigilia-di-nata
- le-a-cerignola-musica-e-divertimento-con-due-grandi-appuntamenti-in-c.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -655,37 +673,35 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-04-14-come-il-brutto-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-04-17-la-vita-e-quantica@chesifacerignola
+UID:cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri@chesifacerignol
+ a
 DTSTAMP:20261224T000000Z
-DTSTART;VALUE=DATE:20270417
-DTEND;VALUE=DATE:20270418
-SUMMARY:LA VITA È QUANTICA – Cerignola
-LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
- te\, Piazza G. Matteotti\, 1\, Cerignola
-DESCRIPTION:sabato 17 aprile 2027 · Orario da confermare\nLA VITA È QUANT
- ICA presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso: 12 €\nVe
- rifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.
- it/eventi/cerignola-2027-04-17-la-vita-e-quantica.html
-URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-la-vita-e-quant
- ica.html
+DTSTART:20270417T190000Z
+SUMMARY:Kaos. La vita è quantica – Luca Perri – Cerignola
+LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
+DESCRIPTION:sabato 17 aprile 2027 · Ore 21:00\nLuca Perri conduce il pubbl
+ ico in Kaos. La vita è quantica\, un viaggio tra fisica quantistica e bio
+ logia quantistica.\nAccesso: A pagamento · importo da verificare\nVerific
+ a variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/ev
+ enti/cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-kaos-la-vita-e-
+ quantica-luca-perri.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca-gianni-ciardo-e-franco-f
- errante@chesifacerignola
+UID:cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca@chesifacerignola
 DTSTAMP:20261224T000000Z
-DTSTART:20270506T190000Z
-SUMMARY:L’uomo dal fiore in bocca – Gianni Ciardo e Franco Ferrante –
-  Cerignola
-LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
-DESCRIPTION:giovedì 6 maggio 2027 · Ore 21:00\nA chiudere la stagione è 
- L’uomo dal fiore in bocca di Luigi Pirandello\, con Gianni Ciardo e Fran
- co Ferrante e la regia dello stesso Ciardo.\nAccesso: A pagamento · impor
- to da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps
- ://chesifacerignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fiore-in-boc
- ca-gianni-ciardo-e-franco-ferrante.html
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:L’UOMO DAL FIORE IN BOCCA – Cerignola
+LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
+ te\, Piazza G. Matteotti\, 1\, Cerignola
+DESCRIPTION:giovedì 6 maggio 2027 · Orario da confermare\nL’UOMO DAL FI
+ ORE IN BOCCA presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso: 1
+ 2 €\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifac
+ erignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fior
- e-in-bocca-gianni-ciardo-e-franco-ferrante.html
+ e-in-bocca.html
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
