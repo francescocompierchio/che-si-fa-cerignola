@@ -1889,7 +1889,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
   .views-period-grid strong{font-size:.9rem}
 }
 @media(max-width:600px){
-  .hero:has(.views-periods:not([hidden])) .csf-skyline{width:30%;height:100%;max-height:105px;top:0;bottom:auto}
+  .hero:has(.views-periods:not([hidden])) .csf-skyline{width:30%;height:100%;max-height:79px;top:0;bottom:auto}
 }
 @media(max-width:360px){.views-period-grid small{font-size:.59rem}.views-period-grid strong{font-size:.72rem}}
 </style>
@@ -1941,12 +1941,12 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     .hero::after{display:none}
     .hero .hero-inner{position:relative;isolation:isolate}
     .hero .csf-skyline{position:absolute;right:0;top:0;bottom:auto;z-index:-1;pointer-events:none;
-      height:100%;width:36%;color:#ffdc94;opacity:.94;max-height:168px}
+      height:100%;width:36%;color:#ffdc94;opacity:.88;max-height:120px}
     .hero h1{letter-spacing:-.032em;text-shadow:none}
     .hero .stats-row>span{box-shadow:none}
     .hero #views-pill,.hero #live-pill{background:#163965}
     @media(max-width:600px){
-      .hero .csf-skyline{width:30%;max-height:105px}
+      .hero .csf-skyline{width:30%;max-height:79px}
       .hero .hero-inner h1{font-size:clamp(1.34rem,6.45vw,1.96rem)}
     }
     @media(min-width:601px) and (max-width:680px){.hero .csf-skyline{width:27%}}
@@ -2218,37 +2218,43 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
 
   <header class="hero">
     <div class="hero-inner">
-      <svg class="csf-skyline" viewBox="0 0 148 132" preserveAspectRatio="xMaxYMid meet" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-        <!-- Duomo Tonti: cupola a costoloni, tamburo, absidi, facciata con tre portali e rosoni. Disegno originale. -->
-        <defs>
-          <linearGradient id="csf-duomo-stone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#445363"/><stop offset="1" stop-color="#1b365a"/></linearGradient>
-          <linearGradient id="csf-duomo-dome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#505b6c"/><stop offset="1" stop-color="#20395e"/></linearGradient>
-        </defs>
-        <g opacity=".55" stroke-width=".85"><path d="M13 21v7m-3.5-3.5h7M130 14v8m-4-4h8M141 39v5m-2.5-2.5h5"/></g>
-        <g>
-          <path d="M103 89v-6h5v-8h32v8h5v43h-42z" fill="url(#csf-duomo-stone)"/>
-          <path d="M108 75c1-10 7-16 16-20 9 4 15 10 16 20z" fill="url(#csf-duomo-dome)"/>
-          <path d="M108 78h32m-32 5h32m-28 5h24m-12-33c-4 5-7 12-7 20m7-20c4 5 7 12 7 20"/>
-          <path d="M113 126v-24q5-9 10 0v24m7 0v-24q4-8 8 0v24" fill="#16345b" fill-opacity=".65"/>
-          <path d="M59 66v-7h53v7h-3v26H62V66z" fill="url(#csf-duomo-stone)"/>
-          <path d="M58 59c2-20 13-34 25-42v-4h5v4c14 9 25 22 26 42z" fill="url(#csf-duomo-dome)"/>
-          <path d="M83 13V9l3-6 3 6v4m-3-10V.8m-2 2.4h4"/>
-          <path d="M58 59h56m-54 4h52m-51 8h50m-49 14h47M86 17v42m0-42C76 28 70 41 68 59m18-42c10 11 16 24 18 42m-23-40c-8 4-17 19-19 40m27-40c9 6 19 22 21 40"/>
-          <path d="M67 83V74q3-5 6 0v9m4 0v-9q3-5 6 0v9m5 0v-9q3-5 6 0v9m4 0v-9q3-5 6 0v9" fill="#16345b" fill-opacity=".8"/>
-          <path d="M8 126V86l25-13v-9h7V44h-3v-6h58v6h-3v29l25 13v40z" fill="url(#csf-duomo-stone)"/>
-          <path d="M37 38h58m-55 6h52M40 48h52M40 76h52M8 86h109M11 92h103M6 126h113M3 130h141"/>
-          <path d="M41 126V78m6 48V78m42 48V78m6 48V78M12 126V90m5 36V90m94 36V90m5 36V90M40 45v28m5-28v28m42-28v28m5-28v28" stroke-width=".8"/>
-          <path d="M48 76V62q18-20 36 0v14" stroke-width="1.1"/>
-          <circle cx="66" cy="61" r="9.6" fill="#10294b" fill-opacity=".8"/><circle cx="66" cy="61" r="6.4"/><circle cx="66" cy="61" r="1.9"/>
-          <path d="M66 54.6v12.8m-6.4-6.4h12.8m-10.9-4.5 9 9m0-9-9 9" stroke-width=".7"/>
-          <path d="M52 126V104q0-12 14-21 14 9 14 21v22zM55 126v-22q0-9 11-16 11 7 11 16v22" fill="#132c50" fill-opacity=".7"/>
-          <path d="M21 126v-19q0-8 8-13 8 5 8 13v19zM97 126v-19q0-8 8-13 8 5 8 13v19z" fill="#132c50" fill-opacity=".7"/>
-          <path d="M18 103q0-8 11-14 11 6 11 14m54 0q0-8 11-14 11 6 11 14" stroke-width=".85"/>
-          <circle cx="29" cy="82" r="4"/><circle cx="105" cy="82" r="4"/><path d="M29 78v8m-4-4h8m72-4v8m-4-4h8" stroke-width=".65"/>
-          <path d="M24 111h10m-5-4v18m73-14h7m-4-4v18M66 95v29M41 50h4m42 0h5M39 41h54" stroke-width=".65" opacity=".85"/>
-          <path d="M8 80l25-13m59 0 25 13M37 38l4-3h49l5 3"/>
-          <path d="M44 45l2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2" stroke-width=".65"/>
-          <path d="M62 65l3 2 3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2 3-2" stroke-width=".65"/>
+      <svg class="csf-skyline" viewBox="0 0 160 110" preserveAspectRatio="xMaxYMid meet" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <!-- Profilo originale del Duomo Tonti, dalla fotografia della cattedrale di Cerignola
+             https://cerignola.gocity.it/library/media/01_duomo_tonti_cerignola.jpg
+             Vista della facciata, navata laterale, tamburo e cupola maggiore con abside minore.
+             Ramo con due olive Bella di Cerignola: simbolo agricolo del territorio. -->
+        <g opacity=".65" stroke-width="1"><path d="M5 103h150M5 97h16m105 0h29"/></g>
+        <g transform="translate(61 3) scale(.215)" stroke-width="4.3">
+          <!-- La cupola dietro la facciata: profilo e proporzioni dalla vista reale. -->
+          <path d="M205 203C210 149 238 119 269 101L269 92H290V101C324 120 351 150 359 199L355 268 207 268Z" fill="#263e5a"/>
+          <path d="M270 96V65l9-35 10 35v31m-10-66V15m-6 7h12M268 65h22M270 80h20M272 92h16"/>
+          <path d="M205 203l154-4m-149 11 145-5m-142 55 142-5M279 101v99m0-99c-31 31-48 59-50 101m50-101c29 29 47 61 51 98"/>
+          <path d="M218 253V229q5-10 10-1v22m6 0v-24q5-10 10 0v24m8 0v-24q5-10 10 0v23m27-1v-24q5-10 10 0v23m7 0v-24q5-10 10 0v23m7 0v-24q5-10 10 0v23" stroke-width="3.3"/>
+          <!-- L'abside laterale, con calotta e rosoni piccoli. -->
+          <path d="M328 313c4-28 15-44 37-48 30-3 49 14 55 40l4 99-21 25-74 7z" fill="#263e5a"/>
+          <path d="M330 313l90-8m-88 16 91-8m-91 14 91-8m-59-54c-10 12-15 25-16 46m17-46c16 10 22 24 24 43"/>
+          <circle cx="358" cy="320" r="6"/><circle cx="396" cy="317" r="6"/>
+          <path d="M350 425v-61q9-15 18-1v58m24-4v-59q8-14 16-1v56"/>
+          <!-- Facciata piatta neo-gotica, tre ingressi, parete lunga a destra. -->
+          <path d="M10 319L44 296V219L88 180l70 28 170 58v45l17 12v99L176 487 10 459Z" fill="#263e5a"/>
+          <path d="M44 219l44-39 70 28 170 58M44 229l44-39 70 28 170 58M44 296l-34 23m148-101v101l-70-23-44 20M10 319l166 18 169-14M10 329l166 20 169-18M176 337v150M158 218l18 11v108M10 459l166 28 169-65"/>
+          <path d="M55 294v-38q32-44 70 0v48" stroke-width="3.8"/><ellipse cx="91" cy="273" rx="18" ry="24"/><ellipse cx="91" cy="273" rx="12" ry="17"/><path d="M91 256v34m-12-17h24m-20-12 16 24m0-24-16 24" stroke-width="2.9"/>
+          <path d="M23 459v-45q11-20 23 0v49M72 470v-72q18-28 36 4v74M145 482v-52q10-19 20 0v55"/>
+          <path d="M16 414q16-32 37 2m12-15q25-42 51 4m21 25q17-33 34 1" stroke-width="3"/>
+          <ellipse cx="33" cy="370" rx="7" ry="10"/><ellipse cx="155" cy="375" rx="7" ry="10"/>
+          <path d="M53 329v137m10-136v138m55-131v141m9-140v142m-8-185v35m-65-84v63M198 239v105m39-91v84m40-70v62m37-48v46M198 345v131m39-135v122m40-127v113m37-118v104" stroke-width="3"/>
+          <ellipse cx="198" cy="281" rx="7" ry="10"/><ellipse cx="238" cy="289" rx="7" ry="10"/><ellipse cx="274" cy="298" rx="7" ry="10"/>
+          <path d="M207 456v-77q6-13 12-2v74m25-10v-70q6-13 12-3v70m29-12v-67q6-13 12-3v64m23-8v-61q6-13 12-3v60" stroke-width="3"/>
+          <path d="M10 466l166 29 169-66M8 472l168 29 170-65" stroke-width="3.3"/>
+        </g>
+        <!-- Le due olive grandi, ovali, con foglie lanceolate. -->
+        <g stroke-width="1.1">
+          <path d="M8 102Q24 83 36 57Q41 44 49 29" stroke="#cfbb7b"/>
+          <path d="M26 76Q10 77 5 58q17 3 21 18ZM36 56Q21 55 17 35q15 5 19 21ZM41 45q0-18 17-26-1 17-17 26ZM28 73q8-21 26-21-9 16-26 21ZM17 89q13-8 26-1-12 10-26 1Z" fill="#687f52" stroke="#cfbb7b"/>
+          <path d="M34 65q13 5 11 17m-19-6q-8 4-10 10" stroke="#cfbb7b"/>
+          <ellipse cx="44" cy="85" rx="8" ry="12" transform="rotate(18 44 85)" fill="#94a85c" stroke="#d8c581"/>
+          <ellipse cx="17" cy="91" rx="7.5" ry="11" transform="rotate(-16 17 91)" fill="#78914c" stroke="#d8c581"/>
+          <path d="M42 77q-4 5-3 11m-23-4q-3 4-2 9" opacity=".8" stroke="#d8d6a2"/>
         </g>
       </svg>
       <a class="csf-hero-kicker" href="eventi/cerignola.html" aria-label="Agenda degli eventi a Cerignola">Agenda degli eventi</a>
