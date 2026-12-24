@@ -4736,7 +4736,6 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     function impostaModalitaRapida(m){
       if(m==="WEEKEND"){
         if(modalitaRapida==="WEEKEND")return;
-        if(modalitaRapida==="FAVORITES"&&!window.confirm("Vuoi passare dai salvati al weekend?"))return;
         if(!preparaDataFutura())return;
         modalitaRapida=m;dataSelezionata=fineDataSelezionata="";
         aggiornaComandiRapidi();renderEventi();return;
@@ -4754,7 +4753,6 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     document.getElementById("quick-all").addEventListener("click",()=>impostaModalitaRapida("ALL"));
     document.getElementById("quick-weekend").addEventListener("click",()=>impostaModalitaRapida("WEEKEND"));
     function apriSalvati(){
-      if(modalitaRapida==="WEEKEND"&&!window.confirm("Vuoi passare dal weekend ai salvati?"))return;
       clearTimeout(timerRicerca);
       queryRicerca=searchInput.value="";
       impostaModalitaRapida("FAVORITES");
@@ -4838,7 +4836,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       add("p","Prezzo / accesso: "+CsfEventTools.prezzo(ev).label);
       const km=distanzaAgenda(ev.citta);
       if(km>0)add("p",etichettaDistanza(ev));
-      add("p","Scelta tra gli eventi compatibili: prima gli appuntamenti in programma con orario indicato e più vicini.");
+      add("p","Scelta tra gli eventi compatibili: prima gli appuntamenti in programma con orario indicato e più vicini. Gli eventi già iniziati senza una fine verificata restano consultabili nell’agenda.");
     }
     function calcolaDecisione(){
       const quando=valoreDecisione("when"),compagnia=valoreDecisione("company"),atmosfera=valoreDecisione("mood"),budget=valoreDecisione("budget"),raggio=valoreDecisione("distance"),now=Date.now();
@@ -5941,6 +5939,8 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     }
     function renderEventi(chiavePreferita = "") {
       if(!archivioAutomaticoCaricato)return;
+      // Mantieni il link breve coerente con la vista effettiva senza toccare altri parametri.
+      try{const u=new URL(location.href),vista=u.searchParams.get("vista");if(vista==="oggi"&&!filtroOggi||vista==="weekend"&&modalitaRapida!=="WEEKEND"){u.searchParams.delete("vista");history.replaceState(history.state,"",u.href);}}catch(_){}
       osservatoreLocandine?.disconnect();
       document.getElementById("csf-surprise-result").hidden=true;
       // Il link breve apre la stessa scheda dell'agenda, senza riaprire
@@ -6093,8 +6093,9 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         else if(intento.fascia)criteri.push(intento.fascia==="mattina"?"Mattina":"Pomeriggio");
         if(intento.budget)criteri.push("Prezzi dichiarati "+(intento.budget.esclusivo?"sotto ":"fino a ")+new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR",maximumFractionDigits:2}).format(intento.budget.massimo));
       }
-      contestoRicerca.hidden=!criteri.length;
-      contestoRicerca.textContent=criteri.length?"Ricerca interpretata: "+criteri.join(" · "):"";
+      const criterioPeriodo=filtroSmart==="TONIGHT"||intento.modo==="TONIGHT"?"Stasera: aperture serali documentate o serate con orario da confermare; esclusi gli eventi conclusi.":filtroOggi?"Oggi: appuntamenti dell’intera giornata.":"";
+      contestoRicerca.hidden=!criteri.length&&!criterioPeriodo;
+      contestoRicerca.textContent=[criteri.length?"Ricerca interpretata: "+criteri.join(" · "):"",criterioPeriodo].filter(Boolean).join(" · ");
       renderSerateCerignola(filtrati);
       renderPianoWeekend(filtrati);
       renderPreferenzePersonali();

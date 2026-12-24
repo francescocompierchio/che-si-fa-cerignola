@@ -544,7 +544,6 @@ async function verificaPianoESeguiti(browser, errors) {
       ["Aperitivo · Apericena test","Cena · Cena spettacolo test","DJ set · DJ set test"]);
     await piano.getByRole("button",{name:"Salva le tappe"}).click();
     assert.ok(await piano.getByRole("button",{name:"Tappe già nei Salvati"}).isDisabled());
-    page.once("dialog",async d=>{assert.match(d.message(),/dal weekend ai salvati/);await d.accept();});
     await page.locator("#dock-saved").click();
     await piano.getByRole("heading",{name:"Il tuo programma salvato"}).waitFor();
     assert.equal(await piano.locator("li").count(),3);
@@ -606,10 +605,14 @@ async function verificaAgendaPubblica(browser){
         const layout=await page.locator(".cards>li").first().evaluate(li=>{const art=li.querySelector(".art").getBoundingClientRect(),meta=li.querySelector(".csf-list-meta").getBoundingClientRect();return {w:art.width,artRight:art.right,metaLeft:meta.left,artBottom:art.bottom,metaTop:meta.top};});
         assert.ok(layout.w>=112&&layout.artRight<=layout.metaLeft+1&&layout.metaTop<layout.artBottom,"Locandina e dati affiancati desktop");
       }
-      for(const path of ["eventi/index.html","eventi/weekend.html","eventi/calendari.html","404.html","eventi/"+tools.id(esempio)+".html"]){
+      for(const path of ["eventi/index.html","eventi/cerignola.html","eventi/weekend.html","eventi/calendari.html","404.html","eventi/"+tools.id(esempio)+".html"]){
         await page.goto(sito+path);
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+" a "+width);
         assert.ok(await page.locator(".actions :is(button,a):visible").evaluateAll(els=>els.every(el=>el.getBoundingClientRect().height>=44)));
+        if(path==="eventi/cerignola.html"){
+          assert.ok(await page.locator('[name="citta"]').isHidden()&&await page.locator('[name="zona"]').isHidden());
+          assert.ok(await page.locator('[name="categoria"]').isVisible()&&await page.locator('[name="ordine"]').isVisible());
+        }
         if(path==="404.html")assert.equal(await page.locator("form").getAttribute("action"),"/");
         if(path==="eventi/weekend.html")assert.equal(await page.locator("html").getAttribute("data-csf-signature"),"weekend");
         if(path==="eventi/calendari.html"){
@@ -1220,12 +1223,14 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.setViewportSize({width:393,height:852});
     await page.locator("#dock-weekend").click();
     assert.equal(await page.locator("#dock-weekend").getAttribute("aria-pressed"), "true");
-    page.once("dialog",async d=>{assert.match(d.message(),/dal weekend ai salvati/);await d.dismiss();});
-    await page.locator("#dock-saved").click();
-    assert.equal(await page.locator("#dock-weekend").getAttribute("aria-pressed"), "true");
-    page.once("dialog",async d=>{assert.match(d.message(),/dal weekend ai salvati/);await d.accept();});
+    const savedBefore=await page.evaluate(()=>localStorage.getItem("csf_eventi_preferiti_v1"));
+    let navigationDialogs=0;const listener=async d=>{navigationDialogs++;await d.dismiss();};page.on("dialog",listener);
     await page.locator("#dock-saved").click();
     assert.equal(await page.locator("#dock-saved").getAttribute("aria-pressed"), "true");
+    await page.locator("#dock-weekend").click();
+    assert.equal(await page.locator("#dock-weekend").getAttribute("aria-pressed"), "true");
+    assert.equal(navigationDialogs,0);page.off("dialog",listener);
+    assert.equal(await page.evaluate(()=>localStorage.getItem("csf_eventi_preferiti_v1")),savedBefore,"Non perde i preferiti cambiando scheda");
     await page.locator("#dock-home").click();
     assert.equal(await page.locator("#dock-home").getAttribute("aria-pressed"), "true");
     console.log("OK dock: contrasto, gradiente, rilievo, temi e navigazione mobile.");
@@ -1819,7 +1824,6 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.reload(); await page.locator("#events-container details").first().waitFor();
     await page.locator("#dock-saved").click();
     assert.equal(await page.locator("#events-container details").count(),1);
-    page.once("dialog",async d=>{assert.match(d.message(),/dai salvati al weekend/);await d.accept();});
     await page.locator("#dock-weekend").click();
     assert.ok(await page.locator("#weekend-share").isVisible());
     assert.ok(await page.locator("#events-container details").filter({hasText:"Il Sabato di ADE"}).count());
@@ -2317,6 +2321,12 @@ async function verificaVigilia(browser){
       assert.equal(await p.locator(".csf-new-year-hub-link:visible").count(),1,"La guida resta accessibile con filtro attivo");
       await p.waitForFunction(()=>getComputedStyle(document.querySelector('[data-smart-filter="NIGHT"]')).backgroundColor!==getComputedStyle(document.querySelector('[data-smart-filter="FREE"]')).backgroundColor,null,{timeout:3000});
       assert.notEqual(await colore(night),await colore(free));
+      await p.goto(base+"?vista=oggi&utm_source=collaudo");
+      await p.locator("#events-container details").first().waitFor();
+      assert.equal(new URL(p.url()).searchParams.get("vista"),"oggi");
+      await p.locator("#btn-home").click();
+      assert.equal(new URL(p.url()).searchParams.has("vista"),false);
+      assert.equal(new URL(p.url()).searchParams.get("utm_source"),"collaudo");
       await p.goto(base+"?q=vigilia%20cerignola");
       await p.locator("#events-container details").filter({hasText:"Xmas in Plaza"}).waitFor();
       assert.match(await p.locator("#csf-search-context").innerText(),/Vigilia di Natale.*24 dicembre.*Cerignola/);
