@@ -181,7 +181,7 @@ async function verificaVisualizzazioniPeriodi(browser){
       assert.ok(layout.decorative&&layout.pointer==="none","La decorazione non deve intercettare tap o lettori schermo");
       assert.ok(layout.titleRight<=skyline.left+1,"Il Duomo non deve coprire il titolo "+width+" "+JSON.stringify(layout));
       assert.ok(layout.views.right<=skyline.left+1||layout.views.top>=skyline.bottom-1,"Il Duomo non deve coprire il contatore "+width+" "+JSON.stringify(layout));
-      if(width===393)assert.ok(skyline.bottom-skyline.top>80,"Il disegno del Duomo deve essere più prominente su mobile");
+      if(width===393)assert.ok(skyline.bottom-skyline.top>=55&&skyline.bottom-skyline.top<=80,"La skyline deve essere riconoscibile ma discreta su mobile");
     }
     await page.evaluate(()=>{window.testAllowed=true;window.CsfPublicViews.aggiorna();});
     await page.waitForFunction(()=>document.getElementById("total-views-count").textContent==="2.324");
