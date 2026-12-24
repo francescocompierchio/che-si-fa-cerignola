@@ -169,13 +169,19 @@ async function verificaVisualizzazioniPeriodi(browser){
       assert.equal(rects.length,1);assert.ok(rects.every(r=>r.left>=0&&r.right<=width&&r.top===rects[0].top&&r.scroll<=r.client),"Periodi fuori schermo "+width);
       const layout=await page.evaluate(()=>{
         const bounds=sel=>{const r=document.querySelector(sel).getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};};
-        return {period:bounds("#views-periods"),skyline:bounds(".csf-skyline"),badges:bounds(".stats-row")};
+        const text=document.createRange();text.selectNodeContents(document.querySelector(".hero h1"));
+        const title=text.getBoundingClientRect();
+        return {period:bounds("#views-periods"),skyline:bounds(".csf-skyline"),badges:bounds(".stats-row"),titleRight:title.right,views:bounds("#views-pill"),decorative:document.querySelector(".csf-skyline").getAttribute("aria-hidden")==="true",pointer:getComputedStyle(document.querySelector(".csf-skyline")).pointerEvents};
       });
       const {period,skyline,badges}=layout;
       assert.ok(period.top>=badges.bottom,"La fascia non deve coprire i badge "+width);
       assert.ok(period.bottom-period.top<=32,"Fascia mensile troppo alta "+width+" "+JSON.stringify(layout));
       assert.ok(period.right-period.left<Math.min(width-20,240),"Fascia mensile non compatta "+width);
       assert.ok(period.right<=skyline.left+1||period.top>=skyline.bottom-1,"Fascia sovrapposta alla cattedrale "+width+" "+JSON.stringify(layout));
+      assert.ok(layout.decorative&&layout.pointer==="none","La decorazione non deve intercettare tap o lettori schermo");
+      assert.ok(layout.titleRight<=skyline.left+1,"Il Duomo non deve coprire il titolo "+width+" "+JSON.stringify(layout));
+      assert.ok(layout.views.right<=skyline.left+1||layout.views.top>=skyline.bottom-1,"Il Duomo non deve coprire il contatore "+width+" "+JSON.stringify(layout));
+      if(width===393)assert.ok(skyline.bottom-skyline.top>80,"Il disegno del Duomo deve essere più prominente su mobile");
     }
     await page.evaluate(()=>{window.testAllowed=true;window.CsfPublicViews.aggiorna();});
     await page.waitForFunction(()=>document.getElementById("total-views-count").textContent==="2.324");
