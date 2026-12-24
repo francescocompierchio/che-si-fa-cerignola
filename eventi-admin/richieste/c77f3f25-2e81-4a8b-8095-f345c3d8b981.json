@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "c77f3f25-2e81-4a8b-8095-f345c3d8b981",
+  "action": "nascondi",
+  "event": {
+    "titolo": "Vigilia di Natale a Cerignola, musica e divertimento con due grandi appuntamenti in c",
+    "citta": "Cerignola",
+    "luogo": "prevista",
+    "dataInizio": "2026-12-24"
+  },
+  "expected": null
+}
