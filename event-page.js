@@ -121,7 +121,7 @@
       html.csf-signature-static .cards>li>a>.csf-list-meta{grid-column:1/-1;grid-row:3;gap:2px;line-height:1.35;font-size:.88rem}
       html.csf-signature-static .cards .csf-list-meta span:nth-child(-n+2){font-weight:750}
       html.csf-signature-static .cards .csf-list-cost{font-size:.92rem;font-weight:800}
-      html.csf-signature-static .cards .csf-card-featured{--text:#f7f9ff;--muted:#e7e1f4;--accent:#ffe0a0;--card:#30254c;--tint:#493b65;--border:#d5b66d66;background:radial-gradient(ellipse at 98% 0,#69428d 0,transparent 65%),linear-gradient(145deg,#172748,#4d2a72);color:var(--text);border-color:#deb86e;box-shadow:inset 3px 0 #deb86e}
+      html.csf-signature-static .cards .csf-card-featured{--text:#f7f9ff;--muted:#e0f0eb;--accent:#ffe0a0;--card:#173e40;--tint:#245553;--border:#d5b66d66;background:radial-gradient(ellipse at 98% 0,#176e63 0,transparent 65%),linear-gradient(145deg,#122938,#15584f);color:var(--text);border-color:#deb86e;box-shadow:inset 3px 0 #deb86e}
       html.csf-signature-static .cards>li.csf-card-featured :is(.tag,.csf-list-cost,.csf-list-more summary){color:#ffe0a0}
       html.csf-signature-static .cards>li.csf-card-featured .csf-list-meta{color:#f7f9ff}
       html.csf-signature-static .csf-calendar-card .csf-calendar-actions{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px;align-items:center}
