@@ -585,3 +585,23 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
  for(const bad of [{...spettacolo,fonteUrl:"https://example.test/other"},{...spettacolo,luogo:"Altro teatro"},{...spettacolo,dataFine:"2027-01-21"}])assert.ok(!genera([bad],[],"2026-12-23")[path]);
  assert.ok(!genera([spettacolo],[],"2027-01-21")[path]);
 }
+
+// Sport: calendari istituzionali indipendenti dall'archivio degli eventi.
+{
+  const c=require("../sport-calendario.json"),page=genera([],[],"2026-12-24");
+  const path="eventi/sport.html", h=page[path];
+  assert.ok(h.includes('href="'+base+path+'"'));
+  assert.ok(page["sitemap.xml"].includes(base+path));
+  assert.equal((h.match(/data-sport-date=/g)||[]).length,27);
+  assert.match(h,/Cosenza – Audace Cerignola/);
+  assert.match(h,/Enzo FLV Cerignola – Cuccvolley/);
+  assert.match(h,/Podistica Santo Stefano/);
+  assert.ok(!page["eventi/index.html"].includes("Cosenza – Audace Cerignola"));
+  assert.ok(!page["eventi/calendario.ics"].includes("Cosenza"));
+  assert.ok(!genera([],[],"2027-01-03")[path].includes('data-sport-date="2027-01-02"'));
+  assert.equal((genera([],[],"2027-06-01")[path].match(/data-sport-date=/g)||[]).length,0);
+  assert.equal(c.podistica.incontri.length,0);
+  assert.equal(c.calcio.incontri.length,12);assert.equal(c.volley.incontri.length,15);
+  assert.ok(require("fs").readFileSync("index.html","utf8").includes('class="smart-filter-btn csf-sport-link" href="eventi/sport.html"'));
+  assert.ok(require("fs").readFileSync("index.html","utf8").includes('querySelectorAll(".smart-filter-btn[data-smart-filter]")'));
+}

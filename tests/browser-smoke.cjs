@@ -1103,7 +1103,8 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.locator("#events-container details").first().waitFor();
     // Restyling: anteprima reale, unica immagine per evento e categorie accessibili.
     assert.equal(await page.locator(".csf-hero-kicker").count(),1);
-    assert.equal(await page.locator(".smart-filter-btn .csf-category-icon").count(),9);
+    assert.equal(await page.locator(".smart-filter-btn[data-smart-filter] .csf-category-icon").count(),9);
+    assert.equal(await page.locator("a.csf-sport-link .csf-category-icon").count(),1);
     const previews=page.locator("#events-container .csf-poster-stage");
     assert.ok(await previews.count()>=5,"Anche le locandine oltre le prime quattro hanno un’anteprima");
     // L'ordine cronologico può portare una locandina remota al primo posto.
@@ -1169,7 +1170,8 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.evaluate(()=>window.scrollTo(0,0));
     // Home visual-first: funzioni secondarie raccolte, prima scheda più vicina.
     assert.equal(await page.locator("#csf-discovery-options").evaluate(el=>el.open),false);
-    assert.equal(await page.locator(".csf-category-icon svg").count(),9);
+    assert.equal(await page.locator("[data-smart-filter] .csf-category-icon svg").count(),9);
+    assert.equal(await page.locator("a.csf-sport-link .csf-category-icon svg").count(),1);
     await page.evaluate(()=>window.scrollTo(0,0));
     const firstTop=await page.locator("#events-container details").first().evaluate(el=>el.getBoundingClientRect().top);
     assert.ok(firstTop<852,"Prima scheda raggiunge il viewport: "+firstTop);
@@ -1475,7 +1477,8 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.ok(await firma.evaluate(el => el.closest("footer") !== null && el.classList.contains("footer-signature")));
     assert.equal(await page.locator(".author-card, #btn-author-ig, a[href*='francesco_c_92']").count(),0);
     assert.ok((await firma.boundingBox()).height <= 72,"La firma deve restare compatta su mobile");
-    assert.equal(await page.locator(".footer-links a:not([data-csf-public-page])").count(),8);
+    assert.equal(await page.locator(".footer-links a:not([data-csf-public-page]):not([href=\"eventi/sport.html\"])").count(),8);
+    assert.ok(await page.locator(".footer-links a[href=\"eventi/sport.html\"]").isVisible());
     assert.ok(await page.locator(".footer-links a[href='eventi/hub-capodanno.html']").isVisible());
     const pill=await page.locator("#csf-music-toggle").boundingBox();
     assert.ok(pill&&pill.width>pill.height&&pill.height>=40,"Comando musica orizzontale");
@@ -2109,6 +2112,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await verificaStaseraCerignola(browser, errors);
     await verificaAgendaPubblica(browser);
     await verificaFiltriListeStatiche(browser);
+    await verificaSport(browser);
     await verificaAnalytics(browser);
     await verificaVisualizzazioniPeriodi(browser);
     await verificaAutoplayRotazione();
@@ -2321,4 +2325,34 @@ async function verificaVigilia(browser){
     assert.equal(await p.locator("#csf-music-toggle").getAttribute("data-music-state"),"off");
   }finally{await p.close();}
   console.log("OK Vigilia Natale e separazione Befana, alternative, Capodanno, gesto non audio.");
+}
+
+async function verificaSport(browser){
+  const genera=require("../genera_pagine_eventi.js"),site="https://chesifacerignola.it/",base="http://127.0.0.1:8765/";
+  const markup=genera([],[],"2026-12-24")["eventi/sport.html"];
+  const page=await browser.newPage({serviceWorkers:"block"});
+  try{
+    await page.route("**/*",r=>{
+      const u=new URL(r.request().url());
+      if(u.href===base+"eventi/sport.html")return r.fulfill({contentType:"text/html",body:markup});
+      if(u.href.startsWith(base))return r.continue();
+      if(u.href.startsWith(site)&&["/agenda.css","/agenda-ui.js","/event-page.js"].includes(u.pathname))return r.fulfill({path:u.pathname.slice(1)});
+      return r.abort();
+    });
+    for(const width of [320,393,1366]){
+      await page.setViewportSize({width,height:820});
+      await page.goto(base+"index.html?escludi=1");
+      const link=page.getByRole("link",{name:"Sport a Cerignola: calendari Audace, volley e podistica"});
+      await link.scrollIntoViewIfNeeded();
+      assert.ok(await link.evaluate(el=>el.getBoundingClientRect().height>=44));
+      await link.click();
+      await page.waitForURL("**/eventi/sport.html");
+      assert.equal(await page.locator("[data-sport-date]").count(),27);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await page.getByRole("link",{name:"Volley",exact:true}).click();
+      await page.getByText("Altre 14 partite in programma",{exact:true}).click();
+      assert.ok(await page.getByText("Lavinia Group Volley Trani – Enzo FLV Cerignola",{exact:true}).isVisible());
+    }
+    console.log("OK calendario sport, collegamento home, tre risoluzioni e partite espandibili.");
+  }finally{await page.close();}
 }
