@@ -1123,13 +1123,13 @@ SUMMARY:Natale con Francesco – Presepe vivente nel centro storico – Tra
  ni
 LOCATION:Centro storico – ingresso da via Beltrani – Via Beltrani\, Tra
  ni
-DESCRIPTION:sabato 26 dicembre 2026 · Ore 17:00–20:00\nPercorso guidato 
- a gruppi con 120 figuranti\, cinque scene recitate e venti quadri della Na
- tività. Si entra da via Beltrani fino alle 20. Prevista offerta volontari
- a di 2 € per le attività sociali\; ingresso da via Beltrani fino alle 2
- 0.\nAccesso: Offerta volontaria 2 €\nVerifica variazioni\, orari e fonte
-  nella scheda.\nhttps://chesifacerignola.it/eventi/trani-2026-12-26-natale
- -con-francesco-presepe-vivente-nel-centro-storico.html
+DESCRIPTION:sabato 26 dicembre 2026 · Ore 17:00–20:00\nVentunesima edizi
+ one: percorso per gruppi dalle 17:00 alle 20:00\, vie aperte fino alle 21:
+ 00. Accoglienza presso la chiesa di San Luigi\, ingresso da via Beltrani\;
+  offerta volontaria di 2 € per le attività sociali.\nAccesso: Offerta v
+ olontaria 2 €\nVerifica variazioni\, orari e fonte nella scheda.\nhttps:
+ //chesifacerignola.it/eventi/trani-2026-12-26-natale-con-francesco-presepe
+ -vivente-nel-centro-storico.html
 URL:https://chesifacerignola.it/eventi/trani-2026-12-26-natale-con-francesc
  o-presepe-vivente-nel-centro-storico.html
 TRANSP:TRANSPARENT
@@ -1377,25 +1377,6 @@ DESCRIPTION:sabato 26 dicembre 2026 · Orario da confermare\nCucina vegetal
  trani-2026-12-26-pranzo-di-santo-stefano-con-menu-vegetale-da-fefino.html
 URL:https://chesifacerignola.it/eventi/trani-2026-12-26-pranzo-di-santo-ste
  fano-con-menu-vegetale-da-fefino.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:trani-2026-12-26-presepe-vivente-21-edizione-natale-con-francesco@chesi
- facerignola
-DTSTAMP:20261224T000000Z
-DTSTART;VALUE=DATE:20261226
-DTEND;VALUE=DATE:20261228
-SUMMARY:Presepe Vivente 21ª Edizione: "Natale con Francesco" – Trani
-LOCATION:Centro storico Trani
-DESCRIPTION:sabato 26 dicembre 2026 – domenica 27 dicembre 2026 · Orario
-  da confermare\n«Si' laudato\, Mio Signore. Tu ci illumini di lui che è 
- bellezza e splendore» Torna nel cuore del centro storico di Trani uno deg
- li appuntamenti più attesi e suggestivi delle festività natalizie.\nAcce
- sso: A pagamento · importo da verificare\nVerifica variazioni\, orari e f
- onte nella scheda.\nhttps://chesifacerignola.it/eventi/trani-2026-12-26-pr
- esepe-vivente-21-edizione-natale-con-francesco.html
-URL:https://chesifacerignola.it/eventi/trani-2026-12-26-presepe-vivente-21-
- edizione-natale-con-francesco.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -4254,35 +4235,35 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2027-04-12-ahia.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-04-14-come-il-brutto-anatroccolo-crest@chesifacerignola
+UID:cerignola-2027-04-14-come-il-brutto-anatroccolo@chesifacerignola
 DTSTAMP:20261224T000000Z
-DTSTART:20270414T190000Z
-SUMMARY:Come il brutto anatroccolo – Crest – Cerignola
-LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
-DESCRIPTION:mercoledì 14 aprile 2027 · Ore 21:00\nCrest presenta Come il 
- brutto anatroccolo\, quarto e ultimo appuntamento del Teatro Ragazzi all
- ’interno della stagione del Teatro Comunale Mercadante.\nAccesso: A paga
- mento · importo da verificare\nVerifica variazioni\, orari e fonte nella 
- scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2027-04-14-come-il-b
- rutto-anatroccolo-crest.html
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:COME IL BRUTTO ANATROCCOLO – Cerignola
+LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
+ te\, Piazza G. Matteotti\, 1\, Cerignola
+DESCRIPTION:mercoledì 14 aprile 2027 · Orario da confermare\nCOME IL BRUT
+ TO ANATROCCOLO presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso:
+  5 €\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifa
+ cerignola.it/eventi/cerignola-2027-04-14-come-il-brutto-anatroccolo.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-04-14-come-il-brutto-
- anatroccolo-crest.html
+ anatroccolo.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-04-17-la-vita-e-quantica@chesifacerignola
+UID:cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri@chesifacerignol
+ a
 DTSTAMP:20261224T000000Z
-DTSTART;VALUE=DATE:20270417
-DTEND;VALUE=DATE:20270418
-SUMMARY:LA VITA È QUANTICA – Cerignola
-LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
- te\, Piazza G. Matteotti\, 1\, Cerignola
-DESCRIPTION:sabato 17 aprile 2027 · Orario da confermare\nLA VITA È QUANT
- ICA presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso: 12 €\nVe
- rifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.
- it/eventi/cerignola-2027-04-17-la-vita-e-quantica.html
-URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-la-vita-e-quant
- ica.html
+DTSTART:20270417T190000Z
+SUMMARY:Kaos. La vita è quantica – Luca Perri – Cerignola
+LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
+DESCRIPTION:sabato 17 aprile 2027 · Ore 21:00\nLuca Perri conduce il pubbl
+ ico in Kaos. La vita è quantica\, un viaggio tra fisica quantistica e bio
+ logia quantistica.\nAccesso: A pagamento · importo da verificare\nVerific
+ a variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/ev
+ enti/cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-kaos-la-vita-e-
+ quantica-luca-perri.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

@@ -657,35 +657,35 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-04-02-ripetizioni-d-a
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-04-14-come-il-brutto-anatroccolo-crest@chesifacerignola
+UID:cerignola-2027-04-14-come-il-brutto-anatroccolo@chesifacerignola
 DTSTAMP:20261224T000000Z
-DTSTART:20270414T190000Z
-SUMMARY:Come il brutto anatroccolo – Crest – Cerignola
-LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
-DESCRIPTION:mercoledì 14 aprile 2027 · Ore 21:00\nCrest presenta Come il 
- brutto anatroccolo\, quarto e ultimo appuntamento del Teatro Ragazzi all
- ’interno della stagione del Teatro Comunale Mercadante.\nAccesso: A paga
- mento · importo da verificare\nVerifica variazioni\, orari e fonte nella 
- scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2027-04-14-come-il-b
- rutto-anatroccolo-crest.html
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:COME IL BRUTTO ANATROCCOLO – Cerignola
+LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
+ te\, Piazza G. Matteotti\, 1\, Cerignola
+DESCRIPTION:mercoledì 14 aprile 2027 · Orario da confermare\nCOME IL BRUT
+ TO ANATROCCOLO presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso:
+  5 €\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifa
+ cerignola.it/eventi/cerignola-2027-04-14-come-il-brutto-anatroccolo.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-04-14-come-il-brutto-
- anatroccolo-crest.html
+ anatroccolo.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-04-17-la-vita-e-quantica@chesifacerignola
+UID:cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri@chesifacerignol
+ a
 DTSTAMP:20261224T000000Z
-DTSTART;VALUE=DATE:20270417
-DTEND;VALUE=DATE:20270418
-SUMMARY:LA VITA È QUANTICA – Cerignola
-LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
- te\, Piazza G. Matteotti\, 1\, Cerignola
-DESCRIPTION:sabato 17 aprile 2027 · Orario da confermare\nLA VITA È QUANT
- ICA presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso: 12 €\nVe
- rifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.
- it/eventi/cerignola-2027-04-17-la-vita-e-quantica.html
-URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-la-vita-e-quant
- ica.html
+DTSTART:20270417T190000Z
+SUMMARY:Kaos. La vita è quantica – Luca Perri – Cerignola
+LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
+DESCRIPTION:sabato 17 aprile 2027 · Ore 21:00\nLuca Perri conduce il pubbl
+ ico in Kaos. La vita è quantica\, un viaggio tra fisica quantistica e bio
+ logia quantistica.\nAccesso: A pagamento · importo da verificare\nVerific
+ a variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/ev
+ enti/cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-kaos-la-vita-e-
+ quantica-luca-perri.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

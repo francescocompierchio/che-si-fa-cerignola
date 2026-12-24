@@ -8,6 +8,78 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:cerignola-2026-12-24-vigilia-al-baraonda-capri-band-e-dj-set@chesifacer
+ ignola
+DTSTAMP:20261224T000000Z
+DTSTART:20261224T100000Z
+DTEND:20261224T200000Z
+SUMMARY:Vigilia al Baraonda – Capri Band e DJ set – Cerignola
+LOCATION:Baraonda – Via Aurelio Saffi\, 36\, Cerignola
+DESCRIPTION:giovedì 24 dicembre 2026 · Ore 11:00–21:00\nFesta della Vig
+ ilia dalle 11 alle 21. Alle 13:00 pranzo spettacolo con la Capri Band\, da
+ lle 17:30 Beppe Martire DJ set con Ema Vocalist. Nel programma anche esibi
+ zioni da Panzotto\, Plaza e Silvio Store. Prezzo e condizioni di prenotazi
+ one non pubblicati.\nAccesso: Prezzo da verificare\nVerifica variazioni\, 
+ orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-
+ 2026-12-24-vigilia-al-baraonda-capri-band-e-dj-set.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-24-vigilia-al-bara
+ onda-capri-band-e-dj-set.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:foggia-2026-12-24-dante-s-christmas-fest-la-vigilia-in-via-dante@chesif
+ acerignola
+DTSTAMP:20261224T000000Z
+DTSTART:20261224T100000Z
+DTEND:20261224T183000Z
+SUMMARY:Dante’s Christmas Fest – La Vigilia in via Dante – Foggia
+LOCATION:Via Dante\, Foggia
+DESCRIPTION:giovedì 24 dicembre 2026 · Ore 11:00–19:30\nFesta di strada
+  della Vigilia di Natale a cura delle attività commerciali di via Dante. 
+ Si prosegue fino alle 19:30.\nAccesso: Prezzo da verificare\nVerifica vari
+ azioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/f
+ oggia-2026-12-24-dante-s-christmas-fest-la-vigilia-in-via-dante.html
+URL:https://chesifacerignola.it/eventi/foggia-2026-12-24-dante-s-christmas-
+ fest-la-vigilia-in-via-dante.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:andria-2026-12-24-la-sanda-vigilia-andrisound-mat-toni-e-amarena999@che
+ sifacerignola
+DTSTAMP:20261224T000000Z
+DTSTART:20261224T110000Z
+DTEND:20261224T193000Z
+SUMMARY:Sanda Vigilia – Andrisound\, MAT|TONI e Amarena – Andria
+LOCATION:Officina San Domenico – Via Sant’Angelo dei Meli 36\, Andria
+DESCRIPTION:giovedì 24 dicembre 2026 · Ore 12:00–20:30\nProgramma: augu
+ ri dalle 12 alle 14 (il riepilogo della fonte indica le 13). Andrisound da
+ lle 14:30\, MAT|TONI dalle 17:30 e Amarena999 dalle 19 alle 20:30 secondo 
+ la scaletta aggiornata. Braccialetto gratuito per chi partecipa il 19\, 21
+  o 23 e segue @capitalsud.aps.\nAccesso: 3 € · esenzioni in descrizione
+ \nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerign
+ ola.it/eventi/andria-2026-12-24-la-sanda-vigilia-andrisound-mat-toni-e-ama
+ rena999.html
+URL:https://chesifacerignola.it/eventi/andria-2026-12-24-la-sanda-vigilia-a
+ ndrisound-mat-toni-e-amarena999.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:andria-2026-12-24-vigilia-in-musica-al-bar-gusto@chesifacerignola
+DTSTAMP:20261224T000000Z
+DTSTART:20261224T150000Z
+DTEND:20261224T170000Z
+SUMMARY:Vigilia in musica al Bar Gusto – Andria
+LOCATION:Bar Gusto – Via Vittor Pisani 12\, Andria
+DESCRIPTION:giovedì 24 dicembre 2026 · Ore 16:00–18:00\nConcerto dal vi
+ vo nello spazio davanti al Bar Gusto\, nel pomeriggio della Vigilia di Nat
+ ale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte n
+ ella scheda.\nhttps://chesifacerignola.it/eventi/andria-2026-12-24-vigilia
+ -in-musica-al-bar-gusto.html
+URL:https://chesifacerignola.it/eventi/andria-2026-12-24-vigilia-in-musica-
+ al-bar-gusto.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-24-deeza-dj-set-vigilia-di-natale@chesifacerignola
 DTSTAMP:20261224T000000Z
 DTSTART:20261224T180000Z
@@ -442,6 +514,25 @@ DESCRIPTION:mercoledì 30 dicembre 2026 · Ore 21:30\nSerata di karaoke con
  all-officina.html
 URL:https://chesifacerignola.it/eventi/andria-2026-12-30-karaok-con-pedro-a
  ll-officina.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:foggia-2026-12-31-dante-s-christmas-fest-festa-di-fine-anno-in-via-dant
+ e@chesifacerignola
+DTSTAMP:20261224T000000Z
+DTSTART:20261231T100000Z
+DTEND:20261231T183000Z
+SUMMARY:Dante’s Christmas Fest – Festa di fine anno in via Dante – Fo
+ ggia
+LOCATION:Via Dante\, Foggia
+DESCRIPTION:giovedì 31 dicembre 2026 · Ore 11:00–19:30\nLe attività co
+ mmerciali di via Dante organizzano la festa di San Silvestro dalla tarda m
+ attinata alle 19:30. Appuntamento diurno nel programma del Comune di Foggi
+ a.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte nel
+ la scheda.\nhttps://chesifacerignola.it/eventi/foggia-2026-12-31-dante-s-c
+ hristmas-fest-festa-di-fine-anno-in-via-dante.html
+URL:https://chesifacerignola.it/eventi/foggia-2026-12-31-dante-s-christmas-
+ fest-festa-di-fine-anno-in-via-dante.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
