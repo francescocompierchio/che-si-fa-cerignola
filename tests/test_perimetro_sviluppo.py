@@ -125,6 +125,20 @@ class SviluppoScope(unittest.TestCase):
             with self.assertRaises(ValueError):
                 scope.validate_raw(altered, ref)
 
+    def test_vigilia_data_exact_only(self):
+        candidate = scope.VIGILIA_DATA_RAW
+        branch = scope.VIGILIA_DATA_BRANCH
+        self.assertEqual(scope.validate_raw(candidate, branch), {
+            "agenda-editoriale.js", "agenda-ui.js", "che-si-fa-cerignola/index.html",
+            "genera_pagine_eventi.js", "index.html", "tests/browser-smoke.cjs", "tests/seo-integrity.cjs",
+        })
+        for altered, ref in ((candidate, "sviluppo/altro"),
+                             (candidate.replace(b"d3ecf5da", b"deadbeef", 1), branch),
+                             (candidate + raw("ui.css"), branch),
+                             (candidate.replace(b":100644 100644", b":100644 100755", 1), branch)):
+            with self.assertRaises(ValueError):
+                scope.validate_raw(altered, ref)
+
     def test_views_exact_only(self):
         candidate = scope.VIEWS_EXACT_RAW
         branch = scope.VIEWS_EXACT_BRANCH
