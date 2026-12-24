@@ -1958,6 +1958,23 @@ URL:https://chesifacerignola.it/eventi/barletta-2026-12-29-concerto-sinfoni
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:manfredonia-2026-12-29-serata-quiz-il-cervellone-spritzzeria@chesifacer
+ ignola
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Serata quiz Il Cervellone – SPRITZZERIA – Manfredonia
+LOCATION:SPRITZZERIA\, Manfredonia
+DESCRIPTION:martedì 29 dicembre 2026 · Orario da confermare\nQuiz dal viv
+ o Il Cervellone. Orari e modalità di accesso da verificare presso il loca
+ le.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte ne
+ lla scheda.\nhttps://chesifacerignola.it/eventi/manfredonia-2026-12-29-ser
+ ata-quiz-il-cervellone-spritzzeria.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-29-serata-quiz-i
+ l-cervellone-spritzzeria.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:foggia-2026-12-30-slinky-man-show-allo-slow-park@chesifacerignola
 DTSTAMP:20261224T000000Z
 DTSTART:20261230T100000Z
@@ -4216,19 +4233,19 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-04-14-come-il-brutto-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-04-17-la-vita-e-quantica@chesifacerignola
+UID:cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri@chesifacerignol
+ a
 DTSTAMP:20261224T000000Z
-DTSTART;VALUE=DATE:20270417
-DTEND;VALUE=DATE:20270418
-SUMMARY:LA VITA È QUANTICA – Cerignola
-LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
- te\, Piazza G. Matteotti\, 1\, Cerignola
-DESCRIPTION:sabato 17 aprile 2027 · Orario da confermare\nLA VITA È QUANT
- ICA presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso: 12 €\nVe
- rifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.
- it/eventi/cerignola-2027-04-17-la-vita-e-quantica.html
-URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-la-vita-e-quant
- ica.html
+DTSTART:20270417T190000Z
+SUMMARY:Kaos. La vita è quantica – Luca Perri – Cerignola
+LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
+DESCRIPTION:sabato 17 aprile 2027 · Ore 21:00\nLuca Perri conduce il pubbl
+ ico in Kaos. La vita è quantica\, un viaggio tra fisica quantistica e bio
+ logia quantistica.\nAccesso: A pagamento · importo da verificare\nVerific
+ a variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/ev
+ enti/cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-kaos-la-vita-e-
+ quantica-luca-perri.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -4269,21 +4286,19 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2027-05-01-pranzo-del-1-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca-gianni-ciardo-e-franco-f
- errante@chesifacerignola
+UID:cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca@chesifacerignola
 DTSTAMP:20261224T000000Z
-DTSTART:20270506T190000Z
-SUMMARY:L’uomo dal fiore in bocca – Gianni Ciardo e Franco Ferrante –
-  Cerignola
-LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
-DESCRIPTION:giovedì 6 maggio 2027 · Ore 21:00\nA chiudere la stagione è 
- L’uomo dal fiore in bocca di Luigi Pirandello\, con Gianni Ciardo e Fran
- co Ferrante e la regia dello stesso Ciardo.\nAccesso: A pagamento · impor
- to da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps
- ://chesifacerignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fiore-in-boc
- ca-gianni-ciardo-e-franco-ferrante.html
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:L’UOMO DAL FIORE IN BOCCA – Cerignola
+LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
+ te\, Piazza G. Matteotti\, 1\, Cerignola
+DESCRIPTION:giovedì 6 maggio 2027 · Orario da confermare\nL’UOMO DAL FI
+ ORE IN BOCCA presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso: 1
+ 2 €\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifac
+ erignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fior
- e-in-bocca-gianni-ciardo-e-franco-ferrante.html
+ e-in-bocca.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
