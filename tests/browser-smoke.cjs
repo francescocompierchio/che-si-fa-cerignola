@@ -2205,16 +2205,18 @@ async function verificaVigilia(browser){
       await p.locator("#csf-vigilia-summary").waitFor({state:"visible"});
       assert.doesNotMatch(await p.locator("#csf-vigilia-summary").innerText(),/un solo|attualmente pubblicati/i);
       assert.equal(await p.locator("#csf-vigilia-summary").getByRole("link",{name:"Scopri la Vigilia in città e nei dintorni"}).getAttribute("href"),"?q=vigilia%20cerignola");
-      assert.equal(await p.locator(".csf-new-year-hub-link").innerText(),"Guida Capodanno ›");
+      assert.equal(await p.locator(".csf-new-year-hub-link:visible").count(),1,"Una sola guida visibile");
+      assert.equal(await p.locator(".csf-new-year-hub-link:visible").innerText(),"Guida Capodanno ›");
+      assert.equal(await p.locator(".csf-new-year-hub-link:visible").getAttribute("href"),"eventi/hub-capodanno.html");
       if(viewport.width<=600){
         const spazi=await p.evaluate(()=>{
           const rect=s=>document.querySelector(s).getBoundingClientRect();
-          const cap=rect("#csf-new-year-shortcut"),guida=rect(".csf-new-year-hub-link"),titolo=rect("#csf-events-title"),sorpresa=rect("#csf-surprise-more"),decidi=rect("#csf-decide-open");
-          return {gap:titolo.top-Math.max(cap.bottom,guida.bottom),azioni:sorpresa.top-titolo.bottom,altezze:[sorpresa.height,decidi.height],sovrapposte:guida.bottom>titolo.top||titolo.bottom>sorpresa.top||titolo.bottom>decidi.top};
+          const cap=rect("#csf-new-year-shortcut"),guida=rect(".csf-new-year-hub-mobile"),titolo=rect("#csf-events-title"),sorpresa=rect("#csf-surprise-more"),decidi=rect("#csf-decide-open");
+          return {gap:Math.min(titolo.top,guida.top)-cap.bottom,azioni:sorpresa.top-Math.max(titolo.bottom,guida.bottom),altezze:[sorpresa.height,decidi.height],guida:guida.height,stessaRiga:Math.abs((titolo.top+titolo.bottom)-(guida.top+guida.bottom))<=4,sovrapposte:titolo.right>guida.left||Math.max(titolo.bottom,guida.bottom)>Math.min(sorpresa.top,decidi.top)};
         });
-        assert.ok(!spazi.sovrapposte,"Home mobile: guida, titolo e azioni non si sovrappongono");
-        assert.ok(spazi.gap<=5&&spazi.azioni<=4,"Home mobile: spazi compatti fra guida, titolo e azioni");
-        assert.ok(spazi.altezze.every(h=>h>=44),"Bersagli di tap di almeno 44 px");
+        assert.ok(!spazi.sovrapposte&&spazi.stessaRiga,"Home mobile: guida e titolo affiancati senza sovrapporsi alle azioni");
+        assert.ok(spazi.gap<=8&&spazi.azioni<=4,"Home mobile: rimossa la riga vuota della guida");
+        assert.ok(spazi.guida>=28&&spazi.altezze.every(h=>h>=44),"Guida e pulsanti restano comodamente selezionabili");
       }
       const primaScheda=p.locator("#events-container details").first();
       assert.ok(await primaScheda.locator(".meta-top").isVisible());
@@ -2225,6 +2227,7 @@ async function verificaVigilia(browser){
       const colore=loc=>loc.evaluate(el=>getComputedStyle(el).backgroundColor);
       assert.equal(await colore(night),await colore(free));assert.equal(await colore(tonight),await colore(free));
       await night.click();assert.equal(await night.getAttribute("aria-pressed"),"true");
+      assert.equal(await p.locator(".csf-new-year-hub-link:visible").count(),1,"La guida resta accessibile con filtro attivo");
       await p.waitForFunction(()=>getComputedStyle(document.querySelector('[data-smart-filter="NIGHT"]')).backgroundColor!==getComputedStyle(document.querySelector('[data-smart-filter="FREE"]')).backgroundColor,null,{timeout:3000});
       assert.notEqual(await colore(night),await colore(free));
       await p.goto(base+"?q=vigilia%20cerignola");
