@@ -240,7 +240,9 @@ jobs:
           const genera = require("./genera_pagine_eventi.js");
           const ev = {titolo:"Test <script>",citta:"Cerignola",luogo:"Piazza",categoria:"Locali & Serate",dataInizio:"2030-01-01",dataFine:"2030-01-01",fonteUrl:"https://example.org/evento",descrizione:"Test </script>"};
           const files=genera([ev,ev,{...ev,dataInizio:"2020-01-01",dataFine:"2020-01-01"}],[],"2026-11-24");
-          assert.equal(Object.keys(files).length,13);
+          assert.equal(Object.keys(files).length,14);
+          assert.ok(files["eventi/sport.html"], "Pagina Sport mancante");
+          assert.ok(files["sitemap.xml"].includes("<loc>https://chesifacerignola.it/eventi/sport.html</loc>"), "Sport non presente nella sitemap");
           // I due hub hanno URL stabili anche con meno eventi del minimo SEO.
           for (const hub of ["hub-serate.html","hub-capodanno.html"]) {
             const url = "https://chesifacerignola.it/eventi/" + hub;

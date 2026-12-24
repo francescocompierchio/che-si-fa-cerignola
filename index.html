@@ -968,6 +968,7 @@
 .smart-filters-row{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
 .smart-filters-row::-webkit-scrollbar{display:none}
 .smart-filter-btn{flex:0 0 auto;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--text);padding:7px 11px;font-size:.77rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.csf-sport-link{text-decoration:none}.csf-sport-link:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 .smart-filter-btn.active{background:#eaf1ff;border-color:#8fb2ef;color:#1746a2;box-shadow:0 2px 8px rgba(23,70,162,.08)}
 .saved-plan-share{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-2px 0 12px;padding:12px 13px;border:1px solid #c9d8f2;border-radius:15px;background:linear-gradient(120deg,#edf4ff,#fff);box-shadow:0 5px 18px rgba(20,33,61,.04)}
 .saved-plan-share[hidden]{display:none!important}
@@ -2333,6 +2334,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         <button type="button" class="smart-filter-btn" data-smart-filter="NIGHT" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.1A8.8 8.8 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z"/><path d="M17 3v4m-2-2h4"/></svg></span><span>Serate</span></button>
         <button type="button" class="smart-filter-btn" data-smart-filter="TONIGHT" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.8 6.2 6.7.8-5 4.7 1.4 6.6-5.9-3.4-5.9 3.4 1.4-6.6-5-4.7 6.7-.8Z"/></svg></span><span>Stasera</span></button>
         <button type="button" class="smart-filter-btn" data-smart-filter="TOMORROW" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-9 5h5m-2.5-2.5L17 15l-2.5 2.5"/></svg></span><span>Domani</span></button>
+        <a class="smart-filter-btn csf-sport-link" href="eventi/sport.html" aria-label="Sport a Cerignola: calendari Audace, volley e podistica"><span class="csf-category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 5h-5L8 10zM12 3v4M3.7 9 8 10M5.5 18l4-3m5 0 4 3M16 10l4.3-1"/></svg></span><span>Sport</span></a>
         <button type="button" class="smart-filter-btn" data-smart-filter="FAMILY" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="6" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2 20v-3a6 6 0 0 1 12 0v3M15 13a5 5 0 0 1 7 4v3"/></svg></span><span>Famiglie</span></button>
         <button type="button" class="smart-filter-btn" data-smart-filter="FREE" aria-pressed="false"><span aria-hidden="true">€ 0</span><span>Gratis</span></button>
         <button type="button" class="smart-filter-btn" data-smart-filter="NATURE" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 19 7-12 5 8 3-5 5 9ZM9 7l2 3M5 22h14"/></svg></span><span>Natura</span></button>
@@ -2486,6 +2488,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         <a href="eventi/hub-serate.html">Serate e locali a Cerignola e dintorni</a>
         <a href="eventi/hub-capodanno.html" data-csf-public-page="eventi/hub-capodanno.html">Capodanno</a>
         <a href="eventi/calendari.html">Calendari</a>
+        <a href="eventi/sport.html">Sport a Cerignola</a>
         <a href="collabora.html">Collabora con l’agenda</a>
         <a href="privacy.html">Privacy &amp; Cookie Policy</a>
         <a href="community-privacy.html#sicurezza-minori">Sicurezza e segnalazioni</a>
@@ -4457,7 +4460,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         modalitaRapida !== "WEEKEND" || !tuttiEventiAttivi.some(ev => eWeekend(ev));
       document.getElementById("saved-plan-share").hidden =
         modalitaRapida !== "FAVORITES" || !tuttiEventiAttivi.some(ev => preferiti.has(chiaveEvento(ev)));
-      document.querySelectorAll(".smart-filter-btn").forEach(bottone => {
+      document.querySelectorAll(".smart-filter-btn[data-smart-filter]").forEach(bottone => {
         const modo=bottone.dataset.smartFilter;
         const attivo = modo==="FAMILY"?filtroFamiglie:modo==="FREE"?filtroGratis:modo==="NIGHT"?filtroSerate:modo===filtroSmart;
         bottone.classList.toggle("active", attivo);
@@ -4608,7 +4611,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       else{const periodo=["NEXT7","TONIGHT","TOMORROW"].includes(modo);filtroSmart=filtroSmart===modo?"ALL":modo;if(periodo){if(modalitaRapida==="WEEKEND")modalitaRapida="ALL";dataSelezionata="";fineDataSelezionata="";filtroOggi=false;}}
       aggiornaComandiRapidi();renderEventi();
     }
-    document.querySelectorAll(".smart-filter-btn").forEach(b=>b.addEventListener("click",()=>impostaFiltroSmart(b.dataset.smartFilter)));
+    document.querySelectorAll(".smart-filter-btn[data-smart-filter]").forEach(b=>b.addEventListener("click",()=>impostaFiltroSmart(b.dataset.smartFilter)));
     function impostaModalitaRapida(m){
       if(m==="WEEKEND"){
         if(modalitaRapida==="WEEKEND")return;
