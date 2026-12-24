@@ -125,6 +125,17 @@ class SviluppoScope(unittest.TestCase):
             with self.assertRaises(ValueError):
                 scope.validate_raw(altered, ref)
 
+    def test_sport_release_exact_only(self):
+        candidate = scope.SPORT_RELEASE_RAW
+        branch = scope.SPORT_RELEASE_BRANCH
+        self.assertEqual(scope.validate_raw(candidate, branch), {".github/workflows/test-frontend.yml","eventi/sport.html","genera_pagine_eventi.js","index.html","sport-calendario.json","tests/browser-smoke.cjs","tests/seo-integrity.cjs"})
+        for altered, ref in ((candidate, "sviluppo/altro"),
+                             (candidate.replace(b"d18f332f", b"deadbeef", 1), branch),
+                             (candidate + raw("ui.css"), branch),
+                             (candidate.replace(b":100644 100644", b":100644 100755", 1), branch)):
+            with self.assertRaises(ValueError):
+                scope.validate_raw(altered, ref)
+
     def test_creator_reviewed_exact_only(self):
         candidate = scope.CREATOR_REVIEWED_RAW
         branch = scope.CREATOR_REVIEWED_BRANCH
