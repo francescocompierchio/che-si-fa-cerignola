@@ -114,7 +114,7 @@
   d.addEventListener("close",()=>{if(!d.open)release(d);});
   $("csf-open-"+side)?.addEventListener("click",e=>open(side,e.currentTarget));
  }
- // Linguette visibili, con area tattile da 44px e apertura anche con un singolo tocco.
+ // Linguette visibili, area di tocco nel margine e apertura con un singolo tocco.
 
  for(const side of ["left","right"]){
   const area=mk("button","","csf-side-swipe");area.type="button";area.dataset.side=side;
@@ -125,59 +125,9 @@
   area.addEventListener("click",()=>open(side,area));
   document.body.append(area);
  }
- // Le fasce laterali non devono intercettare un comando già visibile.
- // Conserva l'area tattile 44x48; cerca una posizione libera vicina al centro.
- // Se tutto il bordo è occupato, i gesti sul bordo e i pulsanti alternativi restano disponibili.
- const edgeTabs=[...document.querySelectorAll(".csf-side-swipe")];
- const edgeMedia=matchMedia("(max-width:900px) and (pointer:coarse)");
- let edgeFrame=0;
- function placeEdgeTabs(){
-  edgeFrame=0;
-  if(!edgeMedia.matches||gesture||active)return;
-  const w=document.documentElement.clientWidth,h=innerHeight,base=Math.round(h*.48);
-  const height=48,width=44,margin=4;
-  const rects=[];
-  const visibleCards=new Map();
-  for(const el of document.querySelectorAll("button:not(.csf-side-swipe),a[href],input,select,textarea,summary,[role=button],[contenteditable=true],.top-nav,.mobile-dock")){
-   const card=el.closest("#events-container > details");
-   if(card){
-    if(!visibleCards.has(card)){
-     const bounds=card.getBoundingClientRect();
-     visibleCards.set(card,bounds.bottom>0&&bounds.top<h);
-    }
-    if(!visibleCards.get(card))continue;
-   }
-   const r=el.getBoundingClientRect();
-   if(r.width>0&&r.height>0&&r.bottom>0&&r.top<h&&(r.left<width||r.right>w-width))rects.push(r);
-  }
-  for(const tab of edgeTabs){
-   const left=tab.dataset.side==="left";
-   function findFree(hitWidth){
-    const x=left?0:w-hitWidth;
-    const blocked=rects.filter(r=>r.left<x+hitWidth&&r.right>x);
-    const free=y=>y>=margin&&y+height<=h-margin&&!blocked.some(r=>r.top<y+height+margin&&r.bottom>y-margin);
-    for(let delta=0;delta<h;delta+=8){
-     for(const y of delta?[base-delta,base+delta]:[base])if(free(y))return y;
-    }
-    return null;
-   }
-   let pos=findFree(width),compact=pos===null;
-   if(compact)pos=findFree(12);
-   // Se non c’è spazio, riserva soltanto i 12px al bordo per il tocco della freccia.
-   // Nessuna riga aggiuntiva in home, nessun bersaglio largo sovrapposto ai comandi.
-   tab.classList.toggle("csf-side-compact",compact);
-   tab.classList.remove("csf-side-no-room");
-   tab.tabIndex=0;
-   tab.style.top=(pos??Math.max(margin,Math.min(base,h-height-margin)))+"px";
-  }
- }
- function scheduleEdgeTabs(){if(!edgeFrame)edgeFrame=requestAnimationFrame(placeEdgeTabs);}
- addEventListener("scroll",scheduleEdgeTabs,{passive:true});
- addEventListener("resize",scheduleEdgeTabs,{passive:true});
- document.addEventListener("toggle",scheduleEdgeTabs,true);
- edgeMedia.addEventListener?.("change",scheduleEdgeTabs);
- if(typeof ResizeObserver==="function"){const observer=new ResizeObserver(scheduleEdgeTabs);observer.observe(document.body);}
- scheduleEdgeTabs();
+ // Le linguette hanno una fascia fissa nel margine, definita dal CSS.
+ // Nessuna misurazione dei comandi/cards durante lo scroll: non devono saltare
+ // da un'estremità all'altra dello schermo. I gesti e i pulsanti del footer restano.
  function clearPreview(){if(preview){preview.remove();preview=null;}}
  function previewAt(side,distance){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
