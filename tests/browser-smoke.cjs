@@ -1049,6 +1049,13 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.match(await tourQuiz.locator("h3").innerText(),/Cerignola/);
     assert.match(await tourQuiz.locator(".summary-info b").innerText(),/6 gennaio/);
     assert.ok(await tourQuiz.evaluate(el=>el.open && el.querySelector("summary")===document.activeElement));
+    // Due tappe del quiz lo stesso giorno sono appuntamenti distinti.
+    await page.evaluate(()=>{
+      tuttiEventiAttivi=tuttiEventiAttivi.map(ev=>({...ev,dataInizio:oggi,dataFine:oggi}));
+      impostaModalitaRapida("ALL");filtroOggi=true;renderEventi();
+    });
+    assert.equal(await tourQuiz.count(),2,"Oggi: entrambe le tappe del quiz sono visibili");
+    assert.equal(await page.locator("#csf-result-count").innerText(),"2 risultati");
     assert.deepEqual(popupPeriodi,[],"Nessuna conferma nei cambi di periodo");
     console.log("OK Stasera a Cerignola: selezione, viewport, dettagli, filtri, data italiana, dintorni e weekend.");
   } finally {
@@ -2263,6 +2270,21 @@ async function verificaVigilia(browser){
       assert.ok(await p.locator("#form-segnalazione-pubblica").isVisible());
       assert.equal(await p.locator("#seg-luogo").inputValue(),"Caffè Plaza");
       assert.equal(await p.locator("#seg-citta").inputValue(),"Cerignola");
+      await p.goto(base);
+      await p.locator("#events-container details").first().waitFor();
+      // Fixture autonoma: dopo le feste i dati reali saranno archiviati.
+      await p.evaluate(()=>{
+        tuttiEventiAttivi=[
+          {titolo:"Deeza DJ Set – Vigilia di Natale",citta:"Cerignola",luogo:"Piazza Mezza Luna",categoria:"Locali & Serate",tipoContenuto:"evento",inEvidenza:true,dataInizio:"2026-12-24",dataFine:"2026-12-24",dataTesto:"Ore 19:00",costo:"Prezzo da verificare",fonteUrl:"https://www.kodocollective.it/"},
+          {titolo:"New Concept – Boiler Room di Natale all’ADE",citta:"Cerignola",luogo:"ADE - Rooftop & Luxury Space",categoria:"Locali & Serate",tipoContenuto:"evento",inEvidenza:true,dataInizio:"2026-12-25",dataFine:"2026-12-25",dataTesto:"Ore 23:00",costo:"Ingresso libero",fonteUrl:"https://example.test/ade"}
+        ];
+        oggi="2026-12-24";impostaModalitaRapida("ALL");
+      });
+      const vetrina=p.locator("#csf-featured-night");
+      assert.match(await vetrina.innerText(),/Oggi 24 dic[\s\S]*Deeza[\s\S]*19:00/i);
+      assert.ok(await p.locator("#csf-vigilia-summary").isVisible());
+      await p.evaluate(()=>{oggi="2026-12-25";renderEventi();});
+      assert.match(await vetrina.innerText(),/25 dic[\s\S]*Boiler Room/i);
     }finally{await p.close();}
   }
   // Il gesto non è sul comando audio: deve sbloccare anche un clic normale, senza intercettare il controllo.
