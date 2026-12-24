@@ -2303,8 +2303,8 @@ async function verificaVigilia(browser){
         await p.evaluate(t=>document.documentElement.dataset.csfTheme=t,tema);
         const colore=await p.locator("#events-container details.is-featured").first().evaluate(e=>({sfondo:getComputedStyle(e).backgroundImage,testo:getComputedStyle(e).color,bordo:getComputedStyle(e).borderColor}));
         const normale=await p.locator("#events-container details:not(.is-featured)").first().evaluate(e=>getComputedStyle(e).backgroundImage);
-        assert.match(colore.sfondo,/rgb\(77, 42, 114\)/,"Ametista in entrambi i temi");
-        assert.match(await p.locator("#csf-featured-night").evaluate(e=>getComputedStyle(e).backgroundImage),/rgb\(83, 51, 125\)/,"Banner coordinato con le schede in evidenza");
+        assert.match(colore.sfondo,/rgb\(21, 88, 79\)/,"Petrolio e smeraldo in entrambi i temi");
+        assert.match(await p.locator("#csf-featured-night").evaluate(e=>getComputedStyle(e).backgroundImage),/rgb\(21, 88, 79\)/,"Banner coordinato con le schede in evidenza");
         assert.notEqual(colore.sfondo,normale);assert.equal(colore.testo,"rgb(247, 249, 255)");
         assert.equal(colore.bordo,"rgb(222, 184, 110)");
       }
