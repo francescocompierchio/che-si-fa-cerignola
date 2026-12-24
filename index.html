@@ -1868,13 +1868,15 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
 /* Fascia numerica sottile: i dati restano visibili, la legenda si apre a richiesta. */
 .views-periods[hidden]{display:none!important}
 .views-periods{margin:5px 0 0;max-width:520px;color:#fff;text-align:left}
-.views-period-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid #ffffff36;background:#0e2448a8;border-radius:8px;overflow:hidden}
-.views-period-grid>div{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:3px;padding:4px 2px;min-width:0}
-.views-period-grid>div+div{border-inline-start:1px solid #ffffff30}
+.views-period-grid{display:flex;gap:0;border:1px solid #ffffff36;background:#0e2448a8;border-radius:8px;overflow:hidden}
+.views-period-grid>div{display:flex;flex:1 1 0;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:3px;padding:4px 2px;min-width:0}
+.views-period-grid>div:not([hidden])~div:not([hidden]){border-inline-start:1px solid #ffffff30}
+.views-period-grid[hidden],.views-period-grid>div[hidden],.views-period-trend[hidden]{display:none!important}
 .views-period-grid small,.views-period-grid strong{display:inline;color:#fff;line-height:1.15;overflow-wrap:anywhere;min-width:0}
 .views-period-grid small{font-size:.64rem;white-space:nowrap}
 .views-period-grid strong{font-size:.78rem;font-variant-numeric:tabular-nums}
 .views-period-footer{display:flex;align-items:center;justify-content:space-between;gap:3px 8px;flex-wrap:wrap}
+.views-period-footer:has(.views-period-trend[hidden]){justify-content:flex-end}
 .hero .views-period-trend{font-size:.65rem;line-height:1.2;color:#fff;margin:0}
 .hero .views-period-trend strong{color:#ffe096;font-variant-numeric:tabular-nums}
 .hero .views-period-info{color:#edf4ff;font-size:.66rem;line-height:1.2;margin:0;padding:0;min-width:0;background:transparent;border:0;box-shadow:none}
@@ -2244,10 +2246,28 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
           <p class="views-period-trend">Trend <strong id="views-trend">—</strong></p>
           <details class="views-period-info">
             <summary aria-label="Informazioni sulla rilevazione delle visualizzazioni">ⓘ Info</summary>
-            <p class="views-period-note">Solo visualizzazioni certe, non persone uniche. Oggi da mezzanotte; ultimi 7 e 30 giorni incluso oggi (ora italiana). — indica dati ancora incompleti, non zero. Il trend confronta 7 giorni conclusi con i 7 precedenti.</p>
+            <p class="views-period-note">Solo visualizzazioni certe, non persone uniche. Oggi da mezzanotte; ultimi 7 e 30 giorni incluso oggi (ora italiana). I periodi con dati incompleti non sono mostrati: non significano zero. Il trend confronta 7 giorni conclusi con i 7 precedenti.</p>
           </details>
         </div>
       </section>
+      <script>
+      // Mostra solo le cifre già calcolate dal contatore. Nessun accesso ai dati,
+      // nessun timer: la vista segue le variazioni di testo dei quattro valori.
+      (() => {
+        const grid=document.querySelector(".views-period-grid"),trend=document.getElementById("views-trend");
+        if(!grid||!trend||typeof MutationObserver!=="function")return;
+        const cells=[...grid.querySelectorAll("strong")];
+        const esatto=el=>/\d/.test(el.textContent);
+        const aggiorna=()=>{
+          for(const cell of cells)cell.parentElement.hidden=!esatto(cell);
+          grid.hidden=!cells.some(esatto);
+          trend.parentElement.hidden=!esatto(trend);
+        };
+        aggiorna();
+        const osserva=new MutationObserver(aggiorna);
+        for(const cell of [...cells,trend])osserva.observe(cell,{childList:true,characterData:true,subtree:true});
+      })();
+      </script>
     </div>
   </header>
 

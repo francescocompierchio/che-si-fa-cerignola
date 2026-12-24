@@ -77,8 +77,11 @@
       const series=new Map();
       const ordineSerie=(a,b)=>{const da=a.querySelector("[data-csf-card]").dataset,db=b.querySelector("[data-csf-card]").dataset;return da.start.localeCompare(db.start)||(da.hour||"23:59").localeCompare(db.hour||"23:59")||(metric(a,"distance")-metric(b,"distance")||0)||a.querySelector("strong").textContent.localeCompare(b.querySelector("strong").textContent,"it");};
       for(const card of [...filtered].sort(ordineSerie)){
-        const id=card.querySelector("[data-csf-card]").dataset.series;
-        if(!id)continue;
+        const d=card.querySelector("[data-csf-card]").dataset,id=d.series;
+        // I singoli appuntamenti del giorno (anche due tappe dello stesso tour)
+        // restano indipendenti. Le date future della serie rimangono raggruppate.
+        const today=form.dataset.today;
+        if(!id||day||(today&&d.start<=today&&d.end>=today))continue;
         if(!series.has(id)){series.set(id,card);continue;}
         const first=series.get(id);
         let links=first.querySelector(".csf-series-links");

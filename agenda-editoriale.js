@@ -194,6 +194,23 @@ function riconcilia(visibili,oggi=""){
     }
     rinvii.set(b,a);
   }
+  // Salmo: il programma comunale definitivo e la pagina dell'organizzatore
+  // documentano una sola esibizione il 30/12, 22:00, Piazza Cavour.
+  const fonteComune="https://www.comune.foggia.it/s3/2821/allegati/programma-natale-a-foggia-2026.pdf";
+  const fontePM="https://www.pmeventiconcerti.it/eventi_2025/salmo-dj-set-foggia-30-dicembre-2026/";
+  const fonteRegione="https://europuglia.regione.puglia.it/web/press-regione/-/-segui-le-stelle.-festeggia-in-puglia-presentata-la-campagna-regionale-e-il-programma-delle-feste-negli-otto-capoluoghi-della-regione";
+  const sedeSalmo=e=>e.citta==="Foggia"&&tools.norm(e.luogo)==="piazza cavour"&&e.dataInizio===e.dataFine;
+  const manuale=visibili.find(e=>sedeSalmo(e)&&e.fonteUrl===fonteComune&&tools.id(e)==="foggia-2026-12-30-salmo-in-concerto-in-piazza-cavour"&&tools.fasciaOraria(e)?.[0]==="22:00"&&tools.prezzo(e).min===0);
+  const automatici=visibili.filter(e=>sedeSalmo(e)&&(
+    (e.fonteUrl===fonteRegione&&tools.id(e)==="foggia-2026-12-31-capodanno-in-piazza-cavour-musica-e-dj-set")||
+    (e.fonteUrl===fontePM&&tools.id(e)==="foggia-2026-12-30-salmo-dj-set-concerto-di-fine-anno"&&tools.fasciaOraria(e)?.[0]==="22:00")));
+  if(manuale&&automatici.length){
+    const esito={...manuale,fonteSecondaria:fontePM,costo:"Ingresso gratuito",dataTesto:"Ore 22:00",descrizione:"Salmo in concerto in piazza Cavour il 30 dicembre alle 22:00, con DJ set prima e dopo l’esibizione. Ingresso gratuito."};
+    if(!esito.locandinaUrl)esito.locandinaUrl="https://www.pmeventiconcerti.it/wp-content/uploads/2026/12/IMG_5266.png";
+    if(automatici.some(e=>e.inEvidenza))esito.inEvidenza=true;
+    rettifiche.set(manuale,esito);
+    for(const e of automatici)rinvii.set(e,manuale);
+  }
   return {rinvii,rettifiche};
 }
 // Il dato verificato prevale anche se il raccoglitore ripropone una versione precedente.
