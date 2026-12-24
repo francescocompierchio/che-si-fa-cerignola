@@ -150,8 +150,13 @@ VIEWS_EXACT_RAW = b':100644 100644 e09b3e983db1029a8393973023b247f1b5ffee52 16ee
 VIGILIA_DATA_BRANCH = "sviluppo/vigilia-qualita-indicizzazione-20261224"
 VIGILIA_DATA_RAW = b':100644 100644 fb50e3e8149af160daa1329dc9bd858db8ee11bb d3ecf5da74a33f1009890f3a02b59386d456a6d5 M\x00agenda-editoriale.js\x00:100644 100644 26c2122b26176b564560ef1589a6a44ed9e14595 360318199571710f98d39ba5aaaa3051656d1355 M\x00agenda-ui.js\x00:000000 100644 0000000000000000000000000000000000000000 2d1a54bef7089c9836e5eaeb9933ea399d175869 A\x00che-si-fa-cerignola/index.html\x00:100644 100644 1e45a3fb3c8c7455ce5c1095c6a876e3e3db8357 556df7e6331c6c0ff3f856c2e013690ce4b881c3 M\x00genera_pagine_eventi.js\x00:100644 100644 e96e56c0f5040e9cf28b56cc07a48aefe6210520 283831858b457fc74e4a5f6782101a3f30ffdfe8 M\x00index.html\x00:100644 100644 63a787bd9723e3278489d81d3951bd7abea1594d 32193e005af112327b376133edb3538e141abb5f M\x00tests/browser-smoke.cjs\x00:100644 100644 4d390c40e2557a931fed80d91d287b1fe133bdb8 877bada177163bcb3f7edf87d2911f09af9b7c8b M\x00tests/seo-integrity.cjs\x00'
 
+# PR #551: candidata specifica, nessuna estensione del perimetro ordinario.
+CREATOR_REVIEWED_BRANCH = "sviluppo/creatore-annunci-verificati-20261224"
+CREATOR_REVIEWED_RAW = b':100644 100644 522c3f4eecab643befdee8725ba84d0d3c7b52dc 08513ee52b59a2aaca05f5e40df06d224c48e874 M\x00scripts/community_moderator.py\x00'
+
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
+    creator_reviewed = branch == CREATOR_REVIEWED_BRANCH and raw == CREATOR_REVIEWED_RAW
     vigilia_data = branch == VIGILIA_DATA_BRANCH and raw == VIGILIA_DATA_RAW
     exact_views = branch == VIEWS_EXACT_BRANCH and raw == VIEWS_EXACT_RAW
     period_views = branch == VIEWS_PERIOD_BRANCH and raw == VIEWS_PERIOD_RAW
@@ -203,7 +208,7 @@ def validate_raw(raw, branch=""):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
         if ((path not in ALLOWED and not migration and not counters and not moderation and
-             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit and not rettifiche_ny and not qualita_dic23 and not music_dance and not music_body and not chat_activity and not creator_held and not period_views and not exact_views and not vigilia_data) or new != "100644" or
+             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit and not rettifiche_ny and not qualita_dic23 and not music_dance and not music_body and not chat_activity and not creator_held and not period_views and not exact_views and not vigilia_data and not creator_reviewed) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
                 path in changed):
             raise ValueError("Modifica fuori perimetro: " + repr(path))

@@ -125,6 +125,17 @@ class SviluppoScope(unittest.TestCase):
             with self.assertRaises(ValueError):
                 scope.validate_raw(altered, ref)
 
+    def test_creator_reviewed_exact_only(self):
+        candidate = scope.CREATOR_REVIEWED_RAW
+        branch = scope.CREATOR_REVIEWED_BRANCH
+        self.assertEqual(scope.validate_raw(candidate, branch), {"scripts/community_moderator.py"})
+        for altered, ref in ((candidate, "sviluppo/altro"),
+                             (candidate.replace(b"08513ee5", b"deadbeef", 1), branch),
+                             (candidate + raw("ui.css"), branch),
+                             (candidate.replace(b":100644 100644", b":100644 100755", 1), branch)):
+            with self.assertRaises(ValueError):
+                scope.validate_raw(altered, ref)
+
     def test_vigilia_data_exact_only(self):
         candidate = scope.VIGILIA_DATA_RAW
         branch = scope.VIGILIA_DATA_BRANCH
