@@ -160,6 +160,14 @@
     // Etichette distinte, nessuna modifica al valore o all'ordinamento dei filtri.
     const defaultSort=document.querySelector('[data-csf-list-filters] select[name="ordine"] option[value=""]');
     if(defaultSort)defaultSort.textContent="Per sezione";
+    // Nell’hub della città non duplicare con scelte geografiche impossibili.
+    if(page==="cerignola.html"){
+      const city=document.querySelector('[data-csf-list-filters] select[name="citta"]');
+      if(city&&[...city.options].every(o=>!o.value||o.value.toLowerCase()==="cerignola"))for(const name of ["citta","zona"]){
+        const field=document.querySelector('[data-csf-list-filters] select[name="'+name+'"]');
+        const label=field?.closest("label");if(label){label.hidden=true;label.style.display="none";}
+      }
+    }
     for(const li of document.querySelectorAll(".cards>li")){
       const link=li.querySelector(":scope > a"),meta=li.querySelector(":scope > .csf-list-meta");
       if(link&&meta)link.append(meta);
