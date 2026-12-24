@@ -452,6 +452,42 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
  assert.ok(out["eventi/calendario.ics"].includes("DTSTART:20261230T210000Z"));
  const second=genera([salmo,curci],[],"2026-12-22",[u.id(oldSalmo)+".html"]);
  assert.ok(second["eventi/"+u.id(oldSalmo)+".html"].includes('http-equiv="refresh"'));
+ const manualSalmo={titolo:"Salmo in concerto in piazza Cavour",citta:"Foggia",luogo:"Piazza Cavour",indirizzoMappa:"Piazza Cavour, Foggia",categoria:"Musica & Concerti",tipoContenuto:"evento",inEvidenza:false,dataInizio:"2026-12-30",dataFine:"2026-12-30",dataTesto:"Ore 22:00",costo:"Ingresso libero",descrizione:"Il 30 dicembre Salmo sale sul palco di piazza Cavour. DJ set prima e dopo il concerto.",fonteUrl:"https://www.comune.foggia.it/s3/2821/allegati/programma-natale-a-foggia-2026.pdf",locandinaUrl:"https://example.test/locandina.jpg"};
+ for(const auto of [[oldSalmo],[salmo],[]]){
+   const unito=archivioPubblico.prepara(auto,[],[],"2026-12-24",[],[],[manualSalmo]).pagine;
+   const elenco=JSON.parse(unito["eventi/agenda.json"]);
+   assert.equal(elenco.length,1,"Salmo una scheda con entrambe le versioni o manuale da solo");
+   assert.equal(u.id(elenco[0]),u.id(manualSalmo));
+   assert.equal(elenco[0].locandinaUrl,manualSalmo.locandinaUrl);
+   assert.equal(u.prezzo(elenco[0]).min,0);
+   assert.equal(u.fasciaOraria(elenco[0])[0],"22:00");
+   if(auto.length)assert.equal(elenco[0].fonteSecondaria,salmo.fonteUrl);
+   for(const storico of [u.id(oldSalmo),u.id(salmo)]){
+     assert.match(unito["eventi/"+storico+".html"],/http-equiv="refresh"/);
+     assert.ok(unito["eventi/"+storico+".html"].includes(u.id(manualSalmo)+".html"));
+     assert.ok(!unito["sitemap.xml"].includes(storico));
+   }
+   assert.ok(unito["sitemap.xml"].includes(u.id(manualSalmo)));
+   assert.equal((unito["eventi/calendario.ics"].match(/BEGIN:VEVENT/g)||[]).length,1);
+ }
+ const aliasTeatro=[{titolo:"Arlecchino – Luana Gramegna",citta:"Manfredonia",luogo:"Teatro Comunale Lucio Dalla",categoria:"Teatro & Spettacoli",tipoContenuto:"evento",dataInizio:"2027-02-28",dataFine:"2027-02-28",dataTesto:"Ore 21:00",descrizione:"Zaches Teatro presenta Arlecchino con Luana Gramegna.",fonteUrl:"https://iltaccodibacco.it/puglia/eventi/335523.html"},{titolo:"Eleazaro Rossi - KAMIKAZE",citta:"Andria",luogo:"Spazio Duende",categoria:"Teatro & Spettacoli",tipoContenuto:"evento",dataInizio:"2027-05-16",dataFine:"2027-05-16",dataTesto:"Ore 21:00",descrizione:"Spettacolo dal vivo di Eleazaro Rossi, Kamikaze.",fonteUrl:"https://iltaccodibacco.it/puglia/eventi/338059.html"}];
+ const aliasOut=genera(aliasTeatro,[],"2026-12-24");
+ for(const [i,oldId] of ["manfredonia-2027-02-28-manfredonia-arlecchino-luana-gramegna","andria-2027-05-16-andria-eleazaro-rossi-kamikaze"].entries()){
+   assert.match(aliasOut["eventi/"+oldId+".html"],/http-equiv="refresh"/);
+   assert.ok(aliasOut["eventi/"+oldId+".html"].includes(u.id(aliasTeatro[i])+".html"));
+   assert.ok(!aliasOut["sitemap.xml"].includes(oldId));
+ }
+ assert.ok(aliasOut["eventi/index.html"].includes('data-today="2026-12-24"'));
+ // Il giorno tecnico del filtro non rinnova lastmod senza modifiche reali.
+ genera.conLastmod(aliasOut,"",()=>null,"2026-12-24");
+ const tomorrow=genera(aliasTeatro,[],"2026-12-25");
+ genera.conLastmod(tomorrow,aliasOut["sitemap.xml"],p=>aliasOut[p],"2026-12-25");
+ assert.ok(!tomorrow["sitemap.xml"].includes("<lastmod>2026-12-25</lastmod>"));
+ assert.ok(tomorrow["eventi/index.html"].includes('data-today="2026-12-25"'));
+ const changed=genera([{...aliasTeatro[0],descrizione:"Nuove informazioni verificate."},aliasTeatro[1]],[],"2026-12-25");
+ genera.conLastmod(changed,aliasOut["sitemap.xml"],p=>aliasOut[p],"2026-12-25");
+ assert.ok(changed["sitemap.xml"].includes("<lastmod>2026-12-25</lastmod>"));
+
  const sameTitleOtherYear={...oldCurci,dataInizio:"2027-12-31",dataFine:"2027-12-31"};
  assert.equal(require("../agenda-editoriale.js").revisiona(sameTitleOtherYear).ev.costo,"Ingresso libero");
 }

@@ -154,6 +154,8 @@ async function verificaVisualizzazioniPeriodi(browser){
     assert.equal(await page.locator("#views-seven").textContent(),"—");
     assert.equal(await page.locator("#views-thirty").textContent(),"1.079");
     assert.equal(await page.locator("#views-trend").textContent(),"—");
+    assert.ok(await page.locator("#views-today").isHidden()&&await page.locator("#views-seven").isHidden()&&await page.locator("#views-trend").isHidden(),"Dati incompleti non ingombrano la home");
+    assert.ok(await page.locator("#views-thirty").isVisible()&&await page.locator("#total-views-count").isVisible(),"Dati certi e cumulativo restano visibili");
     assert.ok(await page.locator(".views-period-note").isHidden(),"La spiegazione non deve occupare la home");
     await page.locator(".views-period-info summary").click();
     assert.ok(await page.locator(".views-period-note").isVisible(),"Legenda accessibile su richiesta");
@@ -163,8 +165,8 @@ async function verificaVisualizzazioniPeriodi(browser){
     assert.equal(await page.evaluate(()=>window.testUpdates.length),0);
     for(const width of [320,360,393,430,601,768,1024,1366]){
       await page.setViewportSize({width,height:852});
-      const rects=await page.locator(".views-period-grid>div").evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,scroll:el.scrollWidth,client:el.clientWidth};}));
-      assert.equal(rects.length,3);assert.ok(rects.every(r=>r.left>=0&&r.right<=width&&r.top===rects[0].top&&r.scroll<=r.client),"Periodi fuori schermo "+width);
+      const rects=await page.locator(".views-period-grid>div:visible").evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,scroll:el.scrollWidth,client:el.clientWidth};}));
+      assert.equal(rects.length,1);assert.ok(rects.every(r=>r.left>=0&&r.right<=width&&r.top===rects[0].top&&r.scroll<=r.client),"Periodi fuori schermo "+width);
       const layout=await page.evaluate(()=>{
         const bounds=sel=>{const r=document.querySelector(sel).getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};};
         return {period:bounds("#views-periods"),skyline:bounds(".csf-skyline"),badges:bounds(".stats-row")};
@@ -185,17 +187,21 @@ async function verificaVisualizzazioniPeriodi(browser){
       hours:{[Math.floor(Date.parse("2026-12-24T08:00:00Z")/3600000)]:4}
     }));
     assert.equal(await page.locator("#views-today").textContent(),"4");
+    assert.ok(await page.locator("#views-today").isVisible(),"Ricompare il giorno completo");
     assert.equal(await page.locator("#views-seven").textContent(),"—");
+    assert.ok(await page.locator("#views-seven").isHidden());
     await page.evaluate(()=>window.testPeriodData("2026-12-24T11:00:00Z",961,{
       meta:{startedAt:Date.parse("2026-12-23T18:00:00Z"),baseline:956},tracked:4,
       hours:{[Math.floor(Date.parse("2026-12-24T08:00:00Z")/3600000)]:4}
     }));
     assert.equal(await page.locator("#views-today").textContent(),"—","Non attribuire al giorno aperture legacy non datate");
+    assert.ok(await page.locator("#views-today").isHidden());
     await page.evaluate(()=>window.testPeriodData("2026-12-25T00:01:00Z",960,{
       meta:{startedAt:Date.parse("2026-12-23T18:00:00Z"),baseline:956},tracked:4,
       hours:{[Math.floor(Date.parse("2026-12-24T08:00:00Z")/3600000)]:4}
     }));
     assert.equal(await page.locator("#views-today").textContent(),"0","Zero solo se misurato");
+    assert.ok(await page.locator("#views-today").isVisible(),"Zero realmente misurato resta visibile");
     await page.evaluate(()=>{
       const hours={};
       const day0=Date.parse("2027-01-21T23:00:00Z");
@@ -205,6 +211,7 @@ async function verificaVisualizzazioniPeriodi(browser){
       });
     });
     assert.equal(await page.locator("#views-trend").textContent(),"+100%");
+    assert.ok(await page.locator("#views-trend").isVisible());
     await page.evaluate(()=>{
       const hours={};
       const day0=Date.parse("2027-01-21T23:00:00Z");
@@ -214,6 +221,7 @@ async function verificaVisualizzazioniPeriodi(browser){
       });
     });
     assert.equal(await page.locator("#views-trend").textContent(),"—","Nessun trend approssimato");
+    assert.ok(await page.locator("#views-trend").isHidden());
     console.log("OK contatori periodo: solo cifre esatte, storico incompleto, mezzanotte, consenso, aggiornamento live, 320–1366 px.");
   }finally{await page.close();}
 }
@@ -710,6 +718,15 @@ async function verificaFiltriListeStatiche(browser){
     for(const testo of riservati)assert.ok(prima.includes(testo));
     await page.locator('[name="gratis"]').check();
     assert.deepEqual((await prezziVisibili()).sort(),[...liberi].sort(),"Il filtro conserva i limiti sull’ingresso e non confonde extra o agevolazioni con l’accesso gratuito");
+    const tour=["Foggia","Bisceglie","Trani","Cerignola"].map((citta,i)=>({...ev,titolo:"Serata quiz Il Cervellone – Locale "+citta,citta,luogo:"Locale "+citta,dataInizio:i<2?oggi:"2026-12-13",dataFine:i<2?oggi:"2026-12-13",fonteUrl:"https://www.ilcervellone.it/dove-si-gioca/?pg=1&eventid="+i}));
+    const tourPages=genera(tour,[],oggi);
+    await page.route(sito+"eventi/index.html",r=>r.fulfill({contentType:"text/html",body:tourPages["eventi/index.html"]}));
+    await page.goto(sito+"eventi/index.html");
+    assert.equal(await page.locator('main > ul.cards > li:visible [data-csf-card][data-start="'+oggi+'"]').count(),2,"Oggi non raggruppa due locali differenti");
+    await page.route(sito+"eventi/weekend.html",r=>r.fulfill({contentType:"text/html",body:tourPages["eventi/weekend.html"]}));
+    await page.goto(sito+"eventi/weekend.html");
+    await page.locator('[name="giorno"]').selectOption("2026-12-13");
+    assert.equal((await cards()).length,2,"Giorno selezionato: due tappe su due schede");
     console.log("OK filtri statici Capodanno/Weekend, prezzo, countdown, copia, seguito e ICS singolo.");
   }finally{await page.close();}
 }
