@@ -2124,6 +2124,11 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     #csf-list-composition {margin:0 0 6px;padding:0;border:0;background:none;color:var(--text)}
     #csf-list-composition summary {cursor:pointer;display:list-item;padding:8px 1px;line-height:1.45;font-size:.86rem;font-weight:600;min-height:38px;white-space:normal}
     #csf-list-composition p {margin:0 0 10px;font-size:.94rem;line-height:1.45}
+    /* Home mobile: avvicina la guida, il titolo e le due azioni, senza ridurre i bersagli. */
+    @media(max-width:600px){
+      .csf-home-options:not(:has(.csf-discovery-options[open])){row-gap:2px;margin-bottom:1px}
+      .csf-events-heading{margin-top:0;row-gap:3px}
+    }
     /* Solo desktop: meno margini e righe vuote, senza ridurre testo, locandine o azioni. */
     @media(min-width:1100px){
       .hero{margin-bottom:8px}
