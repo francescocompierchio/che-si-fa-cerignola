@@ -4761,9 +4761,12 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       // La data dell'agenda segue Europe/Rome anche al cambio di giorno.
       const feste = oggi >= "2026-12-20" && oggi <= "2027-01-06";
       // Solo un richiamo alla scheda pubblicata. Mai duplicare i dati o forzare l'evidenza.
-      const serata = home && feste && eventi.find(ev => ev.inEvidenza &&
+      const vigilia = home && oggi === "2026-12-24" && eventi.find(ev => ev.inEvidenza &&
+        ev.dataInizio === oggi && comuneAgenda(ev.citta) === "cerignola" &&
+        CsfEventTools.id(ev) === "cerignola-2026-12-24-deeza-dj-set-vigilia-di-natale");
+      const serata = vigilia || (home && feste && eventi.find(ev => ev.inEvidenza &&
         ev.dataInizio === "2026-12-25" && oggi <= ev.dataInizio &&
-        comuneAgenda(ev.citta) === "cerignola" && /^ADE\b/i.test(ev.luogo) && /boiler room/i.test(ev.titolo));
+        comuneAgenda(ev.citta) === "cerignola" && /^ADE\b/i.test(ev.luogo) && /boiler room/i.test(ev.titolo)));
       vetrinaNatale.hidden = !serata;
       vetrinaNatale.onclick = null;
       if (!serata) return;
@@ -4780,7 +4783,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         foto.removeAttribute("src");
         foto.hidden = true;
       }
-      vetrinaNatale.querySelector("small").textContent = "In evidenza · Ven 25 dic";
+      vetrinaNatale.querySelector("small").textContent = vigilia ? "In evidenza · Oggi 24 dic" : "In evidenza · Ven 25 dic";
       vetrinaNatale.querySelector("strong").textContent = CsfEventTools.titoloVisibile(serata);
       vetrinaNatale.querySelector(".night-info").textContent = [serata.dataTesto, serata.costo].filter(Boolean).join(" · ");
       vetrinaNatale.onclick = () => mostraSchedaAgenda(serata);
@@ -5905,6 +5908,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const esiti = document.getElementById("csf-result-count");
       esiti.hidden = modalitaRapida==="ALL" && !filtriBaseAttivi() && filtroSmart==="ALL" && !filtroSerate&&!filtroFamiglie&&!filtroGratis&&!filtroOggi && !dataSelezionata && !queryRicerca.trim();
       esiti.textContent = esiti.hidden ? "" : filtrati.length + (filtrati.length===1?" risultato":" risultati");
+      esiti.removeAttribute("aria-label");
       // Riepilogo delle condizioni realmente interpretate dal parser locale.
       const attivi=[];
       if(modalitaRapida!=="ALL")attivi.push(modalitaRapida==="WEEKEND"?"Weekend":"Salvati");
@@ -6004,12 +6008,19 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       }, {rootMargin:"200px 0px"}) : null;
       osservatoreLocandine = osservatore;
       const serie=new Map();
+      // Una data singola deve mostrare tutte le tappe, anche quando il tour
+      // propone due locali diversi nello stesso giorno. Le serie restano in Esplora.
+      const giornoSingolo=filtroOggi||filtroAttivo==="OGGI"||["TONIGHT","TOMORROW"].includes(filtroSmart)||
+        (dataSelezionata&&!fineDataSelezionata)||intento.vigiliaNatale||["TODAY","TONIGHT","TOMORROW"].includes(intento.modo);
       for(const ev of filtrati){
-        const id=CsfEventTools.serie?.(ev)||CsfEventTools.key(ev);
+        const id=(!giornoSingolo&&CsfEventTools.serie?.(ev))||CsfEventTools.key(ev);
         if(!serie.has(id))serie.set(id,[]);
         serie.get(id).push(ev);
       }
-      if(serie.size<filtrati.length)document.getElementById("csf-list-order").append(" "+(serie.size-numEsperienze)+" schede evento rappresentano "+(filtrati.length-numEsperienze)+" appuntamenti: alcune schede raccolgono più date.");
+      if(serie.size<filtrati.length){
+        if(!esiti.hidden){esiti.textContent=serie.size+" schede";esiti.setAttribute("aria-label",serie.size+" schede rappresentano "+filtrati.length+" risultati");}
+        document.getElementById("csf-list-order").append(" "+(serie.size-numEsperienze)+" schede evento rappresentano "+(filtrati.length-numEsperienze)+" appuntamenti: alcune schede raccolgono più date.");
+      }else esiti.removeAttribute("aria-label");
       serie.forEach(date => {
         date.sort((a,b)=>a.dataInizio.localeCompare(b.dataInizio)||(CsfEventTools.fasciaOraria(a)?.[0]||"23:59").localeCompare(CsfEventTools.fasciaOraria(b)?.[0]||"23:59")||distanzaAgenda(a.citta)-distanzaAgenda(b.citta)||a.titolo.localeCompare(b.titolo,"it"));
         const ev=date.find(e=>CsfEventTools.key(e)===linkEventoDaAprire) ||
