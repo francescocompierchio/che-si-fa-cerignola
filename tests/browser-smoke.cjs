@@ -2268,7 +2268,27 @@ async function verificaVigilia(browser){
           return {gap:Math.min(titolo.top,guida.top,decidi.top)-cap.bottom,stessaRiga:Math.abs((titolo.top+titolo.bottom)-(decidi.top+decidi.bottom))<=4&&Math.abs((guida.top+guida.bottom)-(decidi.top+decidi.bottom))<=4,sovrapposte:titolo.right>guida.left||guida.right>decidi.left,altezza:decidi.height};
         });
         assert.ok(spazi.stessaRiga&&!spazi.sovrapposte&&spazi.gap<=18&&spazi.altezza>=44,"Desktop: guida, titolo e Decidi su una sola riga "+JSON.stringify(spazi));
+        assert.equal(await p.locator(".discovery-actions .csf-nav-icon").count(),4);
+        for(const y of [900,1600,2500]){
+          await p.evaluate(y=>scrollTo(0,y),y);
+          await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+          const barra=await p.evaluate(()=>{const n=document.querySelector(".top-nav").getBoundingClientRect(),b=document.querySelector(".discovery-toolbar").getBoundingClientRect(),btn=document.querySelector("#quick-publish").getBoundingClientRect();return {nav:n.bottom,top:b.top,bottom:b.bottom,btnTop:btn.top,btnBottom:btn.bottom,pos:getComputedStyle(document.querySelector(".discovery-toolbar")).position,hit:document.elementFromPoint(btn.x+btn.width/2,btn.y+btn.height/2)?.closest("button")?.id};});
+          assert.ok(barra.pos==="sticky"&&Math.abs(barra.nav-barra.top)<=2&&barra.btnTop>=barra.top&&barra.btnBottom<=barra.bottom&&barra.hit==="quick-publish","Barra desktop visibile e cliccabile durante lo scroll "+JSON.stringify(barra));
+        }
+        await p.locator("#quick-publish").click();assert.ok(await p.locator("#modal-segnala").isVisible());
+        await p.locator("#btn-chiudi-modale").click();assert.ok(await p.locator("#modal-segnala").isHidden());
+        await p.evaluate(()=>scrollTo(0,0));
       }
+      const temaIniziale=await p.evaluate(()=>document.documentElement.dataset.csfTheme);
+      for(const tema of ["light","dark"]){
+        await p.evaluate(t=>document.documentElement.dataset.csfTheme=t,tema);
+        const colore=await p.locator("#events-container details.is-featured").first().evaluate(e=>({sfondo:getComputedStyle(e).backgroundImage,testo:getComputedStyle(e).color,bordo:getComputedStyle(e).borderColor}));
+        const normale=await p.locator("#events-container details:not(.is-featured)").first().evaluate(e=>getComputedStyle(e).backgroundImage);
+        assert.match(colore.sfondo,/rgb\(104, 35, 53\)/,"Bordeaux in entrambi i temi");
+        assert.notEqual(colore.sfondo,normale);assert.equal(colore.testo,"rgb(247, 249, 255)");
+        assert.equal(colore.bordo,"rgb(222, 184, 110)");
+      }
+      await p.evaluate(t=>document.documentElement.dataset.csfTheme=t,temaIniziale);
       const primaScheda=p.locator("#events-container details").first();
       assert.ok(await primaScheda.locator(".meta-top").isVisible());
       assert.ok(await primaScheda.locator(".csf-card-city").isHidden());
