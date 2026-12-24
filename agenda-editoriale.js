@@ -142,6 +142,11 @@ coppie.push({...crudoTacco, oraRinviataAssente:false,
 coppie.push({...coppie[0], oraRinviataAssente:false, oraSecondaria:"14:00",
   rinvia:["https://nightoutz.it/eventi/sanda-vigilia-andrisound-mattoni-e-amarena/","Officina San Domenico","andria-2026-12-24-sanda-vigilia-andrisound-mat-toni-e-amarena"]});
 
+// Il Tacco di Bacco ora restituisce il titolo senza il prefisso Trani.
+// Stessa fonte, sede e date 26–27: mantieni entrambe le repliche verificate.
+const presepeTrani=coppie.find(p=>p.rinvia[0]==="https://iltaccodibacco.it/puglia/eventi/341304.html");
+coppie.push({...presepeTrani, rinvia:[presepeTrani.rinvia[0],presepeTrani.rinvia[1],
+  "trani-2026-12-26-presepe-vivente-21-edizione-natale-con-francesco"]});
 // Il riepilogo dell'organizzatore indica 13:00, mentre la scaletta esplicita parte dalle 12.
 for(const p of coppie.filter(x=>x.rinvia[0]==="https://iltaccodibacco.it/puglia/eventi/341584.html"))p.oraSecondaria="13:00";
 for(const p of coppie.filter(x=>x.data==="2026-12-24"&&x.conserva[2]==="andria-2026-12-24-la-sanda-vigilia-andrisound-mat-toni-e-amarena999"))p.sempreAlias=true;

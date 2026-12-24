@@ -522,6 +522,24 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
      assert.ok(dopo["eventi/"+u.id(b)+".html"].includes('content="0;url='+base+"eventi/"+u.id(replica)+'.html"'));
    }
  }
+ // Titolo senza prefisso città: il raccoglitore lo ha ripubblicato con un altro slug.
+ const corretto={titolo:"Natale con Francesco – Presepe vivente nel centro storico",citta:"Trani",categoria:"Famiglie & Bambini",luogo:"Centro storico – ingresso da via Beltrani",dataInizio:"2026-12-26",dataFine:"2026-12-26",dataTesto:"Ore 17:00–20:00",costo:"Offerta volontaria 2 €",fonteUrl:"https://iltaccodibacco.it/puglia/eventi/341304.html"};
+ const replica={...corretto,dataInizio:"2026-12-27",dataFine:"2026-12-27"};
+ const sovrapposto={...corretto,titolo:'Presepe Vivente 21ª Edizione: "Natale con Francesco"',luogo:"Centro storico Trani",dataFine:"2026-12-27",dataTesto:"Dal 26 Dic al 27 Dic 2026",costo:"A pagamento"};
+ const pgs=archivioPubblico.prepara([corretto,sovrapposto,replica],[],[],"2026-12-24",[],[],[]).pagine;
+ const righe=JSON.parse(pgs["eventi/agenda.json"]);
+ assert.equal(righe.length,2);assert.deepEqual(righe.map(e=>e.dataInizio).sort(),["2026-12-26","2026-12-27"]);
+ assert.ok(righe.every(e=>e.costo==="Offerta volontaria 2 €"&&e.dataTesto==="Ore 17:00–20:00"));
+ assert.ok(pgs["eventi/"+u.id(sovrapposto)+".html"].includes('content="0;url='+base+"eventi/"+u.id(corretto)+'.html"'));
+ assert.ok(!pgs["sitemap.xml"].includes(u.id(sovrapposto)));
+ assert.equal(riconcilia([corretto,sovrapposto],"2026-12-24").rinvii.size,0);
+ const baraonda={titolo:"Vigilia al Baraonda – Capri Band e DJ set",citta:"Cerignola",categoria:"Locali & Serate",luogo:"Baraonda",dataInizio:"2026-12-24",dataFine:"2026-12-24",dataTesto:"Ore 11:00–21:00",fonteUrl:"https://example.test/baraonda"};
+ assert.ok(u.evening(baraonda)&&u.tonight(baraonda,"2026-12-24"));
+ assert.ok(!u.evening({...baraonda,dataTesto:"Ore 11:00–16:00"}));
+ assert.ok(!u.evening({...baraonda,dataTesto:"Dalle ore 11:30"}));
+ assert.ok(!u.evening({...baraonda,dataTesto:"Evento diurno · Ore 11:00–21:00"}));
+ const hub=genera([baraonda],[],"2026-12-24")["eventi/hub-serate.html"];
+ assert.ok(hub.includes("Vigilia al Baraonda"));
  const storici=[
    ["Il sangue mai lavato","2027-03-31","https://comune.cerignola.fg.it/vivere-il-comune/eventi/il-sangue-mai-lavato/"],
    ["Workshop gratuito 5 minuti e inizio","2027-06-09","https://comune.cerignola.fg.it/vivere-il-comune/eventi/workshop-gratuito-5-minuti-e-inizio/"]
