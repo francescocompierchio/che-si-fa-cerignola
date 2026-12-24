@@ -2178,6 +2178,8 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     html[data-csf-theme] #events-container details.is-featured .summary-info b{background:#ffffff18;color:#fff}
     /* Sito desktop: barra sempre raggiungibile durante lo scroll, sotto la testata. */
     @media(min-width:601px){
+      /* L'ingresso animato del main traslava anche il figlio sticky: nessun salto al primo scroll. */
+      html.csf-page-arrive main:has(.discovery-toolbar){animation:none!important}
       .discovery-toolbar{position:sticky;top:var(--csf-nav-offset,61px);z-index:90;padding:4px;
         border:1px solid #d5b66d;border-radius:15px;background:#16396d;box-shadow:0 3px 9px #0f244334}
       html[data-csf-theme] .discovery-actions .discovery-btn{
