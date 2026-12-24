@@ -2129,6 +2129,17 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       .csf-home-options:not(:has(.csf-discovery-options[open])){row-gap:2px;margin-bottom:1px}
       .csf-events-heading{margin-top:0;row-gap:3px}
     }
+    /* La guida resta al suo posto in filtri, tutorial e desktop; in home mobile usa la riga del titolo. */
+    .csf-new-year-hub-mobile{display:none}
+    @media(max-width:600px){
+      main:has(#csf-tour[hidden]):has(#csf-result-count[hidden]) .csf-home-options>.csf-new-year-hub-link{display:none}
+      main:has(#csf-tour[hidden]):has(#csf-result-count[hidden]) .csf-events-heading>div:first-child{
+        display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 8px
+      }
+      main:has(#csf-tour[hidden]):has(#csf-result-count[hidden]) .csf-new-year-hub-mobile{
+        display:inline-flex;align-items:center;min-height:28px;white-space:nowrap;margin-left:auto
+      }
+    }
     /* Solo desktop: meno margini e righe vuote, senza ridurre testo, locandine o azioni. */
     @media(min-width:1100px){
       .hero{margin-bottom:8px}
@@ -2336,7 +2347,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     <button type="button" id="csf-new-year-shortcut" class="csf-new-year-shortcut" aria-pressed="false" hidden><span><svg aria-hidden="true" style="vertical-align:-3px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3M4 9h.1M9 4h.1M15 4h.1M20 9h.1M20 15h.1M15 20h.1M9 20h.1M4 15h.1"/><circle cx="12" cy="12" r="1.2"/></svg> Capodanno <span id="csf-new-year-year"></span></span><small id="csf-new-year-count"></small></button>
     <a class="csf-new-year-hub-link" href="eventi/hub-capodanno.html" aria-label="Capodanno 2027 a Cerignola e dintorni">Guida Capodanno ›</a>
     </div>
-    <div class="csf-events-heading"><div><h2 id="csf-events-title">Eventi da scoprire</h2></div><span id="csf-result-count" role="status" hidden></span><button type="button" class="discovery-btn" id="csf-surprise-more">🎲 Sorprendimi</button><button type="button" class="csf-decide" id="csf-decide-open" aria-haspopup="dialog">✦ Decidi per me</button></div>
+    <div class="csf-events-heading"><div><h2 id="csf-events-title">Eventi da scoprire</h2><a class="csf-new-year-hub-link csf-new-year-hub-mobile" href="eventi/hub-capodanno.html" aria-label="Capodanno 2027 a Cerignola e dintorni">Guida Capodanno ›</a></div><span id="csf-result-count" role="status" hidden></span><button type="button" class="discovery-btn" id="csf-surprise-more">🎲 Sorprendimi</button><button type="button" class="csf-decide" id="csf-decide-open" aria-haspopup="dialog">✦ Decidi per me</button></div>
     <p id="csf-search-context" hidden></p>
     <p id="csf-active-filters" aria-live="polite" hidden></p>
     <details id="csf-list-composition" hidden><summary id="csf-list-total"></summary><p id="csf-list-order"></p></details>
