@@ -2206,6 +2206,16 @@ async function verificaVigilia(browser){
       assert.doesNotMatch(await p.locator("#csf-vigilia-summary").innerText(),/un solo|attualmente pubblicati/i);
       assert.equal(await p.locator("#csf-vigilia-summary").getByRole("link",{name:"Scopri la Vigilia in città e nei dintorni"}).getAttribute("href"),"?q=vigilia%20cerignola");
       assert.equal(await p.locator(".csf-new-year-hub-link").innerText(),"Guida Capodanno ›");
+      if(viewport.width<=600){
+        const spazi=await p.evaluate(()=>{
+          const rect=s=>document.querySelector(s).getBoundingClientRect();
+          const cap=rect("#csf-new-year-shortcut"),guida=rect(".csf-new-year-hub-link"),titolo=rect("#csf-events-title"),sorpresa=rect("#csf-surprise-more"),decidi=rect("#csf-decide-open");
+          return {gap:titolo.top-Math.max(cap.bottom,guida.bottom),azioni:sorpresa.top-titolo.bottom,altezze:[sorpresa.height,decidi.height],sovrapposte:guida.bottom>titolo.top||titolo.bottom>sorpresa.top||titolo.bottom>decidi.top};
+        });
+        assert.ok(!spazi.sovrapposte,"Home mobile: guida, titolo e azioni non si sovrappongono");
+        assert.ok(spazi.gap<=5&&spazi.azioni<=4,"Home mobile: spazi compatti fra guida, titolo e azioni");
+        assert.ok(spazi.altezze.every(h=>h>=44),"Bersagli di tap di almeno 44 px");
+      }
       const primaScheda=p.locator("#events-container details").first();
       assert.ok(await primaScheda.locator(".meta-top").isVisible());
       assert.ok(await primaScheda.locator(".csf-card-city").isHidden());
