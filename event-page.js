@@ -107,6 +107,8 @@
       html.csf-signature-static[data-csf-signature=calendar] main>section:has([data-csf-calendar]){border-left:4px solid #c69b46}
       /* Stessa identità, layout più compatto: unico livello grafico già in uso nelle pagine statiche. */
       html.csf-signature-static header{border-bottom:2px solid #e8c67f;background:linear-gradient(112deg,#0b2045,#143669 65%,#20518a);border-radius:0 0 18px 18px}
+      html.csf-signature-static header:has(>.csf-static-brand){display:grid;grid-template-columns:minmax(0,1fr) 116px;align-items:center}
+      html.csf-signature-static header:has(>.csf-static-brand)>#csf-music-toggle{width:116px;min-width:116px;white-space:normal;flex:none}
       html.csf-signature-static .csf-static-brand{display:grid;gap:6px;min-width:0}
       html.csf-signature-static .csf-static-brand :is(#views-pill,#csf-views-wait){width:fit-content;max-width:100%;padding:4px 9px;min-height:26px;align-items:center;border:1px solid #ffffff36;border-radius:999px;background:#163965;color:#fff;font-size:.78rem;line-height:1.3;font-weight:650}
       html.csf-signature-static main>h1{padding:clamp(16px,3vw,26px);margin:10px 0 10px;border-radius:18px}
@@ -232,14 +234,14 @@
     wait.id="csf-views-wait";
     if(pill.closest(".stats-row"))wait.className="live-pill";
     const staticPage=pill.closest(".csf-static-brand")!==null;
-    wait.textContent=staticPage?"Visualizzazioni in aggiornamento":"Visualizzazioni …";
+    wait.textContent=staticPage?"Visualizzazioni · —":"Visualizzazioni …";
     wait.title="In attesa del totale delle aperture del sito";
     pill.after(wait);
     const sync=()=>{wait.style.display=pill.style.display==="none"?"inline-flex":"none";};
     new MutationObserver(sync).observe(pill,{attributes:true,attributeFilter:["style"]});
     sync();
     setTimeout(()=>{
-      wait.textContent=staticPage?"Visualizzazioni non disponibili":"Visualizzazioni —";
+      wait.textContent=staticPage?"Visualizzazioni · —":"Visualizzazioni —";
       wait.title="Totale temporaneamente non disponibile. Si aggiorna alla riconnessione.";
       wait.setAttribute("aria-label",wait.title);
     },8000);

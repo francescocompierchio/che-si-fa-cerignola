@@ -627,6 +627,8 @@ async function verificaAgendaPubblica(browser){
       assert.match(await page.locator(".csf-signature-date").innerText(),/12 dicembre 2026/);
       assert.match(await page.locator(".csf-signature-time").innerText(),/21:00/);
       await single.click();
+      assert.equal(await single.getAttribute("aria-pressed"),"false","Rimozione preferito al primo clic anche mentre si avvia la musica");
+      assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem("csf_eventi_preferiti_v1"))),[]);
       await page.goto(sito+posterPath);
       await page.locator("#csf-event-page > img").scrollIntoViewIfNeeded();
       await page.locator("#csf-event-page > img").evaluate(img=>img.decode());
@@ -1124,7 +1126,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.locator("#events-container details").first().waitFor();
     // Restyling: anteprima reale, unica immagine per evento e categorie accessibili.
     assert.equal(await page.locator(".csf-hero-kicker").count(),1);
-    assert.equal(await page.locator(".smart-filter-btn[data-smart-filter] .csf-category-icon").count(),9);
+    assert.equal(await page.locator(".smart-filter-btn[data-smart-filter] .csf-category-icon").count(),10);
     assert.equal(await page.locator("a.csf-sport-link .csf-category-icon").count(),1);
     const previews=page.locator("#events-container .csf-poster-stage");
     assert.ok(await previews.count()>=5,"Anche le locandine oltre le prime quattro hanno un’anteprima");
