@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "910a53e3-63c4-4624-a6f2-c7efeb6e299b",
+  "action": "inserisci",
+  "event": {
+    "titolo": "DomusXmas – Ale De Tuglie",
+    "citta": "Foggia",
+    "categoria": "Locali & Serate",
+    "luogo": "Domus Disco",
+    "dataInizio": "2026-12-25",
+    "dataFine": "2026-12-26",
+    "dataTesto": "Ven 25 Dic 2026 · Ore 23:30–05:00 del 26/12",
+    "indirizzoMappa": "Viale Leone XIII, 201, Foggia",
+    "descrizione": "Serata di Natale con due stage: Only For Clubbers con Ale De Tuglie, Daniele Chiumenti, Pieropiee, Sapo e Matteo Niro; Greta con Gioele Campagna, Normathers e Teo Valentini. Apertura cancelli ore 23:00. Ingresso riservato ai maggiorenni, prevendita TicketSMS.",
+    "costo": "Da 16,50 € secondo la biglietteria",
+    "fonteUrl": "https://www.ticketsms.it/event/Domusxmas-Foggia-Domus-Disco-25-12-2026",
+    "inEvidenza": false
+  }
+}
