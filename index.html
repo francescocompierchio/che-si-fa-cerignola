@@ -1297,17 +1297,15 @@ html[data-csf-theme="dark"] .agenda-more input{color-scheme:dark}
 html.csf-side-open{overflow:hidden}
 .csf-side-swipe{display:none}
 @media(max-width:900px) and (pointer:coarse){
- .csf-side-swipe{display:flex;align-items:center;justify-content:center;position:fixed;top:48%;height:48px;width:44px;left:0;z-index:160;touch-action:pan-y;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+ .csf-side-swipe{display:flex;align-items:center;justify-content:center;position:fixed;top:calc(50% - 24px);top:calc(50svh - 24px);height:48px;width:clamp(12px,calc((100vw - 820px)/2 + 12px),44px);left:0;z-index:160;touch-action:pan-y;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
  .csf-side-swipe[data-side="right"]{left:auto;right:0}
  .csf-side-grip{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:10px;height:30px;position:absolute;left:1px;top:9px;font-size:19px;font-weight:900;line-height:1;background:#123b80;color:#ffe09a;border:1px solid #d5b360;border-radius:5px;box-shadow:0 1px 5px #102b6140;opacity:1;pointer-events:none}
  .csf-side-swipe[data-side="right"] .csf-side-grip{left:auto;right:1px}
  .csf-side-swipe:focus{outline:none}
  .csf-side-swipe:focus-visible .csf-side-grip{outline:2px solid #e4bd5b;outline-offset:2px}
  .csf-side-swipe:active .csf-side-grip{opacity:1}
- .csf-side-swipe.csf-side-compact{width:12px}
- .csf-side-swipe.csf-side-no-room{pointer-events:none}
  html.csf-side-open .csf-side-swipe,body:has(.modal-backdrop.open,.venues-drawer.open,#csfc-panel:not([hidden])) .csf-side-swipe{visibility:hidden;pointer-events:none}
- @media(max-height:500px){.csf-side-swipe{top:43%}}
+ @media(max-height:500px){.csf-side-swipe{top:calc(46% - 24px);top:calc(46svh - 24px)}}
 }
 /* Community: solo browser mobile, lascia invariata la PWA installata. */
 @media (max-width:600px) and (display-mode:browser){body #csfc{top:min(calc(21% + 44px),calc(42% - 97px))}}
@@ -1867,16 +1865,15 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
 }
 /* Fascia numerica sottile: i dati restano visibili, la legenda si apre a richiesta. */
 .views-periods[hidden]{display:none!important}
-.views-periods{margin:5px 0 0;max-width:520px;color:#fff;text-align:left}
-.views-period-grid{display:flex;gap:0;border:1px solid #ffffff36;background:#0e2448a8;border-radius:8px;overflow:hidden}
-.views-period-grid>div{display:flex;flex:1 1 0;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:3px;padding:4px 2px;min-width:0}
-.views-period-grid>div:not([hidden])~div:not([hidden]){border-inline-start:1px solid #ffffff30}
+.views-periods{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;margin:3px 0 0;width:fit-content;max-width:100%;color:#fff;text-align:left}
+.views-period-grid{display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;max-width:100%;min-width:0}
+.views-period-grid>div{display:flex;flex:0 0 auto;align-items:baseline;gap:3px;padding:2px 6px;min-width:0;border:1px solid #ffffff36;background:#0e2448a8;border-radius:999px}
 .views-period-grid[hidden],.views-period-grid>div[hidden],.views-period-trend[hidden]{display:none!important}
 .views-period-grid small,.views-period-grid strong{display:inline;color:#fff;line-height:1.15;overflow-wrap:anywhere;min-width:0}
 .views-period-grid small{font-size:.64rem;white-space:nowrap}
 .views-period-grid strong{font-size:.78rem;font-variant-numeric:tabular-nums}
-.views-period-footer{display:flex;align-items:center;justify-content:space-between;gap:3px 8px;flex-wrap:wrap}
-.views-period-footer:has(.views-period-trend[hidden]){justify-content:flex-end}
+.views-period-footer{display:flex;align-items:center;gap:3px 6px;flex-wrap:wrap;min-width:0}
+.views-period-footer:has(.views-period-info[open]){flex:1 1 100%}
 .hero .views-period-trend{font-size:.65rem;line-height:1.2;color:#fff;margin:0}
 .hero .views-period-trend strong{color:#ffe096;font-variant-numeric:tabular-nums}
 .hero .views-period-info{color:#edf4ff;font-size:.66rem;line-height:1.2;margin:0;padding:0;min-width:0;background:transparent;border:0;box-shadow:none}
@@ -1885,14 +1882,12 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
 .views-period-info>summary:focus-visible{outline:2px solid #ffe096;outline-offset:1px}
 .views-period-info[open]{flex-basis:100%}
 .hero .views-period-note{font-size:.7rem;line-height:1.3;color:#edf4ff;margin:0 3px 4px;max-width:500px;background:#102e59;border-radius:6px;padding:5px}
-@media(min-width:601px){.views-periods{width:58%}}
 @media(min-width:900px){
-  .views-period-grid>div{padding:5px 3px;gap:6px}
+  .views-period-grid>div{padding:3px 7px;gap:4px}
   .views-period-grid small{font-size:.72rem}
   .views-period-grid strong{font-size:.9rem}
 }
 @media(max-width:600px){
-  .views-periods{max-width:none}
   .hero:has(.views-periods:not([hidden])) .csf-skyline{width:32%;height:62px;top:0;bottom:auto}
 }
 @media(max-width:360px){.views-period-grid small{font-size:.59rem}.views-period-grid strong{font-size:.72rem}}
@@ -5794,10 +5789,10 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const ricercaLocale=intento.vigiliaNatale&&comuneAgenda(intento.comune)==="cerignola"&&!intento.parole.length&&!intento.tipo&&!intento.gratis&&!intento.tema&&!intento.raggio&&!intento.budget&&!intento.modo;
       const dataLocale=filtroAttivo.toLowerCase()==="city:cerignola"&&!queryRicerca.trim()&&(dataSelezionata===vigilia&&!fineDataSelezionata||filtroSmart==="TOMORROW"&&spostaGiorniISO(oggi,1)===vigilia||filtroOggi&&oggi===vigilia);
       const esplora=pulito&&filtroAttivo==="ALL"&&filtroSmart==="ALL"&&!queryRicerca.trim()&&!dataSelezionata&&!filtroOggi;
-      if(!pulito||!(ricercaLocale||dataLocale||esplora))return;
+      // La home mostra già gli eventi in evidenza: il box non deve occupare una seconda riga.
+      if(!pulito||!(ricercaLocale||dataLocale)||esplora)return;
       const heading=document.createElement("h3");heading.textContent="Vigilia di Natale a Cerignola · 24 dicembre";
       summary.append(heading);summary.hidden=false;
-      if(esplora){const a=document.createElement("a");a.className="btn btn-soft";a.href="?q=vigilia%20cerignola";a.textContent="Scopri la Vigilia in città e nei dintorni";summary.append(a);return;}
       const h=document.createElement("h3");h.textContent="Alternative nei dintorni · sempre 24 dicembre";nearby.append(h);
       const ul=document.createElement("ul");
       for(const citta of ["Andria","Trani","Barletta","Foggia"]){
@@ -6556,7 +6551,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       badge();openNotice();
     })();
   </script>
-  <script src="side-panels.js?v=7"></script>
+  <script src="side-panels.js?v=8"></script>
   <script src="pull-refresh.js?v=3"></script>
 </body>
 </html>

@@ -173,7 +173,8 @@ async function verificaVisualizzazioniPeriodi(browser){
       });
       const {period,skyline,badges}=layout;
       assert.ok(period.top>=badges.bottom,"La fascia non deve coprire i badge "+width);
-      assert.ok(period.bottom-period.top<=64,"Fascia troppo alta "+width+" "+JSON.stringify(layout));
+      assert.ok(period.bottom-period.top<=32,"Fascia mensile troppo alta "+width+" "+JSON.stringify(layout));
+      assert.ok(period.right-period.left<Math.min(width-20,240),"Fascia mensile non compatta "+width);
       assert.ok(period.right<=skyline.left+1||period.top>=skyline.bottom-1,"Fascia sovrapposta alla cattedrale "+width+" "+JSON.stringify(layout));
     }
     await page.evaluate(()=>{window.testAllowed=true;window.CsfPublicViews.aggiorna();});
@@ -1253,6 +1254,15 @@ async function verificaStaseraCerignola(browser, errors) {
     for(const [width,height] of [[320,568],[393,852],[430,740]]){
       await page.setViewportSize({width,height});
       await page.evaluate(()=>window.scrollTo(0,0));
+      const edgePositions=()=>page.locator(".csf-side-swipe").evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {top:r.top,width:r.width};}));
+      const initial=await edgePositions();
+      for(const y of [70,160,240,380,550,800,1200,2500,0]){
+        await page.evaluate(y=>window.scrollTo(0,y),y);
+        await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+        const current=await edgePositions();
+        assert.ok(current.every((r,i)=>Math.abs(r.top-initial[i].top)<1&&r.width===initial[i].width),"Linguette stabili durante lo scroll "+width+" "+y);
+        assert.ok(Math.abs(current[0].top-current[1].top)<1,"Linguette allineate");
+      }
       for(const side of ["left","right"]){
         await page.locator('.csf-side-swipe[data-side="'+side+'"]').waitFor({state:"visible"});
         assert.equal(await page.locator("#csf-quick-"+side).count(),0,"Nessuna scritta laterale aggiuntiva in home");
@@ -1264,12 +1274,7 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.equal(await rightPanel.locator('a[href="https://www.radioitalia.it/"]').getAttribute("target"),"_blank");
     assert.equal(await rightPanel.locator('a[href="https://www.m2o.it/webradio/"]').getAttribute("rel"),"noopener noreferrer");
     await rightPanel.getByRole("button",{name:"Chiudi pannello"}).click();
-    // Se i bordi in alto sono occupati, collauda comunque il trascinamento reale
-    // in una zona libera senza rinunciare al test della visibilità nella home.
-    if(await page.locator(".csf-side-swipe.csf-side-no-room").count()){
-      await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
-      await page.waitForFunction(()=>!document.querySelector(".csf-side-swipe.csf-side-no-room"));
-    }
+    // Le frecce sono fisse nel margine: verifica il trascinamento nella stessa posizione.
     const areaL=await page.locator('.csf-side-swipe[data-side="left"]').boundingBox();
     const areaR=await page.locator('.csf-side-swipe[data-side="right"]').boundingBox();
     assert.ok(areaL&&areaR,"Fasce touch presenti sullo schermo");
@@ -2226,9 +2231,9 @@ async function verificaVigilia(browser){
       await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
       await p.clock.setFixedTime(new Date("2026-12-23T09:00:00+01:00"));
       await p.goto(base);
-      await p.locator("#csf-vigilia-summary").waitFor({state:"visible"});
-      assert.doesNotMatch(await p.locator("#csf-vigilia-summary").innerText(),/un solo|attualmente pubblicati/i);
-      assert.equal(await p.locator("#csf-vigilia-summary").getByRole("link",{name:"Scopri la Vigilia in città e nei dintorni"}).getAttribute("href"),"?q=vigilia%20cerignola");
+      await p.locator("#events-container details").first().waitFor();
+      assert.ok(await p.locator("#csf-vigilia-summary").isHidden(),"La home non ripete il box Vigilia");
+      assert.ok(await p.locator("#csf-vigilia-nearby").isHidden(),"Alternative solo nella ricerca pertinente");
       assert.equal(await p.locator(".csf-new-year-hub-link:visible").count(),1,"Una sola guida visibile");
       assert.equal(await p.locator(".csf-new-year-hub-link:visible").innerText(),"Guida Capodanno ›");
       assert.equal(await p.locator(".csf-new-year-hub-link:visible").getAttribute("href"),"eventi/hub-capodanno.html");
@@ -2299,7 +2304,7 @@ async function verificaVigilia(browser){
       });
       const vetrina=p.locator("#csf-featured-night");
       assert.match(await vetrina.innerText(),/Oggi 24 dic[\s\S]*Deeza[\s\S]*19:00/i);
-      assert.ok(await p.locator("#csf-vigilia-summary").isVisible());
+      assert.ok(await p.locator("#csf-vigilia-summary").isHidden(),"Vigilia in evidenza senza box aggiuntivo");
       await p.evaluate(()=>{oggi="2026-12-25";renderEventi();});
       assert.match(await vetrina.innerText(),/25 dic[\s\S]*Boiler Room/i);
     }finally{await p.close();}
