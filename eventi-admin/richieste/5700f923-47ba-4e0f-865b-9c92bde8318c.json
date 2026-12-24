@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "5700f923-47ba-4e0f-865b-9c92bde8318c",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Alma Latina Night – Plaza Barletta",
+    "citta": "Barletta",
+    "categoria": "Locali & Serate",
+    "luogo": "Plaza",
+    "dataInizio": "2026-12-26",
+    "dataFine": "2026-12-27",
+    "dataTesto": "Sab 26 Dic 2026 · Ore 23:00–03:30 del 27/12",
+    "indirizzoMappa": "Piazza Marina, 7, Barletta",
+    "descrizione": "Serata Alma Latina Night al Plaza. Registrandosi nella lista dell'organizzatore su Eventbrite si accede alla tariffa ridotta di 10 € con un drink alcolico incluso. Condizioni di accesso ordinario da verificare.",
+    "costo": "10 € con drink in lista ridotta",
+    "fonteUrl": "https://www.eventbrite.com/e/alma-latina-night-plaza-barletta-tickets-2007571677931",
+    "inEvidenza": false
+  }
+}
