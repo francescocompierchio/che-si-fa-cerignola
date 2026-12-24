@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "d3125b76-f5c3-49b0-81f4-136cf719d311",
+  "action": "inserisci",
+  "event": {
+    "citta": "Cerignola",
+    "categoria": "Locali & Serate",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "costo": "",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/vigilia-di-natale-a-cerignola-musica-e-divertimento-con-due-grandi-appuntamenti-in-citta/",
+    "inEvidenza": false,
+    "titolo": "Vigilia al Baraonda – Capri Band e DJ set",
+    "luogo": "Baraonda",
+    "dataTesto": "Gio 24 Dic 2026 · Ore 11:00–21:00",
+    "indirizzoMappa": "Via Aurelio Saffi, 36, Cerignola",
+    "descrizione": "Festa della Vigilia dalle 11 alle 21. Alle 13:00 pranzo spettacolo con la Capri Band, dalle 17:30 Beppe Martire DJ set con Ema Vocalist. Nel programma anche esibizioni da Panzotto, Plaza e Silvio Store. Prezzo e condizioni di prenotazione non pubblicati."
+  }
+}
