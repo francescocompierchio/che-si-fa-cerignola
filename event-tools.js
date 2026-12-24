@@ -224,8 +224,10 @@ function strumenti(){
    if(!ev||ev.tipoContenuto==="esperienza"||norm(ev.categoria)!=="locali serate")return false;
    const title=norm(ev.titolo),note=norm(ev.dataTesto);
    if(/\b(?:pranzo|brunch|matinee|laboratori?\w*|bambin\w*|sagra)\b/.test(title)||/\b(?:evento diurno|attivita diurna|solo diurno|mattina|pranzo|matinee)\b/.test(note))return false;
-   const start=fasciaOraria(ev)?.[0];
-   return !start||start>="18:00"||start<="04:00";
+   const fascia=fasciaOraria(ev),start=fascia?.[0];
+   // Anche una festa che inizia di giorno ma ha un termine serale verificato
+   // appartiene a Serate: stesso criterio temporale utilizzato da Stasera.
+   return !start||start>="18:00"||start<="04:00"||Boolean(fascia?.[1]&&fascia[1]>="18:00");
  }
  // Stasera è un periodo, indipendente dalla categoria. Per i programmi
  // plurimi conserviamo solo quelli con aperture serali documentate.
