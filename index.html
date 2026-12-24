@@ -2143,6 +2143,32 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         display:inline-flex;align-items:center;min-height:28px;white-space:nowrap;margin-left:auto
       }
     }
+    /* Rifinitura desktop: guida nella riga del titolo, nessuna riga vuota. */
+    @media(min-width:1100px){
+      main:has(#csf-tour[hidden]) .csf-home-options>.csf-new-year-hub-link{display:none}
+      main:has(#csf-tour[hidden]) .csf-events-heading{align-items:center;gap:12px}
+      main:has(#csf-tour[hidden]) .csf-events-heading>div:first-child{display:flex;flex:1;min-width:0;align-items:center;gap:12px}
+      main:has(#csf-tour[hidden]) .csf-new-year-hub-mobile{display:inline-flex;align-items:center;min-height:32px;white-space:nowrap;margin-left:auto}
+    }
+    /* Linguette: piccoli pittogrammi oltre alla freccia, senza scritte o aree sovrapposte alle schede. */
+    @media(max-width:900px) and (pointer:coarse){
+      .csf-side-swipe .csf-side-grip{flex-direction:column;gap:2px;height:40px;top:4px;font-size:17px}
+      .csf-side-grip::before{content:"";width:6px;height:6px;box-sizing:border-box;flex:none;border:1px solid currentColor}
+      .csf-side-swipe[data-side="left"] .csf-side-grip::before{border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+      .csf-side-swipe[data-side="right"] .csf-side-grip::before{height:8px;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);background:currentColor}
+    }
+    /* Copertine editoriali, non locandine: palette smorzata e simboli distinti. */
+    html[data-csf-theme] #events-container .csf-event-cover[data-tone]{--cover-hue:215;background:radial-gradient(ellipse at 115% 0%,hsl(var(--cover-hue) 51% 37%),transparent 65%),linear-gradient(155deg,hsl(var(--cover-hue) 58% 19%),#0b172b)}
+    html[data-csf-theme] #events-container .csf-event-cover[data-tone="night"]{--cover-hue:234}
+    html[data-csf-theme] #events-container .csf-event-cover[data-tone="food"]{--cover-hue:25}
+    html[data-csf-theme] #events-container .csf-event-cover[data-tone="nature"]{--cover-hue:152}
+    html[data-csf-theme] #events-container .csf-event-cover[data-tone="family"]{--cover-hue:316}
+    html[data-csf-theme] #events-container .csf-event-cover[data-tone="sport"]{--cover-hue:188}
+    html[data-csf-theme] #events-container .csf-event-cover[data-tone="music"]{--cover-hue:267}
+    #events-container .csf-event-cover[data-variant="1"]::before{inset:-22% -60% auto 38%;border-radius:22%;transform:rotate(32deg)}
+    #events-container .csf-event-cover[data-variant="2"]::before{inset:auto -12% -45% -35%;border-radius:50%;box-shadow:0 0 0 13px #efd08b16,0 0 0 27px #efd08b0b}
+    #events-container .csf-cover-symbol{display:flex;align-items:center;justify-content:center;align-self:center;width:clamp(35px,8vw,54px);max-width:70%;color:#efd08b}
+    #events-container .csf-cover-symbol svg{display:block;width:100%;height:auto;overflow:visible}
     /* Solo desktop: meno margini e righe vuote, senza ridurre testo, locandine o azioni. */
     @media(min-width:1100px){
       .hero{margin-bottom:8px}
@@ -6179,9 +6205,16 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         const categoria=String(ev.categoria||"Evento"),c=CsfEventTools.norm(categoria);
         const tema=/locali|serat/.test(c)?["night","☾"]:/sagr|food/.test(c)?["food","◇"]:/famigli|bambin/.test(c)?["family","✦"]:/natura|escursion/.test(c)?["nature","△"]:/sport/.test(c)?["sport","↗"]:/music|concert/.test(c)?["music","♫"]:["default","✦"];
         cover.dataset.tone=tema[0];
+        const titoloCover=CsfEventTools.titoloVisibile(ev);
+        cover.dataset.variant=String([...titoloCover].reduce((n,ch)=>(n+ch.codePointAt(0))%3,0));
+        const iconCover=document.createElement("span");iconCover.className="csf-cover-symbol";iconCover.setAttribute("aria-hidden","true");
+        const svgCover=document.createElementNS("http://www.w3.org/2000/svg","svg");
+        for(const [k,v] of Object.entries({viewBox:"0 0 32 32",fill:"none",stroke:"currentColor","stroke-width":"1.55","stroke-linecap":"round","stroke-linejoin":"round",focusable:"false"}))svgCover.setAttribute(k,v);
+        const disegniCover={night:"M23 23A11 11 0 0 1 11 6a11 11 0 1 0 12 17ZM23 3v6m-3-3h6m-1 7h3m-1.5-1.5v3",food:"M8 3v8m4-8v8m4-8v8c0 3-2 5-4 5s-4-2-4-5m4 5v13M25 3c-3 3-4 7-4 11h4m0-11v26",nature:"M3 25 12 9l5 8 4-5 8 13H3Zm6-11 3 3 3-3M23 5h.1M3 28h26",family:"M13 21c-6-4-10-8-10-12a6 6 0 0 1 11-2 6 6 0 0 1 11 2c0 4-4 8-11 13m7 0 4 5 4-5m-4-3v8",sport:"M16 3a13 13 0 1 1 0 26 13 13 0 0 1 0-26Zm0 8 5 4-2 6h-6l-2-6 5-4Zm0 0V3m5 12 7-3m-9 9 5 5m-11-5-5 5m3-11-7-3",music:"M10 24V7l16-4v18M10 7l16-4M10 13l16-4M10 24c0 3-8 5-8 1s8-5 8-1Zm16-3c0 3-8 5-8 1s8-5 8-1Z",default:"M4 6h24v20H4zM4 12h24M10 3v6m12-6v6M10 18h4m4 0h4m-12 4h4"};
+        const pathCover=document.createElementNS("http://www.w3.org/2000/svg","path");pathCover.setAttribute("d",disegniCover[tema[0]]);svgCover.append(pathCover);iconCover.append(svgCover);
         const giorno=ev.tipoContenuto==="esperienza"?"Esperienza":/^\d{4}-\d{2}-\d{2}$/.test(ev.dataInizio||"")?ev.dataInizio.slice(8,10)+"/"+ev.dataInizio.slice(5,7):"";
         cover.setAttribute("aria-label","Copertina grafica generata: "+[CsfEventTools.titoloVisibile(ev),categoria,ev.citta,giorno].filter(Boolean).join(" · "));
-        cover.append(voceCard("csf-cover-brand",categoria),voceCard("csf-cover-symbol",tema[1]),voceCard("csf-cover-category",CsfEventTools.titoloVisibile(ev)),voceCard("csf-cover-local",[ev.citta,giorno].filter(Boolean).join(" · ")));
+        cover.append(voceCard("csf-cover-brand",categoria),iconCover,voceCard("csf-cover-category",titoloCover),voceCard("csf-cover-local",[ev.citta,giorno].filter(Boolean).join(" · ")));
         summary.append(cover);
         const locandina = CsfEventTools.publicAsset(ev.locandinaUrl);
         if (isSafeHttpUrl(locandina)||CsfQuick.safeImage(locandina)) {

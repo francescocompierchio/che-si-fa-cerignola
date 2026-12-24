@@ -443,6 +443,8 @@ async function verificaAnteprimeLocandine(browser) {
       const fallback=card(n).locator(".csf-event-cover");
       assert.ok(await fallback.isVisible(),"Cover sempre presente su assenza/errore locandina");
       assert.match(await fallback.getAttribute("aria-label"),/Copertina grafica generata/);
+      assert.equal(await fallback.locator(".csf-cover-symbol svg").count(),1,"Pittogramma grafico senza immagine fittizia");
+      assert.match(await fallback.getAttribute("data-variant"),/^[012]$/);
       assert.equal(await card(n).locator(".csf-card-share").count(),1);
       assert.ok(await card(n).locator(".csf-card-cost").isVisible());
     }
@@ -1257,6 +1259,9 @@ async function verificaStaseraCerignola(browser, errors) {
       assert.equal(await tab.evaluate(n=>getComputedStyle(n).outlineStyle),"none");
       assert.equal(await tab.evaluate(n=>n.querySelector(".csf-side-grip").getBoundingClientRect().width),10);
       assert.equal(await tab.evaluate(n=>getComputedStyle(n.querySelector(".csf-side-grip")).backgroundColor),"rgb(18, 59, 128)");
+      assert.equal(await tab.evaluate(n=>n.querySelector(".csf-side-grip").getBoundingClientRect().height),40);
+      assert.equal(await tab.evaluate(n=>getComputedStyle(n.querySelector(".csf-side-grip"),"::before").content),'""');
+      assert.match(await tab.getAttribute("aria-label"),side==="left"?/territorio/:/spazio/);
     }
     // La home deve sempre esporre gli indicatori, anche quando il bordo è occupato.
     for(const [width,height] of [[320,568],[393,852],[430,740]]){
@@ -2256,6 +2261,13 @@ async function verificaVigilia(browser){
         assert.ok(!spazi.sovrapposte&&spazi.stessaRiga,"Home mobile: guida e titolo affiancati senza sovrapporsi alle azioni");
         assert.ok(spazi.gap<=8&&spazi.azioni<=4,"Home mobile: rimossa la riga vuota della guida");
         assert.ok(spazi.guida>=28&&spazi.altezze.every(h=>h>=44),"Guida e pulsanti restano comodamente selezionabili");
+      }else{
+        const spazi=await p.evaluate(()=>{
+          const rect=s=>document.querySelector(s).getBoundingClientRect();
+          const cap=rect("#csf-new-year-shortcut"),guida=rect(".csf-new-year-hub-mobile"),titolo=rect("#csf-events-title"),decidi=rect("#csf-decide-open");
+          return {gap:Math.min(titolo.top,guida.top,decidi.top)-cap.bottom,stessaRiga:Math.abs((titolo.top+titolo.bottom)-(decidi.top+decidi.bottom))<=4&&Math.abs((guida.top+guida.bottom)-(decidi.top+decidi.bottom))<=4,sovrapposte:titolo.right>guida.left||guida.right>decidi.left,altezza:decidi.height};
+        });
+        assert.ok(spazi.stessaRiga&&!spazi.sovrapposte&&spazi.gap<=18&&spazi.altezza>=44,"Desktop: guida, titolo e Decidi su una sola riga "+JSON.stringify(spazi));
       }
       const primaScheda=p.locator("#events-container details").first();
       assert.ok(await primaScheda.locator(".meta-top").isVisible());
