@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "e682c735-b66d-4dad-9059-7849e4ba970c",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Finesse – Picca & Mars",
+    "citta": "Barletta",
+    "categoria": "Locali & Serate",
+    "luogo": "Plaza",
+    "dataInizio": "2026-12-27",
+    "dataFine": "2026-12-28",
+    "dataTesto": "Dom 27 Dic 2026 · Ore 22:00–02:00 del 28/12",
+    "indirizzoMappa": "Piazza Marina, 7, Barletta",
+    "descrizione": "DJ set di Picca & Mars per Finesse al Plaza. Registrazione in lista gratuita pubblicata dall'organizzatore su Eventbrite; verificare con il locale eventuali condizioni di ingresso e consumazioni.",
+    "costo": "Registrazione in lista gratuita; condizioni di ingresso da verificare",
+    "fonteUrl": "https://www.eventbrite.com/e/domenica-2712-finesse-picca-mars-plaza-barletta-tickets-2007573054047",
+    "inEvidenza": false
+  }
+}
