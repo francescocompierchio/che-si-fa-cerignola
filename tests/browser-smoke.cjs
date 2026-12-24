@@ -174,7 +174,7 @@ async function verificaVisualizzazioniPeriodi(browser){
         return {period:bounds("#views-periods"),skyline:bounds(".csf-skyline"),badges:bounds(".stats-row"),titleRight:title.right,views:bounds("#views-pill"),decorative:document.querySelector(".csf-skyline").getAttribute("aria-hidden")==="true",pointer:getComputedStyle(document.querySelector(".csf-skyline")).pointerEvents};
       });
       const {period,skyline,badges}=layout;
-      assert.ok(period.top>=badges.bottom,"La fascia non deve coprire i badge "+width);
+      if(width>=1100)assert.ok(period.left>=badges.right-1&&Math.abs((period.top+period.bottom)-(badges.top+badges.bottom))<=8,"Fascia allineata ai badge desktop "+width+" "+JSON.stringify(layout));else assert.ok(period.top>=badges.bottom,"La fascia non deve coprire i badge "+width);
       assert.ok(period.bottom-period.top<=32,"Fascia mensile troppo alta "+width+" "+JSON.stringify(layout));
       assert.ok(period.right-period.left<Math.min(width-20,240),"Fascia mensile non compatta "+width);
       assert.ok(period.right<=skyline.left+1||period.top>=skyline.bottom-1,"Fascia sovrapposta alla cattedrale "+width+" "+JSON.stringify(layout));
@@ -599,13 +599,26 @@ async function verificaAgendaPubblica(browser){
       assert.ok(await page.locator("[data-share]").isVisible(),"Condivisione raggiungibile nelle azioni secondarie");
       assert.equal(await page.locator(".csf-tile-brand").first().textContent(),"CSF · AGENDA");
       if(width===1280)assert.equal(await page.locator(".cards:visible").first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length),2);
+      assert.equal(await page.locator('[name="ordine"] option[value=""]').textContent(),"Per sezione");
+      assert.ok(await page.locator("header .csf-static-brand #csf-views-wait").isVisible(),"Contatore in testata anche senza connessione");
+      assert.equal(await page.locator(".cards>li>a>.csf-list-meta").count(),await page.locator(".cards>li .csf-list-meta").count(),"Metadati nella composizione della card");
+      if(width===1280){
+        const layout=await page.locator(".cards>li").first().evaluate(li=>{const art=li.querySelector(".art").getBoundingClientRect(),meta=li.querySelector(".csf-list-meta").getBoundingClientRect();return {w:art.width,artRight:art.right,metaLeft:meta.left,artBottom:art.bottom,metaTop:meta.top};});
+        assert.ok(layout.w>=112&&layout.artRight<=layout.metaLeft+1&&layout.metaTop<layout.artBottom,"Locandina e dati affiancati desktop");
+      }
       for(const path of ["eventi/index.html","eventi/weekend.html","eventi/calendari.html","404.html","eventi/"+tools.id(esempio)+".html"]){
         await page.goto(sito+path);
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+" a "+width);
         assert.ok(await page.locator(".actions :is(button,a):visible").evaluateAll(els=>els.every(el=>el.getBoundingClientRect().height>=44)));
         if(path==="404.html")assert.equal(await page.locator("form").getAttribute("action"),"/");
         if(path==="eventi/weekend.html")assert.equal(await page.locator("html").getAttribute("data-csf-signature"),"weekend");
-        if(path==="eventi/calendari.html")assert.equal(await page.locator("html").getAttribute("data-csf-signature"),"calendar");
+        if(path==="eventi/calendari.html"){
+          assert.equal(await page.locator("html").getAttribute("data-csf-signature"),"calendar");
+          assert.equal(await page.locator(".csf-calendar-card").count(),3);
+          assert.equal(await page.locator(".csf-calendar-actions [data-csf-calendar]").count(),6);
+          assert.ok(await page.locator(".csf-calendar-coverage").isVisible(),"Istruzioni e copertura ancora visibili");
+          assert.ok(await page.locator(".csf-calendar-actions :is(a,button):visible").evaluateAll(els=>els.every(e=>e.getBoundingClientRect().height>=44)));
+        }
       }
       const single=page.locator("article [data-save]");
       assert.equal(await single.getAttribute("aria-pressed"),"true");
@@ -1178,7 +1191,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.evaluate(()=>window.scrollTo(0,0));
     // Home visual-first: funzioni secondarie raccolte, prima scheda più vicina.
     assert.equal(await page.locator("#csf-discovery-options").evaluate(el=>el.open),false);
-    assert.equal(await page.locator("[data-smart-filter] .csf-category-icon svg").count(),9);
+    assert.equal(await page.locator("[data-smart-filter] .csf-category-icon svg").count(),10);assert.ok(await page.locator('[data-smart-filter="FREE"] .csf-category-icon svg').isVisible());
     assert.equal(await page.locator("a.csf-sport-link .csf-category-icon svg").count(),1);
     await page.evaluate(()=>window.scrollTo(0,0));
     const firstTop=await page.locator("#events-container details").first().evaluate(el=>el.getBoundingClientRect().top);

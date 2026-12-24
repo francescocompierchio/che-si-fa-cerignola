@@ -76,7 +76,7 @@
       html.csf-signature-static main>h1{padding:clamp(20px,4vw,36px);margin:14px 0 12px;border-radius:22px;border:1px solid #d5b66d66;background:radial-gradient(ellipse at 100% 0%,#285ea0,transparent 65%),linear-gradient(135deg,#0b182e,#15345c);color:#fff;font-size:clamp(1.7rem,4vw,2.7rem)}
       html.csf-signature-static[data-csf-signature=celebration] main>h1{background:radial-gradient(ellipse at 100% 0%,#77531e,transparent 64%),linear-gradient(135deg,#0b182e,#243857);border-color:#d5b66d;color:#ffe4a0}
       html.csf-signature-static[data-csf-signature=weekend] main>h1{background:radial-gradient(ellipse at 100% 0%,#245f93,transparent 65%),linear-gradient(135deg,#101d39,#283f73)}
-      html.csf-signature-static[data-csf-signature=calendar] main>h1{background:radial-gradient(ellipse at 100% 0%,#286e80,transparent 65%),linear-gradient(135deg,#0b182e,#173e5d)}
+      html.csf-signature-static[data-csf-signature=calendar] main>h1{background:radial-gradient(ellipse at 100% 0%,#285ea0,transparent 65%),linear-gradient(135deg,#0b182e,#243857)}
       html.csf-signature-static[data-csf-signature=night] main>h1,html.csf-signature-static[data-csf-signature=music] main>h1{background:radial-gradient(ellipse at 100% 0%,#5a4297,transparent 65%),linear-gradient(135deg,#101b36,#302657)}
       html.csf-signature-static .cards>li>a>strong{grid-area:1/2;color:var(--text);font-size:clamp(1.12rem,2.5vw,1.35rem);font-weight:850}
       html.csf-signature-static .cards>li>a>.tag{grid-area:2/2;align-self:start;color:var(--accent);font-size:.84rem;font-weight:750}
@@ -105,16 +105,87 @@
       html.csf-signature-static .csf-signature-cover span{color:#edf3ff;font-size:.88rem;font-weight:650}
       html.csf-signature-static .csf-music-toggle.music-playing{background:#123d72;color:#fff;border:2px solid #efd08b}
       html.csf-signature-static[data-csf-signature=calendar] main>section:has([data-csf-calendar]){border-left:4px solid #c69b46}
-      @media(min-width:950px){html.csf-signature-static .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}html.csf-signature-static .cards>li{min-width:0;margin:0}html.csf-signature-static .cards .actions{margin-top:auto}}
+      /* Stessa identità, layout più compatto: unico livello grafico già in uso nelle pagine statiche. */
+      html.csf-signature-static header{border-bottom:2px solid #e8c67f;background:linear-gradient(112deg,#0b2045,#143669 65%,#20518a);border-radius:0 0 18px 18px}
+      html.csf-signature-static .csf-static-brand{display:grid;gap:6px;min-width:0}
+      html.csf-signature-static .csf-static-brand :is(#views-pill,#csf-views-wait){width:fit-content;max-width:100%;padding:4px 9px;min-height:26px;align-items:center;border:1px solid #ffffff36;border-radius:999px;background:#163965;color:#fff;font-size:.78rem;line-height:1.3;font-weight:650}
+      html.csf-signature-static main>h1{padding:clamp(16px,3vw,26px);margin:10px 0 10px;border-radius:18px}
+      html.csf-signature-static [data-csf-filter-panel]{padding:clamp(12px,2vw,17px)}
+      html.csf-signature-static [data-csf-filter-panel] h2{margin-bottom:8px}
+      html.csf-signature-static [data-csf-list-filters]{gap:8px;margin:6px 0}
+      html.csf-signature-static [data-csf-filter-status]{margin:8px 0 0;font-size:.88rem}
+      html.csf-signature-static .cards>li{padding:15px;border-radius:17px;gap:7px}
+      html.csf-signature-static .cards>li>a{grid-template-rows:auto auto auto;gap:4px 12px}
+      html.csf-signature-static .cards>li>a>.csf-list-meta{grid-column:1/-1;grid-row:3;gap:2px;line-height:1.35;font-size:.88rem}
+      html.csf-signature-static .cards .csf-list-meta span:nth-child(-n+2){font-weight:750}
+      html.csf-signature-static .cards .csf-list-cost{font-size:.92rem;font-weight:800}
+      html.csf-signature-static .cards .csf-card-featured{--text:#f7f9ff;--muted:#e7e1f4;--accent:#ffe0a0;--card:#30254c;--tint:#493b65;--border:#d5b66d66;background:radial-gradient(ellipse at 98% 0,#69428d 0,transparent 65%),linear-gradient(145deg,#172748,#4d2a72);color:var(--text);border-color:#deb86e;box-shadow:inset 3px 0 #deb86e}
+      html.csf-signature-static .cards>li.csf-card-featured :is(.tag,.csf-list-cost,.csf-list-more summary){color:#ffe0a0}
+      html.csf-signature-static .cards>li.csf-card-featured .csf-list-meta{color:#f7f9ff}
+      html.csf-signature-static .csf-calendar-card .csf-calendar-actions{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px;align-items:center}
+      html.csf-signature-static .csf-calendar-actions>a,html.csf-signature-static .csf-calendar-actions>button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 11px;text-decoration:none;border:1px solid var(--border);border-radius:12px;background:var(--tint);color:var(--accent);font:700 .88rem/1.2 system-ui,sans-serif}
+      html.csf-signature-static .csf-calendar-actions>a[href^="webcal:"]{background:linear-gradient(150deg,#245da7,#164181);color:#fff;border-color:#164181}
+      html.csf-signature-static .csf-calendar-copy-status:empty{display:none}
+      html.csf-signature-static .csf-calendar-card h3{margin:12px 0 4px;font-size:1rem}
+      html.csf-signature-static .csf-calendar-card ul{margin:0;padding-left:1rem}
+      html.csf-signature-static .csf-calendar-card li{font-size:.9rem;line-height:1.45}
+      html.csf-signature-static .csf-calendar-card li a{padding-block:8px}
+      html.csf-signature-static .csf-calendar-coverage{color:var(--muted);font-size:.94rem}
+      @media(min-width:950px){
+        html.csf-signature-static .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+        html.csf-signature-static .cards>li{min-width:0;margin:0}
+        html.csf-signature-static .cards>li>a{grid-template-columns:minmax(112px,28%) minmax(0,1fr)}
+        html.csf-signature-static .cards>li>a>.art{grid-row:1/4;align-self:start}
+        html.csf-signature-static .cards>li>a>.csf-list-meta{grid-column:2;grid-row:3}
+        html.csf-signature-static .cards .actions{margin-top:auto}
+        html.csf-signature-static .csf-calendar-card{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:5px 20px;align-items:start}
+        html.csf-signature-static .csf-calendar-card>h2{grid-column:1;grid-row:1;margin:0}
+        html.csf-signature-static .csf-calendar-card>p{grid-column:1;margin:0}
+        html.csf-signature-static .csf-calendar-card>.csf-calendar-actions{grid-column:1;grid-row:3}
+        html.csf-signature-static .csf-calendar-card>h3{grid-column:2;grid-row:1;margin:0}
+        html.csf-signature-static .csf-calendar-card>ul{grid-column:2;grid-row:2/span 3}
+      }
       @media(prefers-reduced-motion:no-preference) and (hover:hover){html.csf-signature-static .cards>li{transition:border-color .15s,box-shadow .15s}html.csf-signature-static .cards>li:hover{border-color:#c69b46;box-shadow:0 8px 22px #132f5720}}
     `;
     document.head.append(style);
     const tone=cat=>{const s=String(cat||"").toLowerCase();return /locali|serat/.test(s)?"night":/music|concert/.test(s)?"music":/sagr|food/.test(s)?"food":/natura|escursion/.test(s)?"nature":/famigli|bambin/.test(s)?"family":/sport/.test(s)?"sport":"default";};
+    // Il contatore mantiene lo stesso elemento e lo stesso dato, ma dentro la testata.
+    const header=document.querySelector("header"),brandLink=header?.querySelector(":scope > a"),views=document.getElementById("views-pill");
+    if(header&&brandLink&&views){
+      const brand=document.createElement("div");brand.className="csf-static-brand";
+      brandLink.before(brand);brand.append(brandLink,views);
+    }
+    // Etichette distinte, nessuna modifica al valore o all'ordinamento dei filtri.
+    const defaultSort=document.querySelector('[data-csf-list-filters] select[name="ordine"] option[value=""]');
+    if(defaultSort)defaultSort.textContent="Per sezione";
     for(const li of document.querySelectorAll(".cards>li")){
+      const link=li.querySelector(":scope > a"),meta=li.querySelector(":scope > .csf-list-meta");
+      if(link&&meta)link.append(meta);
+      if(/^★\s*In evidenza/i.test(li.querySelector(".tag")?.textContent||""))li.classList.add("csf-card-featured");
       const tile=li.querySelector(".date-tile");
       if(!tile)continue;
       tile.dataset.csfCoverTone=tone(li.querySelector(".tag")?.textContent);
       const brand=document.createElement("span");brand.className="csf-tile-brand";brand.textContent="CSF · AGENDA";tile.prepend(brand);
+    }
+    if(root.dataset.csfSignature==="calendar"){
+      const main=document.querySelector("main"),title=main?.querySelector(":scope > h1");
+      const count=title?.nextElementSibling,intro=count?.nextElementSibling,stat=count?.querySelector("strong");
+      if(count?.tagName==="P"&&intro?.tagName==="P"&&stat){
+        const note=count.textContent.slice(stat.textContent.length).trim(),desc=intro.textContent;
+        const split=desc.indexOf(". ");
+        if(note&&split>0){
+          const coverage=document.createElement("section");coverage.className="csf-calendar-coverage";
+          const heading=document.createElement("h2");heading.textContent="Copertura e aggiornamenti";
+          const p1=document.createElement("p"),p2=document.createElement("p");p1.textContent=note;p2.textContent=desc.slice(split+2);
+          coverage.append(heading,p1,p2);
+          const guide=[...main.children].find(e=>e.tagName==="H2"&&e.textContent==="Come aggiungerlo");
+          if(guide){guide.before(coverage);count.replaceChildren(stat);intro.textContent=desc.slice(0,split+1);}
+        }
+      }
+      for(const section of main?.querySelectorAll(":scope > section:has([data-csf-calendar])")||[]){
+        section.classList.add("csf-calendar-card");
+        section.querySelector("p:has([data-csf-calendar])")?.classList.add("csf-calendar-actions");
+      }
     }
     const card=document.getElementById("csf-event-page");
     if(!card)return;
@@ -160,14 +231,15 @@
     const wait=document.createElement("small");
     wait.id="csf-views-wait";
     if(pill.closest(".stats-row"))wait.className="live-pill";
-    wait.textContent="Visualizzazioni …";
+    const staticPage=pill.closest(".csf-static-brand")!==null;
+    wait.textContent=staticPage?"Visualizzazioni in aggiornamento":"Visualizzazioni …";
     wait.title="In attesa del totale delle aperture del sito";
     pill.after(wait);
     const sync=()=>{wait.style.display=pill.style.display==="none"?"inline-flex":"none";};
     new MutationObserver(sync).observe(pill,{attributes:true,attributeFilter:["style"]});
     sync();
     setTimeout(()=>{
-      wait.textContent="Visualizzazioni —";
+      wait.textContent=staticPage?"Visualizzazioni non disponibili":"Visualizzazioni —";
       wait.title="Totale temporaneamente non disponibile. Si aggiorna alla riconnessione.";
       wait.setAttribute("aria-label",wait.title);
     },8000);
