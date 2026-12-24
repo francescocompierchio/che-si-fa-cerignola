@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "5eb8fa38-033a-40a9-a919-44445447c17e",
+  "action": "inserisci",
+  "event": {
+    "citta": "Cerignola",
+    "categoria": "Locali & Serate",
+    "dataInizio": "2026-12-24",
+    "dataFine": "2026-12-24",
+    "costo": "",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/vigilia-di-natale-a-cerignola-musica-e-divertimento-con-due-grandi-appuntamenti-in-citta/",
+    "inEvidenza": false,
+    "titolo": "Vigilia in musica – Bar Gorizia e Jamie Lewis",
+    "luogo": "Bar Gorizia; tappe in città",
+    "dataTesto": "Gio 24 Dic 2026 · Dalle ore 11:30",
+    "indirizzoMappa": "Bar Gorizia, Cerignola",
+    "descrizione": "Aperitivo con DJ set al Bar Gorizia dalle 11:30. Il programma prosegue con animazione per bambini alla Villa Comunale, tappe al Bar Reale e Bar La Villetta e conclusione da Dolci Momenti con Jamie Lewis. Orari delle singole tappe e prezzi non pubblicati."
+  }
+}
