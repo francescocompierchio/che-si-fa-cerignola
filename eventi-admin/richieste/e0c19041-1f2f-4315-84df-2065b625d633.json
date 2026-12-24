@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "e0c19041-1f2f-4315-84df-2065b625d633",
+  "action": "inserisci",
+  "event": {
+    "titolo": "La Notte dei 90 Numeri – Umberto Sardella e Luigia Caringella",
+    "citta": "Trani",
+    "categoria": "Teatro & Spettacoli",
+    "luogo": "Polo Museale di Trani",
+    "dataInizio": "2027-01-05",
+    "dataFine": "2027-01-05",
+    "dataTesto": "Mar 5 Gen 2027 · Ore 20:30",
+    "indirizzoMappa": "Piazza Duomo, 8/9, Trani",
+    "descrizione": "Appuntamento conclusivo della rassegna Sere d’Incanto della Fondazione S.E.C.A., con Umberto Sardella e Luigia Caringella di Mudù, comicità e tombolata a premi. Apertura porte alle 20:00; biglietteria DIYTicket.",
+    "costo": "21,20 € posto unico secondo DIYTicket",
+    "fonteUrl": "https://www.diyticket.it/events/Arte/35916/la-notte-dei-90-numeri",
+    "inEvidenza": false
+  }
+}
