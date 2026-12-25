@@ -2264,6 +2264,28 @@ async function verificaVigilia(browser){
     const p=await browser.newPage({viewport,serviceWorkers:"block"});
     try{
       await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+      // Fixture delle date storiche: il ciclo dopo mezzanotte le rimuove legittimamente dall'archivio.
+      // Si mantengono le stesse asserzioni e si aggiungono soltanto i record assenti nel feed di prova.
+      const storico=[
+        {"titolo":"Vigilia al Baraonda – Capri Band e DJ set","citta":"Cerignola","categoria":"Locali & Serate","dataInizio":"2026-12-24","dataFine":"2026-12-24","dataTesto":"Gio 24 Dic 2026 · Ore 11:00–21:00","luogo":"Baraonda","costo":"","inEvidenza":true,"tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"},
+        {"titolo":"Dante’s Christmas Fest – La Vigilia in via Dante","citta":"Foggia","categoria":"Locali & Serate","dataInizio":"2026-12-24","dataFine":"2026-12-24","dataTesto":"Ore 11:00–19:30","luogo":"Via Dante","costo":"","inEvidenza":false,"tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"},
+        {"titolo":"Vigilia in musica – Bar Gorizia e Jamie Lewis","citta":"Cerignola","categoria":"Locali & Serate","dataInizio":"2026-12-24","dataFine":"2026-12-24","dataTesto":"Gio 24 Dic 2026 · Dalle ore 11:30","luogo":"Bar Gorizia; tappe in città","costo":"","inEvidenza":true,"tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"},
+        {"titolo":"Vigilia con Narrow","citta":"Barletta","categoria":"Locali & Serate","dataInizio":"2026-12-24","dataFine":"2026-12-24","dataTesto":"Gio 24 Dic 2026 · Ore 11:30","luogo":"Caffè Letterario","costo":"Consulta la fonte","tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"},
+        {"titolo":"Vigilia da Bubbles","citta":"Trani","categoria":"Locali & Serate","dataInizio":"2026-12-24","dataFine":"2026-12-24","dataTesto":"Gio 24 Dic 2026 · Ore 12:00","luogo":"Bubbles","costo":"Consulta la fonte","tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"},
+        {"titolo":"Black & Blues – Concerto della Vigilia con la Caffetteria Goodness","citta":"Andria","categoria":"Musica & Concerti","dataInizio":"2026-12-24","dataFine":"2026-12-24","dataTesto":"Ore 14:30–16:30","luogo":"Via Spaventa – Caffetteria Goodness","costo":"","inEvidenza":false,"tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"},
+        {"titolo":"Deeza DJ Set – Vigilia di Natale","citta":"Cerignola","categoria":"Locali & Serate","dataInizio":"2026-12-24","dataFine":"2026-12-24","dataTesto":"Gio 24 Dic 2026 · Ore 19:00","luogo":"Piazza Mezza Luna","costo":"Prezzo da verificare","inEvidenza":true,"tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"},
+        {"titolo":"Xmas in Plaza","citta":"Cerignola","categoria":"Locali & Serate","dataInizio":"2026-12-24","dataFine":"2026-12-24","dataTesto":"Giovedì 24 dicembre 2026 · evento diurno, orario non comunicato","luogo":"Caffè Plaza","costo":"Non comunicato","inEvidenza":false,"tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"},
+        {"titolo":"New Concept – Boiler Room di Natale all’ADE","citta":"Cerignola","categoria":"Locali & Serate","dataInizio":"2026-12-25","dataFine":"2026-12-25","dataTesto":"Ore 23:00","luogo":"ADE - Rooftop & Luxury Space","costo":"Ingresso libero","inEvidenza":true,"tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"},
+        {"titolo":"La Notte di Hermes – Cenone di Capodanno 2027","citta":"Cerignola","categoria":"Locali & Serate","dataInizio":"2026-12-31","dataFine":"2027-01-01","dataTesto":"Gio 31 Dic 2026 · Orario da confermare","luogo":"Hermes Club","costo":"Prezzo non indicato · Contattare il locale","inEvidenza":false,"tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"},
+        {"titolo":"Shadow & Gold – Gran Galà di Capodanno 2027 – ADE","citta":"Cerignola","categoria":"Locali & Serate","dataInizio":"2026-12-31","dataFine":"2027-01-01","dataTesto":"Gio 31 Dic 2026 · Cenone e DJ set · Orario di ingresso da confermare","luogo":"ADE - Rooftop & Luxury Space","costo":"Prezzo non indicato · Contattare il locale","inEvidenza":true,"tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"},
+        {"titolo":"Natale a Palazzo – Escape room della Befana","citta":"Cerignola","categoria":"Famiglie & Bambini","dataInizio":"2027-01-05","dataFine":"2027-01-05","dataTesto":"Mar 05 Gen 2027 · Orario da confermare","luogo":"Palazzo Fornari","costo":"Non specificato nella fonte","tipoContenuto":"evento","fonteUrl":"https://example.test/fixture","descrizione":"Gioco alla vigilia dell’Epifania."},
+        {"titolo":"Evento di collaudo del 23 dicembre","citta":"Cerignola","categoria":"Locali & Serate","dataInizio":"2026-12-23","dataFine":"2026-12-23","dataTesto":"Ore 18:00","luogo":"Sede di collaudo","costo":"Prezzo da verificare","tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"}
+      ];
+      const corrente=require("../eventi/agenda.json");
+      const chiave=e=>[e.titolo,e.citta,e.dataInizio].join("|");
+      const presenti=new Set(corrente.map(chiave));
+      const archivio=[...corrente,...storico.filter(e=>!presenti.has(chiave(e)))];
+      await p.route("**/eventi/agenda.json*",r=>r.fulfill({contentType:"application/json",body:JSON.stringify(archivio)}));
       await p.clock.setFixedTime(new Date("2026-12-23T09:00:00+01:00"));
       await p.goto(base);
       await p.locator("#events-container details").first().waitFor();
