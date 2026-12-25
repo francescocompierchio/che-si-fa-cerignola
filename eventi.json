@@ -327,6 +327,21 @@
     "fonteUrl": "https://nightoutz.it/eventi/xmas-ritual/"
   },
   {
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-aldola-chivala-e-o-michello-2026-12-26.webp",
+    "tipoContenuto": "evento",
+    "citta": "Andria",
+    "categoria": "Locali & Serate",
+    "titolo": "Aldolà Chivalà e O! Michello!",
+    "dataTesto": "Sab 26 Dic 2026 · Ore 21:00",
+    "dataInizio": "2026-12-26",
+    "dataFine": "2026-12-26",
+    "luogo": "Officina San Domenico",
+    "indirizzoMappa": "Officina San Domenico, Via Sant’Angelo dei Meli 36, Andria, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/aldola-chivala-e-o-michello/"
+  },
+  {
     "locandinaUrl": "https://images.xceed.me/events/banners/classic-saturday-sabato-26-dicembre-2026-1-barletta-xceed-square-2f91.jpg?w=1920&h=1080&ar=16:9&fm=auto",
     "tipoContenuto": "evento",
     "citta": "Barletta",
@@ -340,21 +355,6 @@
     "costo": "Consulta la biglietteria",
     "descrizione": "Serata in club. ATRIO22 IS BACK. ✨ CLASSIC SATURDAY ✨ Il sabato di Atrio22 è un grande classico: atmosfera, good vibes e musica che accompagna tutta la notte. 🍸🎶 Il tuo sabato sera, il tuo posto preferito. ❤️‍🔥 🍽️ RE",
     "fonteUrl": "https://xceed.me/it/barletta/event/classic-saturday-sabato-26-dicembre-2026-1/257517"
-  },
-  {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341641_20261221_185904.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Andria",
-    "categoria": "Musica & Concerti",
-    "titolo": "CONCERTI A CORTE · Aldolà Chivalà live + o! michello!",
-    "dataTesto": "Sab 26 Dic 2026",
-    "dataInizio": "2026-12-26",
-    "dataFine": "2026-12-26",
-    "luogo": "Officina San Domenico",
-    "indirizzoMappa": "Officina San Domenico, via Sant'Angelo dei Meli, 36, Andria",
-    "costo": "A pagamento",
-    "descrizione": "🏰 CONCERTI A CORTE · Aldolà Chivalà live + o! michello! “Ci fermiamo pure a ballare?” Nel Paese della Cuccagna ce lo possiamo chiedere già a pranzo. Sabato 26 dicembre, dopo una giornata passata insieme in Officina…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341641.html"
   },
   {
     "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-hola-chica-xmas-edition-2026-12-26.webp",
@@ -2139,19 +2139,18 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331619.html"
   },
   {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/04/331614_20260928_111430.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "Kaos. La vita è quantica – Luca Perri",
+    "titolo": "LA VITA È QUANTICA",
     "dataTesto": "Sab 17 Apr 2027",
     "dataInizio": "2027-04-17",
     "dataFine": "2027-04-17",
-    "luogo": "Teatro Mercadante",
-    "indirizzoMappa": "Teatro Mercadante, P.zza Matteotti, 1, Cerignola",
-    "costo": "A pagamento",
-    "descrizione": "Luca Perri conduce il pubblico in Kaos. La vita è quantica, un viaggio tra fisica quantistica e biologia quantistica. Lo spettacolo intreccia scienza, meraviglia e interrogativi sulla realtà, proponendo una divulgazione…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331614.html"
+    "luogo": "Teatro Comunale S. Mercadante",
+    "indirizzoMappa": "Teatro Comunale Saverio Mercadante, Piazza G. Matteotti, 1, Cerignola",
+    "costo": "€ 12",
+    "descrizione": "LA VITA È QUANTICA presso Teatro Comunale S. Mercadante (Cerignola).",
+    "fonteUrl": "https://www.pugliaculture.it/evento/la-vita-e-quantica/"
   },
   {
     "tipoContenuto": "evento",
@@ -2196,18 +2195,19 @@
     "fonteUrl": "https://manfredoniaeventi.com/evento/pranzo-del-1-maggio-con-dj-set-di-daniele-marasco-calamarando-manfredonia-1-maggio-2026/"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/05/331615_20260928_111439.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "L’UOMO DAL FIORE IN BOCCA",
+    "titolo": "L’uomo dal fiore in bocca – Gianni Ciardo e Franco Ferrante",
     "dataTesto": "Gio 06 Mag 2027",
     "dataInizio": "2027-05-06",
     "dataFine": "2027-05-06",
-    "luogo": "Teatro Comunale S. Mercadante",
-    "indirizzoMappa": "Teatro Comunale Saverio Mercadante, Piazza G. Matteotti, 1, Cerignola",
-    "costo": "€ 12",
-    "descrizione": "L’UOMO DAL FIORE IN BOCCA presso Teatro Comunale S. Mercadante (Cerignola).",
-    "fonteUrl": "https://www.pugliaculture.it/evento/luomo-dal-fiore-in-bocca/"
+    "luogo": "Teatro Mercadante",
+    "indirizzoMappa": "Teatro Mercadante, P.zza Matteotti, 1, Cerignola",
+    "costo": "A pagamento",
+    "descrizione": "A chiudere la stagione è L’uomo dal fiore in bocca di Luigi Pirandello, con Gianni Ciardo e Franco Ferrante e la regia dello stesso Ciardo. Un incontro casuale in un bar vicino alla stazione diventa l’occasione per…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331615.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/",
