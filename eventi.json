@@ -711,13 +711,13 @@
     "citta": "Orta Nova",
     "categoria": "Attività diurne",
     "titolo": "Ciccio Riccio Tour 2026",
-    "dataTesto": "Mar 29 Dic 2026",
+    "dataTesto": "Mar 29 Dic 2026 · Ore 21:00",
     "dataInizio": "2026-12-29",
     "dataFine": "2026-12-29",
-    "luogo": "Piazza Pietro Nenni, Orta Nova",
-    "indirizzoMappa": "Piazza Pietro Nenni, Orta Nova, Puglia",
+    "luogo": "Piazza Nenni, Orta Nova",
+    "indirizzoMappa": "Piazza Nenni, Orta Nova, Puglia",
     "costo": "Non specificato nella fonte",
-    "descrizione": "La manifestazione \"Ciccio Riccio Tour 2026\" si svolge il 29 dicembre 2026 in Piazza Pietro Nenni a Orta Nova, nell'ambito del cartellone del \"Natale Ortese\". L'evento richiama visitatori, operatori economici e personale…",
+    "descrizione": "La manifestazione \"Ciccio Riccio Tour 2026\" si svolge a Orta Nova in Piazza Nenni il 29 dicembre 2026, con inizio alle ore 21:00. L'evento e' organizzato dall'Amministrazione Comunale e prevede l'allestimento di…",
     "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/ciccio-riccio-tour-2026-232484"
   },
   {
@@ -2139,18 +2139,19 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331619.html"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/04/331614_20260928_111430.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "LA VITA È QUANTICA",
+    "titolo": "Kaos. La vita è quantica – Luca Perri",
     "dataTesto": "Sab 17 Apr 2027",
     "dataInizio": "2027-04-17",
     "dataFine": "2027-04-17",
-    "luogo": "Teatro Comunale S. Mercadante",
-    "indirizzoMappa": "Teatro Comunale Saverio Mercadante, Piazza G. Matteotti, 1, Cerignola",
-    "costo": "€ 12",
-    "descrizione": "LA VITA È QUANTICA presso Teatro Comunale S. Mercadante (Cerignola).",
-    "fonteUrl": "https://www.pugliaculture.it/evento/la-vita-e-quantica/"
+    "luogo": "Teatro Mercadante",
+    "indirizzoMappa": "Teatro Mercadante, P.zza Matteotti, 1, Cerignola",
+    "costo": "A pagamento",
+    "descrizione": "Luca Perri conduce il pubblico in Kaos. La vita è quantica, un viaggio tra fisica quantistica e biologia quantistica. Lo spettacolo intreccia scienza, meraviglia e interrogativi sulla realtà, proponendo una divulgazione…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331614.html"
   },
   {
     "tipoContenuto": "evento",
@@ -2195,19 +2196,18 @@
     "fonteUrl": "https://manfredoniaeventi.com/evento/pranzo-del-1-maggio-con-dj-set-di-daniele-marasco-calamarando-manfredonia-1-maggio-2026/"
   },
   {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/05/331615_20260928_111439.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "L’uomo dal fiore in bocca – Gianni Ciardo e Franco Ferrante",
+    "titolo": "L’UOMO DAL FIORE IN BOCCA",
     "dataTesto": "Gio 06 Mag 2027",
     "dataInizio": "2027-05-06",
     "dataFine": "2027-05-06",
-    "luogo": "Teatro Mercadante",
-    "indirizzoMappa": "Teatro Mercadante, P.zza Matteotti, 1, Cerignola",
-    "costo": "A pagamento",
-    "descrizione": "A chiudere la stagione è L’uomo dal fiore in bocca di Luigi Pirandello, con Gianni Ciardo e Franco Ferrante e la regia dello stesso Ciardo. Un incontro casuale in un bar vicino alla stazione diventa l’occasione per…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331615.html"
+    "luogo": "Teatro Comunale S. Mercadante",
+    "indirizzoMappa": "Teatro Comunale Saverio Mercadante, Piazza G. Matteotti, 1, Cerignola",
+    "costo": "€ 12",
+    "descrizione": "L’UOMO DAL FIORE IN BOCCA presso Teatro Comunale S. Mercadante (Cerignola).",
+    "fonteUrl": "https://www.pugliaculture.it/evento/luomo-dal-fiore-in-bocca/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/",
