@@ -1116,6 +1116,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await verificaGuidaAndroid(browser);
     await verificaVillaggi(browser);
     await verificaVigilia(browser);
+    await verificaRicercaDateEsplicite(browser);
     const page = await browser.newPage({viewport:{width:393,height:852},isMobile:true,hasTouch:true,serviceWorkers:"block",timezoneId:"Europe/Rome",userAgent:"Mozilla/5.0 (Linux; Android 16; Pixel 9; wv) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36"});
     const errors = []; page.on("pageerror", e => errors.push(e.message));
     await page.route("**/*", r => r.request().url().startsWith("http://127.0.0.1:8765/") ? r.continue() : r.abort());
@@ -2263,6 +2264,28 @@ async function verificaVigilia(browser){
     const p=await browser.newPage({viewport,serviceWorkers:"block"});
     try{
       await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+      // Fixture delle date storiche: il ciclo dopo mezzanotte le rimuove legittimamente dall'archivio.
+      // Si mantengono le stesse asserzioni e si aggiungono soltanto i record assenti nel feed di prova.
+      const storico=[
+        {"titolo":"Vigilia al Baraonda – Capri Band e DJ set","citta":"Cerignola","categoria":"Locali & Serate","dataInizio":"2026-12-24","dataFine":"2026-12-24","dataTesto":"Gio 24 Dic 2026 · Ore 11:00–21:00","luogo":"Baraonda","costo":"","inEvidenza":true,"tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"},
+        {"titolo":"Dante’s Christmas Fest – La Vigilia in via Dante","citta":"Foggia","categoria":"Locali & Serate","dataInizio":"2026-12-24","dataFine":"2026-12-24","dataTesto":"Ore 11:00–19:30","luogo":"Via Dante","costo":"","inEvidenza":false,"tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"},
+        {"titolo":"Vigilia in musica – Bar Gorizia e Jamie Lewis","citta":"Cerignola","categoria":"Locali & Serate","dataInizio":"2026-12-24","dataFine":"2026-12-24","dataTesto":"Gio 24 Dic 2026 · Dalle ore 11:30","luogo":"Bar Gorizia; tappe in città","costo":"","inEvidenza":true,"tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"},
+        {"titolo":"Vigilia con Narrow","citta":"Barletta","categoria":"Locali & Serate","dataInizio":"2026-12-24","dataFine":"2026-12-24","dataTesto":"Gio 24 Dic 2026 · Ore 11:30","luogo":"Caffè Letterario","costo":"Consulta la fonte","tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"},
+        {"titolo":"Vigilia da Bubbles","citta":"Trani","categoria":"Locali & Serate","dataInizio":"2026-12-24","dataFine":"2026-12-24","dataTesto":"Gio 24 Dic 2026 · Ore 12:00","luogo":"Bubbles","costo":"Consulta la fonte","tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"},
+        {"titolo":"Black & Blues – Concerto della Vigilia con la Caffetteria Goodness","citta":"Andria","categoria":"Musica & Concerti","dataInizio":"2026-12-24","dataFine":"2026-12-24","dataTesto":"Ore 14:30–16:30","luogo":"Via Spaventa – Caffetteria Goodness","costo":"","inEvidenza":false,"tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"},
+        {"titolo":"Deeza DJ Set – Vigilia di Natale","citta":"Cerignola","categoria":"Locali & Serate","dataInizio":"2026-12-24","dataFine":"2026-12-24","dataTesto":"Gio 24 Dic 2026 · Ore 19:00","luogo":"Piazza Mezza Luna","costo":"Prezzo da verificare","inEvidenza":true,"tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"},
+        {"titolo":"Xmas in Plaza","citta":"Cerignola","categoria":"Locali & Serate","dataInizio":"2026-12-24","dataFine":"2026-12-24","dataTesto":"Giovedì 24 dicembre 2026 · evento diurno, orario non comunicato","luogo":"Caffè Plaza","costo":"Non comunicato","inEvidenza":false,"tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"},
+        {"titolo":"New Concept – Boiler Room di Natale all’ADE","citta":"Cerignola","categoria":"Locali & Serate","dataInizio":"2026-12-25","dataFine":"2026-12-25","dataTesto":"Ore 23:00","luogo":"ADE - Rooftop & Luxury Space","costo":"Ingresso libero","inEvidenza":true,"tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"},
+        {"titolo":"La Notte di Hermes – Cenone di Capodanno 2027","citta":"Cerignola","categoria":"Locali & Serate","dataInizio":"2026-12-31","dataFine":"2027-01-01","dataTesto":"Gio 31 Dic 2026 · Orario da confermare","luogo":"Hermes Club","costo":"Prezzo non indicato · Contattare il locale","inEvidenza":false,"tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"},
+        {"titolo":"Shadow & Gold – Gran Galà di Capodanno 2027 – ADE","citta":"Cerignola","categoria":"Locali & Serate","dataInizio":"2026-12-31","dataFine":"2027-01-01","dataTesto":"Gio 31 Dic 2026 · Cenone e DJ set · Orario di ingresso da confermare","luogo":"ADE - Rooftop & Luxury Space","costo":"Prezzo non indicato · Contattare il locale","inEvidenza":true,"tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"},
+        {"titolo":"Natale a Palazzo – Escape room della Befana","citta":"Cerignola","categoria":"Famiglie & Bambini","dataInizio":"2027-01-05","dataFine":"2027-01-05","dataTesto":"Mar 05 Gen 2027 · Orario da confermare","luogo":"Palazzo Fornari","costo":"Non specificato nella fonte","tipoContenuto":"evento","fonteUrl":"https://example.test/fixture","descrizione":"Gioco alla vigilia dell’Epifania."},
+        {"titolo":"Evento di collaudo del 23 dicembre","citta":"Cerignola","categoria":"Locali & Serate","dataInizio":"2026-12-23","dataFine":"2026-12-23","dataTesto":"Ore 18:00","luogo":"Sede di collaudo","costo":"Prezzo da verificare","tipoContenuto":"evento","fonteUrl":"https://example.test/fixture"}
+      ];
+      const corrente=require("../eventi/agenda.json");
+      const chiave=e=>[e.titolo,e.citta,e.dataInizio].join("|");
+      const presenti=new Set(corrente.map(chiave));
+      const archivio=[...corrente,...storico.filter(e=>!presenti.has(chiave(e)))];
+      await p.route("**/eventi/agenda.json*",r=>r.fulfill({contentType:"application/json",body:JSON.stringify(archivio)}));
       await p.clock.setFixedTime(new Date("2026-12-23T09:00:00+01:00"));
       await p.goto(base);
       await p.locator("#events-container details").first().waitFor();
@@ -2389,6 +2412,76 @@ async function verificaVigilia(browser){
     assert.equal(await p.locator("#csf-music-toggle").getAttribute("data-music-state"),"off");
   }finally{await p.close();}
   console.log("OK Vigilia Natale e separazione Befana, alternative, Capodanno, gesto non audio.");
+}
+
+async function verificaRicercaDateEsplicite(browser){
+  const base="http://127.0.0.1:8765/";
+  for(const viewport of [{width:360,height:800},{width:1366,height:900}]){
+    const p=await browser.newPage({viewport,serviceWorkers:"block"});
+    try{
+      await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+      await p.clock.setFixedTime(new Date("2026-12-25T10:00:00+01:00"));
+      await p.goto(base);
+      await p.locator("#events-container details").first().waitFor();
+      const titoli=["Circo Città di Roma – spettacoli delle feste","New Concept – Boiler Room di Natale all’ADE","Menù di Natale – Ossobuco"];
+      await p.evaluate(titoli=>{
+        const comune="Cerignola", row=(titolo,dataInizio,dataFine,extra={})=>({titolo,citta:comune,luogo:titolo,categoria:"Locali & Serate",tipoContenuto:"evento",dataInizio,dataFine,dataTesto:"Ore 23:00",costo:"Prezzo da verificare",fonteUrl:"https://example.test/evento",...extra});
+        tuttiEventiAttivi=[
+          row(titoli[0],"2026-12-25","2026-12-29",{categoria:"Famiglie & Bambini",descrizione:"Debutto il 25 dicembre"}),
+          row(titoli[1],"2026-12-25","2026-12-25",{costo:"Ingresso libero",inEvidenza:true,descrizione:"La notte di Natale all’ADE"}),
+          row(titoli[2],"2026-12-25","2026-12-25",{descrizione:"La data del 25 dicembre è desunta dal titolo natalizio"}),
+          row("Natale a Palazzo – Concerto gospel","2026-12-27","2026-12-27"),
+          row("Concerto a Barletta","2026-12-25","2026-12-25",{citta:"Barletta",descrizione:"Cerignola 25 dicembre"}),
+          row("Evento del 26","2026-12-26","2026-12-26",{descrizione:"25 dicembre a Cerignola"}),
+          row("Concerto di gennaio","2027-01-01","2027-01-01"),
+          row("Esperienza in città","2026-12-25","2026-12-25",{tipoContenuto:"esperienza",descrizione:"25 dicembre"})
+        ];
+        oggi="2026-12-25";impostaModalitaRapida("ALL");
+      },titoli);
+      const keys=()=>p.locator("#events-container details").evaluateAll(els=>els.map(e=>e.dataset.eventKey).sort());
+      const keyPerTitoli=ts=>p.evaluate(ts=>tuttiEventiAttivi.filter(e=>ts.includes(e.titolo)).map(e=>CsfEventTools.key(e)).sort(),ts);
+      const attesi=await keyPerTitoli(titoli);
+      await p.evaluate(()=>{filtroOggi=true;filtroAttivo="CITY:Cerignola";renderEventi();});
+      assert.deepEqual(await keys(),attesi,"Oggi, Cerignola: tre appuntamenti");
+      await p.evaluate(()=>{filtroOggi=false;filtroAttivo="ALL";renderEventi();});
+      const ricerca=async q=>{
+        await p.evaluate(()=>{
+          window.__dateRenderDone=false;
+          const observer=new MutationObserver(()=>{window.__dateRenderDone=true;observer.disconnect();});
+          observer.observe(document.getElementById("events-container"),{childList:true});
+        });
+        await p.locator("#search-input").fill(q);
+        await p.waitForFunction(q=>queryRicerca===q&&window.__dateRenderDone,q);
+      };
+      for(const q of ["25 dicembre cerignola","25 dic 2026 a cerignola","eventi 25/12 cerignola","2026-12-25 cerignola","cerignola 25 dicembre"]){
+        await ricerca(q);
+        assert.deepEqual(await keys(),attesi,"Data esplicita, città esatta, programmi in corso, nessuna esperienza o falso positivo: "+q);
+        assert.match(await p.locator("#csf-search-context").innerText(),/25 dicembre 2026.*Cerignola/);
+        assert.equal(await p.locator("#csf-result-count").innerText(),"3 risultati");
+      }
+      await ricerca("25 dicembre barletta");
+      assert.deepEqual(await keys(),await keyPerTitoli(["Concerto a Barletta"]));
+      await ricerca("25 dicembre gratis cerignola");
+      assert.deepEqual(await keys(),await keyPerTitoli([titoli[1]]));
+      await ricerca("1 gennaio cerignola");
+      assert.deepEqual(await keys(),await keyPerTitoli(["Concerto di gennaio"]));
+      await ricerca("31 febbraio cerignola");
+      assert.equal((await keys()).length,0,"Data impossibile non normalizzata ad altra data");
+      await ricerca("natale cerignola");
+      assert.deepEqual(await keys(),await keyPerTitoli([titoli[1],titoli[2],"Natale a Palazzo – Concerto gospel"]),"La ricerca tematica non cambia");
+      const footer=p.locator("#btn-apk-footer");
+      assert.equal(await footer.getAttribute("href"),"?guida=installa");
+      await footer.click();
+      assert.ok(await p.locator("#install-box").isVisible(),"Il footer apre la stessa guida della home");
+      await p.locator("#close-install-drawer").click();
+      await p.goto(base+"?guida=installa&utm_source=collaudo");
+      assert.ok(await p.locator("#install-box").isVisible(),"Link diretto di installazione funzionante");
+      assert.equal(new URL(p.url()).searchParams.get("utm_source"),"collaudo");
+      assert.equal(new URL(p.url()).searchParams.has("guida"),false);
+      await p.locator("#close-install-drawer").click();
+      console.log("OK date esplicite, ricerca tematica, filtri, footer e link guida: "+viewport.width+"px.");
+    }finally{await p.close();}
+  }
 }
 
 async function verificaSport(browser){

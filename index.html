@@ -2589,7 +2589,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       <button type="button" class="btn btn-map" id="btn-segnala-evento">
         Pubblica un evento
       </button>
-      <a class="btn btn-soft" id="btn-apk-footer" href="#home-shortcut">
+      <a class="btn btn-soft" id="btn-apk-footer" href="?guida=installa" aria-controls="install-box">
         Installa App
       </a>
       <button type="button" class="btn btn-wa" id="btn-share-footer">
@@ -2926,11 +2926,16 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     closeInstall?.addEventListener("click",()=>chiudiInstallazione());
     installBackdrop?.addEventListener("click",()=>chiudiInstallazione());
     btnApkTop?.addEventListener("click",()=>richiestaInstallaApp(true));
-    btnApkFooter?.addEventListener("click",e=>{e.preventDefault();richiestaInstallaApp(true);});
+    btnApkFooter?.addEventListener("click",e=>{e.preventDefault();mostraGuidaInstallazione(true);});
     btnToggleGuide?.addEventListener("click",()=>mostraGuidaInstallazione(true));
     btnCloseInstall?.addEventListener("click",()=>chiudiInstallazione());
     window.addEventListener("beforeinstallprompt",aggiornaDisponibilitaHome);
     aggiornaDisponibilitaHome();
+    if(urlParams.get("guida")==="installa"){
+      // Collegamento esplicito all'identico pannello della home, anche da una nuova scheda.
+      mostraGuidaInstallazione(true);
+      try{const clean=new URL(location.href);clean.searchParams.delete("guida");history.replaceState(history.state,"",clean.href);}catch(_){}
+    }
     if(richiestaInstallazione){
       // I vecchi link condivisi aprono sempre la home, non il pannello.
       // Mantieni gli altri parametri (es. attribuzione) e i link agli eventi.
@@ -4603,25 +4608,47 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     function serataDisponibile(ev,giorno,now=Date.now()){
       return CsfEventTools.tonight(ev,giorno)&&!eventoConcluso(ev,now);
     }
+    // Interpreta una sola data esplicita, senza cercare numeri o mesi nelle descrizioni.
+    function dataRicerca(q,oggi){
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(oggi||""))return null;
+      const months=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+      const nomi=months.map(m=>m.slice(0,3)+"(?:"+m.slice(3)+")?").join("|");
+      const rx=new RegExp("\\b(?:(20\\d{2})-(\\d{1,2})-(\\d{1,2})|(\\d{1,2})\\s*[/]\\s*(\\d{1,2})(?:\\s*[/]\\s*(20\\d{2}))?|(\\d{1,2})\\s+("+nomi+")(?:\\.?(?:\\s+(20\\d{2})))?)\\b","g");
+      const matches=[...q.matchAll(rx)];
+      if(matches.length!==1)return null;
+      const m=matches[0];
+      const giorno=Number(m[3]||m[4]||m[7]);
+      const mese=Number(m[2]||m[5]||months.findIndex(n=>n.startsWith(m[8]||""))+1);
+      const annoEsplicito=m[1]||m[6]||m[9];
+      let anno=Number(annoEsplicito||oggi.slice(0,4));
+      const asDate=a=>new Date(Date.UTC(a,mese-1,giorno));
+      let data=asDate(anno);
+      // A dicembre, 1 gennaio senza anno indica il prossimo gennaio, non quello passato.
+      if(!annoEsplicito&&Date.parse(oggi)-data.getTime()>180*86400000)data=asDate(++anno);
+      if(data.getUTCFullYear()!==anno||data.getUTCMonth()!==mese-1||data.getUTCDate()!==giorno)return null;
+      return {data:data.toISOString().slice(0,10),resto:q.slice(0,m.index)+" "+q.slice(m.index+m[0].length)};
+    }
     function intentoRicercaAgenda(query,comuni){
       const gratuito=/\b(?:gratis|gratuit[oaie]|ingresso libero)\b/gi;
       const gratis=gratuito.test(query);
       if(gratis)query=query.replace(gratuito," ").replace(/\bevent[oi]\b/gi," ").trim();
+      const esplicita=dataRicerca(normalizzaRicerca(query),oggi);
+      if(esplicita)query=esplicita.resto.replace(/\b(?:eventi|evento|appuntamenti|appuntamento)\b/g," ").trim();
       const intento=CsfExtras.interpretaRicerca?.(query,comuni)||{modo:"",parole:normalizzaRicerca(query).split(/\s+/).filter(Boolean)};
+      if(esplicita)intento.data=esplicita.data;
       const capodanno=intento.parole.includes("capodanno");
       const vigiliaNatale=intento.parole.includes("vigilia")&&!capodanno&&!intento.parole.some(p=>["befana","epifania","silvestro"].includes(p));
       let parole=intento.parole.filter(p=>!/^(?:del|della|delle|dei|degli|dello|e)$/.test(p));
-      if(capodanno||vigiliaNatale){
-        parole=parole.filter(p=>capodanno?p!=="capodanno":!["vigilia","natale"].includes(p));
-        // Per le ricorrenze riconosci anche il comune senza preposizione.
-        if(!intento.comune){
-          const citta=[...new Set(comuni)].filter(c=>{const tokens=CsfEventTools.norm(c).split(" ");return tokens.length&&tokens.every(t=>parole.includes(t));});
-          if(citta.length===1){intento.comune=citta[0];const tokens=CsfEventTools.norm(citta[0]).split(" ");parole=parole.filter(p=>!tokens.includes(p));}
-        }
+      if(capodanno||vigiliaNatale)parole=parole.filter(p=>capodanno?p!=="capodanno":!["vigilia","natale"].includes(p));
+      // Per le ricorrenze e date esplicite riconosci anche il comune senza preposizione.
+      if((capodanno||vigiliaNatale||esplicita)&&!intento.comune){
+        const citta=[...new Set(comuni)].filter(c=>{const tokens=CsfEventTools.norm(c).split(" ");return tokens.length&&tokens.every(t=>parole.includes(t));});
+        if(citta.length===1){intento.comune=citta[0];const tokens=CsfEventTools.norm(citta[0]).split(" ");parole=parole.filter(p=>!tokens.includes(p));}
       }
       return {...intento,gratis,capodanno,vigiliaNatale,parole};
     }
     function corrispondeRicercaAgenda(ev,intento,giorno){
+      if(intento.data&&!CsfEventTools.overlaps(ev,intento.data,intento.data))return false;
       if(intento.gratis&&CsfEventTools.prezzo(ev).min!==0)return false;
       if(intento.capodanno){const [inizio,fine]=dateCapodanno();if(!eventoCapodanno(ev,inizio,fine))return false;}
       if(intento.vigiliaNatale&&(ev.tipoContenuto==="esperienza"||!CsfEventTools.overlaps(ev,giorno.slice(0,4)+"-12-24",giorno.slice(0,4)+"-12-24")))return false;
@@ -6082,6 +6109,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         const periodo=({TODAY:"Oggi",TONIGHT:"Stasera",TOMORROW:"Domani",WEEKEND:"Weekend",WEEKDAY:["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"][intento.giorno]})[intento.modo];
         const tema=({FAMILY:"Famiglie",APERITIVO_MUSICA:"Aperitivo con musica",CENONE:"Cenoni e veglioni",KARAOKE:"Karaoke",AMICI:"Con amici"})[intento.tema];
         if(periodo)criteri.push(periodo);
+        if(intento.data)criteri.push(new Date(intento.data+"T12:00:00Z").toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}));
         if(intento.capodanno)criteri.push("Capodanno (31 dicembre e 1 gennaio)");
         if(intento.vigiliaNatale)criteri.push("Vigilia di Natale (24 dicembre)");
         if(intento.gratis)criteri.push("Gratis");
@@ -6160,7 +6188,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       // Una data singola deve mostrare tutte le tappe, anche quando il tour
       // propone due locali diversi nello stesso giorno. Le serie restano in Esplora.
       const giornoSingolo=filtroOggi||filtroAttivo==="OGGI"||["TONIGHT","TOMORROW"].includes(filtroSmart)||
-        (dataSelezionata&&!fineDataSelezionata)||intento.vigiliaNatale||["TODAY","TONIGHT","TOMORROW"].includes(intento.modo);
+        (dataSelezionata&&!fineDataSelezionata)||intento.data||intento.vigiliaNatale||["TODAY","TONIGHT","TOMORROW"].includes(intento.modo);
       for(const ev of filtrati){
         const id=(!giornoSingolo&&CsfEventTools.serie?.(ev))||CsfEventTools.key(ev);
         if(!serie.has(id))serie.set(id,[]);
