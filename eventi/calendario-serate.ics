@@ -75,6 +75,21 @@ URL:https://chesifacerignola.it/eventi/deliceto-2026-12-25-incanto-acustico
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:trani-2026-12-25-dj-sot-voci-piene-cuori-infranti@chesifacerignola
+DTSTAMP:20261225T000000Z
+DTSTART:20261225T203000Z
+SUMMARY:DJ Sot – Voci piene\, cuori infranti – Trani
+LOCATION:Bubbles\, Piazza della Repubblica\, Trani\, BT\, Italia
+DESCRIPTION:venerdì 25 dicembre 2026 · Ore 21:30\nSerata pubblicata sul c
+ alendario Nightz. Verifica condizioni di ingresso e disponibilità con il 
+ locale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e font
+ e nella scheda.\nhttps://chesifacerignola.it/eventi/trani-2026-12-25-dj-so
+ t-voci-piene-cuori-infranti.html
+URL:https://chesifacerignola.it/eventi/trani-2026-12-25-dj-sot-voci-piene-c
+ uori-infranti.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:bisceglie-2026-12-25-futura-reznik-dirty-channels@chesifacerignola
 DTSTAMP:20261225T000000Z
 DTSTART:20261225T203000Z
@@ -195,6 +210,22 @@ URL:https://chesifacerignola.it/eventi/barletta-2026-12-25-xmas-ritual.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2026-12-26-pino-ursi-dj-set@chesifacerignola
+DTSTAMP:20261225T000000Z
+DTSTART:20261226T180000Z
+SUMMARY:Pino Ursi dj set – Barletta
+LOCATION:Caffè Letterario\, Via Geremia di Scanno 94\, Barletta\, BT\, Ita
+ lia
+DESCRIPTION:sabato 26 dicembre 2026 · Ore 19:00\nSerata pubblicata sul cal
+ endario Nightz. Verifica condizioni di ingresso e disponibilità con il lo
+ cale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte 
+ nella scheda.\nhttps://chesifacerignola.it/eventi/barletta-2026-12-26-pino
+ -ursi-dj-set.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-26-pino-ursi-dj-set
+ .html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-12-26-l-altra-scena-pino-campagna@chesifacerignola
 DTSTAMP:20261225T000000Z
 DTSTART:20261226T183000Z
@@ -217,14 +248,29 @@ DTSTAMP:20261225T000000Z
 DTSTART:20261226T200000Z
 SUMMARY:Aldolà Chivalà – Concerto di Santo Stefano – Andria
 LOCATION:Officina San Domenico – Via Sant’Angelo dei Meli 36\, Andria
-DESCRIPTION:sabato 26 dicembre 2026 · Ore 21:00\nAldolà Chivalà dal vivo
- \, a seguire selezione musicale di o! michello!. L’organizzatore indica 
- 11 €\; verificare la tariffa corrente sulla biglietteria DICE.\nAccesso:
-  11 € indicati dall’organizzatore\nVerifica variazioni\, orari e fonte
-  nella scheda.\nhttps://chesifacerignola.it/eventi/andria-2026-12-26-aldol
- a-chivala-concerto-di-santo-stefano.html
+DESCRIPTION:sabato 26 dicembre 2026 · Ore 21:00\nLive tra poesia e ritmi e
+ lettronici\, seguito da una selezione musicale. Biglietti disponibili su D
+ ICE.\nAccesso: 6 €\nVerifica variazioni\, orari e fonte nella scheda.\nh
+ ttps://chesifacerignola.it/eventi/andria-2026-12-26-aldola-chivala-concert
+ o-di-santo-stefano.html
 URL:https://chesifacerignola.it/eventi/andria-2026-12-26-aldola-chivala-con
  certo-di-santo-stefano.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:andria-2026-12-26-aldola-chivala-e-o-michello@chesifacerignola
+DTSTAMP:20261225T000000Z
+DTSTART:20261226T200000Z
+SUMMARY:Aldolà Chivalà e O! Michello! – Andria
+LOCATION:Officina San Domenico\, Via Sant’Angelo dei Meli 36\, Andria\, B
+ T\, Italia
+DESCRIPTION:sabato 26 dicembre 2026 · Ore 21:00\nSerata pubblicata sul cal
+ endario Nightz. Verifica condizioni di ingresso e disponibilità con il lo
+ cale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte 
+ nella scheda.\nhttps://chesifacerignola.it/eventi/andria-2026-12-26-aldola
+ -chivala-e-o-michello.html
+URL:https://chesifacerignola.it/eventi/andria-2026-12-26-aldola-chivala-e-o
+ -michello.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
