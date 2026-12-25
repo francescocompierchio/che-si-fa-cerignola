@@ -442,6 +442,18 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
  assert.ok(!u.capodanno(salmo,"2026-12-31","2027-01-01"));
  assert.equal(u.id(oldCurci),u.id(curci));
  assert.equal(u.prezzo(curci).min,60);
+ // Il radar alterna l’URL Tacco con la fonte ufficiale Puglia Culture.
+ const varianteCurci={...oldCurci,fonteUrl:"https://www.pugliaculture.it/evento/il-ripetente-mezzanotte-dautore/",dataTesto:"Ore 22:00 · Apertura porte 21:30",descrizione:"Dado presenta Il Ripetente, seguito da Mezzanotte d’autore con Angelo Mellone e Andrea Perroni. Apertura porte 21:30, sipario 22:00; biglietti da 60 a 80 euro."};
+ const canonico=archivioPubblico.prepara([varianteCurci],[],[],"2026-12-25",[],[],[]).pagine;
+ const curciCanonico=JSON.parse(canonico["eventi/agenda.json"])[0];
+ assert.equal(u.id(curciCanonico),u.id(curci));
+ assert.equal(u.prezzo(curciCanonico).min,60,"La fonte Puglia Culture non deve ripristinare il falso gratis");
+ assert.equal(curciCanonico.costo,curci.costo);
+ assert.match(curciCanonico.prenotazioniUrl,/vivaticket/);
+ assert.ok(!canonico["eventi/"+u.id(curciCanonico)+".html"].includes('"isAccessibleForFree":true'));
+ const {revisiona}=require("../agenda-editoriale.js");
+ for(const x of [{...varianteCurci,dataInizio:"2027-12-31",dataFine:"2027-12-31"},{...varianteCurci,luogo:"Altro teatro"},{...varianteCurci,fonteUrl:"https://example.test/other"}])
+   assert.equal(revisiona(x).ev.costo,"Ingresso libero");
  assert.equal(u.fasciaOraria(curci)[0],"22:00");
  assert.ok(!out["eventi/"+u.id(curci)+".html"].includes('"isAccessibleForFree":true'));
  assert.ok(out["eventi/"+u.id(oldSalmo)+".html"].includes('http-equiv="refresh"'));
@@ -522,6 +534,20 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
      assert.ok(dopo["eventi/"+u.id(b)+".html"].includes('content="0;url='+base+"eventi/"+u.id(replica)+'.html"'));
    }
  }
+ // Alternanza Nightoutz del medesimo evento Aldolà: stesso luogo, giorno e ora.
+ const aAldola={titolo:"Aldolà Chivalà – Concerto di Santo Stefano",citta:"Andria",categoria:"Locali & Serate",tipoContenuto:"evento",luogo:"Officina San Domenico",dataInizio:"2026-12-26",dataFine:"2026-12-26",dataTesto:"Ore 21:00",costo:"6 €",descrizione:"Concerto di Santo Stefano.",fonteUrl:"https://puglia.piazzainfesta.it/andria/aldola-chivala-live-selezione-musicale-213862"};
+ const bAldola={...aAldola,titolo:"Aldolà Chivalà e O! Michello!",costo:"Consulta la fonte",fonteUrl:"https://nightoutz.it/eventi/aldola-chivala-e-o-michello/"};
+ const cAldola={...bAldola,titolo:"CONCERTI A CORTE · Aldolà Chivalà live + o! michello!",dataTesto:"Sab 26 Dic 2026",fonteUrl:"https://iltaccodibacco.it/puglia/eventi/341641.html"};
+ for(const input of [[aAldola,bAldola],[aAldola,cAldola],[aAldola,bAldola,cAldola]]){
+   const pgs=archivioPubblico.prepara(input,[],[],"2026-12-25",[],[],[]).pagine;
+   const righe=JSON.parse(pgs["eventi/agenda.json"]);
+   assert.equal(righe.length,1);assert.equal(righe[0].costo,"11 € indicati dall’organizzatore");
+   assert.ok(pgs["eventi/"+u.id(bAldola)+".html"].includes('content="0;url='+base+"eventi/"+u.id(aAldola)+'.html"'));
+   assert.ok(!pgs["sitemap.xml"].includes(u.id(bAldola)));
+ }
+ assert.equal(riconcilia([aAldola,{...bAldola,dataTesto:"Ore 20:00"}]).rinvii.size,0);
+ assert.equal(riconcilia([aAldola,{...bAldola,luogo:"Altra sede"}]).rinvii.size,0);
+ assert.equal(riconcilia([bAldola]).rinvii.size,0);
  // Titolo senza prefisso città: il raccoglitore lo ha ripubblicato con un altro slug.
  const corretto={titolo:"Natale con Francesco – Presepe vivente nel centro storico",citta:"Trani",categoria:"Famiglie & Bambini",luogo:"Centro storico – ingresso da via Beltrani",dataInizio:"2026-12-26",dataFine:"2026-12-26",dataTesto:"Ore 17:00–20:00",costo:"Offerta volontaria 2 €",fonteUrl:"https://iltaccodibacco.it/puglia/eventi/341304.html"};
  const replica={...corretto,dataInizio:"2026-12-27",dataFine:"2026-12-27"};

@@ -142,6 +142,11 @@ coppie.push({...crudoTacco, oraRinviataAssente:false,
 coppie.push({...coppie[0], oraRinviataAssente:false, oraSecondaria:"14:00",
   rinvia:["https://nightoutz.it/eventi/sanda-vigilia-andrisound-mattoni-e-amarena/","Officina San Domenico","andria-2026-12-24-sanda-vigilia-andrisound-mat-toni-e-amarena"]});
 
+// Il 25/12 il radar ha alternato il Tacco con Nightoutz anche per Aldolà.
+const aldolaTacco=coppie.find(p=>p.rinvia[0]==="https://iltaccodibacco.it/puglia/eventi/341641.html");
+coppie.push({...aldolaTacco, oraRinviataAssente:false, sempreAlias:true,
+  rinvia:["https://nightoutz.it/eventi/aldola-chivala-e-o-michello/","Officina San Domenico","andria-2026-12-26-aldola-chivala-e-o-michello"]});
+
 // Il Tacco di Bacco ora restituisce il titolo senza il prefisso Trani.
 // Stessa fonte, sede e date 26–27: mantieni entrambe le repliche verificate.
 const presepeTrani=coppie.find(p=>p.rinvia[0]==="https://iltaccodibacco.it/puglia/eventi/341304.html");
@@ -288,7 +293,7 @@ function revisiona(originale){
    Object.assign(ev,{titolo:"Salmo DJ set – Concerto di fine anno",categoria:"Musica & Concerti",dataInizio:"2026-12-30",dataFine:"2026-12-30",dataTesto:"Ore 22:00",costo:"Ingresso gratuito",descrizione:"Salmo in Piazza Cavour il 30 dicembre alle 22:00, con DJ set prima e dopo l'esibizione. Ingresso gratuito.",fonteUrl:"https://www.pmeventiconcerti.it/eventi_2025/salmo-dj-set-foggia-30-dicembre-2026/",fonteSecondaria:"https://www.comune.foggia.it/s3/2821/allegati/programma-natale-a-foggia-2026.pdf#page=8",locandinaUrl:"https://www.pmeventiconcerti.it/wp-content/uploads/2026/12/IMG_5266.png"});
  }
  // Tariffa e orario pubblicati direttamente da Puglia Culture per la serata speciale.
- if(["barletta-2026-12-31-barletta-capodanno-al-curci-dado-angelo-mellone-e-andrea-perroni","barletta-2026-12-31-capodanno-al-curci-dado-angelo-mellone-e-andrea-perroni"].includes(id)&&ev.dataFine===ev.dataInizio&&tools.norm(ev.luogo)==="teatro curci"&&ev.fonteUrl==="https://iltaccodibacco.it/puglia/eventi/331492.html"){
+ if(["barletta-2026-12-31-barletta-capodanno-al-curci-dado-angelo-mellone-e-andrea-perroni","barletta-2026-12-31-capodanno-al-curci-dado-angelo-mellone-e-andrea-perroni"].includes(id)&&ev.dataFine===ev.dataInizio&&tools.norm(ev.luogo)==="teatro curci"&&["https://iltaccodibacco.it/puglia/eventi/331492.html","https://www.pugliaculture.it/evento/il-ripetente-mezzanotte-dautore/"].includes(ev.fonteUrl)){
    Object.assign(ev,{dataTesto:"Ore 22:00 · Apertura porte 21:30",costo:"Da 60 € a 80 € a persona",descrizione:"Dado presenta Il Ripetente, seguito da Mezzanotte d’autore con Angelo Mellone e Andrea Perroni. Apertura porte 21:30, sipario 22:00; biglietti da 60 a 80 euro.",fonteUrl:"https://www.pugliaculture.it/evento/il-ripetente-mezzanotte-dautore/",prenotazioniUrl:"https://www.vivaticket.com/it/ticket/il-ripetente-mezzanotte-d-autore/324825",locandinaUrl:"https://www.pugliaculture.it/wp-content/uploads/2026/09/capodanno-barletta-1024x1024.png",indirizzoMappa:"Teatro Curci, Corso Vittorio Emanuele, 71, Barletta"});
  }
  if(ev.fonteUrl==="https://iltaccodibacco.it/puglia/eventi/340711.html"&&ev.dataInizio==="2026-12-18")
