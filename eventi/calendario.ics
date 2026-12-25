@@ -146,6 +146,21 @@ URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-04-natale-ortese.h
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2026-12-25-aura-dj-set@chesifacerignola
+DTSTAMP:20261225T000000Z
+DTSTART:20261225T180000Z
+SUMMARY:Aura dj set – Barletta
+LOCATION:Caffè Letterario\, Via Geremia di Scanno 94\, Barletta\, BT\, Ita
+ lia
+DESCRIPTION:venerdì 25 dicembre 2026 · Ore 19:00\nSerata pubblicata sul c
+ alendario Nightz. Verifica condizioni di ingresso e disponibilità con il 
+ locale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e font
+ e nella scheda.\nhttps://chesifacerignola.it/eventi/barletta-2026-12-25-au
+ ra-dj-set.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-25-aura-dj-set.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-25-circo-citta-di-roma-spettacoli-delle-feste@chesifa
  cerignola
 DTSTAMP:20261225T000000Z
@@ -1098,6 +1113,24 @@ URL:https://chesifacerignola.it/eventi/barletta-2026-12-27-christmasongs-no
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2026-12-27-in-corso-vittorio-emanuele-il-concerto-gran-soiree-
+ musicale@chesifacerignola
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:In corso Vittorio Emanuele il concerto “Gran Soirée musicale” 
+ – Barletta
+LOCATION:corso Vittorio Emanuele\, Barletta
+DESCRIPTION:domenica 27 dicembre 2026 · Orario da confermare\nLa Grande Or
+ chestra di Fiati Città di Barletta si esibirà domenica 27 dicembre alle 
+ 20\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte nel
+ la scheda.\nhttps://chesifacerignola.it/eventi/barletta-2026-12-27-in-cors
+ o-vittorio-emanuele-il-concerto-gran-soiree-musicale.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-27-in-corso-vittori
+ o-emanuele-il-concerto-gran-soiree-musicale.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:castelluccio-dei-sauri-2026-12-27-christmas-letters-la-magia-del-natale
  -alexis-arts@chesifacerignola
 DTSTAMP:20261225T000000Z
@@ -1574,6 +1607,40 @@ DESCRIPTION:mercoledì 30 dicembre 2026 · Orario da confermare\nA Palazzo
  -30-natale-a-palazzo-laboratori-per-bambini-e-famiglie.html
 URL:https://chesifacerignola.it/eventi/cerignola-2026-12-30-natale-a-palazz
  o-laboratori-per-bambini-e-famiglie.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-30-serata-quiz-il-cervellone-gold-fashion@chesifaceri
+ gnola
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Serata quiz Il Cervellone – GOLD FASHION – Cerignola
+LOCATION:GOLD FASHION\, Cerignola
+DESCRIPTION:mercoledì 30 dicembre 2026 · Orario da confermare\nQuiz dal v
+ ivo Il Cervellone. Orari e modalità di accesso da verificare presso il lo
+ cale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte 
+ nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12-30-ser
+ ata-quiz-il-cervellone-gold-fashion.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-30-serata-quiz-il-
+ cervellone-gold-fashion.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barletta-2026-12-30-serata-quiz-il-cervellone-umami-pizza@chesifacerign
+ ola
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Serata quiz Il Cervellone – UMAMI PIZZA – Barletta
+LOCATION:UMAMI PIZZA\, Barletta
+DESCRIPTION:mercoledì 30 dicembre 2026 · Orario da confermare\nQuiz dal v
+ ivo Il Cervellone. Orari e modalità di accesso da verificare presso il lo
+ cale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte 
+ nella scheda.\nhttps://chesifacerignola.it/eventi/barletta-2026-12-30-sera
+ ta-quiz-il-cervellone-umami-pizza.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-30-serata-quiz-il-c
+ ervellone-umami-pizza.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -3720,19 +3787,19 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-04-14-come-il-brutto-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri@chesifacerignol
- a
+UID:cerignola-2027-04-17-la-vita-e-quantica@chesifacerignola
 DTSTAMP:20261225T000000Z
-DTSTART:20270417T190000Z
-SUMMARY:Kaos. La vita è quantica – Luca Perri – Cerignola
-LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
-DESCRIPTION:sabato 17 aprile 2027 · Ore 21:00\nLuca Perri conduce il pubbl
- ico in Kaos. La vita è quantica\, un viaggio tra fisica quantistica e bio
- logia quantistica.\nAccesso: A pagamento · importo da verificare\nVerific
- a variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/ev
- enti/cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri.html
-URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-kaos-la-vita-e-
- quantica-luca-perri.html
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:LA VITA È QUANTICA – Cerignola
+LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
+ te\, Piazza G. Matteotti\, 1\, Cerignola
+DESCRIPTION:sabato 17 aprile 2027 · Orario da confermare\nLA VITA È QUANT
+ ICA presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso: 12 €\nVe
+ rifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.
+ it/eventi/cerignola-2027-04-17-la-vita-e-quantica.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-la-vita-e-quant
+ ica.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -3773,19 +3840,21 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2027-05-01-pranzo-del-1-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca@chesifacerignola
+UID:cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca-gianni-ciardo-e-franco-f
+ errante@chesifacerignola
 DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20270506
-DTEND;VALUE=DATE:20270507
-SUMMARY:L’UOMO DAL FIORE IN BOCCA – Cerignola
-LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
- te\, Piazza G. Matteotti\, 1\, Cerignola
-DESCRIPTION:giovedì 6 maggio 2027 · Orario da confermare\nL’UOMO DAL FI
- ORE IN BOCCA presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso: 1
- 2 €\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifac
- erignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca.html
+DTSTART:20270506T190000Z
+SUMMARY:L’uomo dal fiore in bocca – Gianni Ciardo e Franco Ferrante –
+  Cerignola
+LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
+DESCRIPTION:giovedì 6 maggio 2027 · Ore 21:00\nA chiudere la stagione è 
+ L’uomo dal fiore in bocca di Luigi Pirandello\, con Gianni Ciardo e Fran
+ co Ferrante e la regia dello stesso Ciardo.\nAccesso: A pagamento · impor
+ to da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps
+ ://chesifacerignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fiore-in-boc
+ ca-gianni-ciardo-e-franco-ferrante.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fior
- e-in-bocca.html
+ e-in-bocca-gianni-ciardo-e-franco-ferrante.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
