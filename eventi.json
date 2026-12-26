@@ -111,6 +111,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341708.html"
   },
   {
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-aldola-chivala-e-o-michello-2026-12-26.webp",
+    "tipoContenuto": "evento",
+    "citta": "Andria",
+    "categoria": "Locali & Serate",
+    "titolo": "Aldolà Chivalà e O! Michello!",
+    "dataTesto": "Sab 26 Dic 2026 · Ore 21:00",
+    "dataInizio": "2026-12-26",
+    "dataFine": "2026-12-26",
+    "luogo": "Officina San Domenico",
+    "indirizzoMappa": "Officina San Domenico, Via Sant’Angelo dei Meli 36, Andria, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/aldola-chivala-e-o-michello/"
+  },
+  {
     "locandinaUrl": "https://images.xceed.me/events/banners/classic-saturday-sabato-26-dicembre-2026-1-barletta-xceed-square-2f91.jpg?w=1920&h=1080&ar=16:9&fm=auto",
     "tipoContenuto": "evento",
     "citta": "Barletta",
@@ -124,21 +139,6 @@
     "costo": "Consulta la biglietteria",
     "descrizione": "Serata in club. ATRIO22 IS BACK. ✨ CLASSIC SATURDAY ✨ Il sabato di Atrio22 è un grande classico: atmosfera, good vibes e musica che accompagna tutta la notte. 🍸🎶 Il tuo sabato sera, il tuo posto preferito. ❤️‍🔥 🍽️ RE",
     "fonteUrl": "https://xceed.me/it/barletta/event/classic-saturday-sabato-26-dicembre-2026-1/257517"
-  },
-  {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341641_20261221_185904.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Andria",
-    "categoria": "Musica & Concerti",
-    "titolo": "CONCERTI A CORTE · Aldolà Chivalà live + o! michello!",
-    "dataTesto": "Sab 26 Dic 2026",
-    "dataInizio": "2026-12-26",
-    "dataFine": "2026-12-26",
-    "luogo": "Officina San Domenico",
-    "indirizzoMappa": "Officina San Domenico, via Sant'Angelo dei Meli, 36, Andria",
-    "costo": "A pagamento",
-    "descrizione": "🏰 CONCERTI A CORTE · Aldolà Chivalà live + o! michello! “Ci fermiamo pure a ballare?” Nel Paese della Cuccagna ce lo possiamo chiedere già a pranzo. Sabato 26 dicembre, dopo una giornata passata insieme in Officina…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341641.html"
   },
   {
     "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-hola-chica-xmas-edition-2026-12-26.webp",
@@ -777,7 +777,24 @@
     "fonteUrl": "https://europuglia.regione.puglia.it/web/press-regione/-/-segui-le-stelle.-festeggia-in-puglia-presentata-la-campagna-regionale-e-il-programma-delle-feste-negli-otto-capoluoghi-della-regione"
   },
   {
+    "organizzatore": "Calamarando",
+    "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/50adf5482ff3f84fe8b0df05d801370702778adc-1448x1086.png?w=1200&h=630&fit=crop&q=80",
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Locali & Serate",
+    "titolo": "Cenone di Capodanno 2027 | Calamarando",
+    "dataTesto": "Gio 31 Dic 2026 · Ore 20:30",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "luogo": "Calamarando",
+    "indirizzoMappa": "Calamarando, Lungomare Nazario Sauro 19, 71043 Manfredonia (FG), FG",
+    "costo": "Gratuito",
+    "descrizione": "Giovedì 31 dicembre 2026, 𝗖𝗮𝗹𝗮𝗺𝗮𝗿𝗮𝗻𝗱𝗼 𝗙𝗶𝘀𝗵 𝗕𝗮𝗿 celebra l'arrivo del 2027 con un cenone di San Silvestro sul lungomare di Manfredonia, tra sapori del mare, abbinamenti ricercati e musica house. Un percorso gastronomico…",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/cenone-di-capodanno-2027-calamarando-manfredonia-31-dicembre-2026/"
+  },
+  {
     "organizzatore": "Villa Artemide",
+    "contattoPrenotazioni": "348 8523402",
     "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/7f71b1615aeaa3b651196bf275d17c36b4c7544b-1600x900.png?w=1200&h=630&fit=crop&q=80",
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
@@ -789,11 +806,12 @@
     "luogo": "Villa Artemide",
     "indirizzoMappa": "Villa Artemide, Vicolo dei Noci 2, 71043 Manfredonia (FG), FG",
     "costo": "100€",
-    "descrizione": "Per chi cerca dove festeggiare il Capodanno 2027 a Manfredonia e sul Gargano, Villa Artemide propone un cenone di San Silvestro all’insegna della cucina d’autore, della musica dal vivo e dell’intrattenimento.…",
+    "descrizione": "Un cenone d'autore, musica dal vivo e DJ set per festeggiare l'arrivo del 2027. Giovedì 31 dicembre 2026, dalle ore 20:30, 𝗩𝗶𝗹𝗹𝗮 𝗔𝗿𝘁𝗲𝗺𝗶𝗱𝗲, in località San Salvatore a Manfredonia, propone un cenone di San Silvestro…",
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/cenone-di-capodanno-2027-villa-artemide-manfredonia-31-dicembre-2026/"
   },
   {
     "organizzatore": "Maiorano Boutique Hotel",
+    "contattoPrenotazioni": "345 8704031",
     "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/f211465302b9ae46d0a5d2afd7268459c4e8393a-1600x900.png?w=1200&h=630&fit=crop&q=80",
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
@@ -805,7 +823,7 @@
     "luogo": "Maiorano Boutique Hotel",
     "indirizzoMappa": "Maiorano Boutique Hotel, Viale Eunostides, 20 – Manfredonia, Manfredonia, FG",
     "costo": "120€",
-    "descrizione": "Per chi cerca dove festeggiare il Capodanno 2027 a Manfredonia e sul Gargano, il Maiorano Boutique Hotel, a Siponto, propone il Cenone di San Silvestro, in programma giovedì 31 dicembre 2026. Una serata all’insegna…",
+    "descrizione": "Una notte speciale a Siponto, tra eleganza, gastronomia, musica dal vivo e bollicine, per salutare il 2026 e brindare all'arrivo del nuovo anno. Giovedì 31 dicembre 2026, dalle ore 20:30, il 𝗠𝗮𝗶𝗼𝗿𝗮𝗻𝗼 𝗕𝗼𝘂𝘁𝗶𝗾𝘂𝗲 𝗛𝗼𝘁𝗲𝗹…",
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/cenone-di-san-silvestro-2027-maiorano-boutique-hotel-manfredonia-31-dicembre-2026/"
   },
   {
@@ -901,7 +919,7 @@
     "luogo": "Grill Event",
     "indirizzoMappa": "Grill Event, Via Madonna delle Grazie 36, Monte Sant'Angelo, Manfredonia, FG",
     "costo": "Non specificato nella fonte",
-    "descrizione": "Per chi cerca dove festeggiare il Capodanno 2027 a Manfredonia e dintorni, Grill Event propone il Gran Cenone di Capodanno, in programma giovedì 31 dicembre 2026, presso la struttura situata nel territorio di Monte…",
+    "descrizione": "Una serata tra gastronomia, musica e divertimento per salutare il 2026 e festeggiare l'arrivo del nuovo anno. Giovedì 31 dicembre 2026, 𝗚𝗿𝗶𝗹𝗹 𝗘𝘃𝗲𝗻𝘁 propone il Gran Cenone di Capodanno, con specialità di mare, piatti…",
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/gran-cenone-di-capodanno-2027-grill-event-manfredonia-31-dicembre-2026/"
   },
   {
@@ -953,6 +971,23 @@
     "fonteUrl": "https://vivoeventi.com/prodotto/gran-cenone-di-capodanno-con-delitto-tettuccio-barletta/"
   },
   {
+    "organizzatore": "Regiohotel Manfredi",
+    "contattoPrenotazioni": "0884 530122",
+    "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/87bb33fff37ac03071ba860501d7f88e15f8dc11-1672x941.png?w=1200&h=630&fit=crop&q=80",
+    "tipoContenuto": "evento",
+    "citta": "Manfredonia",
+    "categoria": "Locali & Serate",
+    "titolo": "Gran Galà di Capodanno 2027 | Regiohotel Manfredi",
+    "dataTesto": "Gio 31 Dic 2026 · Ore 20:30",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "luogo": "Regiohotel Manfredi",
+    "indirizzoMappa": "Regiohotel Manfredi, S.P. 58 Manfredonia – San Giovanni Rotondo km 12, 71043 Manfredonia, Manfredonia, FG",
+    "costo": "120€",
+    "descrizione": "Una notte di eleganza, buona cucina e musica dal vivo per festeggiare l'arrivo del 2027. Giovedì 31 dicembre 2026, il 𝗥𝗲𝗴𝗶𝗼𝗵𝗼𝘁𝗲𝗹 𝗠𝗮𝗻𝗳𝗿𝗲𝗱𝗶 di Manfredonia ospita il tradizionale Gran Galà di Capodanno, con cenone nella…",
+    "fonteUrl": "https://www.manfredoniaeventi.com/evento/gran-gala-di-capodanno-2027-regiohotel-manfredi-manfredonia-31-dicembre-2026/"
+  },
+  {
     "contattoPrenotazioni": "320 0203517",
     "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
@@ -967,21 +1002,6 @@
     "costo": "Entro il 23 dicembre 95 € adulti e 30 € bambini, poi 105 € e 35 €",
     "descrizione": "Menu di mare con lo chef ospite Leonardo Cici. Inclusi vini, brindisi, parcheggio, guardaroba e dopocena. Il menu bambini comprende il servizio di babysitting.",
     "fonteUrl": "https://www.ngos1.com/IT/Foggia/1068090296686920/Enjoy-Events-(Eventi)"
-  },
-  {
-    "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/87bb33fff37ac03071ba860501d7f88e15f8dc11-1672x941.png",
-    "tipoContenuto": "evento",
-    "citta": "Manfredonia",
-    "categoria": "Locali & Serate",
-    "titolo": "Gran Galà di San Silvestro – Regiohotel Manfredi",
-    "dataTesto": "Gio 31 Dic 2026 · Ore 20:30",
-    "dataInizio": "2026-12-31",
-    "dataFine": "2026-12-31",
-    "luogo": "Regiohotel Manfredi",
-    "indirizzoMappa": "Regiohotel Manfredi, SP 58 km 12, Manfredonia",
-    "costo": "120 € adulti; 80 € bambini 3–11 anni",
-    "descrizione": "Cenone con la Band Suonovia, balli e brindisi. Ingresso dalle 20:30, cena alle 21:00. Info 0884 530122.",
-    "fonteUrl": "https://regiohotel.it/it/promo/cenone-di-san-silvestro-e-pranzo-di-capodanno"
   },
   {
     "locandinaUrl": "https://images.xceed.me/events/banners/new-years-eve-45-barletta-xceed-square-ce88.png?w=1920&h=1080&ar=16:9&fm=auto",
@@ -1012,6 +1032,36 @@
     "costo": "Consulta la fonte",
     "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
     "fonteUrl": "https://nightoutz.it/eventi/new-years-eve-red-carpet/"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Locali & Serate",
+    "titolo": "Serata quiz Il Cervellone – COPA PAN PUB",
+    "dataTesto": "Gio 31 Dic 2026",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "luogo": "COPA PAN PUB",
+    "indirizzoMappa": "COPA PAN PUB, Bisceglie",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=15&eventid=201032",
+    "raccoltaAutomatica": true
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Locali & Serate",
+    "titolo": "Serata quiz Il Cervellone – PAPONE 2.0",
+    "dataTesto": "Gio 31 Dic 2026",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "luogo": "PAPONE 2.0",
+    "indirizzoMappa": "PAPONE 2.0, Foggia",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=15&eventid=201056",
+    "raccoltaAutomatica": true
   },
   {
     "contattoPrenotazioni": "0883 662100",
@@ -1212,7 +1262,7 @@
     "dataFine": "2027-01-02",
     "luogo": "Civicocinque Americanbar",
     "indirizzoMappa": "Civicocinque Americanbar, Via del Rivellino 5, 71043 Manfredonia (FG), FG",
-    "costo": "Non specificato nella fonte",
+    "costo": "Gratuito",
     "descrizione": "Il primo sabato del 2027 è all'insegna della musica al CivicoCinque American Bar di Manfredonia. Sabato 2 gennaio, 𝗧𝗲𝗼 𝗩𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗶 torna in console con il suo DJ set per accompagnare il primo weekend del nuovo anno. Un…",
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/dj-set-con-teo-valentini-civicocinque-manfredonia-2-gennaio-2027/"
   },
@@ -1937,18 +1987,19 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335536.html"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/331606_20260928_110948.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
-    "categoria": "Teatro & Spettacoli",
-    "titolo": "COME IL BRUTTO ANATROCCOLO",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Come il brutto anatroccolo – Crest",
     "dataTesto": "Mer 14 Apr 2027",
     "dataInizio": "2027-04-14",
     "dataFine": "2027-04-14",
-    "luogo": "Teatro Comunale S. Mercadante",
-    "indirizzoMappa": "Teatro Comunale Saverio Mercadante, Piazza G. Matteotti, 1, Cerignola",
-    "costo": "€ 5",
-    "descrizione": "COME IL BRUTTO ANATROCCOLO presso Teatro Comunale S. Mercadante (Cerignola).",
-    "fonteUrl": "https://www.pugliaculture.it/evento/come-il-brutto-anatroccolo-3/"
+    "luogo": "Teatro Mercadante",
+    "indirizzoMappa": "Teatro Mercadante, P.zza Matteotti, 1, Cerignola",
+    "costo": "A pagamento",
+    "descrizione": "Crest presenta Come il brutto anatroccolo, quarto e ultimo appuntamento del Teatro Ragazzi all’interno della stagione del Teatro Comunale Mercadante. Lo spettacolo completa un percorso dedicato alle nuove generazioni…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331619.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/04/331614_20260928_111430.jpg",
@@ -2008,19 +2059,18 @@
     "fonteUrl": "https://manfredoniaeventi.com/evento/pranzo-del-1-maggio-con-dj-set-di-daniele-marasco-calamarando-manfredonia-1-maggio-2026/"
   },
   {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/05/331615_20260928_111439.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "L’uomo dal fiore in bocca – Gianni Ciardo e Franco Ferrante",
+    "titolo": "L’UOMO DAL FIORE IN BOCCA",
     "dataTesto": "Gio 06 Mag 2027",
     "dataInizio": "2027-05-06",
     "dataFine": "2027-05-06",
-    "luogo": "Teatro Mercadante",
-    "indirizzoMappa": "Teatro Mercadante, P.zza Matteotti, 1, Cerignola",
-    "costo": "A pagamento",
-    "descrizione": "A chiudere la stagione è L’uomo dal fiore in bocca di Luigi Pirandello, con Gianni Ciardo e Franco Ferrante e la regia dello stesso Ciardo. Un incontro casuale in un bar vicino alla stazione diventa l’occasione per…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331615.html"
+    "luogo": "Teatro Comunale S. Mercadante",
+    "indirizzoMappa": "Teatro Comunale Saverio Mercadante, Piazza G. Matteotti, 1, Cerignola",
+    "costo": "€ 12",
+    "descrizione": "L’UOMO DAL FIORE IN BOCCA presso Teatro Comunale S. Mercadante (Cerignola).",
+    "fonteUrl": "https://www.pugliaculture.it/evento/luomo-dal-fiore-in-bocca/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/",

@@ -246,14 +246,29 @@ DTSTAMP:20261226T000000Z
 DTSTART:20261226T200000Z
 SUMMARY:Aldolà Chivalà – Concerto di Santo Stefano – Andria
 LOCATION:Officina San Domenico – Via Sant’Angelo dei Meli 36\, Andria
-DESCRIPTION:sabato 26 dicembre 2026 · Ore 21:00\nAldolà Chivalà dal vivo
- \, a seguire selezione musicale di o! michello!. L’organizzatore indica 
- 11 €\; verificare la tariffa corrente sulla biglietteria DICE.\nAccesso:
-  11 € indicati dall’organizzatore\nVerifica variazioni\, orari e fonte
-  nella scheda.\nhttps://chesifacerignola.it/eventi/andria-2026-12-26-aldol
- a-chivala-concerto-di-santo-stefano.html
+DESCRIPTION:sabato 26 dicembre 2026 · Ore 21:00\nLive tra poesia e ritmi e
+ lettronici\, seguito da una selezione musicale. Biglietti disponibili su D
+ ICE.\nAccesso: 6 €\nVerifica variazioni\, orari e fonte nella scheda.\nh
+ ttps://chesifacerignola.it/eventi/andria-2026-12-26-aldola-chivala-concert
+ o-di-santo-stefano.html
 URL:https://chesifacerignola.it/eventi/andria-2026-12-26-aldola-chivala-con
  certo-di-santo-stefano.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:andria-2026-12-26-aldola-chivala-e-o-michello@chesifacerignola
+DTSTAMP:20261226T000000Z
+DTSTART:20261226T200000Z
+SUMMARY:Aldolà Chivalà e O! Michello! – Andria
+LOCATION:Officina San Domenico\, Via Sant’Angelo dei Meli 36\, Andria\, B
+ T\, Italia
+DESCRIPTION:sabato 26 dicembre 2026 · Ore 21:00\nSerata pubblicata sul cal
+ endario Nightz. Verifica condizioni di ingresso e disponibilità con il lo
+ cale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte 
+ nella scheda.\nhttps://chesifacerignola.it/eventi/andria-2026-12-26-aldola
+ -chivala-e-o-michello.html
+URL:https://chesifacerignola.it/eventi/andria-2026-12-26-aldola-chivala-e-o
+ -michello.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1416,18 +1431,36 @@ URL:https://chesifacerignola.it/eventi/foggia-2026-12-31-gran-cenone-di-cap
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:manfredonia-2026-12-31-cenone-di-capodanno-2027-calamarando@chesifaceri
+ gnola
+DTSTAMP:20261226T000000Z
+DTSTART:20261231T193000Z
+SUMMARY:Cenone di Capodanno 2027 | Calamarando – Manfredonia
+LOCATION:Calamarando\, Lungomare Nazario Sauro 19\, 71043 Manfredonia (FG)\
+ , FG
+DESCRIPTION:giovedì 31 dicembre 2026 · Ore 20:30\nGiovedì 31 dicembre 20
+ 26\, 𝗖𝗮𝗹𝗮𝗺𝗮𝗿𝗮𝗻𝗱𝗼 𝗙𝗶𝘀𝗵 𝗕
+ 𝗮𝗿 celebra l'arrivo del 2027 con un cenone di San Silvestro sul lung
+ omare di Manfredonia\, tra sapori del mare\, abbinamenti ricercati e music
+ a house.\nAccesso: Gratis\nVerifica variazioni\, orari e fonte nella sched
+ a.\nhttps://chesifacerignola.it/eventi/manfredonia-2026-12-31-cenone-di-ca
+ podanno-2027-calamarando.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-31-cenone-di-cap
+ odanno-2027-calamarando.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:manfredonia-2026-12-31-cenone-di-capodanno-2027-villa-artemide@chesifac
  erignola
 DTSTAMP:20261226T000000Z
 DTSTART:20261231T193000Z
 SUMMARY:Cenone di Capodanno 2027 | Villa Artemide – Manfredonia
 LOCATION:Villa Artemide\, Vicolo dei Noci 2\, 71043 Manfredonia (FG)\, FG
-DESCRIPTION:giovedì 31 dicembre 2026 · Ore 20:30\nPer chi cerca dove fest
- eggiare il Capodanno 2027 a Manfredonia e sul Gargano\, Villa Artemide pro
- pone un cenone di San Silvestro all’insegna della cucina d’autore\, de
- lla musica dal vivo e dell’intrattenimento.\nAccesso: 100 €\nVerifica 
- variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/even
- ti/manfredonia-2026-12-31-cenone-di-capodanno-2027-villa-artemide.html
+DESCRIPTION:giovedì 31 dicembre 2026 · Ore 20:30\nUn cenone d'autore\, mu
+ sica dal vivo e DJ set per festeggiare l'arrivo del 2027.\nAccesso: 100 
+ €\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacer
+ ignola.it/eventi/manfredonia-2026-12-31-cenone-di-capodanno-2027-villa-art
+ emide.html
 URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-31-cenone-di-cap
  odanno-2027-villa-artemide.html
 TRANSP:TRANSPARENT
@@ -1441,31 +1474,31 @@ SUMMARY:Cenone di San Silvestro 2027 | Maiorano Boutique Hotel – Manfredo
  nia
 LOCATION:Maiorano Boutique Hotel\, Viale Eunostides\, 20 – Manfredonia\, 
  Manfredonia\, FG
-DESCRIPTION:giovedì 31 dicembre 2026 · Ore 20:30\nPer chi cerca dove fest
- eggiare il Capodanno 2027 a Manfredonia e sul Gargano\, il Maiorano Boutiq
- ue Hotel\, a Siponto\, propone il Cenone di San Silvestro\, in programma g
- iovedì 31 dicembre 2026.\nAccesso: 120 €\nVerifica variazioni\, orari e
-  fonte nella scheda.\nhttps://chesifacerignola.it/eventi/manfredonia-2026-
- 12-31-cenone-di-san-silvestro-2027-maiorano-boutique-hotel.html
+DESCRIPTION:giovedì 31 dicembre 2026 · Ore 20:30\nUna notte speciale a Si
+ ponto\, tra eleganza\, gastronomia\, musica dal vivo e bollicine\, per sal
+ utare il 2026 e brindare all'arrivo del nuovo anno.\nAccesso: 120 €\nVer
+ ifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.i
+ t/eventi/manfredonia-2026-12-31-cenone-di-san-silvestro-2027-maiorano-bout
+ ique-hotel.html
 URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-31-cenone-di-san
  -silvestro-2027-maiorano-boutique-hotel.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:manfredonia-2026-12-31-gran-gala-di-san-silvestro-regiohotel-manfredi@c
- hesifacerignola
+UID:manfredonia-2026-12-31-gran-gala-di-capodanno-2027-regiohotel-manfredi@
+ chesifacerignola
 DTSTAMP:20261226T000000Z
 DTSTART:20261231T193000Z
-SUMMARY:Gran Galà di San Silvestro – Regiohotel Manfredi – Manfredonia
-LOCATION:Regiohotel Manfredi\, SP 58 km 12\, Manfredonia
-DESCRIPTION:giovedì 31 dicembre 2026 · Ore 20:30\nCenone con la Band Suon
- ovia\, balli e brindisi. Ingresso dalle 20:30\, cena alle 21:00. Info 0884
-  530122.\nAccesso: 120 € adulti\; 80 € bambini 3–11 anni\nVerifica v
- ariazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/event
- i/manfredonia-2026-12-31-gran-gala-di-san-silvestro-regiohotel-manfredi.ht
- ml
+SUMMARY:Gran Galà di Capodanno 2027 | Regiohotel Manfredi – Manfredonia
+LOCATION:Regiohotel Manfredi\, S.P. 58 Manfredonia – San Giovanni Rotondo
+  km 12\, 71043 Manfredonia\, Manfredonia\, FG
+DESCRIPTION:giovedì 31 dicembre 2026 · Ore 20:30\nUna notte di eleganza\,
+  buona cucina e musica dal vivo per festeggiare l'arrivo del 2027.\nAccess
+ o: 120 €\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://che
+ sifacerignola.it/eventi/manfredonia-2026-12-31-gran-gala-di-capodanno-2027
+ -regiohotel-manfredi.html
 URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-31-gran-gala-di-
- san-silvestro-regiohotel-manfredi.html
+ capodanno-2027-regiohotel-manfredi.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1883,6 +1916,22 @@ URL:https://chesifacerignola.it/eventi/foggia-2026-12-31-gran-gala-di-capod
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:foggia-2026-12-31-serata-quiz-il-cervellone-papone-2-0@chesifacerignola
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Serata quiz Il Cervellone – PAPONE 2.0 – Foggia
+LOCATION:PAPONE 2.0\, Foggia
+DESCRIPTION:giovedì 31 dicembre 2026 · Orario da confermare\nQuiz dal viv
+ o Il Cervellone. Orari e modalità di accesso da verificare presso il loca
+ le.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte ne
+ lla scheda.\nhttps://chesifacerignola.it/eventi/foggia-2026-12-31-serata-q
+ uiz-il-cervellone-papone-2-0.html
+URL:https://chesifacerignola.it/eventi/foggia-2026-12-31-serata-quiz-il-cer
+ vellone-papone-2-0.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:manfredonia-2026-12-31-gran-cenone-di-capodanno-2027-grill-event@chesif
  acerignola
 DTSTAMP:20261226T000000Z
@@ -1968,6 +2017,23 @@ DESCRIPTION:giovedì 31 dicembre 2026 · Orario da confermare\nCena spettac
  1-cenone-di-san-silvestro-hawaiian-show-al-wide-bistrot.html
 URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-31-cenone-di-san-s
  ilvestro-hawaiian-show-al-wide-bistrot.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bisceglie-2026-12-31-serata-quiz-il-cervellone-copa-pan-pub@chesifaceri
+ gnola
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Serata quiz Il Cervellone – COPA PAN PUB – Bisceglie
+LOCATION:COPA PAN PUB\, Bisceglie
+DESCRIPTION:giovedì 31 dicembre 2026 · Orario da confermare\nQuiz dal viv
+ o Il Cervellone. Orari e modalità di accesso da verificare presso il loca
+ le.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte ne
+ lla scheda.\nhttps://chesifacerignola.it/eventi/bisceglie-2026-12-31-serat
+ a-quiz-il-cervellone-copa-pan-pub.html
+URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-31-serata-quiz-il-
+ cervellone-copa-pan-pub.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -2328,9 +2394,9 @@ DESCRIPTION:sabato 2 gennaio 2027 · Ore 12:00\nIl primo sabato del 2027 è
   all'insegna della musica al CivicoCinque American Bar di Manfredonia. Sab
  ato 2 gennaio\, 𝗧𝗲𝗼 𝗩𝗮𝗹𝗲𝗻𝘁𝗶𝗻𝗶 torna in
   console con il suo DJ set per accompagnare il primo weekend del nuovo ann
- o.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte nel
- la scheda.\nhttps://chesifacerignola.it/eventi/manfredonia-2027-01-02-dj-s
- et-con-teo-valentini-civicocinque.html
+ o.\nAccesso: Gratis\nVerifica variazioni\, orari e fonte nella scheda.\nht
+ tps://chesifacerignola.it/eventi/manfredonia-2027-01-02-dj-set-con-teo-val
+ entini-civicocinque.html
 URL:https://chesifacerignola.it/eventi/manfredonia-2027-01-02-dj-set-con-te
  o-valentini-civicocinque.html
 TRANSP:TRANSPARENT
@@ -3413,19 +3479,19 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2027-04-12-ahia.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-04-14-come-il-brutto-anatroccolo@chesifacerignola
+UID:cerignola-2027-04-14-come-il-brutto-anatroccolo-crest@chesifacerignola
 DTSTAMP:20261226T000000Z
-DTSTART;VALUE=DATE:20270414
-DTEND;VALUE=DATE:20270415
-SUMMARY:COME IL BRUTTO ANATROCCOLO – Cerignola
-LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
- te\, Piazza G. Matteotti\, 1\, Cerignola
-DESCRIPTION:mercoledì 14 aprile 2027 · Orario da confermare\nCOME IL BRUT
- TO ANATROCCOLO presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso:
-  5 €\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifa
- cerignola.it/eventi/cerignola-2027-04-14-come-il-brutto-anatroccolo.html
+DTSTART:20270414T190000Z
+SUMMARY:Come il brutto anatroccolo – Crest – Cerignola
+LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
+DESCRIPTION:mercoledì 14 aprile 2027 · Ore 21:00\nCrest presenta Come il 
+ brutto anatroccolo\, quarto e ultimo appuntamento del Teatro Ragazzi all
+ ’interno della stagione del Teatro Comunale Mercadante.\nAccesso: A paga
+ mento · importo da verificare\nVerifica variazioni\, orari e fonte nella 
+ scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2027-04-14-come-il-b
+ rutto-anatroccolo-crest.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-04-14-come-il-brutto-
- anatroccolo.html
+ anatroccolo-crest.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -3482,21 +3548,19 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2027-05-01-pranzo-del-1-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca-gianni-ciardo-e-franco-f
- errante@chesifacerignola
+UID:cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca@chesifacerignola
 DTSTAMP:20261226T000000Z
-DTSTART:20270506T190000Z
-SUMMARY:L’uomo dal fiore in bocca – Gianni Ciardo e Franco Ferrante –
-  Cerignola
-LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
-DESCRIPTION:giovedì 6 maggio 2027 · Ore 21:00\nA chiudere la stagione è 
- L’uomo dal fiore in bocca di Luigi Pirandello\, con Gianni Ciardo e Fran
- co Ferrante e la regia dello stesso Ciardo.\nAccesso: A pagamento · impor
- to da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps
- ://chesifacerignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fiore-in-boc
- ca-gianni-ciardo-e-franco-ferrante.html
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:L’UOMO DAL FIORE IN BOCCA – Cerignola
+LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
+ te\, Piazza G. Matteotti\, 1\, Cerignola
+DESCRIPTION:giovedì 6 maggio 2027 · Orario da confermare\nL’UOMO DAL FI
+ ORE IN BOCCA presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso: 1
+ 2 €\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifac
+ erignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fior
- e-in-bocca-gianni-ciardo-e-franco-ferrante.html
+ e-in-bocca.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
