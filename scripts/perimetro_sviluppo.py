@@ -162,8 +162,13 @@ SPORT_RELEASE_RAW = b':100644 100644 16eef2d85cecf73968b29955c96f7033343692f5 b7
 VIGILIA_SERATE_PRESEPE_BRANCH = "sviluppo/vigilia-serate-presepe-20261224"
 VIGILIA_SERATE_PRESEPE_DIFF = "940b5d79d30bfd6ec953164a45f94328bf2776bc667eae35a8d8ca3e719267b0"
 
+# PR #568: esattamente il candidato revisionato, nessuna autorizzazione generale.
+VIEWS_MINIMA_BRANCH = "sviluppo/statistiche-minimi-certificati-20261226"
+VIEWS_MINIMA_DIFF = "cec3e1ad909c5c9cfd6f7da41191460b3331da621d8352a8a929ccf75dfc2de8"
+
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
+    views_minima = branch == VIEWS_MINIMA_BRANCH and hashlib.sha256(raw).hexdigest() == VIEWS_MINIMA_DIFF
     vigilia_serate_presepe = branch == VIGILIA_SERATE_PRESEPE_BRANCH and hashlib.sha256(raw).hexdigest() == VIGILIA_SERATE_PRESEPE_DIFF
     sport_release = branch == SPORT_RELEASE_BRANCH and raw == SPORT_RELEASE_RAW
     creator_reviewed = branch == CREATOR_REVIEWED_BRANCH and raw == CREATOR_REVIEWED_RAW
@@ -218,7 +223,7 @@ def validate_raw(raw, branch=""):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
         if ((path not in ALLOWED and not migration and not counters and not moderation and
-             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit and not rettifiche_ny and not qualita_dic23 and not music_dance and not music_body and not chat_activity and not creator_held and not period_views and not exact_views and not vigilia_data and not creator_reviewed and not sport_release and not vigilia_serate_presepe) or new != "100644" or
+             not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit and not rettifiche_ny and not qualita_dic23 and not music_dance and not music_body and not chat_activity and not creator_held and not period_views and not exact_views and not vigilia_data and not creator_reviewed and not sport_release and not vigilia_serate_presepe and not views_minima) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
                 path in changed):
             raise ValueError("Modifica fuori perimetro: " + repr(path))
@@ -259,7 +264,7 @@ def protected_values(html):
     parser.feed(html)
     return archive, config.group(0), parser.external, parser.protected
 
-def validate_index(before, after, migration=False, chat_activity=False, creator_held=False, period_views=False, exact_views=False):
+def validate_index(before, after, migration=False, chat_activity=False, creator_held=False, period_views=False, exact_views=False, views_minima=False):
     expected = protected_values(before)
     archive, config, external, scripts = protected_values(after)
     if migration:
@@ -281,6 +286,10 @@ def validate_index(before, after, migration=False, chat_activity=False, creator_
         if scripts.count("metrics.js?v=38") != 1:
             raise ValueError("Script contatore esatto non corrispondente al candidato")
         scripts = ["metrics.js?v=37" if src == "metrics.js?v=38" else src for src in scripts]
+    if views_minima:
+        if scripts.count("metrics.js?v=39") != 1:
+            raise ValueError("Script minimo verificato non corrispondente al candidato")
+        scripts = ["metrics.js?v=38" if src == "metrics.js?v=39" else src for src in scripts]
     if expected != (archive, config, external, scripts):
         raise ValueError("Archivio editoriale, configurazione Firebase o script protetti modificati")
 
@@ -296,7 +305,7 @@ def main():
     migration = branch == MIGRATION_BRANCH and hashlib.sha256(raw).hexdigest() == MIGRATION_DIFF
     if "index.html" in changed:
         validate_index(git("show", "origin/main:index.html").decode("utf-8"),
-                       git("show", "HEAD:index.html").decode("utf-8"), migration=migration, chat_activity=(branch == CHAT_ACTIVITY_BRANCH and raw == CHAT_ACTIVITY_RAW), creator_held=(branch == CREATOR_HELD_BRANCH and raw == CREATOR_HELD_RAW), period_views=(branch == VIEWS_PERIOD_BRANCH and raw == VIEWS_PERIOD_RAW), exact_views=(branch == VIEWS_EXACT_BRANCH and raw == VIEWS_EXACT_RAW))
+                       git("show", "HEAD:index.html").decode("utf-8"), migration=migration, chat_activity=(branch == CHAT_ACTIVITY_BRANCH and raw == CHAT_ACTIVITY_RAW), creator_held=(branch == CREATOR_HELD_BRANCH and raw == CREATOR_HELD_RAW), period_views=(branch == VIEWS_PERIOD_BRANCH and raw == VIEWS_PERIOD_RAW), exact_views=(branch == VIEWS_EXACT_BRANCH and raw == VIEWS_EXACT_RAW), views_minima=(branch == VIEWS_MINIMA_BRANCH and hashlib.sha256(raw).hexdigest() == VIEWS_MINIMA_DIFF))
     print("Perimetro sviluppo valido:", ", ".join(sorted(changed)))
 
 if __name__ == "__main__":

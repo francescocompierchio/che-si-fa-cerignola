@@ -175,6 +175,17 @@ class SviluppoScope(unittest.TestCase):
             with self.assertRaises(ValueError):
                 scope.validate_raw(altered, ref)
 
+    def test_views_minima_exact_only(self):
+        candidate = b':100644 100644 b7666dfd4b246a5f159560a19f8ccac386c77852 634d2d11d79fefc9ee217211522a2b9238c3eb43 M\x00.github/workflows/test-frontend.yml\x00:100644 100644 559142b02032ab8db6a927c08838b281d22dd3fb 27989128dfb05957d133a364dedd40968fbe76af M\x00genera_pagine_eventi.js\x00:100644 100644 665fbd7e9a9a6e8c8b4a573a732d28b708b634a9 7f53da9009e8e906fb298b182eed1da61c5db2d9 M\x00index.html\x00:100644 100644 6ee8ae482ca163323c3c015e56290ceca584da1c b190c12033b67e8df76fa3796023cc12b68871f1 M\x00metrics.js\x00:100644 100644 21ef68e40831fd90f903d5d81bdbd5c5ddf7d4a4 ccc520d88d6604b95d643543743b75a368a230eb M\x00public-views.js\x00:100644 100644 9292f0a0afad6397e7f6b39cb9cd0e1754f62efb 23e03dbd755e5f9888492827f438ed242fc1752d M\x00sw.js\x00:100644 100644 6134f1c8a936637be3944d488e8170ab67b4bfdd 6c8487eec5b8213b88111f8e2ae8f352a5e3737c M\x00tests/browser-smoke.cjs\x00:100644 100644 83dd4d216791a2caa428d7c9c2bb47af4e7b8b52 8ebdc360d7feb4444b9b73fe5b3307b11c90282e M\x00tests/visualizzazioni.cjs\x00'
+        branch = scope.VIEWS_MINIMA_BRANCH
+        self.assertEqual(scope.validate_raw(candidate, branch), {'tests/browser-smoke.cjs', 'public-views.js', 'tests/visualizzazioni.cjs', 'genera_pagine_eventi.js', 'index.html', 'metrics.js', '.github/workflows/test-frontend.yml', 'sw.js'})
+        for altered, ref in ((candidate, "sviluppo/altro"),
+                             (candidate.replace(b"ccc520d8", b"deadbeef", 1), branch),
+                             (candidate + raw("ui.css"), branch),
+                             (candidate.replace(b":100644 100644", b":100644 100755", 1), branch)):
+            with self.assertRaises(ValueError):
+                scope.validate_raw(altered, ref)
+
     def test_modes_deletion_rename_and_empty(self):
         for candidate in (raw("index.html", "D", "100644", "000000"), raw("ui.js", "A", "000000", "120000"),
                           raw("index.html", "M", "100644", "100755"), raw("index.html", "R100"),
