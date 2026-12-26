@@ -17,7 +17,7 @@
   </script>
   <script src="app-extras.js?v=5"></script>
   <script src="quick-report.js?v=6"></script>
-  <script src="metrics.js?v=38"></script>
+  <script src="metrics.js?v=39"></script>
 
   <meta charset="UTF-8" />
   <script>
@@ -1889,7 +1889,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
   .views-period-grid strong{font-size:.9rem}
 }
 @media(max-width:600px){
-  .hero:has(.views-periods:not([hidden])) .csf-skyline{width:30%;height:100%;max-height:79px;top:0;bottom:auto}
+  .hero:has(.views-periods:not([hidden])) .csf-skyline{width:30%;height:100%;max-height:65px;top:0;bottom:auto}
 }
 @media(max-width:360px){.views-period-grid small{font-size:.59rem}.views-period-grid strong{font-size:.72rem}}
 </style>
@@ -2363,7 +2363,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
           <p class="views-period-trend">Trend <strong id="views-trend">—</strong></p>
           <details class="views-period-info">
             <summary aria-label="Informazioni sulla rilevazione delle visualizzazioni">ⓘ Info</summary>
-            <p class="views-period-note">Solo visualizzazioni certe, non persone uniche. Oggi da mezzanotte; ultimi 7 e 30 giorni incluso oggi (ora italiana). I periodi con dati incompleti non sono mostrati: non significano zero. Il trend confronta 7 giorni conclusi con i 7 precedenti.</p>
+            <p class="views-period-note">Solo visualizzazioni certe, non persone uniche. Oggi da mezzanotte; ultimi 7 e 30 giorni incluso oggi (ora italiana). Il simbolo ≥ significa almeno: indica il minimo certo quando lo storico è incompleto. I dati non disponibili non significano zero. Il trend confronta 7 giorni conclusi con i 7 precedenti.</p>
           </details>
         </div>
       </section>
@@ -2374,11 +2374,11 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         const grid=document.querySelector(".views-period-grid"),trend=document.getElementById("views-trend");
         if(!grid||!trend||typeof MutationObserver!=="function")return;
         const cells=[...grid.querySelectorAll("strong")];
-        const esatto=el=>/\d/.test(el.textContent);
+        const disponibile=el=>/\d/.test(el.textContent);
         const aggiorna=()=>{
-          for(const cell of cells)cell.parentElement.hidden=!esatto(cell);
-          grid.hidden=!cells.some(esatto);
-          trend.parentElement.hidden=!esatto(trend);
+          for(const cell of cells)cell.parentElement.hidden=!disponibile(cell);
+          grid.hidden=!cells.some(disponibile);
+          trend.parentElement.hidden=!disponibile(trend);
         };
         aggiorna();
         const osserva=new MutationObserver(aggiorna);

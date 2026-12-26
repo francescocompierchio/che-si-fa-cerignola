@@ -1,4 +1,4 @@
-const CACHE_NAME = "chesifa-shell-v114";
+const CACHE_NAME = "chesifa-shell-v115";
 const BASE_PATH = new URL(self.registration.scope).pathname;
 const SHELL_FILES = [
   new URL("", self.registration.scope).href,
@@ -16,10 +16,12 @@ const SHELL_FILES = [
   new URL("metrics.js?v=36", self.registration.scope).href,
   new URL("metrics.js?v=37", self.registration.scope).href,
   new URL("metrics.js?v=38", self.registration.scope).href,
+  new URL("metrics.js?v=39", self.registration.scope).href,
   new URL("public-views.js", self.registration.scope).href,
   new URL("public-views.js?v=32", self.registration.scope).href,
   new URL("public-views.js?v=33", self.registration.scope).href,
   new URL("public-views.js?v=34", self.registration.scope).href,
+  new URL("public-views.js?v=35", self.registration.scope).href,
   new URL("event-page.js", self.registration.scope).href,
   new URL("event-page.js?v=74", self.registration.scope).href,
   new URL("app-extras.js", self.registration.scope).href,
