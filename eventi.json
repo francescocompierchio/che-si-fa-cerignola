@@ -382,6 +382,20 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332989.html"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Trani",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Presepe vivente nel centro storico di Trani sabato 26 e domenica 27 dicembre",
+    "dataTesto": "Dom 27 Dic 2026",
+    "dataInizio": "2026-12-27",
+    "dataFine": "2026-12-27",
+    "luogo": "centro storico di Trani sabato 26 e domenica 27 dicembre Accesso",
+    "indirizzoMappa": "centro storico di Trani sabato 26 e domenica 27 dicembre Accesso, Trani",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Accesso in gruppi ogni venti minuti. Si parte dalla chiesa di San Luigi",
+    "fonteUrl": "https://www.traniviva.it/notizie/presepe-vivente-nel-centro-storico-di-trani-sabato-26-e-domenica-27/"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341860_20261223_182616.jpg",
     "tipoContenuto": "evento",
     "citta": "Andria",
@@ -1923,33 +1937,33 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335536.html"
   },
   {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/331606_20260928_110948.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Cerignola",
-    "categoria": "Famiglie & Bambini",
-    "titolo": "Come il brutto anatroccolo – Crest",
-    "dataTesto": "Mer 14 Apr 2027",
-    "dataInizio": "2027-04-14",
-    "dataFine": "2027-04-14",
-    "luogo": "Teatro Mercadante",
-    "indirizzoMappa": "Teatro Mercadante, P.zza Matteotti, 1, Cerignola",
-    "costo": "A pagamento",
-    "descrizione": "Crest presenta Come il brutto anatroccolo, quarto e ultimo appuntamento del Teatro Ragazzi all’interno della stagione del Teatro Comunale Mercadante. Lo spettacolo completa un percorso dedicato alle nuove generazioni…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331619.html"
-  },
-  {
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "LA VITA È QUANTICA",
+    "titolo": "COME IL BRUTTO ANATROCCOLO",
+    "dataTesto": "Mer 14 Apr 2027",
+    "dataInizio": "2027-04-14",
+    "dataFine": "2027-04-14",
+    "luogo": "Teatro Comunale S. Mercadante",
+    "indirizzoMappa": "Teatro Comunale Saverio Mercadante, Piazza G. Matteotti, 1, Cerignola",
+    "costo": "€ 5",
+    "descrizione": "COME IL BRUTTO ANATROCCOLO presso Teatro Comunale S. Mercadante (Cerignola).",
+    "fonteUrl": "https://www.pugliaculture.it/evento/come-il-brutto-anatroccolo-3/"
+  },
+  {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/04/331614_20260928_111430.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "Kaos. La vita è quantica – Luca Perri",
     "dataTesto": "Sab 17 Apr 2027",
     "dataInizio": "2027-04-17",
     "dataFine": "2027-04-17",
-    "luogo": "Teatro Comunale S. Mercadante",
-    "indirizzoMappa": "Teatro Comunale Saverio Mercadante, Piazza G. Matteotti, 1, Cerignola",
-    "costo": "€ 12",
-    "descrizione": "LA VITA È QUANTICA presso Teatro Comunale S. Mercadante (Cerignola).",
-    "fonteUrl": "https://www.pugliaculture.it/evento/la-vita-e-quantica/"
+    "luogo": "Teatro Mercadante",
+    "indirizzoMappa": "Teatro Mercadante, P.zza Matteotti, 1, Cerignola",
+    "costo": "A pagamento",
+    "descrizione": "Luca Perri conduce il pubblico in Kaos. La vita è quantica, un viaggio tra fisica quantistica e biologia quantistica. Lo spettacolo intreccia scienza, meraviglia e interrogativi sulla realtà, proponendo una divulgazione…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331614.html"
   },
   {
     "tipoContenuto": "evento",
