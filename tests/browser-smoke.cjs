@@ -149,12 +149,12 @@ async function verificaVisualizzazioniPeriodi(browser){
       window.testUpdates=[];window.testAllowed=false;window.CsfMetrics={aggregateAllowed:()=>window.testAllowed};
     });
     await page.goto(site);
-    await page.waitForFunction(()=>document.getElementById("views-today").textContent==="—");
+    await page.waitForFunction(()=>document.getElementById("views-today").textContent==="≥52");
     assert.equal(await page.locator("#total-views-count").textContent(),"2.323");
-    assert.equal(await page.locator("#views-seven").textContent(),"—");
+    assert.equal(await page.locator("#views-seven").textContent(),"≥383");
     assert.equal(await page.locator("#views-thirty").textContent(),"1.079");
     assert.equal(await page.locator("#views-trend").textContent(),"—");
-    assert.ok(await page.locator("#views-today").isHidden()&&await page.locator("#views-seven").isHidden()&&await page.locator("#views-trend").isHidden(),"Dati incompleti non ingombrano la home");
+    assert.ok(await page.locator("#views-today").isVisible()&&await page.locator("#views-seven").isVisible()&&await page.locator("#views-trend").isHidden(),"Minimi certi visibili, trend incompleto nascosto");
     assert.ok(await page.locator("#views-thirty").isVisible()&&await page.locator("#total-views-count").isVisible(),"Dati certi e cumulativo restano visibili");
     assert.ok(await page.locator(".views-period-note").isHidden(),"La spiegazione non deve occupare la home");
     await page.locator(".views-period-info summary").click();
@@ -166,7 +166,7 @@ async function verificaVisualizzazioniPeriodi(browser){
     for(const width of [320,360,393,430,601,768,1024,1366]){
       await page.setViewportSize({width,height:852});
       const rects=await page.locator(".views-period-grid>div:visible").evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,scroll:el.scrollWidth,client:el.clientWidth};}));
-      assert.equal(rects.length,1);assert.ok(rects.every(r=>r.left>=0&&r.right<=width&&r.top===rects[0].top&&r.scroll<=r.client),"Periodi fuori schermo "+width);
+      assert.equal(rects.length,3);assert.ok(rects.every(r=>r.left>=0&&r.right<=width&&r.top===rects[0].top&&r.scroll<=r.client),"Periodi fuori schermo "+width);
       const layout=await page.evaluate(()=>{
         const bounds=sel=>{const r=document.querySelector(sel).getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};};
         const text=document.createRange();text.selectNodeContents(document.querySelector(".hero h1"));
@@ -176,7 +176,7 @@ async function verificaVisualizzazioniPeriodi(browser){
       const {period,skyline,badges}=layout;
       if(width>=1100)assert.ok(period.left>=badges.right-1&&Math.abs((period.top+period.bottom)-(badges.top+badges.bottom))<=8,"Fascia allineata ai badge desktop "+width+" "+JSON.stringify(layout));else assert.ok(period.top>=badges.bottom,"La fascia non deve coprire i badge "+width);
       assert.ok(period.bottom-period.top<=32,"Fascia mensile troppo alta "+width+" "+JSON.stringify(layout));
-      assert.ok(period.right-period.left<Math.min(width-20,240),"Fascia mensile non compatta "+width);
+      assert.ok(period.right-period.left<=Math.min(width-20,320),"Fascia mensile non compatta "+width);
       assert.ok(period.right<=skyline.left+1||period.top>=skyline.bottom-1,"Fascia sovrapposta alla cattedrale "+width+" "+JSON.stringify(layout));
       assert.ok(layout.decorative&&layout.pointer==="none","La decorazione non deve intercettare tap o lettori schermo");
       assert.ok(layout.titleRight<=skyline.left+1,"Il Duomo non deve coprire il titolo "+width+" "+JSON.stringify(layout));
@@ -195,14 +195,14 @@ async function verificaVisualizzazioniPeriodi(browser){
     }));
     assert.equal(await page.locator("#views-today").textContent(),"4");
     assert.ok(await page.locator("#views-today").isVisible(),"Ricompare il giorno completo");
-    assert.equal(await page.locator("#views-seven").textContent(),"—");
-    assert.ok(await page.locator("#views-seven").isHidden());
+    assert.equal(await page.locator("#views-seven").textContent(),"≥135");
+    assert.ok(await page.locator("#views-seven").isVisible());
     await page.evaluate(()=>window.testPeriodData("2026-12-24T11:00:00Z",961,{
       meta:{startedAt:Date.parse("2026-12-23T18:00:00Z"),baseline:956},tracked:4,
       hours:{[Math.floor(Date.parse("2026-12-24T08:00:00Z")/3600000)]:4}
     }));
-    assert.equal(await page.locator("#views-today").textContent(),"—","Non attribuire al giorno aperture legacy non datate");
-    assert.ok(await page.locator("#views-today").isHidden());
+    assert.equal(await page.locator("#views-today").textContent(),"≥4","Non attribuire al giorno aperture legacy non datate");
+    assert.ok(await page.locator("#views-today").isVisible());
     await page.evaluate(()=>window.testPeriodData("2026-12-25T00:01:00Z",960,{
       meta:{startedAt:Date.parse("2026-12-23T18:00:00Z"),baseline:956},tracked:4,
       hours:{[Math.floor(Date.parse("2026-12-24T08:00:00Z")/3600000)]:4}
@@ -229,7 +229,7 @@ async function verificaVisualizzazioniPeriodi(browser){
     });
     assert.equal(await page.locator("#views-trend").textContent(),"—","Nessun trend approssimato");
     assert.ok(await page.locator("#views-trend").isHidden());
-    console.log("OK contatori periodo: solo cifre esatte, storico incompleto, mezzanotte, consenso, aggiornamento live, 320–1366 px.");
+    console.log("OK contatori periodo: cifre esatte e minimi certi, storico incompleto, mezzanotte, consenso, aggiornamento live, 320–1366 px.");
   }finally{await page.close();}
 }
 

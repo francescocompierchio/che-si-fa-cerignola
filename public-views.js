@@ -95,7 +95,12 @@
     }
     return {today,day:since(today),week:since(weekStart),month:since(monthStart),trend};
   }
-  function creaRegistratorePeriodi(db,increment,permesso,visibile,mostra,clock=Date.now){
+  function formatPeriod(r,fmt=n=>n.toLocaleString("it-IT")){
+    if(!r||!valid(r.low)||!valid(r.high)||r.low>r.high)return {text:"—",title:"Dati non disponibili"};
+    if(r.low===r.high)return {text:fmt(r.low),title:fmt(r.low)+" visualizzazioni registrate"};
+    return {text:"≥"+fmt(r.low),title:"Almeno "+fmt(r.low)+" visualizzazioni certe; storico incompleto"};
+  }
+  function creaRegistratorePeriodi(db,increment,permesso,visibile,mostra,clock=Date.now,attendi=ms=>new Promise(r=>setTimeout(r,ms))){
     let meta=null,offset=null,period=null;let readyMeta=false,readyOffset=false;
     let risolvi;const ready=new Promise(r=>{risolvi=r;});
     const check=()=>{if(readyMeta&&readyOffset)risolvi();};
@@ -127,7 +132,7 @@
       if(!permesso()||!visibile())return null;
       if(!meta||!valid(meta.startedAt)||!valid(meta.baseline)||offset===null)return false;
       const hour=()=>String(Math.floor((clock()+offset)/HOUR));
-      for(let attempt=0;attempt<2;attempt++){
+      for(let attempt=0;attempt<3;attempt++){
         const key=hour();
         try{
           await db.ref("statistiche").update({
@@ -140,7 +145,10 @@
           // Un diniego atomico non ha incrementato il totale. Ripiega sul
           // contatore preesistente, mai su errori di rete di esito incerto.
           if(!/permission[_ -]?denied/i.test(String(e?.code||e?.message||"")))throw e;
-          if(attempt===0&&hour()!==key&&permesso()&&visibile())continue;
+          if(!permesso()||!visibile())return null;
+          // Il clock del server o una regola può causare un diniego transitorio.
+          // Un diniego è atomico: ritentare è sicuro, nessun incremento doppio.
+          if(attempt<2){await attendi(150*(attempt+1));if(!permesso()||!visibile())return null;continue;}
           return false;
         }
       }
@@ -177,7 +185,7 @@
   conn.on("value",s=>{connesso=s.val()===true;render();if(connesso)void aggiorna();},e=>{connesso=false;render();avvisa(e);});
   return {aggiorna};
 }
-  if(typeof module==="object"&&module.exports){module.exports=creaVisualizzazioni;module.exports.totaleVisualizzazioni=totaleVisualizzazioni;module.exports.periods=periods;module.exports.dayStart=dayStart;module.exports.creaRegistratorePeriodi=creaRegistratorePeriodi;return;}
+  if(typeof module==="object"&&module.exports){module.exports=creaVisualizzazioni;module.exports.totaleVisualizzazioni=totaleVisualizzazioni;module.exports.periods=periods;module.exports.formatPeriod=formatPeriod;module.exports.dayStart=dayStart;module.exports.creaRegistratorePeriodi=creaRegistratorePeriodi;return;}
   if(root.CsfPublicViews)return;
   const pubblico=location.hostname==="chesifacerignola.it" ||
     (location.hostname==="francescocompierchio.github.io"&&location.pathname.startsWith("/che-si-fa-cerignola/"));
@@ -197,8 +205,8 @@
     if(!result)return;
     const cell=(id,r)=>{
       const el=document.getElementById(id);
-      el.textContent=r&&r.low===r.high?fmt(r.low):"—";
-      el.title=r&&r.low===r.high?"Visualizzazioni registrate":"Dati storici non sufficienti per un totale esatto";
+      const value=formatPeriod(r,fmt);
+      el.textContent=value.text;el.title=value.title;el.setAttribute("aria-label",value.title);
     };
     cell("views-today",result.day);cell("views-seven",result.week);cell("views-thirty",result.month);
     const t=result.trend,sign=n=>(n>0?"+":"")+fmt(n)+"%";

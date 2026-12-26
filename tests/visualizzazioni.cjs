@@ -28,7 +28,14 @@ async function verificaVisualizzazioni(crea,assert){
 }
 verificaVisualizzazioni(crea,assert.ok).then(()=>console.log("OK: visualizzazioni, admin, rifiuto, retry, lettura e riconnessioni")).catch(e=>{console.error(e);process.exitCode=1;});
 
-const {periods,dayStart,creaRegistratorePeriodi}=crea;
+const {periods,dayStart,creaRegistratorePeriodi,formatPeriod}=crea;
+const plain=String;
+assert.equal(formatPeriod({low:29,high:39},plain).text,"≥29");
+assert.equal(formatPeriod({low:0,high:2},plain).text,"≥0");
+assert.equal(formatPeriod({low:4,high:4},plain).text,"4");
+assert.equal(formatPeriod({low:0,high:0},plain).text,"0");
+assert.equal(formatPeriod(null,plain).text,"—");
+assert.equal(formatPeriod({low:4,high:3},plain).text,"—");
 const stamp=s=>Date.parse(s),hour=s=>String(Math.floor(stamp(s)/3600000));
 const now=stamp("2026-12-23T18:05:00Z");
 const anchors=[
@@ -80,7 +87,8 @@ assert.deepEqual(p.day,{low:0,high:0},"zero soltanto verificato");
 async function recorderTests(){
   let allowed=true,visible=true,writes=[],error=null;const callbacks={};
   const db={ref(path){return {on(t,cb,err){callbacks[path]={cb,err};},update:async payload=>{writes.push(payload);if(error)throw error;}};}};
-  const r=creaRegistratorePeriodi(db,n=>({".sv":{increment:n}}),()=>allowed,()=>visible,null,()=>now);
+  let retry=0;
+  const r=creaRegistratorePeriodi(db,n=>({".sv":{increment:n}}),()=>allowed,()=>visible,null,()=>now,async()=>{retry++;});
   callbacks[".info/serverTimeOffset"].cb({val:()=>0});
   callbacks["statistiche/periodiVisualizzazioni/meta"].cb({val:()=>({startedAt:now-1000,baseline:1})});
   assert.equal(await r.register(),true);
@@ -88,9 +96,15 @@ async function recorderTests(){
   allowed=false;assert.equal(await r.register(),null);assert.equal(writes.length,1);allowed=true;
   visible=false;assert.equal(await r.register(),null);visible=true;
   error={code:"PERMISSION_DENIED"};assert.equal(await r.register(),false);
+  assert.equal(retry,2);assert.equal(writes.length,4,"due tentativi aggiuntivi solo dopo diniego atomico");
+  let recovered=0;
+  const transient=creaRegistratorePeriodi(db,n=>({".sv":{increment:n}}),()=>allowed,()=>visible,null,()=>now,async()=>{recovered++;error=null;});
+  callbacks[".info/serverTimeOffset"].cb({val:()=>0});
+  callbacks["statistiche/periodiVisualizzazioni/meta"].cb({val:()=>({startedAt:now-1000,baseline:1})});
+  assert.equal(await transient.register(),true);assert.equal(recovered,1,"diniego transitorio recuperato senza contatore legacy");
   error={code:"NETWORK_ERROR"};await assert.rejects(r.register());
   callbacks["statistiche/periodiVisualizzazioni/meta"].cb({val:()=>null});error=null;
-  assert.equal(await r.register(),false);
+  assert.equal(await transient.register(),false);
   console.log("OK finestre civili, DST, storico, legacy, crescita, consenso, fallback atomico");
 }
 recorderTests().catch(e=>{console.error(e);process.exitCode=1;});
