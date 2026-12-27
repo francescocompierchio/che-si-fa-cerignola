@@ -616,6 +616,23 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-28-laboratorio-di-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:orta-nova-2026-12-28-casa-di-babbo-natale@chesifacerignola
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261230
+SUMMARY:Casa di Babbo Natale – Orta Nova
+LOCATION:Palazzo ex Gesuitico\, piano terra\, Orta Nova\, Puglia
+DESCRIPTION:lunedì 28 dicembre 2026 – martedì 29 dicembre 2026 · Ore 1
+ 8:00\nPer due serate\, il 28 e 29 dicembre 2026\, il piano terra del Palaz
+ zo ex Gesuitico di Orta Nova ospita la Casa di Babbo Natale\, allestita da
+ lla Pro Loco APS di Orta Nova.\nAccesso: Prezzo da verificare\nVerifica va
+ riazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi
+ /orta-nova-2026-12-28-casa-di-babbo-natale.html
+URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-28-casa-di-babbo-n
+ atale.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:orta-nova-2026-12-28-concorso-il-presepe@chesifacerignola
 DTSTAMP:20261227T000000Z
 DTSTART:20261228T173000Z
@@ -845,6 +862,22 @@ DESCRIPTION:martedì 29 dicembre 2026 · Ore 21:00\nLa manifestazione "Cicc
  nti/orta-nova-2026-12-29-ciccio-riccio-tour-2026.html
 URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-29-ciccio-riccio-t
  our-2026.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barletta-2026-12-29-nick-the-freak-live@chesifacerignola
+DTSTAMP:20261227T000000Z
+DTSTART:20261229T203000Z
+SUMMARY:Nick The Freak live – Barletta
+LOCATION:Caffè Letterario\, Via Geremia di Scanno 94\, Barletta\, BT\, Ita
+ lia
+DESCRIPTION:martedì 29 dicembre 2026 · Ore 21:30\nSerata pubblicata sul c
+ alendario Nightz. Verifica condizioni di ingresso e disponibilità con il 
+ locale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e font
+ e nella scheda.\nhttps://chesifacerignola.it/eventi/barletta-2026-12-29-ni
+ ck-the-freak-live.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-29-nick-the-freak-l
+ ive.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -3300,19 +3333,19 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-04-14-come-il-brutto-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-04-17-la-vita-e-quantica@chesifacerignola
+UID:cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri@chesifacerignol
+ a
 DTSTAMP:20261227T000000Z
-DTSTART;VALUE=DATE:20270417
-DTEND;VALUE=DATE:20270418
-SUMMARY:LA VITA È QUANTICA – Cerignola
-LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
- te\, Piazza G. Matteotti\, 1\, Cerignola
-DESCRIPTION:sabato 17 aprile 2027 · Orario da confermare\nLA VITA È QUANT
- ICA presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso: 12 €\nVe
- rifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.
- it/eventi/cerignola-2027-04-17-la-vita-e-quantica.html
-URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-la-vita-e-quant
- ica.html
+DTSTART:20270417T190000Z
+SUMMARY:Kaos. La vita è quantica – Luca Perri – Cerignola
+LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
+DESCRIPTION:sabato 17 aprile 2027 · Ore 21:00\nLuca Perri conduce il pubbl
+ ico in Kaos. La vita è quantica\, un viaggio tra fisica quantistica e bio
+ logia quantistica.\nAccesso: A pagamento · importo da verificare\nVerific
+ a variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/ev
+ enti/cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-kaos-la-vita-e-
+ quantica-luca-perri.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -3353,21 +3386,19 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2027-05-01-pranzo-del-1-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca-gianni-ciardo-e-franco-f
- errante@chesifacerignola
+UID:cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca@chesifacerignola
 DTSTAMP:20261227T000000Z
-DTSTART:20270506T190000Z
-SUMMARY:L’uomo dal fiore in bocca – Gianni Ciardo e Franco Ferrante –
-  Cerignola
-LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
-DESCRIPTION:giovedì 6 maggio 2027 · Ore 21:00\nA chiudere la stagione è 
- L’uomo dal fiore in bocca di Luigi Pirandello\, con Gianni Ciardo e Fran
- co Ferrante e la regia dello stesso Ciardo.\nAccesso: A pagamento · impor
- to da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps
- ://chesifacerignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fiore-in-boc
- ca-gianni-ciardo-e-franco-ferrante.html
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:L’UOMO DAL FIORE IN BOCCA – Cerignola
+LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
+ te\, Piazza G. Matteotti\, 1\, Cerignola
+DESCRIPTION:giovedì 6 maggio 2027 · Orario da confermare\nL’UOMO DAL FI
+ ORE IN BOCCA presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso: 1
+ 2 €\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifac
+ erignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fior
- e-in-bocca-gianni-ciardo-e-franco-ferrante.html
+ e-in-bocca.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
