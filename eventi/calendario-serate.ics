@@ -8,56 +8,39 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:barletta-2026-12-27-jam-session@chesifacerignola
-DTSTAMP:20261227T000000Z
-DTSTART:20261227T180000Z
-SUMMARY:Jam Session – Barletta
+UID:andria-2026-12-28-lipso-friends-live-battle-e-dj-set@chesifacerignola
+DTSTAMP:20261228T000000Z
+DTSTART:20261228T193000Z
+SUMMARY:Lipso & Friends – Live\, battle e DJ set – Andria
+LOCATION:Officina San Domenico – Via Sant’Angelo dei Meli 36\, Andria
+DESCRIPTION:lunedì 28 dicembre 2026 · Ore 20:30\nLipso con la band\, Puni
+ \, Sip.for.nell e la battle GKEY. Selezione musicale di Andrisound. Per i 
+ soci l’ingresso è gratuito.\nAccesso: Ingresso riservato ai soci\nVerif
+ ica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/
+ eventi/andria-2026-12-28-lipso-friends-live-battle-e-dj-set.html
+URL:https://chesifacerignola.it/eventi/andria-2026-12-28-lipso-friends-live
+ -battle-e-dj-set.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barletta-2026-12-28-dirty-harry-live@chesifacerignola
+DTSTAMP:20261228T000000Z
+DTSTART:20261228T203000Z
+SUMMARY:Dirty Harry live – Barletta
 LOCATION:Caffè Letterario\, Via Geremia di Scanno 94\, Barletta\, BT\, Ita
  lia
-DESCRIPTION:domenica 27 dicembre 2026 · Ore 19:00\nSerata pubblicata sul c
- alendario Nightz. Verifica condizioni di ingresso e disponibilità con il 
- locale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e font
- e nella scheda.\nhttps://chesifacerignola.it/eventi/barletta-2026-12-27-ja
- m-session.html
-URL:https://chesifacerignola.it/eventi/barletta-2026-12-27-jam-session.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:andria-2026-12-27-mastercek-90-festival-edition-dance-anni-90-e-2000@ch
- esifacerignola
-DTSTAMP:20261227T000000Z
-DTSTART:20261227T200000Z
-SUMMARY:Mastercek 90 Festival Edition – Dance anni 90 e 2000 – Andria
-LOCATION:Largo Torneo\, Andria
-DESCRIPTION:domenica 27 dicembre 2026 · Ore 21:00\nUna serata in largo Tor
- neo con i successi dance degli anni Novanta e Duemila\, dal programma radi
- ofonico Mastercek90 di Ritmo80.\nAccesso: Prezzo da verificare\nVerifica v
- ariazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/event
- i/andria-2026-12-27-mastercek-90-festival-edition-dance-anni-90-e-2000.htm
- l
-URL:https://chesifacerignola.it/eventi/andria-2026-12-27-mastercek-90-festi
- val-edition-dance-anni-90-e-2000.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:barletta-2026-12-27-motel-money-the-doors-tribute@chesifacerignola
-DTSTAMP:20261227T000000Z
-DTSTART:20261227T203000Z
-SUMMARY:Motel Money – The Doors Tribute – Barletta
-LOCATION:Saint Patrick Irish Pub\, Via Cialdini 15/17\, Barletta\, BT\, Ita
- lia
-DESCRIPTION:domenica 27 dicembre 2026 · Ore 21:30\nSerata pubblicata sul c
- alendario Nightz. Verifica condizioni di ingresso e disponibilità con il 
- locale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e font
- e nella scheda.\nhttps://chesifacerignola.it/eventi/barletta-2026-12-27-mo
- tel-money-the-doors-tribute.html
-URL:https://chesifacerignola.it/eventi/barletta-2026-12-27-motel-money-the-
- doors-tribute.html
+DESCRIPTION:lunedì 28 dicembre 2026 · Ore 21:30\nSerata pubblicata sul ca
+ lendario Nightz. Verifica condizioni di ingresso e disponibilità con il l
+ ocale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte
+  nella scheda.\nhttps://chesifacerignola.it/eventi/barletta-2026-12-28-dir
+ ty-harry-live.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-28-dirty-harry-live
+ .html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-27-finesse-picca-mars@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261227T210000Z
 DTEND:20261228T010000Z
 SUMMARY:Finesse – Picca & Mars – Barletta
@@ -74,91 +57,8 @@ URL:https://chesifacerignola.it/eventi/barletta-2026-12-27-finesse-picca-ma
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:barletta-2026-12-26-alma-latina-night-plaza-barletta@chesifacerignola
-DTSTAMP:20261227T000000Z
-DTSTART:20261226T220000Z
-DTEND:20261227T023000Z
-SUMMARY:Alma Latina Night – Plaza Barletta – Barletta
-LOCATION:Plaza – Piazza Marina\, 7\, Barletta
-DESCRIPTION:sabato 26 dicembre 2026 – domenica 27 dicembre 2026 · Ore 23
- :00–03:30 del 27/12\nSerata Alma Latina Night al Plaza. Registrandosi ne
- lla lista dell'organizzatore su Eventbrite si accede alla tariffa ridotta 
- di 10 € con un drink alcolico incluso. Condizioni di accesso ordinario d
- a verificare.\nAccesso: 10 € con drink in lista ridotta\nVerifica variaz
- ioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/bar
- letta-2026-12-26-alma-latina-night-plaza-barletta.html
-URL:https://chesifacerignola.it/eventi/barletta-2026-12-26-alma-latina-nigh
- t-plaza-barletta.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:trani-2026-12-27-la-uascezza-con-francesco-roccia@chesifacerignola
-DTSTAMP:20261227T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:La Uascezza con Francesco Roccia – Trani
-LOCATION:Bubbles\, Piazza della Repubblica\, Trani\, BT\, Italia
-DESCRIPTION:domenica 27 dicembre 2026 · Orario da confermare\nSerata pubbl
- icata sul calendario Nightz. Verifica condizioni di ingresso e disponibili
- tà con il locale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, o
- rari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/trani-2026-
- 12-27-la-uascezza-con-francesco-roccia.html
-URL:https://chesifacerignola.it/eventi/trani-2026-12-27-la-uascezza-con-fra
- ncesco-roccia.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:bisceglie-2026-12-26-tussy-opening-party@chesifacerignola
-DTSTAMP:20261227T000000Z
-DTSTART:20261226T225900Z
-DTEND:20261227T033000Z
-SUMMARY:Tussy Opening Party – Bisceglie
-LOCATION:Vyra Club – Via M.R. Imbriani\, 340\, Bisceglie
-DESCRIPTION:sabato 26 dicembre 2026 – domenica 27 dicembre 2026 · Ore 23
- :59–04:30 del 27/12\nOpening party del format Tussy al Vyra Club. Apertu
- ra cancelli ore 23:45. La biglietteria indica ingresso a partire dai 21 an
- ni e biglietto con una consumazione inclusa.\nAccesso: Da 21\,50 € secon
- do la biglietteria\nVerifica variazioni\, orari e fonte nella scheda.\nhtt
- ps://chesifacerignola.it/eventi/bisceglie-2026-12-26-tussy-opening-party.h
- tml
-URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-26-tussy-opening-p
- arty.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:andria-2026-12-28-lipso-friends-live-battle-e-dj-set@chesifacerignola
-DTSTAMP:20261227T000000Z
-DTSTART:20261228T193000Z
-SUMMARY:Lipso & Friends – Live\, battle e DJ set – Andria
-LOCATION:Officina San Domenico – Via Sant’Angelo dei Meli 36\, Andria
-DESCRIPTION:lunedì 28 dicembre 2026 · Ore 20:30\nLipso con la band\, Puni
- \, Sip.for.nell e la battle GKEY. Selezione musicale di Andrisound. Per i 
- soci l’ingresso è gratuito.\nAccesso: Ingresso riservato ai soci\nVerif
- ica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/
- eventi/andria-2026-12-28-lipso-friends-live-battle-e-dj-set.html
-URL:https://chesifacerignola.it/eventi/andria-2026-12-28-lipso-friends-live
- -battle-e-dj-set.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:barletta-2026-12-28-dirty-harry-live@chesifacerignola
-DTSTAMP:20261227T000000Z
-DTSTART:20261228T203000Z
-SUMMARY:Dirty Harry live – Barletta
-LOCATION:Caffè Letterario\, Via Geremia di Scanno 94\, Barletta\, BT\, Ita
- lia
-DESCRIPTION:lunedì 28 dicembre 2026 · Ore 21:30\nSerata pubblicata sul ca
- lendario Nightz. Verifica condizioni di ingresso e disponibilità con il l
- ocale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte
-  nella scheda.\nhttps://chesifacerignola.it/eventi/barletta-2026-12-28-dir
- ty-harry-live.html
-URL:https://chesifacerignola.it/eventi/barletta-2026-12-28-dirty-harry-live
- .html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:barletta-2026-12-29-nick-the-freak-live@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261229T203000Z
 SUMMARY:Nick The Freak live – Barletta
 LOCATION:Caffè Letterario\, Via Geremia di Scanno 94\, Barletta\, BT\, Ita
@@ -175,7 +75,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-29-serata-quiz-il-cervellone-spritzzeria@chesifacer
  ignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Serata quiz Il Cervellone – SPRITZZERIA – Manfredonia
@@ -191,7 +91,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:andria-2026-12-30-karaok-con-pedro-all-officina@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261230T203000Z
 SUMMARY:KaraOK con Pedro all’Officina – Andria
 LOCATION:Officina San Domenico – Via Sant’Angelo dei Meli 36\, Andria
@@ -207,7 +107,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-30-serata-quiz-il-cervellone-gold-fashion@chesifaceri
  gnola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Serata quiz Il Cervellone – GOLD FASHION – Cerignola
@@ -224,7 +124,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-30-serata-quiz-il-cervellone-umami-pizza@chesifacerign
  ola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Serata quiz Il Cervellone – UMAMI PIZZA – Barletta
@@ -241,7 +141,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-31-dante-s-christmas-fest-festa-di-fine-anno-in-via-dant
  e@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261231T100000Z
 DTEND:20261231T183000Z
 SUMMARY:Dante’s Christmas Fest – Festa di fine anno in via Dante – Fo
@@ -260,7 +160,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-31-gran-cenone-di-capodanno-con-musica-al-covo-delle-s
  irene@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261231T190000Z
 SUMMARY:Gran cenone di Capodanno con musica al Covo delle Sirene – Barlet
  ta
@@ -279,7 +179,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-31-gran-cenone-di-capodanno-con-delitto-tettuccio@ches
  ifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261231T193000Z
 SUMMARY:Gran Cenone di Capodanno con Delitto – Tettuccio – Barletta
 LOCATION:Tettuccio – Via del Duomo\, 16 - 76121 Barletta (BT)
@@ -295,7 +195,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-31-gran-cenone-di-capodanno-con-delitto-da-italo-1966@ch
  esifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261231T193000Z
 SUMMARY:Gran Cenone di Capodanno con Delitto – Da Italo 1966 – Foggia
 LOCATION:Da Italo 1966 – Via Fiume\, 6 - 71121 Foggia (FG)
@@ -311,7 +211,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-31-cenone-di-capodanno-2027-calamarando@chesifaceri
  gnola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261231T193000Z
 SUMMARY:Cenone di Capodanno 2027 | Calamarando – Manfredonia
 LOCATION:Calamarando\, Lungomare Nazario Sauro 19\, 71043 Manfredonia (FG)\
@@ -330,7 +230,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-31-cenone-di-capodanno-2027-villa-artemide@chesifac
  erignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261231T193000Z
 SUMMARY:Cenone di Capodanno 2027 | Villa Artemide – Manfredonia
 LOCATION:Villa Artemide\, Vicolo dei Noci 2\, 71043 Manfredonia (FG)\, FG
@@ -346,7 +246,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-31-cenone-di-san-silvestro-2027-maiorano-boutique-h
  otel@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261231T193000Z
 SUMMARY:Cenone di San Silvestro 2027 | Maiorano Boutique Hotel – Manfredo
  nia
@@ -365,7 +265,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-31-gran-gala-di-capodanno-2027-regiohotel-manfredi@
  chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261231T193000Z
 SUMMARY:Gran Galà di Capodanno 2027 | Regiohotel Manfredi – Manfredonia
 LOCATION:Regiohotel Manfredi\, S.P. 58 Manfredonia – San Giovanni Rotondo
@@ -381,7 +281,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:trani-2026-12-31-illumina-gran-gala-di-capodanno@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261231T193000Z
 SUMMARY:Illumina – Gran Galà di Capodanno – Trani
 LOCATION:Villa Santelia – Contrada Santa Maria\, Trani
@@ -396,7 +296,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2026-12-31-cenone-di-san-silvestro-con-musica-live-remi@chesi
  facerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261231T193000Z
 SUMMARY:Cenone di San Silvestro con musica live – Remì – Bisceglie
 LOCATION:Remì – Cucina per vocazione – Via Giovanni Bovio 80\, Biscegl
@@ -412,7 +312,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2026-12-31-cenone-di-san-silvestro-e-dj-set@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261231T193000Z
 SUMMARY:Cenone di San Silvestro e DJ set – Bisceglie
 LOCATION:Meduza – Via Porto 27\, Bisceglie
@@ -427,7 +327,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:san-giovanni-rotondo-2026-12-31-cenone-di-capodanno-2027-con-matteo-mar
  asco-al-sax@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261231T193000Z
 SUMMARY:Cenone di Capodanno 2027 con Matteo Marasco al sax – San Giovanni
   Rotondo
@@ -448,7 +348,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-31-black-white-party-atrio-22@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261231T200000Z
 SUMMARY:Black & White Party – Atrio22 – Barletta
 LOCATION:Atrio22 – Via Leonardo da Vinci 15\, Barletta
@@ -463,7 +363,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:trani-2026-12-31-billionaire-night-capodanno@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261231T200000Z
 SUMMARY:Billionaire Night – Capodanno – Trani
 LOCATION:Gota – Lungomare Cristoforo Colombo 17/25\, Trani
@@ -477,7 +377,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:trani-2026-12-31-capodanno-al-labosan-sushi-bar@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261231T200000Z
 SUMMARY:Capodanno al Labosan Sushi Bar – Trani
 LOCATION:Labosan Sushi Bar – Via San Giorgio 48\, Trani
@@ -493,7 +393,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:trani-2026-12-31-cenone-di-san-silvestro-momo-masseria-urbana@chesiface
  rignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261231T200000Z
 SUMMARY:Cenone di San Silvestro – Momò Masseria Urbana – Trani
 LOCATION:Momò Masseria Urbana – Piazza Gradenigo 5\, Trani
@@ -509,7 +409,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2026-12-31-cenone-con-musica-dal-vivo-happy-days@chesifacerig
  nola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261231T200000Z
 SUMMARY:Cenone con musica dal vivo – Happy Days – Bisceglie
 LOCATION:Happy Days – Via Sant'Andrea 207\, Bisceglie
@@ -525,7 +425,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2026-12-31-gran-cenone-di-san-silvestro-con-dj-pamix-al-salse
  llo@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261231T200000Z
 SUMMARY:Gran cenone di San Silvestro con DJ Pamix al Salsello – Bisceglie
 LOCATION:Ristorante Hotel Salsello – Via Vito Siciliani 41/42\, Bisceglie
@@ -543,7 +443,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2026-12-31-new-year-s-eve-capodanno-2027-al-divine-club@chesi
  facerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261231T203000Z
 DTEND:20270101T030000Z
 SUMMARY:Red Carpet – Capodanno al Divine Club – Bisceglie
@@ -562,7 +462,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-31-la-notte-di-hermes-cenone-di-capodanno-2027@chesif
  acerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270102
 SUMMARY:La Notte di Hermes – Cenone di Capodanno 2027 – Cerignola
@@ -584,7 +484,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cerignola-2026-12-31-shadow-gold-gran-gala-di-capodanno-2027-ade@chesif
  acerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270102
 SUMMARY:Shadow & Gold – Gran Galà di Capodanno 2027 – ADE – Cerignol
@@ -607,7 +507,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:san-ferdinando-di-puglia-2026-12-31-capodanno-in-piazza@chesifacerignol
  a
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Capodanno in Piazza – Piazza della Costituzione – San Ferdinand
@@ -625,7 +525,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:canosa-di-puglia-2026-12-31-gran-cenone-di-san-silvestro-al-twins-con-d
  j-armando-distefano@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Gran cenone di San Silvestro al Twins’ con DJ Armando Distefano 
@@ -643,7 +543,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:margherita-di-savoia-2026-12-31-veglione-di-capodanno-con-pernottamento
  -da-ciccio-bacco@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Veglione di Capodanno con pernottamento da Ciccio Bacco – Margher
@@ -663,7 +563,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2026-12-31-luma-new-year-s-eve@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20261231T225900Z
 SUMMARY:Luma – New Year’s Eve – Barletta
 LOCATION:Luma Club – Viale Regina Elena 100\, Barletta
@@ -679,7 +579,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-31-cenone-di-san-silvestro-con-dj-set-a-villa-giannini@c
  hesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Cenone di San Silvestro con DJ set a Villa Giannini – Foggia
@@ -696,7 +596,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-31-gran-gala-di-capodanno-cenone-spettacolo-con-leonardo
  -cici@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Gran Galà di Capodanno – Cenone spettacolo con Leonardo Cici –
@@ -716,7 +616,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:foggia-2026-12-31-serata-quiz-il-cervellone-papone-2-0@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Serata quiz Il Cervellone – PAPONE 2.0 – Foggia
@@ -733,7 +633,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2026-12-31-gran-cenone-di-capodanno-2027-grill-event@chesif
  acerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Gran Cenone di Capodanno 2027 | Grill Event – Manfredonia
@@ -751,7 +651,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:trani-2026-12-31-cenone-di-san-silvestro-alle-lampare-al-fortino@chesif
  acerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Cenone di San Silvestro alle Lampare al Fortino – Trani
@@ -769,7 +669,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:trani-2026-12-31-cenone-vegetale-di-san-silvestro-da-fefino@chesifaceri
  gnola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Cenone vegetale di San Silvestro da Fefino – Trani
@@ -786,7 +686,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:trani-2026-12-31-gran-cenone-di-capodanno-a-villa-alea-con-dj-set@chesi
  facerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Gran cenone di Capodanno a Villa Alea con DJ set – Trani
@@ -803,7 +703,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2026-12-31-cenone-di-san-silvestro-hawaiian-show-al-wide-bist
  rot@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Cenone di San Silvestro – Hawaiian Show al Wide Bistrot – Bisce
@@ -821,7 +721,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2026-12-31-serata-quiz-il-cervellone-copa-pan-pub@chesifaceri
  gnola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Serata quiz Il Cervellone – COPA PAN PUB – Bisceglie
@@ -838,7 +738,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:lucera-2026-12-31-cenone-e-soggiorno-di-capodanno-al-grand-hotel-vigna-
  nocelli@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Cenone e soggiorno di Capodanno al Grand Hotel Vigna Nocelli – Lu
@@ -857,7 +757,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2027-01-01-she-s-a-rainbow-live-bluesrock@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:She's a Rainbow Live BluesRock! – Barletta
@@ -875,7 +775,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:andria-2027-01-03-la-domenica-del-villaggio-della-cuccagna@chesifacerig
  nola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20270103T170000Z
 SUMMARY:La domenica del Villaggio della Cuccagna – Andria
 LOCATION:Officina San Domenico – Via Sant’Angelo dei Meli 36\, Andria
@@ -890,7 +790,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:andria-2027-01-05-svergognat-con-pan-dan-e-barbarella@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20270105T193000Z
 SUMMARY:Svergognat* con Pan Dan e Barbarella – Andria
 LOCATION:Officina San Domenico – Via Sant’Angelo dei Meli 36\, Andria
@@ -906,7 +806,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2027-01-05-martedi-5-gennaio-toyroom-tour-ad-atrio22@chesiface
  rignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20270105T210000Z
 SUMMARY:Martedì 5 Gennaio - TOYROOM tour ad ATRIO22 – Barletta
 LOCATION:Atrio22 – 15 Via Leonardo da Vinci\, Barletta
@@ -923,7 +823,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2027-01-05-dj-tennis-around-us-x-iterum@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20270105T213000Z
 DTEND:20270106T040000Z
 SUMMARY:DJ Tennis – Around Us x Iterum – Bisceglie
@@ -940,7 +840,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2027-01-05-toy-room-epiphany-special@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Toy Room – Epiphany Special – Barletta
@@ -957,7 +857,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2027-01-05-dj-tennis-al-divine@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:DJ Tennis al Divine – Bisceglie
@@ -973,7 +873,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:andria-2027-01-06-epifania-con-karaok-all-officina@chesifacerignola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART:20270106T203000Z
 SUMMARY:Epifania con KaraOK all’Officina – Andria
 LOCATION:Officina San Domenico – Via Sant’Angelo dei Meli 36\, Andria
@@ -989,7 +889,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2027-01-08-serata-quiz-il-cervellone-umami-pizza@chesifacerign
  ola
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Serata quiz Il Cervellone – UMAMI PIZZA – Barletta
