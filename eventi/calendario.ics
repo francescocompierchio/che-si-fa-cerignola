@@ -43,6 +43,22 @@ URL:https://chesifacerignola.it/eventi/andria-2026-12-27-le-mani-in-pasta-d
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:trani-2026-12-27-lunaplay-tributo-a-cesare-cremonini-e-coldplay@chesifa
+ cerignola
+DTSTAMP:20261227T000000Z
+DTSTART:20261227T123000Z
+SUMMARY:Lunaplay – Tributo a Cesare Cremonini e Coldplay – Trani
+LOCATION:Extra Bistrot\, Via Giovanni Bovio 175\, Trani\, BT\, Italia
+DESCRIPTION:domenica 27 dicembre 2026 · Ore 13:30\nSerata pubblicata sul c
+ alendario Nightz. Verifica condizioni di ingresso e disponibilità con il 
+ locale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e font
+ e nella scheda.\nhttps://chesifacerignola.it/eventi/trani-2026-12-27-lunap
+ lay-tributo-a-cesare-cremonini-e-coldplay.html
+URL:https://chesifacerignola.it/eventi/trani-2026-12-27-lunaplay-tributo-a-
+ cesare-cremonini-e-coldplay.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:trani-2026-12-27-natale-con-francesco-presepe-vivente-nel-centro-storic
  o@chesifacerignola
 DTSTAMP:20261227T000000Z
@@ -80,6 +96,21 @@ DESCRIPTION:venerdì 4 dicembre 2026 – mercoledì 6 gennaio 2027 · Ore 1
  html
 URL:https://chesifacerignola.it/eventi/orta-nova-2026-12-04-natale-ortese.h
  tml
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barletta-2026-12-27-jam-session@chesifacerignola
+DTSTAMP:20261227T000000Z
+DTSTART:20261227T180000Z
+SUMMARY:Jam Session – Barletta
+LOCATION:Caffè Letterario\, Via Geremia di Scanno 94\, Barletta\, BT\, Ita
+ lia
+DESCRIPTION:domenica 27 dicembre 2026 · Ore 19:00\nSerata pubblicata sul c
+ alendario Nightz. Verifica condizioni di ingresso e disponibilità con il 
+ locale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e font
+ e nella scheda.\nhttps://chesifacerignola.it/eventi/barletta-2026-12-27-ja
+ m-session.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-27-jam-session.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -187,6 +218,22 @@ DESCRIPTION:domenica 27 dicembre 2026 · Ore 21:00\nRoberta Gentile alla vo
  ma-roberta-gentile-e-michele-liso.html
 URL:https://chesifacerignola.it/eventi/trani-2026-12-27-tra-corde-e-anima-r
  oberta-gentile-e-michele-liso.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barletta-2026-12-27-motel-money-the-doors-tribute@chesifacerignola
+DTSTAMP:20261227T000000Z
+DTSTART:20261227T203000Z
+SUMMARY:Motel Money – The Doors Tribute – Barletta
+LOCATION:Saint Patrick Irish Pub\, Via Cialdini 15/17\, Barletta\, BT\, Ita
+ lia
+DESCRIPTION:domenica 27 dicembre 2026 · Ore 21:30\nSerata pubblicata sul c
+ alendario Nightz. Verifica condizioni di ingresso e disponibilità con il 
+ locale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e font
+ e nella scheda.\nhttps://chesifacerignola.it/eventi/barletta-2026-12-27-mo
+ tel-money-the-doors-tribute.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-27-motel-money-the-
+ doors-tribute.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -424,6 +471,26 @@ DESCRIPTION:mercoledì 25 novembre 2026 – giovedì 7 gennaio 2027 · Orar
  a-2026-11-25-mario-schifano-e-gli-altri.html
 URL:https://chesifacerignola.it/eventi/foggia-2026-11-25-mario-schifano-e-g
  li-altri.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:trani-2026-12-27-natale-con-francesco-a-trani-il-presepe-vivente-emozio
+ na-il-centro-storico-staser@chesifacerignola
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:«Natale con Francesco» a Trani: il Presepe Vivente emoziona il ce
+ ntro storico\,… – Trani
+LOCATION:Parco Santa Geffa\, Trani
+DESCRIPTION:domenica 27 dicembre 2026 · Orario da confermare\nLa 21ª ediz
+ ione firmata dalla Cooperativa Xiao Yan incanta tra cortili al buio e anti
+ chi mestieri. Oltre 150 volontari coinvolti: ingresso da Via Beltrani dall
+ e 17 alle 20\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e
+  fonte nella scheda.\nhttps://chesifacerignola.it/eventi/trani-2026-12-27-
+ natale-con-francesco-a-trani-il-presepe-vivente-emoziona-il-centro-storico
+ -staser.html
+URL:https://chesifacerignola.it/eventi/trani-2026-12-27-natale-con-francesc
+ o-a-trani-il-presepe-vivente-emoziona-il-centro-storico-staser.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -2432,6 +2499,23 @@ URL:https://chesifacerignola.it/eventi/barletta-2027-01-05-concerto-di-larg
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2027-01-05-toy-room-epiphany-special@chesifacerignola
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Toy Room – Epiphany Special – Barletta
+LOCATION:Atrio22 – Atrio 22\, Via Leonardo da Vinci 15\, Barletta\, BT\, 
+ Italia
+DESCRIPTION:martedì 5 gennaio 2027 · Orario da confermare\nSerata pubblic
+ ata sul calendario Nightz. Verifica condizioni di ingresso e disponibilit
+ à con il locale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, or
+ ari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/barletta-202
+ 7-01-05-toy-room-epiphany-special.html
+URL:https://chesifacerignola.it/eventi/barletta-2027-01-05-toy-room-epiphan
+ y-special.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:bisceglie-2027-01-05-dj-tennis-al-divine@chesifacerignola
 DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270105
@@ -3165,19 +3249,19 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-04-14-come-il-brutto-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-04-17-la-vita-e-quantica@chesifacerignola
+UID:cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri@chesifacerignol
+ a
 DTSTAMP:20261227T000000Z
-DTSTART;VALUE=DATE:20270417
-DTEND;VALUE=DATE:20270418
-SUMMARY:LA VITA È QUANTICA – Cerignola
-LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
- te\, Piazza G. Matteotti\, 1\, Cerignola
-DESCRIPTION:sabato 17 aprile 2027 · Orario da confermare\nLA VITA È QUANT
- ICA presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso: 12 €\nVe
- rifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.
- it/eventi/cerignola-2027-04-17-la-vita-e-quantica.html
-URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-la-vita-e-quant
- ica.html
+DTSTART:20270417T190000Z
+SUMMARY:Kaos. La vita è quantica – Luca Perri – Cerignola
+LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
+DESCRIPTION:sabato 17 aprile 2027 · Ore 21:00\nLuca Perri conduce il pubbl
+ ico in Kaos. La vita è quantica\, un viaggio tra fisica quantistica e bio
+ logia quantistica.\nAccesso: A pagamento · importo da verificare\nVerific
+ a variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/ev
+ enti/cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-kaos-la-vita-e-
+ quantica-luca-perri.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -3218,21 +3302,19 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2027-05-01-pranzo-del-1-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca-gianni-ciardo-e-franco-f
- errante@chesifacerignola
+UID:cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca@chesifacerignola
 DTSTAMP:20261227T000000Z
-DTSTART:20270506T190000Z
-SUMMARY:L’uomo dal fiore in bocca – Gianni Ciardo e Franco Ferrante –
-  Cerignola
-LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
-DESCRIPTION:giovedì 6 maggio 2027 · Ore 21:00\nA chiudere la stagione è 
- L’uomo dal fiore in bocca di Luigi Pirandello\, con Gianni Ciardo e Fran
- co Ferrante e la regia dello stesso Ciardo.\nAccesso: A pagamento · impor
- to da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps
- ://chesifacerignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fiore-in-boc
- ca-gianni-ciardo-e-franco-ferrante.html
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:L’UOMO DAL FIORE IN BOCCA – Cerignola
+LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
+ te\, Piazza G. Matteotti\, 1\, Cerignola
+DESCRIPTION:giovedì 6 maggio 2027 · Orario da confermare\nL’UOMO DAL FI
+ ORE IN BOCCA presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso: 1
+ 2 €\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifac
+ erignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fior
- e-in-bocca-gianni-ciardo-e-franco-ferrante.html
+ e-in-bocca.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
