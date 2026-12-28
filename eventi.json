@@ -339,6 +339,21 @@
     "fonteUrl": "https://www.barlettaviva.it/notizie/abilia-apre-le-porte-a-barletta-il-29-dicembre-open-day-dedicato-alla-fisioterapia-e-al-benessere-della-colonna/"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/342069_20261228_093825.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Trani",
+    "categoria": "Attività diurne",
+    "titolo": "Chega de Soudade",
+    "dataTesto": "Mar 29 Dic 2026",
+    "dataInizio": "2026-12-29",
+    "dataFine": "2026-12-29",
+    "luogo": "Via fra Diego Alvarez 22 angolo via leonelli Trani",
+    "indirizzoMappa": "Via fra Diego Alvarez 22 angolo via leonelli Trani",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "BR CHEGA DE SAUDADE! Viaggio nei mille colori del Brasile 🎶 MUSICA, POESIA E CULTURA BRASILIANA! Ci sono Paesi che si visitano con gli occhi e altri che si scoprono attraverso la musica, le parole e le emozioni. Il…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/342069.html"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/331494_20260925_172652.jpg",
     "tipoContenuto": "evento",
     "citta": "Barletta",
@@ -431,7 +446,6 @@
     "fonteUrl": "https://puglia.piazzainfesta.it/cerignola/natale-a-palazzo-iv-edizione-186572"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Locali & Serate",
@@ -443,7 +457,8 @@
     "indirizzoMappa": "GOLD FASHION, Cerignola",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=7&eventid=200986"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=7&eventid=200986",
+    "raccoltaAutomatica": true
   },
   {
     "tipoContenuto": "evento",
@@ -476,7 +491,6 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/off-the-groove-live-music-dj-set-a-la-traccia-nascosta-manfredonia-30-dicembre-2026/"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -488,7 +502,8 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=7&eventid=201010"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=7&eventid=201010",
+    "raccoltaAutomatica": true
   },
   {
     "raccoltaAutomatica": true,
@@ -610,7 +625,7 @@
     "dataFine": "2026-12-31",
     "luogo": "Villa Artemide",
     "indirizzoMappa": "Villa Artemide, Vicolo dei Noci 2, 71043 Manfredonia (FG), FG",
-    "costo": "100€",
+    "costo": "€ 100",
     "descrizione": "Un cenone d'autore, musica dal vivo e DJ set per festeggiare l'arrivo del 2027. Giovedì 31 dicembre 2026, dalle ore 20:30, 𝗩𝗶𝗹𝗹𝗮 𝗔𝗿𝘁𝗲𝗺𝗶𝗱𝗲, in località San Salvatore a Manfredonia, propone un cenone di San Silvestro…",
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/cenone-di-capodanno-2027-villa-artemide-manfredonia-31-dicembre-2026/"
   },
@@ -627,7 +642,7 @@
     "dataFine": "2026-12-31",
     "luogo": "Maiorano Boutique Hotel",
     "indirizzoMappa": "Maiorano Boutique Hotel, Viale Eunostides, 20 – Manfredonia, Manfredonia, FG",
-    "costo": "120€",
+    "costo": "€ 120",
     "descrizione": "Una notte speciale a Siponto, tra eleganza, gastronomia, musica dal vivo e bollicine, per salutare il 2026 e brindare all'arrivo del nuovo anno. Giovedì 31 dicembre 2026, dalle ore 20:30, il 𝗠𝗮𝗶𝗼𝗿𝗮𝗻𝗼 𝗕𝗼𝘂𝘁𝗶𝗾𝘂𝗲 𝗛𝗼𝘁𝗲𝗹…",
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/cenone-di-san-silvestro-2027-maiorano-boutique-hotel-manfredonia-31-dicembre-2026/"
   },
@@ -788,7 +803,7 @@
     "dataFine": "2026-12-31",
     "luogo": "Regiohotel Manfredi",
     "indirizzoMappa": "Regiohotel Manfredi, S.P. 58 Manfredonia – San Giovanni Rotondo km 12, 71043 Manfredonia, Manfredonia, FG",
-    "costo": "120€",
+    "costo": "Da € 80 a € 120",
     "descrizione": "Una notte di eleganza, buona cucina e musica dal vivo per festeggiare l'arrivo del 2027. Giovedì 31 dicembre 2026, il 𝗥𝗲𝗴𝗶𝗼𝗵𝗼𝘁𝗲𝗹 𝗠𝗮𝗻𝗳𝗿𝗲𝗱𝗶 di Manfredonia ospita il tradizionale Gran Galà di Capodanno, con cenone nella…",
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/gran-gala-di-capodanno-2027-regiohotel-manfredi-manfredonia-31-dicembre-2026/"
   },
@@ -1189,7 +1204,7 @@
     "dataFine": "2027-01-05",
     "luogo": "LUC – Laboratorio Urbano Culturale",
     "indirizzoMappa": "LUC – Laboratorio Urbano Culturale, Lungomare Sauro, 37, 71043 Manfredonia (FG), FG",
-    "costo": "Ingresso\nlibero",
+    "costo": "Gratuito",
     "descrizione": "Martedì 5 gennaio 2027, alle ore 17:30, La Fabbrica dei Giocattoli del LUC di Manfredonia ospita il Pigiama Party, una festa dedicata ai bambini per attendere insieme l’arrivo della Befana. Un appuntamento originale e…",
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/pigiama-party-aspettando-la-befana-le-lampare-di-natale-manfredonia-5-gennaio-2027/"
   },
@@ -1285,6 +1300,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335516.html"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -1296,8 +1312,7 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=18&eventid=200794",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=18&eventid=200794"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/335502_20261103_164919.jpg",
@@ -1837,18 +1852,19 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331619.html"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/04/331614_20260928_111430.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "LA VITA È QUANTICA",
+    "titolo": "Kaos. La vita è quantica – Luca Perri",
     "dataTesto": "Sab 17 Apr 2027",
     "dataInizio": "2027-04-17",
     "dataFine": "2027-04-17",
-    "luogo": "Teatro Comunale S. Mercadante",
-    "indirizzoMappa": "Teatro Comunale Saverio Mercadante, Piazza G. Matteotti, 1, Cerignola",
-    "costo": "€ 12",
-    "descrizione": "LA VITA È QUANTICA presso Teatro Comunale S. Mercadante (Cerignola).",
-    "fonteUrl": "https://www.pugliaculture.it/evento/la-vita-e-quantica/"
+    "luogo": "Teatro Mercadante",
+    "indirizzoMappa": "Teatro Mercadante, P.zza Matteotti, 1, Cerignola",
+    "costo": "A pagamento",
+    "descrizione": "Luca Perri conduce il pubblico in Kaos. La vita è quantica, un viaggio tra fisica quantistica e biologia quantistica. Lo spettacolo intreccia scienza, meraviglia e interrogativi sulla realtà, proponendo una divulgazione…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331614.html"
   },
   {
     "tipoContenuto": "evento",
@@ -1893,19 +1909,18 @@
     "fonteUrl": "https://manfredoniaeventi.com/evento/pranzo-del-1-maggio-con-dj-set-di-daniele-marasco-calamarando-manfredonia-1-maggio-2026/"
   },
   {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/05/331615_20260928_111439.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "L’uomo dal fiore in bocca – Gianni Ciardo e Franco Ferrante",
+    "titolo": "L’UOMO DAL FIORE IN BOCCA",
     "dataTesto": "Gio 06 Mag 2027",
     "dataInizio": "2027-05-06",
     "dataFine": "2027-05-06",
-    "luogo": "Teatro Mercadante",
-    "indirizzoMappa": "Teatro Mercadante, P.zza Matteotti, 1, Cerignola",
-    "costo": "A pagamento",
-    "descrizione": "A chiudere la stagione è L’uomo dal fiore in bocca di Luigi Pirandello, con Gianni Ciardo e Franco Ferrante e la regia dello stesso Ciardo. Un incontro casuale in un bar vicino alla stazione diventa l’occasione per…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331615.html"
+    "luogo": "Teatro Comunale S. Mercadante",
+    "indirizzoMappa": "Teatro Comunale Saverio Mercadante, Piazza G. Matteotti, 1, Cerignola",
+    "costo": "€ 12",
+    "descrizione": "L’UOMO DAL FIORE IN BOCCA presso Teatro Comunale S. Mercadante (Cerignola).",
+    "fonteUrl": "https://www.pugliaculture.it/evento/luomo-dal-fiore-in-bocca/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/",
