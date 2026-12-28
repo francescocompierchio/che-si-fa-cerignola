@@ -47,6 +47,24 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-25-circo-citta-di-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2026-12-28-a-cerignola-il-2027-si-apre-con-il-concerto-di-mar
+ io-biondi@chesifacerignola
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:A Cerignola il 2027 si apre con il concerto di Mario Biondi – Cer
+ ignola
+LOCATION:Corso Gramsci\, Cerignola
+DESCRIPTION:lunedì 28 dicembre 2026 · Orario da confermare\nIl primo genn
+ aio appuntamento in zona Castello\, tra Corso Gramsci e Piazza Castello\nA
+ ccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte nella sc
+ heda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12-28-a-cerignola
+ -il-2027-si-apre-con-il-concerto-di-mario-biondi.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-28-a-cerignola-il-
+ 2027-si-apre-con-il-concerto-di-mario-biondi.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-28-natale-a-palazzo-laboratori-per-bambini-e-famiglie
  @chesifacerignola
 DTSTAMP:20261228T000000Z
@@ -63,6 +81,23 @@ DESCRIPTION:lunedì 28 dicembre 2026 · Orario da confermare\nA Palazzo For
  -natale-a-palazzo-laboratori-per-bambini-e-famiglie.html
 URL:https://chesifacerignola.it/eventi/cerignola-2026-12-28-natale-a-palazz
  o-laboratori-per-bambini-e-famiglie.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2026-12-29-dj-molella-e-mario-biondi@chesifacerignola
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:DJ Molella e Mario Biondi – Cerignola
+LOCATION:Hub di DesTEENazione Cerignola
+DESCRIPTION:martedì 29 dicembre 2026 · Orario da confermare\nIl 2026 si c
+ hiude con DJ Molella all’Hub di DesTEENazione\, in Via Antonietta Rosati
+  1\, lo spazio multifunzionale dedicato a giovanissimi e adolescenti\, att
+ ivato dall’Ambito Sociale Territoriale di Cerignola.\nAccesso: Gratis\nV
+ erifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola
+ .it/eventi/cerignola-2026-12-29-dj-molella-e-mario-biondi.html
+URL:https://chesifacerignola.it/eventi/cerignola-2026-12-29-dj-molella-e-ma
+ rio-biondi.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -522,51 +557,53 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-04-02-ripetizioni-d-a
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-04-14-come-il-brutto-anatroccolo-crest@chesifacerignola
+UID:cerignola-2027-04-14-come-il-brutto-anatroccolo@chesifacerignola
 DTSTAMP:20261228T000000Z
-DTSTART:20270414T190000Z
-SUMMARY:Come il brutto anatroccolo – Crest – Cerignola
-LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
-DESCRIPTION:mercoledì 14 aprile 2027 · Ore 21:00\nCrest presenta Come il 
- brutto anatroccolo\, quarto e ultimo appuntamento del Teatro Ragazzi all
- ’interno della stagione del Teatro Comunale Mercadante.\nAccesso: A paga
- mento · importo da verificare\nVerifica variazioni\, orari e fonte nella 
- scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2027-04-14-come-il-b
- rutto-anatroccolo-crest.html
-URL:https://chesifacerignola.it/eventi/cerignola-2027-04-14-come-il-brutto-
- anatroccolo-crest.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri@chesifacerignol
- a
-DTSTAMP:20261228T000000Z
-DTSTART:20270417T190000Z
-SUMMARY:Kaos. La vita è quantica – Luca Perri – Cerignola
-LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
-DESCRIPTION:sabato 17 aprile 2027 · Ore 21:00\nLuca Perri conduce il pubbl
- ico in Kaos. La vita è quantica\, un viaggio tra fisica quantistica e bio
- logia quantistica.\nAccesso: A pagamento · importo da verificare\nVerific
- a variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/ev
- enti/cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri.html
-URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-kaos-la-vita-e-
- quantica-luca-perri.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca@chesifacerignola
-DTSTAMP:20261228T000000Z
-DTSTART;VALUE=DATE:20270506
-DTEND;VALUE=DATE:20270507
-SUMMARY:L’UOMO DAL FIORE IN BOCCA – Cerignola
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:COME IL BRUTTO ANATROCCOLO – Cerignola
 LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
  te\, Piazza G. Matteotti\, 1\, Cerignola
-DESCRIPTION:giovedì 6 maggio 2027 · Orario da confermare\nL’UOMO DAL FI
- ORE IN BOCCA presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso: 1
- 2 €\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifac
- erignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca.html
+DESCRIPTION:mercoledì 14 aprile 2027 · Orario da confermare\nCOME IL BRUT
+ TO ANATROCCOLO presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso:
+  5 €\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifa
+ cerignola.it/eventi/cerignola-2027-04-14-come-il-brutto-anatroccolo.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-14-come-il-brutto-
+ anatroccolo.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-04-17-la-vita-e-quantica@chesifacerignola
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:LA VITA È QUANTICA – Cerignola
+LOCATION:Teatro Comunale S. Mercadante – Teatro Comunale Saverio Mercadan
+ te\, Piazza G. Matteotti\, 1\, Cerignola
+DESCRIPTION:sabato 17 aprile 2027 · Orario da confermare\nLA VITA È QUANT
+ ICA presso Teatro Comunale S. Mercadante (Cerignola).\nAccesso: 12 €\nVe
+ rifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.
+ it/eventi/cerignola-2027-04-17-la-vita-e-quantica.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-la-vita-e-quant
+ ica.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca-gianni-ciardo-e-franco-f
+ errante@chesifacerignola
+DTSTAMP:20261228T000000Z
+DTSTART:20270506T190000Z
+SUMMARY:L’uomo dal fiore in bocca – Gianni Ciardo e Franco Ferrante –
+  Cerignola
+LOCATION:Teatro Mercadante\, P.zza Matteotti\, 1\, Cerignola
+DESCRIPTION:giovedì 6 maggio 2027 · Ore 21:00\nA chiudere la stagione è 
+ L’uomo dal fiore in bocca di Luigi Pirandello\, con Gianni Ciardo e Fran
+ co Ferrante e la regia dello stesso Ciardo.\nAccesso: A pagamento · impor
+ to da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps
+ ://chesifacerignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fiore-in-boc
+ ca-gianni-ciardo-e-franco-ferrante.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fior
- e-in-bocca.html
+ e-in-bocca-gianni-ciardo-e-franco-ferrante.html
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
