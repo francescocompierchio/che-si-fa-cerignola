@@ -2279,9 +2279,11 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     a.csf-play small{font-size:.73rem;color:#ffe098;font-weight:750}
     a.csf-play:hover{background:#194887}
     a.csf-play:focus-visible{outline:3px solid #dc8e00;outline-offset:3px}
-    .csf-play-home{grid-column:1/-1;width:100%}
+    .csf-play-home{width:100%;min-width:0}
+    .csf-share-home{min-width:0;width:100%;justify-content:center;text-align:center}
+    html.csf-ios .csf-share-home{grid-column:1/-1}
     #install-box .csf-play{width:100%;margin-bottom:14px}
-    html.csf-installed a.csf-play,html.csf-ios .csf-play-home{display:none}
+    html.csf-ios .csf-play-home{display:none}
     html.csf-ios .csf-play-footer{order:5}
     @media(max-width:350px){a.csf-play{font-size:.8rem;gap:5px}}
   </style>
@@ -2416,6 +2418,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
 
       <div class="nav-shortcuts" role="group" aria-label="Installazione e locali">
         <a class="csf-play csf-play-home" href="https://play.google.com/store/apps/details?id=com.francescocompierchio.chesifacerignola" target="_blank" rel="noopener noreferrer" aria-label="Scarica su Google Play per Android, Che Si Fa Cerignola, si apre in una nuova scheda">Scarica su Google Play <small>Android</small></a>
+        <button type="button" class="nav-tool csf-share-home" id="btn-share-home" aria-label="Condividi app, link Google Play e sito"><span class="nav-tool-copy"><strong>Condividi app</strong><small>Android · iPhone</small></span></button>
         <span id="home-shortcut"><button type="button" class="nav-tool" id="btn-add-home" aria-label="Installa app su iPhone o Android, apri la guida" title="Installa app su iPhone o Android" aria-controls="install-box" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 7v6m-3-3h6m-4 8h2"/></svg><span class="nav-tool-copy"><strong>Installa app</strong><small>Guida iPhone e web</small></span></button></span>
         <button type="button" class="nav-tool nav-locali" id="btn-open-venues" aria-label="Storie Instagram dei locali: scopri le serate" aria-controls="venues-drawer" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span class="nav-tool-copy"><strong>Storie dei locali</strong><small>Instagram · Serate</small></span></button>
       </div>
@@ -2875,6 +2878,12 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     const richiestaInstallazione = urlParams.get("installa")==="1";
     const installSurface=document.documentElement;
     installSurface.classList.toggle("csf-installed",!!(isAndroidApp||isStandalone));
+    if(isAndroidApp||isStandalone){
+      document.querySelectorAll("a.csf-play").forEach(link=>{
+        link.firstChild.nodeValue="Apri su Google Play ";
+        link.setAttribute("aria-label","Apri su Google Play per Android, Che Si Fa Cerignola, si apre in una nuova scheda");
+      });
+    }
     installSurface.classList.toggle("csf-ios",isIOS);
     if(isIOS) document.getElementById("guide-ios").after(document.getElementById("csf-play-guide"));
     let installataOra=false;
@@ -2980,12 +2989,13 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       window.CsfMetrics?.action?.("csf_app_share");
       condividiContenuto(
         "Che Si Fa Cerignola",
-        "Non sai cosa fare stasera? Scopri serate, discoteche, eventi e weekend a Cerignola e dintorni:",
+        "Non sai cosa fare stasera? Scopri serate, discoteche, eventi e weekend a Cerignola e dintorni.\nAndroid: https://play.google.com/store/apps/details?id=com.francescocompierchio.chesifacerignola\niPhone e sito:",
         APP_URL
       );
     };
 
     document.getElementById("btn-share-nav").addEventListener("click", shareAppAction);
+    document.getElementById("btn-share-home").addEventListener("click", shareAppAction);
     document.getElementById("btn-share-footer").addEventListener("click", shareAppAction);
 
     // CASSETTO LATERALE PAGINE INSTAGRAM LOCALI

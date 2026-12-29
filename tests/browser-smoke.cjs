@@ -1424,9 +1424,14 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.locator("#events-container details").first().waitFor();
     assert.ok(await page.locator("#btn-apk-footer").isVisible());
     assert.ok(await page.locator("#btn-add-home").isVisible(),"WebView non nasconde installazione");
+    assert.ok(await page.locator("a.csf-play-home").isVisible(),"WebView mostra il collegamento Play anche dopo installazione");
+    assert.match(await page.locator("a.csf-play-home").textContent(),/Apri su Google Play/);
+    assert.ok(await page.locator("#btn-share-home").isVisible(),"WebView mostra il pulsante Condividi app con testo");
+    assert.ok(await page.locator("a.csf-play-footer").isVisible(),"WebView mostra Play nel footer");
     await page.locator("#btn-add-home").click();
     assert.ok(await page.locator("#install-box").isVisible());
     assert.ok(await page.locator("#guide-installed").isVisible(),"WebView già installata");
+    assert.ok(await page.locator("a.csf-play-guide").isVisible(),"WebView mostra Play anche nella guida");
     assert.equal(await page.locator('a[href$=".apk"]').count(),0,"Nessun APK nella WebView");
     await page.locator("#close-install-drawer").click();
     assert.equal(await page.locator('a[href$=".apk"]').count(),0,"Nessun download APK nel footer");
@@ -2022,6 +2027,7 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.match(waShare,/^https:\/\/wa\.me\//);
     assert.ok(decodeURIComponent(waShare).includes("https://chesifacerignola.it/"),"Condivisione app: dominio ufficiale");
     assert.ok(!decodeURIComponent(waShare).includes("francescocompierchio.github.io"),"Nessun vecchio dominio nel messaggio");
+    assert.ok(decodeURIComponent(waShare).includes("https://play.google.com/store/apps/details?id=com.francescocompierchio.chesifacerignola"),"Condivisione app: link Play ufficiale e sito iPhone");
     const migrationLinks=await chrome.evaluate(()=>{
       const old="https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/weekend.html?vista=weekend#evento=1";
       const foreign="https://francescocompierchio.github.io/altro/";
@@ -2039,6 +2045,11 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.ok(await shareMenu.getByRole("button",{name:"Instagram Direct · copia messaggio",exact:true}).isVisible());
     assert.match(await shareMenu.getByRole("link",{name:"Apri Direct",exact:true}).getAttribute("href"),/^https:\/\/www\.instagram\.com\/direct\/inbox\//);
     await shareMenu.getByRole("button",{name:"Chiudi"}).click();
+    await chrome.locator("#btn-share-home").click();
+    await shareMenu.waitFor({state:"visible"});
+    const homeShare=decodeURIComponent(await shareMenu.getByRole("link",{name:"WhatsApp",exact:true}).getAttribute("href"));
+    assert.ok(homeShare.includes("https://play.google.com/store/apps/details?id=com.francescocompierchio.chesifacerignola")&&homeShare.includes("https://chesifacerignola.it/"),"Condividi app sotto la ricerca include entrambi i link");
+    await shareMenu.getByRole("button",{name:"Chiudi"}).click();
     await chrome.locator("#btn-add-home").click();
     assert.ok(await chrome.locator("#install-guide").isVisible());
     assert.ok(await chrome.locator("#btn-apk-top").isHidden(),"Nessun secondo pulsante di installazione");
@@ -2048,10 +2059,14 @@ async function verificaStaseraCerignola(browser, errors) {
     for(const width of [320,360,393,430]){
       await chrome.setViewportSize({width,height:852});
       assert.ok(await chrome.locator(".top-nav-inner").evaluate(el=>el.scrollWidth<=el.clientWidth+1),"Barra strumenti fuori schermo a "+width);
-      const shortcuts=await chrome.locator(".nav-shortcuts .nav-tool").evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,right:r.right,top:r.top,height:r.height,width:r.width};}));
-      assert.equal(shortcuts.length,2);
+      const shortcuts=await chrome.locator(".nav-shortcuts :is(.nav-tool,.csf-play-home)").evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,right:r.right,top:r.top,height:r.height,width:r.width};}));
+      assert.equal(shortcuts.length,4,"Google Play, Condividi, guida e locali");
       assert.ok(shortcuts.every(r=>r.x>=0&&r.right<=width&&r.height>=44&&r.width>=44),"Area tocco o larghezza insufficiente a "+width);
-      assert.ok(shortcuts[1].x-shortcuts[0].right>=8,"Comandi troppo ravvicinati a "+width);
+      for(const [left,right] of [[shortcuts[0],shortcuts[1]],[shortcuts[2],shortcuts[3]]]){
+        assert.ok(Math.abs((left.top+left.height/2)-(right.top+right.height/2))<2,"Riga non allineata a "+width);
+        assert.ok(right.x-left.right>=8,"Comandi troppo ravvicinati a "+width);
+      }
+      assert.ok(shortcuts[2].top>=shortcuts[0].top+shortcuts[0].height,"Righe dei comandi sovrapposte a "+width);
     }
     await chrome.setViewportSize({width:393,height:852});
     const searchTop=await chrome.locator("#search-input").evaluate(el=>el.getBoundingClientRect().top);
