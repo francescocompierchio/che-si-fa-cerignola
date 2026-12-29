@@ -2469,6 +2469,13 @@ async function verificaRicercaDateEsplicite(browser){
       assert.equal((await keys()).length,0,"Data impossibile non normalizzata ad altra data");
       await ricerca("natale cerignola");
       assert.deepEqual(await keys(),await keyPerTitoli([titoli[1],titoli[2],"Natale a Palazzo – Concerto gospel"]),"La ricerca tematica non cambia");
+      const playURL="https://play.google.com/store/apps/details?id=com.francescocompierchio.chesifacerignola";
+      for(const pos of ["home","guide","footer"]){
+        const link=p.locator("a.csf-play-"+pos);
+        assert.equal(await link.getAttribute("href"),playURL);
+        assert.equal(await link.getAttribute("rel"),"noopener noreferrer");
+        assert.match(await link.getAttribute("aria-label"),/Google Play.*Android/);
+      }
       const footer=p.locator("#btn-apk-footer");
       assert.equal(await footer.getAttribute("href"),"?guida=installa");
       await footer.click();

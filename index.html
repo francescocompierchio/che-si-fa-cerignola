@@ -60,7 +60,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="alternate" type="application/rss+xml" title="Che Si Fa Cerignola – Eventi" href="eventi/feed.xml" />
   <link rel="alternate" type="application/rss+xml" title="Che Si Fa Cerignola – Serate" href="eventi/serate.xml" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Che Si Fa Cerignola","url":"https://chesifacerignola.it/","applicationCategory":"LifestyleApplication","operatingSystem":"Android, iOS, Web","browserRequirements":"Richiede un browser web moderno","inLanguage":"it","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Agenda gratuita di eventi, serate, concerti e attività a Cerignola e nei comuni vicini."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","sameAs":["https://play.google.com/store/apps/details?id=com.francescocompierchio.chesifacerignola"],"name":"Che Si Fa Cerignola","url":"https://chesifacerignola.it/","applicationCategory":"LifestyleApplication","operatingSystem":"Android, iOS, Web","browserRequirements":"Richiede un browser web moderno","inLanguage":"it","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Agenda gratuita di eventi, serate, concerti e attività a Cerignola e nei comuni vicini."}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Che Si Fa Cerignola","url":"https://chesifacerignola.it/","inLanguage":"it","description":"Eventi e serate a Cerignola e dintorni."}</script>
   <meta name="theme-color" content="#004aad" />
   <link rel="apple-touch-icon" href="1795175413227~4.jpg" />
@@ -2274,6 +2274,17 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     #csfc-panel #csf-creator-announcement button{width:44px;min-height:44px;flex:none;margin:-5px 0 -4px;border:0;background:transparent;color:var(--chat-muted);font-size:20px;padding:0}
   </style>
   <link rel="stylesheet" href="community.css?v=16">
+  <style>
+    a.csf-play{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;min-height:44px;padding:9px 12px;border:1px solid #49638c;border-radius:14px;background:#102954;color:#fff;text-decoration:none;font-size:.9rem;font-weight:800;line-height:1.28;text-align:center;max-width:100%;box-sizing:border-box}
+    a.csf-play small{font-size:.73rem;color:#ffe098;font-weight:750}
+    a.csf-play:hover{background:#194887}
+    a.csf-play:focus-visible{outline:3px solid #dc8e00;outline-offset:3px}
+    .csf-play-home{grid-column:1/-1;width:100%}
+    #install-box .csf-play{width:100%;margin-bottom:14px}
+    html.csf-installed a.csf-play,html.csf-ios .csf-play-home{display:none}
+    html.csf-ios .csf-play-footer{order:5}
+    @media(max-width:350px){a.csf-play{font-size:.8rem;gap:5px}}
+  </style>
 </head>
 <body>
 
@@ -2404,7 +2415,8 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     <div class="csf-search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input type="search" id="search-input" class="search-box" placeholder="Cosa vuoi fare?" aria-label="Cerca eventi, locali o chiedi cosa fare" /><button type="button" class="csf-clear-search" id="csf-clear-search" aria-label="Cancella ricerca" title="Cancella ricerca">×</button><div id="csf-community-slot" hidden></div></div>
 
       <div class="nav-shortcuts" role="group" aria-label="Installazione e locali">
-        <span id="home-shortcut"><button type="button" class="nav-tool" id="btn-add-home" aria-label="Installa app su iPhone o Android: aggiungi alla schermata Home" title="Installa app su iPhone o Android" aria-controls="install-box" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 7v6m-3-3h6m-4 8h2"/></svg><span class="nav-tool-copy"><strong>Installa app</strong><small>iPhone · Android</small></span></button></span>
+        <a class="csf-play csf-play-home" href="https://play.google.com/store/apps/details?id=com.francescocompierchio.chesifacerignola" target="_blank" rel="noopener noreferrer" aria-label="Scarica su Google Play per Android, Che Si Fa Cerignola, si apre in una nuova scheda">Scarica su Google Play <small>Android</small></a>
+        <span id="home-shortcut"><button type="button" class="nav-tool" id="btn-add-home" aria-label="Installa app su iPhone o Android, apri la guida" title="Installa app su iPhone o Android" aria-controls="install-box" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 7v6m-3-3h6m-4 8h2"/></svg><span class="nav-tool-copy"><strong>Installa app</strong><small>Guida iPhone e web</small></span></button></span>
         <button type="button" class="nav-tool nav-locali" id="btn-open-venues" aria-label="Storie Instagram dei locali: scopri le serate" aria-controls="venues-drawer" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span class="nav-tool-copy"><strong>Storie dei locali</strong><small>Instagram · Serate</small></span></button>
       </div>
     <section class="discovery-toolbar" aria-label="Strumenti per esplorare"><div class="discovery-actions"><button type="button" class="discovery-btn active" id="quick-all" aria-pressed="true"><svg class="csf-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v11h-6v-7H9v7H3z"/></svg>Esplora</button><button type="button" class="discovery-btn" id="quick-weekend" aria-pressed="false"><svg class="csf-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M3 10h18M8 3v4m8-4v4M8 15h2m4 0h2"/></svg>Weekend</button><button type="button" class="discovery-btn" id="quick-favorites" aria-pressed="false"><svg class="csf-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4z"/></svg>Salvati <span class="count" id="favorites-count">0</span></button><button type="button" class="discovery-btn desktop-submit" id="quick-publish"><svg class="csf-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0"/></svg>Pubblica</button><button type="button" class="discovery-btn" id="surprise-me" aria-label="Sorprendimi" title="Sorprendimi">🎲 Sorprendimi</button></div></section>
@@ -2517,7 +2529,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
   </dialog>
   <div class="drawer-backdrop" id="install-drawer-backdrop"></div>
   <aside id="install-box" class="venues-drawer install-drawer" role="dialog" aria-modal="true" aria-labelledby="install-drawer-title" inert>
-    <div class="drawer-header"><div><h2 id="install-drawer-title">Installa Che Si Fa</h2><p>Porta l’app sulla schermata Home del telefono</p></div><button type="button" class="drawer-close-btn" id="close-install-drawer" aria-label="Chiudi installazione">✕</button></div>
+    <div class="drawer-header"><div><h2 id="install-drawer-title">Installa Che Si Fa</h2><p>Google Play per Android e guida per iPhone</p></div><button type="button" class="drawer-close-btn" id="close-install-drawer" aria-label="Chiudi installazione">✕</button></div>
     <div class="drawer-body">
       <div class="tour-tools">
         <button type="button" id="tour-replay" aria-controls="csf-tour">Rivedi la guida</button>
@@ -2538,11 +2550,12 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         </div>
       </div>
       <div class="install-guide" id="install-guide">
+        <div id="csf-play-guide"><a class="csf-play csf-play-guide" href="https://play.google.com/store/apps/details?id=com.francescocompierchio.chesifacerignola" target="_blank" rel="noopener noreferrer" aria-label="Installa da Google Play per Android, Che Si Fa Cerignola, si apre in una nuova scheda">Installa da Google Play <small>Android</small></a></div>
         <p id="guide-installed" hidden>Stai già usando Che Si Fa in modalità app. Puoi condividere il sito con chi desidera utilizzarla su un altro dispositivo.</p>
-        <p id="guide-native" hidden>Il browser è pronto: tocca il pulsante qui sotto per confermare.</p>
+        <p id="guide-native" hidden>Per aggiungere la versione web alla schermata Home usa il pulsante qui sotto.</p>
         <button type="button" class="btn btn-map" id="btn-native-install" hidden>＋ Aggiungi alla Home</button>
         <p id="guide-social" hidden><strong>Se sei dentro Instagram o Facebook:</strong> apri il menu e scegli Apri nel browser esterno (Chrome o Safari).</p>
-        <p id="guide-android"><strong>Se non compare la conferma:</strong> in Chrome tocca ⋮ → Aggiungi alla schermata Home (o Installa app).</p>
+        <p id="guide-android">Su Android tocca <strong>Installa</strong> su Google Play e poi <strong>Apri</strong>. Puoi anche continuare a usare il sito.</p>
         <p id="guide-open-chrome" hidden><a class="btn btn-map" id="btn-open-install-chrome" href="https://chesifacerignola.it/">Apri in Chrome</a></p>
         <section id="guide-ios" class="csf-ios-guide" aria-label="Istruzioni iPhone">
           <h3>iPhone e iPad · con Safari</h3><p>Gratis, direttamente da Safari, senza passare dall’App Store.</p>
@@ -2589,8 +2602,9 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       <button type="button" class="btn btn-map" id="btn-segnala-evento">
         Pubblica un evento
       </button>
+      <a class="csf-play csf-play-footer" href="https://play.google.com/store/apps/details?id=com.francescocompierchio.chesifacerignola" target="_blank" rel="noopener noreferrer" aria-label="Scarica su Google Play per Android, Che Si Fa Cerignola, si apre in una nuova scheda">Scarica su Google Play <small>Android</small></a>
       <a class="btn btn-soft" id="btn-apk-footer" href="?guida=installa" aria-controls="install-box">
-        Installa App
+        Guida installazione
       </a>
       <button type="button" class="btn btn-wa" id="btn-share-footer">
         Condividi app
@@ -2859,6 +2873,10 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     if(homeShortcut)homeShortcut.hidden=false;
     if(btnAddHome)btnAddHome.setAttribute("aria-expanded","false");
     const richiestaInstallazione = urlParams.get("installa")==="1";
+    const installSurface=document.documentElement;
+    installSurface.classList.toggle("csf-installed",!!(isAndroidApp||isStandalone));
+    installSurface.classList.toggle("csf-ios",isIOS);
+    if(isIOS) document.getElementById("guide-ios").after(document.getElementById("csf-play-guide"));
     let installataOra=false;
     const guidaVisibile=(id,visibile)=>{const el=document.getElementById(id);if(el)el.hidden=!visibile;};
     guidaVisibile("guide-social",isSocialBrowser);
@@ -2882,7 +2900,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       if(nativeInstall)nativeInstall.hidden=!available;
       guidaVisibile("guide-native",available);
       guidaVisibile("guide-android",isAndroid&&!isAndroidApp&&!available&&!isStandalone&&!installataOra);
-      guidaVisibile("guide-open-chrome",isAndroid&&!isAndroidApp&&!available&&!isStandalone&&!installataOra);
+      guidaVisibile("guide-open-chrome",isAndroid&&isSocialBrowser&&!isAndroidApp&&!available&&!isStandalone&&!installataOra);
       guidaVisibile("guide-ios",isIOS&&!available&&!isStandalone&&!installataOra);
       guidaVisibile("guide-desktop",!isAndroid&&!isIOS&&!available);
     }
@@ -2942,7 +2960,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       try{const clean=new URL(location.href);clean.searchParams.delete("installa");history.replaceState(history.state,"",clean.href);}catch(_){}
     }
     window.addEventListener("appinstalled",()=>{
-      installataOra=true;window.csfInstallPrompt=null;
+      installataOra=true;installSurface.classList.add("csf-installed");window.csfInstallPrompt=null;
       if(homeShortcut)homeShortcut.hidden=false;
       chiudiInstallazione(false);
       // Mantieni accessibili i comandi anche dopo un evento appinstalled.
@@ -6684,7 +6702,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         <div><h3 id="csf-creator-announcement-title">Annuncio pubblico del creatore</h3><time datetime="2026-12-23">23 dicembre</time></div>
         <button type="button" aria-label="Chiudi annuncio">×</button>
       </div>
-      <p>Ciao a tutti! 👋 Ho creato Che Si Fa Cerignola per farci scoprire eventi, serate e iniziative del territorio. L’app è in continuo miglioramento e il test Google Play è in corso. Segnalate qui idee e suggerimenti; per gli eventi usate il tasto Pubblica. Buon Natale a tutti! 🎄💙</p>
+      <p>Ciao a tutti! 👋 Ho creato Che Si Fa Cerignola per farci scoprire eventi, serate e iniziative del territorio. L’app per Android è disponibile su Google Play. Segnalate qui idee e suggerimenti; per gli eventi usate il tasto Pubblica. Buon Natale a tutti! 🎄💙</p>
     </aside>
   </template>
   <script>
