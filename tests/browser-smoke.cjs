@@ -1424,9 +1424,14 @@ async function verificaStaseraCerignola(browser, errors) {
     await page.locator("#events-container details").first().waitFor();
     assert.ok(await page.locator("#btn-apk-footer").isVisible());
     assert.ok(await page.locator("#btn-add-home").isVisible(),"WebView non nasconde installazione");
+    assert.ok(await page.locator("a.csf-play-home").isVisible(),"WebView mostra il collegamento Play anche dopo installazione");
+    assert.match(await page.locator("a.csf-play-home").textContent(),/Apri su Google Play/);
+    assert.ok(await page.locator("#btn-share-home").isVisible(),"WebView mostra il pulsante Condividi app con testo");
+    assert.ok(await page.locator("a.csf-play-footer").isVisible(),"WebView mostra Play nel footer");
     await page.locator("#btn-add-home").click();
     assert.ok(await page.locator("#install-box").isVisible());
     assert.ok(await page.locator("#guide-installed").isVisible(),"WebView già installata");
+    assert.ok(await page.locator("a.csf-play-guide").isVisible(),"WebView mostra Play anche nella guida");
     assert.equal(await page.locator('a[href$=".apk"]').count(),0,"Nessun APK nella WebView");
     await page.locator("#close-install-drawer").click();
     assert.equal(await page.locator('a[href$=".apk"]').count(),0,"Nessun download APK nel footer");
@@ -2022,6 +2027,7 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.match(waShare,/^https:\/\/wa\.me\//);
     assert.ok(decodeURIComponent(waShare).includes("https://chesifacerignola.it/"),"Condivisione app: dominio ufficiale");
     assert.ok(!decodeURIComponent(waShare).includes("francescocompierchio.github.io"),"Nessun vecchio dominio nel messaggio");
+    assert.ok(decodeURIComponent(waShare).includes("https://play.google.com/store/apps/details?id=com.francescocompierchio.chesifacerignola"),"Condivisione app: link Play ufficiale e sito iPhone");
     const migrationLinks=await chrome.evaluate(()=>{
       const old="https://francescocompierchio.github.io/che-si-fa-cerignola/eventi/weekend.html?vista=weekend#evento=1";
       const foreign="https://francescocompierchio.github.io/altro/";
