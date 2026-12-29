@@ -2045,6 +2045,11 @@ async function verificaStaseraCerignola(browser, errors) {
     assert.ok(await shareMenu.getByRole("button",{name:"Instagram Direct · copia messaggio",exact:true}).isVisible());
     assert.match(await shareMenu.getByRole("link",{name:"Apri Direct",exact:true}).getAttribute("href"),/^https:\/\/www\.instagram\.com\/direct\/inbox\//);
     await shareMenu.getByRole("button",{name:"Chiudi"}).click();
+    await chrome.locator("#btn-share-home").click();
+    await shareMenu.waitFor({state:"visible"});
+    const homeShare=decodeURIComponent(await shareMenu.getByRole("link",{name:"WhatsApp",exact:true}).getAttribute("href"));
+    assert.ok(homeShare.includes("https://play.google.com/store/apps/details?id=com.francescocompierchio.chesifacerignola")&&homeShare.includes("https://chesifacerignola.it/"),"Condividi app sotto la ricerca include entrambi i link");
+    await shareMenu.getByRole("button",{name:"Chiudi"}).click();
     await chrome.locator("#btn-add-home").click();
     assert.ok(await chrome.locator("#install-guide").isVisible());
     assert.ok(await chrome.locator("#btn-apk-top").isHidden(),"Nessun secondo pulsante di installazione");
@@ -2054,10 +2059,14 @@ async function verificaStaseraCerignola(browser, errors) {
     for(const width of [320,360,393,430]){
       await chrome.setViewportSize({width,height:852});
       assert.ok(await chrome.locator(".top-nav-inner").evaluate(el=>el.scrollWidth<=el.clientWidth+1),"Barra strumenti fuori schermo a "+width);
-      const shortcuts=await chrome.locator(".nav-shortcuts .nav-tool").evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,right:r.right,top:r.top,height:r.height,width:r.width};}));
-      assert.equal(shortcuts.length,2);
+      const shortcuts=await chrome.locator(".nav-shortcuts :is(.nav-tool,.csf-play-home)").evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,right:r.right,top:r.top,height:r.height,width:r.width};}));
+      assert.equal(shortcuts.length,4,"Google Play, Condividi, guida e locali");
       assert.ok(shortcuts.every(r=>r.x>=0&&r.right<=width&&r.height>=44&&r.width>=44),"Area tocco o larghezza insufficiente a "+width);
-      assert.ok(shortcuts[1].x-shortcuts[0].right>=8,"Comandi troppo ravvicinati a "+width);
+      for(const [left,right] of [[shortcuts[0],shortcuts[1]],[shortcuts[2],shortcuts[3]]]){
+        assert.ok(Math.abs((left.top+left.height/2)-(right.top+right.height/2))<2,"Riga non allineata a "+width);
+        assert.ok(right.x-left.right>=8,"Comandi troppo ravvicinati a "+width);
+      }
+      assert.ok(shortcuts[2].top>=shortcuts[0].top+shortcuts[0].height,"Righe dei comandi sovrapposte a "+width);
     }
     await chrome.setViewportSize({width:393,height:852});
     const searchTop=await chrome.locator("#search-input").evaluate(el=>el.getBoundingClientRect().top);
