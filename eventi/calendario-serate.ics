@@ -8,6 +8,24 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:manfredonia-2026-12-29-dj-set-con-dave-dp-il-blasone@chesifacerignola
+DTSTAMP:20261229T000000Z
+DTSTART:20261229T190000Z
+SUMMARY:DJ Set con Dave DP | Il Blasone – Manfredonia
+LOCATION:Il Blasone\, Corso Roma 103 – Primo piano\, 71043 Manfredonia (F
+ G)\, FG
+DESCRIPTION:martedì 29 dicembre 2026 · Ore 20:00\nn attesa del Capodanno\
+ , continuano gli appuntamenti musicali della nightlife di Manfredonia. Mar
+ tedì 29 dicembre 2026\, dalle ore 20:00 fino a mezzanotte\, 𝗜𝗹 𝗕
+ 𝗹𝗮𝘀𝗼𝗻𝗲 ospita il 𝗗𝗝 𝘀𝗲𝘁 𝗱𝗶 𝗗𝗮
+ 𝘃𝗲 𝗗𝗣.\nAccesso: Gratis\nVerifica variazioni\, orari e fonte n
+ ella scheda.\nhttps://chesifacerignola.it/eventi/manfredonia-2026-12-29-dj
+ -set-con-dave-dp-il-blasone.html
+URL:https://chesifacerignola.it/eventi/manfredonia-2026-12-29-dj-set-con-da
+ ve-dp-il-blasone.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-12-29-nick-the-freak-live@chesifacerignola
 DTSTAMP:20261229T000000Z
 DTSTART:20261229T203000Z
@@ -513,18 +531,20 @@ URL:https://chesifacerignola.it/eventi/margherita-di-savoia-2026-12-31-vegl
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:barletta-2026-12-31-luma-new-year-s-eve@chesifacerignola
+UID:barletta-2026-12-31-black-white-new-year-s-eve@chesifacerignola
 DTSTAMP:20261229T000000Z
-DTSTART:20261231T225900Z
-SUMMARY:Luma – New Year’s Eve – Barletta
-LOCATION:Luma Club – Viale Regina Elena 100\, Barletta
-DESCRIPTION:giovedì 31 dicembre 2026 · Ore 23:59\nLuma – New Year’s E
- ve è in programma al Luma Club di Barletta.\nAccesso: A pagamento · impo
- rto da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttp
- s://chesifacerignola.it/eventi/barletta-2026-12-31-luma-new-year-s-eve.htm
- l
-URL:https://chesifacerignola.it/eventi/barletta-2026-12-31-luma-new-year-s-
- eve.html
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Black & White New Year’s Eve – Barletta
+LOCATION:Atrio22 – Atrio 22\, Via Leonardo da Vinci 15\, Barletta\, BT\, 
+ Italia
+DESCRIPTION:giovedì 31 dicembre 2026 · Orario da confermare\nSerata pubbl
+ icata sul calendario Nightz. Verifica condizioni di ingresso e disponibili
+ tà con il locale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, o
+ rari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/barletta-20
+ 26-12-31-black-white-new-year-s-eve.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-31-black-white-new-
+ year-s-eve.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
