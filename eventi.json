@@ -140,51 +140,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332943.html"
   },
   {
-    "tipoContenuto": "evento",
-    "citta": "Cerignola",
-    "categoria": "Musica & Concerti",
-    "titolo": "A Cerignola il 2027 si apre con il concerto di Mario Biondi",
-    "dataTesto": "Lun 28 Dic 2026",
-    "dataInizio": "2026-12-28",
-    "dataFine": "2026-12-28",
-    "luogo": "Corso Gramsci",
-    "indirizzoMappa": "Corso Gramsci, Cerignola",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Il primo gennaio appuntamento in zona Castello, tra Corso Gramsci e Piazza Castello",
-    "fonteUrl": "https://www.cerignolaviva.it/notizie/a-cerignola-il-2027-si-apre-con-il-concerto-di-mario-biondi/"
-  },
-  {
-    "locandinaUrl": "https://cerignola.gocity.it/library/foto/2016/calendario_eventi_natale_insieme_a_torre_alemanna.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Cerignola",
-    "categoria": "Famiglie & Bambini",
-    "titolo": "Laboratorio di angeli natalizi – Torre Alemanna",
-    "dataTesto": "Lun 28 Dic 2026 · Ore 16:30",
-    "dataInizio": "2026-12-28",
-    "dataFine": "2026-12-28",
-    "luogo": "Complesso Museale di Torre Alemanna",
-    "indirizzoMappa": "SP95, Borgo Libertà, Cerignola (FG)",
-    "costo": "Ingresso gratuito",
-    "descrizione": "Laboratorio creativo per bambini dai 5 ai 12 anni.",
-    "fonteUrl": "https://www.cerignolaviva.it/notizie/torre-alemanna-accende-il-natale-di-borgo-liberta-un-mese-di-magie-e-sorprese/"
-  },
-  {
-    "locandinaUrl": "https://puglia.piazzainfesta.it/locandina/30346",
-    "raccoltaAutomatica": true,
-    "tipoContenuto": "evento",
-    "citta": "Cerignola",
-    "categoria": "Famiglie & Bambini",
-    "titolo": "Natale a Palazzo – Laboratori per bambini e famiglie",
-    "dataTesto": "Lun 28 Dic 2026 · Orario da confermare",
-    "dataInizio": "2026-12-28",
-    "dataFine": "2026-12-28",
-    "luogo": "Palazzo Fornari",
-    "indirizzoMappa": "Cerignola, Piazzale San Rocco 32",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "A Palazzo Fornari la rassegna alterna letture, attività creative e cinema per bambini. Verificare con gli organizzatori il laboratorio del giorno e i posti disponibili.",
-    "fonteUrl": "https://puglia.piazzainfesta.it/cerignola/natale-a-palazzo-iv-edizione-186572"
-  },
-  {
     "organizzatore": "Pro Loco di Orta Nova APS",
     "locandinaUrl": "https://puglia.piazzainfesta.it/locandina/47724",
     "tipoContenuto": "evento",
@@ -201,51 +156,6 @@
     "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/casa-di-babbo-natale-240553"
   },
   {
-    "organizzatore": "Pro Loco Orta Nova APS",
-    "locandinaUrl": "https://puglia.piazzainfesta.it/locandina/25598",
-    "tipoContenuto": "evento",
-    "citta": "Orta Nova",
-    "categoria": "Famiglie & Bambini",
-    "titolo": "Concorso \"Il Presepe\"",
-    "dataTesto": "Lun 28 Dic 2026 · Ore 18:30",
-    "dataInizio": "2026-12-28",
-    "dataFine": "2026-12-28",
-    "luogo": "Palazzo Gesuitico",
-    "indirizzoMappa": "Palazzo Gesuitico, Orta Nova, Puglia",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Il Palazzo Gesuitico di Orta Nova ospita le opere del Concorso \"Il Presepe\": presepi originali e fatti a mano, realizzati da chi partecipa e messi in mostra per tutto il periodo delle feste. L'esposizione apre il 7…",
-    "fonteUrl": "https://puglia.piazzainfesta.it/orta-nova/concorso-il-presepe-170003"
-  },
-  {
-    "tipoContenuto": "evento",
-    "citta": "Bisceglie",
-    "categoria": "Musica & Concerti",
-    "titolo": "\"Vivo per lei, in ricordo di Luisa Rana\" promuove il gran concerto di fine anno",
-    "dataTesto": "Lun 28 Dic 2026",
-    "dataInizio": "2026-12-28",
-    "dataFine": "2026-12-28",
-    "luogo": "Chiesa",
-    "indirizzoMappa": "Chiesa, Bisceglie",
-    "costo": "Gratuito",
-    "descrizione": "Un nuovo appuntamento di musica e solidarietà per salutare il 2026",
-    "fonteUrl": "https://www.bisceglieviva.it/notizie/vivo-per-lei-ricordo-luisa-rana-promuove-gran-concerto-fine-anno/"
-  },
-  {
-    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-dirty-harry-2026-12-28.webp",
-    "tipoContenuto": "evento",
-    "citta": "Barletta",
-    "categoria": "Locali & Serate",
-    "titolo": "Dirty Harry live",
-    "dataTesto": "Lun 28 Dic 2026 · Ore 21:30",
-    "dataInizio": "2026-12-28",
-    "dataFine": "2026-12-28",
-    "luogo": "Caffè Letterario",
-    "indirizzoMappa": "Caffè Letterario, Via Geremia di Scanno 94, Barletta, BT, Italia",
-    "costo": "Consulta la fonte",
-    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
-    "fonteUrl": "https://nightoutz.it/eventi/dirty-harry-live/"
-  },
-  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341191_20261217_154610.jpg",
     "tipoContenuto": "evento",
     "citta": "Andria",
@@ -259,21 +169,6 @@
     "costo": "A pagamento",
     "descrizione": "Cosa accade quando alcuni personaggi del presepe, licenziati a causa della crisi, si ritrovano all'interno di una sala d'attesa di un ufficio di collocamento? 28 e 29 Dicembre preparatevi a ridere con \"IL PRESEPIO\"…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341191.html"
-  },
-  {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/341875_20261224_093814.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Barletta",
-    "categoria": "Attività diurne",
-    "titolo": "Nella gioia e nel dolore – Ferzan Ozpetek",
-    "dataTesto": "Lun 28 Dic 2026",
-    "dataInizio": "2026-12-28",
-    "dataFine": "2026-12-28",
-    "luogo": "Cinema Paolillo",
-    "indirizzoMappa": "Cinema Paolillo, Corso Garibaldi, 25-29, Barletta",
-    "costo": "A pagamento",
-    "descrizione": "Ferzan Ozpetek inaugura a Barletta il tour pugliese di Nella gioia e nel dolore, il suo sedicesimo film, distribuito da Vision Distribution e nelle sale italiane dal 17 dicembre. Lunedì 28 dicembre 2026 il regista sarà…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341875.html"
   },
   {
     "prenotazioniUrl": "https://iltaccodibacco.it/puglia/eventi/342160.html",
@@ -431,6 +326,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/342011.html"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/",
+    "tipoContenuto": "evento",
+    "citta": "Trani",
+    "categoria": "Attività diurne",
+    "titolo": "La magia delle 12 notti di Natale – Maria Elena Germinario",
+    "dataTesto": "Mar 29 Dic 2026",
+    "dataInizio": "2026-12-29",
+    "dataFine": "2026-12-29",
+    "luogo": "Lo Chalet della Villa Comunale Trani",
+    "indirizzoMappa": "Lo Chalet della Villa Comunale Trani",
+    "costo": "Ingresso libero",
+    "descrizione": "Il primo appuntamento della rassegna «Natale è… la storia più bella che c’è!» propone «La magia delle 12 notti di Natale», spettacolo di e con Maria Elena Germinario. Il racconto intreccia kamishibai e teatro d’ombre…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/342139.html"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/342028_20261226_125913.jpg",
     "tipoContenuto": "evento",
     "citta": "Foggia",
@@ -537,7 +447,6 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/off-the-groove-live-music-dj-set-a-la-traccia-nascosta-manfredonia-30-dicembre-2026/"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -549,7 +458,8 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=7&eventid=201010"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=5&eventid=201010",
+    "raccoltaAutomatica": true
   },
   {
     "raccoltaAutomatica": true,
@@ -1146,6 +1056,22 @@
     "costo": "A pagamento",
     "descrizione": "Torna in scena Viaggio nel paese delle meraviglie, spettacolo itinerante adattato e diretto da Maggie Salice. La particolare formula prevede la partecipazione di cinque spettatori alla volta, coinvolti in un percorso…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332949.html"
+  },
+  {
+    "prenotazioniUrl": "https://iltaccodibacco.it/puglia/eventi/342072.html",
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/01/342072_20261228_104255.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Musica & Concerti",
+    "titolo": "Rainbow Bridge in concerto",
+    "dataTesto": "Dom 03 Gen 2027",
+    "dataInizio": "2027-01-03",
+    "dataFine": "2027-01-03",
+    "luogo": "Caffè Letterario",
+    "indirizzoMappa": "Caffè Letterario, Via Geremia di Scanno, 94, Barletta",
+    "costo": "Gratuito",
+    "descrizione": "I Rainbow Bridge nascono nel 2006, ispirati dalle sonorità della Jimi Hendrix Experience e dai classici power-trio di fine anni Sessanta. Fin dall'inizio, la band ha cercato di dare un tocco personale con una forte…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/342072.html"
   },
   {
     "locandinaUrl": "https://puglia.piazzainfesta.it/locandina/30346",
@@ -1763,18 +1689,19 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335531.html"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/331606_20260928_110948.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
-    "categoria": "Teatro & Spettacoli",
-    "titolo": "RIPETIZIONI D’AMORE: ditemi se ho capito bene!",
+    "categoria": "Musica & Concerti",
+    "titolo": "Ripetizioni d’amore: ditemi se ho capito bene! – Angelo Mellone",
     "dataTesto": "Ven 02 Apr 2027",
     "dataInizio": "2027-04-02",
     "dataFine": "2027-04-02",
-    "luogo": "Teatro Comunale S. Mercadante",
-    "indirizzoMappa": "Teatro Comunale Saverio Mercadante, Piazza G. Matteotti, 1, Cerignola",
-    "costo": "€ 12",
-    "descrizione": "RIPETIZIONI D’AMORE: ditemi se ho capito bene! presso Teatro Comunale S. Mercadante (Cerignola).",
-    "fonteUrl": "https://www.pugliaculture.it/evento/ripetizioni-damore-ditemi-se-ho-capito-bene/"
+    "luogo": "Teatro Mercadante",
+    "indirizzoMappa": "Teatro Mercadante, P.zza Matteotti, 1, Cerignola",
+    "costo": "A pagamento",
+    "descrizione": "Angelo Mellone presenta Ripetizioni d’amore: ditemi se ho capito bene!, con la regia di Raffaello Fusaro e l’accompagnamento di una band composta da Salvatore Russo, Francesco Longo, Giuseppe Fornaro, Pierluigi Balducci…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331613.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/335502_20261103_164919.jpg",
@@ -1882,34 +1809,32 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335536.html"
   },
   {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/331606_20260928_110948.jpg",
-    "tipoContenuto": "evento",
-    "citta": "Cerignola",
-    "categoria": "Famiglie & Bambini",
-    "titolo": "Come il brutto anatroccolo – Crest",
-    "dataTesto": "Mer 14 Apr 2027",
-    "dataInizio": "2027-04-14",
-    "dataFine": "2027-04-14",
-    "luogo": "Teatro Mercadante",
-    "indirizzoMappa": "Teatro Mercadante, P.zza Matteotti, 1, Cerignola",
-    "costo": "A pagamento",
-    "descrizione": "Crest presenta Come il brutto anatroccolo, quarto e ultimo appuntamento del Teatro Ragazzi all’interno della stagione del Teatro Comunale Mercadante. Lo spettacolo completa un percorso dedicato alle nuove generazioni…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331619.html"
-  },
-  {
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/04/331614_20260928_111430.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "Kaos. La vita è quantica – Luca Perri",
+    "titolo": "COME IL BRUTTO ANATROCCOLO",
+    "dataTesto": "Mer 14 Apr 2027",
+    "dataInizio": "2027-04-14",
+    "dataFine": "2027-04-14",
+    "luogo": "Teatro Comunale S. Mercadante",
+    "indirizzoMappa": "Teatro Comunale Saverio Mercadante, Piazza G. Matteotti, 1, Cerignola",
+    "costo": "€ 5",
+    "descrizione": "COME IL BRUTTO ANATROCCOLO presso Teatro Comunale S. Mercadante (Cerignola).",
+    "fonteUrl": "https://www.pugliaculture.it/evento/come-il-brutto-anatroccolo-3/"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "LA VITA È QUANTICA",
     "dataTesto": "Sab 17 Apr 2027",
     "dataInizio": "2027-04-17",
     "dataFine": "2027-04-17",
-    "luogo": "Teatro Mercadante",
-    "indirizzoMappa": "Teatro Mercadante, P.zza Matteotti, 1, Cerignola",
-    "costo": "A pagamento",
-    "descrizione": "Luca Perri conduce il pubblico in Kaos. La vita è quantica, un viaggio tra fisica quantistica e biologia quantistica. Lo spettacolo intreccia scienza, meraviglia e interrogativi sulla realtà, proponendo una divulgazione…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331614.html"
+    "luogo": "Teatro Comunale S. Mercadante",
+    "indirizzoMappa": "Teatro Comunale Saverio Mercadante, Piazza G. Matteotti, 1, Cerignola",
+    "costo": "€ 12",
+    "descrizione": "LA VITA È QUANTICA presso Teatro Comunale S. Mercadante (Cerignola).",
+    "fonteUrl": "https://www.pugliaculture.it/evento/la-vita-e-quantica/"
   },
   {
     "tipoContenuto": "evento",
@@ -1954,18 +1879,19 @@
     "fonteUrl": "https://manfredoniaeventi.com/evento/pranzo-del-1-maggio-con-dj-set-di-daniele-marasco-calamarando-manfredonia-1-maggio-2026/"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/05/331615_20260928_111439.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Teatro & Spettacoli",
-    "titolo": "L’UOMO DAL FIORE IN BOCCA",
+    "titolo": "L’uomo dal fiore in bocca – Gianni Ciardo e Franco Ferrante",
     "dataTesto": "Gio 06 Mag 2027",
     "dataInizio": "2027-05-06",
     "dataFine": "2027-05-06",
-    "luogo": "Teatro Comunale S. Mercadante",
-    "indirizzoMappa": "Teatro Comunale Saverio Mercadante, Piazza G. Matteotti, 1, Cerignola",
-    "costo": "€ 12",
-    "descrizione": "L’UOMO DAL FIORE IN BOCCA presso Teatro Comunale S. Mercadante (Cerignola).",
-    "fonteUrl": "https://www.pugliaculture.it/evento/luomo-dal-fiore-in-bocca/"
+    "luogo": "Teatro Mercadante",
+    "indirizzoMappa": "Teatro Mercadante, P.zza Matteotti, 1, Cerignola",
+    "costo": "A pagamento",
+    "descrizione": "A chiudere la stagione è L’uomo dal fiore in bocca di Luigi Pirandello, con Gianni Ciardo e Franco Ferrante e la regia dello stesso Ciardo. Un incontro casuale in un bar vicino alla stazione diventa l’occasione per…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331615.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/",
