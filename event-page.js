@@ -627,7 +627,23 @@ window.CsfShare = (() => {
 
 document.addEventListener("DOMContentLoaded",()=>{
  document.querySelectorAll("[data-csf-calendar]").forEach(a=>a.addEventListener("click",()=>window.CsfMetrics?.action?.("csf_calendar_subscribe")));
- document.querySelectorAll("[data-csf-install]").forEach(a=>a.addEventListener("click",()=>window.CsfMetrics?.action?.("csf_install_link")));
+ // Le pagine generate condividono questi collegamenti anche dopo ogni aggiornamento del calendario.
+ const installLinks=[...document.querySelectorAll("a[data-csf-install]")];
+ const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ const installed=navigator.standalone||window.matchMedia?.("(display-mode: standalone)").matches||document.referrer.startsWith("android-app://")||/CSFAndroid\//i.test(navigator.userAgent);
+ const primary=installLinks.find(a=>!a.closest("footer"))||installLinks[0];
+ installLinks.forEach(a=>{
+   if(!installed&&!ios&&(a===primary||a.closest("footer"))){
+     a.href="https://play.google.com/store/apps/details?id=com.francescocompierchio.chesifacerignola";
+     a.textContent="Scarica su Google Play · Android";
+     a.setAttribute("aria-label","Scarica su Google Play per Android, Che Si Fa Cerignola");
+   }else if(!installed){
+     const u=new URL(a.href);u.searchParams.delete("installa");u.searchParams.set("guida","installa");a.href=u.href;
+     a.textContent="Installa su iPhone";
+   }
+   if(a.target==="_blank")a.rel="noopener noreferrer";
+   a.addEventListener("click",()=>window.CsfMetrics?.action?.("csf_install_link"));
+ });
  const weekend=document.getElementById("csf-share-weekend");
  if(weekend){
    weekend.hidden=false;
