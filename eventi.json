@@ -215,6 +215,20 @@
     "fonteUrl": "https://www.traniviva.it/notizie/capodanno-a-trani-il-gran-concerto-sinfonico-si-sposta-in-piazza-liberta/"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Musica & Concerti",
+    "titolo": "Capodanno, il tradizionale concerto di AlterAzioni a Palazzo Tupputi",
+    "dataTesto": "Mer 30 Dic 2026",
+    "dataInizio": "2026-12-30",
+    "dataFine": "2026-12-30",
+    "luogo": "Politeama Italia",
+    "indirizzoMappa": "Politeama Italia, Bisceglie",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Il matinée, giunto alla sua quinta edizione, è in programma il 1° gennaio",
+    "fonteUrl": "https://www.bisceglieviva.it/notizie/capodanno-tradizionale-concerto-alterazioni-palazzo-tupputi/"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/326869_20260808_104326.jpg",
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
@@ -639,7 +653,6 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/radio-star-vinyl-set-con-dj-paz-sottoscala-caffe-manfredonia-31-dicembre-2026/"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
     "categoria": "Locali & Serate",
@@ -651,7 +664,8 @@
     "indirizzoMappa": "COPA PAN PUB, Bisceglie",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=6&eventid=201032"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=6&eventid=201032",
+    "raccoltaAutomatica": true
   },
   {
     "raccoltaAutomatica": true,

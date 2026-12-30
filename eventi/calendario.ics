@@ -328,6 +328,24 @@ URL:https://chesifacerignola.it/eventi/trani-2026-12-05-sere-d-incanto-xii-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:bisceglie-2026-12-30-capodanno-il-tradizionale-concerto-di-alterazioni-
+ a-palazzo-tupputi@chesifacerignola
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Capodanno\, il tradizionale concerto di AlterAzioni a Palazzo Tuppu
+ ti – Bisceglie
+LOCATION:Politeama Italia\, Bisceglie
+DESCRIPTION:mercoledì 30 dicembre 2026 · Orario da confermare\nIl matiné
+ e\, giunto alla sua quinta edizione\, è in programma il 1° gennaio\nAcce
+ sso: Prezzo da verificare\nVerifica variazioni\, orari e fonte nella sched
+ a.\nhttps://chesifacerignola.it/eventi/bisceglie-2026-12-30-capodanno-il-t
+ radizionale-concerto-di-alterazioni-a-palazzo-tupputi.html
+URL:https://chesifacerignola.it/eventi/bisceglie-2026-12-30-capodanno-il-tr
+ adizionale-concerto-di-alterazioni-a-palazzo-tupputi.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:bisceglie-2026-12-30-gran-gala-lirico-le-mille-forme-dell-amore@chesifa
  cerignola
 DTSTAMP:20261230T000000Z
