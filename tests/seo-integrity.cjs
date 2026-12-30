@@ -623,3 +623,43 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
   assert.ok(require("fs").readFileSync("index.html","utf8").includes('class="smart-filter-btn csf-sport-link" href="eventi/sport.html"'));
   assert.ok(require("fs").readFileSync("index.html","utf8").includes('querySelectorAll(".smart-filter-btn[data-smart-filter]")'));
 }
+
+// 30 dicembre: fonti ufficiali e dati verificati, senza accorpare altri spettacoli.
+{
+ const {prepara}=require("../scripts/genera-archivio-pubblico.cjs");
+ const mod=require("../event-moderation.js");
+ const teatro="https://www.teatromercadantecerignola.it/2026/12/mercadante-che-ride-rassegna-natalizia/";
+ const press="https://www.foggiareporter.it/merignola-al-mercadante-tre-serate-gratuite-di-cabaret.html";
+ const shows=[
+  ["Pinuccio (Alessio Giannone) – Mercadante che ride","2026-12-30","https://pinuccio-mercadante-cerignola.eventbrite.it/"],
+  ["Dado Show – Mercadante che ride","2027-01-02","https://dado-mercadante-cerignola.eventbrite.it/"],
+  ["Maria Pia Timo – Mercadante che ride","2027-01-06","https://timo-mercadante-cerignola.eventbrite.it/"]
+ ].map(([titolo,dataInizio,booking])=>({titolo,dataInizio,dataFine:dataInizio,booking,tipoContenuto:"evento",categoria:"Teatro & Spettacoli",citta:"Cerignola",luogo:"Teatro Comunale Saverio Mercadante",dataTesto:"Ore 19:00",costo:"Gratis · prenotazione obbligatoria",fonteUrl:press,descrizione:"Spettacolo della rassegna natalizia, ingresso gratuito."}));
+ assert.deepEqual(u.prezzo(shows[0]),{label:"Gratis · prenotazione obbligatoria",min:0});
+ assert.deepEqual(u.prezzo({costo:"Gratis con prenotazione obbligatoria"}),{label:"Gratis · prenotazione obbligatoria",min:0});
+ assert.notEqual(u.prezzo({costo:"Gratis · prenotazione obbligatoria · 10 €"}).min,0);
+ const notice="https://comune.foggia.it/it/news/domani-30-dicembre-salmo-in-piazza-cavour-le-misure-adottate-per-il-traffico-e-la-sicurezza";
+ const salmo={titolo:"Salmo in concerto in piazza Cavour",tipoContenuto:"evento",categoria:"Musica & Concerti",citta:"Foggia",luogo:"Piazza Cavour",dataInizio:"2026-12-30",dataFine:"2026-12-30",dataTesto:"Ore 22:00",costo:"Ingresso gratuito",fonteUrl:"https://www.comune.foggia.it/s3/2821/allegati/programma-natale-a-foggia-2026.pdf"};
+ const biondi=mod.estraiEditoriali(fs.readFileSync("index.html","utf8")).filter(e=>e.titolo==="Mario Biondi – Concerto di Capodanno");
+ assert.equal(biondi.length,1);assert.equal(biondi[0].dataInizio,"2027-01-01");assert.equal(u.fasciaOraria(biondi[0])[0],"20:30");
+ const article={...biondi[0],titolo:"A Cerignola il 2027 si apre con il concerto di Mario Biondi",dataInizio:"2026-12-28",dataFine:"2026-12-28",dataTesto:""};
+ const duplicate={...article,dataInizio:"2027-01-01",dataFine:"2027-01-01"};
+ const result=prepara([article,duplicate],biondi,[],"2026-12-30",[],[],[...shows,salmo]);const out=result.pagine,rows=JSON.parse(out["eventi/agenda.json"]);
+ assert.equal(rows.length,5);assert.equal(rows.filter(e=>/Mario Biondi/.test(e.titolo)).length,1);
+ for(const show of shows){
+  const found=rows.find(e=>e.titolo===show.titolo),card=out["eventi/"+u.id(show)+".html"];
+  assert.equal(found.fonteUrl,teatro);assert.equal(found.prenotazioniUrl,show.booking);assert.equal(u.prezzo(found).min,0);
+  assert.match(card,/Accesso: Gratis · prenotazione obbligatoria/);assert.match(card,/18:45/);assert.ok(card.includes(show.booking));assert.match(card,/Prenota il posto · verifica disponibilità/);
+ }
+ const liveSalmo=rows.find(e=>e.titolo===salmo.titolo);assert.equal(u.fasciaOraria(liveSalmo)[0],"22:00");
+ assert.equal(liveSalmo.fonteArrivoUrl,notice);assert.match(liveSalmo.descrizione,/21:30/);assert.match(liveSalmo.descrizione,/13:00/);assert.match(liveSalmo.descrizione,/Via Guglielmi/);
+ assert.ok(out["eventi/"+u.id(salmo)+".html"].includes(notice));assert.ok(out["eventi/calendario.ics"].includes("DTSTART:20261230T210000Z"));
+ assert.ok(out["eventi/hub-capodanno.html"].includes(u.id(biondi[0])));assert.ok(out["eventi/calendario.ics"].includes("DTSTART:20270101T193000Z"));
+ assert.ok(out["sitemap.xml"].includes(u.id(biondi[0])));assert.equal(u.prezzo(biondi[0]).min,null);
+ // Nessun arricchimento ad altri spettacoli, altre date o fonti non coincidenti.
+ const unrelated={...shows[0],dataInizio:"2027-01-03",dataFine:"2027-01-03",costo:"10 €"};
+ assert.equal(require("../agenda-editoriale.js").revisiona(unrelated).ev.costo,"10 €");
+ const unsafe={...salmo,titolo:"Evento diverso",fonteArrivoUrl:"javascript:alert(1)"};
+ assert.ok(!genera([unsafe],[],"2026-12-30")["eventi/"+u.id(unsafe)+".html"].includes("javascript:alert(1)"));
+ console.log("OK: 3 spettacoli gratuiti con prenotazioni dirette, Salmo unico con viabilità, Biondi 1 gennaio e fonti; controllo negativo.");
+}

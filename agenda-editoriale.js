@@ -238,6 +238,28 @@ const sintesi=new Map([
 ]);
 function revisiona(originale){
  const ev={...originale},id=tools.id(ev);
+ // Verifiche 30/12/2026: soltanto le identità esatte della rassegna, non qualunque spettacolo al teatro.
+ const mercadante="https://www.teatromercadantecerignola.it/2026/12/mercadante-che-ride-rassegna-natalizia/";
+ const pressMercadante="https://www.foggiareporter.it/merignola-al-mercadante-tre-serate-gratuite-di-cabaret.html";
+ const postiMercadante=new Map([
+   ["cerignola-2026-12-30-pinuccio-alessio-giannone-mercadante-che-ride","https://pinuccio-mercadante-cerignola.eventbrite.it/"],
+   ["cerignola-2027-01-02-dado-show-mercadante-che-ride","https://dado-mercadante-cerignola.eventbrite.it/"],
+   ["cerignola-2027-01-06-maria-pia-timo-mercadante-che-ride","https://timo-mercadante-cerignola.eventbrite.it/"]
+ ]);
+ if(ev.citta==="Cerignola"&&ev.luogo==="Teatro Comunale Saverio Mercadante"&&ev.dataFine===ev.dataInizio&&postiMercadante.has(id)&&[pressMercadante,mercadante].includes(ev.fonteUrl)){
+   Object.assign(ev,{costo:"Gratis · prenotazione obbligatoria",fonteUrl:mercadante,fonteSecondaria:pressMercadante,prenotazioniUrl:postiMercadante.get(id),
+    descrizione:"Spettacolo della rassegna natalizia di cabaret alle 19:00. Ingresso gratuito; prelazione abbonati, per gli altri prenotazione Eventbrite obbligatoria (massimo 2 posti per indirizzo e-mail), fino a esaurimento. Arrivo consigliato entro le 18:30; il posto prenotato è garantito fino alle 18:45. Disponibilità dei biglietti da verificare."});
+ }
+ // La fonte del 28 dicembre annuncia un concerto del 1° gennaio, non del giorno di pubblicazione.
+ // Non trasformare il diverso annuncio del DJ Molella in questo concerto.
+ const biondiFonte="https://www.cerignolaviva.it/notizie/a-cerignola-il-2027-si-apre-con-il-concerto-di-mario-biondi/";
+ if(ev.citta==="Cerignola"&&ev.fonteUrl===biondiFonte&&ev.dataInizio===ev.dataFine&&["2026-12-28","2027-01-01"].includes(ev.dataInizio)&&/mario biondi/i.test(ev.titolo)){
+   Object.assign(ev,{titolo:"Mario Biondi – Concerto di Capodanno",categoria:"Musica & Concerti",dataInizio:"2027-01-01",dataFine:"2027-01-01",
+     dataTesto:"Ore 20:30",luogo:"Corso Gramsci – zona Castello",indirizzoMappa:"Corso Gramsci, zona Piazza Castello, Cerignola (FG)",
+     costo:"Prezzo da verificare",fonteSecondaria:"https://www.statoquotidiano.it/28/12/2026/cerignola-capodanno-2027-con-mario-biondi-concerto-in-zona-castello/",
+     descrizione:"Concerto di Mario Biondi alle 20:30, con apertura musicale di Beppe Martire e presentazione di Veronica Pellegrino. Prezzo e modalità di accesso non indicati nel comunicato stampa."});
+ }
+
  // Contatto pubblicato sulla locandina Caffè Plaza, senza inferire ora o tariffa.
  if(id==="cerignola-2026-12-24-xmas-in-plaza"&&ev.dataFine===ev.dataInizio&&ev.luogo==="Caffè Plaza"&&ev.locandinaUrl==="https://chesifacerignola.it/locandine/caffe-plaza-xmas-2026-12-24.jpg"&&!ev.descrizione?.includes("349 781 2215"))
    ev.descrizione=(ev.descrizione||"")+" Per informazioni su orario e ingresso, contatto riportato sulla locandina: +39 349 781 2215.";
@@ -286,6 +308,16 @@ function revisiona(originale){
  // Solo l'annuncio regionale preliminare della precisa edizione del 31 dicembre.
  if(id==="foggia-2026-12-31-capodanno-in-piazza-cavour-musica-e-dj-set"&&ev.dataFine===ev.dataInizio&&tools.norm(ev.luogo)==="piazza cavour"&&ev.fonteUrl==="https://europuglia.regione.puglia.it/web/press-regione/-/-segui-le-stelle.-festeggia-in-puglia-presentata-la-campagna-regionale-e-il-programma-delle-feste-negli-otto-capoluoghi-della-regione"){
    Object.assign(ev,{titolo:"Salmo DJ set – Concerto di fine anno",categoria:"Musica & Concerti",dataInizio:"2026-12-30",dataFine:"2026-12-30",dataTesto:"Ore 22:00",costo:"Ingresso gratuito",descrizione:"Salmo in Piazza Cavour il 30 dicembre alle 22:00, con DJ set prima e dopo l'esibizione. Ingresso gratuito.",fonteUrl:"https://www.pmeventiconcerti.it/eventi_2025/salmo-dj-set-foggia-30-dicembre-2026/",fonteSecondaria:"https://www.comune.foggia.it/s3/2821/allegati/programma-natale-a-foggia-2026.pdf#page=8",locandinaUrl:"https://www.pmeventiconcerti.it/wp-content/uploads/2026/12/IMG_5266.png"});
+ }
+
+ // Il concerto rimane alle 22; l'evento comunale parte alle 21:30.
+ // Non modificare la data o generare un secondo evento per le deviazioni.
+ if(ev.citta==="Foggia"&&ev.dataInizio==="2026-12-30"&&ev.dataFine===ev.dataInizio&&tools.norm(ev.luogo)==="piazza cavour"&&
+   ["foggia-2026-12-30-salmo-in-concerto-in-piazza-cavour","foggia-2026-12-30-salmo-dj-set-concerto-di-fine-anno","foggia-2026-12-31-capodanno-in-piazza-cavour-musica-e-dj-set"].includes(id)&&
+   ["https://www.comune.foggia.it/s3/2821/allegati/programma-natale-a-foggia-2026.pdf","https://www.pmeventiconcerti.it/eventi_2025/salmo-dj-set-foggia-30-dicembre-2026/"].includes(ev.fonteUrl)){
+    ev.descrizione="Salmo previsto alle 22:00, manifestazione dalle 21:30. Ingresso gratuito. Come arrivare il 30 dicembre: deviazioni dalle 6:00 e chiusura al traffico di Piazza Cavour e alcuni tratti limitrofi dalle 13:00; capolinea urbano ed extraurbano trasferito da Via Galliani a Via Guglielmi. Verifica gli aggiornamenti del Comune e del tuo operatore.";
+    ev.fonteArrivoUrl="https://comune.foggia.it/it/news/domani-30-dicembre-salmo-in-piazza-cavour-le-misure-adottate-per-il-traffico-e-la-sicurezza";
+    ev.fonteTrasportoUrl="https://www.ataf.fg.it/wp-content/uploads/2026/12/CHIUSURA-DEL-30-DICEMBRE-2026.pdf";
  }
  // Tariffa e orario pubblicati direttamente da Puglia Culture per la serata speciale.
  if(["barletta-2026-12-31-barletta-capodanno-al-curci-dado-angelo-mellone-e-andrea-perroni","barletta-2026-12-31-capodanno-al-curci-dado-angelo-mellone-e-andrea-perroni"].includes(id)&&ev.dataFine===ev.dataInizio&&tools.norm(ev.luogo)==="teatro curci"&&ev.fonteUrl==="https://iltaccodibacco.it/puglia/eventi/331492.html"){
