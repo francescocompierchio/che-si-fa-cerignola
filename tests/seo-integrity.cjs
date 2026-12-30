@@ -652,7 +652,7 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
   assert.match(card,/Accesso: Gratis · prenotazione obbligatoria/);assert.match(card,/18:45/);assert.ok(card.includes(show.booking));assert.match(card,/Prenota il posto · verifica disponibilità/);
  }
  const liveSalmo=rows.find(e=>e.titolo===salmo.titolo);assert.equal(u.fasciaOraria(liveSalmo)[0],"22:00");
- assert.equal(liveSalmo.fonteArrivoUrl,notice);assert.match(liveSalmo.descrizione,/21:30/);assert.match(liveSalmo.descrizione,/13:00/);assert.match(liveSalmo.descrizione,/Via Guglielmi/);
+ assert.equal(liveSalmo.fonteArrivoUrl,notice);assert.match(liveSalmo.descrizione,/21:30/);assert.match(liveSalmo.descrizione,/ATAF interessate dalle 9:00 fino a fine servizio/);assert.doesNotMatch(liveSalmo.descrizione,/deviazioni.*dalle 6:00/);assert.match(liveSalmo.descrizione,/13:00/);assert.match(liveSalmo.descrizione,/Via Guglielmi/);
  assert.ok(out["eventi/"+u.id(salmo)+".html"].includes(notice));assert.ok(out["eventi/calendario.ics"].includes("DTSTART:20261230T210000Z"));
  assert.ok(out["eventi/hub-capodanno.html"].includes(u.id(biondi[0])));assert.ok(out["eventi/calendario.ics"].includes("DTSTART:20270101T193000Z"));
  assert.ok(out["sitemap.xml"].includes(u.id(biondi[0])));assert.equal(u.prezzo(biondi[0]).min,null);

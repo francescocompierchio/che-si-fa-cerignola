@@ -341,7 +341,7 @@ function revisiona(originale){
  if(ev.citta==="Foggia"&&ev.dataInizio==="2026-12-30"&&ev.dataFine===ev.dataInizio&&tools.norm(ev.luogo)==="piazza cavour"&&
    ["foggia-2026-12-30-salmo-in-concerto-in-piazza-cavour","foggia-2026-12-30-salmo-dj-set-concerto-di-fine-anno","foggia-2026-12-31-capodanno-in-piazza-cavour-musica-e-dj-set"].includes(id)&&
    ["https://www.comune.foggia.it/s3/2821/allegati/programma-natale-a-foggia-2026.pdf","https://www.pmeventiconcerti.it/eventi_2025/salmo-dj-set-foggia-30-dicembre-2026/"].includes(ev.fonteUrl)){
-    ev.descrizione="Salmo previsto alle 22:00, manifestazione dalle 21:30. Ingresso gratuito. Come arrivare il 30 dicembre: deviazioni dalle 6:00 e chiusura al traffico di Piazza Cavour e alcuni tratti limitrofi dalle 13:00; capolinea urbano ed extraurbano trasferito da Via Galliani a Via Guglielmi. Verifica gli aggiornamenti del Comune e del tuo operatore.";
+    ev.descrizione="Salmo previsto alle 22:00, manifestazione dalle 21:30. Ingresso gratuito. Come arrivare il 30 dicembre: deviazioni delle linee ATAF interessate dalle 9:00 fino a fine servizio e chiusura al traffico di Piazza Cavour e alcuni tratti limitrofi dalle 13:00; capolinea urbano ed extraurbano trasferito da Via Galliani a Via Guglielmi. Verifica gli aggiornamenti del Comune e del tuo operatore.";
     ev.fonteArrivoUrl="https://comune.foggia.it/it/news/domani-30-dicembre-salmo-in-piazza-cavour-le-misure-adottate-per-il-traffico-e-la-sicurezza";
     ev.fonteTrasportoUrl="https://www.ataf.fg.it/wp-content/uploads/2026/12/CHIUSURA-DEL-30-DICEMBRE-2026.pdf";
  }
