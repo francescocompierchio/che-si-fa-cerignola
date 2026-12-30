@@ -683,6 +683,20 @@
     "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=13&eventid=201056"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "NELLA GIOIA E NEL DOLORE",
+    "dataTesto": "Ven 01 Gen 2027",
+    "dataInizio": "2027-01-01",
+    "dataFine": "2027-01-01",
+    "luogo": "pubblico ma anche",
+    "indirizzoMappa": "pubblico ma anche, Corso Roma, 49 - Cerignola (FG)",
+    "costo": "€8,00",
+    "descrizione": "Nella Gioia e nel Dolore , il film di Ferzan Ozpetek, è la storia di una diva del cinema, di un gruppo di amici e del peso dei ricordi. Un racconto che attraversa il tempo e celebra la forza dell’amore e dell’amicizia, l",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=nella-gioia-e-nel-dolore&occurrence=2027-01-01"
+  },
+  {
     "contattoPrenotazioni": "0883 662100",
     "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
@@ -948,6 +962,20 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332949.html"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "NELLA GIOIA E NEL DOLORE",
+    "dataTesto": "Dom 03 Gen 2027",
+    "dataInizio": "2027-01-03",
+    "dataFine": "2027-01-03",
+    "luogo": "pubblico ma anche",
+    "indirizzoMappa": "pubblico ma anche, Corso Roma, 49 - Cerignola (FG)",
+    "costo": "€8,00",
+    "descrizione": "Nella Gioia e nel Dolore , il film di Ferzan Ozpetek, è la storia di una diva del cinema, di un gruppo di amici e del peso dei ricordi. Un racconto che attraversa il tempo e celebra la forza dell’amore e dell’amicizia, l",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=nella-gioia-e-nel-dolore&occurrence=2027-01-01"
+  },
+  {
     "prenotazioniUrl": "https://iltaccodibacco.it/puglia/eventi/342072.html",
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/01/342072_20261228_104255.jpg",
     "tipoContenuto": "evento",
@@ -1162,7 +1190,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335516.html"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -1174,7 +1201,8 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=18&eventid=200794"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=17&eventid=200794",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/335502_20261103_164919.jpg",

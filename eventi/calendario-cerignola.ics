@@ -172,6 +172,22 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-01-01-circo-citta-di-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-01-01-nella-gioia-e-nel-dolore@chesifacerignola
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:NELLA GIOIA E NEL DOLORE – Cerignola
+LOCATION:pubblico ma anche\, Corso Roma\, 49 - Cerignola (FG)
+DESCRIPTION:venerdì 1 gennaio 2027 · Orario da confermare\nNella Gioia e 
+ nel Dolore \, il film di Ferzan Ozpetek\, è la storia di una diva del cin
+ ema\, di un gruppo di amici e del peso dei ricordi.\nAccesso: 8\,00 €\nV
+ erifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola
+ .it/eventi/cerignola-2027-01-01-nella-gioia-e-nel-dolore.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-01-nella-gioia-e-n
+ el-dolore.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-01-02-dado-show-mercadante-che-ride@chesifacerignola
 DTSTAMP:20261230T000000Z
 DTSTART:20270102T180000Z
@@ -203,6 +219,22 @@ DESCRIPTION:sabato 2 gennaio 2027 · Ore 21:00\nOrchestra ICO Suoni del Sud
  n-gala-di-capodanno-ico-suoni-del-sud.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-01-02-gran-gala-di-ca
  podanno-ico-suoni-del-sud.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-01-03-nella-gioia-e-nel-dolore@chesifacerignola
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:NELLA GIOIA E NEL DOLORE – Cerignola
+LOCATION:pubblico ma anche\, Corso Roma\, 49 - Cerignola (FG)
+DESCRIPTION:domenica 3 gennaio 2027 · Orario da confermare\nNella Gioia e 
+ nel Dolore \, il film di Ferzan Ozpetek\, è la storia di una diva del cin
+ ema\, di un gruppo di amici e del peso dei ricordi.\nAccesso: 8\,00 €\nV
+ erifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola
+ .it/eventi/cerignola-2027-01-03-nella-gioia-e-nel-dolore.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-03-nella-gioia-e-n
+ el-dolore.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
