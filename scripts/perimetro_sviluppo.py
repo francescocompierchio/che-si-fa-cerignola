@@ -169,6 +169,8 @@ VIEWS_MINIMA_DIFF = "cec3e1ad909c5c9cfd6f7da41191460b3331da621d8352a8a929ccf75df
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
     # #572. Solo i tre blob della proposta Gestori, dopo revisione del titolare.
+    gestori_play = (branch == "sviluppo/gestori-billing-20261230" and
+                    hashlib.sha256(raw).hexdigest() == "ad0dc25ab7d5e1346e2bb8a4e9475fce17a6c6cb8a9c23dfe22c682d0d987ace")
     gestori = (branch == "sviluppo/evidenza-gestori-20261230" and
                hashlib.sha256(raw).hexdigest() == "07bf7ce9e8ac93c3c938e784c60d230ae0a77c43ed37a90fc13e77bc552fe422")
     views_minima = branch == VIEWS_MINIMA_BRANCH and hashlib.sha256(raw).hexdigest() == VIEWS_MINIMA_DIFF
@@ -226,6 +228,7 @@ def validate_raw(raw, branch=""):
             raise ValueError("Metadati Git inattesi")
         old, new, _, _, status = meta
         if ((path not in ALLOWED and not (gestori and path in {"promozioni.js", "sw.js"}) and
+             not (gestori_play and path == "promozioni.js") and
              not migration and not counters and not moderation and
              not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit and not rettifiche_ny and not qualita_dic23 and not music_dance and not music_body and not chat_activity and not creator_held and not period_views and not exact_views and not vigilia_data and not creator_reviewed and not sport_release and not vigilia_serate_presepe and not views_minima) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or

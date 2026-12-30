@@ -266,3 +266,9 @@ Il contatore pubblico verificato è 2.605 (32 aperture aggregate non attribuite 
 Revisione del titolare prima dell’integrazione. La proposta è limitata al ramo `sviluppo/evidenza-gestori-20261230`, candidato `c06afc7e4baeb0b954623ad8c740c19695ab7b24`. L’impronta SHA-256 `07bf7ce9e8ac93c3c938e784c60d230ae0a77c43ed37a90fc13e77bc552fe422` del confronto Git raw completo vincola nomi, modi e contenuti di `index.html`, `promozioni.js` e `sw.js`. L’elenco ordinario dei file ammessi rimane invariato. Si applicano i controlli sull’archivio, su Firebase e sugli script protetti. Nessuna credenziale di pagamento è ammessa nel sito.
 
 Dopo la revisione indipendente e l’integrazione separata della proposta di perimetro, riallineare la #572 a main conservando il confronto integrale, con tutti i controlli previsti sul commit risultante. La modifica dell’agenda è distinta dall’abilitazione degli incassi. Le segnalazioni gratuite continuano a richiedere verifica editoriale. Le promozioni compaiono solo dopo conferma del servizio.
+
+## Proposta per la visibilità di Google Play Billing nei Gestori (#575, 30 dicembre 2026)
+
+Revisione del titolare limitata a `promozioni.js` del ramo `sviluppo/gestori-billing-20261230`, candidato `63d7a072c08ee5c11dd827b2b7c9f5c2309b114e`. L’impronta SHA-256 `ad0dc25ab7d5e1346e2bb8a4e9475fce17a6c6cb8a9c23dfe22c682d0d987ace` vincola il confronto Git raw completo, inclusi percorso, modo e contenuto iniziale e finale. Il perimetro ordinario resta invariato.
+
+La WebView richiede il token Android esatto `CsfPlay/1` e la disponibilità di Play nel catalogo reale. I browser continuano a richiedere Stripe. La visibilità degli eventi è indipendente dal canale di pagamento. La proposta non modifica il catalogo né le credenziali. Dopo la revisione indipendente e l’integrazione separata del perimetro, riallineare la #575 a main senza variare il confronto e attendere tutti i controlli previsti sul commit risultante.
