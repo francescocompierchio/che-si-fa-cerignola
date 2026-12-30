@@ -272,3 +272,9 @@ Dopo la revisione indipendente e l’integrazione separata della proposta di per
 Revisione del titolare limitata a `promozioni.js` del ramo `sviluppo/gestori-billing-20261230`, candidato `63d7a072c08ee5c11dd827b2b7c9f5c2309b114e`. L’impronta SHA-256 `ad0dc25ab7d5e1346e2bb8a4e9475fce17a6c6cb8a9c23dfe22c682d0d987ace` vincola il confronto Git raw completo, inclusi percorso, modo e contenuto iniziale e finale. Il perimetro ordinario resta invariato.
 
 La WebView richiede il token Android esatto `CsfPlay/1` e la disponibilità di Play nel catalogo reale. I browser continuano a richiedere Stripe. La visibilità degli eventi è indipendente dal canale di pagamento. La proposta non modifica il catalogo né le credenziali. Dopo la revisione indipendente e l’integrazione separata del perimetro, riallineare la #575 a main senza variare il confronto e attendere tutti i controlli previsti sul commit risultante.
+
+## Proposta per l’informativa dei gestori (#577, 30 dicembre 2026)
+
+Revisione del titolare limitata a `privacy.html` del ramo `sviluppo/privacy-gestori-20261230`, candidato `f93f3426ec429d10b08a86f48cc5741c22daa64e`. L’impronta SHA-256 `d47fbbedc92cc942d86c2707546da6305573a8df828ba04704454e5008579bc6` vincola il confronto Git raw completo, inclusi percorso, modo e contenuto iniziale e finale. Il perimetro ordinario resta invariato.
+
+La proposta collega l’informativa dei gestori e le istruzioni per la richiesta di eliminazione dell’account e dei dati. Dopo la revisione indipendente e l’integrazione separata del perimetro, riallineare la #577 a main senza variare il confronto e attendere tutti i controlli previsti sul commit risultante.
