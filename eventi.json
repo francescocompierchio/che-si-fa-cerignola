@@ -188,6 +188,20 @@
   },
   {
     "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Musica & Concerti",
+    "titolo": "Capodanno 2027 a Trani e nella Bat: tutti i concerti e gli eventi in piazza",
+    "dataTesto": "Mer 30 Dic 2026",
+    "dataInizio": "2026-12-30",
+    "dataFine": "2026-12-30",
+    "luogo": "Barletta-Andria",
+    "indirizzoMappa": "Barletta-Andria",
+    "costo": "Ingresso libero",
+    "descrizione": "Guida completa agli appuntamenti di fine e inizio anno tra Trani, Bisceglie, Barletta e i grandi ospiti a Bari e Corato",
+    "fonteUrl": "https://www.traniviva.it/notizie/capodanno-2027-a-trani-e-nella-bat-tutti-i-concerti-e-gli-eventi-in-piazza/"
+  },
+  {
+    "tipoContenuto": "evento",
     "citta": "Trani",
     "categoria": "Musica & Concerti",
     "titolo": "Capodanno a Trani, il Gran Concerto Sinfonico si sposta in piazza Libertà",
@@ -245,6 +259,20 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
     "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=5&eventid=201010"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Musica & Concerti",
+    "titolo": "Tra musica e tradizione, il \"Gran Concerto di San Ruggiero\" in Corso Vittorio Emanuel",
+    "dataTesto": "Mer 30 Dic 2026",
+    "dataInizio": "2026-12-30",
+    "dataFine": "2026-12-30",
+    "luogo": "Corso Vittorio Emanuele",
+    "indirizzoMappa": "Corso Vittorio Emanuele, Barletta",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Tra musica e tradizione, il \"Gran Concerto di San Ruggiero\" in Corso Vittorio Emanuele a Barletta presso Corso Vittorio Emanuele (Barletta).",
+    "fonteUrl": "https://www.barlettaviva.it/notizie/tra-musica-e-tradizione-il-gran-concerto-di-san-ruggiero-in-corso-vittorio-emanuele-a-barletta/"
   },
   {
     "raccoltaAutomatica": true,
@@ -306,21 +334,6 @@
     "costo": "Pacchetto con pernottamento, tariffa da confermare",
     "descrizione": "Cenone, balli, brindisi e tombolata. Il pacchetto comprende anche notte, colazione e pranzo del primo gennaio. Chiedere la tariffa aggiornata alla struttura.",
     "fonteUrl": "https://www.findglocal.com/IT/Margherita-di-Savoia/404996719373751/Ciccio-Bacco-Onde-%26-Sapori"
-  },
-  {
-    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-black-white-new-years-eve-2026-12-31.webp",
-    "tipoContenuto": "evento",
-    "citta": "Barletta",
-    "categoria": "Locali & Serate",
-    "titolo": "Black & White New Year’s Eve",
-    "dataTesto": "Gio 31 Dic 2026",
-    "dataInizio": "2026-12-31",
-    "dataFine": "2026-12-31",
-    "luogo": "Atrio 22",
-    "indirizzoMappa": "Atrio 22, Via Leonardo da Vinci 15, Barletta, BT, Italia",
-    "costo": "Consulta la fonte",
-    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
-    "fonteUrl": "https://nightoutz.it/eventi/black-white-new-years-eve/"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/331492_20260925_172704.jpg",
@@ -580,6 +593,21 @@
     "fonteUrl": "https://www.ngos1.com/IT/Foggia/1068090296686920/Enjoy-Events-(Eventi)"
   },
   {
+    "locandinaUrl": "https://images.xceed.me/events/banners/new-years-eve-45-barletta-xceed-square-ce88.png?w=1920&h=1080&ar=16:9&fm=auto",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Locali & Serate",
+    "titolo": "LUMA - NEW YEAR'S EVE",
+    "dataTesto": "Gio 31 Dic 2026 · Ore 23:59",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "luogo": "Luma Club",
+    "indirizzoMappa": "Viale Regina Elena 100, Barletta",
+    "costo": "Consulta la biglietteria",
+    "descrizione": "Serata in club.",
+    "fonteUrl": "https://xceed.me/it/barletta/event/luma-new-years-eve/254346"
+  },
+  {
     "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-red-carpet-divine-2026-12-31.webp",
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
@@ -611,7 +639,6 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/radio-star-vinyl-set-con-dj-paz-sottoscala-caffe-manfredonia-31-dicembre-2026/"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
     "categoria": "Locali & Serate",
@@ -623,7 +650,8 @@
     "indirizzoMappa": "COPA PAN PUB, Bisceglie",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=13&eventid=201032"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=6&eventid=201032",
+    "raccoltaAutomatica": true
   },
   {
     "raccoltaAutomatica": true,

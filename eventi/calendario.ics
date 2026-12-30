@@ -144,6 +144,25 @@ URL:https://chesifacerignola.it/eventi/cerignola-2026-12-30-serata-quiz-il-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2026-12-30-capodanno-2027-a-trani-e-nella-bat-tutti-i-concerti
+ -e-gli-eventi-in-piazza@chesifacerignola
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Capodanno 2027 a Trani e nella Bat: tutti i concerti e gli eventi i
+ n piazza – Barletta
+LOCATION:Barletta-Andria
+DESCRIPTION:mercoledì 30 dicembre 2026 · Orario da confermare\nGuida comp
+ leta agli appuntamenti di fine e inizio anno tra Trani\, Bisceglie\, Barle
+ tta e i grandi ospiti a Bari e Corato\nAccesso: Gratis\nVerifica variazion
+ i\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/barlet
+ ta-2026-12-30-capodanno-2027-a-trani-e-nella-bat-tutti-i-concerti-e-gli-ev
+ enti-in-piazza.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-30-capodanno-2027-a
+ -trani-e-nella-bat-tutti-i-concerti-e-gli-eventi-in-piazza.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2026-12-30-serata-quiz-il-cervellone-umami-pizza@chesifacerign
  ola
 DTSTAMP:20261230T000000Z
@@ -158,6 +177,25 @@ DESCRIPTION:mercoledì 30 dicembre 2026 · Orario da confermare\nQuiz dal v
  ta-quiz-il-cervellone-umami-pizza.html
 URL:https://chesifacerignola.it/eventi/barletta-2026-12-30-serata-quiz-il-c
  ervellone-umami-pizza.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:barletta-2026-12-30-tra-musica-e-tradizione-il-gran-concerto-di-san-rug
+ giero-in-corso-vittorio-emanuel@chesifacerignola
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Tra musica e tradizione\, il "Gran Concerto di San Ruggiero" in Cor
+ so Vittorio… – Barletta
+LOCATION:Corso Vittorio Emanuele\, Barletta
+DESCRIPTION:mercoledì 30 dicembre 2026 · Orario da confermare\nTra musica
+  e tradizione\, il "Gran Concerto di San Ruggiero" in Corso Vittorio Emanu
+ ele a Barletta presso Corso Vittorio Emanuele (Barletta).\nAccesso: Prezzo
+  da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps:/
+ /chesifacerignola.it/eventi/barletta-2026-12-30-tra-musica-e-tradizione-il
+ -gran-concerto-di-san-ruggiero-in-corso-vittorio-emanuel.html
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-30-tra-musica-e-tra
+ dizione-il-gran-concerto-di-san-ruggiero-in-corso-vittorio-emanuel.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -850,20 +888,18 @@ URL:https://chesifacerignola.it/eventi/margherita-di-savoia-2026-12-31-vegl
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:barletta-2026-12-31-black-white-new-year-s-eve@chesifacerignola
+UID:barletta-2026-12-31-luma-new-year-s-eve@chesifacerignola
 DTSTAMP:20261230T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Black & White New Year’s Eve – Barletta
-LOCATION:Atrio22 – Atrio 22\, Via Leonardo da Vinci 15\, Barletta\, BT\, 
- Italia
-DESCRIPTION:giovedì 31 dicembre 2026 · Orario da confermare\nSerata pubbl
- icata sul calendario Nightz. Verifica condizioni di ingresso e disponibili
- tà con il locale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, o
- rari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/barletta-20
- 26-12-31-black-white-new-year-s-eve.html
-URL:https://chesifacerignola.it/eventi/barletta-2026-12-31-black-white-new-
- year-s-eve.html
+DTSTART:20261231T225900Z
+SUMMARY:Luma – New Year’s Eve – Barletta
+LOCATION:Luma Club – Viale Regina Elena 100\, Barletta
+DESCRIPTION:giovedì 31 dicembre 2026 · Ore 23:59\nLuma – New Year’s E
+ ve è in programma al Luma Club di Barletta.\nAccesso: A pagamento · impo
+ rto da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttp
+ s://chesifacerignola.it/eventi/barletta-2026-12-31-luma-new-year-s-eve.htm
+ l
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-31-luma-new-year-s-
+ eve.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
