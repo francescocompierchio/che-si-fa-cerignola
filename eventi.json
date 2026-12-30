@@ -639,6 +639,7 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/radio-star-vinyl-set-con-dj-paz-sottoscala-caffe-manfredonia-31-dicembre-2026/"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
     "categoria": "Locali & Serate",
@@ -650,8 +651,7 @@
     "indirizzoMappa": "COPA PAN PUB, Bisceglie",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=6&eventid=201032",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=6&eventid=201032"
   },
   {
     "raccoltaAutomatica": true,
