@@ -2,12 +2,14 @@
 window.CsfPromozioni=(()=>{
  const billingOrigin="https://csf-gestori-production.up.railway.app";
  const api=new URL("/csf-pay/",billingOrigin);
- const webview=/; wv\)|; wv\b|Android.*Version\/4\.0/i.test(navigator.userAgent);
+ const ua=navigator.userAgent;
+ const webview=/; wv\)|; wv\b|Android.*Version\/4\.0|\bCSFAndroid\/|\bCsfPlay\//i.test(ua);
+ const play=webview&&/\bAndroid\b/i.test(ua)&&/(?:^|\s)CsfPlay\/1(?:\s|$)/.test(ua);
  let manager=false,online=false,refreshList,events=[],version="",nextExpiry,revision=0;
  function mode(active){
    manager=active;
    const link=document.getElementById("csf-evidenza");
-   if(link)link.hidden=!manager||!online||webview;
+   if(link)link.hidden=!manager||!online;
  }
  async function call(path){
    const r=await fetch(new URL(path,api),{method:"POST",mode:"cors",headers:{"Content-Type":"application/json"},body:"{}",credentials:"omit",cache:"no-store",redirect:"error",referrerPolicy:"strict-origin",signal:AbortSignal.timeout(10000)});
@@ -50,8 +52,9 @@ window.CsfPromozioni=(()=>{
    refreshList=refresh;
    try{
      const c=await call("catalog");
-     if(c.live!==true||!c.providers?.includes("stripe")||c.prices.week!==500||c.prices.month!==1500||c.prices.year!==8000)return;
-     online=true;mode(manager);void sync();
+     if(c.live!==true||!Array.isArray(c.providers)||c.prices.week!==500||c.prices.month!==1500||c.prices.year!==8000)return;
+     online=webview?play&&c.providers.includes("play"):c.providers.includes("stripe");
+     mode(manager);void sync();
      setInterval(()=>{if(!document.hidden)void sync();},15000);
      document.addEventListener("visibilitychange",()=>{if(!document.hidden)void sync();});
    }catch{online=false;mode(manager);}
