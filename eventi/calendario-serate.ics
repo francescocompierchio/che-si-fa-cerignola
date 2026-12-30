@@ -480,20 +480,18 @@ URL:https://chesifacerignola.it/eventi/margherita-di-savoia-2026-12-31-vegl
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:barletta-2026-12-31-black-white-new-year-s-eve@chesifacerignola
+UID:barletta-2026-12-31-luma-new-year-s-eve@chesifacerignola
 DTSTAMP:20261230T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Black & White New Year’s Eve – Barletta
-LOCATION:Atrio22 – Atrio 22\, Via Leonardo da Vinci 15\, Barletta\, BT\, 
- Italia
-DESCRIPTION:giovedì 31 dicembre 2026 · Orario da confermare\nSerata pubbl
- icata sul calendario Nightz. Verifica condizioni di ingresso e disponibili
- tà con il locale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, o
- rari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/barletta-20
- 26-12-31-black-white-new-year-s-eve.html
-URL:https://chesifacerignola.it/eventi/barletta-2026-12-31-black-white-new-
- year-s-eve.html
+DTSTART:20261231T225900Z
+SUMMARY:Luma – New Year’s Eve – Barletta
+LOCATION:Luma Club – Viale Regina Elena 100\, Barletta
+DESCRIPTION:giovedì 31 dicembre 2026 · Ore 23:59\nLuma – New Year’s E
+ ve è in programma al Luma Club di Barletta.\nAccesso: A pagamento · impo
+ rto da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttp
+ s://chesifacerignola.it/eventi/barletta-2026-12-31-luma-new-year-s-eve.htm
+ l
+URL:https://chesifacerignola.it/eventi/barletta-2026-12-31-luma-new-year-s-
+ eve.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
