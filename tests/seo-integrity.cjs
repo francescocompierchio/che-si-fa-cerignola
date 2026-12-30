@@ -663,3 +663,30 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
  assert.ok(!genera([unsafe],[],"2026-12-30")["eventi/"+u.id(unsafe)+".html"].includes("javascript:alert(1)"));
  console.log("OK: 3 spettacoli gratuiti con prenotazioni dirette, Salmo unico con viabilità, Biondi 1 gennaio e fonti; controllo negativo.");
 }
+
+// Fonti ufficiali Trani: due giornate distinte; prezzo e due falsi futuri Calamarando.
+{
+ const {prepara}=require("../scripts/genera-archivio-pubblico.cjs"),{revisiona}=require("../agenda-editoriale.js");
+ const teatro="https://www.palazzodelleartibeltrani.com/index.php/component/content/article/294-mago-vago-sonata-per-tubi-trani-30-dicembre-2026?catid=25";
+ const concerto="https://www.palazzodelleartibeltrani.com/index.php/component/content/article/295-gran-concerto-capodanno-trani-1-gennaio-2027?catid=25";
+ const fake={titolo:"Capodanno a Trani, il Gran Concerto Sinfonico si sposta in piazza Libertà",citta:"Trani",categoria:"Musica & Concerti",tipoContenuto:"evento",dataInizio:"2026-12-30",dataFine:"2026-12-30",dataTesto:"Mer 30 Dic 2026",luogo:"piazza Libertà",indirizzoMappa:"Piazza Libertà, Piazza della Libertà è il nuovo cuore pulsante",costo:"Gratuito",descrizione:"Il 30 dicembre spazio al teatro circense per grandi e piccoli con Teatro Famiglia",fonteUrl:"https://www.traniviva.it/notizie/capodanno-a-trani-il-gran-concerto-sinfonico-si-sposta-in-piazza-liberta/"};
+ const vero={...fake,titolo:"Gran Concerto di Capodanno – Orchestra Sinfonica Saverio Mercadante",dataInizio:"2027-01-01",dataFine:"2027-01-01",dataTesto:"Ven 01 Gen 2027",luogo:"Piazza della Libertà Trani",indirizzoMappa:"Piazza della Libertà Trani",fonteUrl:"https://iltaccodibacco.it/puglia/eventi/342143.html",descrizione:"La III Edizione del Gran Concerto di Capodanno."};
+ const primaryTeatro={...fake,titolo:"Spettacolo del Mago Vago e Sonata per Tubi con la Compagnia Nando e Maila",fonteUrl:teatro,luogo:"Piazza Libertà"};
+ const primaryConcerto={...vero,titolo:"Gran Concerto di Capodanno della città di Trani",fonteUrl:concerto,luogo:"Piazza Libertà"};
+ const cena={...fake,titolo:"Cenone di Capodanno 2027 | Calamarando",citta:"Manfredonia",luogo:"Calamarando",categoria:"Locali & Serate",indirizzoMappa:"Lungomare Nazario Sauro 19, Manfredonia",dataInizio:"2026-12-31",dataFine:"2026-12-31",dataTesto:"Ore 20:30",fonteUrl:"https://www.manfredoniaeventi.com/evento/cenone-di-capodanno-2027-calamarando-manfredonia-31-dicembre-2026/"};
+ const past=[{...cena,titolo:"Pranzo del 25 aprile con DJ Set di Maxime | Calamarando",dataInizio:"2027-04-25",dataFine:"2027-04-25",fonteUrl:"https://manfredoniaeventi.com/evento/pranzo-del-25-aprile-con-dj-set-di-maxime-calamarando-manfredonia-25-aprile-2026/"},{...cena,titolo:"Pranzo del 1 maggio con DJ Set di Daniele Marasco | Calamarando",dataInizio:"2027-05-01",dataFine:"2027-05-01",fonteUrl:"https://manfredoniaeventi.com/evento/pranzo-del-1-maggio-con-dj-set-di-daniele-marasco-calamarando-manfredonia-1-maggio-2026/"}];
+ for(const input of [[fake,vero,cena,...past],[fake,vero,primaryTeatro,primaryConcerto,cena,...past],[primaryTeatro,primaryConcerto,cena,...past]]){
+   const out=prepara(input,[],[],"2026-12-30",[],[],[]).pagine,rows=JSON.parse(out["eventi/agenda.json"]);
+   assert.equal(rows.length,3);const famiglia=rows.find(x=>x.dataInizio==="2026-12-30"),musica=rows.find(x=>x.dataInizio==="2027-01-01"),cenone=rows.find(x=>x.dataInizio==="2026-12-31");
+   assert.equal(famiglia.fonteUrl,teatro);assert.equal(famiglia.categoria,"Famiglie & Bambini");assert.deepEqual(u.fasciaOraria(famiglia),["11:00","13:00"]);assert.equal(u.prezzo(famiglia).min,0);
+   assert.equal(musica.fonteUrl,concerto);assert.equal(u.fasciaOraria(musica)[0],"11:00");assert.match(musica.descrizione,/posti a sedere fino a esaurimento/);assert.equal(u.prezzo(musica).min,0);
+   assert.equal(u.prezzo(cenone).min,null);assert.ok(!out["eventi/"+u.id(cenone)+".html"].includes('"isAccessibleForFree":true'));
+   assert.ok(out["eventi/"+u.id(fake)+".html"].includes('content="0;url='+base+"eventi/"+u.id(famiglia)+'.html"'));
+   assert.ok(out["eventi/calendario.ics"].includes("DTSTART:20261230T100000Z"));assert.ok(out["eventi/calendario.ics"].includes("DTSTART:20270101T100000Z"));
+   for(const e of past){const path="eventi/"+u.id(e)+".html";assert.ok(out[path].includes("noindex,follow"));assert.ok(!out["sitemap.xml"].includes(path));}
+ }
+ assert.equal(revisiona({...cena,fonteUrl:"https://example.test/other"}).ev.costo,"Gratuito");
+ assert.equal(revisiona({...past[0],fonteUrl:"https://example.test/2027"}).ev.dataInizio,"2027-04-25");
+ assert.equal(revisiona({...fake,dataInizio:"2027-12-30",dataFine:"2027-12-30"}).ev.titolo,fake.titolo);
+ console.log("OK: Trani date e orari ufficiali distinti, Calamarando prezzo ignoto e due edizioni storiche sospese.");
+}

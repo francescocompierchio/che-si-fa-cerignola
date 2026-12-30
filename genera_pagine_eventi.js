@@ -191,6 +191,7 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
    ["barletta-2026-12-31-barletta-capodanno-al-curci-dado-angelo-mellone-e-andrea-perroni","barletta-2026-12-31-capodanno-al-curci-dado-angelo-mellone-e-andrea-perroni","https://www.pugliaculture.it/evento/il-ripetente-mezzanotte-dautore/"],
    ["foggia-2026-12-31-capodanno-in-piazza-cavour-musica-e-dj-set","foggia-2026-12-30-salmo-in-concerto-in-piazza-cavour","https://www.comune.foggia.it/s3/2821/allegati/programma-natale-a-foggia-2026.pdf"],
    ["foggia-2026-12-30-salmo-dj-set-concerto-di-fine-anno","foggia-2026-12-30-salmo-in-concerto-in-piazza-cavour","https://www.comune.foggia.it/s3/2821/allegati/programma-natale-a-foggia-2026.pdf"],
+   ["trani-2026-12-30-capodanno-a-trani-il-gran-concerto-sinfonico-si-sposta-in-piazza-liberta","trani-2026-12-30-teatro-famiglia-mago-vago-e-sonata-per-tubi","https://www.palazzodelleartibeltrani.com/index.php/component/content/article/294-mago-vago-sonata-per-tubi-trani-30-dicembre-2026?catid=25"],
    ["manfredonia-2027-02-28-manfredonia-arlecchino-luana-gramegna","manfredonia-2027-02-28-arlecchino-luana-gramegna","https://iltaccodibacco.it/puglia/eventi/335523.html"],
    ["andria-2027-05-16-andria-eleazaro-rossi-kamikaze","andria-2027-05-16-eleazaro-rossi-kamikaze","https://iltaccodibacco.it/puglia/eventi/338059.html"]
  ]){

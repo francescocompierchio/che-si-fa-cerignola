@@ -260,6 +260,32 @@ function revisiona(originale){
      descrizione:"Concerto di Mario Biondi alle 20:30, con apertura musicale di Beppe Martire e presentazione di Veronica Pellegrino. Prezzo e modalità di accesso non indicati nel comunicato stampa."});
  }
 
+ // Trani: due giornate distinte e due fonti ufficiali del co-organizzatore.
+ const teatroTrani="https://www.palazzodelleartibeltrani.com/index.php/component/content/article/294-mago-vago-sonata-per-tubi-trani-30-dicembre-2026?catid=25";
+ const concertoTrani="https://www.palazzodelleartibeltrani.com/index.php/component/content/article/295-gran-concerto-capodanno-trani-1-gennaio-2027?catid=25";
+ const notiziaTrani="https://www.traniviva.it/notizie/capodanno-a-trani-il-gran-concerto-sinfonico-si-sposta-in-piazza-liberta/";
+  const piazzaTrani=["piazza liberta","piazza della liberta","piazza liberta trani","piazza della liberta trani"];
+ if(ev.citta==="Trani"&&ev.dataFine===ev.dataInizio&&ev.dataInizio==="2026-12-30"&&piazzaTrani.includes(tools.norm(ev.luogo))&&(
+    (id==="trani-2026-12-30-capodanno-a-trani-il-gran-concerto-sinfonico-si-sposta-in-piazza-liberta"&&ev.fonteUrl===notiziaTrani)||
+    (ev.fonteUrl===teatroTrani&&/mago vago/i.test(ev.titolo)&&/sonata per tubi/i.test(ev.titolo)))){
+
+   Object.assign(ev,{titolo:"Teatro Famiglia – Mago Vago e Sonata per Tubi",categoria:"Famiglie & Bambini",dataTesto:"Ore 11:00–13:00",
+    luogo:"Piazza della Libertà",indirizzoMappa:"Piazza della Libertà, Trani (BT)",costo:"Ingresso gratuito",fonteUrl:teatroTrani,fonteSecondaria:notiziaTrani,
+    descrizione:"Mattinata per famiglie: spettacolo di magia del Mago Vago e circo musicale Sonata per Tubi della Compagnia Nando e Maila. Inizia alle 11:00; termine indicativo alle 13:00. Ingresso gratuito."});
+ }
+ if(ev.citta==="Trani"&&ev.dataFine===ev.dataInizio&&ev.dataInizio==="2027-01-01"&&piazzaTrani.includes(tools.norm(ev.luogo))&&(
+    (id==="trani-2027-01-01-gran-concerto-di-capodanno-orchestra-sinfonica-saverio-mercadante"&&ev.fonteUrl==="https://iltaccodibacco.it/puglia/eventi/342143.html")||
+    (ev.fonteUrl===concertoTrani&&/gran concerto di capodanno/i.test(ev.titolo)))){
+   Object.assign(ev,{titolo:"Gran Concerto di Capodanno – Orchestra Sinfonica Saverio Mercadante",luogo:"Piazza della Libertà Trani",dataTesto:"Ore 11:00",indirizzoMappa:"Piazza della Libertà, Trani (BT)",costo:"Ingresso libero",fonteUrl:concertoTrani,fonteSecondaria:"https://iltaccodibacco.it/puglia/eventi/342143.html",
+    descrizione:"Terzo Gran Concerto di Capodanno, Orchestra Sinfonica Saverio Mercadante diretta da Rocco Debernardis. Musiche da cinema, classiche e valzer. Ingresso libero; posti a sedere fino a esaurimento."});
+ }
+ // La fonte del cenone dichiara prezzo da definire, non un ingresso gratuito.
+ const calamarando="https://manfredoniaeventi.com/evento/cenone-di-capodanno-2027-calamarando-manfredonia-31-dicembre-2026/";
+ if(ev.citta==="Manfredonia"&&ev.dataInizio==="2026-12-31"&&ev.dataFine===ev.dataInizio&&ev.luogo==="Calamarando"&&
+    id==="manfredonia-2026-12-31-cenone-di-capodanno-2027-calamarando"&&[calamarando,calamarando.replace("https://","https://www.")].includes(ev.fonteUrl)){
+   Object.assign(ev,{costo:"Prezzo da verificare",fonteUrl:calamarando,descrizione:"Cenone di San Silvestro dalle 20:30 al Calamarando Fish Bar con menu di mare e DJ set house di Pasquale Caracciolo. La fonte indica prezzo da definire: verifica tariffa e disponibilità con il locale."});
+ }
+
  // Contatto pubblicato sulla locandina Caffè Plaza, senza inferire ora o tariffa.
  if(id==="cerignola-2026-12-24-xmas-in-plaza"&&ev.dataFine===ev.dataInizio&&ev.luogo==="Caffè Plaza"&&ev.locandinaUrl==="https://chesifacerignola.it/locandine/caffe-plaza-xmas-2026-12-24.jpg"&&!ev.descrizione?.includes("349 781 2215"))
    ev.descrizione=(ev.descrizione||"")+" Per informazioni su orario e ingresso, contatto riportato sulla locandina: +39 349 781 2215.";
@@ -337,6 +363,12 @@ function revisiona(originale){
    Object.assign(ev,{descrizione:"Cenone con indagine interattiva al ristorante Da Italo 1966 di Foggia. Prenotazioni tramite Vivo Eventi.",luogo:"Da Italo 1966"});
  const sede=tools.norm(ev.luogo),titolo=tools.norm(ev.titolo);
  const sospendi=motivo=>({motivo,id});
+ // Queste due pagine pubblicano anno 2026 anche nel JSON-LD: nessuna replica 2027 confermata.
+ if(ev.citta==="Manfredonia"&&ev.luogo==="Calamarando"&&ev.dataFine===ev.dataInizio&&[
+   ["2027-04-25","manfredonia-2027-04-25-pranzo-del-25-aprile-con-dj-set-di-maxime-calamarando","https://manfredoniaeventi.com/evento/pranzo-del-25-aprile-con-dj-set-di-maxime-calamarando-manfredonia-25-aprile-2026/"],
+   ["2027-05-01","manfredonia-2027-05-01-pranzo-del-1-maggio-con-dj-set-di-daniele-marasco-calamarando","https://manfredoniaeventi.com/evento/pranzo-del-1-maggio-con-dj-set-di-daniele-marasco-calamarando-manfredonia-1-maggio-2026/"]
+ ].some(([d,k,u])=>d===ev.dataInizio&&k===id&&[u,u.replace("https://","https://www.")].includes(ev.fonteUrl)))
+   return sospendi("Edizione 2026: replica 2027 non confermata");
  // Le edizioni storiche documentate dal Comune non sono eventi futuri.
  if(ev.citta==="Cerignola"&&ev.dataInizio===ev.dataFine&&[
    ["2027-03-31","https://comune.cerignola.fg.it/vivere-il-comune/eventi/il-sangue-mai-lavato/","cerignola-2027-03-31-il-sangue-mai-lavato"],
