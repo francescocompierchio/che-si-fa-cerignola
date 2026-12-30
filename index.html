@@ -17,6 +17,7 @@
   </script>
   <script src="app-extras.js?v=5"></script>
   <script src="quick-report.js?v=6"></script>
+  <script src="promozioni.js?v=2"></script>
   <script src="metrics.js?v=39"></script>
 
   <meta charset="UTF-8" />
@@ -2648,12 +2649,12 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         <button type="button" class="modal-close" id="btn-chiudi-modale" aria-label="Chiudi">✕</button>
       </div>
       <div id="seg-scelta">
-        <p class="seg-intro">Eventi a Cerignola e dintorni (50 km). Pubblicazione dopo verifica.</p>
+        <p class="seg-intro">Eventi a Cerignola e dintorni entro 50 km.</p>
         <button type="button" class="btn btn-map seg-full" id="seg-gestore">Gestori · Pubblica il tuo evento</button>
         <p class="seg-choice-note">Per chi organizza o rappresenta l’evento: carica la locandina e indica il contatto ufficiale. Le richieste di promozione passano da qui.</p>
         <button type="button" class="btn btn-soft seg-full" id="seg-social">Utenti · Segnala eventi di altri</button>
         <p class="seg-choice-note">Per contribuire all’agenda con eventi scoperti da te. La segnalazione è editoriale e non dà diritto a priorità, promozione o gestione dell’evento.</p>
-        <p class="seg-intro">Le richieste vengono verificate. L’eventuale evidenza editoriale resta una scelta dell’amministratore.</p>
+        <p class="seg-intro">Le segnalazioni gratuite vengono verificate prima della pubblicazione.</p>
         <div class="seg-other"><button type="button" class="seg-link" id="seg-community">Parlane nella Community</button></div>
       </div>
       <form id="seg-rapida" hidden>
@@ -2682,6 +2683,11 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       </form>
       <form id="form-segnalazione-pubblica" novalidate hidden>
         <button type="button" class="seg-link" id="seg-indietro">‹ Cambia modalità</button>
+        <div id="csf-evidenza" hidden style="margin:12px 0 16px;border-radius:17px;padding:17px;color:#fff;background:linear-gradient(125deg,#142c53,#372463)">
+          <strong style="font-size:1.04rem;color:#ffe09b">Metti in evidenza il tuo evento</strong>
+          <p style="font-size:.91rem;line-height:1.5;margin:6px 0 12px">5 € per 7 giorni, 15 € al mese o 80 € all’anno. Pubblicazione automatica dopo la conferma del pagamento.</p>
+          <a style="display:inline-block;background:#ffda89;color:#11233e;padding:12px 16px;border-radius:13px;font-weight:750;text-decoration:none" href="https://csf-gestori-production.up.railway.app/gestori/" rel="noreferrer">Promuovi o gestisci il tuo evento →</a>
+        </div>
         <p class="seg-intro" id="seg-istruzioni">Compila i dati essenziali. Verificheremo il tuo evento prima di pubblicarlo.</p>
         <div class="m-field" id="seg-poster-tools">
           <label class="btn btn-map seg-full" for="seg-poster-file">1. Carica la locandina</label>
@@ -5145,7 +5151,8 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         }
         return e.locandinaUrl?e:{...e,locandinaUrl};
       });
-      const uniti = [...pubblicati, ...esperienzeDaJson];
+      const ordinari = [...pubblicati, ...esperienzeDaJson];
+      const uniti = window.CsfPromozioni?.merge(ordinari,recordEventoValido,CsfEventTools) || ordinari;
 
       const turno=++versioneLista;
       let visibili=uniti;
@@ -5675,6 +5682,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
 
       }
       modalitaSocial=social;
+      window.CsfPromozioni?.mode(!social);
       document.getElementById("btn-invia-segnalazione").textContent=social?"3. Invia evento":"Invia per verifica";
       quickForm.hidden=true;segScelta.hidden=true;segForm.hidden=false;
       document.getElementById("seg-indietro").hidden=soloGestori&&!social;
@@ -5690,7 +5698,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       document.getElementById("seg-autorizzato").checked=false;
       document.getElementById("seg-istruzioni").textContent=social
         ?"Incolla il link all’annuncio. Puoi ricavare i dati dal testo o dalla locandina. La segnalazione sarà verificata prima della pubblicazione."
-         :"Area gestori e organizzatori: pubblica il tuo evento in tre passaggi. Ti chiediamo solo i dati mancanti.";
+         :"Per inviare gratis, compila il modulo qui sotto. Verificheremo la segnalazione prima di pubblicarla.";
       segShowFields(posterProfessionale?"missing":"closed");
       modalSegnala.querySelector(".modal-box").scrollTop=0;
       document.getElementById(soloGestori&&!social?"btn-chiudi-modale":"seg-indietro").focus({preventScroll:true});
@@ -6254,7 +6262,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
           if (ev.inEvidenza) {
             const featBadge = document.createElement("span");
             featBadge.className = "badge-featured";
-            featBadge.textContent = "★ IN EVIDENZA";
+            featBadge.textContent = ev.sponsorizzato ? "★ SPONSORIZZATO" : "★ IN EVIDENZA";
             badgesWrap.appendChild(featBadge);
           }
           if (isToday) {
@@ -6690,6 +6698,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     }
 
     // Il link per gestori apre il modulo, senza conferire autorizzazioni.
+    window.CsfPromozioni?.init(aggiornaListaCompleta);
     if(soloGestori&&!precompilazione){document.getElementById("btn-segnala-evento").click();}
     importaBozzaSocial();
     if ("serviceWorker" in navigator) {
