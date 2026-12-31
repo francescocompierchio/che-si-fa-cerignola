@@ -186,6 +186,20 @@
     "fonteUrl": "https://www.findglocal.com/IT/Margherita-di-Savoia/404996719373751/Ciccio-Bacco-Onde-%26-Sapori"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "Capodanno a Barletta: dopo la mezzanotte un minuto di silenzio per Crans-Montana",
+    "dataTesto": "Gio 31 Dic 2026",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2026-12-31",
+    "luogo": "Teatro Comunale",
+    "indirizzoMappa": "Teatro Comunale, Barletta",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Capodanno a Barletta: dopo la mezzanotte un minuto di silenzio per Crans-Montana presso Teatro Comunale (Barletta).",
+    "fonteUrl": "https://www.barlettaviva.it/notizie/capodanno-a-barletta-dopo-la-mezzanotte-un-minuto-di-silenzio-per-crans-montana/"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/12/331492_20260925_172704.jpg",
     "tipoContenuto": "evento",
     "citta": "Barletta",
@@ -783,6 +797,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/342161.html"
   },
   {
+    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/01/342313_20261231_143555.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Trani",
+    "categoria": "Musica & Concerti",
+    "titolo": "Timeless- From Jazz To Soul",
+    "dataTesto": "Sab 02 Gen 2027",
+    "dataInizio": "2027-01-02",
+    "dataFine": "2027-01-02",
+    "luogo": "Via fra Diego Alvarez 22angolo via Leonelli Trani",
+    "indirizzoMappa": "Via fra Diego Alvarez 22angolo via Leonelli Trani",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "🎷 TIMELESS – FROM JAZZ TO SOUL VENT’ANNI DOPO, MICHELE CORCELLA TORNA A SUONARE NELLA SUA TRANI! Il 2027 del Gaber Club di Trani si apre con un appuntamento di grande musica! Sabato 2 gennaio, il Gaber Club ospita tre…",
+    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/342313.html"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/01/332949_20261009_105513.jpg",
     "tipoContenuto": "evento",
     "citta": "Foggia",
@@ -873,6 +902,20 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Gioco di squadra per le famiglie a Palazzo Fornari, alla vigilia dell’Epifania. Verificare turni e modalità di accesso con gli organizzatori.",
     "fonteUrl": "https://puglia.piazzainfesta.it/cerignola/natale-a-palazzo-iv-edizione-186572"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Musica & Concerti",
+    "titolo": "Concerto dell’Epifania a Barletta, un’area riservata alle persone con disabilità",
+    "dataTesto": "Mar 05 Gen 2027",
+    "dataInizio": "2027-01-05",
+    "dataFine": "2027-01-05",
+    "luogo": "Largo Ludovico Ariosto saranno disponibili 20 posti",
+    "indirizzoMappa": "Largo Ludovico Ariosto saranno disponibili 20 posti, Barletta",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Il 5 gennaio in Largo Ludovico Ariosto saranno disponibili 20 posti con accompagnatore",
+    "fonteUrl": "https://www.barlettaviva.it/notizie/concerto-dell-epifania-a-barletta-un-area-riservata-alle-persone-con-disabilita/"
   },
   {
     "tipoContenuto": "evento",
@@ -1040,7 +1083,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335516.html"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -1052,7 +1094,8 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=17&eventid=200794"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=17&eventid=200794",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/335502_20261103_164919.jpg",
