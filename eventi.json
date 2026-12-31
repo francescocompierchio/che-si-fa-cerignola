@@ -503,7 +503,6 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/radio-star-vinyl-set-con-dj-paz-sottoscala-caffe-manfredonia-31-dicembre-2026/"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
     "categoria": "Locali & Serate",
@@ -515,7 +514,8 @@
     "indirizzoMappa": "COPA PAN PUB, Bisceglie",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=6&eventid=201032"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=3&eventid=201032",
+    "raccoltaAutomatica": true
   },
   {
     "raccoltaAutomatica": true,
@@ -1083,6 +1083,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335516.html"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -1094,8 +1095,7 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=17&eventid=200794",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=17&eventid=200794"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/335502_20261103_164919.jpg",
