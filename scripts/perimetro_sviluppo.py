@@ -175,6 +175,9 @@ def validate_raw(raw, branch=""):
                     hashlib.sha256(raw).hexdigest() == "ad0dc25ab7d5e1346e2bb8a4e9475fce17a6c6cb8a9c23dfe22c682d0d987ace")
     gestori = (branch == "sviluppo/evidenza-gestori-20261230" and
                hashlib.sha256(raw).hexdigest() == "07bf7ce9e8ac93c3c938e784c60d230ae0a77c43ed37a90fc13e77bc552fe422")
+    # PR #583: solo i due file del diff approvato dal titolare il 31/12/2026.
+    scadenze_rettifiche = (branch == "sviluppo/scadenze-rettifiche-20261231" and
+                           hashlib.sha256(raw).hexdigest() == "e699aa65e31762687f63bbc867acd1d460d8056b9bbd0d007bc57663e5b054ed")
     views_minima = branch == VIEWS_MINIMA_BRANCH and hashlib.sha256(raw).hexdigest() == VIEWS_MINIMA_DIFF
     vigilia_serate_presepe = branch == VIGILIA_SERATE_PRESEPE_BRANCH and hashlib.sha256(raw).hexdigest() == VIGILIA_SERATE_PRESEPE_DIFF
     sport_release = branch == SPORT_RELEASE_BRANCH and raw == SPORT_RELEASE_RAW
@@ -232,6 +235,7 @@ def validate_raw(raw, branch=""):
         if ((path not in ALLOWED and not (gestori and path in {"promozioni.js", "sw.js"}) and
              not (gestori_play and path == "promozioni.js") and
              not (privacy_gestori and path == "privacy.html") and
+             not (scadenze_rettifiche and path in {"genera_pagine_eventi.js", "tests/seo-integrity.cjs"}) and
              not migration and not counters and not moderation and
              not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit and not rettifiche_ny and not qualita_dic23 and not music_dance and not music_body and not chat_activity and not creator_held and not period_views and not exact_views and not vigilia_data and not creator_reviewed and not sport_release and not vigilia_serate_presepe and not views_minima) or new != "100644" or
                 (status, old) not in {("M", ":100644"), ("A", ":000000")} or
