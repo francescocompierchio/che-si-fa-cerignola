@@ -2287,6 +2287,31 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     html.csf-ios .csf-play-home{display:none}
     html.csf-ios .csf-play-footer{order:5}
     @media(max-width:350px){a.csf-play{font-size:.8rem;gap:5px}}
+    /* Home essenziale: i collegamenti di servizio non competono con l'agenda. */
+    @media(max-width:600px){
+      main .nav-shortcuts{gap:8px;margin-bottom:8px}
+      main .nav-shortcuts :is(.nav-tool,.csf-play-home){min-height:44px;padding:4px 5px;line-height:1.15;justify-content:center;text-align:center;border-radius:10px;font-size:.74rem;box-shadow:none}
+      main .nav-shortcuts .nav-tool-copy strong{font-size:.74rem;line-height:1.15;letter-spacing:0;font-weight:700}
+      main .nav-shortcuts :is(.nav-tool-copy small,.csf-play-home small){display:none}
+      main .nav-shortcuts .nav-tool svg{width:16px;height:16px;flex-basis:16px}
+      main #csf-tonight{padding-block:8px;margin-bottom:8px}
+      .smart-filters{margin-bottom:6px;padding-bottom:2px}
+      .csf-home-options{gap:6px;margin-bottom:5px}
+      .csf-events-heading{margin-top:0;margin-bottom:6px}
+      #csf-surprise-more,#csf-decide-open{font-size:.81rem;min-height:44px;padding-block:5px}
+      html[data-csf-theme] main #csf-surprise-more:not(.active){background:transparent;border-color:var(--agenda-line);color:var(--agenda-ink)}
+      #csf-list-composition{margin-bottom:3px;box-shadow:none;border-radius:0}
+      #csf-list-composition summary{font-size:.78rem;color:var(--muted);font-weight:600;min-height:44px;padding-block:4px}
+    }
+    @media(min-width:360px) and (max-width:600px){
+      main .nav-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+      html.csf-ios main .nav-shortcuts,main .nav-shortcuts:has(#home-shortcut[hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
+      html.csf-ios main .nav-shortcuts:has(#home-shortcut[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+      html.csf-ios main .nav-shortcuts .csf-share-home{grid-column:auto}
+      main .nav-shortcuts .nav-tool svg{display:none}
+      main .nav-shortcuts #home-shortcut{display:flex}
+      main .nav-shortcuts #home-shortcut[hidden]{display:none}
+    }
   </style>
 </head>
 <body>
