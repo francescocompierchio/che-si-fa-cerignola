@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "c38f14ce-807f-440d-a2c3-e8bfd953f212",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Capodanno a Corato – Tiromancino e Radio Selene",
+    "citta": "Corato",
+    "categoria": "Musica & Concerti",
+    "luogo": "Piazza Cesare Battisti",
+    "dataInizio": "2026-12-31",
+    "dataFine": "2027-01-01",
+    "dataTesto": "31/12 dalle 22:30 · Concerto dopo la mezzanotte",
+    "indirizzoMappa": "Piazza Cesare Battisti, Corato (BA)",
+    "descrizione": "Capodanno in piazza: dalle 22:30 musica e intrattenimento con Radio Selene, countdown a mezzanotte, concerto dei Tiromancino a seguire e after show di Radio Selene. Evento del programma Incanto della Città di Corato. Ingresso libero.",
+    "costo": "Gratis",
+    "fonteUrl": "https://nataleacorato.it/calendario/2026-12-31",
+    "inEvidenza": false
+  }
+}
