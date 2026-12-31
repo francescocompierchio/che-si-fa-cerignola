@@ -450,6 +450,14 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
  assert.ok(!out["sitemap.xml"].includes(u.id(oldSalmo)));
  assert.ok(out["sitemap.xml"].includes(u.id(salmo)));
  assert.ok(out["eventi/calendario.ics"].includes("DTSTART:20261230T210000Z"));
+ // Una rettifica della data può rendere il candidato scaduto dopo il filtro iniziale.
+ const nelGiorno=archivioPubblico.prepara([oldCurci,oldSalmo],[],[],"2026-12-30",[],[],[]);
+ assert.equal(nelGiorno.numeroEventi,2,"Salmo resta il 30 dicembre, data reale dell'evento");
+ const dopoScadenza=archivioPubblico.prepara([oldCurci,oldSalmo],[],[],"2026-12-31",[],[],[]);
+ assert.equal(dopoScadenza.numeroEventi,1,"Salmo scaduto non riappare il 31 dicembre con la data sorgente errata");
+ assert.deepEqual(JSON.parse(dopoScadenza.pagine["eventi/agenda.json"]).map(u.id),[u.id(curci)]);
+ assert.ok(!dopoScadenza.pagine["sitemap.xml"].includes(u.id(salmo)));
+ assert.ok(!dopoScadenza.pagine["eventi/calendario.ics"].includes(u.id(salmo)));
  const second=genera([salmo,curci],[],"2026-12-22",[u.id(oldSalmo)+".html"]);
  assert.ok(second["eventi/"+u.id(oldSalmo)+".html"].includes('http-equiv="refresh"'));
  const manualSalmo={titolo:"Salmo in concerto in piazza Cavour",citta:"Foggia",luogo:"Piazza Cavour",indirizzoMappa:"Piazza Cavour, Foggia",categoria:"Musica & Concerti",tipoContenuto:"evento",inEvidenza:false,dataInizio:"2026-12-30",dataFine:"2026-12-30",dataTesto:"Ore 22:00",costo:"Ingresso libero",descrizione:"Il 30 dicembre Salmo sale sul palco di piazza Cavour. DJ set prima e dopo il concerto.",fonteUrl:"https://www.comune.foggia.it/s3/2821/allegati/programma-natale-a-foggia-2026.pdf",locandinaUrl:"https://example.test/locandina.jpg"};
