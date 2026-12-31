@@ -2062,11 +2062,15 @@ async function verificaStaseraCerignola(browser, errors) {
       const shortcuts=await chrome.locator(".nav-shortcuts :is(.nav-tool,.csf-play-home)").evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,right:r.right,top:r.top,height:r.height,width:r.width};}));
       assert.equal(shortcuts.length,4,"Google Play, Condividi, guida e locali");
       assert.ok(shortcuts.every(r=>r.x>=0&&r.right<=width&&r.height>=44&&r.width>=44),"Area tocco o larghezza insufficiente a "+width);
-      for(const [left,right] of [[shortcuts[0],shortcuts[1]],[shortcuts[2],shortcuts[3]]]){
-        assert.ok(Math.abs((left.top+left.height/2)-(right.top+right.height/2))<2,"Riga non allineata a "+width);
-        assert.ok(right.x-left.right>=8,"Comandi troppo ravvicinati a "+width);
+      const rows=width<360?[shortcuts.slice(0,2),shortcuts.slice(2)]:[shortcuts];
+      for(const row of rows){
+        for(let i=1;i<row.length;i++){
+          const left=row[i-1],right=row[i];
+          assert.ok(Math.abs((left.top+left.height/2)-(right.top+right.height/2))<2,"Riga non allineata a "+width);
+          assert.ok(right.x-left.right>=8,"Comandi troppo ravvicinati a "+width);
+        }
       }
-      assert.ok(shortcuts[2].top>=shortcuts[0].top+shortcuts[0].height,"Righe dei comandi sovrapposte a "+width);
+      if(rows.length===2)assert.ok(shortcuts[2].top>=shortcuts[0].top+shortcuts[0].height,"Righe dei comandi sovrapposte a "+width);
     }
     await chrome.setViewportSize({width:393,height:852});
     const searchTop=await chrome.locator("#search-input").evaluate(el=>el.getBoundingClientRect().top);
