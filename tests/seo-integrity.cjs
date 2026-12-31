@@ -623,3 +623,70 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
   assert.ok(require("fs").readFileSync("index.html","utf8").includes('class="smart-filter-btn csf-sport-link" href="eventi/sport.html"'));
   assert.ok(require("fs").readFileSync("index.html","utf8").includes('querySelectorAll(".smart-filter-btn[data-smart-filter]")'));
 }
+
+// 30 dicembre: fonti ufficiali e dati verificati, senza accorpare altri spettacoli.
+{
+ const {prepara}=require("../scripts/genera-archivio-pubblico.cjs");
+ const mod=require("../event-moderation.js");
+ const teatro="https://www.teatromercadantecerignola.it/2026/12/mercadante-che-ride-rassegna-natalizia/";
+ const press="https://www.foggiareporter.it/merignola-al-mercadante-tre-serate-gratuite-di-cabaret.html";
+ const shows=[
+  ["Pinuccio (Alessio Giannone) – Mercadante che ride","2026-12-30","https://pinuccio-mercadante-cerignola.eventbrite.it/"],
+  ["Dado Show – Mercadante che ride","2027-01-02","https://dado-mercadante-cerignola.eventbrite.it/"],
+  ["Maria Pia Timo – Mercadante che ride","2027-01-06","https://timo-mercadante-cerignola.eventbrite.it/"]
+ ].map(([titolo,dataInizio,booking])=>({titolo,dataInizio,dataFine:dataInizio,booking,tipoContenuto:"evento",categoria:"Teatro & Spettacoli",citta:"Cerignola",luogo:"Teatro Comunale Saverio Mercadante",dataTesto:"Ore 19:00",costo:"Gratis · prenotazione obbligatoria",fonteUrl:press,descrizione:"Spettacolo della rassegna natalizia, ingresso gratuito."}));
+ assert.deepEqual(u.prezzo(shows[0]),{label:"Gratis · prenotazione obbligatoria",min:0});
+ assert.deepEqual(u.prezzo({costo:"Gratis con prenotazione obbligatoria"}),{label:"Gratis · prenotazione obbligatoria",min:0});
+ assert.notEqual(u.prezzo({costo:"Gratis · prenotazione obbligatoria · 10 €"}).min,0);
+ const notice="https://comune.foggia.it/it/news/domani-30-dicembre-salmo-in-piazza-cavour-le-misure-adottate-per-il-traffico-e-la-sicurezza";
+ const salmo={titolo:"Salmo in concerto in piazza Cavour",tipoContenuto:"evento",categoria:"Musica & Concerti",citta:"Foggia",luogo:"Piazza Cavour",dataInizio:"2026-12-30",dataFine:"2026-12-30",dataTesto:"Ore 22:00",costo:"Ingresso gratuito",fonteUrl:"https://www.comune.foggia.it/s3/2821/allegati/programma-natale-a-foggia-2026.pdf"};
+ const biondi=mod.estraiEditoriali(fs.readFileSync("index.html","utf8")).filter(e=>e.titolo==="Mario Biondi – Concerto di Capodanno");
+ assert.equal(biondi.length,1);assert.equal(biondi[0].dataInizio,"2027-01-01");assert.equal(u.fasciaOraria(biondi[0])[0],"20:30");
+ const article={...biondi[0],titolo:"A Cerignola il 2027 si apre con il concerto di Mario Biondi",dataInizio:"2026-12-28",dataFine:"2026-12-28",dataTesto:""};
+ const duplicate={...article,dataInizio:"2027-01-01",dataFine:"2027-01-01"};
+ const result=prepara([article,duplicate],biondi,[],"2026-12-30",[],[],[...shows,salmo]);const out=result.pagine,rows=JSON.parse(out["eventi/agenda.json"]);
+ assert.equal(rows.length,5);assert.equal(rows.filter(e=>/Mario Biondi/.test(e.titolo)).length,1);
+ for(const show of shows){
+  const found=rows.find(e=>e.titolo===show.titolo),card=out["eventi/"+u.id(show)+".html"];
+  assert.equal(found.fonteUrl,teatro);assert.equal(found.prenotazioniUrl,show.booking);assert.equal(u.prezzo(found).min,0);
+  assert.match(card,/Accesso: Gratis · prenotazione obbligatoria/);assert.match(card,/18:45/);assert.ok(card.includes(show.booking));assert.match(card,/Prenota il posto · verifica disponibilità/);
+ }
+ const liveSalmo=rows.find(e=>e.titolo===salmo.titolo);assert.equal(u.fasciaOraria(liveSalmo)[0],"22:00");
+ assert.equal(liveSalmo.fonteArrivoUrl,notice);assert.match(liveSalmo.descrizione,/21:30/);assert.match(liveSalmo.descrizione,/ATAF interessate dalle 9:00 fino a fine servizio/);assert.doesNotMatch(liveSalmo.descrizione,/deviazioni.*dalle 6:00/);assert.match(liveSalmo.descrizione,/13:00/);assert.match(liveSalmo.descrizione,/Via Guglielmi/);
+ assert.ok(out["eventi/"+u.id(salmo)+".html"].includes(notice));assert.ok(out["eventi/calendario.ics"].includes("DTSTART:20261230T210000Z"));
+ assert.ok(out["eventi/hub-capodanno.html"].includes(u.id(biondi[0])));assert.ok(out["eventi/calendario.ics"].includes("DTSTART:20270101T193000Z"));
+ assert.ok(out["sitemap.xml"].includes(u.id(biondi[0])));assert.equal(u.prezzo(biondi[0]).min,null);
+ // Nessun arricchimento ad altri spettacoli, altre date o fonti non coincidenti.
+ const unrelated={...shows[0],dataInizio:"2027-01-03",dataFine:"2027-01-03",costo:"10 €"};
+ assert.equal(require("../agenda-editoriale.js").revisiona(unrelated).ev.costo,"10 €");
+ const unsafe={...salmo,titolo:"Evento diverso",fonteArrivoUrl:"javascript:alert(1)"};
+ assert.ok(!genera([unsafe],[],"2026-12-30")["eventi/"+u.id(unsafe)+".html"].includes("javascript:alert(1)"));
+ console.log("OK: 3 spettacoli gratuiti con prenotazioni dirette, Salmo unico con viabilità, Biondi 1 gennaio e fonti; controllo negativo.");
+}
+
+// Fonti ufficiali Trani: due giornate distinte; prezzo e due falsi futuri Calamarando.
+{
+ const {prepara}=require("../scripts/genera-archivio-pubblico.cjs"),{revisiona}=require("../agenda-editoriale.js");
+ const teatro="https://www.palazzodelleartibeltrani.com/index.php/component/content/article/294-mago-vago-sonata-per-tubi-trani-30-dicembre-2026?catid=25";
+ const concerto="https://www.palazzodelleartibeltrani.com/index.php/component/content/article/295-gran-concerto-capodanno-trani-1-gennaio-2027?catid=25";
+ const fake={titolo:"Capodanno a Trani, il Gran Concerto Sinfonico si sposta in piazza Libertà",citta:"Trani",categoria:"Musica & Concerti",tipoContenuto:"evento",dataInizio:"2026-12-30",dataFine:"2026-12-30",dataTesto:"Mer 30 Dic 2026",luogo:"piazza Libertà",indirizzoMappa:"Piazza Libertà, Piazza della Libertà è il nuovo cuore pulsante",costo:"Gratuito",descrizione:"Il 30 dicembre spazio al teatro circense per grandi e piccoli con Teatro Famiglia",fonteUrl:"https://www.traniviva.it/notizie/capodanno-a-trani-il-gran-concerto-sinfonico-si-sposta-in-piazza-liberta/"};
+ const vero={...fake,titolo:"Gran Concerto di Capodanno – Orchestra Sinfonica Saverio Mercadante",dataInizio:"2027-01-01",dataFine:"2027-01-01",dataTesto:"Ven 01 Gen 2027",luogo:"Piazza della Libertà Trani",indirizzoMappa:"Piazza della Libertà Trani",fonteUrl:"https://iltaccodibacco.it/puglia/eventi/342143.html",descrizione:"La III Edizione del Gran Concerto di Capodanno."};
+ const primaryTeatro={...fake,titolo:"Spettacolo del Mago Vago e Sonata per Tubi con la Compagnia Nando e Maila",fonteUrl:teatro,luogo:"Piazza Libertà"};
+ const primaryConcerto={...vero,titolo:"Gran Concerto di Capodanno della città di Trani",fonteUrl:concerto,luogo:"Piazza Libertà"};
+ const cena={...fake,titolo:"Cenone di Capodanno 2027 | Calamarando",citta:"Manfredonia",luogo:"Calamarando",categoria:"Locali & Serate",indirizzoMappa:"Lungomare Nazario Sauro 19, Manfredonia",dataInizio:"2026-12-31",dataFine:"2026-12-31",dataTesto:"Ore 20:30",fonteUrl:"https://www.manfredoniaeventi.com/evento/cenone-di-capodanno-2027-calamarando-manfredonia-31-dicembre-2026/"};
+ const past=[{...cena,titolo:"Pranzo del 25 aprile con DJ Set di Maxime | Calamarando",dataInizio:"2027-04-25",dataFine:"2027-04-25",fonteUrl:"https://manfredoniaeventi.com/evento/pranzo-del-25-aprile-con-dj-set-di-maxime-calamarando-manfredonia-25-aprile-2026/"},{...cena,titolo:"Pranzo del 1 maggio con DJ Set di Daniele Marasco | Calamarando",dataInizio:"2027-05-01",dataFine:"2027-05-01",fonteUrl:"https://manfredoniaeventi.com/evento/pranzo-del-1-maggio-con-dj-set-di-daniele-marasco-calamarando-manfredonia-1-maggio-2026/"}];
+ for(const input of [[fake,vero,cena,...past],[fake,vero,primaryTeatro,primaryConcerto,cena,...past],[primaryTeatro,primaryConcerto,cena,...past]]){
+   const out=prepara(input,[],[],"2026-12-30",[],[],[]).pagine,rows=JSON.parse(out["eventi/agenda.json"]);
+   assert.equal(rows.length,3);const famiglia=rows.find(x=>x.dataInizio==="2026-12-30"),musica=rows.find(x=>x.dataInizio==="2027-01-01"),cenone=rows.find(x=>x.dataInizio==="2026-12-31");
+   assert.equal(famiglia.fonteUrl,teatro);assert.equal(famiglia.categoria,"Famiglie & Bambini");assert.deepEqual(u.fasciaOraria(famiglia),["11:00","13:00"]);assert.equal(u.prezzo(famiglia).min,0);
+   assert.equal(musica.fonteUrl,concerto);assert.equal(u.fasciaOraria(musica)[0],"11:00");assert.match(musica.descrizione,/posti a sedere fino a esaurimento/);assert.equal(u.prezzo(musica).min,0);
+   assert.equal(u.prezzo(cenone).min,null);assert.ok(!out["eventi/"+u.id(cenone)+".html"].includes('"isAccessibleForFree":true'));
+   assert.ok(out["eventi/"+u.id(fake)+".html"].includes('content="0;url='+base+"eventi/"+u.id(famiglia)+'.html"'));
+   assert.ok(out["eventi/calendario.ics"].includes("DTSTART:20261230T100000Z"));assert.ok(out["eventi/calendario.ics"].includes("DTSTART:20270101T100000Z"));
+   for(const e of past){const path="eventi/"+u.id(e)+".html";assert.ok(out[path].includes("noindex,follow"));assert.ok(!out["sitemap.xml"].includes(path));}
+ }
+ assert.equal(revisiona({...cena,fonteUrl:"https://example.test/other"}).ev.costo,"Gratuito");
+ assert.equal(revisiona({...past[0],fonteUrl:"https://example.test/2027"}).ev.dataInizio,"2027-04-25");
+ assert.equal(revisiona({...fake,dataInizio:"2027-12-30",dataFine:"2027-12-30"}).ev.titolo,fake.titolo);
+ console.log("OK: Trani date e orari ufficiali distinti, Calamarando prezzo ignoto e due edizioni storiche sospese.");
+}

@@ -238,6 +238,54 @@ const sintesi=new Map([
 ]);
 function revisiona(originale){
  const ev={...originale},id=tools.id(ev);
+ // Verifiche 30/12/2026: soltanto le identità esatte della rassegna, non qualunque spettacolo al teatro.
+ const mercadante="https://www.teatromercadantecerignola.it/2026/12/mercadante-che-ride-rassegna-natalizia/";
+ const pressMercadante="https://www.foggiareporter.it/merignola-al-mercadante-tre-serate-gratuite-di-cabaret.html";
+ const postiMercadante=new Map([
+   ["cerignola-2026-12-30-pinuccio-alessio-giannone-mercadante-che-ride","https://pinuccio-mercadante-cerignola.eventbrite.it/"],
+   ["cerignola-2027-01-02-dado-show-mercadante-che-ride","https://dado-mercadante-cerignola.eventbrite.it/"],
+   ["cerignola-2027-01-06-maria-pia-timo-mercadante-che-ride","https://timo-mercadante-cerignola.eventbrite.it/"]
+ ]);
+ if(ev.citta==="Cerignola"&&ev.luogo==="Teatro Comunale Saverio Mercadante"&&ev.dataFine===ev.dataInizio&&postiMercadante.has(id)&&[pressMercadante,mercadante].includes(ev.fonteUrl)){
+   Object.assign(ev,{costo:"Gratis · prenotazione obbligatoria",fonteUrl:mercadante,fonteSecondaria:pressMercadante,prenotazioniUrl:postiMercadante.get(id),
+    descrizione:"Spettacolo della rassegna natalizia di cabaret alle 19:00. Ingresso gratuito; prelazione abbonati, per gli altri prenotazione Eventbrite obbligatoria (massimo 2 posti per indirizzo e-mail), fino a esaurimento. Arrivo consigliato entro le 18:30; il posto prenotato è garantito fino alle 18:45. Disponibilità dei biglietti da verificare."});
+ }
+ // La fonte del 28 dicembre annuncia un concerto del 1° gennaio, non del giorno di pubblicazione.
+ // Non trasformare il diverso annuncio del DJ Molella in questo concerto.
+ const biondiFonte="https://www.cerignolaviva.it/notizie/a-cerignola-il-2027-si-apre-con-il-concerto-di-mario-biondi/";
+ if(ev.citta==="Cerignola"&&ev.fonteUrl===biondiFonte&&ev.dataInizio===ev.dataFine&&["2026-12-28","2027-01-01"].includes(ev.dataInizio)&&/mario biondi/i.test(ev.titolo)){
+   Object.assign(ev,{titolo:"Mario Biondi – Concerto di Capodanno",categoria:"Musica & Concerti",dataInizio:"2027-01-01",dataFine:"2027-01-01",
+     dataTesto:"Ore 20:30",luogo:"Corso Gramsci – zona Castello",indirizzoMappa:"Corso Gramsci, zona Piazza Castello, Cerignola (FG)",
+     costo:"Prezzo da verificare",fonteSecondaria:"https://www.statoquotidiano.it/28/12/2026/cerignola-capodanno-2027-con-mario-biondi-concerto-in-zona-castello/",
+     descrizione:"Concerto di Mario Biondi alle 20:30, con apertura musicale di Beppe Martire e presentazione di Veronica Pellegrino. Prezzo e modalità di accesso non indicati nel comunicato stampa."});
+ }
+
+ // Trani: due giornate distinte e due fonti ufficiali del co-organizzatore.
+ const teatroTrani="https://www.palazzodelleartibeltrani.com/index.php/component/content/article/294-mago-vago-sonata-per-tubi-trani-30-dicembre-2026?catid=25";
+ const concertoTrani="https://www.palazzodelleartibeltrani.com/index.php/component/content/article/295-gran-concerto-capodanno-trani-1-gennaio-2027?catid=25";
+ const notiziaTrani="https://www.traniviva.it/notizie/capodanno-a-trani-il-gran-concerto-sinfonico-si-sposta-in-piazza-liberta/";
+  const piazzaTrani=["piazza liberta","piazza della liberta","piazza liberta trani","piazza della liberta trani"];
+ if(ev.citta==="Trani"&&ev.dataFine===ev.dataInizio&&ev.dataInizio==="2026-12-30"&&piazzaTrani.includes(tools.norm(ev.luogo))&&(
+    (id==="trani-2026-12-30-capodanno-a-trani-il-gran-concerto-sinfonico-si-sposta-in-piazza-liberta"&&ev.fonteUrl===notiziaTrani)||
+    (ev.fonteUrl===teatroTrani&&/mago vago/i.test(ev.titolo)&&/sonata per tubi/i.test(ev.titolo)))){
+
+   Object.assign(ev,{titolo:"Teatro Famiglia – Mago Vago e Sonata per Tubi",categoria:"Famiglie & Bambini",dataTesto:"Ore 11:00–13:00",
+    luogo:"Piazza della Libertà",indirizzoMappa:"Piazza della Libertà, Trani (BT)",costo:"Ingresso gratuito",fonteUrl:teatroTrani,fonteSecondaria:notiziaTrani,
+    descrizione:"Mattinata per famiglie: spettacolo di magia del Mago Vago e circo musicale Sonata per Tubi della Compagnia Nando e Maila. Inizia alle 11:00; termine indicativo alle 13:00. Ingresso gratuito."});
+ }
+ if(ev.citta==="Trani"&&ev.dataFine===ev.dataInizio&&ev.dataInizio==="2027-01-01"&&piazzaTrani.includes(tools.norm(ev.luogo))&&(
+    (id==="trani-2027-01-01-gran-concerto-di-capodanno-orchestra-sinfonica-saverio-mercadante"&&ev.fonteUrl==="https://iltaccodibacco.it/puglia/eventi/342143.html")||
+    (ev.fonteUrl===concertoTrani&&/gran concerto di capodanno/i.test(ev.titolo)))){
+   Object.assign(ev,{titolo:"Gran Concerto di Capodanno – Orchestra Sinfonica Saverio Mercadante",luogo:"Piazza della Libertà Trani",dataTesto:"Ore 11:00",indirizzoMappa:"Piazza della Libertà, Trani (BT)",costo:"Ingresso libero",fonteUrl:concertoTrani,fonteSecondaria:"https://iltaccodibacco.it/puglia/eventi/342143.html",
+    descrizione:"Terzo Gran Concerto di Capodanno, Orchestra Sinfonica Saverio Mercadante diretta da Rocco Debernardis. Musiche da cinema, classiche e valzer. Ingresso libero; posti a sedere fino a esaurimento."});
+ }
+ // La fonte del cenone dichiara prezzo da definire, non un ingresso gratuito.
+ const calamarando="https://manfredoniaeventi.com/evento/cenone-di-capodanno-2027-calamarando-manfredonia-31-dicembre-2026/";
+ if(ev.citta==="Manfredonia"&&ev.dataInizio==="2026-12-31"&&ev.dataFine===ev.dataInizio&&ev.luogo==="Calamarando"&&
+    id==="manfredonia-2026-12-31-cenone-di-capodanno-2027-calamarando"&&[calamarando,calamarando.replace("https://","https://www.")].includes(ev.fonteUrl)){
+   Object.assign(ev,{costo:"Prezzo da verificare",fonteUrl:calamarando,descrizione:"Cenone di San Silvestro dalle 20:30 al Calamarando Fish Bar con menu di mare e DJ set house di Pasquale Caracciolo. La fonte indica prezzo da definire: verifica tariffa e disponibilità con il locale."});
+ }
+
  // Contatto pubblicato sulla locandina Caffè Plaza, senza inferire ora o tariffa.
  if(id==="cerignola-2026-12-24-xmas-in-plaza"&&ev.dataFine===ev.dataInizio&&ev.luogo==="Caffè Plaza"&&ev.locandinaUrl==="https://chesifacerignola.it/locandine/caffe-plaza-xmas-2026-12-24.jpg"&&!ev.descrizione?.includes("349 781 2215"))
    ev.descrizione=(ev.descrizione||"")+" Per informazioni su orario e ingresso, contatto riportato sulla locandina: +39 349 781 2215.";
@@ -287,6 +335,16 @@ function revisiona(originale){
  if(id==="foggia-2026-12-31-capodanno-in-piazza-cavour-musica-e-dj-set"&&ev.dataFine===ev.dataInizio&&tools.norm(ev.luogo)==="piazza cavour"&&ev.fonteUrl==="https://europuglia.regione.puglia.it/web/press-regione/-/-segui-le-stelle.-festeggia-in-puglia-presentata-la-campagna-regionale-e-il-programma-delle-feste-negli-otto-capoluoghi-della-regione"){
    Object.assign(ev,{titolo:"Salmo DJ set – Concerto di fine anno",categoria:"Musica & Concerti",dataInizio:"2026-12-30",dataFine:"2026-12-30",dataTesto:"Ore 22:00",costo:"Ingresso gratuito",descrizione:"Salmo in Piazza Cavour il 30 dicembre alle 22:00, con DJ set prima e dopo l'esibizione. Ingresso gratuito.",fonteUrl:"https://www.pmeventiconcerti.it/eventi_2025/salmo-dj-set-foggia-30-dicembre-2026/",fonteSecondaria:"https://www.comune.foggia.it/s3/2821/allegati/programma-natale-a-foggia-2026.pdf#page=8",locandinaUrl:"https://www.pmeventiconcerti.it/wp-content/uploads/2026/12/IMG_5266.png"});
  }
+
+ // Il concerto rimane alle 22; l'evento comunale parte alle 21:30.
+ // Non modificare la data o generare un secondo evento per le deviazioni.
+ if(ev.citta==="Foggia"&&ev.dataInizio==="2026-12-30"&&ev.dataFine===ev.dataInizio&&tools.norm(ev.luogo)==="piazza cavour"&&
+   ["foggia-2026-12-30-salmo-in-concerto-in-piazza-cavour","foggia-2026-12-30-salmo-dj-set-concerto-di-fine-anno","foggia-2026-12-31-capodanno-in-piazza-cavour-musica-e-dj-set"].includes(id)&&
+   ["https://www.comune.foggia.it/s3/2821/allegati/programma-natale-a-foggia-2026.pdf","https://www.pmeventiconcerti.it/eventi_2025/salmo-dj-set-foggia-30-dicembre-2026/"].includes(ev.fonteUrl)){
+    ev.descrizione="Salmo previsto alle 22:00, manifestazione dalle 21:30. Ingresso gratuito. Come arrivare il 30 dicembre: deviazioni delle linee ATAF interessate dalle 9:00 fino a fine servizio e chiusura al traffico di Piazza Cavour e alcuni tratti limitrofi dalle 13:00; capolinea urbano ed extraurbano trasferito da Via Galliani a Via Guglielmi. Verifica gli aggiornamenti del Comune e del tuo operatore.";
+    ev.fonteArrivoUrl="https://comune.foggia.it/it/news/domani-30-dicembre-salmo-in-piazza-cavour-le-misure-adottate-per-il-traffico-e-la-sicurezza";
+    ev.fonteTrasportoUrl="https://www.ataf.fg.it/wp-content/uploads/2026/12/CHIUSURA-DEL-30-DICEMBRE-2026.pdf";
+ }
  // Tariffa e orario pubblicati direttamente da Puglia Culture per la serata speciale.
  if(["barletta-2026-12-31-barletta-capodanno-al-curci-dado-angelo-mellone-e-andrea-perroni","barletta-2026-12-31-capodanno-al-curci-dado-angelo-mellone-e-andrea-perroni"].includes(id)&&ev.dataFine===ev.dataInizio&&tools.norm(ev.luogo)==="teatro curci"&&ev.fonteUrl==="https://iltaccodibacco.it/puglia/eventi/331492.html"){
    Object.assign(ev,{dataTesto:"Ore 22:00 · Apertura porte 21:30",costo:"Da 60 € a 80 € a persona",descrizione:"Dado presenta Il Ripetente, seguito da Mezzanotte d’autore con Angelo Mellone e Andrea Perroni. Apertura porte 21:30, sipario 22:00; biglietti da 60 a 80 euro.",fonteUrl:"https://www.pugliaculture.it/evento/il-ripetente-mezzanotte-dautore/",prenotazioniUrl:"https://www.vivaticket.com/it/ticket/il-ripetente-mezzanotte-d-autore/324825",locandinaUrl:"https://www.pugliaculture.it/wp-content/uploads/2026/09/capodanno-barletta-1024x1024.png",indirizzoMappa:"Teatro Curci, Corso Vittorio Emanuele, 71, Barletta"});
@@ -305,6 +363,12 @@ function revisiona(originale){
    Object.assign(ev,{descrizione:"Cenone con indagine interattiva al ristorante Da Italo 1966 di Foggia. Prenotazioni tramite Vivo Eventi.",luogo:"Da Italo 1966"});
  const sede=tools.norm(ev.luogo),titolo=tools.norm(ev.titolo);
  const sospendi=motivo=>({motivo,id});
+ // Queste due pagine pubblicano anno 2026 anche nel JSON-LD: nessuna replica 2027 confermata.
+ if(ev.citta==="Manfredonia"&&ev.luogo==="Calamarando"&&ev.dataFine===ev.dataInizio&&[
+   ["2027-04-25","manfredonia-2027-04-25-pranzo-del-25-aprile-con-dj-set-di-maxime-calamarando","https://manfredoniaeventi.com/evento/pranzo-del-25-aprile-con-dj-set-di-maxime-calamarando-manfredonia-25-aprile-2026/"],
+   ["2027-05-01","manfredonia-2027-05-01-pranzo-del-1-maggio-con-dj-set-di-daniele-marasco-calamarando","https://manfredoniaeventi.com/evento/pranzo-del-1-maggio-con-dj-set-di-daniele-marasco-calamarando-manfredonia-1-maggio-2026/"]
+ ].some(([d,k,u])=>d===ev.dataInizio&&k===id&&[u,u.replace("https://","https://www.")].includes(ev.fonteUrl)))
+   return sospendi("Edizione 2026: replica 2027 non confermata");
  // Le edizioni storiche documentate dal Comune non sono eventi futuri.
  if(ev.citta==="Cerignola"&&ev.dataInizio===ev.dataFine&&[
    ["2027-03-31","https://comune.cerignola.fg.it/vivere-il-comune/eventi/il-sangue-mai-lavato/","cerignola-2027-03-31-il-sangue-mai-lavato"],
