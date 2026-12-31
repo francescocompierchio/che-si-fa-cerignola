@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "804937bb-1e62-4c20-ab48-0939c9313c7f",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Bentornati al Sud – Roma Teatro",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "luogo": "Roma Teatro Cinema",
+    "dataInizio": "2027-01-03",
+    "dataFine": "2027-01-03",
+    "dataTesto": "Ore 20:00 e 22:00",
+    "indirizzoMappa": "Roma Teatro Cinema, Corso Roma 49, Cerignola (FG)",
+    "descrizione": "Commedia di Luca Miniero con Alessandro Siani e Claudio Bisio, durata 105 minuti. Due proiezioni presso il Roma Teatro Cinema, come da programmazione ufficiale del gestore. Biglietti e disponibilità dalla fonte.",
+    "costo": "Da €8",
+    "fonteUrl": "https://www.multisalacorso.com/film/bentornati-al-sud/",
+    "inEvidenza": false
+  }
+}
