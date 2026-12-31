@@ -104,6 +104,9 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
    continue;
  }
  const ev=pulito.ev;
+ // Le rettifiche editoriali possono cambiare le date: l'archivio canonico
+ // deve usare la data verificata finale, non quella grezza della fonte.
+ if(!date(ev.dataInizio)||!date(ev.dataFine)||ev.dataFine<ev.dataInizio||ev.dataFine<oggi)continue;
  const id=CsfEventTools.id(ev);
  const discordanza=CsfEventTools.incongruenzaGiorno(ev);
  if(discordanza)console.warn("::warning::Giorno da verificare per "+id+" - "+discordanza);
