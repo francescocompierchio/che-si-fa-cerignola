@@ -278,3 +278,12 @@ La WebView richiede il token Android esatto `CsfPlay/1` e la disponibilità di P
 Revisione del titolare limitata a `privacy.html` del ramo `sviluppo/privacy-gestori-20261230`, candidato `f93f3426ec429d10b08a86f48cc5741c22daa64e`. L’impronta SHA-256 `d47fbbedc92cc942d86c2707546da6305573a8df828ba04704454e5008579bc6` vincola il confronto Git raw completo, inclusi percorso, modo e contenuto iniziale e finale. Il perimetro ordinario resta invariato.
 
 La proposta collega l’informativa dei gestori e le istruzioni per la richiesta di eliminazione dell’account e dei dati. Dopo la revisione indipendente e l’integrazione separata del perimetro, riallineare la #577 a main senza variare il confronto e attendere tutti i controlli previsti sul commit risultante.
+
+
+## Proposta puntuale per le scadenze dopo rettifica editoriale (#583, 31 dicembre 2026)
+
+Revisione del titolare limitata ai due file `genera_pagine_eventi.js` e `tests/seo-integrity.cjs` del ramo `sviluppo/scadenze-rettifiche-20261231`, candidato `568601120f64acf2d3e6be289a703318091a5e20`. L'impronta SHA-256 `e699aa65e31762687f63bbc867acd1d460d8056b9bbd0d007bc57663e5b054ed` del raw diff integrale vincola entrambi i percorsi, modi e blob iniziali e finali. Nessun ampliamento del perimetro ordinario.
+
+La fonte regionale attribuiva Salmo a Foggia il 31/12, mentre la rettifica verificata lo ricollocava al 30/12. Controllare la scadenza anche dopo la rettifica mantiene agenda, sitemap, calendario e territori coerenti. La regressione SEO ha riprodotto il fallimento prima della patch; dopo il ricalcolo isolato ha generato 145 schede canoniche, comprese le tre proposte editoriali già approvate. Nessuna modifica di dati, moderazione, credenziali o workflow.
+
+Solo dopo la revisione indipendente del titolare e l'integrazione separata della presente proposta di perimetro, riallineare la #583 a main preservando il diff integrale e attendere tutti i collaudi sul commit risultante. Non si autorizzano varianti o deroghe ai controlli obbligatori.
