@@ -501,6 +501,20 @@
     "fonteUrl": "https://romateatrocinema.it/?mec-events=nella-gioia-e-nel-dolore&occurrence=2027-01-01"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Canosa di Puglia",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "La favola dello schiaccianoci",
+    "dataTesto": "Dom 03 Gen 2027 · Ore 18:00",
+    "dataInizio": "2027-01-03",
+    "dataFine": "2027-01-03",
+    "luogo": "Teatro Raffaele Lembo",
+    "indirizzoMappa": "Teatro Raffaele Lembo, Via Piave 13, Canosa di Puglia",
+    "costo": "8 € intero; 12 € adulto + bambino",
+    "descrizione": "Spettacolo teatrale domenicale per famiglie, rassegna La Scena dei Ragazzi di Puglia Culture.",
+    "fonteUrl": "https://www.pugliaculture.it/evento/la-favola-dello-schiaccianoci-2/"
+  },
+  {
     "prenotazioniUrl": "https://iltaccodibacco.it/puglia/eventi/342321.html",
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/01/342321_20261231_195615.jpg",
     "tipoContenuto": "evento",
