@@ -642,6 +642,11 @@
       letter-spacing: 0.03em;
     }
 
+    .badge-notturno {
+      padding:2px 8px;border:1px solid var(--border);border-radius:6px;
+      color:var(--text);font-size:.72rem;font-weight:650;white-space:normal;
+    }
+
     summary h3 {
       margin: 2px 0 6px;
       font-size: 1.12rem;
@@ -4143,6 +4148,8 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
   }
 ];
     let tuttiEventiAttivi = [];
+    // Solo esclusione dalle proposte, nessuna cancellazione del feed o delle schede storiche.
+    let notturniNonPromossi = new Map();
     let filtroAttivo = "ALL", filtroCategoria="ALL", filtroRaggio="ALL";
     const filtriBaseAttivi=()=>filtroAttivo!=="ALL"||filtroCategoria!=="ALL"||filtroRaggio!=="ALL";
     let filtroOggi=urlParams.get("vista")==="oggi", filtroFamiglie=false, filtroGratis=false, filtroSerate=false;
@@ -4709,6 +4716,44 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         b.classList.toggle("active",attivo);b.setAttribute("aria-pressed",String(attivo));
       });
     }
+    // La finestra a cavallo della mezzanotte non prova una seconda data di inizio.
+    function notteSingola(ev){
+      if(!ev||ev.tipoContenuto==="esperienza"||!ev.dataInizio||!ev.dataFine)return false;
+      const d=Date.parse(ev.dataInizio);
+      const contesto=CsfEventTools.norm([ev.titolo,ev.dataTesto,ev.descrizione].join(" "));
+      if(/\b(?:ogni (?:giorno|sera|notte|mattina)|tutti i giorni|tutte le sere|tutte le notti|repliche|turni|oppure)\b/.test(contesto)||
+         /\b(?:giorn[oi]|dat[ae]) (?:e orario )?da confermare\b/.test(contesto))return false;
+      return Number.isFinite(d)&&new Date(d+86400000).toISOString().slice(0,10)===ev.dataFine;
+    }
+    const oraNotturnaRoma=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",hour:"2-digit",hourCycle:"h23"});
+    function cenoneIniziatoIeri(ev,giorno=oggi){
+      if(!notteSingola(ev)||ev.dataFine!==giorno||CsfEventTools.intervalloEvento(ev)?.end)return false;
+      const note=CsfEventTools.norm(ev.dataTesto), breve=CsfEventTools.norm([ev.titolo,ev.dataTesto].join(" "));
+      const contesto=CsfEventTools.norm([ev.titolo,ev.dataTesto,ev.descrizione].join(" "));
+      if(/\b(?:ogni (?:giorno|sera)|tutti i giorni|tutte le sere|repliche|turni|oppure)\b/.test(contesto)||
+         /\b(?:giorn[oi]|dat[ae]) (?:e orario )?da confermare\b/.test(contesto))return false;
+      if(!/\b(?:cenone|cenoni|veglione|veglioni)\b/.test(breve))return false;
+      const [,mese,giornoInizio]=ev.dataInizio.split("-");
+      const mesi=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
+      const dataEsplicita=new RegExp("\\b0?"+Number(giornoInizio)+" (?:"+mesi[Number(mese)-1]+"[a-z]*|0?"+Number(mese)+")\\b");
+      return dataEsplicita.test(note);
+    }
+    function statoNotturnoNonPromosso(ev,now=Date.now(),giorno=oggi){
+      if(!notteSingola(ev))return "";
+      const end=CsfEventTools.intervalloEvento(ev)?.end;
+      if(end)return Date.parse(end)<=now?"concluso":"";
+      // Le 06 indicano solo quando cessano le proposte del cenone di ieri,
+      // non sono mai attribuite all'evento come orario di chiusura.
+      return cenoneIniziatoIeri(ev,giorno)&&Number(oraNotturnaRoma.format(new Date(now)))>=6?"fine-ignota":"";
+    }
+    function etichettaTemporaleAgenda(ev,now=Date.now()){
+      if(cenoneIniziatoIeri(ev))return "INIZIATO IERI · FINE NON CONFERMATA";
+      if(notteSingola(ev)){
+        const i=CsfEventTools.intervalloEvento(ev);
+        if(i?.end&&Date.parse(i.start)<=now&&now<Date.parse(i.end))return "IN CORSO";
+      }
+      return CsfEventTools.statoTemporale(ev,new Date(now));
+    }
     function eventoConcluso(ev,now=Date.now()){
       // La chiusura di una singola sera non deve far scadere l'intero programma.
       const giornaliero=ev?.dataInizio<ev?.dataFine && oggi>=ev.dataInizio && oggi<=ev.dataFine &&
@@ -5252,9 +5297,16 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         }catch{ console.warn("Indice visibilità non disponibile, uso agenda pubblicata"); }
       }
       if(turno!==versioneLista)return;
-      tuttiEventiAttivi = visibili
-        .filter(ev => ev && ev.dataFine && ev.dataFine >= oggi && !isCategoriaCulturaleEsclusa(ev))
-        .sort(ordinaEventiAgenda);
+      const ora=Date.now();
+      const eleggibili=visibili
+        .filter(ev => ev && ev.dataFine && ev.dataFine >= oggi && !isCategoriaCulturaleEsclusa(ev));
+      notturniNonPromossi=new Map();
+      tuttiEventiAttivi=eleggibili.filter(ev=>{
+        const stato=statoNotturnoNonPromosso(ev,ora);
+        if(!stato)return true;
+        notturniNonPromossi.set(chiaveEvento(ev),{ev,stato});
+        return false;
+      }).sort(ordinaEventiAgenda);
 
       eventiPerLocali=tuttiEventiAttivi;
       if(venuesDrawer.classList.contains("open"))renderLocali();
@@ -6032,10 +6084,10 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
 
     let improntaConclusi="";
     function aggiornaBadgeTemporali(){
-      const eventi = new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));
+      const eventi = new Map([...tuttiEventiAttivi,...[...notturniNonPromossi.values()].map(item=>item.ev)].map(ev=>[chiaveEvento(ev),ev]));
       container.querySelectorAll("[data-temporal-key]").forEach(badge=>{
         const ev=eventi.get(badge.dataset.temporalKey);
-        if(ev){const stato=CsfEventTools.statoTemporale(ev);if(stato&&badge.textContent!==stato)badge.textContent=stato;}
+        if(ev){const stato=etichettaTemporaleAgenda(ev);if(stato&&badge.textContent!==stato)badge.textContent=stato;}
       });
       const conclusi=tuttiEventiAttivi.filter(ev=>eventoConcluso(ev)).map(chiaveEvento).sort().join("\n");
       if(conclusi!==improntaConclusi){improntaConclusi=conclusi;if(archivioAutomaticoCaricato)renderEventi();}
@@ -6104,8 +6156,9 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
           CsfEventTools.id(ev)==="cerignola-2026-12-25-new-concept-boiler-room-di-natale-all-ade");
         if(ade)linkEventoDaAprire=CsfEventTools.key(ade);
       }
+      const storicoNotturno=[...notturniNonPromossi.values()].map(item=>item.ev);
       if(linkEventoDaAprire){
-        const destinazione=tuttiEventiAttivi.find(ev=>CsfEventTools.key(ev)===linkEventoDaAprire);
+        const destinazione=[...tuttiEventiAttivi,...storicoNotturno].find(ev=>CsfEventTools.key(ev)===linkEventoDaAprire);
         if(destinazione){
           modalitaRapida="ALL";filtroSmart="ALL";filtroAttivo=filtroCategoria=filtroRaggio="ALL";filtroSerate=filtroFamiglie=filtroGratis=filtroOggi=false;queryRicerca="";searchInput.value="";
           const [inizio,fine]=dateCapodanno();
@@ -6116,9 +6169,14 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       }
       const schedeAperte = new Set([...container.querySelectorAll("details[open][data-event-key]")].map(el=>el.dataset.eventKey));
       container.innerHTML = "";
-      const comuniRicerca=[...new Set(["Cerignola",...tuttiEventiAttivi.map(ev=>ev.citta)])];
+      const comuniRicerca=[...new Set(["Cerignola",...[...tuttiEventiAttivi,...storicoNotturno].map(ev=>ev.citta)])];
       const intento=intentoRicercaAgenda(queryRicerca,comuniRicerca);
-      const candidatiAgenda = tuttiEventiAttivi.filter(ev => {
+      // Un annuncio già iniziato ieri può ancora essere cercato o aperto
+      // esplicitamente; non torna però tra Oggi, Stasera o le proposte.
+      const consultaStorico=modalitaRapida==="FAVORITES"||(modalitaRapida==="ALL"&&queryRicerca.trim()&&!filtroOggi&&!dataSelezionata&&!intento.data&&
+        !["TONIGHT","TOMORROW","NEXT7"].includes(filtroSmart)&&!["TODAY","TONIGHT","TOMORROW","NEXT7"].includes(intento.modo));
+      const visibiliRicerca=[...tuttiEventiAttivi,...storicoNotturno.filter(ev=>consultaStorico||CsfEventTools.key(ev)===linkEventoDaAprire)];
+      const candidatiAgenda = visibiliRicerca.filter(ev => {
         const cittaEv = (ev.citta || "").toLowerCase().trim();
         const fascia = getFasciaCerchioCerignola(cittaEv);
 
@@ -6170,7 +6228,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const periodi = [modalitaRapida, filtroSmart, filtroAttivo, filtroOggi?"OGGI":"ALL"].map(modo=>filtraPerPeriodo[modo]).filter(Boolean);
       let filtrati = periodi.length ? candidatiAgenda.filter(ev=>periodi.every(include=>include(ev))) : candidatiAgenda;
 
-      renderAgendaRapida(periodi.length ? candidatiAgenda : filtrati);
+      renderAgendaRapida((periodi.length ? candidatiAgenda : filtrati).filter(ev=>!notturniNonPromossi.has(chiaveEvento(ev))));
       if (dataSelezionata) {
         const [nyStart,nyEnd]=dateCapodanno();
         filtrati = dataSelezionata===nyStart&&fineDataSelezionata===nyEnd?eventiCapodanno(filtrati,nyStart,nyEnd):filtrati.filter(ev => CsfEventTools.overlaps(ev,dataSelezionata,fineDataSelezionata||dataSelezionata));
@@ -6250,11 +6308,12 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const criterioPeriodo=filtroSmart==="TONIGHT"||intento.modo==="TONIGHT"?"Stasera: aperture serali documentate o serate con orario da confermare; esclusi gli eventi conclusi.":filtroOggi?"Oggi: appuntamenti dell’intera giornata.":"";
       contestoRicerca.hidden=!criteri.length&&!criterioPeriodo;
       contestoRicerca.textContent=[criteri.length?"Ricerca interpretata: "+criteri.join(" · "):"",criterioPeriodo].filter(Boolean).join(" · ");
-      renderSerateCerignola(filtrati);
-      renderPianoWeekend(filtrati);
+      const proposte=filtrati.filter(ev=>!notturniNonPromossi.has(chiaveEvento(ev)));
+      renderSerateCerignola(proposte);
+      renderPianoWeekend(proposte);
       renderPreferenzePersonali();
-      renderConsigliPersonali(filtrati);
-      renderTendenze(filtrati);
+      renderConsigliPersonali(proposte);
+      renderTendenze(proposte);
       const optionsStatus = document.getElementById("csf-options-status");
       if(optionsStatus){
         const dateLabel = fineDataSelezionata ? "Capodanno" : dataSelezionata ? new Date(dataSelezionata+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"}) : filtroSmart==="TOMORROW" ? "Domani" : filtroSmart==="TONIGHT" ? "Stasera" : "Tutte le date";
@@ -6329,12 +6388,15 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         const ev=date.find(e=>CsfEventTools.key(e)===linkEventoDaAprire) ||
           date.find(e=>chiaveEvento(e)===chiavePreferita) ||
           date.find(e=>schedeAperte.has(chiaveEvento(e))) || date[0];
-        const isToday = ev.tipoContenuto !== "esperienza" && oggi >= ev.dataInizio && oggi <= ev.dataFine;
+        const nonPromosso=notturniNonPromossi.get(chiaveEvento(ev))?.stato||"";
+        const iniziatoIeri=cenoneIniziatoIeri(ev);
+        const isToday = !nonPromosso&&!iniziatoIeri&&ev.tipoContenuto !== "esperienza" && oggi >= ev.dataInizio && oggi <= ev.dataFine;
+        const inEvidenza=!nonPromosso&&ev.inEvidenza;
         const details = document.createElement("details");
         details.dataset.eventKey = chiaveEvento(ev);
         if(schedeAperte.has(details.dataset.eventKey))details.open=true;
         if (isToday) details.classList.add("is-today");
-        if (ev.inEvidenza) details.classList.add("is-featured");
+        if (inEvidenza) details.classList.add("is-featured");
 
         const summary = document.createElement("summary");
         summary.addEventListener("click",e=>{if(!details.open&&!e.target.closest("button,a"))suggerisciInstallazioneDopoUtilizzo();});
@@ -6346,10 +6408,10 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         catSpan.textContent = `${ev.citta} - ${ev.categoria}`;
         metaTop.appendChild(catSpan);
 
-        if (ev.inEvidenza || isToday) {
+        if (inEvidenza || isToday || iniziatoIeri || nonPromosso) {
           const badgesWrap = document.createElement("div");
           badgesWrap.className = "badges-wrap";
-          if (ev.inEvidenza) {
+          if (inEvidenza) {
             const featBadge = document.createElement("span");
             featBadge.className = "badge-featured";
             featBadge.textContent = ev.sponsorizzato ? "★ SPONSORIZZATO" : "★ IN EVIDENZA";
@@ -6358,8 +6420,13 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
           if (isToday) {
             const badge = document.createElement("span");
             badge.className = "badge-today";
-            badge.textContent = CsfEventTools.statoTemporale(ev);
+            badge.textContent = etichettaTemporaleAgenda(ev);
             badge.dataset.temporalKey = chiaveEvento(ev);
+            badgesWrap.appendChild(badge);
+          }
+          if(iniziatoIeri||nonPromosso){
+            const badge=document.createElement("span");badge.className="badge-notturno";
+            badge.textContent=nonPromosso==="concluso"?"CONCLUSO":"INIZIATO IERI · FINE NON CONFERMATA";
             badgesWrap.appendChild(badge);
           }
           metaTop.appendChild(badgesWrap);
@@ -6440,7 +6507,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         const locandina = CsfEventTools.publicAsset(ev.locandinaUrl);
         if (isSafeHttpUrl(locandina)||CsfQuick.safeImage(locandina)) {
           const poster = document.createElement("img");
-          poster.className = ev.inEvidenza ? "event-poster event-poster-full" : "event-poster";
+          poster.className = inEvidenza ? "event-poster event-poster-full" : "event-poster";
           poster.alt = "Locandina: " + CsfEventTools.titoloVisibile(ev);
           // Lo scroll della scheda decide quando avviare il download: niente secondo lazy-load su un elemento nascosto.
           poster.loading = "eager";
@@ -6638,7 +6705,10 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     let ultimoControlloArchivio = 0, aggiornamentoArchivio = null, improntaArchivio = null;
     function aggiornaDataCorrente(){
       const nuovaData=getDataLocaleOggi();
-      if(nuovaData===oggi)return;
+      if(nuovaData===oggi){
+        if(tuttiEventiAttivi.some(ev=>statoNotturnoNonPromosso(ev)))aggiornaListaCompleta();
+        return;
+      }
       oggi=nuovaData;
       if(dataSelezionata&&(fineDataSelezionata||dataSelezionata)<oggi){dataSelezionata="";fineDataSelezionata="";}
       aggiornaListaCompleta();
