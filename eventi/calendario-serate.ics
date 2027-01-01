@@ -184,6 +184,23 @@ URL:https://chesifacerignola.it/eventi/andria-2027-01-06-epifania-con-karao
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:bisceglie-2027-01-07-serata-quiz-il-cervellone-copa-pan-pub@chesifaceri
+ gnola
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Serata quiz Il Cervellone – COPA PAN PUB – Bisceglie
+LOCATION:COPA PAN PUB\, Bisceglie
+DESCRIPTION:giovedì 7 gennaio 2027 · Orario da confermare\nQuiz dal vivo 
+ Il Cervellone. Orari e modalità di accesso da verificare presso il locale
+ .\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte nell
+ a scheda.\nhttps://chesifacerignola.it/eventi/bisceglie-2027-01-07-serata-
+ quiz-il-cervellone-copa-pan-pub.html
+URL:https://chesifacerignola.it/eventi/bisceglie-2027-01-07-serata-quiz-il-
+ cervellone-copa-pan-pub.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2027-01-08-serata-quiz-il-cervellone-umami-pizza@chesifacerign
  ola
 DTSTAMP:20270101T000000Z

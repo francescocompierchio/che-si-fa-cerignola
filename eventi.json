@@ -688,6 +688,21 @@
     "fonteUrl": "https://www.minervinoviva.it/notizie/minervino-murge-capodanno-senza-botti-scatta-il-divieto-fino-al-6-gennaio/"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Locali & Serate",
+    "titolo": "Serata quiz Il Cervellone – COPA PAN PUB",
+    "dataTesto": "Gio 07 Gen 2027",
+    "dataInizio": "2027-01-07",
+    "dataFine": "2027-01-07",
+    "luogo": "COPA PAN PUB",
+    "indirizzoMappa": "COPA PAN PUB, Bisceglie",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=15&eventid=201392",
+    "raccoltaAutomatica": true
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/01/331471_20260925_172849.jpg",
     "tipoContenuto": "evento",
     "citta": "Barletta",
