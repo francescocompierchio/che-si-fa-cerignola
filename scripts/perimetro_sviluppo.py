@@ -168,6 +168,9 @@ VIEWS_MINIMA_DIFF = "cec3e1ad909c5c9cfd6f7da41191460b3331da621d8352a8a929ccf75df
 
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
+    # PR #610: solo due correzioni documentate, dopo revisione indipendente del titolare.
+    barletta_dettagli = (branch == "sviluppo/barletta-dettagli-20270101" and
+                        hashlib.sha256(raw).hexdigest() == "5891fe000b2376d6f6df29df5e6f5cca3d8b36e95ff51b4442118d56ff1f8fcf")
     # PR #608: sole locandine verificate e regressione, dopo revisione indipendente del titolare.
     locandine_sando = (branch == "sviluppo/locandine-sando-20270101" and
                        hashlib.sha256(raw).hexdigest() == "9e4d2d4a4cdd31f728d3a42796addc73768b6f32dd051f7670483b5dbf34f23a")
@@ -264,6 +267,7 @@ def validate_raw(raw, branch=""):
              not ((scadenze_rettifiche or canonici_storici) and path in {"genera_pagine_eventi.js", "tests/seo-integrity.cjs"}) and
              not (locandine_originali and path in {"agenda-editoriale.js", "tests/seo-integrity.cjs"}) and
              not (qualita_agenda and path in {"agenda-editoriale.js", "tests/seo-integrity.cjs"}) and
+             not (barletta_dettagli and path in {"agenda-editoriale.js", "tests/seo-integrity.cjs"}) and
              not (locandine_sando and path in {"agenda-editoriale.js", "tests/seo-integrity.cjs"}) and
              not (tango_permalink and path in {"genera_pagine_eventi.js", "tests/seo-integrity.cjs"}) and
              not (weekend_locandine and path in {"agenda-editoriale.js", "agenda-ui.js", "genera_pagine_eventi.js", "scripts/genera-archivio-pubblico.cjs", "tests/browser-smoke.cjs", "tests/seo-integrity.cjs"}) and
