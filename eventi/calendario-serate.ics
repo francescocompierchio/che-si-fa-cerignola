@@ -8,6 +8,22 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:barletta-2027-01-01-she-s-a-rainbow@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270101T203000Z
+SUMMARY:She’s a Rainbow – Barletta
+LOCATION:Saint Patrick Irish Pub\, Via Cialdini 15/17\, Barletta\, BT\, Ita
+ lia
+DESCRIPTION:venerdì 1 gennaio 2027 · Ore 21:30\nSerata pubblicata sul cal
+ endario Nightz. Verifica condizioni di ingresso e disponibilità con il lo
+ cale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte 
+ nella scheda.\nhttps://chesifacerignola.it/eventi/barletta-2027-01-01-she-
+ s-a-rainbow.html
+URL:https://chesifacerignola.it/eventi/barletta-2027-01-01-she-s-a-rainbow.
+ html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-31-la-notte-di-hermes-cenone-di-capodanno-2027@chesif
  acerignola
 DTSTAMP:20270101T000000Z
@@ -50,23 +66,6 @@ DESCRIPTION:giovedì 31 dicembre 2026 – venerdì 1 gennaio 2027 · Cenone
  d-gran-gala-di-capodanno-2027-ade.html
 URL:https://chesifacerignola.it/eventi/cerignola-2026-12-31-shadow-gold-gra
  n-gala-di-capodanno-2027-ade.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:barletta-2027-01-01-she-s-a-rainbow-live-bluesrock@chesifacerignola
-DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:She's a Rainbow Live BluesRock! – Barletta
-LOCATION:Saint Patrick Irish Pub\, via cialdini 15/17\, Barletta
-DESCRIPTION:venerdì 1 gennaio 2027 · Orario da confermare\nShe's a Rainbo
- w Live BluesRock! Line Up: Raffaella Distaso - voce Giuseppe Jimi Ray Piaz
- zolla – chitarra\, voce Fabio Chiarazzo - basso\, cori Paolo Ormas – b
- atteria Raffaella Distaso featuring Rainbow Bridge.\nAccesso: Gratis\nVeri
- fica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it
- /eventi/barletta-2027-01-01-she-s-a-rainbow-live-bluesrock.html
-URL:https://chesifacerignola.it/eventi/barletta-2027-01-01-she-s-a-rainbow-
- live-bluesrock.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

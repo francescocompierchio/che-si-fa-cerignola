@@ -338,20 +338,19 @@
     "fonteUrl": "https://regiohotel.it/it/promo/cenone-di-san-silvestro-e-pranzo-di-capodanno"
   },
   {
-    "prenotazioniUrl": "https://iltaccodibacco.it/puglia/eventi/341294.html",
-    "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/01/341294_20261218_125755.jpg",
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-shes-a-rainbow-2027-01-01.webp",
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
-    "titolo": "She's a Rainbow Live BluesRock!",
-    "dataTesto": "Ven 01 Gen 2027",
+    "titolo": "She’s a Rainbow",
+    "dataTesto": "Ven 01 Gen 2027 · Ore 21:30",
     "dataInizio": "2027-01-01",
     "dataFine": "2027-01-01",
     "luogo": "Saint Patrick Irish Pub",
-    "indirizzoMappa": "Saint Patrick Irish Pub, via cialdini 15/17, Barletta",
-    "costo": "Gratuito",
-    "descrizione": "She's a Rainbow Live BluesRock! Line Up: Raffaella Distaso - voce Giuseppe Jimi Ray Piazzolla – chitarra, voce Fabio Chiarazzo - basso, cori Paolo Ormas – batteria Raffaella Distaso featuring Rainbow Bridge. Repertorio…",
-    "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341294.html"
+    "indirizzoMappa": "Saint Patrick Irish Pub, Via Cialdini 15/17, Barletta, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/shes-a-rainbow/"
   },
   {
     "locandinaUrl": "https://romateatrocinema.it/wp-content/uploads/2026/08/ISG_-6.png",
@@ -688,6 +687,7 @@
     "fonteUrl": "https://www.minervinoviva.it/notizie/minervino-murge-capodanno-senza-botti-scatta-il-divieto-fino-al-6-gennaio/"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
     "categoria": "Locali & Serate",
@@ -699,8 +699,7 @@
     "indirizzoMappa": "COPA PAN PUB, Bisceglie",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=15&eventid=201392",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=15&eventid=201392"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/01/331471_20260925_172849.jpg",
