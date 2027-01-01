@@ -788,6 +788,7 @@
   },
   {
     "organizzatore": "Storia Cultura e Turismo Pro Barletta",
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Teatro & Spettacoli",
@@ -799,10 +800,10 @@
     "indirizzoMappa": "Teatro Curci, Corso Vittorio Emanuele II, Barletta",
     "costo": "Ingresso gratuito",
     "descrizione": "Esposizione di pupi siciliani, armature e scenografie della collezione Immesi. Inaugurazione 5 gennaio; visite gratuite 6 gennaio–14 febbraio, in orari compatibili con gli spettacoli del Curci.",
-    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_398120_725_1.html",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_398120_725_1.html"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
     "categoria": "Locali & Serate",
@@ -814,8 +815,7 @@
     "indirizzoMappa": "COPA PAN PUB, Bisceglie",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=15&eventid=201392",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=15&eventid=201392"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/01/331471_20260925_172849.jpg",
@@ -1118,6 +1118,7 @@
   },
   {
     "organizzatore": "Chorus Inside Puglia APS ETS",
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Attività diurne",
@@ -1129,8 +1130,7 @@
     "indirizzoMappa": "Castello di Barletta, Piazza Castello, Barletta",
     "costo": "Da verificare con l'organizzatore",
     "descrizione": "Incontro dedicato al canto corale, aperto anche a partecipanti esterni all'associazione. Orario e iscrizioni da verificare con l'organizzatore.",
-    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_397142_725_1.html",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_397142_725_1.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/331606_20260928_110948.jpg",
@@ -1253,6 +1253,7 @@
   },
   {
     "organizzatore": "Chorus Inside Puglia APS ETS",
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Attività diurne",
@@ -1264,8 +1265,7 @@
     "indirizzoMappa": "Castello di Barletta, Piazza Castello, Barletta",
     "costo": "Da verificare con l'organizzatore",
     "descrizione": "Incontro dedicato al canto corale, aperto anche a partecipanti esterni all'associazione. Orario e iscrizioni da verificare con l'organizzatore.",
-    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_397142_725_1.html",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_397142_725_1.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/02/331611_20260928_111342.jpg",
@@ -1389,6 +1389,7 @@
   },
   {
     "organizzatore": "Chorus Inside Puglia APS ETS",
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Attività diurne",
@@ -1400,8 +1401,7 @@
     "indirizzoMappa": "Castello di Barletta, Piazza Castello, Barletta",
     "costo": "Da verificare con l'organizzatore",
     "descrizione": "Incontro dedicato al canto corale, aperto anche a partecipanti esterni all'associazione. Performance conclusiva prevista nell'ultimo incontro.",
-    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_397142_725_1.html",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_397142_725_1.html"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/332978_20261009_161009.jpg",
