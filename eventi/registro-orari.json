@@ -124,5 +124,13 @@
     "verifica": "2026-12-25",
     "fonte": "https://puglia.piazzainfesta.it/orta-nova/ciccio-riccio-tour-2026-232484",
     "metodo": "confronto automatico degli archivi"
+  },
+  {
+    "id": "bisceglie-2027-01-01-capodanno-il-tradizionale-concerto-di-alterazioni-a-palazzo-tupputi",
+    "precedente": null,
+    "ora": "11:30",
+    "verifica": "2027-01-01",
+    "fonte": "https://www.bisceglieviva.it/notizie/capodanno-tradizionale-concerto-alterazioni-palazzo-tupputi/",
+    "metodo": "confronto automatico degli archivi"
   }
 ]

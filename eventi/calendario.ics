@@ -8,6 +8,24 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:bisceglie-2027-01-01-capodanno-il-tradizionale-concerto-di-alterazioni-
+ a-palazzo-tupputi@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270101T103000Z
+SUMMARY:Capodanno\, il tradizionale concerto di AlterAzioni a Palazzo Tuppu
+ ti – Bisceglie
+LOCATION:Palazzo Tupputi\, Bisceglie
+DESCRIPTION:venerdì 1 gennaio 2027 · Ore 11:30\nConcerto di Capodanno da 
+ Oscar dell'ensemble AlterSinfonietta a Palazzo Tupputi. Apertura porte all
+ e 11:00\, inizio alle 11:30.\nAccesso: Prezzo da verificare\nVerifica vari
+ azioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/b
+ isceglie-2027-01-01-capodanno-il-tradizionale-concerto-di-alterazioni-a-pa
+ lazzo-tupputi.html
+URL:https://chesifacerignola.it/eventi/bisceglie-2027-01-01-capodanno-il-tr
+ adizionale-concerto-di-alterazioni-a-palazzo-tupputi.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2027-01-01-pranzo-di-capodanno-al-saint-patrick@chesifacerigno
  la
 DTSTAMP:20270101T000000Z
@@ -538,25 +556,6 @@ DESCRIPTION:sabato 5 dicembre 2026 – martedì 5 gennaio 2027 · Orario da
  2-05-sere-d-incanto-xii-edizione-il-programma-completo.html
 URL:https://chesifacerignola.it/eventi/trani-2026-12-05-sere-d-incanto-xii-
  edizione-il-programma-completo.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:bisceglie-2027-01-01-capodanno-il-tradizionale-concerto-di-alterazioni-
- a-palazzo-tupputi@chesifacerignola
-DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:Capodanno\, il tradizionale concerto di AlterAzioni a Palazzo Tuppu
- ti – Bisceglie
-LOCATION:Politeama Italia\, Bisceglie
-DESCRIPTION:venerdì 1 gennaio 2027 · Orario da confermare\nA Palazzo Tupp
- uti andrà in scena il matinée di Capodanno a cura dell'associazione Alte
- rAzioni \, in programma il 1 gennaio con inizio alle ore 11:30 (porta alle
-  11).\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte 
- nella scheda.\nhttps://chesifacerignola.it/eventi/bisceglie-2027-01-01-cap
- odanno-il-tradizionale-concerto-di-alterazioni-a-palazzo-tupputi.html
-URL:https://chesifacerignola.it/eventi/bisceglie-2027-01-01-capodanno-il-tr
- adizionale-concerto-di-alterazioni-a-palazzo-tupputi.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
