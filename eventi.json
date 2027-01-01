@@ -141,6 +141,20 @@
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Teatro & Spettacoli",
+    "titolo": "BENTORNATI AL SUD",
+    "dataTesto": "Ven 01 Gen 2027",
+    "dataInizio": "2027-01-01",
+    "dataFine": "2027-01-01",
+    "luogo": "Roma Teatro Cinema E…",
+    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
+    "costo": "€8,00",
+    "descrizione": "BENTORNATI AL SUD presso Roma Teatro Cinema E… (Cerignola).",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=bentornati-al-sud&occurrence=2027-01-01"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
     "titolo": "NELLA GIOIA E NEL DOLORE",
     "dataTesto": "Ven 01 Gen 2027",
     "dataInizio": "2027-01-01",
@@ -457,6 +471,20 @@
     "costo": "A pagamento",
     "descrizione": "Torna in scena Viaggio nel paese delle meraviglie, spettacolo itinerante adattato e diretto da Maggie Salice. La particolare formula prevede la partecipazione di cinque spettatori alla volta, coinvolti in un percorso…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332949.html"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "BENTORNATI AL SUD",
+    "dataTesto": "Dom 03 Gen 2027",
+    "dataInizio": "2027-01-03",
+    "dataFine": "2027-01-03",
+    "luogo": "Roma Teatro Cinema E…",
+    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
+    "costo": "€8,00",
+    "descrizione": "BENTORNATI AL SUD presso Roma Teatro Cinema E… (Cerignola).",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=bentornati-al-sud&occurrence=2027-01-01"
   },
   {
     "tipoContenuto": "evento",
@@ -789,6 +817,20 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "La bambola e la bambina è lo spettacolo proposto da Giallo Mare Minimal Teatro e La Luna nel Letto nella sezione “Le mattine del teatro”. L’appuntamento è rivolto alle scuole e utilizza il linguaggio scenico per…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335517.html"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "CORSO DI TANGO ARGENTINO",
+    "dataTesto": "Dal 14 Gen al 27 Mag 2027",
+    "dataInizio": "2027-01-14",
+    "dataFine": "2027-05-27",
+    "luogo": "Roma Teatro Cinema E…",
+    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "ogni mercoledì dalle ore 20:00 alle ore 21:30",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=corso-di-tango-argentino&occurrence=2027-01-13"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/332940_20261009_104621.jpg",

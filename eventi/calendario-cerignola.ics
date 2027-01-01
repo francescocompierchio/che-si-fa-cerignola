@@ -63,28 +63,6 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-01-01-a-cerignola-il-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2026-12-31-la-notte-di-hermes-cenone-di-capodanno-2027@chesif
- acerignola
-DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270102
-SUMMARY:La Notte di Hermes – Cenone di Capodanno 2027 – Cerignola
-LOCATION:Hermes Club – Strada San Marco km 0.80\, Cerignola (FG)
-DESCRIPTION:giovedì 31 dicembre 2026 – venerdì 1 gennaio 2027 · Orario
-  da confermare\nDinner & Aftershow per il Capodanno 2027. Due menù a scel
- ta. Mare: ostrica Gillardeau con tartare di ricciola\; gambero con zucchin
- e al lime\, lardo di Colonnata e crema di cime di rapa\; riso Acquerello c
- acio e pepe Sichuan con violette di Gallipoli\, tartufo nero e olio all’
- aglio nero\; tagliata di polpo marinato al Primitivo con crema di cannelli
- ni e zenzero\, maionese alla carota\, polvere di olive…\nAccesso: Prezzo
-  su richiesta\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://
- chesifacerignola.it/eventi/cerignola-2026-12-31-la-notte-di-hermes-cenone-
- di-capodanno-2027.html
-URL:https://chesifacerignola.it/eventi/cerignola-2026-12-31-la-notte-di-her
- mes-cenone-di-capodanno-2027.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:cerignola-2026-12-31-menu-di-capodanno-ossobuco-giorno-da-confermare@ch
  esifacerignola
 DTSTAMP:20270101T000000Z
@@ -122,29 +100,6 @@ DESCRIPTION:venerdì 1 gennaio 2027 · Orario da confermare\nNella Gioia e
  .it/eventi/cerignola-2027-01-01-nella-gioia-e-nel-dolore.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-01-01-nella-gioia-e-n
  el-dolore.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:cerignola-2026-12-31-shadow-gold-gran-gala-di-capodanno-2027-ade@chesif
- acerignola
-DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270102
-SUMMARY:Shadow & Gold – Gran Galà di Capodanno 2027 – ADE – Cerignol
- a
-LOCATION:ADE - Rooftop & Luxury Space\, Via Tiro a Segno\, Cerignola (FG)
-DESCRIPTION:giovedì 31 dicembre 2026 – venerdì 1 gennaio 2027 · Cenone
-  e DJ set · Orario da confermare\nSHADOW & GOLD — Gran Galà di Capodan
- no di ADE Rooftop & Luxury Space. In consolle Lady Vale\, DJ\, vocal produ
- cer e live vocal performer. Menù: ANTIPASTI — assiette norcina e casear
- ia\, salumi stagionati e formaggi d'alpeggio accompagnati da pane profumat
- o\; tentacolo di polpo sous vide su vellutata di patate francesi. PRIMI 
- — strozzapreti in emulsione di pistacchio tostato e guanciale crispy…\
- nAccesso: Prezzo su richiesta\nVerifica variazioni\, orari e fonte nella s
- cheda.\nhttps://chesifacerignola.it/eventi/cerignola-2026-12-31-shadow-gol
- d-gran-gala-di-capodanno-2027-ade.html
-URL:https://chesifacerignola.it/eventi/cerignola-2026-12-31-shadow-gold-gra
- n-gala-di-capodanno-2027-ade.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -360,6 +315,22 @@ DESCRIPTION:domenica 10 gennaio 2027 · Orario da confermare\nAccanto a lei
  sifacerignola.it/eventi/cerignola-2027-01-10-pazza-vanessa-gravina.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-01-10-pazza-vanessa-g
  ravina.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-01-14-corso-di-tango-argentino@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270528
+SUMMARY:CORSO DI TANGO ARGENTINO – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:giovedì 14 gennaio 2027 – giovedì 27 maggio 2027 · Orario 
+ da confermare\nogni mercoledì dalle ore 20:00 alle ore 21:30\nAccesso: Pr
+ ezzo da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhtt
+ ps://chesifacerignola.it/eventi/cerignola-2027-01-14-corso-di-tango-argent
+ ino.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-14-corso-di-tango-
+ argentino.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
