@@ -806,6 +806,22 @@ URL:https://chesifacerignola.it/eventi/andria-2027-01-03-la-domenica-del-vi
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2027-01-03-note-di-luce@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270103T183000Z
+SUMMARY:Note di Luce – Barletta
+LOCATION:Chiesa del SS.mo Crocifisso\, Barletta\, via Francesco Petrarca\, 
+ Barletta
+DESCRIPTION:domenica 3 gennaio 2027 · Ore 19:30\nConcerto per i 43 anni de
+ l coro Il Gabbiano\, con Matilde Mastrìa\, Antonio Piccialli e Roberto Ca
+ pacchione. Presenta Cristina Rubbiani. Ingresso libero fino a esaurimento 
+ posti.\nAccesso: Gratis\nVerifica variazioni\, orari e fonte nella scheda.
+ \nhttps://chesifacerignola.it/eventi/barletta-2027-01-03-note-di-luce.html
+URL:https://chesifacerignola.it/eventi/barletta-2027-01-03-note-di-luce.htm
+ l
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-01-03-bentornati-al-sud-roma-teatro@chesifacerignola
 DTSTAMP:20270101T000000Z
 DTSTART:20270103T190000Z
