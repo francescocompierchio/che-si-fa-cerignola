@@ -15,7 +15,45 @@ function indirizzoEvento(valore) {
    : parti[posizione];
 }
 
-function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], manuali = [], onCanonical = null) {
+// Unica politica delle proposte: il generatore e la verifica di integrità
+// usano la stessa proiezione deterministica, non cambiano l'archivio canonico.
+function politicaProposte(oggi,riferimento=null){
+ const date=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
+ // L'istante di generazione è fornito dal chiamante; i collaudi con
+ // sola data non inventano l'ora e non scartano una notte forse in corso.
+ const istante=riferimento==null?null:new Date(riferimento);
+ const giornoIstante=istante&&Number.isFinite(istante.getTime())?new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(istante):"";
+ const oraIstante=giornoIstante===oggi?Number(new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",hour:"2-digit",hourCycle:"h23"}).format(istante)):-1;
+ // Un intervallo può indicare una finestra alternativa, una sola notte
+ // o più aperture reali. Non scambiare la sua coda per un nuovo inizio.
+ const dataDaConfermare=ev=>/\b(?:giorn[oi]|dat[ae])\s+(?:(?:e|o)\s+orario\s+)?da\s+(?:confermare|verificare|annunciare)\b/i.test([ev.titolo,ev.dataTesto].join(" "));
+ const notteSingola=ev=>{
+   if(dataDaConfermare(ev)||!date(ev.dataInizio)||!date(ev.dataFine)||
+      new Date(Date.parse(ev.dataInizio)+86400000).toISOString().slice(0,10)!==ev.dataFine)return false;
+   const nota=CsfEventTools.norm(ev.dataTesto),contesto=CsfEventTools.norm([ev.titolo,ev.dataTesto,ev.descrizione].join(" "));
+   if(/\b(?:ogni (?:giorno|sera|notte|mattina)|tutti i giorni|tutte le sere|tutte le notti|quotidianamente|repliche|turni|entrambe le date|due (?:giorni|giornate|serate|appuntamenti)|oppure)\b/.test(contesto))return false;
+   if(CsfEventTools.intervalloEvento(ev)?.end)return true;
+   // Senza un termine certo, riconosci solo una singola apertura notturna
+   // dal giorno di partenza scritto e da un tipo di evento esplicito.
+   const [,mese,giorno]=ev.dataInizio.split("-");
+   const mesi=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
+   const dataEsplicita=new RegExp("\\b0?"+Number(giorno)+" (?:"+mesi[Number(mese)-1]+"[a-z]*|0?"+Number(mese)+")\\b");
+   return dataEsplicita.test(nota)&&/\b(?:cenone|cenoni|veglione|veglioni|concerto|dj set|after show|aftershow|party|festa|serata|brindisi)\b/.test(contesto)&&
+     /\b(?:capodanno|san silvestro|cenone|veglione|new year(?: s)? eve|dopo (?:la )?mezzanotte|after show|aftershow)\b/.test(contesto);
+ };
+ const fuoriPropostaNotturna=ev=>{
+   if(!notteSingola(ev)||giornoIstante!==oggi||ev.dataInizio>=oggi)return false;
+   const fine=CsfEventTools.intervalloEvento(ev)?.end;
+   if(fine)return Date.parse(fine)<=istante.getTime();
+   // Le 06 sono il limite per le proposte di una notte iniziata ieri,
+   // non sono una presunta ora di conclusione.
+   return ev.dataFine<oggi||(ev.dataFine===oggi&&oraIstante>=6);
+ };
+ const proponibile=ev=>!dataDaConfermare(ev)&&!fuoriPropostaNotturna(ev);
+ return {dataDaConfermare,notteSingola,proponibile};
+}
+
+function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], manuali = [], onCanonical = null, riferimento = null) {
  const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
  const slug=v=>String(v??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
  const safe=v=>typeof v==="string"&&/^https?:\/\/[a-z0-9.-]+(?::\d+)?(?:[/?#][^\s<>"\u0000-\u001f]*)?$/i.test(v)?v:"";
@@ -24,7 +62,7 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  const breve=(v,n)=>{const s=String(v??"").replace(/\s+/g," ").trim();if(s.length<=n)return s;const cut=s.slice(0,n-1);const i=cut.lastIndexOf(" ");return (i>0?cut.slice(0,i):"").replace(/[.,:;\s]+$/,"")+"…";};
  const css="*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#161b26;font:16px/1.55 system-ui,sans-serif}header{background:#004aad;color:white;padding:18px;border-bottom:4px solid #f5b800}header a{color:white;font-weight:700}main,footer{max-width:680px;margin:auto;padding:20px}article{background:white;padding:20px;border-radius:14px;border:1px solid #dde3ec}h1{line-height:1.2;font-size:1.65rem}a{color:#004aad}a.btn{display:inline-block;background:#004aad;color:white;padding:10px 14px;border-radius:9px;text-decoration:none;margin:5px 5px 5px 0}img{display:block;width:100%;max-width:400px;height:auto;margin:14px auto;border-radius:10px}li{margin:12px 0}.muted{color:#556070}strong.featured{color:#805a00}.csf-static-gallery{margin:14px 0;min-width:0}.csf-static-gallery-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;background:#101014;border-radius:12px;max-width:440px;margin:auto}.csf-static-gallery-track figure{flex:0 0 100%;min-width:0;scroll-snap-align:start;margin:0;text-align:center;color:#fff}.csf-static-gallery-track img{height:min(64vh,560px);width:100%;max-width:100%;object-fit:contain;margin:0;border-radius:0}.csf-static-gallery-track figcaption{font-size:.85rem;padding:8px;color:#f4dba3}.csf-static-gallery nav{display:flex;justify-content:center;gap:8px;margin:6px 0}.csf-static-gallery nav a{padding:8px 12px;border:1px solid #c8a86a;border-radius:8px;color:#805a00;text-decoration:none}.csf-static-gallery>p{text-align:center;font-size:.85rem;color:#556070}";
  const layout=(title,desc,url,body,schema="",image="",indexable=true)=>`<!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${esc(url)}"><meta name="robots" content="${indexable?"index,follow":"noindex,follow"}"><link rel="icon" href="${base}favicon.ico" type="image/x-icon" sizes="48x48 96x96"><meta property="og:site_name" content="Che Si Fa Cerignola"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:type" content="website"><meta property="og:image" content="${esc(image||base+"csf-share-v2.jpg")}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${esc(image||base+"csf-share-v2.jpg")}"><link rel="alternate" type="application/rss+xml" title="Che Si Fa Cerignola – Eventi" href="${base}eventi/feed.xml"><link rel="alternate" type="application/rss+xml" title="Che Si Fa Cerignola – Serate" href="${base}eventi/serate.xml">${schema}<script src="${base}metrics.js?v=39" defer></script><script src="${base}event-page.js?v=74" defer></script><style>${css}.consent{padding:12px;margin-bottom:12px;background:white;border:1px solid #dde3ec;border-radius:10px}button{font:inherit;color:#004aad;background:white;border:1px solid #dde3ec;padding:8px;border-radius:8px;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #f5b800;outline-offset:2px}</style><link rel="stylesheet" href="${base}agenda.css?v=3"><script defer src="${base}agenda-ui.js?v=4"></script></head><body><header><a href="${base}">Che Si Fa Cerignola</a></header><main><nav class="tabs" aria-label="Esplora"><a href="${base}">Home</a><a href="${base}eventi/">Eventi</a><a href="${base}eventi/weekend.html">Weekend</a><a href="${base}eventi/calendari.html">Calendari</a></nav><div id="views-pill" style="display:none" title="Aperture complessive del sito, non persone uniche"><strong id="total-views-count"></strong> visualizzazioni del sito</div><section id="csf-consent" class="consent" hidden aria-label="Preferenze statistiche"><p>I contatori pubblici Firebase e Cloudflare Web Analytics misurano aperture e connessioni in forma aggregata, senza cookie statistici aggiuntivi. Puoi rifiutare tutte le statistiche oppure consentire anche quelle dettagliate di Google Analytics.</p><button type="button" id="csf-consent-yes">Consenti statistiche</button> <button type="button" id="csf-consent-no">Rifiuta</button> · <a href="${base}privacy.html">Privacy</a></section>${body}</main><footer><nav class="footer-links" aria-label="Risorse e informazioni"><a href="${base}eventi/">Agenda completa</a><a href="${base}eventi/cerignola.html">Cerignola</a><a href="${base}eventi/weekend.html">Weekend</a><a href="${base}eventi/hub-serate.html">Serate e locali a Cerignola e dintorni</a><a href="${base}eventi/hub-capodanno.html">Capodanno</a><a href="${base}eventi/calendari.html">Calendari</a><a href="${base}collabora.html">Collabora con l’agenda</a><a href="${base}privacy.html">Privacy &amp; Cookie Policy</a><a href="${base}community-privacy.html#sicurezza-minori">Sicurezza e segnalazioni</a></nav><p><a data-csf-install href="${base}?installa=1">Installa gratis l’app</a> · <a href="${base}">Torna all'app</a> · <button type="button" id="csf-consent-settings">Preferenze statistiche</button></p><p class="footer-signature">© 2026 Che Si Fa Cerignola<br>Un progetto di Francesco Compierchio</p></footer></body></html>\n`;
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${esc(url)}"><meta name="robots" content="${indexable?"index,follow":"noindex,follow"}"><link rel="icon" href="${base}favicon.ico" type="image/x-icon" sizes="48x48 96x96"><meta property="og:site_name" content="Che Si Fa Cerignola"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:type" content="website"><meta property="og:image" content="${esc(image||base+"csf-share-v2.jpg")}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${esc(image||base+"csf-share-v2.jpg")}"><link rel="alternate" type="application/rss+xml" title="Che Si Fa Cerignola – Eventi" href="${base}eventi/feed.xml"><link rel="alternate" type="application/rss+xml" title="Che Si Fa Cerignola – Serate" href="${base}eventi/serate.xml">${schema}<script src="${base}metrics.js?v=39" defer></script><script src="${base}event-page.js?v=74" defer></script><style>${css}.consent{padding:12px;margin-bottom:12px;background:white;border:1px solid #dde3ec;border-radius:10px}button{font:inherit;color:#004aad;background:white;border:1px solid #dde3ec;padding:8px;border-radius:8px;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #f5b800;outline-offset:2px}</style><link rel="stylesheet" href="${base}agenda.css?v=3"><script defer src="${base}agenda-ui.js?v=5"></script></head><body><header><a href="${base}">Che Si Fa Cerignola</a></header><main><nav class="tabs" aria-label="Esplora"><a href="${base}">Home</a><a href="${base}eventi/">Eventi</a><a href="${base}eventi/weekend.html">Weekend</a><a href="${base}eventi/calendari.html">Calendari</a></nav><div id="views-pill" style="display:none" title="Aperture complessive del sito, non persone uniche"><strong id="total-views-count"></strong> visualizzazioni del sito</div><section id="csf-consent" class="consent" hidden aria-label="Preferenze statistiche"><p>I contatori pubblici Firebase e Cloudflare Web Analytics misurano aperture e connessioni in forma aggregata, senza cookie statistici aggiuntivi. Puoi rifiutare tutte le statistiche oppure consentire anche quelle dettagliate di Google Analytics.</p><button type="button" id="csf-consent-yes">Consenti statistiche</button> <button type="button" id="csf-consent-no">Rifiuta</button> · <a href="${base}privacy.html">Privacy</a></section>${body}</main><footer><nav class="footer-links" aria-label="Risorse e informazioni"><a href="${base}eventi/">Agenda completa</a><a href="${base}eventi/cerignola.html">Cerignola</a><a href="${base}eventi/weekend.html">Weekend</a><a href="${base}eventi/hub-serate.html">Serate e locali a Cerignola e dintorni</a><a href="${base}eventi/hub-capodanno.html">Capodanno</a><a href="${base}eventi/calendari.html">Calendari</a><a href="${base}collabora.html">Collabora con l’agenda</a><a href="${base}privacy.html">Privacy &amp; Cookie Policy</a><a href="${base}community-privacy.html#sicurezza-minori">Sicurezza e segnalazioni</a></nav><p><a data-csf-install href="${base}?installa=1">Installa gratis l’app</a> · <a href="${base}">Torna all'app</a> · <button type="button" id="csf-consent-settings">Preferenze statistiche</button></p><p class="footer-signature">© 2026 Che Si Fa Cerignola<br>Un progetto di Francesco Compierchio</p></footer></body></html>\n`;
  const jsonld=obj=>`<script type="application/ld+json">${JSON.stringify(obj).replace(/</g,"\\u003c")}</script>`;
  const breadcrumbs=(items)=>jsonld({"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:items.map(([name,item],i)=>({"@type":"ListItem",position:i+1,name,item}))});
  const crumbsAgenda=[["Che Si Fa Cerignola",base],["Agenda eventi",base+"eventi/"]];
@@ -41,12 +79,13 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  };
  const prezzoLista=CsfEventTools.prezzo;
  const gratis=ev=>prezzoLista(ev).min===0;
+ const {dataDaConfermare,notteSingola,proponibile}=politicaProposte(oggi,riferimento);
  const tipiCapodanno=ev=>{
    const t=CsfEventTools.norm([ev.titolo,ev.descrizione].join(" "));
    const tipi=["cenone","veglione","pranzo"].filter(x=>new RegExp("\\b"+x+"\\b").test(t));
    if(/\b(?:cena|dinner)\b/.test(t)&&!tipi.includes("cenone"))tipi.push("cena");
    if(CsfEventTools.evening(ev))tipi.push("sera");
-   if(ev.dataFine!==ev.dataInizio)tipi.push("programma");
+   if(ev.dataFine!==ev.dataInizio&&!dataDaConfermare(ev)&&!notteSingola(ev))tipi.push("programma");
    return tipi.join(" ");
  };
  const filtriListe=(items,modo,giorni=[])=>{
@@ -351,14 +390,19 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  const programma=({ev})=>Date.parse(ev.dataFine)-Date.parse(ev.dataInizio)>=7*86400000;
  const lista=(items,dal="")=>'<ul class="cards">'+items.map(x=>{
    const ev=x.ev,poster=safe(CsfEventTools.publicAsset(ev.locandinaUrl)),cost=prezzoLista(ev),km=distanza(ev),orario=CsfEventTools.intervalloEvento(ev);
-   const dataLista=dal&&ev.dataInizio<dal?dal:ev.dataInizio;
+   const incerta=dataDaConfermare(ev),nottePrecedente=ev.dataInizio<(dal||oggi)&&notteSingola(ev);
+   const dataLista=!incerta&&!nottePrecedente&&dal&&ev.dataInizio<dal?dal:ev.dataInizio;
    const [giorno,...orari]=quando(ev).split(" · ");
-   const dataLabel=dataLista===ev.dataInizio?(ev.dataInizio<oggi&&ev.dataFine>=oggi?"In corso · ":"")+giorno:"In corso fino a "+fmt(ev.dataFine);
+   const dataLabel=incerta?"Data da confermare · "+giorno:nottePrecedente?"Appuntamento previsto il "+fmt(ev.dataInizio)+(orario?.end?"":" · Fine non confermata"):dataLista===ev.dataInizio?(ev.dataInizio<oggi&&ev.dataFine>=oggi?"In corso · ":"")+giorno:"In corso fino a "+fmt(ev.dataFine);
    const mese=new Intl.DateTimeFormat("it-IT",{month:"short",timeZone:"UTC"}).format(new Date(dataLista));
-   const segno=`<span class="date-tile" aria-hidden="true"><b>${dataLista.slice(8)}</b>${esc(mese)}</span>`;
+   const segno=incerta?'<span class="date-tile" aria-hidden="true"><b>?</b>data</span>':`<span class="date-tile" aria-hidden="true"><b>${dataLista.slice(8)}</b>${esc(mese)}</span>`;
+   const oraCard=incerta?"":CsfEventTools.fasciaOraria(ev)?.[0]||"";
+   const tempoCard=incerta?"":nottePrecedente?ev.dataInizio+(oraCard?"T"+oraCard:""):dataOrdine(ev);
+   const notte=notteSingola(ev);
+   const metadatiNotte=notte?(orario?.end?' data-night-end="'+esc(orario.end)+'"':' data-night-day="'+esc(ev.dataFine)+'"'):"";
    const foto=poster?`<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="${esc(poster)}">`:"";
    const testo=programma(x)?"Programma su più giorni. Verifica le singole aperture prima di partire.":String(ev.descrizione||"").match(/^.{25,165}?[.!?](?=\s|$)/u)?.[0]||"";
-   return `<li><a href="${esc(x.url)}"><strong>${esc(CsfEventTools.titoloVisibile(ev))}</strong><span hidden data-csf-card data-series="${esc(CsfEventTools.serie(ev))}" data-out="${dove(ev).startsWith("Fuori")}" data-city="${esc(ev.citta)}" data-category="${esc(ev.categoria||"Evento")}" data-evening="${CsfEventTools.evening(ev)}" data-start="${esc(ev.dataInizio)}" data-end="${esc(ev.dataFine)}" data-type="${esc(tipiCapodanno(ev))}" data-price="${cost.min??""}" data-distance="${Number.isFinite(km)?km:""}" data-hour="${esc(CsfEventTools.fasciaOraria(ev)?.[0]||"")}" data-time="${esc(dataOrdine(ev))}"></span><span class="art">${segno}${foto}</span>
+   return `<li><a href="${esc(x.url)}"><strong>${esc(CsfEventTools.titoloVisibile(ev))}</strong><span hidden data-csf-card data-series="${esc(CsfEventTools.serie(ev))}" data-out="${dove(ev).startsWith("Fuori")}" data-city="${esc(ev.citta)}" data-category="${esc(ev.categoria||"Evento")}" data-evening="${CsfEventTools.evening(ev)}" data-start="${esc(ev.dataInizio)}" data-end="${esc(ev.dataFine)}" data-type="${esc(tipiCapodanno(ev))}" data-price="${cost.min??""}" data-distance="${Number.isFinite(km)?km:""}" data-hour="${esc(oraCard)}" data-time="${esc(tempoCard)}" data-archive="${!proponibile(ev)}"${metadatiNotte}></span><span class="art">${segno}${foto}</span>
      <span class="tag">${ev.inEvidenza?"★ In evidenza · ":""}${esc(ev.categoria||"Evento")}</span></a>
      <p class="csf-quando csf-list-meta"><span>${esc(dataLabel)}</span><span>${esc(orari.join(" · "))}</span><span>${esc(CsfEventTools.luogoVisibile(ev))}</span><b>${esc(ev.citta)}</b><span>${esc(dove(ev))}</span></p><p class="csf-list-cost">${esc(cost.label)}</p>
      ${testo?`<p class="muted">${esc(testo)}</p>`:""}
@@ -366,19 +410,19 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  }).join("")+"</ul>";
  // Suggerimenti realmente pertinenti: altri appuntamenti pubblicati nello stesso comune.
  for(const row of rows){
-   const altri=rows.filter(x=>x.path!==row.path&&slug(x.ev.citta)===slug(row.ev.citta)).sort((a,b)=>a.ev.dataInizio.localeCompare(b.ev.dataInizio)).slice(0,3);
+   const altri=rows.filter(x=>x.path!==row.path&&slug(x.ev.citta)===slug(row.ev.citta)&&proponibile(x.ev)).sort((a,b)=>a.ev.dataInizio.localeCompare(b.ev.dataInizio)).slice(0,3);
    const related=altri.length?`<section aria-label="Altri eventi a ${esc(row.ev.citta)}"><h2>Altri eventi a ${esc(row.ev.citta)}</h2>${lista(altri)}</section>`:"";
    files[row.path]=files[row.path].replace("<!--CSF_RELATED-->",()=>related);
  }
  // Risposte dirette basate solo sui dati pubblici, con date leggibili e link alla scheda.
- const todayRows=items=>items.filter(x=>CsfEventTools.overlaps(x.ev,oggi,oggi));
+ const todayRows=items=>items.filter(x=>proponibile(x.ev)&&CsfEventTools.overlaps(x.ev,oggi,oggi));
  const compact=items=>'<details><summary>Vedi elenco ('+items.length+')</summary><ul>'+items.map(x=>'<li><a href="'+esc(x.url)+'">'+esc(CsfEventTools.titoloVisibile(x.ev))+'</a> · '+esc(x.ev.citta)+' · '+esc(quando(x.ev))+' · '+esc(CsfEventTools.luogoVisibile(x.ev))+"</li>").join("")+"</ul></details>";
  const oggiBox=(items,heading,empty)=>{
    const active=todayRows(items);
    return "<section><h2>"+esc(heading)+"</h2>"+(active.length?"<p>"+esc(fmt(oggi))+" · "+active.length+(active.length===1?" appuntamento pubblicato.":" appuntamenti pubblicati.")+"</p>"+compact(active):"<p>"+esc(empty)+"</p>")+"</section>";
  };
  const prossimiBox=(items,heading)=>{
-   const next=items.filter(x=>x.ev.dataInizio>oggi).sort((a,b)=>a.ev.dataInizio.localeCompare(b.ev.dataInizio)).slice(0,3);
+   const next=items.filter(x=>x.ev.dataInizio>oggi&&proponibile(x.ev)).sort((a,b)=>a.ev.dataInizio.localeCompare(b.ev.dataInizio)).slice(0,3);
    return next.length?"<section><h2>"+esc(heading)+"</h2>"+compact(next)+"</section>":"";
  };
  // Hub stabili: solo contenuto utile, mai pagine doorway per ogni combinazione città/categoria.
@@ -409,7 +453,7 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
    const focus=spec.id==="serate"?items.filter(x=>slug(x.ev.citta)==="cerignola"):items;
    const summary=oggiBox(spec.id==="serate"?focus.filter(x=>CsfEventTools.tonight(x.ev,oggi)):focus,spec.id==="serate"?"Serate a Cerignola oggi":"Appuntamenti di oggi",spec.id==="serate"?"Nessuna serata in città pubblicata per oggi. Consulta anche gli appuntamenti nei dintorni: l'agenda non comprende necessariamente tutte le iniziative.":"Non risultano appuntamenti pubblicati per oggi in questa sezione.");
    const next=prossimiBox(focus,spec.id==="serate"?"Prossime serate a Cerignola":"Prossimi appuntamenti");
-   const nightlife=isCity?items.filter(x=>CsfEventTools.evening(x.ev)).sort((a,b)=>a.ev.dataInizio.localeCompare(b.ev.dataInizio)):[];
+   const nightlife=isCity?items.filter(x=>proponibile(x.ev)&&CsfEventTools.evening(x.ev)).sort((a,b)=>a.ev.dataInizio.localeCompare(b.ev.dataInizio)):[];
    const nightlifeSection=nightlife.length?"<section><h2>Serate, locali e discoteche a "+esc(spec.label.replace(/^Eventi a /,""))+"</h2>"+compact(nightlife.slice(0,8))+"</section>":"";
    const body=intro+filtriListe(items,'tema')+'<details><summary>Oggi e prossimi appuntamenti</summary>'+summary+next+nightlifeSection+"</details><h2>"+(isCity?"Calendario del comune":"Tutti gli appuntamenti della categoria")+"</h2>"+(items.length?lista(items):"<p>Non risultano appuntamenti pubblicati in questa sezione. Consulta l'agenda completa per le altre proposte.</p>")+'<p><a href="'+base+'eventi/weekend.html">Eventi del fine settimana</a> · <a href="'+base+'eventi/cerignola.html">Agenda di Cerignola</a></p>';
    files[path]=layout(breve(spec.title,60),desc,url,body,breadcrumbs([...crumbsAgenda,[spec.label,url]])+(items.length?itemList(items):""),"",indexable);
@@ -418,7 +462,7 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  const local=rows.filter(x=>x.ev.citta.toLowerCase()==="cerignola");
  const [ven,dom]=CsfEventTools.weekend(oggi);
  const dal=oggi>ven?oggi:ven;
- const weekend=rows.filter(x=>CsfEventTools.overlaps(x.ev,oggi>ven?oggi:ven,dom));
+ const weekend=rows.filter(x=>proponibile(x.ev)&&CsfEventTools.overlaps(x.ev,dal,dom));
  const puntuali=weekend.filter(x=>!programma(x)),lunghe=weekend.filter(programma);
  const weekendLocal=puntuali.filter(x=>slug(x.ev.citta)==="cerignola");
  const weekendDintorni=puntuali.filter(x=>slug(x.ev.citta)!=="cerignola");
@@ -448,20 +492,23 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  }
  const navTemi=hubs.filter(h=>h.url===base+"eventi/hub-serate.html"||h.url===capUrl).map(h=>' · <a href="'+esc(h.url)+'">'+esc(h.url===capUrl?"Capodanno "+annoNuovo+" a Cerignola":"Serate e locali a Cerignola")+'</a>').join("");
  const nav=`<p><a href="${base}eventi/cerignola.html">Eventi a Cerignola</a> · <a href="${base}eventi/weekend.html">Cosa fare nel weekend</a>${navTemi}</p>`;
- const staseraVicino=rows.filter(x=>slug(x.ev.citta)!=="cerignola"&&CsfEventTools.evening(x.ev)&&CsfEventTools.tonight(x.ev,oggi)).slice(0,6);
+ const staseraVicino=rows.filter(x=>slug(x.ev.citta)!=="cerignola"&&proponibile(x.ev)&&CsfEventTools.evening(x.ev)&&CsfEventTools.tonight(x.ev,oggi)).slice(0,6);
  const alternativeStasera=staseraVicino.length?"<section><h2>Serate di oggi nei dintorni di Cerignola</h2>"+compact(staseraVicino)+"</section>":"";
 
  const navHub=hubs.length?`<details aria-label="Esplora per argomento o comune"><summary>Esplora gli eventi per argomento e comune</summary><ul>${hubs.map(h=>`<li><a href="${esc(h.url)}">${esc(h.label)}</a></li>`).join("")}</ul></details>`:"";
  const localBody="<h1>Eventi a Cerignola: cosa fare in città</h1><p>Agenda locale con appuntamenti pubblicati e verificabili tramite le rispettive fonti. Gli eventi di oggi e dei prossimi giorni sono elencati con luogo e data.</p>"+filtriListe(local,"comune")+"<details><summary>Oggi e prossimi appuntamenti</summary>"+oggiBox(local,"Cosa fare oggi a Cerignola","Non risultano eventi pubblicati in città per oggi. L'agenda potrebbe non comprendere tutte le iniziative locali.")+oggiBox(local.filter(x=>CsfEventTools.tonight(x.ev,oggi)),"Cosa fare stasera a Cerignola","Non risultano serate pubblicate in città per oggi. Consulta le prossime date e gli eventi nei dintorni.")+alternativeStasera+prossimiBox(local,"Prossimi appuntamenti in città")+"</details><h2>Calendario degli eventi di Cerignola</h2>"+(local.length?lista(local):"<p>Non risultano appuntamenti locali nel calendario pubblico. Consulta l'agenda completa o segnala un evento dall'app.</p>")+nav;
- const weekendBody="<h1>Cosa fare a Cerignola e dintorni nel weekend</h1><p><strong>"+esc(fmt(dal))+(dal===dom?"":" – "+esc(fmt(dom)))+"</strong></p><p>Appuntamenti del fine settimana ancora in programma. Controlla orari, prezzi e disponibilità nella scheda dell'evento.</p><p>"+weekend.length+" eventi pubblicati.</p>"+filtriListe(weekend,"weekend",[ven,new Date(Date.parse(ven)+86400000).toISOString().slice(0,10),dom].filter(d=>d>=dal))+(weekend.length?weekendAgenda+'<section><h2>Condividi il weekend</h2><p>Invia agli amici una selezione del programma del fine settimana.</p><button type="button" id="csf-share-weekend" data-share-text="'+esc(CsfEventTools.weekendDigest(puntuali.map(x=>x.ev),oggi))+'" hidden>Condividi weekend</button> <a class="btn" href="'+base+'?vista=weekend&amp;installa=1" data-csf-install>Apri e installa l’app</a></section>':"<p>Non risultano ancora eventi confermati per questo fine settimana nell'archivio pubblico. Consulta i prossimi appuntamenti nell'agenda completa.</p>")+nav;
+ const weekendBody="<h1>Cosa fare a Cerignola e dintorni nel weekend</h1><p><strong>"+esc(fmt(dal))+(dal===dom?"":" – "+esc(fmt(dom)))+"</strong></p><p>Appuntamenti del fine settimana ancora in programma. Controlla orari, prezzi e disponibilità nella scheda dell'evento.</p><p data-csf-current-count>"+weekend.length+" eventi pubblicati.</p>"+filtriListe(weekend,"weekend",[ven,new Date(Date.parse(ven)+86400000).toISOString().slice(0,10),dom].filter(d=>d>=dal))+(weekend.length?weekendAgenda+'<section><h2>Condividi il weekend</h2><p>Invia agli amici una selezione del programma del fine settimana.</p><button type="button" id="csf-share-weekend" data-share-text="'+esc(CsfEventTools.weekendDigest(puntuali.map(x=>x.ev),oggi))+'" hidden>Condividi weekend</button> <a class="btn" href="'+base+'?vista=weekend&amp;installa=1" data-csf-install>Apri e installa l’app</a></section>':"<p>Non risultano ancora eventi confermati per questo fine settimana nell'archivio pubblico. Consulta i prossimi appuntamenti nell'agenda completa.</p>")+nav;
  files["eventi/cerignola.html"]=layout("Eventi a Cerignola oggi e nei prossimi giorni","Scopri gli appuntamenti in programma a Cerignola: serate, concerti, attività e iniziative locali con date, luoghi e link alle fonti.",base+"eventi/cerignola.html",localBody,breadcrumbs([...crumbsAgenda,["Cerignola",base+"eventi/cerignola.html"]])+itemList(local),"",local.length>0);
  files["eventi/weekend.html"]=layout("Weekend "+dal.slice(8)+"/"+dal.slice(5,7)+(dal===dom?"":"–"+dom.slice(8)+"/"+dom.slice(5,7))+" a Cerignola e dintorni","Scopri cosa fare nel fine settimana tra Cerignola e dintorni: serate, discoteche, concerti e appuntamenti in programma con date, luoghi e fonti.",base+"eventi/weekend.html",weekendBody,breadcrumbs([...crumbsAgenda,["Weekend",base+"eventi/weekend.html"]])+itemList(weekend),"",weekend.length>0);
+ const inProgramma=rows.filter(x=>proponibile(x.ev));
+ const inProgrammaLocal=inProgramma.filter(x=>local.includes(x));
  const sezioni=[
-   ["Oggi a Cerignola",local.filter(x=>x.ev.dataInizio<=oggi&&!programma(x))],
-   ["Dintorni · oggi",rows.filter(x=>!local.includes(x)&&x.ev.dataInizio<=oggi&&!programma(x))],
-   ["Cerignola",local.filter(x=>x.ev.dataInizio>oggi&&!programma(x))],
-   ["Dintorni",rows.filter(x=>!local.includes(x)&&x.ev.dataInizio>oggi&&!programma(x))],
-   ["Programmi su più giorni",rows.filter(programma)]
+   ["Oggi a Cerignola",inProgrammaLocal.filter(x=>x.ev.dataInizio<=oggi&&!programma(x))],
+   ["Dintorni · oggi",inProgramma.filter(x=>!local.includes(x)&&x.ev.dataInizio<=oggi&&!programma(x))],
+   ["Cerignola",inProgrammaLocal.filter(x=>x.ev.dataInizio>oggi&&!programma(x))],
+   ["Dintorni",inProgramma.filter(x=>!local.includes(x)&&x.ev.dataInizio>oggi&&!programma(x))],
+   ["Programmi su più giorni",inProgramma.filter(programma)],
+   ["Date da confermare o appuntamenti previsti in precedenza",rows.filter(x=>!proponibile(x.ev))]
  ];
  const indice=sezioni.map(([titolo,gruppo],i)=>gruppo.length?"<h2>"+titolo+"</h2>"+lista(gruppo):i===0?"<p>Oggi a Cerignola non risultano singoli appuntamenti.</p>":"").join("");
  files["eventi/index.html"]=layout("Eventi a Cerignola e dintorni | Che Si Fa Cerignola","Consulta gli eventi in programma a Cerignola e nei comuni vicini: serate, concerti, sagre, escursioni e attività per famiglie.",base+"eventi/","<h1>Eventi a Cerignola e dintorni</h1><p>"+rows.length+" appuntamenti pubblicati.</p><p>Serate, concerti e attività in programma. Ordine: oggi a Cerignola, oggi nei dintorni, prossime date e programmi su più giorni. Le serie raggruppano più date senza ridurre il totale degli appuntamenti. Consulta i dettagli e le fonti disponibili.</p>"+nav+navHub+filtriListe(rows,"eventi")+indice+'<section><h2>Come funziona Che Si Fa Cerignola</h2><p>Agenda indipendente dedicata a Cerignola e ai comuni vicini. Le schede riportano data, luogo e collegamento alla fonte disponibile; gli appuntamenti provengono da fonti pubbliche e da segnalazioni del territorio. Gli organizzatori possono segnalare eventi dall’app. Per variazioni, disponibilità e prenotazioni consulta sempre la fonte indicata.</p><p><a href="'+base+'">Apri l’app e segnala un evento</a></p></section><p><a href="https://chesifacerignola.it/collabora.html">Informazioni per organizzatori, associazioni e stampa</a></p>',breadcrumbs(crumbsAgenda)+itemList(rows));
@@ -496,7 +543,7 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  for(const [file,label,items] of calendars)files["eventi/"+file]=calendar("Che Si Fa Cerignola – "+label,items);
  const calendarBody='<h1>Calendari di eventi di Cerignola e dintorni</h1><p><strong>'+rows.length+' eventi = '+local.length+' a Cerignola + '+(rows.length-local.length)+' nei dintorni e fuori raggio.</strong> Serate e locali comprende soltanto gli appuntamenti classificati Locali &amp; Serate con fascia serale o da confermare, escludendo eventi diurni, pranzi e attività per bambini. Le date delle serie contano singolarmente. Le esperienze senza data e i luoghi sono elenchi separati ed esclusi dal totale.</p><p>Scegli un calendario pubblico da sottoscrivere gratuitamente. Gli appuntamenti vengono aggiornati con l’archivio pubblico; i tempi di sincronizzazione dipendono dal servizio utilizzato. Gli orari confermati seguono il fuso italiano. Per le rassegne e gli appuntamenti senza un orario certo, consulta i dettagli nella descrizione.</p>'+calendars.map(([file,label,items])=>{
    const url=base+"eventi/"+file;
-    const preview=items.slice(0,3);
+    const preview=items.filter(x=>proponibile(x.ev)).slice(0,3);
     return '<section><h2>📅 '+esc(label)+'</h2><p>'+items.length+' appuntamenti nell’archivio pubblico.</p><p><a class="btn" data-csf-calendar href="'+esc(url.replace("https://","webcal://"))+'">Sottoscrivi calendario</a> <a href="'+esc(url)+'" data-csf-calendar>Apri o scarica ICS</a> <button type="button" data-csf-copy-calendar="'+esc(url)+'" hidden>Copia indirizzo</button></p><p class="csf-calendar-copy-status" role="status"></p>'+(preview.length?'<h3>Prossimi appuntamenti</h3><ul>'+preview.map(x=>'<li><a href="'+esc(x.url)+'">'+esc(CsfEventTools.titoloVisibile(x.ev))+'</a> · '+esc(quando(x.ev))+'</li>').join("")+'</ul>':"")+'</section>';
  }).join("")+'<h2>Come aggiungerlo</h2><p>Apple Calendar: apri il collegamento di sottoscrizione. Google Calendar da computer: Altri calendari → Da URL, incolla l’indirizzo HTTPS. Outlook sul web: Aggiungi calendario → Sottoscrivi dal Web. Se scarichi il file e lo importi, sarà una copia e non si aggiornerà automaticamente.</p><p>Non sono incluse notifiche o prenotazioni. Il calendario non garantisce la disponibilità degli eventi; verifica sempre con l’organizzatore.</p><p><a class="btn" data-csf-install href="'+base+'?installa=1">Installa gratis l’app</a></p>';
  files["eventi/calendari.html"]=layout("Calendari eventi a Cerignola e dintorni","Sottoscrivi gratuitamente i calendari aggiornati di eventi a Cerignola, serate e appuntamenti nei dintorni.",base+"eventi/calendari.html",calendarBody,breadcrumbs([...crumbsAgenda,["Calendari",base+"eventi/calendari.html"]]));
@@ -544,6 +591,7 @@ genera.conLastmod=function(files,precedente,leggi,oggi){
  });
  return files;
 };
+genera.politicaProposte=politicaProposte;
 module.exports = genera;
 genera.scrivi=function(files,oggi){
  const fs=require("node:fs"),path=require("node:path");

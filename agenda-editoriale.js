@@ -310,6 +310,30 @@ const locandineVerificate=[
     "venue": "teatro comunale saverio mercadante",
     "url": "https://www.teatromercadantecerignola.it/wp-content/uploads/2026/12/mercadante-che-ride-3-maria-pia-timo-6-gennaio.png",
     "proof": "https://www.teatromercadantecerignola.it/2026/12/mercadante-che-ride-rassegna-natalizia/"
+  },
+  {
+    "id": "trani-2027-01-02-gran-concerto-d-inizio-anno-al-polo-museale-di-trani",
+    "end": "2027-01-02",
+    "source": "https://www.traniviva.it/notizie/gran-concerto-d-inizio-anno-al-polo-museale-di-trani/",
+    "venue": "polo museale di trani",
+    "url": "https://www.diyticket.it/events_img/DIY-GranConcertodiInizioAnno27-600x400.jpg",
+    "proof": "https://www.diyticket.it/events/Musica/35915/gran-concerto-di-inizio-anno"
+  },
+  {
+    "id": "trani-2027-01-05-la-notte-dei-90-numeri-umberto-sardella-e-luigia-caringella",
+    "end": "2027-01-05",
+    "source": "https://www.diyticket.it/events/Arte/35916/la-notte-dei-90-numeri",
+    "venue": "polo museale di trani",
+    "url": "https://www.diyticket.it/events_img/DIY-LanottedeiNovantaNumeri27-600x400.jpg",
+    "proof": "https://www.diyticket.it/events/Arte/35916/la-notte-dei-90-numeri"
+  },
+  {
+    "id": "bisceglie-2027-01-05-dj-tennis-around-us-x-iterum",
+    "end": "2027-01-06",
+    "source": "https://www.ticketsms.it/event/Around-Us-X-Iterum-Dj-Tennis-Bisceglie-Divine-Club-Invernale-05-01-2027",
+    "venue": "divine club invernale",
+    "url": "https://rivieradisco.it/wp-content/uploads/2026/12/48cdafa9-d846-4afe-8cf8-4778b14270f5.jpg",
+    "proof": "https://rivieradisco.it/ticket/around-us-x-iterum-dj-tennis-divine-club-invernale/"
   }
 ];
 function revisiona(originale){
