@@ -246,6 +246,10 @@ const sintesi=new Map([
 // Locandine originali, controllate visivamente il 1/1/2027: stessa scheda,
 // fonte, sede e intervallo. Non si sovrascrivono immagini già presenti.
 const locandineVerificate=[
+  // Cartellone originale SanDo Natale, copia stampa con watermark intatto; riporta le tre date.
+  {"id":"andria-2027-01-03-la-domenica-del-villaggio-della-cuccagna","end":"2027-01-03","source":"https://andria.news24.city/2026/12/19/al-via-il-sando-natale-di-officina-san-domenico/","venue":"officina san domenico","url":"https://img.andriaviva.it/library/foto/2016/2_sandonatale_2027_cartellone.jpg","proof":"https://www.andriaviva.it/notizie/sando-natale-dell-officina-di-san-domenico-torna-il-paese-della-cuccagna/"},
+  {"id":"andria-2027-01-05-svergognat-con-pan-dan-e-barbarella","end":"2027-01-05","source":"https://andria.news24.city/2026/12/19/al-via-il-sando-natale-di-officina-san-domenico/","venue":"officina san domenico","url":"https://img.andriaviva.it/library/foto/2016/2_sandonatale_2027_cartellone.jpg","proof":"https://www.andriaviva.it/notizie/sando-natale-dell-officina-di-san-domenico-torna-il-paese-della-cuccagna/"},
+  {"id":"andria-2027-01-06-epifania-con-karaok-all-officina","end":"2027-01-06","source":"https://andria.news24.city/2026/12/19/al-via-il-sando-natale-di-officina-san-domenico/","venue":"officina san domenico","url":"https://img.andriaviva.it/library/foto/2016/2_sandonatale_2027_cartellone.jpg","proof":"https://www.andriaviva.it/notizie/sando-natale-dell-officina-di-san-domenico-torna-il-paese-della-cuccagna/"},
   {
     "id": "cerignola-2027-01-01-circo-citta-di-roma-spettacoli-delle-feste",
     "end": "2027-01-04",

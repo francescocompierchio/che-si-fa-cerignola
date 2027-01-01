@@ -24,6 +24,9 @@ assert.ok(u.tonight({...eveningSample,dataFine:"2026-12-05",descrizione:"Tutte l
 {
  const {revisiona}=require("../agenda-editoriale.js");
  const fixture=[
+  [{"titolo": "La domenica del Villaggio della Cuccagna", "citta": "Andria", "luogo": "Officina San Domenico", "dataInizio": "2027-01-03", "dataFine": "2027-01-03", "fonteUrl": "https://andria.news24.city/2026/12/19/al-via-il-sando-natale-di-officina-san-domenico/"}, "https://img.andriaviva.it/library/foto/2016/2_sandonatale_2027_cartellone.jpg"],
+  [{"titolo": "Svergognat* con Pan Dan e Barbarella", "citta": "Andria", "luogo": "Officina San Domenico", "dataInizio": "2027-01-05", "dataFine": "2027-01-05", "fonteUrl": "https://andria.news24.city/2026/12/19/al-via-il-sando-natale-di-officina-san-domenico/"}, "https://img.andriaviva.it/library/foto/2016/2_sandonatale_2027_cartellone.jpg"],
+  [{"titolo": "Epifania con KaraOK all’Officina", "citta": "Andria", "luogo": "Officina San Domenico", "dataInizio": "2027-01-06", "dataFine": "2027-01-06", "fonteUrl": "https://andria.news24.city/2026/12/19/al-via-il-sando-natale-di-officina-san-domenico/"}, "https://img.andriaviva.it/library/foto/2016/2_sandonatale_2027_cartellone.jpg"],
   [
     {
       "titolo": "Circo Città di Roma – spettacoli delle feste",
