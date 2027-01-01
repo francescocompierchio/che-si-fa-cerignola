@@ -168,6 +168,9 @@ VIEWS_MINIMA_DIFF = "cec3e1ad909c5c9cfd6f7da41191460b3331da621d8352a8a929ccf75df
 
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
+    # PR #608: sole locandine verificate e regressione, dopo revisione indipendente del titolare.
+    locandine_sando = (branch == "sviluppo/locandine-sando-20270101" and
+                       hashlib.sha256(raw).hexdigest() == "9e4d2d4a4cdd31f728d3a42796addc73768b6f32dd051f7670483b5dbf34f23a")
     # PR #606: tutela permalink esatta dopo revisione indipendente del titolare.
     tango_permalink = (branch == "sviluppo/tango-permalink-20270101" and
                        hashlib.sha256(raw).hexdigest() == "06afc993398cad805450419e1f7e3fa1e35525771c46e5503453f7c090cc8ec2")
@@ -261,6 +264,7 @@ def validate_raw(raw, branch=""):
              not ((scadenze_rettifiche or canonici_storici) and path in {"genera_pagine_eventi.js", "tests/seo-integrity.cjs"}) and
              not (locandine_originali and path in {"agenda-editoriale.js", "tests/seo-integrity.cjs"}) and
              not (qualita_agenda and path in {"agenda-editoriale.js", "tests/seo-integrity.cjs"}) and
+             not (locandine_sando and path in {"agenda-editoriale.js", "tests/seo-integrity.cjs"}) and
              not (tango_permalink and path in {"genera_pagine_eventi.js", "tests/seo-integrity.cjs"}) and
              not (weekend_locandine and path in {"agenda-editoriale.js", "agenda-ui.js", "genera_pagine_eventi.js", "scripts/genera-archivio-pubblico.cjs", "tests/browser-smoke.cjs", "tests/seo-integrity.cjs"}) and
              not migration and not counters and not moderation and
