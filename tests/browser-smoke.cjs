@@ -1212,9 +1212,20 @@ async function verificaStaseraCerignola(browser, errors) {
     const page = await browser.newPage({viewport:{width:393,height:852},isMobile:true,hasTouch:true,serviceWorkers:"block",timezoneId:"Europe/Rome",userAgent:"Mozilla/5.0 (Linux; Android 16; Pixel 9; wv) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36"});
     const errors = []; page.on("pageerror", e => errors.push(e.message));
     await page.route("**/*", r => r.request().url().startsWith("http://127.0.0.1:8765/") ? r.continue() : r.abort());
-    // I casi storici del 24 novembre richiedono anche le locandine ormai scadute.
+    // La raccolta elimina a scadenza gli eventi automatici. Solo nel browser di prova
+    // ripristina i casi storici necessari al calendario simulato del 24 novembre.
+    const sanSilvestro={tipoContenuto:"evento",dataInizio:"2026-12-31",dataFine:"2026-12-31",dataTesto:"Gio 31 Dic 2026",categoria:"Locali & Serate"};
+    const campioni=[
+      {...sanSilvestro,titolo:"Capodanno in Piazza",citta:"San Ferdinando di Puglia",luogo:"Piazza della Costituzione",costo:"Non specificato nella fonte"},
+      {...sanSilvestro,titolo:"Capodanno al Curci – Dado, Angelo Mellone e Andrea Perroni",citta:"Barletta",luogo:"Teatro Curci",categoria:"Teatro & Spettacoli",costo:"Ingresso libero"},
+      {...sanSilvestro,titolo:"Gran Galà di Capodanno 2027 | Regiohotel Manfredi",citta:"Manfredonia",luogo:"Regiohotel Manfredi",dataTesto:"Gio 31 Dic 2026 · Ore 20:30",costo:"Da € 80 a € 120"},
+      {...sanSilvestro,titolo:"Mario Schifano e gli altri",citta:"Foggia",luogo:"Contemporanea Galleria D'Arte",categoria:"Attività diurne",dataInizio:"2026-11-25",dataFine:"2027-01-07",dataTesto:"Dal 25 Nov al 07 Gen 2027",costo:"Gratuito"}
+    ].map((e,i)=>({...e,fonteUrl:"https://example.test/archivio/"+i}));
+    const automatici=require("../eventi.json");
+    const idStorico=e=>[e.citta,e.dataInizio,e.titolo].join("|");
+    const giaPresenti=new Set(automatici.map(idStorico));
     const archivioStorico=require("../scripts/genera-archivio-pubblico.cjs").prepara(
-      require("../eventi.json"),require("../event-moderation.js").estraiEditoriali(homeSource),[],
+      [...automatici,...campioni.filter(e=>!giaPresenti.has(idStorico(e)))],require("../event-moderation.js").estraiEditoriali(homeSource),[],
       "2026-11-24",[],[],[]);
     await page.route("**/eventi/agenda.json",r=>r.fulfill({contentType:"application/json",body:archivioStorico.pagine["eventi/agenda.json"]}));
     await page.clock.setFixedTime(new Date("2026-11-24T18:00:00+01:00"));
