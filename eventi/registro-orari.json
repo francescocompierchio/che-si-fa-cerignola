@@ -180,5 +180,13 @@
     "verifica": "2027-01-02",
     "fonte": "https://iltaccodibacco.it/puglia/eventi/342072.html",
     "metodo": "confronto automatico degli archivi"
+  },
+  {
+    "id": "cerignola-2027-01-04-bentornati-al-sud",
+    "precedente": null,
+    "ora": "20:00",
+    "verifica": "2027-01-02",
+    "fonte": "https://www.multisalacorso.com/film/bentornati-al-sud/",
+    "metodo": "confronto automatico degli archivi"
   }
 ]
