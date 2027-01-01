@@ -185,18 +185,19 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-01-02-dado-show-merca
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-01-02-gran-gala-di-capodanno@chesifacerignola
+UID:cerignola-2027-01-02-gran-gala-di-capodanno-ico-suoni-del-sud@chesiface
+ rignola
 DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20270102
-DTEND;VALUE=DATE:20270103
-SUMMARY:GRAN GALA’ DI CAPODANNO – Cerignola
+DTSTART:20270102T200000Z
+SUMMARY:Gran Galà di Capodanno – ICO Suoni del Sud – Cerignola
 LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
-DESCRIPTION:sabato 2 gennaio 2027 · Orario da confermare\nPresentazione: i
- nserisci qui il testo descrittivo dell’evento.\nAccesso: Prezzo da verif
- icare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifac
- erignola.it/eventi/cerignola-2027-01-02-gran-gala-di-capodanno.html
+DESCRIPTION:sabato 2 gennaio 2027 · Ore 21:00\nOrchestra ICO Suoni del Sud
+  diretta da Emilia Di Pasquale. Apertura porte alle 20:30\, sipario alle 2
+ 1:00.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte 
+ nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2027-01-02-gra
+ n-gala-di-capodanno-ico-suoni-del-sud.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-01-02-gran-gala-di-ca
- podanno.html
+ podanno-ico-suoni-del-sud.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

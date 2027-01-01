@@ -357,21 +357,6 @@
     "locandinaUrl": "https://romateatrocinema.it/wp-content/uploads/2026/08/ISG_-6.png",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
-    "categoria": "Teatro & Spettacoli",
-    "titolo": "GRAN GALA’ DI CAPODANNO",
-    "dataTesto": "Sab 02 Gen 2027 · Orario da confermare",
-    "dataInizio": "2027-01-02",
-    "dataFine": "2027-01-02",
-    "luogo": "Roma Teatro Cinema E…",
-    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
-    "costo": "Non specificato nella fonte",
-    "descrizione": "Presentazione: inserisci qui il testo descrittivo dell’evento.",
-    "fonteUrl": "https://romateatrocinema.it/?mec-events=gran-gala-di-capodanno&occurrence=2027-01-02"
-  },
-  {
-    "locandinaUrl": "https://romateatrocinema.it/wp-content/uploads/2026/08/ISG_-6.png",
-    "tipoContenuto": "evento",
-    "citta": "Cerignola",
     "categoria": "Musica & Concerti",
     "titolo": "Gran Galà di Capodanno – ICO Suoni del Sud",
     "dataTesto": "Sab 02 Gen 2027 · Ore 21:00",
@@ -1014,20 +999,6 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Nato a Vieste il 5 febbraio 1933, fra Giovanni è stato ordinato Frate Minore cappuccino l’8 ottobre 1961. Il 21 maggio 1975 viene assegnato alla Fraternità di Cerignola in qualità di questuante. Da allora, Fra Giovanni h",
     "fonteUrl": "https://comune.cerignola.fg.it/vivere-il-comune/eventi/cerimonia-di-conferimento-della-cittadinanza-onoraria-a-fra-giovanni/"
-  },
-  {
-    "tipoContenuto": "evento",
-    "citta": "Foggia",
-    "categoria": "Attività diurne",
-    "titolo": "Al Policlinico Riuniti di Foggia la guida per superare il nuovo sbarramento per acces",
-    "dataTesto": "Dom 14 Feb 2027",
-    "dataInizio": "2027-02-14",
-    "dataFine": "2027-02-14",
-    "luogo": "via Napoli",
-    "indirizzoMappa": "via Napoli, Foggia",
-    "costo": "Gratuito",
-    "descrizione": "Il mondo dell'accesso a Medicina sta vivendo la sua rivoluzione più profonda. Con l'addio definitivo ai vecchi test estivi e l'introduzione del Semestre Filtro , migliaia di studenti e famiglie si trovano oggi ad…",
-    "fonteUrl": "https://www.cerignolaviva.it/notizie/al-policlinico-riuniti-di-foggia-la-guida-per-superare-il-nuovo-sbarramento-per-accesso-a-medicina/"
   },
   {
     "locandinaUrl": "https://romateatrocinema.it/wp-content/uploads/2026/10/io-cresco.jpg",

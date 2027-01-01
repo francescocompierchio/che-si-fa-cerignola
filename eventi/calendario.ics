@@ -690,6 +690,22 @@ URL:https://chesifacerignola.it/eventi/foggia-2027-01-02-la-favola-dello-sc
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-01-02-gran-gala-di-capodanno-ico-suoni-del-sud@chesiface
+ rignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270102T200000Z
+SUMMARY:Gran Galà di Capodanno – ICO Suoni del Sud – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:sabato 2 gennaio 2027 · Ore 21:00\nOrchestra ICO Suoni del Sud
+  diretta da Emilia Di Pasquale. Apertura porte alle 20:30\, sipario alle 2
+ 1:00.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte 
+ nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2027-01-02-gra
+ n-gala-di-capodanno-ico-suoni-del-sud.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-02-gran-gala-di-ca
+ podanno-ico-suoni-del-sud.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:trani-2027-01-02-la-vita-in-musica-a-palazzo-beltrani@chesifacerignola
 DTSTAMP:20270101T000000Z
 DTSTART:20270102T200000Z
@@ -702,21 +718,6 @@ DESCRIPTION:sabato 2 gennaio 2027 · Ore 21:00\nTra teatro\, musica e radio
  vita-in-musica-a-palazzo-beltrani.html
 URL:https://chesifacerignola.it/eventi/trani-2027-01-02-la-vita-in-musica-a
  -palazzo-beltrani.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:cerignola-2027-01-02-gran-gala-di-capodanno@chesifacerignola
-DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20270102
-DTEND;VALUE=DATE:20270103
-SUMMARY:GRAN GALA’ DI CAPODANNO – Cerignola
-LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
-DESCRIPTION:sabato 2 gennaio 2027 · Orario da confermare\nPresentazione: i
- nserisci qui il testo descrittivo dell’evento.\nAccesso: Prezzo da verif
- icare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifac
- erignola.it/eventi/cerignola-2027-01-02-gran-gala-di-capodanno.html
-URL:https://chesifacerignola.it/eventi/cerignola-2027-01-02-gran-gala-di-ca
- podanno.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1613,24 +1614,6 @@ DESCRIPTION:sabato 13 febbraio 2027 · Orario da confermare\nMimmo\, Lello
  -sul-nulla-i-ditelo-voi.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-02-13-dirotta-sul-nul
  la-i-ditelo-voi.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:foggia-2027-02-14-al-policlinico-riuniti-di-foggia-la-guida-per-superar
- e-il-nuovo-sbarramento-per-acces@chesifacerignola
-DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20270214
-DTEND;VALUE=DATE:20270215
-SUMMARY:Al Policlinico Riuniti di Foggia la guida per superare il nuovo sba
- rramento per… – Foggia
-LOCATION:via Napoli\, Foggia
-DESCRIPTION:domenica 14 febbraio 2027 · Orario da confermare\nIl mondo del
- l'accesso a Medicina sta vivendo la sua rivoluzione più profonda.\nAccess
- o: Gratis\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://ches
- ifacerignola.it/eventi/foggia-2027-02-14-al-policlinico-riuniti-di-foggia-
- la-guida-per-superare-il-nuovo-sbarramento-per-acces.html
-URL:https://chesifacerignola.it/eventi/foggia-2027-02-14-al-policlinico-riu
- niti-di-foggia-la-guida-per-superare-il-nuovo-sbarramento-per-acces.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
