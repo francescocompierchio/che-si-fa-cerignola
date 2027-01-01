@@ -89,7 +89,17 @@ jobs:
                   'origin/main', 'HEAD',
               ])).hexdigest() == '427bbd269f9baa42e7c6ba0b751c77f817cfba95b5100c3e19bf8088374cb265'
           )
-          if forbidden and not (grafica_autorizzata or restyling_autorizzato or home_visiva_autorizzata or notifiche_autorizzate):
+          # PR #613: proposta di eccezione puntuale per il singolo diff, previa revisione del titolare.
+          fonti_mercadante_cinema = (
+              os.environ.get('BRANCH') == 'agente/fonti-mercadante-cinema-20270101'
+              and set(changed) == {'agenda-editoriale.js'}
+              and subprocess.run(['git', 'merge-base', '--is-ancestor', 'origin/main', 'HEAD']).returncode == 0
+              and hashlib.sha256(subprocess.check_output([
+                  'git', 'diff', '--raw', '--full-index', '--abbrev=40', '-z', '--no-renames',
+                  'origin/main', 'HEAD',
+              ])).hexdigest() == '81c732a4d5ca0d7dd92611dfed708ddb70cd535b9e605110286fc1ae756174c7'
+          )
+          if forbidden and not (grafica_autorizzata or restyling_autorizzato or home_visiva_autorizzata or notifiche_autorizzate or fonti_mercadante_cinema):
               raise SystemExit('Modifiche fuori perimetro: ' + ', '.join(sorted(forbidden)))
           print('Perimetro valido:', ', '.join(changed))
           PY
