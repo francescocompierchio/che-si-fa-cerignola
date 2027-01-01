@@ -965,3 +965,25 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
  assert.ok(!riconcilia([secondary]).rinvii.has(secondary));assert.equal(riconcilia([primary,secondary]).rinvii.get(secondary),primary);
  for(const q of [{...secondary,fonteUrl:"https://example.test/altro"},{...secondary,luogo:"altro"},{...secondary,dataInizio:"2027-01-06",dataFine:"2027-01-06"},{...secondary,dataTesto:"Ore 16:00"}])assert.ok(!riconcilia([primary,q]).rinvii.has(q));
 }
+
+// Il vecchio permalink del tango resta consultabile, senza date giornaliere spurie né indicizzazione.
+{
+ const fonte="https://romateatrocinema.it/?mec-events=corso-di-tango-argentino&occurrence=2027-01-13";
+ const baseTango={titolo:"CORSO DI TANGO ARGENTINO",citta:"Cerignola",luogo:"Roma Teatro Cinema E…",categoria:"Teatro & Spettacoli",tipoContenuto:"evento",fonteUrl:fonte,descrizione:"Lezione settimanale con iscrizione.",costo:"Non specificato nella fonte"};
+ const r=(d)=>({...baseTango,dataInizio:d,dataFine:d,dataTesto:"Ore 20:00"});
+ const oldPath="eventi/cerignola-2027-01-14-corso-di-tango-argentino.html";
+ const first=genera([r("2027-01-13"),r("2027-01-20")],[],"2027-01-01");
+ assert.ok(first[oldPath].includes("noindex,follow"));
+ assert.ok(first[oldPath].includes("cerignola-2027-01-13-corso-di-tango-argentino.html"));
+ assert.ok(!first["sitemap.xml"].includes(oldPath));
+ const next=genera([r("2027-01-13"),r("2027-01-20")],[],"2027-01-14");
+ assert.ok(next[oldPath].includes("cerignola-2027-01-20-corso-di-tango-argentino.html"));
+ const expired=genera([r("2027-01-13")],[],"2027-05-27",[oldPath.slice(7)]);
+ assert.ok(expired[oldPath].includes("noindex,follow")&&expired[oldPath].includes("Consulta la fonte"));
+ assert.ok(!expired["sitemap.xml"].includes(oldPath));
+ const unrelated=genera([{...r("2027-01-20"),fonteUrl:"https://example.test/altro"}],[],"2027-01-14",[oldPath.slice(7)]);
+ assert.ok(!unrelated[oldPath].includes("cerignola-2027-01-20-corso-di-tango-argentino.html"));
+ assert.ok(!genera([],[],"2027-01-14")[oldPath]);
+ const legacy=genera([{...r("2027-01-14"),dataFine:"2027-05-27"}],[],"2027-01-01");
+ assert.ok(!legacy[oldPath].includes("Il vecchio intervallo non rappresentava"));
+}
