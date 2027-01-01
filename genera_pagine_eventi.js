@@ -200,6 +200,39 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
    const dest=rows.find(x=>CsfEventTools.id(x.ev)===newId&&x.ev.fonteUrl===fonte),path="eventi/"+oldId+".html";
    if(dest&&!files[path]&&!alias.some(x=>x.path===path))alias.push({path,canonical:dest.url,title:CsfEventTools.titoloVisibile(dest.ev)});
  }
+ // URL presenti nelle sitemap di dicembre con la città ripetuta nel titolo.
+ // Solo corrispondenze verificate. Il 12 marzo il vecchio titolo era troncato.
+ const dalla="Teatro Comunale Lucio Dalla";
+ const tacco=id=>"https://iltaccodibacco.it/puglia/eventi/"+id+".html";
+ for(const [comune,giorno,sede,titolo,fonte,{storico=titolo,fine=giorno}={}] of [
+   ["barletta","2027-01-01","Saint Patrick Irish Pub","she-s-a-rainbow-live-bluesrock",tacco(341294)],
+   ["foggia","2027-01-02","Teatro dei limoni","viaggio-nel-paese-delle-meraviglie",tacco(332949),{fine:"2027-01-06"}],
+   ["foggia","2027-01-05","Teatro Umberto Giordano","tombolata-musicale-valerio-lundini-i-vazzanikki",tacco(332990)],
+   ["manfredonia","2027-01-08",dalla,"lu-baciu-santu-mors-resextensa",tacco(335516)],
+   ["manfredonia","2027-01-13",dalla,"la-bambola-e-la-bambina",tacco(335517)],
+   ["manfredonia","2027-01-15",dalla,"lisistrata-lella-costa","https://www.bottegadegliapocrifi.it/stagione/lisistrata/"],
+   ["manfredonia","2027-01-29",dalla,"femina-michele-abbondanza-e-antonella-bertoni",tacco(335520)],
+   ["manfredonia","2027-02-04",dalla,"antigone-roberto-latini",tacco(335521)],
+   ["barletta","2027-02-28","Teatro Curci","questione-di-feeling",tacco(331499)],
+   ["manfredonia","2027-03-01",dalla,"arlecchino",tacco(335525)],
+   ["manfredonia","2027-03-10",dalla,"lenor-nunzia-antonino",tacco(335526),{fine:"2027-03-11"}],
+   ["manfredonia","2027-03-12",dalla,"arrivano-i-dunque-avannotti-sole-blu-e-la-storia-della-giovane-saracinesca-ales",tacco(335527),
+     {storico:"arrivano-i-dunque-avannotti-sole-blu-e-la-storia-della-giovane-sarac"}],
+   ["manfredonia","2027-03-15",dalla,"nini-e-la-balena",tacco(335528)],
+   ["manfredonia","2027-03-20",dalla,"dittico-africano-c-era-una-volta-l-africa-racconto-personale",tacco(335529)],
+   ["manfredonia","2027-03-21",dalla,"la-bicicletta-rossa",tacco(335530)],
+   ["manfredonia","2027-04-01",dalla,"h-amleto-tonio-de-nitto-e-fabio-tinella",tacco(335531)],
+   ["manfredonia","2027-04-04",dalla,"smile-un-sorriso-e-forse-una-lacrima",tacco(335532)],
+   ["manfredonia","2027-04-05",dalla,"smile-un-sorriso-e-forse-una-lacrima",tacco(335533)],
+   ["manfredonia","2027-04-08",dalla,"l-angelo-del-focolare-emma-dante",tacco(335534)]
+ ]){
+   const prefisso="eventi/"+comune+"-"+giorno+"-";
+   const path=prefisso+comune+"-"+storico+".html";
+   if(files[path]||alias.some(a=>a.path===path))continue;
+   const dest=rows.find(r=>r.path===prefisso+titolo+".html"&&r.ev.fonteUrl===fonte&&
+     r.ev.luogo===sede&&r.ev.dataInizio===giorno&&r.ev.dataFine===fine);
+   if(dest)alias.push({path,canonical:dest.url,title:CsfEventTools.titoloVisibile(dest.ev)});
+ }
  // Permalink Mercadante già pubblicati: stessi spettacoli, sede, date e fonti verificate.
  // Rinvio soltanto verso una scheda attiva e univoca, senza modificare ID, dati o sitemap.
  for(const gruppo of [
@@ -260,10 +293,12 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
     {
       "ids": [
         "cerignola-2027-04-02-cerignola-ripetizioni-d-amore-ditemi-se-ho-capito-bene-angelo-mellone",
-        "cerignola-2027-04-02-ripetizioni-d-amore-ditemi-se-ho-capito-bene-angelo-mellone"
+        "cerignola-2027-04-02-ripetizioni-d-amore-ditemi-se-ho-capito-bene-angelo-mellone",
+        "cerignola-2027-04-02-ripetizioni-d-amore-ditemi-se-ho-capito-bene"
       ],
       "source": [
-        "https://iltaccodibacco.it/puglia/eventi/331613.html"
+        "https://iltaccodibacco.it/puglia/eventi/331613.html",
+        "https://www.pugliaculture.it/evento/ripetizioni-damore-ditemi-se-ho-capito-bene/"
       ]
     },
     {
