@@ -349,6 +349,18 @@ const locandineVerificate=[
 ];
 function revisiona(originale){
  const ev={...originale},id=tools.id(ev);
+ // Roma Teatro, 4 gennaio: orari e locandina del film dalla programmazione ufficiale del cinema.
+ if(id==="cerignola-2027-01-04-bentornati-al-sud"&&ev.citta==="Cerignola"&&ev.luogo==="Roma Teatro Cinema"&&ev.dataInizio==="2027-01-04"&&ev.dataFine===ev.dataInizio&&(
+   (ev.fonteUrl==="https://romateatrocinema.it/?mec-events=bentornati-al-sud&occurrence=2027-01-01"&&ev.dataTesto==="Lun 04 Gen 2027")||
+   (ev.fonteUrl==="https://www.multisalacorso.com/film/bentornati-al-sud/"&&ev.dataTesto==="Ore 20:00 e 22:00"))){
+   ev.fonteSecondaria="https://romateatrocinema.it/?mec-events=bentornati-al-sud&occurrence=2027-01-01";
+   ev.fonteUrl="https://www.multisalacorso.com/film/bentornati-al-sud/";
+   ev.dataTesto="Ore 20:00 e 22:00";
+   ev.costo="Da €8";
+   ev.descrizione="Commedia di Luca Miniero con Alessandro Siani e Claudio Bisio (105 minuti). Proiezioni al Roma Teatro alle 20:00 e alle 22:00; verifica la disponibilità dei biglietti sul sito del cinema.";
+   if(!ev.locandinaUrl&&!ev.locandine?.length)ev.locandinaUrl="https://www.multisalacorso.com/wp-content/uploads/2026/12/bentornatialsud_medusafilm_coverweb-1.jpg";
+ }
+
  // Contatto pubblicato sulla locandina Caffè Plaza, senza inferire ora o tariffa.
  if(id==="cerignola-2026-12-24-xmas-in-plaza"&&ev.dataFine===ev.dataInizio&&ev.luogo==="Caffè Plaza"&&ev.locandinaUrl==="https://chesifacerignola.it/locandine/caffe-plaza-xmas-2026-12-24.jpg"&&!ev.descrizione?.includes("349 781 2215"))
    ev.descrizione=(ev.descrizione||"")+" Per informazioni su orario e ingresso, contatto riportato sulla locandina: +39 349 781 2215.";
@@ -477,6 +489,28 @@ function revisiona(originale){
    if(!ev.descrizione)return sospendi("Descrizione incompleta");
  }
  if(testo==="Serata in club.")ev.descrizione=tools.titoloVisibile(ev)+" è in programma al "+ev.luogo+" di "+ev.citta+".";
+ // Prezzi della stagione Mercadante 2026/27 verificati il 1 gennaio 2027
+ // sul listino ufficiale. Solo i sette spettacoli esatti con prezzo non indicato.
+ // Non dichiarare disponibilità dei posti, prevendita o riduzioni già riconosciute.
+ const mercadante=[
+   ["331609","cerignola-2027-01-20-basta-un-filo-di-rossetto-barbara-foria","2027-01-20","basta-un-filo-di-rossetto","basta-un-filo-di-rossetto/321523"],
+   ["331610","cerignola-2027-01-29-mio-sempre-mio-andrea-sergio-rubini","2027-01-29","mio-sempre-mio-andrea","mio-sempre-mio-andrea/321529"],
+   ["331611","cerignola-2027-02-23-la-mandragola-massimo-venturiello-e-maurizio-micheli","2027-02-23","la-mandragola","la-mandragola/321527"],
+   ["331612","cerignola-2027-03-16-malinconico-moderatamente-felice-massimiliano-gallo","2027-03-16","malinconico-2","malinconico-moderatamente-felice/321528"],
+   ["331613","cerignola-2027-04-02-ripetizioni-d-amore-ditemi-se-ho-capito-bene-angelo-mellone","2027-04-02","ripetizioni-damore-ditemi-se-ho-capito-bene","ripetizioni-d-amore/321530"],
+   ["331614","cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri","2027-04-17","kaos-la-vita-e-quantica","kaos-la-vita-e-quantica/321525"],
+   ["331615","cerignola-2027-05-06-l-uomo-dal-fiore-in-bocca-gianni-ciardo-e-franco-ferrante","2027-05-06","luomo-dal-fiore-in-bocca","l-uomo-dal-fiore-in-bocca/321526"]
+ ].find(([numero,chiave,data])=>ev.fonteUrl==="https://iltaccodibacco.it/puglia/eventi/"+numero+".html"&&id===chiave&&ev.dataInizio===data&&ev.dataFine===data);
+ if(mercadante&&ev.citta==="Cerignola"&&ev.luogo==="Teatro Mercadante"&&tools.fasciaOraria(ev)?.[0]==="21:00"&&/^a pagamento$/i.test(ev.costo)&&!ev.prenotazioniUrl){
+   const dettaglio="https://www.teatromercadantecerignola.it/evento/"+mercadante[3]+"/";
+   const listino="https://www.teatromercadantecerignola.it/2026/10/abbonamenti-e-biglietti-stagione-2026-2027/";
+   ev.costo="Da 12 € · tariffa pubblicata";
+   ev.fonteUrl=dettaglio;
+   ev.fonteSecondaria=listino;
+   ev.prenotazioniUrl="https://www.vivaticket.com/it/ticket/"+mercadante[4];
+   ev.descrizione=(ev.descrizione||"").trim()+" Tariffe intere pubblicate dal teatro: loggione 12 €, galleria 20 €, platea 25 €. Riduzioni in biglietteria con documentazione: galleria 15 €, platea 20 €; previste anche per soci di associazioni sportive e culturali cittadine e abbonati Audace. Apertura porte 20:15, spettacolo 21:00. Posti disponibili e commissioni di prevendita da verificare.";
+   if(mercadante[0]==="331614")ev.descrizione+=" Sono previste audiodescrizione e interpretariato LIS.";
+ }
  return {ev};
 }
 module.exports={completa,riconcilia,coppie,revisiona,verificheOrari};
