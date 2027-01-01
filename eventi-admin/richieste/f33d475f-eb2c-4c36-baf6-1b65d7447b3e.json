@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "f33d475f-eb2c-4c36-baf6-1b65d7447b3e",
+  "action": "nascondi",
+  "event": {
+    "titolo": "La Notte di Hermes – Cenone di Capodanno 2027",
+    "citta": "Cerignola",
+    "luogo": "Hermes Club",
+    "dataInizio": "2026-12-31"
+  },
+  "expected": null
+}
