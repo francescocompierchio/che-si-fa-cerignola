@@ -171,6 +171,9 @@ def validate_raw(raw, branch=""):
     # #572. Solo i tre blob della proposta Gestori, dopo revisione del titolare.
     privacy_gestori = (branch == "sviluppo/privacy-gestori-20261230" and
                        hashlib.sha256(raw).hexdigest() == "d47fbbedc92cc942d86c2707546da6305573a8df828ba04704454e5008579bc6")
+    # PR #585: approvazione puntuale del solo diff di promozioni.js.
+    gestori_affidabilita = (branch == "sviluppo/gestori-affidabilita-20270101" and
+                            hashlib.sha256(raw).hexdigest() == "f12e76d4147abee2adf05e3f602faf6ff5b4bb513784e37e487bc8d3df896e91")
     gestori_play = (branch == "sviluppo/gestori-billing-20261230" and
                     hashlib.sha256(raw).hexdigest() == "ad0dc25ab7d5e1346e2bb8a4e9475fce17a6c6cb8a9c23dfe22c682d0d987ace")
     gestori = (branch == "sviluppo/evidenza-gestori-20261230" and
@@ -234,6 +237,7 @@ def validate_raw(raw, branch=""):
         old, new, _, _, status = meta
         if ((path not in ALLOWED and not (gestori and path in {"promozioni.js", "sw.js"}) and
              not (gestori_play and path == "promozioni.js") and
+             not (gestori_affidabilita and path == "promozioni.js") and
              not (privacy_gestori and path == "privacy.html") and
              not (scadenze_rettifiche and path in {"genera_pagine_eventi.js", "tests/seo-integrity.cjs"}) and
              not migration and not counters and not moderation and
