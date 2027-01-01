@@ -871,6 +871,21 @@ URL:https://chesifacerignola.it/eventi/barletta-2027-01-03-rainbow-bridge-i
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2027-01-04-peppe-iodice-ho-visto-maradona@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270104T193000Z
+SUMMARY:Peppe Iodice – Ho visto Maradona – Barletta
+LOCATION:Teatro Curci\, Corso Vittorio Emanuele II 71\, Barletta
+DESCRIPTION:lunedì 4 gennaio 2027 · Ore 20:30\nSpettacolo rinviato dal 27
+  dicembre al 4 gennaio. Porte alle 20:00\, sipario alle 20:30. I biglietti
+  già acquistati restano validi.\nAccesso: Prezzo da verificare\nVerifica 
+ variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/even
+ ti/barletta-2027-01-04-peppe-iodice-ho-visto-maradona.html
+URL:https://chesifacerignola.it/eventi/barletta-2027-01-04-peppe-iodice-ho-
+ visto-maradona.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-01-04-natale-a-palazzo-laboratori-per-bambini-e-famiglie
  @chesifacerignola
 DTSTAMP:20270101T000000Z
@@ -887,6 +902,23 @@ DESCRIPTION:lunedì 4 gennaio 2027 · Orario da confermare\nA Palazzo Forna
  atale-a-palazzo-laboratori-per-bambini-e-famiglie.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-01-04-natale-a-palazz
  o-laboratori-per-bambini-e-famiglie.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-01-05-biblio-game-connessioni-in-gioco@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270105T080000Z
+DTEND:20270105T120000Z
+SUMMARY:Biblio-Game – Connessioni in gioco – Cerignola
+LOCATION:Biblioteca di Comunità Nicola Zingarelli – Via Cesare Battisti 
+ 11-13\, Cerignola
+DESCRIPTION:martedì 5 gennaio 2027 · 09:00–13:00 e 15:00–19:00\nGioch
+ i da tavolo dai 15 anni\, sala co-working al piano rialzato. Due fasce: 09
+ –13 e 15–19. Prenotazione obbligatoria.\nAccesso: Prezzo da verificare
+ \nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerign
+ ola.it/eventi/cerignola-2027-01-05-biblio-game-connessioni-in-gioco.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-05-biblio-game-con
+ nessioni-in-gioco.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1614,15 +1646,14 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manfredonia-2027-02-04-antigone-roberto-latini@chesifacerignola
 DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20270204
-DTEND;VALUE=DATE:20270205
+DTSTART:20270204T200000Z
 SUMMARY:Antigone – Roberto Latini – Manfredonia
 LOCATION:Teatro Comunale Lucio Dalla\, Via della Crocie\, Manfredonia
-DESCRIPTION:giovedì 4 febbraio 2027 · Orario da confermare\nAntigone di J
- ean Anouilh arriva al Teatro Comunale Lucio Dalla nella proposta di Robert
- o Latini\, due volte Premio Ubu.\nAccesso: A pagamento · importo da verif
- icare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifac
- erignola.it/eventi/manfredonia-2027-02-04-antigone-roberto-latini.html
+DESCRIPTION:giovedì 4 febbraio 2027 · Ore 21:00\nAntigone di Jean Anouilh
+  arriva al Teatro Comunale Lucio Dalla nella proposta di Roberto Latini\, 
+ due volte Premio Ubu.\nAccesso: A pagamento · importo da verificare\nVeri
+ fica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it
+ /eventi/manfredonia-2027-02-04-antigone-roberto-latini.html
 URL:https://chesifacerignola.it/eventi/manfredonia-2027-02-04-antigone-robe
  rto-latini.html
 TRANSP:TRANSPARENT

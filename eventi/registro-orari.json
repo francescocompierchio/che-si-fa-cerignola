@@ -164,5 +164,13 @@
     "verifica": "2027-01-01",
     "fonte": "https://iltaccodibacco.it/puglia/eventi/342313.html",
     "metodo": "confronto automatico degli archivi"
+  },
+  {
+    "id": "manfredonia-2027-02-04-antigone-roberto-latini",
+    "precedente": null,
+    "ora": "21:00",
+    "verifica": "2027-01-01",
+    "fonte": "https://iltaccodibacco.it/puglia/eventi/335521.html",
+    "metodo": "confronto automatico degli archivi"
   }
 ]
