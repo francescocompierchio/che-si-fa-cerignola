@@ -382,6 +382,21 @@
     "fonteUrl": "https://romateatrocinema.it/?mec-events=gran-gala-di-capodanno&occurrence=2027-01-02"
   },
   {
+    "locandinaUrl": "https://images.xceed.me/events/banners/classic-saturday-sabato-2-gennaio-2026-barletta-xceed-square-c56b.jpg?w=1920&h=1080&ar=16:9&fm=auto",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Locali & Serate",
+    "titolo": "Classic Saturday - Sabato 2 Gennaio 2027",
+    "dataTesto": "Sab 02 Gen 2027 · Ore 22:00",
+    "dataInizio": "2027-01-02",
+    "dataFine": "2027-01-02",
+    "luogo": "Atrio22",
+    "indirizzoMappa": "15 Via Leonardo da Vinci, Barletta",
+    "costo": "Consulta la biglietteria",
+    "descrizione": "Serata in club. ATRIO22 IS BACK. ✨ CLASSIC SATURDAY ✨ Il sabato di Atrio22 è un grande classico: atmosfera, good vibes e musica che accompagna tutta la notte. 🍸🎶 Il tuo sabato sera, il tuo posto preferito. ❤️‍🔥 🍽️ RE",
+    "fonteUrl": "https://xceed.me/it/barletta/event/classic-saturday-sabato-2-gennaio-2027/257523"
+  },
+  {
     "organizzatore": "Civicocinque Americanbar",
     "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/a36d08b33ece61f34952d5061c46a31133c68c3b-1448x1086.png?w=1200&h=630&fit=crop&q=80",
     "tipoContenuto": "evento",
@@ -802,7 +817,6 @@
   },
   {
     "organizzatore": "Storia Cultura e Turismo Pro Barletta",
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Teatro & Spettacoli",
@@ -814,7 +828,8 @@
     "indirizzoMappa": "Teatro Curci, Corso Vittorio Emanuele II, Barletta",
     "costo": "Ingresso gratuito",
     "descrizione": "Esposizione di pupi siciliani, armature e scenografie della collezione Immesi. Inaugurazione 5 gennaio; visite gratuite 6 gennaio–14 febbraio, in orari compatibili con gli spettacoli del Curci.",
-    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_398120_725_1.html"
+    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_398120_725_1.html",
+    "raccoltaAutomatica": true
   },
   {
     "raccoltaAutomatica": true,
@@ -1132,7 +1147,6 @@
   },
   {
     "organizzatore": "Chorus Inside Puglia APS ETS",
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Attività diurne",
@@ -1144,7 +1158,8 @@
     "indirizzoMappa": "Castello di Barletta, Piazza Castello, Barletta",
     "costo": "Da verificare con l'organizzatore",
     "descrizione": "Incontro dedicato al canto corale, aperto anche a partecipanti esterni all'associazione. Orario e iscrizioni da verificare con l'organizzatore.",
-    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_397142_725_1.html"
+    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_397142_725_1.html",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/331606_20260928_110948.jpg",
@@ -1267,7 +1282,6 @@
   },
   {
     "organizzatore": "Chorus Inside Puglia APS ETS",
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Attività diurne",
@@ -1279,7 +1293,8 @@
     "indirizzoMappa": "Castello di Barletta, Piazza Castello, Barletta",
     "costo": "Da verificare con l'organizzatore",
     "descrizione": "Incontro dedicato al canto corale, aperto anche a partecipanti esterni all'associazione. Orario e iscrizioni da verificare con l'organizzatore.",
-    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_397142_725_1.html"
+    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_397142_725_1.html",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/02/331611_20260928_111342.jpg",
@@ -1403,7 +1418,6 @@
   },
   {
     "organizzatore": "Chorus Inside Puglia APS ETS",
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Attività diurne",
@@ -1415,7 +1429,8 @@
     "indirizzoMappa": "Castello di Barletta, Piazza Castello, Barletta",
     "costo": "Da verificare con l'organizzatore",
     "descrizione": "Incontro dedicato al canto corale, aperto anche a partecipanti esterni all'associazione. Performance conclusiva prevista nell'ultimo incontro.",
-    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_397142_725_1.html"
+    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_397142_725_1.html",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/332978_20261009_161009.jpg",
