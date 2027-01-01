@@ -1387,18 +1387,17 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2027-01-13-la-bambola-e-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-01-14-corso-di-tango-argentino@chesifacerignola
+UID:cerignola-2027-01-13-corso-di-tango-argentino@chesifacerignola
 DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20270114
-DTEND;VALUE=DATE:20270528
+DTSTART:20270113T190000Z
 SUMMARY:CORSO DI TANGO ARGENTINO – Cerignola
 LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
-DESCRIPTION:giovedì 14 gennaio 2027 – giovedì 27 maggio 2027 · Orario 
- da confermare\nogni mercoledì dalle ore 20:00 alle ore 21:30\nAccesso: Pr
- ezzo da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhtt
- ps://chesifacerignola.it/eventi/cerignola-2027-01-14-corso-di-tango-argent
- ino.html
-URL:https://chesifacerignola.it/eventi/cerignola-2027-01-14-corso-di-tango-
+DESCRIPTION:mercoledì 13 gennaio 2027 · Ore 20:00\nLezione settimanale pr
+ evista dalle 20:00 alle 21:30. Corso con iscrizione\; consultare la fonte 
+ per disponibilità e eventuali variazioni.\nAccesso: Prezzo da verificare\
+ nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerigno
+ la.it/eventi/cerignola-2027-01-13-corso-di-tango-argentino.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-13-corso-di-tango-
  argentino.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1465,6 +1464,21 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-01-17-alice.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-01-20-corso-di-tango-argentino@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270120T190000Z
+SUMMARY:CORSO DI TANGO ARGENTINO – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:mercoledì 20 gennaio 2027 · Ore 20:00\nLezione settimanale pr
+ evista dalle 20:00 alle 21:30. Corso con iscrizione\; consultare la fonte 
+ per disponibilità e eventuali variazioni.\nAccesso: Prezzo da verificare\
+ nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerigno
+ la.it/eventi/cerignola-2027-01-20-corso-di-tango-argentino.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-20-corso-di-tango-
+ argentino.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-01-20-basta-un-filo-di-rossetto-barbara-foria@chesifacer
  ignola
 DTSTAMP:20270101T000000Z
@@ -1479,6 +1493,21 @@ DESCRIPTION:mercoledì 20 gennaio 2027 · Ore 21:00\nBarbara Foria porta in
  un-filo-di-rossetto-barbara-foria.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-01-20-basta-un-filo-d
  i-rossetto-barbara-foria.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-01-27-corso-di-tango-argentino@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270127T190000Z
+SUMMARY:CORSO DI TANGO ARGENTINO – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:mercoledì 27 gennaio 2027 · Ore 20:00\nLezione settimanale pr
+ evista dalle 20:00 alle 21:30. Corso con iscrizione\; consultare la fonte 
+ per disponibilità e eventuali variazioni.\nAccesso: Prezzo da verificare\
+ nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerigno
+ la.it/eventi/cerignola-2027-01-27-corso-di-tango-argentino.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-27-corso-di-tango-
+ argentino.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1568,6 +1597,21 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-02-02-c-era-una-volta
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-02-03-corso-di-tango-argentino@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270203T190000Z
+SUMMARY:CORSO DI TANGO ARGENTINO – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:mercoledì 3 febbraio 2027 · Ore 20:00\nLezione settimanale pr
+ evista dalle 20:00 alle 21:30. Corso con iscrizione\; consultare la fonte 
+ per disponibilità e eventuali variazioni.\nAccesso: Prezzo da verificare\
+ nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerigno
+ la.it/eventi/cerignola-2027-02-03-corso-di-tango-argentino.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-02-03-corso-di-tango-
+ argentino.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:manfredonia-2027-02-04-antigone-roberto-latini@chesifacerignola
 DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270204
@@ -1581,6 +1625,21 @@ DESCRIPTION:giovedì 4 febbraio 2027 · Orario da confermare\nAntigone di J
  erignola.it/eventi/manfredonia-2027-02-04-antigone-roberto-latini.html
 URL:https://chesifacerignola.it/eventi/manfredonia-2027-02-04-antigone-robe
  rto-latini.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-02-10-corso-di-tango-argentino@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270210T190000Z
+SUMMARY:CORSO DI TANGO ARGENTINO – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:mercoledì 10 febbraio 2027 · Ore 20:00\nLezione settimanale p
+ revista dalle 20:00 alle 21:30. Corso con iscrizione\; consultare la fonte
+  per disponibilità e eventuali variazioni.\nAccesso: Prezzo da verificare
+ \nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerign
+ ola.it/eventi/cerignola-2027-02-10-corso-di-tango-argentino.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-02-10-corso-di-tango-
+ argentino.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1598,6 +1657,21 @@ DESCRIPTION:sabato 13 febbraio 2027 · Orario da confermare\nMimmo\, Lello
  -sul-nulla-i-ditelo-voi.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-02-13-dirotta-sul-nul
  la-i-ditelo-voi.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-02-17-corso-di-tango-argentino@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270217T190000Z
+SUMMARY:CORSO DI TANGO ARGENTINO – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:mercoledì 17 febbraio 2027 · Ore 20:00\nLezione settimanale p
+ revista dalle 20:00 alle 21:30. Corso con iscrizione\; consultare la fonte
+  per disponibilità e eventuali variazioni.\nAccesso: Prezzo da verificare
+ \nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerign
+ ola.it/eventi/cerignola-2027-02-17-corso-di-tango-argentino.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-02-17-corso-di-tango-
+ argentino.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1632,6 +1706,21 @@ DESCRIPTION:martedì 23 febbraio 2027 · Ore 21:00\nMassimo Venturiello\, c
  iello-e-maurizio-micheli.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-02-23-la-mandragola-m
  assimo-venturiello-e-maurizio-micheli.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-02-24-corso-di-tango-argentino@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270224T190000Z
+SUMMARY:CORSO DI TANGO ARGENTINO – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:mercoledì 24 febbraio 2027 · Ore 20:00\nLezione settimanale p
+ revista dalle 20:00 alle 21:30. Corso con iscrizione\; consultare la fonte
+  per disponibilità e eventuali variazioni.\nAccesso: Prezzo da verificare
+ \nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerign
+ ola.it/eventi/cerignola-2027-02-24-corso-di-tango-argentino.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-02-24-corso-di-tango-
+ argentino.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1683,6 +1772,21 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2027-03-01-arlecchino.ht
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-03-03-corso-di-tango-argentino@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270303T190000Z
+SUMMARY:CORSO DI TANGO ARGENTINO – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:mercoledì 3 marzo 2027 · Ore 20:00\nLezione settimanale previ
+ sta dalle 20:00 alle 21:30. Corso con iscrizione\; consultare la fonte per
+  disponibilità e eventuali variazioni.\nAccesso: Prezzo da verificare\nVe
+ rifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.
+ it/eventi/cerignola-2027-03-03-corso-di-tango-argentino.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-03-03-corso-di-tango-
+ argentino.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-03-05-l-arrago-storia-di-una-baby-gang-teatri-di-bari@ch
  esifacerignola
 DTSTAMP:20270101T000000Z
@@ -1716,6 +1820,21 @@ DESCRIPTION:martedì 9 marzo 2027 – mercoledì 10 marzo 2027 · Orario da
  9-foggia-romeo-e-giulietta.html
 URL:https://chesifacerignola.it/eventi/foggia-2027-03-09-foggia-romeo-e-giu
  lietta.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-03-10-corso-di-tango-argentino@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270310T190000Z
+SUMMARY:CORSO DI TANGO ARGENTINO – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:mercoledì 10 marzo 2027 · Ore 20:00\nLezione settimanale prev
+ ista dalle 20:00 alle 21:30. Corso con iscrizione\; consultare la fonte pe
+ r disponibilità e eventuali variazioni.\nAccesso: Prezzo da verificare\nV
+ erifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola
+ .it/eventi/cerignola-2027-03-10-corso-di-tango-argentino.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-03-10-corso-di-tango-
+ argentino.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1800,6 +1919,21 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-03-16-malinconico-mod
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-03-17-corso-di-tango-argentino@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270317T190000Z
+SUMMARY:CORSO DI TANGO ARGENTINO – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:mercoledì 17 marzo 2027 · Ore 20:00\nLezione settimanale prev
+ ista dalle 20:00 alle 21:30. Corso con iscrizione\; consultare la fonte pe
+ r disponibilità e eventuali variazioni.\nAccesso: Prezzo da verificare\nV
+ erifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola
+ .it/eventi/cerignola-2027-03-17-corso-di-tango-argentino.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-03-17-corso-di-tango-
+ argentino.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:manfredonia-2027-03-20-dittico-africano-c-era-una-volta-l-africa-raccon
  to-personale@chesifacerignola
 DTSTAMP:20270101T000000Z
@@ -1847,6 +1981,36 @@ DESCRIPTION:domenica 21 marzo 2027 · Orario da confermare\nANTONELLO COSTA
  o-al-varieta-antonello-costa.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-03-21-giochiamo-al-va
  rieta-antonello-costa.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-03-24-corso-di-tango-argentino@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270324T190000Z
+SUMMARY:CORSO DI TANGO ARGENTINO – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:mercoledì 24 marzo 2027 · Ore 20:00\nLezione settimanale prev
+ ista dalle 20:00 alle 21:30. Corso con iscrizione\; consultare la fonte pe
+ r disponibilità e eventuali variazioni.\nAccesso: Prezzo da verificare\nV
+ erifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola
+ .it/eventi/cerignola-2027-03-24-corso-di-tango-argentino.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-03-24-corso-di-tango-
+ argentino.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-03-31-corso-di-tango-argentino@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270331T180000Z
+SUMMARY:CORSO DI TANGO ARGENTINO – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:mercoledì 31 marzo 2027 · Ore 20:00\nLezione settimanale prev
+ ista dalle 20:00 alle 21:30. Corso con iscrizione\; consultare la fonte pe
+ r disponibilità e eventuali variazioni.\nAccesso: Prezzo da verificare\nV
+ erifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola
+ .it/eventi/cerignola-2027-03-31-corso-di-tango-argentino.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-03-31-corso-di-tango-
+ argentino.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1935,6 +2099,21 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2027-04-05-smile-un-sorr
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-04-07-corso-di-tango-argentino@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270407T180000Z
+SUMMARY:CORSO DI TANGO ARGENTINO – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:mercoledì 7 aprile 2027 · Ore 20:00\nLezione settimanale prev
+ ista dalle 20:00 alle 21:30. Corso con iscrizione\; consultare la fonte pe
+ r disponibilità e eventuali variazioni.\nAccesso: Prezzo da verificare\nV
+ erifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola
+ .it/eventi/cerignola-2027-04-07-corso-di-tango-argentino.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-07-corso-di-tango-
+ argentino.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:manfredonia-2027-04-08-l-angelo-del-focolare-emma-dante@chesifacerignol
  a
 DTSTAMP:20270101T000000Z
@@ -1995,6 +2174,21 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2027-04-12-ahia.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-04-14-corso-di-tango-argentino@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270414T180000Z
+SUMMARY:CORSO DI TANGO ARGENTINO – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:mercoledì 14 aprile 2027 · Ore 20:00\nLezione settimanale pre
+ vista dalle 20:00 alle 21:30. Corso con iscrizione\; consultare la fonte p
+ er disponibilità e eventuali variazioni.\nAccesso: Prezzo da verificare\n
+ Verifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignol
+ a.it/eventi/cerignola-2027-04-14-corso-di-tango-argentino.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-14-corso-di-tango-
+ argentino.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-04-14-come-il-brutto-anatroccolo-crest@chesifacerignola
 DTSTAMP:20270101T000000Z
 DTSTART:20270414T190000Z
@@ -2027,6 +2221,21 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-kaos-la-vita-e-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-04-21-corso-di-tango-argentino@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270421T180000Z
+SUMMARY:CORSO DI TANGO ARGENTINO – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:mercoledì 21 aprile 2027 · Ore 20:00\nLezione settimanale pre
+ vista dalle 20:00 alle 21:30. Corso con iscrizione\; consultare la fonte p
+ er disponibilità e eventuali variazioni.\nAccesso: Prezzo da verificare\n
+ Verifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignol
+ a.it/eventi/cerignola-2027-04-21-corso-di-tango-argentino.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-21-corso-di-tango-
+ argentino.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-04-24-le-pornoprecarie-quelle-di-only-fals-nunzia-schian
  o-e-maria-bolignano@chesifacerignola
 DTSTAMP:20270101T000000Z
@@ -2045,6 +2254,21 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-04-24-le-pornoprecari
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-04-28-corso-di-tango-argentino@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270428T180000Z
+SUMMARY:CORSO DI TANGO ARGENTINO – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:mercoledì 28 aprile 2027 · Ore 20:00\nLezione settimanale pre
+ vista dalle 20:00 alle 21:30. Corso con iscrizione\; consultare la fonte p
+ er disponibilità e eventuali variazioni.\nAccesso: Prezzo da verificare\n
+ Verifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignol
+ a.it/eventi/cerignola-2027-04-28-corso-di-tango-argentino.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-28-corso-di-tango-
+ argentino.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-05-02-il-cerchio-della-vita@chesifacerignola
 DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270502
@@ -2058,6 +2282,21 @@ DESCRIPTION:domenica 2 maggio 2027 · Orario da confermare\nassistente alla
  il-cerchio-della-vita.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-05-02-il-cerchio-dell
  a-vita.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-05-05-corso-di-tango-argentino@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270505T180000Z
+SUMMARY:CORSO DI TANGO ARGENTINO – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:mercoledì 5 maggio 2027 · Ore 20:00\nLezione settimanale prev
+ ista dalle 20:00 alle 21:30. Corso con iscrizione\; consultare la fonte pe
+ r disponibilità e eventuali variazioni.\nAccesso: Prezzo da verificare\nV
+ erifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola
+ .it/eventi/cerignola-2027-05-05-corso-di-tango-argentino.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-05-05-corso-di-tango-
+ argentino.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -2079,6 +2318,21 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-05-06-l-uomo-dal-fior
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-05-12-corso-di-tango-argentino@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270512T180000Z
+SUMMARY:CORSO DI TANGO ARGENTINO – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:mercoledì 12 maggio 2027 · Ore 20:00\nLezione settimanale pre
+ vista dalle 20:00 alle 21:30. Corso con iscrizione\; consultare la fonte p
+ er disponibilità e eventuali variazioni.\nAccesso: Prezzo da verificare\n
+ Verifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignol
+ a.it/eventi/cerignola-2027-05-12-corso-di-tango-argentino.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-05-12-corso-di-tango-
+ argentino.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:andria-2027-05-16-eleazaro-rossi-kamikaze@chesifacerignola
 DTSTAMP:20270101T000000Z
 DTSTART:20270516T160000Z
@@ -2092,6 +2346,36 @@ DESCRIPTION:domenica 16 maggio 2027 · Ore 18:00\nEleazaro Rossi - KAMIKAZE
  ola.it/eventi/andria-2027-05-16-eleazaro-rossi-kamikaze.html
 URL:https://chesifacerignola.it/eventi/andria-2027-05-16-eleazaro-rossi-kam
  ikaze.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-05-19-corso-di-tango-argentino@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270519T180000Z
+SUMMARY:CORSO DI TANGO ARGENTINO – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:mercoledì 19 maggio 2027 · Ore 20:00\nLezione settimanale pre
+ vista dalle 20:00 alle 21:30. Corso con iscrizione\; consultare la fonte p
+ er disponibilità e eventuali variazioni.\nAccesso: Prezzo da verificare\n
+ Verifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignol
+ a.it/eventi/cerignola-2027-05-19-corso-di-tango-argentino.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-05-19-corso-di-tango-
+ argentino.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-05-26-corso-di-tango-argentino@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270526T180000Z
+SUMMARY:CORSO DI TANGO ARGENTINO – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:mercoledì 26 maggio 2027 · Ore 20:00\nLezione settimanale pre
+ vista dalle 20:00 alle 21:30. Corso con iscrizione\; consultare la fonte p
+ er disponibilità e eventuali variazioni.\nAccesso: Prezzo da verificare\n
+ Verifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignol
+ a.it/eventi/cerignola-2027-05-26-corso-di-tango-argentino.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-05-26-corso-di-tango-
+ argentino.html
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
