@@ -758,6 +758,55 @@ async function verificaFiltriListeStatiche(browser){
   }finally{await page.close();}
 }
 
+async function verificaScadenzaCapodanno(browser){
+  const base="http://127.0.0.1:8765/", rows=[
+    {titolo:"Veglione di Capodanno 2027",dataInizio:"2026-12-31",dataFine:"2026-12-31"},
+    {titolo:"Pranzo di Capodanno 2027",dataInizio:"2027-01-01",dataFine:"2027-01-01"},
+    {titolo:"Concerto dopo le feste",dataInizio:"2027-01-02",dataFine:"2027-01-02"},
+    {titolo:"Veglione di Capodanno 2028",dataInizio:"2027-12-31",dataFine:"2027-12-31"}
+  ].map(e=>({...e,tipoContenuto:"evento",citta:"Cerignola",luogo:"Sala test",categoria:"Locali & Serate",dataTesto:"Ore 13:00",fonteUrl:"https://example.test/evento"}));
+  for(const viewport of [{width:393,height:852},{width:1366,height:900}]){
+    const p=await browser.newPage({viewport,timezoneId:"America/Los_Angeles",serviceWorkers:"block"});
+    try{
+      await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+      await p.route(base+"eventi/agenda.json*",r=>r.fulfill({json:rows}));
+      await p.clock.setFixedTime(new Date("2026-12-31T23:59:00+01:00"));
+      await p.goto(base);
+      await p.locator("#events-container details").first().waitFor();
+      const quick=p.locator("#csf-new-year-shortcut"),guides=p.locator(".csf-new-year-hub-link:visible"),footer=p.locator("footer a[href$='hub-capodanno.html']");
+      assert.ok(await quick.isVisible());
+      assert.equal(await guides.count(),1);
+      assert.equal(await quick.locator("#csf-new-year-year").textContent(),"2027");
+      // Simula un’app lasciata aperta a cavallo della mezzanotte italiana, pur con fuso del telefono diverso.
+      await p.clock.setFixedTime(new Date("2027-01-01T00:01:00+01:00"));
+      await p.evaluate(()=>aggiornaDataCorrente());
+      await p.waitForFunction(()=>document.getElementById("csf-new-year-shortcut").hidden);
+      assert.equal(await guides.count(),0);
+      assert.ok(await p.locator("#agenda-new-year").isHidden());
+      assert.ok(await footer.isVisible());
+      assert.equal(await p.locator("#events-container details").filter({hasText:"Pranzo di Capodanno 2027"}).count(),1);
+      assert.equal(await p.locator("#events-container details").filter({hasText:"Veglione di Capodanno 2027"}).count(),0);
+      await p.locator("#search-input").fill("Capodanno");
+      await p.waitForFunction(()=>document.querySelector("#csf-search-context").textContent.includes("Capodanno"));
+      assert.equal(await p.locator("#events-container details").filter({hasText:"Pranzo di Capodanno 2027"}).count(),1);
+      await p.clock.setFixedTime(new Date("2027-01-02T10:00:00+01:00"));
+      await p.reload();
+      await p.locator("#events-container details").first().waitFor();
+      assert.ok(await quick.isHidden());
+      assert.equal(await guides.count(),0);
+      assert.equal(await p.locator("#events-container details").filter({hasText:"Pranzo di Capodanno 2027"}).count(),0);
+      await p.clock.setFixedTime(new Date("2027-11-01T10:00:00+01:00"));
+      await p.reload();
+      await p.locator("#events-container details").first().waitFor();
+      assert.ok(await quick.isVisible());
+      assert.equal(await quick.locator("#csf-new-year-year").textContent(),"2028");
+      assert.equal(await guides.count(),1);
+      assert.match(await guides.getAttribute("aria-label"),/2028/);
+    }finally{await p.close();}
+  }
+  console.log("OK scadenza Capodanno automatica, mezzanotte italiana, eventi del 1° gennaio, ricerca e anno seguente.");
+}
+
 async function verificaPrimoRendering(browser){
   const base="http://127.0.0.1:8765/",u=require("../event-tools.js");
   const campione=Array.from({length:173},(_,i)=>({
@@ -2158,6 +2207,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await social.close();
     await verificaPianoESeguiti(browser, errors);
     verificaIdentitaEventi();
+    await verificaScadenzaCapodanno(browser);
     await verificaPrimoRendering(browser);
     await verificaStaseraCerignola(browser, errors);
     await verificaAgendaPubblica(browser);
