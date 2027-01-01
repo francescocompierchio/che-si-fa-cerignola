@@ -814,7 +814,8 @@ async function verificaScadenzaNotturni(browser){
     const p=await browser.newPage({viewport,timezoneId:"America/Los_Angeles",serviceWorkers:"block"});
     try{
       await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
-      await p.route(base+"eventi/agenda.json*",r=>r.fulfill({json:rows}));
+      let richiesteAgenda=0;
+      await p.route(base+"eventi/agenda.json*",r=>{richiesteAgenda++;return r.fulfill({json:rows});});
       const card=t=>p.locator("#events-container details").filter({hasText:t});
       const tick=time=>p.clock.setFixedTime(new Date(time));
       await tick("2027-01-01T03:59:00+01:00");
@@ -824,14 +825,23 @@ async function verificaScadenzaNotturni(browser){
       assert.match(await card(rows[0].titolo).locator(".badge-notturno").textContent(),/INIZIATO IERI.*FINE NON CONFERMATA/);
       assert.equal(await card(rows[0].titolo).locator(".badge-today").count(),0);
       await tick("2027-01-01T04:00:00+01:00");
-      await p.evaluate(()=>aggiornaDataCorrente());
+      await p.evaluate(()=>{aggiornaDataCorrente();aggiornaBadgeTemporali();});
       await card(rows[1].titolo).waitFor({state:"detached"});
       assert.equal(await card(rows[0].titolo).count(),1,"Non presume chiuso il cenone con fine ignota");
       await tick("2027-01-01T05:59:00+01:00");
-      await p.evaluate(()=>aggiornaDataCorrente());
+      await p.evaluate(()=>{aggiornaDataCorrente();aggiornaBadgeTemporali();});
       assert.equal(await card(rows[0].titolo).count(),1);
+      await p.locator("#csf-decide-open").click();
+      await p.locator("#csf-decision-when").selectOption("TODAY");
+      await p.locator("#csf-decision-form button[type=submit]").click();
+      assert.ok(await p.evaluate(()=>proposteDecisione.some(ev=>ev.titolo==="Gran Gala Notturno Ignoto")));
+      const richiestePrima=richiesteAgenda;
       await tick("2027-01-01T06:00:00+01:00");
-      await p.evaluate(()=>aggiornaDataCorrente());
+      await p.evaluate(()=>window.dispatchEvent(new PageTransitionEvent("pageshow",{persisted:true})));
+      await p.waitForFunction(()=>!proposteDecisione.some(ev=>ev.titolo==="Gran Gala Notturno Ignoto"));
+      assert.equal(richiesteAgenda,richiestePrima,"pageshow non ricarica inutilmente il feed");
+      assert.ok(await p.locator("#csf-decision").evaluate(el=>el.open));
+      await p.locator("#csf-decision-close").click();
       await card(rows[0].titolo).waitFor({state:"detached"});
       for(const row of rows.slice(2))assert.equal(await card(row.titolo).count(),1,"Conserva "+row.titolo);
       assert.equal(await p.evaluate(()=>notturniNonPromossi.size),2);
@@ -850,6 +860,24 @@ async function verificaScadenzaNotturni(browser){
       await p.locator("#search-input").fill(rows[1].titolo);
       await card(rows[1].titolo).waitFor();
       assert.equal(await card(rows[1].titolo).locator(".badge-notturno").textContent(),"CONCLUSO");
+      await p.locator("#csf-surprise-more").click();
+      assert.equal(await p.locator("#csf-surprise-result").getAttribute("data-event-key"),null,"Lo storico non torna nei suggerimenti");
+      const key=await p.evaluate(ev=>CsfEventTools.key(ev),rows[0]);
+      await p.goto(base+"?collaudo=notturno#evento="+encodeURIComponent(key));
+      await card(rows[0].titolo).waitFor();
+      assert.ok(await card(rows[0].titolo).evaluate(el=>el.open),"Il link storico apre davvero la scheda");
+      await p.evaluate(()=>renderEventi());
+      assert.equal(await card(rows[0].titolo).count(),1,"Il render successivo non perde la scheda richiesta");
+      await card(rows[0].titolo).locator(".favorite-toggle").click();
+      await p.locator(viewport.width===393?"#dock-saved":"#quick-favorites").click();
+      await card(rows[0].titolo).waitFor();
+      assert.equal(await card(rows[0].titolo).locator(".badge-today,.badge-featured").count(),0);
+      await p.locator("#btn-home").click();
+      assert.equal(await card(rows[0].titolo).count(),0,"Home non riammette lo storico");
+      await tick("2027-01-02T00:01:00+01:00");
+      await p.evaluate(()=>{aggiornaDataCorrente();aggiornaBadgeTemporali();});
+      await p.waitForFunction(()=>oggi==="2027-01-02"&&notturniNonPromossi.size===0);
+      assert.equal(await card(rows[6].titolo).count(),1,"Le repliche di gennaio continuano dopo il cambio data");
     }finally{await p.close();}
   }
   console.log("OK scadenza notturni: fine esplicita, incertezza alle 06 italiane, Oggi e ricerca, repliche e pranzi.");
