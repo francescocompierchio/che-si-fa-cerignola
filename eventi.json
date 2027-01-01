@@ -145,8 +145,8 @@
     "dataTesto": "Ven 01 Gen 2027",
     "dataInizio": "2027-01-01",
     "dataFine": "2027-01-01",
-    "luogo": "pubblico ma anche",
-    "indirizzoMappa": "pubblico ma anche, Corso Roma, 49 - Cerignola (FG)",
+    "luogo": "Roma Teatro Cinema E…",
+    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
     "costo": "€8,00",
     "descrizione": "Nella Gioia e nel Dolore , il film di Ferzan Ozpetek, è la storia di una diva del cinema, di un gruppo di amici e del peso dei ricordi. Un racconto che attraversa il tempo e celebra la forza dell’amore e dell’amicizia, l",
     "fonteUrl": "https://romateatrocinema.it/?mec-events=nella-gioia-e-nel-dolore&occurrence=2027-01-01"
@@ -391,8 +391,8 @@
     "dataTesto": "Sab 02 Gen 2027 · Ore 19:30",
     "dataInizio": "2027-01-02",
     "dataFine": "2027-01-02",
-    "luogo": "pubblico un'esperienza musicale di alto profilo",
-    "indirizzoMappa": "pubblico un'esperienza musicale di alto profilo, Trani",
+    "luogo": "Polo Museale di Trani",
+    "indirizzoMappa": "Piazza Duomo, 8/9, Trani",
     "costo": "€ 15,00",
     "descrizione": "La grande musica inaugura il nuovo anno con emozione, eleganza e bellezza al Polo Museale di Trani per la Rassegna Sere d'incanto - XII edizione. Il 2 gennaio, alle ore 19:30 , la Fondazione S.E.C.A. apre le porte del…",
     "fonteUrl": "https://www.traniviva.it/notizie/gran-concerto-d-inizio-anno-al-polo-museale-di-trani/"
@@ -466,8 +466,8 @@
     "dataTesto": "Dom 03 Gen 2027",
     "dataInizio": "2027-01-03",
     "dataFine": "2027-01-03",
-    "luogo": "pubblico ma anche",
-    "indirizzoMappa": "pubblico ma anche, Corso Roma, 49 - Cerignola (FG)",
+    "luogo": "Roma Teatro Cinema E…",
+    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
     "costo": "€8,00",
     "descrizione": "Nella Gioia e nel Dolore , il film di Ferzan Ozpetek, è la storia di una diva del cinema, di un gruppo di amici e del peso dei ricordi. Un racconto che attraversa il tempo e celebra la forza dell’amore e dell’amicizia, l",
     "fonteUrl": "https://romateatrocinema.it/?mec-events=nella-gioia-e-nel-dolore&occurrence=2027-01-01"
@@ -746,6 +746,7 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335516.html"
   },
   {
+    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -757,8 +758,7 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=17&eventid=200794",
-    "raccoltaAutomatica": true
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=17&eventid=200794"
   },
   {
     "locandinaUrl": "https://romateatrocinema.it/wp-content/uploads/2026/08/ISG_-7.png",
