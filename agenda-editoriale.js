@@ -390,8 +390,12 @@ function revisiona(originale){
    Object.assign(ev,{luogo:"Plesso Aldo Moro – Circolo Marconi",indirizzoMappa:"Piazza della Repubblica, Cerignola",dataTesto:"Dalle 16:30 alle 18:30",descrizione:"Laboratori per bambini e famiglie della scuola dell’infanzia. Ingresso e uscita da Piazza della Repubblica."});
  if(ev.fonteUrl==="https://www.andriaviva.it/notizie/torna-la-musica-e-vita-il-20-dicembre-due-concerti-per-il-calcit-ad-andria/"&&ev.dataInizio==="2026-12-20"&&ev.citta==="Andria")
    Object.assign(ev,{luogo:"Auditorium Mons. G. Di Donna",indirizzoMappa:"Auditorium Mons. G. Di Donna, via Saliceti, Andria",dataTesto:"Turni alle 18:00 e alle 20:30",costo:"A pagamento",fonteSecondaria:"https://www.csvbari.com/la-musica-e-vita/"});
- if(ev.fonteUrl==="https://www.barlettaviva.it/notizie/concerto-di-largo-ariosto-del-5-gennaio-ci-sara-anna-tatangelo/"&&ev.dataInizio==="2027-01-05"&&ev.citta==="Barletta")
-   Object.assign(ev,{descrizione:"In Largo Ariosto si esibiscono Anna Tatangelo, Neja, Pippo Pelo e Adriana Petro."});
+ // Comunicato stampa comunale del 31 dicembre: orario e accessibilità della stessa edizione.
+ if(id==="barletta-2027-01-05-concerto-di-largo-ariosto-del-5-gennaio-2027-ci-sara-anna-tatangelo"&&ev.dataFine===ev.dataInizio&&tools.norm(ev.luogo)==="largo ariosto"&&ev.fonteUrl==="https://www.barlettaviva.it/notizie/concerto-di-largo-ariosto-del-5-gennaio-ci-sara-anna-tatangelo/")
+   Object.assign(ev,{dataTesto:"Ore 20:00",fonteSecondaria:"https://barlettaviva.it/notizie/concerto-dell-epifania-a-barletta-un-area-riservata-alle-persone-con-disabilita/",descrizione:"In Largo Ludovico Ariosto si esibiscono Anna Tatangelo, Neja, Pippo Pelo e Adriana Petro. Il Comune ha previsto 20 posti riservati alle persone con disabilità motoria, ciascuna con un accompagnatore. Accesso esclusivamente da via Giovanni Battista Calò, dalle 18:30 alle 20:00 fino a esaurimento dei posti."});
+ // Scheda ufficiale Puglia Culture: sipario, prezzo minimo e civico del teatro, senza inventare locandina.
+ if(id==="barletta-2027-02-28-questione-di-feeling"&&ev.dataFine===ev.dataInizio&&tools.norm(ev.luogo)==="teatro curci"&&ev.fonteUrl==="https://iltaccodibacco.it/puglia/eventi/331499.html")
+   Object.assign(ev,{dataTesto:"Ore 18:30 · Apertura porte 18:00",costo:"Da 16 €",indirizzoMappa:"Teatro Curci, Corso Vittorio Emanuele II, 71, Barletta",fonteSecondaria:"https://www.pugliaculture.it/evento/questione-di-feeling/",descrizione:"Omaggio a Riccardo Cocciante con Graziano Galatone (voce solista), Orchestra Ritmico-Sinfonica Suoni del Sud, diretta da Agostino Ruscillo, e arrangiamenti di Mario Longo. Sipario alle 18:30, porte alle 18:00; biglietti da 16 euro."});
  // Correzioni vincolate all'edizione e alla fonte. Il titolo grezzo identifica ancora il permalink.
  // Programma definitivo del Comune di Foggia, p. 8, e scheda dell'organizzatore PM Eventi.
  // Solo l'annuncio regionale preliminare della precisa edizione del 31 dicembre.
