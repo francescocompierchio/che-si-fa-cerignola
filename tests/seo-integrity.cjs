@@ -20,6 +20,16 @@ assert.ok(!u.evening({...eveningSample,titolo:"Laboratorio natalizio per bambini
 assert.ok(!u.tonight({...eveningSample,titolo:"Laboratorio natalizio per bambini",dataTesto:"dalle ore 15:00 alle 17:00"},"2026-11-26"));
 assert.ok(!u.tonight({...eveningSample,titolo:"Pranzo",dataTesto:"Ore 12:30"},"2026-11-26"));
 assert.ok(u.tonight({...eveningSample,dataFine:"2026-12-05",descrizione:"Tutte le sere"},"2026-11-27"));
+// Fonti ufficiali: le due edizioni di Barletta ricevono solo dati confermati.
+{
+ const {revisiona}=require("../agenda-editoriale.js");
+ const examples=[
+  [{titolo:"Concerto di Largo Ariosto del 5 gennaio 2027, ci sarà Anna Tatangelo",citta:"Barletta",luogo:"Largo Ariosto",dataInizio:"2027-01-05",dataFine:"2027-01-05",fonteUrl:"https://www.barlettaviva.it/notizie/concerto-di-largo-ariosto-del-5-gennaio-ci-sara-anna-tatangelo/",costo:"Non specificato nella fonte"},"Ore 20:00","Non specificato nella fonte","https://barlettaviva.it/notizie/concerto-dell-epifania-a-barletta-un-area-riservata-alle-persone-con-disabilita/"],
+  [{titolo:"Questione di Feeling",citta:"Barletta",luogo:"Teatro Curci",dataInizio:"2027-02-28",dataFine:"2027-02-28",fonteUrl:"https://iltaccodibacco.it/puglia/eventi/331499.html",costo:"A pagamento",indirizzoMappa:"Teatro Curci, Corso Vittorio Emanuele II, 72, Barletta"},"Ore 18:30 · Apertura porte 18:00","Da 16 €","https://www.pugliaculture.it/evento/questione-di-feeling/"]
+ ];
+ for(const [fixture,ora,costo,fonte] of examples){const out=revisiona(fixture).ev;assert.equal(out.dataTesto,ora);assert.equal(out.costo,costo);assert.equal(out.fonteSecondaria,fonte);assert.equal(u.id(out),u.id(fixture));assert.equal(out.fonteUrl,fixture.fonteUrl);assert.equal(out.locandinaUrl,undefined);assert.deepEqual(revisiona(out).ev,out);for(const q of [{...fixture,dataFine:"2027-12-31"},{...fixture,citta:"Trani"},{...fixture,luogo:"Altro"},{...fixture,fonteUrl:"https://example.com/"},{...fixture,titolo:"Altro"}])assert.deepEqual(revisiona(q).ev,q)}
+ assert.match(revisiona(examples[0][0]).ev.descrizione,/20 posti.*via Giovanni Battista Calò/);assert.match(revisiona(examples[1][0]).ev.indirizzoMappa,/71, Barletta/);
+}
 // Locandine originali verificabili: nessun'altra data, sede o fonte eredita l'immagine.
 {
  const {revisiona}=require("../agenda-editoriale.js");
