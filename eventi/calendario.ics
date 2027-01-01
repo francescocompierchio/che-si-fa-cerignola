@@ -902,6 +902,21 @@ URL:https://chesifacerignola.it/eventi/barletta-2027-01-04-peppe-iodice-ho-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-01-04-bentornati-al-sud@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:BENTORNATI AL SUD – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:lunedì 4 gennaio 2027 · Orario da confermare\nBENTORNATI AL S
+ UD presso Roma Teatro Cinema E… (Cerignola).\nAccesso: 8\,00 €\nVerifi
+ ca variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/e
+ venti/cerignola-2027-01-04-bentornati-al-sud.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-04-bentornati-al-s
+ ud.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-01-04-natale-a-palazzo-laboratori-per-bambini-e-famiglie
  @chesifacerignola
 DTSTAMP:20270101T000000Z

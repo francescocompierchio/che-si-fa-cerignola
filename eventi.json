@@ -547,6 +547,20 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/342072.html"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "BENTORNATI AL SUD",
+    "dataTesto": "Lun 04 Gen 2027",
+    "dataInizio": "2027-01-04",
+    "dataFine": "2027-01-04",
+    "luogo": "Roma Teatro Cinema E…",
+    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
+    "costo": "€8,00",
+    "descrizione": "BENTORNATI AL SUD presso Roma Teatro Cinema E… (Cerignola).",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=bentornati-al-sud&occurrence=2027-01-01"
+  },
+  {
     "locandinaUrl": "https://puglia.piazzainfesta.it/locandina/30346",
     "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
@@ -789,7 +803,6 @@
     "raccoltaAutomatica": true
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
     "categoria": "Locali & Serate",
@@ -801,7 +814,8 @@
     "indirizzoMappa": "COPA PAN PUB, Bisceglie",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=15&eventid=201392"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=15&eventid=201392",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/01/331471_20260925_172849.jpg",
