@@ -227,6 +227,23 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
    if(dest&&!files[path]&&!alias.some(x=>x.path===path)&&(coppia.sempreAlias||seen.has(coppia.rinvia[2])||precedenti.includes(path.slice(7))))
      alias.push({path,canonical:dest.url,title:CsfEventTools.titoloVisibile(dest.ev)});
  }
+ // Il corso di tango era erroneamente pubblicato come intervallo giornaliero.
+ // Non cambiare il vecchio URL e non scegliere automaticamente una lezione passata.
+ {
+   const path="eventi/cerignola-2027-01-14-corso-di-tango-argentino.html";
+   if(!files[path]){
+     const fonte="https://romateatrocinema.it/?mec-events=corso-di-tango-argentino&occurrence=2027-01-13";
+     const lezioni=rows.filter(x=>x.ev.fonteUrl===fonte&&x.ev.citta==="Cerignola"&&
+       slug(x.ev.titolo)==="corso-di-tango-argentino"&&x.ev.dataInizio===x.ev.dataFine&&x.ev.dataInizio>=oggi)
+       .sort((a,b)=>a.ev.dataInizio.localeCompare(b.ev.dataInizio));
+     const prossima=lezioni[0];
+     files[path]=layout("Corso di tango argentino · Calendario corretto",
+       "Il corso si svolge in appuntamenti settimanali, non tutti i giorni.",base+path,
+       '<h1>Corso di tango argentino</h1><p>Il vecchio intervallo non rappresentava le singole lezioni.</p>'+
+       (prossima?'<p><a href="'+esc(prossima.url)+'">Prossima lezione in agenda · '+esc(quando(prossima.ev))+'</a></p>':'<p>Consulta la fonte per eventuali nuovi appuntamenti.</p>')+
+       '<p><a href="'+esc(fonte)+'">Fonte Roma Teatro</a> · <a href="'+base+'eventi/cerignola.html">Agenda di Cerignola</a></p>',"","",false);
+   }
+ }
  // URL già condivisi per le due rettifiche del 22 dicembre, anche dopo un nuovo ciclo.
  for(const [oldId,newId,fonte] of [
    ["foggia-2026-12-31-capodanno-in-piazza-cavour-musica-e-dj-set","foggia-2026-12-30-salmo-dj-set-concerto-di-fine-anno","https://www.pmeventiconcerti.it/eventi_2025/salmo-dj-set-foggia-30-dicembre-2026/"],
