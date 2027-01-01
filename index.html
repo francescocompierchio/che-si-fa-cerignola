@@ -2314,6 +2314,49 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       main .nav-shortcuts #home-shortcut[hidden]{display:none}
     }
   </style>
+  <style>
+    /* Rifinitura di prodotto: gerarchia e superfici, senza nascondere o spostare comandi. */
+    html[data-csf-theme="light"] body{
+      background:linear-gradient(180deg,#e6eefb 0,#f4f6fb 360px,#f4f6fb 100%) fixed;
+    }
+    html[data-csf-theme="light"] main .nav-shortcuts :is(#btn-share-home,#btn-add-home){
+      background:#fbfcff;color:#193761;border-color:#c3d2e7;box-shadow:none;
+    }
+    html[data-csf-theme="dark"] main .nav-shortcuts :is(#btn-share-home,#btn-add-home){
+      background:var(--agenda-panel);color:var(--agenda-ink);border-color:var(--agenda-line);box-shadow:none;
+    }
+    html[data-csf-theme] main .nav-shortcuts :is(.nav-tool,.csf-play-home){border-radius:12px;box-shadow:none}
+    html[data-csf-theme="light"] main #csf-tonight{
+      background:#eef4ff;border-color:#c3d4ee;border-left:4px solid #267967;
+      box-shadow:0 2px 6px #1639670b;
+    }
+    html[data-csf-theme="dark"] main #csf-tonight{box-shadow:none}
+    html[data-csf-theme="light"] main .smart-filters-row button.smart-filter-btn[data-smart-filter]:not(.active){
+      background:#f9fbff;border-color:#c6d5e9;box-shadow:none;
+    }
+    html[data-csf-theme="light"] #events-container details:not(.is-featured){
+      background:#fff;box-shadow:0 2px 8px #1639670e,0 1px 2px #1639670c;
+    }
+    html[data-csf-theme="dark"] #events-container details:not(.is-featured){box-shadow:0 2px 8px #0002}
+    html[data-csf-theme] #events-container details.is-featured{box-shadow:inset 3px 0 #deb86e,0 3px 10px #102c2c24}
+    html[data-csf-theme="light"] #events-container details:not(.is-featured) summary .summary-info b.csf-date-time{
+      background:#edf3fd;color:#163d76;
+    }
+    html[data-csf-theme] #events-container details[open]{border-color:#87a6ce}
+    html[data-csf-theme] #events-container details.is-featured[open]{border-color:#deb86e}
+    @media(max-width:600px){
+      main .nav-shortcuts{gap:8px;margin-bottom:7px}
+      main #csf-tonight{padding-block:6px;margin-bottom:7px}
+      .smart-filters{margin-bottom:5px}
+      .csf-home-options{gap:5px;margin-bottom:3px}
+      .csf-events-heading{margin-bottom:2px}
+      #csf-list-composition{margin-bottom:0}
+      #csf-list-composition summary{min-height:44px;padding-block:2px}
+      #events-container{gap:11px;margin-top:0}
+      html[data-csf-theme] #events-container>details{border-radius:17px}
+      html[data-csf-theme] .mobile-dock{box-shadow:0 3px 14px #102c5860}
+    }
+  </style>
 </head>
 <body>
 
