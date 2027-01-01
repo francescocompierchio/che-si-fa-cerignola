@@ -7,6 +7,7 @@ from datetime import datetime, timezone, timedelta
 from urllib.request import Request, urlopen
 from urllib.error import URLError
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ATTIVI={"queued","in_progress","pending","waiting","requested"}
 SOGLIA=timedelta(minutes=90)
@@ -56,8 +57,12 @@ def allarmi_raccolta(runs,now):
         return "Due raccolte consecutive non riuscite: controllare i log."
     successi=[data(r.get("updated_at") or r.get("created_at")) for r in completati if r.get("conclusion")=="success"]
     successi=[t for t in successi if t is not None and t.tzinfo is not None]
+    if completati and not successi:
+        return "Nessuna raccolta riuscita nello storico disponibile."
     if successi and now-max(successi)>timedelta(hours=3):
         return "Nessuna raccolta riuscita nelle ultime tre ore."
+    if rilevanti and rilevanti[0].get("conclusion") not in {"success", "timed_out"}:
+        return "Ultima raccolta fallita: controllare i log; nessun recupero forzato."
     return ""
 
 def api(path,body=None):
@@ -69,7 +74,7 @@ def api(path,body=None):
         raw=r.read(2_000_000)
         return json.loads(raw) if raw else {}
 
-def verifica_archivio():
+def verifica_archivio(now=None):
     request=Request(SITE+"eventi.json",headers={"User-Agent":"CheSiFa-Guardiano","Cache-Control":"no-cache"})
     with urlopen(request,timeout=15) as r:
         if r.status!=200:
@@ -77,9 +82,9 @@ def verifica_archivio():
         rows=json.loads(r.read(5_000_000))
     if not isinstance(rows,list) or any(not isinstance(x,dict) for x in rows):
         raise ValueError("Archivio non valido")
-    oggi=datetime.now(timezone.utc).date().isoformat()
+    oggi=(now or datetime.now(timezone.utc)).astimezone(ZoneInfo("Europe/Rome")).date().isoformat()
     eventi=[x for x in rows if x.get("tipoContenuto")=="evento" and x.get("dataFine",x.get("dataInizio",""))>=oggi]
-    return {"eventi":len(eventi),"cerignola":sum(x.get("citta")=="Cerignola" for x in eventi),"serateCerignola":sum(x.get("citta")=="Cerignola" and x.get("categoria")=="Locali & Serate" for x in eventi)}
+    return {"eventiScaduti":sum(x.get("tipoContenuto")=="evento" and x.get("dataFine",x.get("dataInizio",""))<oggi for x in rows),"eventi":len(eventi),"cerignola":sum(x.get("citta")=="Cerignola" for x in eventi),"serateCerignola":sum(x.get("citta")=="Cerignola" and x.get("categoria")=="Locali & Serate" for x in eventi)}
 
 def verifica_community(now,note,allarmi):
     stato=api(COMMUNITY)
@@ -102,8 +107,10 @@ def main():
     note=[]
     allarmi=[]
     try:
-        stats=verifica_archivio()
+        stats=verifica_archivio(now)
         note.append("Archivio pubblico raggiungibile e JSON valido: "+json.dumps(stats,ensure_ascii=False))
+        if not stats["eventi"]:
+            allarmi.append("Archivio pubblico senza eventi attuali: verifica richiesta; nessuna cancellazione.")
     except (URLError,ValueError,TimeoutError,OSError) as exc:
         note.append("Attenzione: archivio pubblico non verificabile ("+type(exc).__name__+"). Nessuna cancellazione.")
         allarmi.append("Archivio pubblico non verificabile.")
@@ -119,6 +126,8 @@ def main():
             avviso=allarmi_raccolta(runs,now)
             if avviso:
                 allarmi.append(avviso)
+            elif action in {"storico_insufficiente","stato_incerto","errore_da_diagnosticare"}:
+                allarmi.append("Raccolta da verificare: "+action)
             if action=="recupera" and os.environ.get("GITHUB_EVENT_NAME")=="schedule":
                 # Ricontrolla immediatamente prima del dispatch; niente replay di vecchi commit.
                 runs=api(WORKFLOW+"/runs?branch=main&per_page=30").get("workflow_runs",[])
