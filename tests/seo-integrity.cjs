@@ -122,6 +122,39 @@ assert.ok(u.tonight({...eveningSample,dataFine:"2026-12-05",descrizione:"Tutte l
       "fonteUrl": "https://www.foggiareporter.it/merignola-al-mercadante-tre-serate-gratuite-di-cabaret.html"
     },
     "https://www.teatromercadantecerignola.it/wp-content/uploads/2026/12/mercadante-che-ride-3-maria-pia-timo-6-gennaio.png"
+  ],
+  [
+    {
+      "titolo": "Gran Concerto d’Inizio Anno al Polo Museale di Trani",
+      "citta": "Trani",
+      "luogo": "Polo Museale di Trani",
+      "dataInizio": "2027-01-02",
+      "dataFine": "2027-01-02",
+      "fonteUrl": "https://www.traniviva.it/notizie/gran-concerto-d-inizio-anno-al-polo-museale-di-trani/"
+    },
+    "https://www.diyticket.it/events_img/DIY-GranConcertodiInizioAnno27-600x400.jpg"
+  ],
+  [
+    {
+      "titolo": "La Notte dei 90 Numeri – Umberto Sardella e Luigia Caringella",
+      "citta": "Trani",
+      "luogo": "Polo Museale di Trani",
+      "dataInizio": "2027-01-05",
+      "dataFine": "2027-01-05",
+      "fonteUrl": "https://www.diyticket.it/events/Arte/35916/la-notte-dei-90-numeri"
+    },
+    "https://www.diyticket.it/events_img/DIY-LanottedeiNovantaNumeri27-600x400.jpg"
+  ],
+  [
+    {
+      "titolo": "DJ Tennis – Around Us x Iterum",
+      "citta": "Bisceglie",
+      "luogo": "Divine Club - Invernale",
+      "dataInizio": "2027-01-05",
+      "dataFine": "2027-01-06",
+      "fonteUrl": "https://www.ticketsms.it/event/Around-Us-X-Iterum-Dj-Tennis-Bisceglie-Divine-Club-Invernale-05-01-2027"
+    },
+    "https://rivieradisco.it/wp-content/uploads/2026/12/48cdafa9-d846-4afe-8cf8-4778b14270f5.jpg"
   ]
 ];
  for(const [e,url] of fixture){
@@ -286,6 +319,66 @@ const dopo=genera(ny,[],"2027-01-02",["hub-capodanno.html"]);
 assert.ok(dopo[nyPath].includes('content="noindex,follow"'));
 assert.ok(!dopo["sitemap.xml"].includes(nyPath));
 assert.ok(!dopo[nyPath].includes("Pranzo di Capodanno"));
+// Weekend: un range che finisce domani non prova un nuovo inizio domani.
+// Le date incerte e le notti partite ieri restano consultabili senza promozione.
+{
+ const campione=[
+  {titolo:"Menu alternativo – giorno da confermare",luogo:"Ristorante prova",dataInizio:"2026-12-31",dataFine:"2027-01-01",dataTesto:"31 Dic 2026 oppure 1 Gen 2027 · Giorno e orario da confermare"},
+  {titolo:"Concerto di Capodanno – prova Corato",luogo:"Piazza prova",dataInizio:"2026-12-31",dataFine:"2027-01-01",dataTesto:"31/12 dalle 22:30 · Concerto dopo la mezzanotte"},
+  {titolo:"Capodanno in piazza – programma in aggiornamento",luogo:"Piazza seconda",dataInizio:"2026-12-31",dataFine:"2027-01-01",dataTesto:"Gio 31 Dic 2026 · Orario da annunciare",descrizione:"Concerto di San Silvestro, data confermata e orario da annunciare."},
+  {titolo:"Veglione con termine documentato",luogo:"Sala prima",dataInizio:"2026-12-31",dataFine:"2027-01-01",dataTesto:"Ore 21:00–04:00"},
+  {titolo:"Veglione con ripetizioni",luogo:"Sala seconda",dataInizio:"2026-12-31",dataFine:"2027-01-01",dataTesto:"31 Dic 2026 · ogni sera dalle 21:00 alle 03:00"},
+  {titolo:"Programma due giornate di spettacoli",luogo:"Teatro prova",dataInizio:"2026-12-31",dataFine:"2027-01-01",dataTesto:"31 Dic e 1 Gen · due giornate"},
+  {titolo:"Escursione su tre giorni",luogo:"Valle prova",dataInizio:"2026-12-31",dataFine:"2027-01-02",dataTesto:"Tre giorni dal 31 dicembre al 2 gennaio"},
+  {titolo:"Pranzo di Capodanno del primo gennaio",luogo:"Ristorante secondo",dataInizio:"2027-01-01",dataFine:"2027-01-01",dataTesto:"Ore 13:00"},
+  {titolo:"Mario – concerto del primo gennaio",luogo:"Corso prova",dataInizio:"2027-01-01",dataFine:"2027-01-01",dataTesto:"Ore 20:30"}
+ ].map((e,i)=>({...ev,tipoContenuto:"evento",citta:"Cerignola",categoria:"Locali & Serate",fonteUrl:"https://example.test/notturno/"+i,descrizione:"Evento di prova, informazioni dalla fonte.",...e}));
+ let canoniche;
+ const pagine=genera(campione,[],"2027-01-01",[],[],[],rows=>{canoniche=rows;},"2027-01-01T11:19:00+01:00"),weekendHtml=pagine["eventi/weekend.html"],agendaHtml=pagine["eventi/index.html"];
+ const path=e=>"eventi/"+u.id(e)+".html";
+ const scheda=(html,e)=>html.match(new RegExp('<li><a href="'+base.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+path(e).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+'"><strong>[\\s\\S]*?</li>'))?.[0]||"";
+ for(const e of campione.slice(0,4)){
+   assert.ok(!weekendHtml.includes(base+path(e)),"Non raccomandare "+e.titolo);
+   assert.ok(pagine[path(e)]?.includes('rel="canonical" href="'+base+path(e)+'"'),"Conserva permalink "+e.titolo);
+   assert.ok(pagine["sitemap.xml"].includes(base+path(e)));
+   assert.ok(scheda(agendaHtml,e),"Conserva scheda nell'agenda generale");
+ }
+ for(const e of campione.slice(4))assert.ok(scheda(weekendHtml,e),"Conserva "+e.titolo);
+ assert.match(scheda(agendaHtml,campione[0]),/Data da confermare/);
+ assert.match(scheda(agendaHtml,campione[0]),/data-time=""/);
+ assert.doesNotMatch(scheda(agendaHtml,campione[0]),/In corso/);
+ assert.match(scheda(agendaHtml,campione[1]),/data-time="2026-12-31T22:30"/);
+ assert.doesNotMatch(scheda(agendaHtml,campione[1]),/2027-01-01T22:30/);
+ assert.match(scheda(agendaHtml,campione[1]),/Fine non confermata/);
+ assert.match(scheda(agendaHtml,campione[2]),/data-time="2026-12-31"/);
+ assert.match(agendaHtml,/Date da confermare o appuntamenti previsti in precedenza/);
+ assert.equal(canoniche.length,campione.length);
+ const aOra=ora=>genera(campione,[],"2027-01-01",[],[],[],null,"2027-01-01T"+ora+":00+01:00")["eventi/weekend.html"];
+ const notte=aOra("03:59"),fine=aOra("04:00"),primaMattina=aOra("05:59"),mattina=aOra("06:00");
+ assert.ok(scheda(notte,campione[3]),"La notte con termine 04:00 resta visibile alle 03:59");
+ assert.ok(!scheda(fine,campione[3]),"La stessa notte scade alle 04:00");
+ assert.ok(!scheda(notte,campione[0]),"Data incerta mai promossa");
+ for(const e of campione.slice(1,3)){assert.ok(scheda(primaMattina,e),"Fine ignota non presume conclusione prima delle 06");assert.ok(!scheda(mattina,e),"Dalle 06 esclude le proposte iniziate ieri");}
+ for(const e of campione.slice(4))assert.ok(scheda(mattina,e),"Non nascondere repliche o vere date di gennaio");
+ assert.ok(scheda(genera(campione,[],"2027-01-01")["eventi/weekend.html"],campione[3]),"Senza orologio non anticipa la chiusura");
+ const pubblico=require("../scripts/genera-archivio-pubblico.cjs");
+ const primaOra=pubblico.prepara(campione,[],[],"2027-01-01",[],[],[],"2027-01-01T03:59:00+01:00");
+ const dopoOra=pubblico.prepara(campione,[],[],"2027-01-01",[],[],[],"2027-01-01T11:19:00+01:00");
+ assert.equal(primaOra.numeroEventi,campione.length);
+ assert.equal(dopoOra.numeroEventi,campione.length);
+ for(const nome of ["eventi/agenda.json","sitemap.xml","eventi/feed.xml","eventi/serate.xml","eventi/calendario.ics","eventi/calendario-cerignola.ics","eventi/calendario-serate.ics"])assert.equal(primaOra.pagine[nome],dopoOra.pagine[nome],nome);
+ assert.deepEqual(primaOra.feed,dopoOra.feed);
+ const htmlVerifica=dopoOra.pagine["eventi/weekend.html"],cardVerifica=scheda(htmlVerifica,campione[4]);
+ assert.ok(cardVerifica);
+ const verificaWeekend=html=>pubblico.verifica({...dopoOra.pagine,"eventi/weekend.html":html},dopoOra.feed,"2027-01-01","2027-01-01T11:19:00+01:00");
+ assert.throws(()=>verificaWeekend(htmlVerifica.replace(cardVerifica,"")),/weekend.html/,"Un evento reale mancante deve fallire");
+ assert.throws(()=>verificaWeekend(htmlVerifica.replace(cardVerifica,cardVerifica+cardVerifica)),/weekend.html/,"Un duplicato deve fallire");
+ assert.throws(()=>verificaWeekend(htmlVerifica.replace(/data-csf-current-count>\d+ eventi pubblicati\./,"data-csf-current-count>999 eventi pubblicati.")),/Conteggio weekend incoerente/,"Un conteggio falso deve fallire");
+ const edizione={...campione[1],dataInizio:"2027-12-31",dataFine:"2028-01-01",dataTesto:"31/12 dalle 22:30 · Concerto dopo la mezzanotte"};
+ assert.ok(scheda(genera([edizione],[],"2027-12-30")["eventi/weekend.html"],edizione),"La prossima edizione è in programma prima del suo inizio");
+ assert.ok(!scheda(genera([edizione],[],"2028-01-01",[],[],[],null,"2028-01-01T06:00:00+01:00")["eventi/weekend.html"],edizione),"La prossima edizione non ridiventa una nuova proposta il giorno dopo");
+}
+
 const empty=genera([],[],"2026-11-24",["hub-serate.html"]);
 assert.ok(empty["eventi/hub-serate.html"].includes('content="noindex,follow"'));
 assert.ok(!empty["sitemap.xml"].includes("hub-serate.html"));

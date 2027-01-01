@@ -51,6 +51,23 @@
       cards:[...list.children].filter(el=>el.querySelector("[data-csf-card]"))
     })).filter(g=>g.cards.length);
     const all=groups.flatMap(g=>g.cards),result=document.createElement("ul");
+    const mode=form.dataset.mode,weekend=mode==="weekend";
+    const clockRoma=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"});
+    const hourRoma=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",hour:"2-digit",hourCycle:"h23"});
+    const dati=card=>card.querySelector("[data-csf-card]").dataset;
+    const istante=()=>{
+      const now=new Date();return {ms:now.getTime(),day:clockRoma.format(now),hour:Number(hourRoma.format(now))};
+    };
+    const archiviata=(card,now)=>{
+      const d=dati(card);
+      if(d.archive==="true")return true;
+      if(d.nightEnd&&Number.isFinite(Date.parse(d.nightEnd)))return Date.parse(d.nightEnd)<=now.ms;
+      // Per una notte senza orario finale questo è solo il limite delle
+      // proposte, non una conferma che il locale abbia chiuso.
+      return !!d.nightDay&&(now.day>d.nightDay||(now.day===d.nightDay&&now.hour>=6));
+    };
+    const impronta=now=>all.map(card=>archiviata(card,now)?"1":"0").join("");
+    let ultimaImpronta="";
     result.className="cards";result.hidden=true;panel.after(result);panel.hidden=false;
     const value=name=>form.elements.namedItem(name)?.value||"";
     const metric=(card,key)=>{
@@ -60,8 +77,14 @@
     function update(){
       const zone=value("zona"),day=value("giorno"),city=value("citta"),cat=value("categoria"),type=value("tipo"),sort=value("ordine");
       const free=Boolean(form.elements.namedItem("gratis")?.checked),active=Boolean(zone||day||city||cat||type||sort||free);
-      const filtered=all.filter(el=>{
-        const d=el.querySelector("[data-csf-card]").dataset;
+      const now=istante();ultimaImpronta=impronta(now);
+      const disponibili=all.filter(card=>!archiviata(card,now));
+      // L'archivio resta leggibile nella lista generale senza filtri;
+      // non entra mai nelle proposte o nei risultati filtrati.
+      const visibile=card=>!archiviata(card,now)||(!active&&!weekend&&dati(card).archive==="true");
+      const leggibili=all.filter(visibile);
+      const filtered=leggibili.filter(el=>{
+        const d=dati(el);
         const km=metric(el,"distance");
         if(zone==="locale"&&km!==0||zone==="vicino"&&km>25||zone==="raggio"&&km>50||zone==="esterno"&&d.out!=="true")return false;
         return (!day||(d.start<=day&&d.end>=day))&&(!city||d.city===city)&&(!cat||(cat==="Locali & Serate"?d.evening==="true":d.category===cat))&&(!type||d.type.split(" ").includes(type))&&(!free||d.price==="0");
@@ -71,7 +94,7 @@
         return av===bv?0:av<bv?-1:1;
       });
       for(const card of all){
-        card.hidden=false;
+        card.hidden=!visibile(card);
         card.querySelector(".csf-series-links")?.remove();
       }
       const series=new Map();
@@ -81,7 +104,7 @@
         // I singoli appuntamenti del giorno (anche due tappe dello stesso tour)
         // restano indipendenti. Le date future della serie rimangono raggruppate.
         const today=form.dataset.today;
-        if(!id||day||(today&&d.start<=today&&d.end>=today))continue;
+        if(d.archive==="true"||!id||day||(today&&d.start<=today&&d.end>=today))continue;
         if(!series.has(id)){series.set(id,card);continue;}
         const first=series.get(id);
         let links=first.querySelector(".csf-series-links");
@@ -102,15 +125,20 @@
       if(active){
         result.replaceChildren(...filtered);
         result.hidden=!filtered.length;
-        status.textContent=filtered.length+(filtered.length===1?" risultato filtrato su ":" risultati filtrati su ")+all.length+" eventi"+(filtered.length?".":". Prova a cambiare o azzerare i filtri.")+(sort==="price"?" · Prezzi non confrontabili in fondo.":"");
+        status.textContent=filtered.length+(filtered.length===1?" risultato filtrato su ":" risultati filtrati su ")+disponibili.length+" eventi"+(filtered.length?".":". Prova a cambiare o azzerare i filtri.")+(sort==="price"?" · Prezzi non confrontabili in fondo.":"");
       }else{
         for(const group of groups)group.list.append(...group.cards);
         result.replaceChildren();result.hidden=true;
-        status.textContent=all.length+" eventi pubblicati.";
+        status.textContent=(weekend?disponibili.length:leggibili.length)+" eventi pubblicati.";
+      }
+      if(weekend){
+        const count=document.querySelector("[data-csf-current-count]");if(count)count.textContent=disponibili.length+" eventi pubblicati.";
+        const share=document.getElementById("csf-share-weekend");
+        if(share){const scaduti=all.some(card=>archiviata(card,now));share.disabled=scaduti;share.title=scaduti?"Riapri la pagina per condividere il programma aggiornato.":"";}
       }
       if(filtered.some(card=>card.hidden))status.textContent+=" "+filtered.filter(card=>!card.hidden).length+" schede: le altre date delle serie sono raggruppate.";
       if(zone&&city){
-        const sameCity=all.filter(el=>el.querySelector("[data-csf-card]").dataset.city===city);
+        const sameCity=disponibili.filter(el=>dati(el).city===city);
         const compatible=sameCity.some(el=>{const km=metric(el,"distance"),d=el.querySelector("[data-csf-card]").dataset;return zone==="locale"?km===0:zone==="vicino"?km<=25:zone==="raggio"?km<=50:zone==="esterno"?d.out==="true":true;});
         if(sameCity.length&&!compatible)status.textContent="Zona e città sono incompatibili: "+city+" non appartiene alla zona selezionata. Modifica uno dei due filtri; entrambe le selezioni sono conservate.";
       }
@@ -124,6 +152,12 @@
       update();
     });
     update();
+    if(all.some(card=>dati(card).nightEnd||dati(card).nightDay)){
+      const aggiornaScadenze=()=>{if(!document.hidden&&impronta(istante())!==ultimaImpronta)update();};
+      setInterval(aggiornaScadenze,60000);
+      document.addEventListener("visibilitychange",aggiornaScadenze);
+      window.addEventListener("pageshow",aggiornaScadenze);
+    }
   }
   const countdown=document.querySelector("[data-csf-countdown]");
   if(countdown){

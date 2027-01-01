@@ -800,6 +800,61 @@ async function verificaFiltriListeStatiche(browser){
   }finally{await page.close();}
 }
 
+async function verificaScadenzaListeStatiche(browser){
+  const genera=require("../genera_pagine_eventi.js"),sito="https://chesifacerignola.it/";
+  const campione=[
+    {titolo:"Notte con fine documentata",luogo:"Sala A",dataInizio:"2026-12-31",dataFine:"2027-01-01",dataTesto:"Ore 21:00–04:00"},
+    {titolo:"Cenone di ieri con fine ignota",luogo:"Sala B",dataInizio:"2026-12-31",dataFine:"2027-01-01",dataTesto:"Gio 31 Dic 2026 · Orario da confermare"},
+    {titolo:"Menù giorno da confermare",luogo:"Sala C",dataInizio:"2026-12-31",dataFine:"2027-01-01",dataTesto:"31 Dic 2026 oppure 1 Gen 2027 · Giorno e orario da confermare"},
+    {titolo:"Pranzo di Capodanno",luogo:"Sala D",dataInizio:"2027-01-01",dataFine:"2027-01-01",dataTesto:"Ore 13:00"},
+    {titolo:"Veglione con repliche",luogo:"Sala E",dataInizio:"2026-12-31",dataFine:"2027-01-01",dataTesto:"Ogni sera dalle 21:00 alle 03:00"},
+    {titolo:"Concerto del primo gennaio",luogo:"Sala F",dataInizio:"2027-01-01",dataFine:"2027-01-01",dataTesto:"Ore 20:30"}
+  ].map((e,i)=>({...e,citta:"Cerignola",categoria:"Locali & Serate",tipoContenuto:"evento",fonteUrl:"https://example.test/ora/"+i}));
+  let pages=genera(campione,[],"2027-01-01",[],[],[],null,"2027-01-01T03:59:00+01:00");
+  const p=await browser.newPage({serviceWorkers:"block",viewport:{width:393,height:852},timezoneId:"America/Los_Angeles"});
+  try{
+    await p.route("**/*",route=>{
+      const url=new URL(route.request().url()),path=url.pathname.slice(1);
+      if(url.origin+"/"!==sito)return route.abort();
+      if(["event-page.js","agenda-ui.js","agenda.css"].includes(path))return route.fulfill({path});
+      if(pages[path])return route.fulfill({contentType:"text/html",body:pages[path]});
+      return route.abort();
+    });
+    const cards=()=>p.locator("main > .cards:visible > li:visible > a > strong").allTextContents();
+    const setOra=ora=>p.clock.setFixedTime(new Date("2027-01-01T"+ora+":00+01:00"));
+    const resume=()=>p.evaluate(()=>window.dispatchEvent(new PageTransitionEvent("pageshow",{persisted:true})));
+    await setOra("03:59");
+    await p.goto(sito+"eventi/weekend.html");
+    assert.ok((await cards()).includes(campione[0].titolo));
+    assert.ok((await cards()).includes(campione[1].titolo));
+    assert.ok(!(await cards()).includes(campione[2].titolo));
+    await p.locator('[name="giorno"]').selectOption("2027-01-01");
+    await setOra("04:00");await resume();
+    assert.ok(!(await cards()).includes(campione[0].titolo));
+    assert.ok((await cards()).includes(campione[1].titolo));
+    assert.ok(await p.locator("#csf-share-weekend").isDisabled());
+    await setOra("05:59");await resume();assert.ok((await cards()).includes(campione[1].titolo));
+    await setOra("06:00");await resume();assert.ok(!(await cards()).includes(campione[1].titolo));
+    await p.locator('[data-csf-list-filters] button[type="reset"]').click();
+    assert.deepEqual((await cards()).sort(),campione.slice(3).map(e=>e.titolo).sort());
+    assert.match(await p.locator("[data-csf-current-count]").innerText(),/3 eventi/);
+    // La pagina rimasta aperta non riporta gli scaduti col cambio dei filtri.
+    await p.locator('[name="ordine"]').selectOption("time");
+    assert.deepEqual((await cards()).sort(),campione.slice(3).map(e=>e.titolo).sort());
+    // Dopo la rigenerazione lo storico resta consultabile, ma non nei filtri.
+    pages=genera(campione,[],"2027-01-01",[],[],[],null,"2027-01-01T11:19:00+01:00");
+    await setOra("11:19");
+    await p.goto(sito+"eventi/index.html");
+    for(const ev of campione.slice(0,3))assert.ok((await cards()).includes(ev.titolo));
+    await p.locator('[name="citta"]').selectOption("Cerignola");
+    assert.deepEqual((await cards()).sort(),campione.slice(3).map(e=>e.titolo).sort());
+    await p.locator('[data-csf-list-filters] button[type="reset"]').click();
+    for(const ev of campione.slice(0,3))assert.ok((await cards()).includes(ev.titolo));
+    assert.equal(await p.locator("main > h2").filter({hasText:"Date da confermare o appuntamenti previsti in precedenza"}).count(),1);
+    console.log("OK liste statiche: orario Roma, 04/06, pagina aperta, filtri, archivio e condivisione.");
+  }finally{await p.close();}
+}
+
 async function verificaScadenzaNotturni(browser){
   const base="http://127.0.0.1:8765/", rows=[
     {titolo:"Gran Gala Notturno Ignoto",dataInizio:"2026-12-31",dataFine:"2027-01-01",dataTesto:"Gio 31 Dic 2026 · Cenone e DJ set · Orario da confermare",inEvidenza:true},
@@ -2349,6 +2404,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await verificaPrimoRendering(browser);
     await verificaStaseraCerignola(browser, errors);
     await verificaAgendaPubblica(browser);
+    await verificaScadenzaListeStatiche(browser);
     await verificaFiltriListeStatiche(browser);
     await verificaSport(browser);
     await verificaAnalytics(browser);

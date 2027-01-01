@@ -58,7 +58,7 @@ function stessiUrl(nome,attesi,effettivi){
   if(set.size!==effettivi.length||set.size!==attesi.length||attesi.some(u=>!set.has(u)))
     throw Error("Archivio incoerente o duplicato in "+nome);
 }
-function verifica(pagine,feed,oggi){
+function verifica(pagine,feed,oggi,riferimento=null){
   const eventi=JSON.parse(pagine["eventi/agenda.json"]);
   const urls=eventi.map(urlEvento);
   if(tools.dedup(eventi).length!==eventi.length)throw Error("Evento duplicato nella home");
@@ -78,7 +78,11 @@ function verifica(pagine,feed,oggi){
   const locali=eventi.filter(e=>tools.slug(e.citta)==="cerignola"),serate=eventi.filter(tools.evening);
   elenchi("cerignola.html",locali);
   const [ven,dom]=tools.weekend(oggi);
-  elenchi("weekend.html",eventi.filter(e=>tools.overlaps(e,oggi>ven?oggi:ven,dom)));
+  const {proponibile}=genera.politicaProposte(oggi,riferimento);
+  const weekend=eventi.filter(e=>proponibile(e)&&tools.overlaps(e,oggi>ven?oggi:ven,dom));
+  elenchi("weekend.html",weekend);
+  if(!pagine["eventi/weekend.html"].includes('<p data-csf-current-count>'+weekend.length+' eventi pubblicati.</p>'))
+    throw Error("Conteggio weekend incoerente");
   const temi={serate:tools.evening,concerti:e=>/musica|concert/.test(tools.slug(e.categoria)),
     sagre:e=>/sagr|food/.test(tools.slug(e.categoria)),famiglie:e=>/famigli|bambin/.test(tools.slug(e.categoria)),
     escursioni:e=>/natura|escursion/.test(tools.slug(e.categoria))};
@@ -99,7 +103,7 @@ function verifica(pagine,feed,oggi){
   }
   return eventi.length;
 }
-function prepara(automatici,editoriali,esperienze,oggi,precedenti,registro,manuali){
+function prepara(automatici,editoriali,esperienze,oggi,precedenti,registro,manuali,riferimento=null){
   let canonici;
   // Una data completa e coincidente nella prima frase può documentare l'ora.
   // Non usare numeri isolati, date di altri anni né orari multipli.
@@ -113,7 +117,7 @@ function prepara(automatici,editoriali,esperienze,oggi,precedenti,registro,manua
     const ora=testo.slice(giorno.length).match(/^,?\s+(?:a partire dalle |alle )?ore ([01]?\d|2[0-3]):([0-5]\d)\b(?!\s*(?:circa|da confermare))/);
     return ora?{...e,dataTesto:(e.dataTesto?e.dataTesto+" · ":"")+"Ore "+ora[1].padStart(2,"0")+":"+ora[2]}:e;
   });
-  const pagine=genera(arricchiti,editoriali,oggi,precedenti,registro,manuali,rows=>{canonici=rows;});
+  const pagine=genera(arricchiti,editoriali,oggi,precedenti,registro,manuali,rows=>{canonici=rows;},riferimento);
   // Stessa selezione canonica per agenda, sitemap, calendario e feed;
   // le esperienze senza data rimangono un contenuto distinto.
   if(!Array.isArray(canonici))throw Error("Selezione canonica assente");
@@ -124,7 +128,7 @@ function prepara(automatici,editoriali,esperienze,oggi,precedenti,registro,manua
   }
   const feed=territori.build(canonici,[],esperienze,oggi,territori.MAX_CHUNK,registro);
   pagine["eventi/agenda.json"]=JSON.stringify(canonici);
-  const numeroEventi=verifica(pagine,feed,oggi);
+  const numeroEventi=verifica(pagine,feed,oggi,riferimento);
   return {pagine,feed,numeroEventi};
 }
 // Conserva solo dati già pubblici. Un cambio della fonte automatica apre una
@@ -161,7 +165,8 @@ function registraCambi(prima,dopo,storico,oggi){
   return log;
 }
 async function main(){
-  const oggi=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const istante=new Date();
+  const oggi=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(istante);
   // Un solo snapshot manuali e moderazione per tutti i prodotti derivati.
   // Se una lettura fallisce, non generare ne' rimuovere pagine.
   const [manuali,vetrina]=await Promise.all([leggiManuali(oggi),moderation.leggiRegistro()]);
@@ -172,7 +177,7 @@ async function main(){
   const storico=fs.existsSync("eventi/registro-orari.json")?read("eventi/registro-orari.json"):[];
   const automatici=tutelaOrari(read("eventi.json"),prima,oggi);
   const registro=await moderation.risolvi(vetrina,[...manuali.eventi,...editoriali,...automatici,...prima]);
-  const output=prepara(automatici,editoriali,read("esperienze.json"),oggi,precedenti,registro,manuali.eventi);
+  const output=prepara(automatici,editoriali,read("esperienze.json"),oggi,precedenti,registro,manuali.eventi,istante.toISOString());
   const dopo=JSON.parse(output.pagine["eventi/agenda.json"]);
   output.pagine["eventi/registro-orari.json"]=JSON.stringify(registraCambi(prima,dopo,storico,oggi),null,2)+"\n";
   // Mantieni i rinvii già in uso quando una seconda fonte scompare dalla raccolta.
