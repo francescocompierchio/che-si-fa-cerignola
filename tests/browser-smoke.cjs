@@ -860,7 +860,7 @@ async function verificaScadenzaNotturni(browser){
       await p.locator("#search-input").fill(rows[1].titolo);
       await card(rows[1].titolo).waitFor();
       assert.equal(await card(rows[1].titolo).locator(".badge-notturno").textContent(),"CONCLUSO");
-      await p.locator("#csf-surprise-more").click();
+      await p.locator(viewport.width===393?"#csf-surprise-more":"#surprise-me").click();
       assert.equal(await p.locator("#csf-surprise-result").getAttribute("data-event-key"),null,"Lo storico non torna nei suggerimenti");
       const key=await p.evaluate(ev=>CsfEventTools.key(ev),rows[0]);
       await p.goto(base+"?collaudo=notturno#evento="+encodeURIComponent(key));
