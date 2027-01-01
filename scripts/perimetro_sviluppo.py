@@ -168,6 +168,9 @@ VIEWS_MINIMA_DIFF = "cec3e1ad909c5c9cfd6f7da41191460b3331da621d8352a8a929ccf75df
 
 def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
+    # PR #606: tutela permalink esatta dopo revisione indipendente del titolare.
+    tango_permalink = (branch == "sviluppo/tango-permalink-20270101" and
+                       hashlib.sha256(raw).hexdigest() == "67a7545d35b2694ae04a942f540d2694d89c15226f1eca31be97a77a6010fc39")
     # PR #604: solo la proposta esatta dopo revisione indipendente del titolare.
     qualita_agenda = (branch == "sviluppo/qualita-agenda-20270101" and
                       hashlib.sha256(raw).hexdigest() == "28562415fedc532091c34c6a5fdeb44153a5ae8a919443fcefa234b5c7d139fc")
@@ -258,6 +261,7 @@ def validate_raw(raw, branch=""):
              not ((scadenze_rettifiche or canonici_storici) and path in {"genera_pagine_eventi.js", "tests/seo-integrity.cjs"}) and
              not (locandine_originali and path in {"agenda-editoriale.js", "tests/seo-integrity.cjs"}) and
              not (qualita_agenda and path in {"agenda-editoriale.js", "tests/seo-integrity.cjs"}) and
+             not (tango_permalink and path in {"genera_pagine_eventi.js", "tests/seo-integrity.cjs"}) and
              not (weekend_locandine and path in {"agenda-editoriale.js", "agenda-ui.js", "genera_pagine_eventi.js", "scripts/genera-archivio-pubblico.cjs", "tests/browser-smoke.cjs", "tests/seo-integrity.cjs"}) and
              not migration and not counters and not moderation and
              not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit and not rettifiche_ny and not qualita_dic23 and not music_dance and not music_body and not chat_activity and not creator_held and not period_views and not exact_views and not vigilia_data and not creator_reviewed and not sport_release and not vigilia_serate_presepe and not views_minima) or new != "100644" or
