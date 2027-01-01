@@ -1027,3 +1027,125 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
  assert.ok(o.pagine['sitemap.xml'].includes(id+'.html'));
  assert.deepEqual(JSON.parse(run(tutelaOrari([raw],rows,'2027-01-01')).pagine['eventi/agenda.json']),rows);
 }
+
+// Cinque schede verificate, con record grezzi reali e protezione degli aggiornamenti successivi.
+{
+ const {revisiona}=require('../agenda-editoriale.js'),{prepara}=require('../scripts/genera-archivio-pubblico.cjs');
+ const raw=[
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "NELLA GIOIA E NEL DOLORE",
+    "dataTesto": "Dom 03 Gen 2027",
+    "dataInizio": "2027-01-03",
+    "dataFine": "2027-01-03",
+    "luogo": "Roma Teatro Cinema E…",
+    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
+    "costo": "€8,00",
+    "descrizione": "Nella Gioia e nel Dolore , il film di Ferzan Ozpetek, è la storia di una diva del cinema, di un gruppo di amici e del peso dei ricordi. Un racconto che attraversa il tempo e celebra la forza dell’amore e dell’amicizia, l",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=nella-gioia-e-nel-dolore&occurrence=2027-01-03"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "NELLA GIOIA E NEL DOLORE",
+    "dataTesto": "Lun 04 Gen 2027",
+    "dataInizio": "2027-01-04",
+    "dataFine": "2027-01-04",
+    "luogo": "Roma Teatro Cinema E…",
+    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
+    "costo": "€8,00",
+    "descrizione": "Nella Gioia e nel Dolore , il film di Ferzan Ozpetek, è la storia di una diva del cinema, di un gruppo di amici e del peso dei ricordi. Un racconto che attraversa il tempo e celebra la forza dell’amore e dell’amicizia, l",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=nella-gioia-e-nel-dolore&occurrence=2027-01-03"
+  },
+  {
+    "locandinaUrl": "https://puglia.piazzainfesta.it/locandina/30346",
+    "raccoltaAutomatica": true,
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Natale a Palazzo – Escape room della Befana",
+    "dataTesto": "Mar 05 Gen 2027 · Orario da confermare",
+    "dataInizio": "2027-01-05",
+    "dataFine": "2027-01-05",
+    "luogo": "Palazzo Fornari",
+    "indirizzoMappa": "Cerignola, Piazzale San Rocco 32",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Gioco di squadra per le famiglie a Palazzo Fornari, alla vigilia dell’Epifania. Verificare turni e modalità di accesso con gli organizzatori.",
+    "fonteUrl": "https://puglia.piazzainfesta.it/cerignola/natale-a-palazzo-iv-edizione-186572"
+  }
+];
+ const manual=[
+  {
+    "tipoContenuto": "evento",
+    "inEvidenza": false,
+    "titolo": "Dado Show – Mercadante che ride",
+    "citta": "Cerignola",
+    "luogo": "Teatro Comunale Saverio Mercadante",
+    "categoria": "Teatro & Spettacoli",
+    "dataInizio": "2027-01-02",
+    "dataFine": "2027-01-02",
+    "dataTesto": "02/01/2027 · Ore 19:00",
+    "indirizzoMappa": "Piazza Matteotti 1, Cerignola (FG)",
+    "descrizione": "Cabaret tra musica e parodie nella rassegna natalizia. Ingresso gratuito fino a esaurimento posti, prenotazione obbligatoria su Eventbrite dal 23 dicembre, massimo due posti per indirizzo e-mail. Disponibilità da verificare.",
+    "costo": "Gratis · prenotazione obbligatoria",
+    "fonteUrl": "https://www.foggiareporter.it/merignola-al-mercadante-tre-serate-gratuite-di-cabaret.html",
+    "locandinaUrl": "https://www.teatromercadantecerignola.it/wp-content/uploads/2026/12/mercadante-che-ride-2-dado-2-gennaio.png"
+  },
+  {
+    "tipoContenuto": "evento",
+    "inEvidenza": false,
+    "titolo": "Maria Pia Timo – Mercadante che ride",
+    "citta": "Cerignola",
+    "luogo": "Teatro Comunale Saverio Mercadante",
+    "categoria": "Teatro & Spettacoli",
+    "dataInizio": "2027-01-06",
+    "dataFine": "2027-01-06",
+    "dataTesto": "06/01/2027 · Ore 19:00",
+    "indirizzoMappa": "Piazza Matteotti 1, Cerignola (FG)",
+    "descrizione": "Serata conclusiva della rassegna natalizia di cabaret. Ingresso gratuito fino a esaurimento posti, prenotazione obbligatoria su Eventbrite dal 23 dicembre, massimo due posti per indirizzo e-mail. Disponibilità da verificare.",
+    "costo": "Gratis · prenotazione obbligatoria",
+    "fonteUrl": "https://www.foggiareporter.it/merignola-al-mercadante-tre-serate-gratuite-di-cabaret.html",
+    "locandinaUrl": "https://www.teatromercadantecerignola.it/wp-content/uploads/2026/12/mercadante-che-ride-3-maria-pia-timo-6-gennaio.png"
+  }
+];
+ const film='https://www.multisalacorso.com/wp-content/uploads/2026/12/image002-16.jpg';
+ const escape='https://puglia.piazzainfesta.it/locandina/48608';
+ const run=(r,m)=>prepara(r,[],[],'2027-01-02',[],[],m,'2027-01-02T00:00:00Z');
+ const out=run(raw,manual),rows=JSON.parse(out.pagine['eventi/agenda.json']);
+ assert.equal(out.numeroEventi,5);
+ for(const e of raw.slice(0,2)){
+   const r=revisiona(e).ev;
+   assert.equal(r.locandinaUrl,film);assert.equal(r.dataTesto,e.dataTesto);
+   assert.equal(r.luogo,'Roma Teatro Cinema');assert.equal(r.dataInizio,e.dataInizio);
+   assert.deepEqual(revisiona(r).ev,r);
+   assert.equal(revisiona({...e,fonteUrl:'https://example.test/film'}).ev.locandinaUrl,undefined);
+   assert.equal(revisiona({...e,locandinaUrl:'https://example.test/nuova.jpg'}).ev.locandinaUrl,'https://example.test/nuova.jpg');
+   assert.ok(out.pagine['eventi/'+u.id(r)+'.html'].includes(film));
+ }
+ for(const e of manual){
+   const r=revisiona(e).ev;
+   assert.equal(r.costo,'Gratis su prenotazione');assert.ok(r.prenotazioniUrl.startsWith('https://www.eventbrite.it/e/'));
+   assert.equal(r.fonteSecondaria,r.prenotazioniUrl);assert.equal(r.locandinaUrl,e.locandinaUrl);
+   assert.ok(r.descrizione.includes('18:30')&&r.descrizione.includes('18:45'));
+   assert.deepEqual(revisiona(r).ev,r);
+   for(const diff of [{dataTesto:'Ore 20:00'},{prenotazioniUrl:'https://example.test/nuovo'},{fonteUrl:'https://example.test/altro'},{costo:'15 €'}]){
+     const alt=revisiona({...e,...diff}).ev;
+     assert.notEqual(alt.costo,'Gratis su prenotazione');
+     assert.ok(!alt.descrizione.includes('posto prenotato è riservato fino alle 18:45'));
+   }
+   const page=out.pagine['eventi/'+u.id(r)+'.html'];
+   assert.equal(u.prezzo(r).min,0);assert.ok(page.includes('Accesso: Gratis')&&page.includes(r.prenotazioniUrl));
+ }
+ const e=raw[2],r=revisiona(e).ev;
+ assert.equal(r.locandinaUrl,escape);assert.equal(r.categoria,'Attività diurne');
+ assert.equal(r.dataTesto,'Ore 17:00 e 18:30 · due turni');
+ assert.ok(r.descrizione.includes('età minima')&&!r.descrizione.includes('18+'));
+ assert.deepEqual(revisiona(r).ev,r);
+ const updated=revisiona({...e,dataTesto:'Ore 20:00',descrizione:'Nuovo orario comunicato dagli organizzatori.',locandinaUrl:'https://example.test/aggiornata.jpg'}).ev;
+ assert.equal(updated.dataTesto,'Ore 20:00');assert.equal(updated.locandinaUrl,'https://example.test/aggiornata.jpg');assert.equal(updated.descrizione,'Nuovo orario comunicato dagli organizzatori.');
+ assert.ok(out.pagine['eventi/'+u.id(r)+'.html'].includes(escape));
+ assert.equal(rows.filter(r=>r.locandinaUrl===film).length,2);
+}
