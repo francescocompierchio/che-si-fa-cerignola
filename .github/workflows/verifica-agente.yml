@@ -99,7 +99,17 @@ jobs:
                   'origin/main', 'HEAD',
               ])).hexdigest() == '81c732a4d5ca0d7dd92611dfed708ddb70cd535b9e605110286fc1ae756174c7'
           )
-          if forbidden and not (grafica_autorizzata or restyling_autorizzato or home_visiva_autorizzata or notifiche_autorizzate or fonti_mercadante_cinema):
+          # PR #615: sola correzione di ordine già riprodotta su input grezzo, previa revisione del titolare.
+          cinema_sede_grezza_autorizzata = (
+              os.environ.get('BRANCH') == 'agente/cinema-sede-grezza-20270101'
+              and set(changed) == {'agenda-editoriale.js', 'tests/seo-integrity.cjs'}
+              and subprocess.run(['git', 'merge-base', '--is-ancestor', 'origin/main', 'HEAD']).returncode == 0
+              and hashlib.sha256(subprocess.check_output([
+                  'git', 'diff', '--raw', '--full-index', '--abbrev=40', '-z', '--no-renames',
+                  'origin/main', 'HEAD',
+              ])).hexdigest() == 'cb1e24d30fbd2f414cede142bdc101dd49109c3d3acc5f749da470941d1b559a'
+          )
+          if forbidden and not (grafica_autorizzata or restyling_autorizzato or home_visiva_autorizzata or notifiche_autorizzate or fonti_mercadante_cinema or cinema_sede_grezza_autorizzata):
               raise SystemExit('Modifiche fuori perimetro: ' + ', '.join(sorted(forbidden)))
           print('Perimetro valido:', ', '.join(changed))
           PY
