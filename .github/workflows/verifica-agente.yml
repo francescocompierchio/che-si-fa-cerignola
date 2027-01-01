@@ -109,7 +109,17 @@ jobs:
                   'origin/main', 'HEAD',
               ])).hexdigest() == 'cb1e24d30fbd2f414cede142bdc101dd49109c3d3acc5f749da470941d1b559a'
           )
-          if forbidden and not (grafica_autorizzata or restyling_autorizzato or home_visiva_autorizzata or notifiche_autorizzate or fonti_mercadante_cinema or cinema_sede_grezza_autorizzata):
+          # PR #617: proposta limitata al diff esatto, previa revisione indipendente.
+          locandine_cabaret_befana = (
+              os.environ.get('BRANCH') == 'agente/locandine-cabaret-befana-20270102'
+              and set(changed) == {'agenda-editoriale.js', 'tests/seo-integrity.cjs'}
+              and subprocess.run(['git', 'merge-base', '--is-ancestor', 'origin/main', 'HEAD']).returncode == 0
+              and hashlib.sha256(subprocess.check_output([
+                  'git', 'diff', '--raw', '--full-index', '--abbrev=40', '-z', '--no-renames',
+                  'origin/main', 'HEAD',
+              ])).hexdigest() == '072f0586ac850761ff4eec13dbcf3f2339fa407c124f5a3eb03db0fa791cb1d3'
+          )
+          if forbidden and not (grafica_autorizzata or restyling_autorizzato or home_visiva_autorizzata or notifiche_autorizzate or fonti_mercadante_cinema or cinema_sede_grezza_autorizzata or locandine_cabaret_befana):
               raise SystemExit('Modifiche fuori perimetro: ' + ', '.join(sorted(forbidden)))
           print('Perimetro valido:', ', '.join(changed))
           PY
