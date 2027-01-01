@@ -231,11 +231,11 @@ function genera(eventi, editoriali, oggi, precedenti = [], moderazione = [], man
  // Non cambiare il vecchio URL e non scegliere automaticamente una lezione passata.
  {
    const path="eventi/cerignola-2027-01-14-corso-di-tango-argentino.html";
-   if(!files[path]){
-     const fonte="https://romateatrocinema.it/?mec-events=corso-di-tango-argentino&occurrence=2027-01-13";
-     const lezioni=rows.filter(x=>x.ev.fonteUrl===fonte&&x.ev.citta==="Cerignola"&&
-       slug(x.ev.titolo)==="corso-di-tango-argentino"&&x.ev.dataInizio===x.ev.dataFine&&x.ev.dataInizio>=oggi)
-       .sort((a,b)=>a.ev.dataInizio.localeCompare(b.ev.dataInizio));
+   const fonte="https://romateatrocinema.it/?mec-events=corso-di-tango-argentino&occurrence=2027-01-13";
+   const lezioni=rows.filter(x=>x.ev.fonteUrl===fonte&&x.ev.citta==="Cerignola"&&
+     slug(x.ev.titolo)==="corso-di-tango-argentino"&&x.ev.dataInizio===x.ev.dataFine&&x.ev.dataInizio>=oggi)
+     .sort((a,b)=>a.ev.dataInizio.localeCompare(b.ev.dataInizio));
+   if(!files[path]&&(precedenti.includes(path.slice(7))||lezioni.length)){
      const prossima=lezioni[0];
      files[path]=layout("Corso di tango argentino · Calendario corretto",
        "Il corso si svolge in appuntamenti settimanali, non tutti i giorni.",base+path,
