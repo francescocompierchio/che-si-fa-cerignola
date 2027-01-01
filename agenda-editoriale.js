@@ -349,17 +349,6 @@ const locandineVerificate=[
 ];
 function revisiona(originale){
  const ev={...originale},id=tools.id(ev);
- // Roma Teatro, 4 gennaio: orari e locandina del film dalla programmazione ufficiale del cinema.
- if(id==="cerignola-2027-01-04-bentornati-al-sud"&&ev.citta==="Cerignola"&&ev.luogo==="Roma Teatro Cinema"&&ev.dataInizio==="2027-01-04"&&ev.dataFine===ev.dataInizio&&(
-   (ev.fonteUrl==="https://romateatrocinema.it/?mec-events=bentornati-al-sud&occurrence=2027-01-01"&&ev.dataTesto==="Lun 04 Gen 2027")||
-   (ev.fonteUrl==="https://www.multisalacorso.com/film/bentornati-al-sud/"&&ev.dataTesto==="Ore 20:00 e 22:00"))){
-   ev.fonteSecondaria="https://romateatrocinema.it/?mec-events=bentornati-al-sud&occurrence=2027-01-01";
-   ev.fonteUrl="https://www.multisalacorso.com/film/bentornati-al-sud/";
-   ev.dataTesto="Ore 20:00 e 22:00";
-   ev.costo="Da €8";
-   ev.descrizione="Commedia di Luca Miniero con Alessandro Siani e Claudio Bisio (105 minuti). Proiezioni al Roma Teatro alle 20:00 e alle 22:00; verifica la disponibilità dei biglietti sul sito del cinema.";
-   if(!ev.locandinaUrl&&!ev.locandine?.length)ev.locandinaUrl="https://www.multisalacorso.com/wp-content/uploads/2026/12/bentornatialsud_medusafilm_coverweb-1.jpg";
- }
 
  // Contatto pubblicato sulla locandina Caffè Plaza, senza inferire ora o tariffa.
  if(id==="cerignola-2026-12-24-xmas-in-plaza"&&ev.dataFine===ev.dataInizio&&ev.luogo==="Caffè Plaza"&&ev.locandinaUrl==="https://chesifacerignola.it/locandine/caffe-plaza-xmas-2026-12-24.jpg"&&!ev.descrizione?.includes("349 781 2215"))
@@ -397,6 +386,18 @@ function revisiona(originale){
    ev.luogo="Roma Teatro Cinema";
    ev.indirizzoMappa="Roma Teatro Cinema, Corso Roma 49, Cerignola";
  }
+ // Roma Teatro, 4 gennaio: orari e locandina del film dalla programmazione ufficiale del cinema.
+ if(id==="cerignola-2027-01-04-bentornati-al-sud"&&ev.citta==="Cerignola"&&ev.luogo==="Roma Teatro Cinema"&&ev.dataInizio==="2027-01-04"&&ev.dataFine===ev.dataInizio&&(
+   (ev.fonteUrl==="https://romateatrocinema.it/?mec-events=bentornati-al-sud&occurrence=2027-01-01"&&ev.dataTesto==="Lun 04 Gen 2027")||
+   (ev.fonteUrl==="https://www.multisalacorso.com/film/bentornati-al-sud/"&&ev.dataTesto==="Ore 20:00 e 22:00"))){
+   ev.fonteSecondaria="https://romateatrocinema.it/?mec-events=bentornati-al-sud&occurrence=2027-01-01";
+   ev.fonteUrl="https://www.multisalacorso.com/film/bentornati-al-sud/";
+   ev.dataTesto="Ore 20:00 e 22:00";
+   ev.costo="Da €8";
+   ev.descrizione="Commedia di Luca Miniero con Alessandro Siani e Claudio Bisio (105 minuti). Proiezioni al Roma Teatro alle 20:00 e alle 22:00; verifica la disponibilità dei biglietti sul sito del cinema.";
+   if(!ev.locandinaUrl&&!ev.locandine?.length)ev.locandinaUrl="https://www.multisalacorso.com/wp-content/uploads/2026/12/bentornatialsud_medusafilm_coverweb-1.jpg";
+ }
+
  if(ev.fonteUrl==="https://experience-app.com/evento/2411"&&ev.indirizzoMappa?.startsWith("Teatro Umberto Giordano,"))ev.luogo="Teatro Umberto Giordano";
  if(ev.fonteUrl==="https://www.cerignolaviva.it/notizie/il-marconi-apre-le-porte-alle-famiglie-open-day-il-16-e-17-dicembre/"&&ev.dataInizio==="2026-12-17"&&ev.citta==="Cerignola")
    Object.assign(ev,{luogo:"Plesso Aldo Moro – Circolo Marconi",indirizzoMappa:"Piazza della Repubblica, Cerignola",dataTesto:"Dalle 16:30 alle 18:30",descrizione:"Laboratori per bambini e famiglie della scuola dell’infanzia. Ingresso e uscita da Piazza della Repubblica."});

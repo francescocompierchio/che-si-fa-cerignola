@@ -1000,3 +1000,30 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
  const legacy=genera([{...r("2027-01-14"),dataFine:"2027-05-27"}],[],"2027-01-01");
  assert.ok(!legacy[oldPath].includes("Il vecchio intervallo non rappresentava"));
 }
+
+// La fonte del cinema tronca il nome della sede: applicare la verifica dopo
+// la normalizzazione esistente, prima di generare tutti i prodotti pubblici.
+{
+ const raw={tipoContenuto:'evento',citta:'Cerignola',categoria:'Teatro & Spettacoli',titolo:'BENTORNATI AL SUD',dataTesto:'Lun 04 Gen 2027',dataInizio:'2027-01-04',dataFine:'2027-01-04',luogo:'Roma Teatro Cinema E…',indirizzoMappa:'Roma Teatro Cinema E…, Corso Roma, 49, Cerignola',costo:'€8,00',descrizione:'BENTORNATI AL SUD presso Roma Teatro Cinema E… (Cerignola).',fonteUrl:'https://romateatrocinema.it/?mec-events=bentornati-al-sud&occurrence=2027-01-01'};
+ const {revisiona}=require('../agenda-editoriale.js'),{prepara,tutelaOrari}=require('../scripts/genera-archivio-pubblico.cjs');
+ const id='cerignola-2027-01-04-bentornati-al-sud';
+ const arricchito=revisiona(raw).ev;
+ assert.equal(u.id(arricchito),id);
+ assert.equal(arricchito.luogo,'Roma Teatro Cinema');
+ assert.equal(arricchito.dataTesto,'Ore 20:00 e 22:00');
+ assert.equal(arricchito.fonteUrl,'https://www.multisalacorso.com/film/bentornati-al-sud/');
+ assert.equal(arricchito.locandinaUrl,'https://www.multisalacorso.com/wp-content/uploads/2026/12/bentornatialsud_medusafilm_coverweb-1.jpg');
+ assert.equal(arricchito.costo,'Da €8');
+ assert.deepEqual(revisiona(arricchito).ev,arricchito);
+ for(const diff of [{indirizzoMappa:'Corso Italia, 49, Cerignola'},{luogo:'Cinema diverso'},{citta:'Foggia'},{dataInizio:'2027-01-05',dataFine:'2027-01-05'},{fonteUrl:'https://example.org/film'},{dataTesto:'Orario diverso'}]){
+  const ev=revisiona({...raw,...diff}).ev;
+  assert.notEqual(ev.fonteUrl,'https://www.multisalacorso.com/film/bentornati-al-sud/');
+  assert.equal(ev.locandinaUrl,undefined);
+ }
+ const run=items=>prepara(items,[],[],'2027-01-01',[],[],[],'2027-01-01T19:00:00Z');
+ const o=run([raw]),rows=JSON.parse(o.pagine['eventi/agenda.json']);
+ assert.equal(o.numeroEventi,1);assert.deepEqual(rows,[arricchito]);
+ assert.ok(o.pagine['eventi/'+id+'.html'].includes('20:00 e 22:00'));
+ assert.ok(o.pagine['sitemap.xml'].includes(id+'.html'));
+ assert.deepEqual(JSON.parse(run(tutelaOrari([raw],rows,'2027-01-01')).pagine['eventi/agenda.json']),rows);
+}
