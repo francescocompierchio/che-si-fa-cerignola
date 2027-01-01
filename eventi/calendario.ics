@@ -963,6 +963,25 @@ URL:https://chesifacerignola.it/eventi/manfredonia-2027-01-05-la-fabbrica-d
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2027-01-05-concerto-di-largo-ariosto-del-5-gennaio-2027-ci-sar
+ a-anna-tatangelo@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270105T190000Z
+SUMMARY:Anna Tatangelo e Neja in concerto – Barletta
+LOCATION:Largo Ariosto\, Barletta
+DESCRIPTION:martedì 5 gennaio 2027 · Ore 20:00\nIn Largo Ludovico Ariosto
+  si esibiscono Anna Tatangelo\, Neja\, Pippo Pelo e Adriana Petro. Il Comu
+ ne ha previsto 20 posti riservati alle persone con disabilità motoria\, c
+ iascuna con un accompagnatore. Accesso esclusivamente da via Giovanni Batt
+ ista Calò\, dalle 18:30 alle 20:00 fino a esaurimento dei posti.\nAccesso
+ : Prezzo da verificare\nVerifica variazioni\, orari e fonte nella scheda.\
+ nhttps://chesifacerignola.it/eventi/barletta-2027-01-05-concerto-di-largo-
+ ariosto-del-5-gennaio-2027-ci-sara-anna-tatangelo.html
+URL:https://chesifacerignola.it/eventi/barletta-2027-01-05-concerto-di-larg
+ o-ariosto-del-5-gennaio-2027-ci-sara-anna-tatangelo.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:andria-2027-01-05-svergognat-con-pan-dan-e-barbarella@chesifacerignola
 DTSTAMP:20270101T000000Z
 DTSTART:20270105T193000Z
@@ -1064,23 +1083,6 @@ DESCRIPTION:martedì 5 gennaio 2027 · Orario da confermare\nGioco di squad
  oom-della-befana.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-01-05-natale-a-palazz
  o-escape-room-della-befana.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:barletta-2027-01-05-concerto-di-largo-ariosto-del-5-gennaio-2027-ci-sar
- a-anna-tatangelo@chesifacerignola
-DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20270105
-DTEND;VALUE=DATE:20270106
-SUMMARY:Anna Tatangelo e Neja in concerto – Barletta
-LOCATION:Largo Ariosto\, Barletta
-DESCRIPTION:martedì 5 gennaio 2027 · Orario da confermare\nIn Largo Arios
- to si esibiscono Anna Tatangelo\, Neja\, Pippo Pelo e Adriana Petro.\nAcce
- sso: Prezzo da verificare\nVerifica variazioni\, orari e fonte nella sched
- a.\nhttps://chesifacerignola.it/eventi/barletta-2027-01-05-concerto-di-lar
- go-ariosto-del-5-gennaio-2027-ci-sara-anna-tatangelo.html
-URL:https://chesifacerignola.it/eventi/barletta-2027-01-05-concerto-di-larg
- o-ariosto-del-5-gennaio-2027-ci-sara-anna-tatangelo.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1724,6 +1726,23 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-02-24-corso-di-tango-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2027-02-28-questione-di-feeling@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270228T173000Z
+SUMMARY:Questione di Feeling – Barletta
+LOCATION:Teatro Curci\, Corso Vittorio Emanuele II\, 71\, Barletta
+DESCRIPTION:domenica 28 febbraio 2027 · Ore 18:30 · Apertura porte 18:00\
+ nOmaggio a Riccardo Cocciante con Graziano Galatone (voce solista)\, Orche
+ stra Ritmico-Sinfonica Suoni del Sud\, diretta da Agostino Ruscillo\, e ar
+ rangiamenti di Mario Longo. Sipario alle 18:30\, porte alle 18:00\; biglie
+ tti da 16 euro.\nAccesso: Da 16 €\nVerifica variazioni\, orari e fonte n
+ ella scheda.\nhttps://chesifacerignola.it/eventi/barletta-2027-02-28-quest
+ ione-di-feeling.html
+URL:https://chesifacerignola.it/eventi/barletta-2027-02-28-questione-di-fee
+ ling.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:manfredonia-2027-02-28-arlecchino-luana-gramegna@chesifacerignola
 DTSTAMP:20270101T000000Z
 DTSTART:20270228T200000Z
@@ -1736,24 +1755,6 @@ DESCRIPTION:domenica 28 febbraio 2027 · Ore 21:00\nArlecchino di Zaches Te
  lecchino-luana-gramegna.html
 URL:https://chesifacerignola.it/eventi/manfredonia-2027-02-28-arlecchino-lu
  ana-gramegna.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:barletta-2027-02-28-questione-di-feeling@chesifacerignola
-DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20270228
-DTEND;VALUE=DATE:20270301
-SUMMARY:Questione di Feeling – Barletta
-LOCATION:Teatro Curci\, Corso Vittorio Emanuele II\, 72\, Barletta
-DESCRIPTION:domenica 28 febbraio 2027 · Orario da confermare\nQuestione di
-  Feeling è l’omaggio a Riccardo Cocciante. Il concerto vede la partecip
- azione dell’Orchestra Ritmico-Sinfonica Suoni del Sud\, diretta da Agost
- ino Ruscillo\, con arrangiamenti di Mario Longo.\nAccesso: A pagamento · 
- importo da verificare\nVerifica variazioni\, orari e fonte nella scheda.\n
- https://chesifacerignola.it/eventi/barletta-2027-02-28-questione-di-feelin
- g.html
-URL:https://chesifacerignola.it/eventi/barletta-2027-02-28-questione-di-fee
- ling.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

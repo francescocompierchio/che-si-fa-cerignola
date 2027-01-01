@@ -132,5 +132,21 @@
     "verifica": "2027-01-01",
     "fonte": "https://www.bisceglieviva.it/notizie/capodanno-tradizionale-concerto-alterazioni-palazzo-tupputi/",
     "metodo": "confronto automatico degli archivi"
+  },
+  {
+    "id": "barletta-2027-01-05-concerto-di-largo-ariosto-del-5-gennaio-2027-ci-sara-anna-tatangelo",
+    "precedente": null,
+    "ora": "20:00",
+    "verifica": "2027-01-01",
+    "fonte": "https://www.barlettaviva.it/notizie/concerto-di-largo-ariosto-del-5-gennaio-ci-sara-anna-tatangelo/",
+    "metodo": "confronto automatico degli archivi"
+  },
+  {
+    "id": "barletta-2027-02-28-questione-di-feeling",
+    "precedente": null,
+    "ora": "18:30",
+    "verifica": "2027-01-01",
+    "fonte": "https://iltaccodibacco.it/puglia/eventi/331499.html",
+    "metodo": "confronto automatico degli archivi"
   }
 ]
