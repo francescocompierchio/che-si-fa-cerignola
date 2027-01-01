@@ -20,6 +20,118 @@ assert.ok(!u.evening({...eveningSample,titolo:"Laboratorio natalizio per bambini
 assert.ok(!u.tonight({...eveningSample,titolo:"Laboratorio natalizio per bambini",dataTesto:"dalle ore 15:00 alle 17:00"},"2026-11-26"));
 assert.ok(!u.tonight({...eveningSample,titolo:"Pranzo",dataTesto:"Ore 12:30"},"2026-11-26"));
 assert.ok(u.tonight({...eveningSample,dataFine:"2026-12-05",descrizione:"Tutte le sere"},"2026-11-27"));
+// Locandine originali verificabili: nessun'altra data, sede o fonte eredita l'immagine.
+{
+ const {revisiona}=require("../agenda-editoriale.js");
+ const fixture=[
+  [
+    {
+      "titolo": "Circo Città di Roma – spettacoli delle feste",
+      "citta": "Cerignola",
+      "luogo": "Circo Città di Roma",
+      "dataInizio": "2027-01-01",
+      "dataFine": "2027-01-04",
+      "fonteUrl": "https://bigliettoprenotato.it/evento/circo-citta-di-roma-a-cerignola/"
+    },
+    "https://www.circocittadiroma.com/wp-content/uploads/2026/12/CERIGNOLA.jpg"
+  ],
+  [
+    {
+      "titolo": "Bentornati al Sud – Roma Teatro",
+      "citta": "Cerignola",
+      "luogo": "Roma Teatro Cinema",
+      "dataInizio": "2027-01-01",
+      "dataFine": "2027-01-01",
+      "fonteUrl": "https://www.multisalacorso.com/film/bentornati-al-sud/"
+    },
+    "https://www.multisalacorso.com/wp-content/uploads/2026/12/bentornatialsud_medusafilm_coverweb-1.jpg"
+  ],
+  [
+    {
+      "titolo": "A Cerignola il 2027 si apre con il concerto di Mario Biondi",
+      "citta": "Cerignola",
+      "luogo": "Corso Gramsci",
+      "dataInizio": "2027-01-01",
+      "dataFine": "2027-01-01",
+      "fonteUrl": "https://www.cerignolaviva.it/notizie/a-cerignola-il-2027-si-apre-con-il-concerto-di-mario-biondi/"
+    },
+    "https://cdn27.webmaster360.it/2026/12/media/goXLh5elCDnOssCGLlNDgzSMq2Vu235pwwcQh0AO.jpg"
+  ],
+  [
+    {
+      "titolo": "NELLA GIOIA E NEL DOLORE",
+      "citta": "Cerignola",
+      "luogo": "Roma Teatro Cinema",
+      "dataInizio": "2027-01-01",
+      "dataFine": "2027-01-01",
+      "fonteUrl": "https://romateatrocinema.it/?mec-events=nella-gioia-e-nel-dolore&occurrence=2027-01-01"
+    },
+    "https://www.multisalacorso.com/wp-content/uploads/2026/12/image002-16.jpg"
+  ],
+  [
+    {
+      "titolo": "Dado Show – Mercadante che ride",
+      "citta": "Cerignola",
+      "luogo": "Teatro Comunale Saverio Mercadante",
+      "dataInizio": "2027-01-02",
+      "dataFine": "2027-01-02",
+      "fonteUrl": "https://www.foggiareporter.it/merignola-al-mercadante-tre-serate-gratuite-di-cabaret.html"
+    },
+    "https://www.teatromercadantecerignola.it/wp-content/uploads/2026/12/mercadante-che-ride-2-dado-2-gennaio.png"
+  ],
+  [
+    {
+      "titolo": "Bentornati al Sud – Roma Teatro",
+      "citta": "Cerignola",
+      "luogo": "Roma Teatro Cinema",
+      "dataInizio": "2027-01-03",
+      "dataFine": "2027-01-03",
+      "fonteUrl": "https://www.multisalacorso.com/film/bentornati-al-sud/"
+    },
+    "https://www.multisalacorso.com/wp-content/uploads/2026/12/bentornatialsud_medusafilm_coverweb-1.jpg"
+  ],
+  [
+    {
+      "titolo": "NELLA GIOIA E NEL DOLORE",
+      "citta": "Cerignola",
+      "luogo": "Roma Teatro Cinema",
+      "dataInizio": "2027-01-03",
+      "dataFine": "2027-01-03",
+      "fonteUrl": "https://romateatrocinema.it/?mec-events=nella-gioia-e-nel-dolore&occurrence=2027-01-01"
+    },
+    "https://www.multisalacorso.com/wp-content/uploads/2026/12/image002-16.jpg"
+  ],
+  [
+    {
+      "titolo": "Circo Città di Roma – spettacoli delle feste",
+      "citta": "Cerignola",
+      "luogo": "Circo Città di Roma",
+      "dataInizio": "2027-01-06",
+      "dataFine": "2027-01-10",
+      "fonteUrl": "https://bigliettoprenotato.it/evento/circo-citta-di-roma-a-cerignola/"
+    },
+    "https://www.circocittadiroma.com/wp-content/uploads/2026/12/CERIGNOLA.jpg"
+  ],
+  [
+    {
+      "titolo": "Maria Pia Timo – Mercadante che ride",
+      "citta": "Cerignola",
+      "luogo": "Teatro Comunale Saverio Mercadante",
+      "dataInizio": "2027-01-06",
+      "dataFine": "2027-01-06",
+      "fonteUrl": "https://www.foggiareporter.it/merignola-al-mercadante-tre-serate-gratuite-di-cabaret.html"
+    },
+    "https://www.teatromercadantecerignola.it/wp-content/uploads/2026/12/mercadante-che-ride-3-maria-pia-timo-6-gennaio.png"
+  ]
+];
+ for(const [e,url] of fixture){
+  const out=revisiona(e).ev;assert.equal(out.locandinaUrl,url);assert.equal(u.id(out),u.id(e));
+  assert.deepEqual(revisiona(out).ev,out);
+  assert.equal(revisiona({...e,locandinaUrl:"https://example.test/locandina-verificata.jpg"}).ev.locandinaUrl,"https://example.test/locandina-verificata.jpg");
+  const conGalleria=revisiona({...e,locandine:["https://example.test/locandina-verificata.jpg"]}).ev;assert.ok(!conGalleria.locandinaUrl);
+  for(const variazione of [{titolo:e.titolo+" altra edizione"},{dataInizio:"2028-01-01",dataFine:"2028-01-01"},{dataFine:"2027-01-20"},{luogo:"Altra sede"},{citta:"Foggia"},{fonteUrl:"https://example.test/altro"}])assert.notEqual(revisiona({...e,...variazione}).ev?.locandinaUrl,url);
+ }
+}
 const html=fs.readFileSync("index.html","utf8");
 const base="https://chesifacerignola.it/";
 const legacy="https://francescocompierchio.github.io/che-si-fa-cerignola/";
