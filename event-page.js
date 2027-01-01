@@ -64,6 +64,32 @@
     const root=document.documentElement;
     if(root.classList.contains("csf-signature-static"))return;
     root.classList.add("csf-signature-static");
+    // Una pagina già aperta o salvata può precedere la nuova generazione.
+    const guide=[...document.querySelectorAll('a[href$="/eventi/hub-capodanno.html"]')];
+    if(guide.length){
+      const dataRoma=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"});
+      function aggiornaGuide(){
+        const oggi=dataRoma.format(new Date());
+        for(const link of guide){
+          const anno=link.textContent.match(/20[0-9]{2}/)?.[0];
+          const nascondi=oggi.slice(5,7)<"11"||!!anno&&Number(anno)!==Number(oggi.slice(0,4))+1;
+          const voce=link.closest("li")||link;
+          voce.hidden=nascondi;
+          if(nascondi)voce.style.setProperty("display","none","important");
+          else voce.style.removeProperty("display");
+          const prima=link.previousSibling;
+          if(prima?.nodeType===3&&prima.textContent.trim()==="·"){
+            link.before(document.createElement("span"));
+            link.previousSibling.append(prima);
+          }
+          if(link.previousSibling?.nodeName==="SPAN"&&link.previousSibling.textContent.trim()==="·")link.previousSibling.hidden=nascondi;
+        }
+      }
+      aggiornaGuide();
+      window.addEventListener("pageshow",aggiornaGuide);
+      document.addEventListener("visibilitychange",()=>{if(!document.hidden)aggiornaGuide();});
+      setInterval(()=>{if(!document.hidden)aggiornaGuide();},60000);
+    }
     const page=location.pathname.split("/").pop();
     root.dataset.csfSignature=({"hub-capodanno.html":"celebration","weekend.html":"weekend","calendari.html":"calendar","hub-musica.html":"music","hub-famiglie.html":"family","hub-serate.html":"night"})[page]||"agenda";
     const style=document.createElement("style");
