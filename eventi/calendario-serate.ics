@@ -8,25 +8,9 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:barletta-2027-01-01-she-s-a-rainbow@chesifacerignola
-DTSTAMP:20270101T000000Z
-DTSTART:20270101T203000Z
-SUMMARY:She’s a Rainbow – Barletta
-LOCATION:Saint Patrick Irish Pub\, Via Cialdini 15/17\, Barletta\, BT\, Ita
- lia
-DESCRIPTION:venerdì 1 gennaio 2027 · Ore 21:30\nSerata pubblicata sul cal
- endario Nightz. Verifica condizioni di ingresso e disponibilità con il lo
- cale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte 
- nella scheda.\nhttps://chesifacerignola.it/eventi/barletta-2027-01-01-she-
- s-a-rainbow.html
-URL:https://chesifacerignola.it/eventi/barletta-2027-01-01-she-s-a-rainbow.
- html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:barletta-2027-01-02-classic-saturday-sabato-2-gennaio-2027@chesifacerig
  nola
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART:20270102T210000Z
 SUMMARY:Classic Saturday - Sabato 2 Gennaio 2027 – Barletta
 LOCATION:Atrio22 – 15 Via Leonardo da Vinci\, Barletta
@@ -44,7 +28,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:andria-2027-01-03-la-domenica-del-villaggio-della-cuccagna@chesifacerig
  nola
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART:20270103T170000Z
 SUMMARY:La domenica del Villaggio della Cuccagna – Andria
 LOCATION:Officina San Domenico – Via Sant’Angelo dei Meli 36\, Andria
@@ -59,7 +43,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:andria-2027-01-05-svergognat-con-pan-dan-e-barbarella@chesifacerignola
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART:20270105T193000Z
 SUMMARY:Svergognat* con Pan Dan e Barbarella – Andria
 LOCATION:Officina San Domenico – Via Sant’Angelo dei Meli 36\, Andria
@@ -75,7 +59,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2027-01-05-martedi-5-gennaio-toyroom-tour-ad-atrio22@chesiface
  rignola
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART:20270105T210000Z
 SUMMARY:Martedì 5 Gennaio - TOYROOM tour ad ATRIO22 – Barletta
 LOCATION:Atrio22 – 15 Via Leonardo da Vinci\, Barletta
@@ -92,7 +76,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2027-01-05-dj-tennis-around-us-x-iterum@chesifacerignola
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART:20270105T213000Z
 DTEND:20270106T040000Z
 SUMMARY:DJ Tennis – Around Us x Iterum – Bisceglie
@@ -109,7 +93,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2027-01-05-toy-room-epiphany-special@chesifacerignola
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Toy Room – Epiphany Special – Barletta
@@ -126,7 +110,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:andria-2027-01-06-epifania-con-karaok-all-officina@chesifacerignola
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART:20270106T203000Z
 SUMMARY:Epifania con KaraOK all’Officina – Andria
 LOCATION:Officina San Domenico – Via Sant’Angelo dei Meli 36\, Andria
@@ -142,7 +126,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:bisceglie-2027-01-07-serata-quiz-il-cervellone-copa-pan-pub@chesifaceri
  gnola
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Serata quiz Il Cervellone – COPA PAN PUB – Bisceglie
@@ -159,7 +143,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:barletta-2027-01-08-serata-quiz-il-cervellone-umami-pizza@chesifacerign
  ola
-DTSTAMP:20270101T000000Z
+DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Serata quiz Il Cervellone – UMAMI PIZZA – Barletta

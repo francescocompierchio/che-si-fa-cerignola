@@ -172,5 +172,13 @@
     "verifica": "2027-01-01",
     "fonte": "https://iltaccodibacco.it/puglia/eventi/335521.html",
     "metodo": "confronto automatico degli archivi"
+  },
+  {
+    "id": "barletta-2027-01-03-rainbow-bridge-in-concerto",
+    "precedente": null,
+    "ora": "19:00",
+    "verifica": "2027-01-02",
+    "fonte": "https://iltaccodibacco.it/puglia/eventi/342072.html",
+    "metodo": "confronto automatico degli archivi"
   }
 ]
