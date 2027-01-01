@@ -1225,6 +1225,7 @@ html[data-csf-theme="dark"]{--depth-ambient:rgba(0,0,0,.28);--depth-contact:rgba
 .agenda-more input,.agenda-special{min-width:0;min-height:40px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font:inherit;font-weight:700;padding:7px 9px;box-shadow:inset 0 1px 0 var(--depth-highlight),0 2px 0 var(--depth-button-bottom),0 5px 9px var(--depth-ambient)}
 .agenda-more input{flex:1 1 120px;color-scheme:light}
 html[data-csf-theme="dark"] .agenda-more input{color-scheme:dark}
+.agenda-more:has(#agenda-new-year[hidden]) .agenda-picker{grid-column:1/-1}
 .agenda-special{flex:1 1 auto;cursor:pointer;white-space:nowrap}
 .agenda-special[aria-pressed="true"]{background:var(--accent);color:#fff}
 .agenda-selected-info{margin:10px 0 0;font-size:.77rem;color:var(--muted);font-weight:650}
@@ -2524,9 +2525,9 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     <div class="filters" id="filters"></div>
     </div></details>
     <button type="button" id="csf-new-year-shortcut" class="csf-new-year-shortcut" aria-pressed="false" hidden><span><svg aria-hidden="true" style="vertical-align:-3px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3M4 9h.1M9 4h.1M15 4h.1M20 9h.1M20 15h.1M15 20h.1M9 20h.1M4 15h.1"/><circle cx="12" cy="12" r="1.2"/></svg> Capodanno <span id="csf-new-year-year"></span></span><small id="csf-new-year-count"></small></button>
-    <a class="csf-new-year-hub-link" href="eventi/hub-capodanno.html" hidden aria-label="Capodanno 2027 a Cerignola e dintorni">Guida Capodanno ›</a>
+    <a class="csf-new-year-hub-link" href="eventi/hub-capodanno.html" hidden aria-label="Guida di Capodanno">Guida Capodanno ›</a>
     </div>
-    <div class="csf-events-heading"><div><h2 id="csf-events-title">Eventi da scoprire</h2><a class="csf-new-year-hub-link csf-new-year-hub-mobile" href="eventi/hub-capodanno.html" hidden aria-label="Capodanno 2027 a Cerignola e dintorni">Guida Capodanno ›</a></div><span id="csf-result-count" role="status" hidden></span><button type="button" class="discovery-btn" id="csf-surprise-more">🎲 Sorprendimi</button><button type="button" class="csf-decide" id="csf-decide-open" aria-haspopup="dialog">✦ Decidi per me</button></div>
+    <div class="csf-events-heading"><div><h2 id="csf-events-title">Eventi da scoprire</h2><a class="csf-new-year-hub-link csf-new-year-hub-mobile" href="eventi/hub-capodanno.html" hidden aria-label="Guida di Capodanno">Guida Capodanno ›</a></div><span id="csf-result-count" role="status" hidden></span><button type="button" class="discovery-btn" id="csf-surprise-more">🎲 Sorprendimi</button><button type="button" class="csf-decide" id="csf-decide-open" aria-haspopup="dialog">✦ Decidi per me</button></div>
     <p id="csf-search-context" hidden></p>
     <p id="csf-active-filters" aria-live="polite" hidden></p>
     <details id="csf-list-composition" hidden><summary id="csf-list-total"></summary><p id="csf-list-order"></p></details>
@@ -2650,7 +2651,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         <a href="eventi/cerignola.html">Cerignola</a>
         <a href="eventi/weekend.html">Weekend</a>
         <a href="eventi/hub-serate.html">Serate e locali a Cerignola e dintorni</a>
-        <a href="eventi/hub-capodanno.html" data-csf-public-page="eventi/hub-capodanno.html">Capodanno</a>
+        <a href="eventi/hub-capodanno.html" data-csf-public-page="eventi/hub-capodanno.html" hidden>Capodanno</a>
         <a href="eventi/calendari.html">Calendari</a>
         <a href="eventi/sport.html">Sport a Cerignola</a>
         <a href="collabora.html">Collabora con l’agenda</a>
@@ -4110,9 +4111,17 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     let apriNataleAde = urlParams.get("evento")==="ade-natale" && !location.hash;
     try { if (location.hash.startsWith("#evento=")) linkEventoDaAprire=decodeURIComponent(location.hash.slice(8)); } catch (_) {}
     let pagineEventoPubbliche = new Set();
+    // La promozione termina alla mezzanotte italiana. L'agenda e la ricerca
+    // mantengono gli appuntamenti realmente previsti il primo gennaio.
+    function stagioneCapodanno(){
+      return oggi.slice(5,7)>="11";
+    }
+    function mostraCapodanno(){
+      return stagioneCapodanno()&&tuttiEventiAttivi.some(ev=>eventoCapodanno(ev,...dateCapodanno()));
+    }
     function collegaPaginaPubblica(link){
       const percorso = link.dataset.csfPublicPage;
-      const pubblicata = percorso==="eventi/hub-capodanno.html" || pagineEventoPubbliche.has(APP_URL + percorso);
+      const pubblicata = percorso==="eventi/hub-capodanno.html" ? mostraCapodanno() : pagineEventoPubbliche.has(APP_URL + percorso);
       if(pubblicata) link.setAttribute("href", percorso);
       else link.removeAttribute("href");
       link.hidden = !pubblicata;
@@ -4691,24 +4700,27 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const gratuito=/\b(?:gratis|gratuit[oaie]|ingresso libero)\b/gi;
       const gratis=gratuito.test(query);
       if(gratis)query=query.replace(gratuito," ").replace(/\bevent[oi]\b/gi," ").trim();
-      const esplicita=dataRicerca(normalizzaRicerca(query),oggi);
+      const esplicita=dataRicerca(normalizzaRicerca(query).replace(/\b1[°º](?=\s)/g,"1"),oggi);
       if(esplicita)query=esplicita.resto.replace(/\b(?:eventi|evento|appuntamenti|appuntamento)\b/g," ").trim();
       const intento=CsfExtras.interpretaRicerca?.(query,comuni)||{modo:"",parole:normalizzaRicerca(query).split(/\s+/).filter(Boolean)};
       if(esplicita)intento.data=esplicita.data;
+      const epifania=intento.parole.some(p=>p==="befana"||p==="epifania");
       const capodanno=intento.parole.includes("capodanno");
       const vigiliaNatale=intento.parole.includes("vigilia")&&!capodanno&&!intento.parole.some(p=>["befana","epifania","silvestro"].includes(p));
       let parole=intento.parole.filter(p=>!/^(?:del|della|delle|dei|degli|dello|e)$/.test(p));
+      if(epifania)parole=parole.filter(p=>!["befana","epifania","eventi","evento","dell"].includes(p));
       if(capodanno||vigiliaNatale)parole=parole.filter(p=>capodanno?p!=="capodanno":!["vigilia","natale"].includes(p));
       // Per le ricorrenze e date esplicite riconosci anche il comune senza preposizione.
-      if((capodanno||vigiliaNatale||esplicita)&&!intento.comune){
+      if((capodanno||vigiliaNatale||epifania||esplicita)&&!intento.comune){
         const citta=[...new Set(comuni)].filter(c=>{const tokens=CsfEventTools.norm(c).split(" ");return tokens.length&&tokens.every(t=>parole.includes(t));});
         if(citta.length===1){intento.comune=citta[0];const tokens=CsfEventTools.norm(citta[0]).split(" ");parole=parole.filter(p=>!tokens.includes(p));}
       }
-      return {...intento,gratis,capodanno,vigiliaNatale,parole};
+      return {...intento,gratis,capodanno,vigiliaNatale,epifania,parole};
     }
     function corrispondeRicercaAgenda(ev,intento,giorno){
       if(intento.data&&!CsfEventTools.overlaps(ev,intento.data,intento.data))return false;
       if(intento.gratis&&CsfEventTools.prezzo(ev).min!==0)return false;
+      if(intento.epifania&&!/\b(?:befana|epifania)\b/.test(CsfEventTools.norm([ev.titolo,ev.descrizione,ev.dataTesto].join(" "))))return false;
       if(intento.capodanno){const [inizio,fine]=dateCapodanno();if(!eventoCapodanno(ev,inizio,fine))return false;}
       if(intento.vigiliaNatale&&(ev.tipoContenuto==="esperienza"||!CsfEventTools.overlaps(ev,giorno.slice(0,4)+"-12-24",giorno.slice(0,4)+"-12-24")))return false;
       const record={...ev,descrizione:[ev.descrizione,intento.tema==="CENONE"?ev.dataTesto:"",ev.artisti,ev.organizzatore,ev.indirizzoMappa].filter(Boolean).join(" ")};
@@ -4747,22 +4759,23 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         const label=document.getElementById("agenda-picker-label");
         if(label)label.textContent=picker.value?"📅 "+new Date(picker.value+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"}):"📅 Altra data";
       }
+      // La promozione stagionale termina alla mezzanotte italiana del 1° gennaio.
+      // Gli appuntamenti del giorno restano ricercabili anche dopo la chiusura del filtro.
+      const mostra=mostraCapodanno();
+      if(ny)ny.hidden=!mostra;
+      for(const link of document.querySelectorAll(".csf-new-year-hub-link")){
+        link.hidden=!mostra;
+        link.setAttribute("aria-label","Capodanno "+nyEnd.slice(0,4)+" a Cerignola e dintorni");
+      }
+      document.querySelectorAll("a[data-csf-public-page]").forEach(collegaPaginaPubblica);
       const nyActive=dataSelezionata===nyStart&&fineDataSelezionata===nyEnd;
       const nyCount=eventiCapodanno(eventi,nyStart,nyEnd).length;
       const nyTotal=eventiCapodanno(tuttiEventiAttivi,nyStart,nyEnd).length;
       const nyFiltered=nyCount!==nyTotal;
-      // La promozione stagionale termina alla mezzanotte italiana del 1° gennaio.
-      // Il giorno di Capodanno resta ricercabile nell’agenda e nel calendario.
-      // Un filtro già selezionato resta disponibile fino a fine giornata per poterlo annullare.
-      const nyPromossa=oggi>=nyStart.slice(0,4)+"-11-01"&&oggi<=nyStart&&nyTotal>0;
-      document.querySelectorAll(".csf-new-year-hub-link").forEach(link=>{
-        link.hidden=!nyPromossa;
-        link.setAttribute("aria-label","Capodanno "+nyEnd.slice(0,4)+" a Cerignola e dintorni");
-      });
-      if(ny){ny.hidden=!(nyPromossa||nyActive);ny.setAttribute("aria-pressed",String(nyActive));ny.textContent="🎆 Capodanno · "+nyCount;ny.setAttribute("aria-label",nyFiltered?"Eventi di Capodanno filtrati: "+nyCount+" su "+nyTotal:"Eventi di Capodanno: "+nyCount);}
+      if(ny){ny.setAttribute("aria-pressed",String(nyActive));ny.textContent="🎆 Capodanno · "+nyCount;ny.setAttribute("aria-label",nyFiltered?"Eventi di Capodanno filtrati: "+nyCount+" su "+nyTotal:"Eventi di Capodanno: "+nyCount);}
       const quick=document.getElementById("csf-new-year-shortcut");
       if(quick){
-        quick.hidden=!nyPromossa;
+        quick.hidden=!mostra;
         const count=nyCount;
         document.getElementById("csf-new-year-year").textContent=nyEnd.slice(0,4);
         const countLabel=count+(count===1?" evento":" eventi")+(nyFiltered?" su "+nyTotal:"");
@@ -4809,6 +4822,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     });
     document.getElementById("agenda-new-year").addEventListener("click",()=>{
       const [inizio,fine]=dateCapodanno();
+      if(!mostraCapodanno())return;
       if(dataSelezionata===inizio&&fineDataSelezionata===fine){selezionaData("");return;}
       // Capodanno è un periodo, non azzera città, categoria o prezzo.
       selezionaData(inizio,fine);
@@ -6034,6 +6048,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     }
     function renderEventi(chiavePreferita = "") {
       if(!archivioAutomaticoCaricato)return;
+      if(fineDataSelezionata&&!mostraCapodanno())dataSelezionata=fineDataSelezionata="";
       // Mantieni il link breve coerente con la vista effettiva senza toccare altri parametri.
       try{const u=new URL(location.href),vista=u.searchParams.get("vista");if(vista==="oggi"&&!filtroOggi||vista==="weekend"&&modalitaRapida!=="WEEKEND"){u.searchParams.delete("vista");history.replaceState(history.state,"",u.href);}}catch(_){}
       osservatoreLocandine?.disconnect();
@@ -6051,7 +6066,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         if(destinazione){
           modalitaRapida="ALL";filtroSmart="ALL";filtroAttivo=filtroCategoria=filtroRaggio="ALL";filtroSerate=filtroFamiglie=filtroGratis=filtroOggi=false;queryRicerca="";searchInput.value="";
           const [inizio,fine]=dateCapodanno();
-          if(eventoCapodanno(destinazione,inizio,fine)){dataSelezionata=inizio;fineDataSelezionata=fine;}else{dataSelezionata="";fineDataSelezionata="";}
+          if(stagioneCapodanno()&&eventoCapodanno(destinazione,inizio,fine)){dataSelezionata=inizio;fineDataSelezionata=fine;}else{dataSelezionata="";fineDataSelezionata="";}
           document.querySelectorAll(".filter-btn").forEach((b,i)=>b.classList.toggle("active",i===0));
           aggiornaComandiRapidi();
         }
@@ -6627,6 +6642,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       aggiornaBadgeTemporali();
       aggiornaArchivio();
     });
+    window.addEventListener("pageshow",aggiornaDataCorrente);
     window.addEventListener("online",()=>aggiornaArchivio(true));
     setInterval(()=>{if(!document.hidden){aggiornaDataCorrente();aggiornaBadgeTemporali();}},60000);
     setInterval(()=>{if(!document.hidden){aggiornaDataCorrente();aggiornaArchivio();}},INTERVALLO_AGGIORNAMENTO_MS);

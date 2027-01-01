@@ -333,6 +333,48 @@ async function verificaAnalytics(browser) {
 
 }
 
+async function verificaCambioAnno(browser){
+  const base="http://127.0.0.1:8765/";
+  const p=await browser.newPage({viewport:{width:393,height:852},serviceWorkers:"block",timezoneId:"America/New_York"});
+  const evento=(titolo,data)=>({titolo,citta:"Cerignola",tipoContenuto:"evento",categoria:"Musica & Concerti",luogo:"Sala prova",
+    descrizione:"Concerto in sala",dataInizio:data,dataFine:data,dataTesto:"Ore 13:00",fonteUrl:"https://example.test/"+data});
+  const righe=[evento("Veglione di Capodanno","2026-12-31"),evento("Pranzo di Capodanno","2027-01-01"),
+    evento("Arriva la Befana","2027-01-06"),evento("Concerto di Epifania","2027-01-05"),
+    evento("Concerto senza tema","2027-01-06"),evento("Veglione di Capodanno","2027-12-31")];
+  try{
+    await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+    await p.route("**/eventi/agenda.json*",r=>r.fulfill({json:righe}));
+    await p.clock.setFixedTime(new Date("2026-12-31T23:59:00+01:00"));
+    await p.goto(base);
+    const quick=p.locator("#csf-new-year-shortcut");
+    await quick.waitFor({state:"visible"});
+    await quick.click();
+    assert.equal(await quick.getAttribute("aria-pressed"),"true");
+    const cambia=async data=>{
+      await p.clock.setFixedTime(new Date(data+"T00:01:00+01:00"));
+      await p.evaluate(()=>document.dispatchEvent(new Event("visibilitychange")));
+      await p.waitForFunction(data=>oggi===data,data);
+    };
+    await cambia("2027-01-01");
+    await quick.waitFor({state:"hidden"});
+    assert.equal(await p.locator(".csf-new-year-hub-link:visible, #agenda-new-year:visible, a[data-csf-public-page]:visible").count(),0);
+    assert.deepEqual(await p.evaluate(()=>[dataSelezionata,fineDataSelezionata]),["",""]);
+    assert.equal(await p.locator("#events-container details").filter({hasText:"Pranzo di Capodanno"}).count(),1);
+    const cerca=q=>p.evaluate(q=>tuttiEventiAttivi.filter(e=>corrispondeRicercaAgenda(e,intentoRicercaAgenda(q,["Cerignola"]),oggi)).map(e=>e.titolo).sort(),q);
+    assert.deepEqual(await cerca("1° gennaio Cerignola"),["Pranzo di Capodanno"]);
+    for(const q of ["Befana","Epifania Cerignola"])assert.deepEqual(await cerca(q),["Arriva la Befana","Concerto di Epifania"]);
+    assert.deepEqual(await cerca("6 gennaio epifania"),["Arriva la Befana"]);
+    await cambia("2027-01-02");
+    assert.ok(await quick.isHidden());
+    await cambia("2027-11-01");
+    await quick.waitFor({state:"visible"});
+    assert.equal(await p.locator("#csf-new-year-year").textContent(),"2028");
+    await cambia("2028-11-01");
+    await quick.waitFor({state:"hidden"});
+    console.log("OK cambio anno italiano, filtri, repliche e ricerca delle feste.");
+  }finally{await p.close();}
+}
+
 async function verificaLinkEventoNellApp(browser) {
   const base="http://127.0.0.1:8765/",u=require("../event-tools.js"),genera=require("../genera_pagine_eventi.js");
   const ev={tipoContenuto:"evento",titolo:"Gran Galà di Capodanno Test",citta:"Cerignola",luogo:"Locale test",categoria:"Locali & Serate",dataInizio:"2026-12-31",dataFine:"2027-01-01",descrizione:"Cenone di Capodanno",fonteUrl:"https://example.test/evento",inEvidenza:true};
@@ -783,7 +825,7 @@ async function verificaScadenzaCapodanno(browser){
       await p.waitForFunction(()=>document.getElementById("csf-new-year-shortcut").hidden);
       assert.equal(await guides.count(),0);
       assert.ok(await p.locator("#agenda-new-year").isHidden());
-      assert.ok(await footer.isVisible());
+      assert.ok(await footer.isHidden());
       assert.equal(await p.locator("#events-container details").filter({hasText:"Pranzo di Capodanno 2027"}).count(),1);
       assert.equal(await p.locator("#events-container details").filter({hasText:"Veglione di Capodanno 2027"}).count(),0);
       await p.locator("#search-input").fill("Capodanno");
@@ -801,6 +843,7 @@ async function verificaScadenzaCapodanno(browser){
       assert.ok(await quick.isVisible());
       assert.equal(await quick.locator("#csf-new-year-year").textContent(),"2028");
       assert.equal(await guides.count(),1);
+      assert.ok(await footer.isVisible());
       assert.match(await guides.getAttribute("aria-label"),/2028/);
     }finally{await p.close();}
   }
@@ -2218,6 +2261,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await verificaAutoplayRotazione();
     await verificaInstallazioneIphone(browser);
     await verificaModerazionePagina(browser);
+    await verificaCambioAnno(browser);
     await verificaLinkEventoNellApp(browser);
     await verificaAnteprimeLocandine(browser);
     assert.deepEqual(errors,[]);
