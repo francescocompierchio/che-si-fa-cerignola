@@ -107,22 +107,6 @@ URL:https://chesifacerignola.it/eventi/barletta-2027-01-05-toy-room-epiphan
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:bisceglie-2027-01-05-dj-tennis-al-divine@chesifacerignola
-DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20270105
-DTEND;VALUE=DATE:20270106
-SUMMARY:DJ Tennis al Divine – Bisceglie
-LOCATION:Divine Club\, Bisceglie\, BT\, Italia
-DESCRIPTION:martedì 5 gennaio 2027 · Orario da confermare\nSerata pubblic
- ata sul calendario Nightz. Verifica condizioni di ingresso e disponibilit
- à con il locale.\nAccesso: Prezzo da verificare\nVerifica variazioni\, or
- ari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/bisceglie-20
- 27-01-05-dj-tennis-al-divine.html
-URL:https://chesifacerignola.it/eventi/bisceglie-2027-01-05-dj-tennis-al-di
- vine.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:andria-2027-01-06-epifania-con-karaok-all-officina@chesifacerignola
 DTSTAMP:20270101T000000Z
 DTSTART:20270106T203000Z
