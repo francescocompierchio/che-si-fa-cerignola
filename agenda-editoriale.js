@@ -236,6 +236,82 @@ const sintesi=new Map([
  ["https://iltaccodibacco.it/puglia/eventi/340385.html","Omaggio a Mina con Luisa Dicuonzo alla voce e Domenico Balducci al pianoforte. Ingresso su prenotazione."],
  ["https://www.manfredoniaeventi.com/evento/gran-cenone-di-capodanno-2027-grill-event-manfredonia-31-dicembre-2026/","Grill Event propone il cenone di San Silvestro del 31 dicembre."]
 ]);
+// Locandine originali, controllate visivamente il 1/1/2027: stessa scheda,
+// fonte, sede e intervallo. Non si sovrascrivono immagini già presenti.
+const locandineVerificate=[
+  {
+    "id": "cerignola-2027-01-01-circo-citta-di-roma-spettacoli-delle-feste",
+    "end": "2027-01-04",
+    "source": "https://bigliettoprenotato.it/evento/circo-citta-di-roma-a-cerignola/",
+    "venue": "circo citta di roma",
+    "url": "https://www.circocittadiroma.com/wp-content/uploads/2026/12/CERIGNOLA.jpg",
+    "proof": "https://www.circocittadiroma.com/2026/12/06/cerignola-dal-25-dicembre-al-10-gennaio/"
+  },
+  {
+    "id": "cerignola-2027-01-01-bentornati-al-sud-roma-teatro",
+    "end": "2027-01-01",
+    "source": "https://www.multisalacorso.com/film/bentornati-al-sud/",
+    "venue": "roma teatro cinema",
+    "url": "https://www.multisalacorso.com/wp-content/uploads/2026/12/bentornatialsud_medusafilm_coverweb-1.jpg",
+    "proof": "https://www.multisalacorso.com/film/bentornati-al-sud/"
+  },
+  {
+    "id": "cerignola-2027-01-01-a-cerignola-il-2027-si-apre-con-il-concerto-di-mario-biondi",
+    "end": "2027-01-01",
+    "source": "https://www.cerignolaviva.it/notizie/a-cerignola-il-2027-si-apre-con-il-concerto-di-mario-biondi/",
+    "venue": "corso gramsci",
+    "url": "https://cdn27.webmaster360.it/2026/12/media/goXLh5elCDnOssCGLlNDgzSMq2Vu235pwwcQh0AO.jpg",
+    "proof": "https://www.statoquotidiano.it/28/12/2026/cerignola-capodanno-2027-con-mario-biondi-concerto-in-zona-castello/"
+  },
+  {
+    "id": "cerignola-2027-01-01-nella-gioia-e-nel-dolore",
+    "end": "2027-01-01",
+    "source": "https://romateatrocinema.it/?mec-events=nella-gioia-e-nel-dolore&occurrence=2027-01-01",
+    "venue": "roma teatro cinema",
+    "url": "https://www.multisalacorso.com/wp-content/uploads/2026/12/image002-16.jpg",
+    "proof": "https://www.multisalacorso.com/film/nella-gioia-e-nel-dolore/"
+  },
+  {
+    "id": "cerignola-2027-01-02-dado-show-mercadante-che-ride",
+    "end": "2027-01-02",
+    "source": "https://www.foggiareporter.it/merignola-al-mercadante-tre-serate-gratuite-di-cabaret.html",
+    "venue": "teatro comunale saverio mercadante",
+    "url": "https://www.teatromercadantecerignola.it/wp-content/uploads/2026/12/mercadante-che-ride-2-dado-2-gennaio.png",
+    "proof": "https://www.teatromercadantecerignola.it/2026/12/mercadante-che-ride-rassegna-natalizia/"
+  },
+  {
+    "id": "cerignola-2027-01-03-bentornati-al-sud-roma-teatro",
+    "end": "2027-01-03",
+    "source": "https://www.multisalacorso.com/film/bentornati-al-sud/",
+    "venue": "roma teatro cinema",
+    "url": "https://www.multisalacorso.com/wp-content/uploads/2026/12/bentornatialsud_medusafilm_coverweb-1.jpg",
+    "proof": "https://www.multisalacorso.com/film/bentornati-al-sud/"
+  },
+  {
+    "id": "cerignola-2027-01-03-nella-gioia-e-nel-dolore",
+    "end": "2027-01-03",
+    "source": "https://romateatrocinema.it/?mec-events=nella-gioia-e-nel-dolore&occurrence=2027-01-01",
+    "venue": "roma teatro cinema",
+    "url": "https://www.multisalacorso.com/wp-content/uploads/2026/12/image002-16.jpg",
+    "proof": "https://www.multisalacorso.com/film/nella-gioia-e-nel-dolore/"
+  },
+  {
+    "id": "cerignola-2027-01-06-circo-citta-di-roma-spettacoli-delle-feste",
+    "end": "2027-01-10",
+    "source": "https://bigliettoprenotato.it/evento/circo-citta-di-roma-a-cerignola/",
+    "venue": "circo citta di roma",
+    "url": "https://www.circocittadiroma.com/wp-content/uploads/2026/12/CERIGNOLA.jpg",
+    "proof": "https://www.circocittadiroma.com/2026/12/06/cerignola-dal-25-dicembre-al-10-gennaio/"
+  },
+  {
+    "id": "cerignola-2027-01-06-maria-pia-timo-mercadante-che-ride",
+    "end": "2027-01-06",
+    "source": "https://www.foggiareporter.it/merignola-al-mercadante-tre-serate-gratuite-di-cabaret.html",
+    "venue": "teatro comunale saverio mercadante",
+    "url": "https://www.teatromercadantecerignola.it/wp-content/uploads/2026/12/mercadante-che-ride-3-maria-pia-timo-6-gennaio.png",
+    "proof": "https://www.teatromercadantecerignola.it/2026/12/mercadante-che-ride-rassegna-natalizia/"
+  }
+];
 function revisiona(originale){
  const ev={...originale},id=tools.id(ev);
  // Contatto pubblicato sulla locandina Caffè Plaza, senza inferire ora o tariffa.
@@ -303,6 +379,8 @@ function revisiona(originale){
    Object.assign(ev,{descrizione:"Indagine a tavola da Tettuccio a Barletta. Dei 90 € a persona, 30 € si pagano online e 60 € al ristorante.",luogo:"Tettuccio"});
  if(ev.fonteUrl==="https://vivoeventi.com/prodotto/gran-cenone-di-capodanno-con-delitto-da-italo-1966-foggia/"&&ev.dataInizio==="2026-12-31")
    Object.assign(ev,{descrizione:"Cenone con indagine interattiva al ristorante Da Italo 1966 di Foggia. Prenotazioni tramite Vivo Eventi.",luogo:"Da Italo 1966"});
+ const locandinaProvata=locandineVerificate.find(p=>p.id===id&&p.end===ev.dataFine&&p.source===ev.fonteUrl&&p.venue===tools.norm(ev.luogo));
+ if(locandinaProvata&&!ev.locandinaUrl&&!ev.locandine?.length)ev.locandinaUrl=locandinaProvata.url;
  const sede=tools.norm(ev.luogo),titolo=tools.norm(ev.titolo);
  const sospendi=motivo=>({motivo,id});
  // Le edizioni storiche documentate dal Comune non sono eventi futuri.
