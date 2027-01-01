@@ -126,6 +126,20 @@
   {
     "tipoContenuto": "evento",
     "citta": "Cerignola",
+    "categoria": "Musica & Concerti",
+    "titolo": "A Cerignola il 2027 si apre con il concerto di Mario Biondi",
+    "dataTesto": "Ven 01 Gen 2027 · Ore 20:30",
+    "dataInizio": "2027-01-01",
+    "dataFine": "2027-01-01",
+    "luogo": "Corso Gramsci",
+    "indirizzoMappa": "Corso Gramsci, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Dopo Jimmy Sax, sarà la voce inconfondibile di Mario Biondi ad accompagnare Cerignola nel primo grande evento del nuovo anno. Il concerto di Capodanno si terrà venerdì 1 gennaio 2027, alle ore 20.30, in Corso Gramsci…",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/a-cerignola-il-2027-si-apre-con-il-concerto-di-mario-biondi/"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
     "categoria": "Teatro & Spettacoli",
     "titolo": "NELLA GIOIA E NEL DOLORE",
     "dataTesto": "Ven 01 Gen 2027",
@@ -152,6 +166,20 @@
     "costo": "70 € a persona",
     "descrizione": "Il primo pranzo dell’anno è accompagnato dal DJ set di Paolo Iodice. Prenotazione obbligatoria.",
     "fonteUrl": "https://2night.it/8ddcba-/capodanno-2026-twins-canosa.html"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Bisceglie",
+    "categoria": "Musica & Concerti",
+    "titolo": "Capodanno, il tradizionale concerto di AlterAzioni a Palazzo Tupputi",
+    "dataTesto": "Ven 01 Gen 2027",
+    "dataInizio": "2027-01-01",
+    "dataFine": "2027-01-01",
+    "luogo": "Politeama Italia",
+    "indirizzoMappa": "Politeama Italia, Bisceglie",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "A Palazzo Tupputi andrà in scena il matinée di Capodanno a cura dell'associazione AlterAzioni , in programma il 1 gennaio con inizio alle ore 11:30 (porta alle 11). Il concerto gode del patrocinio del Comune di…",
+    "fonteUrl": "https://www.bisceglieviva.it/notizie/capodanno-tradizionale-concerto-alterazioni-palazzo-tupputi/"
   },
   {
     "prenotazioniUrl": "https://iltaccodibacco.it/puglia/eventi/342143.html",
@@ -324,6 +352,21 @@
     "costo": "Gratuito",
     "descrizione": "She's a Rainbow Live BluesRock! Line Up: Raffaella Distaso - voce Giuseppe Jimi Ray Piazzolla – chitarra, voce Fabio Chiarazzo - basso, cori Paolo Ormas – batteria Raffaella Distaso featuring Rainbow Bridge. Repertorio…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/341294.html"
+  },
+  {
+    "locandinaUrl": "https://romateatrocinema.it/wp-content/uploads/2026/08/ISG_-6.png",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "GRAN GALA’ DI CAPODANNO",
+    "dataTesto": "Sab 02 Gen 2027 · Orario da confermare",
+    "dataInizio": "2027-01-02",
+    "dataFine": "2027-01-02",
+    "luogo": "Roma Teatro Cinema E…",
+    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Presentazione: inserisci qui il testo descrittivo dell’evento.",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=gran-gala-di-capodanno&occurrence=2027-01-02"
   },
   {
     "locandinaUrl": "https://romateatrocinema.it/wp-content/uploads/2026/08/ISG_-6.png",
@@ -521,7 +564,7 @@
     "luogo": "Largo Ludovico Ariosto saranno disponibili 20 posti",
     "indirizzoMappa": "Largo Ludovico Ariosto saranno disponibili 20 posti, Barletta",
     "costo": "Non specificato nella fonte",
-    "descrizione": "Il 5 gennaio in Largo Ludovico Ariosto saranno disponibili 20 posti con accompagnatore",
+    "descrizione": "In occasione del Concerto dell'Epifania \"Segui le stelle, festeggia in Puglia\", in programma a Barletta il 5 gennaio 2027 alle ore 20 in Largo Ludovico Ariosto, l'Amministrazione comunale rende noto che sarà allestita…",
     "fonteUrl": "https://www.barlettaviva.it/notizie/concerto-dell-epifania-a-barletta-un-area-riservata-alle-persone-con-disabilita/"
   },
   {
@@ -656,7 +699,7 @@
     "luogo": "pubblico",
     "indirizzoMappa": "pubblico, Minervino Murge",
     "costo": "Non specificato nella fonte",
-    "descrizione": "Il sindaco Massimiliano Bevilacqua ha firmato l’ordinanza n. 27 del 30 dicembre",
+    "descrizione": "Festeggiare l'arrivo del nuovo anno senza botti, nel rispetto delle persone e degli animali. È questo l'invito lanciato dal Comune di Minervino Murge, che ha disposto il divieto di utilizzo di botti e artifici…",
     "fonteUrl": "https://www.minervinoviva.it/notizie/minervino-murge-capodanno-senza-botti-scatta-il-divieto-fino-al-6-gennaio/"
   },
   {
@@ -703,6 +746,21 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
     "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=17&eventid=200794"
+  },
+  {
+    "locandinaUrl": "https://romateatrocinema.it/wp-content/uploads/2026/08/ISG_-7.png",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "PAZZA – VANESSA GRAVINA",
+    "dataTesto": "Dom 10 Gen 2027 · Orario da confermare",
+    "dataInizio": "2027-01-10",
+    "dataFine": "2027-01-10",
+    "luogo": "Roma Teatro Cinema E…",
+    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Accanto a lei l’avvocato d’ufficio Aaron Levinsky, che riconosce dietro il suo atteggiamento una personalità complessa e intelligente. Il confronto in aula porta alla luce una storia familiare dolorosa e temi profondi…",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=pazza-vanessa-gravina&occurrence=2027-01-10"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/335502_20261103_164919.jpg",
@@ -763,6 +821,21 @@
     "costo": "A pagamento",
     "descrizione": "Lella Costa interpreta Lisistrata di Aristofane, nell’adattamento di Emanuele Aldrovandi e Serena Sinigaglia, con la regia di Serena Sinigaglia. L’antica commedia torna a parlare al presente attraverso il celebre…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/332981.html"
+  },
+  {
+    "locandinaUrl": "https://romateatrocinema.it/wp-content/uploads/2026/10/ALICE.webp",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "ALICE!",
+    "dataTesto": "Dom 17 Gen 2027 · Orario da confermare",
+    "dataInizio": "2027-01-17",
+    "dataFine": "2027-01-17",
+    "luogo": "Roma Teatro Cinema E…",
+    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Alice! è uno spettacolo di attori e pupazzi. L’opera di Lewis Carrol che fece dell’assurdità un nuovo codice di linguaggio per gli inglesi viene da Molino d’Arte smontata e rimontata affinchè la famiglia a teatro possa…",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=alice&occurrence=2027-01-17"
   },
   {
     "tipoContenuto": "evento",
@@ -854,6 +927,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335520.html"
   },
   {
+    "locandinaUrl": "https://romateatrocinema.it/wp-content/uploads/2026/08/ISG_-8.png",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "ROSSO MALPELO – ENRICO GUARNIERI",
+    "dataTesto": "Sab 30 Gen 2027 · Orario da confermare",
+    "dataInizio": "2027-01-30",
+    "dataFine": "2027-01-30",
+    "luogo": "Roma Teatro Cinema E…",
+    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Gli attori, spesso in scena anche come coro, diventano il volto di una società crudele, che condanna Malpelo per il colore dei suoi capelli prima ancora che per le sue azioni. La messinscena è essenziale e fortemente…",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=rosso-malpelo-enrico-guarnieri&occurrence=2027-01-30"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/331467_20260925_171120.jpg",
     "tipoContenuto": "evento",
     "citta": "Barletta",
@@ -899,6 +987,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335521.html"
   },
   {
+    "locandinaUrl": "https://romateatrocinema.it/wp-content/uploads/2026/08/ISG_-9-scaled.png",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "DIROTTA SUL NULLA – I DITELO VOI",
+    "dataTesto": "Sab 13 Feb 2027 · Orario da confermare",
+    "dataInizio": "2027-02-13",
+    "dataFine": "2027-02-13",
+    "luogo": "Roma Teatro Cinema E…",
+    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Mimmo, Lello e Francesco, tre sconosciuti costretti a condividere la stessa camera d’ospedale, stringono un’improbabile amicizia durante la lunga degenza. Quando finalmente vengono dimessi, uno di loro propone un’idea…",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=dirotta-sul-nulla-i-ditelo-voi&occurrence=2027-02-13"
+  },
+  {
     "tipoContenuto": "evento",
     "citta": "Cerignola",
     "categoria": "Attività diurne",
@@ -911,6 +1014,35 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Nato a Vieste il 5 febbraio 1933, fra Giovanni è stato ordinato Frate Minore cappuccino l’8 ottobre 1961. Il 21 maggio 1975 viene assegnato alla Fraternità di Cerignola in qualità di questuante. Da allora, Fra Giovanni h",
     "fonteUrl": "https://comune.cerignola.fg.it/vivere-il-comune/eventi/cerimonia-di-conferimento-della-cittadinanza-onoraria-a-fra-giovanni/"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Foggia",
+    "categoria": "Attività diurne",
+    "titolo": "Al Policlinico Riuniti di Foggia la guida per superare il nuovo sbarramento per acces",
+    "dataTesto": "Dom 14 Feb 2027",
+    "dataInizio": "2027-02-14",
+    "dataFine": "2027-02-14",
+    "luogo": "via Napoli",
+    "indirizzoMappa": "via Napoli, Foggia",
+    "costo": "Gratuito",
+    "descrizione": "Il mondo dell'accesso a Medicina sta vivendo la sua rivoluzione più profonda. Con l'addio definitivo ai vecchi test estivi e l'introduzione del Semestre Filtro , migliaia di studenti e famiglie si trovano oggi ad…",
+    "fonteUrl": "https://www.cerignolaviva.it/notizie/al-policlinico-riuniti-di-foggia-la-guida-per-superare-il-nuovo-sbarramento-per-accesso-a-medicina/"
+  },
+  {
+    "locandinaUrl": "https://romateatrocinema.it/wp-content/uploads/2026/10/io-cresco.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "IO CRESCO LIBERO SE POSSO GIOCARE",
+    "dataTesto": "Dom 21 Feb 2027 · Orario da confermare",
+    "dataInizio": "2027-02-21",
+    "dataFine": "2027-02-21",
+    "luogo": "Roma Teatro Cinema E…",
+    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Uno spettacolo per tutta la famiglia che parla di libertà, amicizia e del coraggio di scegliere ciò che ci rende felici. Nel cuore di un parco cittadino vive Simona, una barbona speciale: il suo bidone non è spazzatura…",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=io-cresco-libero-se-posso-giocare&occurrence=2027-02-21"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/02/331611_20260928_111342.jpg",
@@ -988,6 +1120,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331618.html"
   },
   {
+    "locandinaUrl": "https://romateatrocinema.it/wp-content/uploads/2026/08/ISG_-11.png",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "NEMICI COME PRIMA – FRANCESCO PROCOPIO",
+    "dataTesto": "Dom 07 Mar 2027 · Orario da confermare",
+    "dataInizio": "2027-03-07",
+    "dataFine": "2027-03-07",
+    "luogo": "Roma Teatro Cinema E…",
+    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Tra parenti in conflitto, una figlia riapparsa dopo anni, una badante ormai considerata parte della famiglia e un infermiere tanto cinico quanto opportunista, si sviluppa una situazione carica di tensioni, rivalità e…",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=nemici-come-prima-francesco-procopio&occurrence=2027-03-07"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/332978_20261009_161009.jpg",
     "tipoContenuto": "evento",
     "citta": "Foggia",
@@ -1033,6 +1180,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335527.html"
   },
   {
+    "locandinaUrl": "https://romateatrocinema.it/wp-content/uploads/2026/10/capra.png",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "CAPRA, CAPRA, CAPRA",
+    "dataTesto": "Dom 14 Mar 2027 · Orario da confermare",
+    "dataInizio": "2027-03-14",
+    "dataFine": "2027-03-14",
+    "luogo": "Roma Teatro Cinema E…",
+    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Rivisitazione comica della celebre fiaba dei sette capretti.",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=capra-capra-capra-2&occurrence=2027-03-14"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/335502_20261103_164919.jpg",
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
@@ -1076,6 +1238,21 @@
     "costo": "A pagamento",
     "descrizione": "Dittico Africano riunisce “C’era una volta l’Africa” e “Racconto personale”, due spettacoli della compagnia Bottega degli Apocrifi. Con gli attori Mamadou Diakité e Bakary Diaby, il progetto affronta il tema della…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335529.html"
+  },
+  {
+    "locandinaUrl": "https://romateatrocinema.it/wp-content/uploads/2026/08/ISG_-12.png",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "GIOCHIAMO AL VARIETA’ – ANTONELLO COSTA",
+    "dataTesto": "Dom 21 Mar 2027 · Orario da confermare",
+    "dataInizio": "2027-03-21",
+    "dataFine": "2027-03-21",
+    "luogo": "Roma Teatro Cinema E…",
+    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "ANTONELLO COSTA",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=giochiamo-al-varieta-antonello-costa&occurrence=2027-03-21"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/335502_20261103_164919.jpg",
@@ -1137,6 +1314,21 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331613.html"
   },
   {
+    "locandinaUrl": "https://romateatrocinema.it/wp-content/uploads/2026/08/ISG_-13.png",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "JUCATURE – ANTONIO MILO E ADRIANO FALIVENE",
+    "dataTesto": "Sab 03 Apr 2027 · Orario da confermare",
+    "dataInizio": "2027-04-03",
+    "dataFine": "2027-04-03",
+    "luogo": "Roma Teatro Cinema E…",
+    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "Quattro uomini si ritrovano ogni sera attorno a un tavolo da gioco. Dovrebbero giocare a carte, ma le partite non iniziano mai. In compenso, tra battute, sogni e confessioni, rivelano tutto ciò che sono: amabili…",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=jucature&occurrence=2027-04-03"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/335502_20261103_164919.jpg",
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
@@ -1180,6 +1372,21 @@
     "costo": "A pagamento",
     "descrizione": "L’angelo del Focolare segna il ritorno a Manfredonia di Emma Dante, tra le figure più autorevoli della scena contemporanea e Leone d’Oro alla Carriera alla Biennale Teatro 2026. Lo spettacolo, feroce e poetico, rimette…",
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335534.html"
+  },
+  {
+    "locandinaUrl": "https://romateatrocinema.it/wp-content/uploads/2026/10/storie.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "STORIE NELL’ARMADIO",
+    "dataTesto": "Dom 11 Apr 2027 · Orario da confermare",
+    "dataInizio": "2027-04-11",
+    "dataFine": "2027-04-11",
+    "luogo": "Roma Teatro Cinema E…",
+    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "con: Oberdan Cesanelli, Stefano Leva e Lorenzo Palmieri",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=storie-nellarmadio&occurrence=2027-04-11"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/335502_20261103_164919.jpg",
@@ -1286,6 +1493,21 @@
     "fonteUrl": "https://www.andriaviva.it/eventi/579-fiera-d-aprile/"
   },
   {
+    "locandinaUrl": "https://romateatrocinema.it/wp-content/uploads/2026/08/ISG_-14.png",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "LE PORNOPRECARIE (QUELLE DI ONLY FALS) – NUNZIA SCHIANO E MARIA BOLIGNANO",
+    "dataTesto": "Sab 24 Apr 2027 · Orario da confermare",
+    "dataInizio": "2027-04-24",
+    "dataFine": "2027-04-24",
+    "luogo": "Roma Teatro Cinema E…",
+    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "REGIA: Maria Bolignano, Fabiana Fazio PRODUZIONE: FAN",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=le-pornoprecarie-quelle-di-only-fals-nunzia-schiano-e-maria-bolignano&occurrence=2027-04-24"
+  },
+  {
     "tipoContenuto": "evento",
     "citta": "Manfredonia",
     "categoria": "Locali & Serate",
@@ -1310,8 +1532,23 @@
     "luogo": "Calamarando",
     "indirizzoMappa": "Calamarando, Manfredonia",
     "costo": "Non specificato nella fonte",
-    "descrizione": "Il 1° maggio da Calamarando , sul lungomare di Manfredonia, si accende una giornata tra pranzo, musica e dj set .",
+    "descrizione": "Il 1 maggio da Calamarando , sul lungomare di Manfredonia, si accende una giornata tra pranzo, musica e dj set .",
     "fonteUrl": "https://manfredoniaeventi.com/evento/pranzo-del-1-maggio-con-dj-set-di-daniele-marasco-calamarando-manfredonia-1-maggio-2026/"
+  },
+  {
+    "locandinaUrl": "https://romateatrocinema.it/wp-content/uploads/2026/10/CERCHIO.jpg",
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "IL CERCHIO DELLA VITA",
+    "dataTesto": "Dom 02 Mag 2027 · Orario da confermare",
+    "dataInizio": "2027-05-02",
+    "dataFine": "2027-05-02",
+    "luogo": "Roma Teatro Cinema E…",
+    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
+    "costo": "Non specificato nella fonte",
+    "descrizione": "assistente alla regia Martina Defeldita, scenografie Marco Pratesi, coreografie Umberto Bianchi",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=il-cerchio-della-vita&occurrence=2027-05-02"
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/05/331615_20260928_111439.jpg",

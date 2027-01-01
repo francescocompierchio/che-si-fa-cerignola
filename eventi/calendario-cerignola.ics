@@ -45,6 +45,24 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-01-01-bentornati-al-s
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-01-01-a-cerignola-il-2027-si-apre-con-il-concerto-di-mar
+ io-biondi@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270101T193000Z
+SUMMARY:A Cerignola il 2027 si apre con il concerto di Mario Biondi – Cer
+ ignola
+LOCATION:Corso Gramsci\, Cerignola
+DESCRIPTION:venerdì 1 gennaio 2027 · Ore 20:30\nDopo Jimmy Sax\, sarà la
+  voce inconfondibile di Mario Biondi ad accompagnare Cerignola nel primo g
+ rande evento del nuovo anno.\nAccesso: Prezzo da verificare\nVerifica vari
+ azioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/c
+ erignola-2027-01-01-a-cerignola-il-2027-si-apre-con-il-concerto-di-mario-b
+ iondi.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-01-a-cerignola-il-
+ 2027-si-apre-con-il-concerto-di-mario-biondi.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2026-12-31-la-notte-di-hermes-cenone-di-capodanno-2027@chesif
  acerignola
 DTSTAMP:20270101T000000Z
@@ -167,19 +185,18 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-01-02-dado-show-merca
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cerignola-2027-01-02-gran-gala-di-capodanno-ico-suoni-del-sud@chesiface
- rignola
+UID:cerignola-2027-01-02-gran-gala-di-capodanno@chesifacerignola
 DTSTAMP:20270101T000000Z
-DTSTART:20270102T200000Z
-SUMMARY:Gran Galà di Capodanno – ICO Suoni del Sud – Cerignola
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:GRAN GALA’ DI CAPODANNO – Cerignola
 LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
-DESCRIPTION:sabato 2 gennaio 2027 · Ore 21:00\nOrchestra ICO Suoni del Sud
-  diretta da Emilia Di Pasquale. Apertura porte alle 20:30\, sipario alle 2
- 1:00.\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte 
- nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2027-01-02-gra
- n-gala-di-capodanno-ico-suoni-del-sud.html
+DESCRIPTION:sabato 2 gennaio 2027 · Orario da confermare\nPresentazione: i
+ nserisci qui il testo descrittivo dell’evento.\nAccesso: Prezzo da verif
+ icare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifac
+ erignola.it/eventi/cerignola-2027-01-02-gran-gala-di-capodanno.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-01-02-gran-gala-di-ca
- podanno-ico-suoni-del-sud.html
+ podanno.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -329,6 +346,36 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-01-06-arrivo-della-be
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-01-10-pazza-vanessa-gravina@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:PAZZA – VANESSA GRAVINA – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:domenica 10 gennaio 2027 · Orario da confermare\nAccanto a lei
+  l’avvocato d’ufficio Aaron Levinsky\, che riconosce dietro il suo att
+ eggiamento una personalità complessa e intelligente.\nAccesso: Prezzo da 
+ verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://che
+ sifacerignola.it/eventi/cerignola-2027-01-10-pazza-vanessa-gravina.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-10-pazza-vanessa-g
+ ravina.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-01-17-alice@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:ALICE! – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:domenica 17 gennaio 2027 · Orario da confermare\nAlice! è uno
+  spettacolo di attori e pupazzi.\nAccesso: Prezzo da verificare\nVerifica 
+ variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/even
+ ti/cerignola-2027-01-17-alice.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-17-alice.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-01-20-basta-un-filo-di-rossetto-barbara-foria@chesifacer
  ignola
 DTSTAMP:20270101T000000Z
@@ -364,6 +411,23 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-01-29-mio-sempre-mio-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-01-30-rosso-malpelo-enrico-guarnieri@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:ROSSO MALPELO – ENRICO GUARNIERI – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:sabato 30 gennaio 2027 · Orario da confermare\nGli attori\, sp
+ esso in scena anche come coro\, diventano il volto di una società crudele
+ \, che condanna Malpelo per il colore dei suoi capelli prima ancora che pe
+ r le sue azioni.\nAccesso: Prezzo da verificare\nVerifica variazioni\, ora
+ ri e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-202
+ 7-01-30-rosso-malpelo-enrico-guarnieri.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-30-rosso-malpelo-e
+ nrico-guarnieri.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-02-02-c-era-una-volta-l-africa-bottega-degli-apocrifi@ch
  esifacerignola
 DTSTAMP:20270101T000000Z
@@ -379,6 +443,39 @@ DESCRIPTION:martedì 2 febbraio 2027 · Ore 21:00\nBottega degli Apocrifi p
  -una-volta-l-africa-bottega-degli-apocrifi.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-02-02-c-era-una-volta
  -l-africa-bottega-degli-apocrifi.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-02-13-dirotta-sul-nulla-i-ditelo-voi@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:DIROTTA SUL NULLA – I DITELO VOI – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:sabato 13 febbraio 2027 · Orario da confermare\nMimmo\, Lello 
+ e Francesco\, tre sconosciuti costretti a condividere la stessa camera d
+ ’ospedale\, stringono un’improbabile amicizia durante la lunga degenza
+ .\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte nell
+ a scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2027-02-13-dirotta
+ -sul-nulla-i-ditelo-voi.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-02-13-dirotta-sul-nul
+ la-i-ditelo-voi.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-02-21-io-cresco-libero-se-posso-giocare@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:IO CRESCO LIBERO SE POSSO GIOCARE – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:domenica 21 febbraio 2027 · Orario da confermare\nUno spettaco
+ lo per tutta la famiglia che parla di libertà\, amicizia e del coraggio d
+ i scegliere ciò che ci rende felici.\nAccesso: Prezzo da verificare\nVeri
+ fica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it
+ /eventi/cerignola-2027-02-21-io-cresco-libero-se-posso-giocare.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-02-21-io-cresco-liber
+ o-se-posso-giocare.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -418,6 +515,21 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-03-05-l-arrago-storia
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-03-14-capra-capra-capra@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:CAPRA\, CAPRA\, CAPRA – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:domenica 14 marzo 2027 · Orario da confermare\nRivisitazione c
+ omica della celebre fiaba dei sette capretti.\nAccesso: Prezzo da verifica
+ re\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifaceri
+ gnola.it/eventi/cerignola-2027-03-14-capra-capra-capra.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-03-14-capra-capra-cap
+ ra.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-03-16-malinconico-moderatamente-felice-massimiliano-gall
  o@chesifacerignola
 DTSTAMP:20270101T000000Z
@@ -436,6 +548,22 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-03-16-malinconico-mod
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-03-21-giochiamo-al-varieta-antonello-costa@chesifacerign
+ ola
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:GIOCHIAMO AL VARIETA’ – ANTONELLO COSTA – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:domenica 21 marzo 2027 · Orario da confermare\nANTONELLO COSTA
+ \nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fonte nella
+  scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2027-03-21-giochiam
+ o-al-varieta-antonello-costa.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-03-21-giochiamo-al-va
+ rieta-antonello-costa.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-04-02-ripetizioni-d-amore-ditemi-se-ho-capito-bene-angel
  o-mellone@chesifacerignola
 DTSTAMP:20270101T000000Z
@@ -451,6 +579,38 @@ DESCRIPTION:venerdì 2 aprile 2027 · Ore 21:00\nAngelo Mellone porta in sc
  lone.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-04-02-ripetizioni-d-a
  more-ditemi-se-ho-capito-bene-angelo-mellone.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-04-03-jucature-antonio-milo-e-adriano-falivene@chesiface
+ rignola
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:JUCATURE – ANTONIO MILO E ADRIANO FALIVENE – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:sabato 3 aprile 2027 · Orario da confermare\nQuattro uomini si
+  ritrovano ogni sera attorno a un tavolo da gioco. Dovrebbero giocare a ca
+ rte\, ma le partite non iniziano mai.\nAccesso: Prezzo da verificare\nVeri
+ fica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it
+ /eventi/cerignola-2027-04-03-jucature-antonio-milo-e-adriano-falivene.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-03-jucature-antoni
+ o-milo-e-adriano-falivene.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-04-11-storie-nell-armadio@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:STORIE NELL’ARMADIO – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:domenica 11 aprile 2027 · Orario da confermare\ncon: Oberdan C
+ esanelli\, Stefano Leva e Lorenzo Palmieri\nAccesso: Prezzo da verificare\
+ nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerigno
+ la.it/eventi/cerignola-2027-04-11-storie-nell-armadio.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-11-storie-nell-arm
+ adio.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -483,6 +643,40 @@ DESCRIPTION:sabato 17 aprile 2027 · Ore 21:00\nLuca Perri conduce il pubbl
  enti/cerignola-2027-04-17-kaos-la-vita-e-quantica-luca-perri.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-04-17-kaos-la-vita-e-
  quantica-luca-perri.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-04-24-le-pornoprecarie-quelle-di-only-fals-nunzia-schian
+ o-e-maria-bolignano@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:LE PORNOPRECARIE (QUELLE DI ONLY FALS) – NUNZIA SCHIANO E MARIA B
+ OLIGNANO – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:sabato 24 aprile 2027 · Orario da confermare\nREGIA: Maria Bol
+ ignano\, Fabiana Fazio PRODUZIONE: FAN\nAccesso: Prezzo da verificare\nVer
+ ifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.i
+ t/eventi/cerignola-2027-04-24-le-pornoprecarie-quelle-di-only-fals-nunzia-
+ schiano-e-maria-bolignano.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-04-24-le-pornoprecari
+ e-quelle-di-only-fals-nunzia-schiano-e-maria-bolignano.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cerignola-2027-05-02-il-cerchio-della-vita@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:IL CERCHIO DELLA VITA – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:domenica 2 maggio 2027 · Orario da confermare\nassistente alla
+  regia Martina Defeldita\, scenografie Marco Pratesi\, coreografie Umberto
+  Bianchi\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e fon
+ te nella scheda.\nhttps://chesifacerignola.it/eventi/cerignola-2027-05-02-
+ il-cerchio-della-vita.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-05-02-il-cerchio-dell
+ a-vita.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
