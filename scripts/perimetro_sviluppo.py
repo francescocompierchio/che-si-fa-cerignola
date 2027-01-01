@@ -181,6 +181,9 @@ def validate_raw(raw, branch=""):
     # Solo le due modifiche approvate per i permalink storici del 1 gennaio.
     canonici_storici = (branch == "sviluppo/canonical-storici-20270101" and
                         hashlib.sha256(raw).hexdigest() == "95aadf368006dc0c0a92285233716d34a553985f5472541ddfca17290dcb5681")
+    # PR #588: due file del Guardiano revisionati dal titolare.
+    guardiano_diagnosi = (branch == "sviluppo/guardiano-diagnosi-20270101" and
+                         hashlib.sha256(raw).hexdigest() == "dc3b01fc810b25fc570541c97da1f0bb14d09b1c542eaed51ed877e87d6afb1c")
     # PR #583: solo i due file del diff approvato dal titolare il 31/12/2026.
     scadenze_rettifiche = (branch == "sviluppo/scadenze-rettifiche-20261231" and
                            hashlib.sha256(raw).hexdigest() == "e699aa65e31762687f63bbc867acd1d460d8056b9bbd0d007bc57663e5b054ed")
@@ -242,6 +245,7 @@ def validate_raw(raw, branch=""):
              not (gestori_play and path == "promozioni.js") and
              not (gestori_affidabilita and path in {"promozioni.js", "tests/test_discovery.py"}) and
              not (privacy_gestori and path == "privacy.html") and
+             not (guardiano_diagnosi and path in {"scripts/guardiano.py", "scripts/test_guardiano.py"}) and
              not ((scadenze_rettifiche or canonici_storici) and path in {"genera_pagine_eventi.js", "tests/seo-integrity.cjs"}) and
              not migration and not counters and not moderation and
              not event_operations and not seo_release and not agenda_release and not audience_release and not compact_consent and not gallery_release and not static_gallery and not agenda_ui and not liste_verificate and not rtdb and not audit and not rettifiche_ny and not qualita_dic23 and not music_dance and not music_body and not chat_activity and not creator_held and not period_views and not exact_views and not vigilia_data and not creator_reviewed and not sport_release and not vigilia_serate_presepe and not views_minima) or new != "100644" or
