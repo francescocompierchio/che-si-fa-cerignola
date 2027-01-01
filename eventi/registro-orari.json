@@ -148,5 +148,21 @@
     "verifica": "2027-01-01",
     "fonte": "https://iltaccodibacco.it/puglia/eventi/331499.html",
     "metodo": "confronto automatico degli archivi"
+  },
+  {
+    "id": "trani-2027-01-01-gran-concerto-di-capodanno-orchestra-sinfonica-saverio-mercadante",
+    "precedente": null,
+    "ora": "11:00",
+    "verifica": "2027-01-01",
+    "fonte": "https://iltaccodibacco.it/puglia/eventi/342143.html",
+    "metodo": "confronto automatico degli archivi"
+  },
+  {
+    "id": "trani-2027-01-02-timeless-from-jazz-to-soul",
+    "precedente": null,
+    "ora": "20:45",
+    "verifica": "2027-01-01",
+    "fonte": "https://iltaccodibacco.it/puglia/eventi/342313.html",
+    "metodo": "confronto automatico degli archivi"
   }
 ]

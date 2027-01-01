@@ -8,6 +8,24 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:trani-2027-01-01-gran-concerto-di-capodanno-orchestra-sinfonica-saverio
+ -mercadante@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270101T100000Z
+SUMMARY:Gran Concerto di Capodanno – Orchestra Sinfonica Saverio Mercadan
+ te – Trani
+LOCATION:Piazza della Libertà Trani
+DESCRIPTION:venerdì 1 gennaio 2027 · Ore 11:00\nLa III Edizione del Gran 
+ Concerto di Capodanno della Città di Trani propone un viaggio musicale tr
+ a cinema\, classicismo e tradizione viennese.\nAccesso: Gratis\nVerifica v
+ ariazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/event
+ i/trani-2027-01-01-gran-concerto-di-capodanno-orchestra-sinfonica-saverio-
+ mercadante.html
+URL:https://chesifacerignola.it/eventi/trani-2027-01-01-gran-concerto-di-ca
+ podanno-orchestra-sinfonica-saverio-mercadante.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:bisceglie-2027-01-01-capodanno-il-tradizionale-concerto-di-alterazioni-
  a-palazzo-tupputi@chesifacerignola
 DTSTAMP:20270101T000000Z
@@ -426,25 +444,6 @@ URL:https://chesifacerignola.it/eventi/foggia-2027-01-01-pranzo-di-capodann
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:trani-2027-01-01-gran-concerto-di-capodanno-orchestra-sinfonica-saverio
- -mercadante@chesifacerignola
-DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:Gran Concerto di Capodanno – Orchestra Sinfonica Saverio Mercadan
- te – Trani
-LOCATION:Piazza della Libertà Trani
-DESCRIPTION:venerdì 1 gennaio 2027 · Orario da confermare\nLa III Edizion
- e del Gran Concerto di Capodanno della Città di Trani propone un viaggio 
- musicale tra cinema\, classicismo e tradizione viennese.\nAccesso: Gratis\
- nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerigno
- la.it/eventi/trani-2027-01-01-gran-concerto-di-capodanno-orchestra-sinfoni
- ca-saverio-mercadante.html
-URL:https://chesifacerignola.it/eventi/trani-2027-01-01-gran-concerto-di-ca
- podanno-orchestra-sinfonica-saverio-mercadante.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:trani-2027-01-01-pranzo-di-capodanno-a-villa-alea@chesifacerignola
 DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270101
@@ -660,6 +659,22 @@ URL:https://chesifacerignola.it/eventi/foggia-2027-01-02-la-favola-dello-sc
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:trani-2027-01-02-timeless-from-jazz-to-soul@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART:20270102T194500Z
+SUMMARY:Timeless- From Jazz To Soul – Trani
+LOCATION:Via fra Diego Alvarez 22angolo via Leonelli Trani
+DESCRIPTION:sabato 2 gennaio 2027 · Ore 20:45\n🎷 TIMELESS – FROM JAZZ
+  TO SOUL VENT’ANNI DOPO\, MICHELE CORCELLA TORNA A SUONARE NELLA SUA TRA
+ NI! Il 2027 del Gaber Club di Trani si apre con un appuntamento di grande 
+ musica!\nAccesso: Prezzo da verificare\nVerifica variazioni\, orari e font
+ e nella scheda.\nhttps://chesifacerignola.it/eventi/trani-2027-01-02-timel
+ ess-from-jazz-to-soul.html
+URL:https://chesifacerignola.it/eventi/trani-2027-01-02-timeless-from-jazz-
+ to-soul.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-01-02-gran-gala-di-capodanno-ico-suoni-del-sud@chesiface
  rignola
 DTSTAMP:20270101T000000Z
@@ -723,23 +738,6 @@ DESCRIPTION:sabato 2 gennaio 2027 – mercoledì 6 gennaio 2027 · Orario d
  delle-meraviglie.html
 URL:https://chesifacerignola.it/eventi/foggia-2027-01-02-viaggio-nel-paese-
  delle-meraviglie.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:trani-2027-01-02-timeless-from-jazz-to-soul@chesifacerignola
-DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20270102
-DTEND;VALUE=DATE:20270103
-SUMMARY:Timeless- From Jazz To Soul – Trani
-LOCATION:Via fra Diego Alvarez 22angolo via Leonelli Trani
-DESCRIPTION:sabato 2 gennaio 2027 · Orario da confermare\n🎷 TIMELESS 
- – FROM JAZZ TO SOUL VENT’ANNI DOPO\, MICHELE CORCELLA TORNA A SUONARE 
- NELLA SUA TRANI! Il 2027 del Gaber Club di Trani si apre con un appuntamen
- to di grande musica!\nAccesso: Prezzo da verificare\nVerifica variazioni\,
-  orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/trani-202
- 7-01-02-timeless-from-jazz-to-soul.html
-URL:https://chesifacerignola.it/eventi/trani-2027-01-02-timeless-from-jazz-
- to-soul.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
