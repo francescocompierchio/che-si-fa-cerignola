@@ -298,3 +298,8 @@ Aggiornamento del candidato #585 al 1 gennaio 2027: il controllo del calendario 
 ## Recupero dei permalink storici del 1º gennaio 2027
 
 Il titolare ha approvato la patch CSC-canonici-2027-01-01.patch e la relativa regola puntuale. Il ramo sviluppo/canonical-storici-20270101 è ammesso esclusivamente per il confronto Git raw completo con SHA-256 `95aadf368006dc0c0a92285233716d34a553985f5472541ddfca17290dcb5681` relativo a genera_pagine_eventi.js e tests/seo-integrity.cjs. Restano obbligatori i controlli previsti. L'autorizzazione non si estende ad altri file, revisioni o rami.
+
+
+## Diagnosi del Guardiano del 1º gennaio 2027 (#588)
+
+Il titolare ha approvato la revisione e integrazione della proposta b7563c7e2b60f0c6da3bf2b960b983077e3634db. Per il ramo sviluppo/guardiano-diagnosi-20270101 sono ammessi esclusivamente i due file scripts/guardiano.py e scripts/test_guardiano.py con confronto Git raw completo SHA-256 `dc3b01fc810b25fc570541c97da1f0bb14d09b1c542eaed51ed877e87d6afb1c`. Segnala il primo fallimento della raccolta, uno storico senza successi e un archivio senza eventi attuali; applica il fuso Europe/Rome. Recuperi e permessi restano invariati. Obbligatori i collaudi e il controllo del confronto prima del merge.
