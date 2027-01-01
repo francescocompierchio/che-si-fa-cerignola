@@ -4157,7 +4157,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     let queryRicerca = (urlParams.get("q")||"").slice(0,120);
     let modalitaRapida = urlParams.get("vista")==="weekend"?"WEEKEND":"ALL", filtroSmart = "ALL";
     let dataSelezionata = "", fineDataSelezionata = "";
-    let linkEventoDaAprire = "";
+    let linkEventoDaAprire = "", linkStoricoNotturnoAperto = "";
     let apriNataleAde = urlParams.get("evento")==="ade-natale" && !location.hash;
     try { if (location.hash.startsWith("#evento=")) linkEventoDaAprire=decodeURIComponent(location.hash.slice(8)); } catch (_) {}
     let pagineEventoPubbliche = new Set();
@@ -4929,6 +4929,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     }
     document.querySelectorAll(".smart-filter-btn[data-smart-filter]").forEach(b=>b.addEventListener("click",()=>impostaFiltroSmart(b.dataset.smartFilter)));
     function impostaModalitaRapida(m){
+      linkStoricoNotturnoAperto="";
       if(m==="WEEKEND"){
         if(modalitaRapida==="WEEKEND")return;
         if(!preparaDataFutura())return;
@@ -4972,7 +4973,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const map=new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));
       const candidati=[...document.querySelectorAll("#events-container details[data-event-key]")].map(el=>({el,ev:map.get(el.dataset.eventKey)})).filter(x=>x.ev&&x.ev.tipoContenuto!=="esperienza"&&x.ev.dataFine>=oggi).filter(({ev})=>{
         const orari=CsfEventTools.intervalloEvento(ev);
-        return !orari||Date.parse(orari.end||orari.start)>=Date.now();
+        return !statoNotturnoNonPromosso(ev)&&(!orari||Date.parse(orari.end||orari.start)>=Date.now());
       });
       const filtri=document.getElementById("csf-active-filters").textContent;
       const contesto=filtri?filtri+". ":"";
@@ -5020,6 +5021,8 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     let proposteDecisione=[],indiceDecisione=0;
     const valoreDecisione=id=>document.getElementById("csf-decision-"+id).value;
     function mostraDecisione(){
+      const rimaste=proposteDecisione.filter(ev=>!statoNotturnoNonPromosso(ev));
+      if(rimaste.length!==proposteDecisione.length){proposteDecisione=rimaste;indiceDecisione=Math.min(indiceDecisione,Math.max(0,rimaste.length-1));}
       const risultato=document.getElementById("csf-decision-result"),azioni=document.getElementById("csf-decision-actions"),ev=proposteDecisione[indiceDecisione];
       risultato.replaceChildren();risultato.hidden=false;azioni.hidden=!ev;
       document.getElementById("csf-decision-next").disabled=proposteDecisione.length<2;
@@ -5041,7 +5044,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       if(budget!=="")criteri.budget={massimo:Number(budget),esclusivo:false};
       if(compagnia==="FAMILY"||compagnia==="AMICI")criteri.tema=compagnia;
       proposteDecisione=tuttiEventiAttivi.filter(ev=>{
-        if(!CsfEventTools.overlaps(ev,da,a))return false;
+        if(statoNotturnoNonPromosso(ev,now)||!CsfEventTools.overlaps(ev,da,a))return false;
         const intervallo=CsfEventTools.intervalloEvento(ev);
         if(intervallo&&(intervallo.end?Date.parse(intervallo.end)<=now:Date.parse(intervallo.start)<now))return false;
         if(quando==="TONIGHT"&&!serataDisponibile(ev,oggi,now)&&!(intervallo&&ev.dataInizio===oggi&&CsfEventTools.fasciaOraria(ev)?.[0]>="18:00"))return false;
@@ -5069,7 +5072,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     for(const select of decisione.querySelectorAll("select"))select.addEventListener("change",()=>{proposteDecisione=[];document.getElementById("csf-decision-result").hidden=true;document.getElementById("csf-decision-actions").hidden=true;});
     document.getElementById("csf-decision-show").addEventListener("click",()=>{
       const scelto=proposteDecisione[indiceDecisione],ev=scelto&&tuttiEventiAttivi.find(x=>chiaveEvento(x)===chiaveEvento(scelto));
-      if(!ev){calcolaDecisione();return;}
+      if(!ev||statoNotturnoNonPromosso(ev)){calcolaDecisione();return;}
       decisione.close();linkEventoDaAprire=CsfEventTools.key(ev);renderEventi();
     });
     const riepilogoSerate = document.getElementById("csf-tonight");
@@ -5313,6 +5316,9 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       costruisciFiltri(tuttiEventiAttivi);
 
       renderEventi();
+      // Un dialogo già aperto non deve continuare a proporre una notte
+      // appena tolta dall'agenda attiva.
+      if(decisione.open&&proposteDecisione.some(ev=>notturniNonPromossi.has(chiaveEvento(ev))))calcolaDecisione();
     }
 
     const firebaseConfig = {
@@ -6024,6 +6030,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     document.getElementById("author-signature").addEventListener("click", e => { if (!e.target.closest("a,button")) registraToccoAdmin(); });
 
     document.getElementById("btn-home").addEventListener("click", () => {
+      linkStoricoNotturnoAperto="";
       modalitaRapida = "ALL";
       filtroSmart = "ALL";
       filtroAttivo = filtroCategoria = filtroRaggio = "ALL";
@@ -6084,6 +6091,8 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
 
     let improntaConclusi="";
     function aggiornaBadgeTemporali(){
+      // Rivaluta le scadenze orarie anche se il giorno civile non cambia.
+      if(tuttiEventiAttivi.some(ev=>statoNotturnoNonPromosso(ev))){aggiornaListaCompleta();return;}
       const eventi = new Map([...tuttiEventiAttivi,...[...notturniNonPromossi.values()].map(item=>item.ev)].map(ev=>[chiaveEvento(ev),ev]));
       container.querySelectorAll("[data-temporal-key]").forEach(badge=>{
         const ev=eventi.get(badge.dataset.temporalKey);
@@ -6160,6 +6169,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       if(linkEventoDaAprire){
         const destinazione=[...tuttiEventiAttivi,...storicoNotturno].find(ev=>CsfEventTools.key(ev)===linkEventoDaAprire);
         if(destinazione){
+          if(notturniNonPromossi.has(chiaveEvento(destinazione)))linkStoricoNotturnoAperto=CsfEventTools.key(destinazione);
           modalitaRapida="ALL";filtroSmart="ALL";filtroAttivo=filtroCategoria=filtroRaggio="ALL";filtroSerate=filtroFamiglie=filtroGratis=filtroOggi=false;queryRicerca="";searchInput.value="";
           const [inizio,fine]=dateCapodanno();
           if(stagioneCapodanno()&&eventoCapodanno(destinazione,inizio,fine)){dataSelezionata=inizio;fineDataSelezionata=fine;}else{dataSelezionata="";fineDataSelezionata="";}
@@ -6175,7 +6185,10 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       // esplicitamente; non torna però tra Oggi, Stasera o le proposte.
       const consultaStorico=modalitaRapida==="FAVORITES"||(modalitaRapida==="ALL"&&queryRicerca.trim()&&!filtroOggi&&!dataSelezionata&&!intento.data&&
         !["TONIGHT","TOMORROW","NEXT7"].includes(filtroSmart)&&!["TODAY","TONIGHT","TOMORROW","NEXT7"].includes(intento.modo));
-      const visibiliRicerca=[...tuttiEventiAttivi,...storicoNotturno.filter(ev=>consultaStorico||CsfEventTools.key(ev)===linkEventoDaAprire)];
+      // Mantiene la scheda richiesta dal permalink anche nei render successivi.
+      // Un cambio di vista/ricerca oppure Home la rimuovono dalle proposte.
+      if(modalitaRapida!=="ALL"||queryRicerca.trim()||filtriBaseAttivi()||filtroOggi||filtroFamiglie||filtroGratis||filtroSerate||filtroSmart!=="ALL"||dataSelezionata)linkStoricoNotturnoAperto="";
+      const visibiliRicerca=[...tuttiEventiAttivi,...storicoNotturno.filter(ev=>consultaStorico||CsfEventTools.key(ev)===linkEventoDaAprire||CsfEventTools.key(ev)===linkStoricoNotturnoAperto)];
       const candidatiAgenda = visibiliRicerca.filter(ev => {
         const cittaEv = (ev.citta || "").toLowerCase().trim();
         const fascia = getFasciaCerchioCerignola(cittaEv);
@@ -6705,10 +6718,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     let ultimoControlloArchivio = 0, aggiornamentoArchivio = null, improntaArchivio = null;
     function aggiornaDataCorrente(){
       const nuovaData=getDataLocaleOggi();
-      if(nuovaData===oggi){
-        if(tuttiEventiAttivi.some(ev=>statoNotturnoNonPromosso(ev)))aggiornaListaCompleta();
-        return;
-      }
+      if(nuovaData===oggi)return;
       oggi=nuovaData;
       if(dataSelezionata&&(fineDataSelezionata||dataSelezionata)<oggi){dataSelezionata="";fineDataSelezionata="";}
       aggiornaListaCompleta();
@@ -6755,7 +6765,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       aggiornaBadgeTemporali();
       aggiornaArchivio();
     });
-    window.addEventListener("pageshow",aggiornaDataCorrente);
+    window.addEventListener("pageshow",()=>{aggiornaDataCorrente();aggiornaBadgeTemporali();});
     window.addEventListener("online",()=>aggiornaArchivio(true));
     setInterval(()=>{if(!document.hidden){aggiornaDataCorrente();aggiornaBadgeTemporali();}},60000);
     setInterval(()=>{if(!document.hidden){aggiornaDataCorrente();aggiornaArchivio();}},INTERVALLO_AGGIORNAMENTO_MS);
@@ -6845,6 +6855,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       searchInput.focus({preventScroll:true});
     });
     searchInput.addEventListener("input", e => {
+      linkStoricoNotturnoAperto="";
       queryRicerca = e.target.value;
       clearTimeout(timerRicerca);
       if(!queryRicerca.trim())renderEventi();
