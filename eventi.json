@@ -773,6 +773,22 @@
     "fonteUrl": "https://www.minervinoviva.it/notizie/minervino-murge-capodanno-senza-botti-scatta-il-divieto-fino-al-6-gennaio/"
   },
   {
+    "organizzatore": "Storia Cultura e Turismo Pro Barletta",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "I Pupi Immesi: storia e tradizioni di Barletta",
+    "dataTesto": "Dal 06 Gen al 14 Feb 2027 · Orario da confermare",
+    "dataInizio": "2027-01-06",
+    "dataFine": "2027-02-14",
+    "luogo": "Galleria del Teatro Curci",
+    "indirizzoMappa": "Teatro Curci, Corso Vittorio Emanuele II, Barletta",
+    "costo": "Ingresso gratuito",
+    "descrizione": "Esposizione di pupi siciliani, armature e scenografie della collezione Immesi. Inaugurazione 5 gennaio; visite gratuite 6 gennaio–14 febbraio, in orari compatibili con gli spettacoli del Curci.",
+    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_398120_725_1.html",
+    "raccoltaAutomatica": true
+  },
+  {
     "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Bisceglie",
@@ -1087,6 +1103,22 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/331483.html"
   },
   {
+    "organizzatore": "Chorus Inside Puglia APS ETS",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Attività diurne",
+    "titolo": "Laboratorio di vocalità – Chorus Inside Puglia",
+    "dataTesto": "Dom 31 Gen 2027 · Orario da confermare",
+    "dataInizio": "2027-01-31",
+    "dataFine": "2027-01-31",
+    "luogo": "Sala Rossa Vittorio Palumbieri, Castello di Barletta",
+    "indirizzoMappa": "Castello di Barletta, Piazza Castello, Barletta",
+    "costo": "Da verificare con l'organizzatore",
+    "descrizione": "Incontro dedicato al canto corale, aperto anche a partecipanti esterni all'associazione. Orario e iscrizioni da verificare con l'organizzatore.",
+    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_397142_725_1.html",
+    "raccoltaAutomatica": true
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/331606_20260928_110948.jpg",
     "tipoContenuto": "evento",
     "citta": "Cerignola",
@@ -1204,6 +1236,22 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Uno spettacolo per tutta la famiglia che parla di libertà, amicizia e del coraggio di scegliere ciò che ci rende felici. Nel cuore di un parco cittadino vive Simona, una barbona speciale: il suo bidone non è spazzatura…",
     "fonteUrl": "https://romateatrocinema.it/?mec-events=io-cresco-libero-se-posso-giocare&occurrence=2027-02-21"
+  },
+  {
+    "organizzatore": "Chorus Inside Puglia APS ETS",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Attività diurne",
+    "titolo": "Laboratorio di vocalità – Chorus Inside Puglia",
+    "dataTesto": "Dom 21 Feb 2027 · Orario da confermare",
+    "dataInizio": "2027-02-21",
+    "dataFine": "2027-02-21",
+    "luogo": "Sala Rossa Vittorio Palumbieri, Castello di Barletta",
+    "indirizzoMappa": "Castello di Barletta, Piazza Castello, Barletta",
+    "costo": "Da verificare con l'organizzatore",
+    "descrizione": "Incontro dedicato al canto corale, aperto anche a partecipanti esterni all'associazione. Orario e iscrizioni da verificare con l'organizzatore.",
+    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_397142_725_1.html",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/02/331611_20260928_111342.jpg",
@@ -1324,6 +1372,22 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "Tra parenti in conflitto, una figlia riapparsa dopo anni, una badante ormai considerata parte della famiglia e un infermiere tanto cinico quanto opportunista, si sviluppa una situazione carica di tensioni, rivalità e…",
     "fonteUrl": "https://romateatrocinema.it/?mec-events=nemici-come-prima-francesco-procopio&occurrence=2027-03-07"
+  },
+  {
+    "organizzatore": "Chorus Inside Puglia APS ETS",
+    "tipoContenuto": "evento",
+    "citta": "Barletta",
+    "categoria": "Attività diurne",
+    "titolo": "Laboratorio di vocalità – Chorus Inside Puglia",
+    "dataTesto": "Dom 07 Mar 2027 · Orario da confermare",
+    "dataInizio": "2027-03-07",
+    "dataFine": "2027-03-07",
+    "luogo": "Sala Rossa Vittorio Palumbieri, Castello di Barletta",
+    "indirizzoMappa": "Castello di Barletta, Piazza Castello, Barletta",
+    "costo": "Da verificare con l'organizzatore",
+    "descrizione": "Incontro dedicato al canto corale, aperto anche a partecipanti esterni all'associazione. Performance conclusiva prevista nell'ultimo incontro.",
+    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_397142_725_1.html",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/332978_20261009_161009.jpg",
