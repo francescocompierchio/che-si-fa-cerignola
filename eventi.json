@@ -384,6 +384,20 @@
     "fonteUrl": "https://www.manfredoniaeventi.com/evento/dj-set-con-teo-valentini-civicocinque-manfredonia-2-gennaio-2027/"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Trani",
+    "categoria": "Musica & Concerti",
+    "titolo": "Gran Concerto d’Inizio Anno al Polo Museale di Trani",
+    "dataTesto": "Sab 02 Gen 2027 · Ore 19:30",
+    "dataInizio": "2027-01-02",
+    "dataFine": "2027-01-02",
+    "luogo": "pubblico un'esperienza musicale di alto profilo",
+    "indirizzoMappa": "pubblico un'esperienza musicale di alto profilo, Trani",
+    "costo": "€ 15,00",
+    "descrizione": "La grande musica inaugura il nuovo anno con emozione, eleganza e bellezza al Polo Museale di Trani per la Rassegna Sere d'incanto - XII edizione. Il 2 gennaio, alle ore 19:30 , la Fondazione S.E.C.A. apre le porte del…",
+    "fonteUrl": "https://www.traniviva.it/notizie/gran-concerto-d-inizio-anno-al-polo-museale-di-trani/"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/01/338160_20261126_130232.jpg",
     "tipoContenuto": "evento",
     "citta": "Trani",
@@ -732,7 +746,6 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/335516.html"
   },
   {
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Locali & Serate",
@@ -744,7 +757,8 @@
     "indirizzoMappa": "UMAMI PIZZA, Barletta",
     "costo": "Non specificato nella fonte",
     "descrizione": "Quiz dal vivo Il Cervellone. Orari e modalità di accesso da verificare presso il locale.",
-    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=17&eventid=200794"
+    "fonteUrl": "https://www.ilcervellone.it/dove-si-gioca/?pg=17&eventid=200794",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://romateatrocinema.it/wp-content/uploads/2026/08/ISG_-7.png",
