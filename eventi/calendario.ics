@@ -936,6 +936,22 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-01-04-natale-a-palazz
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-01-04-nella-gioia-e-nel-dolore@chesifacerignola
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:NELLA GIOIA E NEL DOLORE – Cerignola
+LOCATION:Roma Teatro Cinema\, Corso Roma 49\, Cerignola
+DESCRIPTION:lunedì 4 gennaio 2027 · Orario da confermare\nNella Gioia e n
+ el Dolore \, il film di Ferzan Ozpetek\, è la storia di una diva del cine
+ ma\, di un gruppo di amici e del peso dei ricordi.\nAccesso: 8\,00 €\nVe
+ rifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.
+ it/eventi/cerignola-2027-01-04-nella-gioia-e-nel-dolore.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-04-nella-gioia-e-n
+ el-dolore.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-01-05-biblio-game-connessioni-in-gioco@chesifacerignola
 DTSTAMP:20270101T000000Z
 DTSTART:20270105T080000Z

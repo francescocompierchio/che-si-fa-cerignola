@@ -498,7 +498,7 @@
     "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
     "costo": "€8,00",
     "descrizione": "Nella Gioia e nel Dolore , il film di Ferzan Ozpetek, è la storia di una diva del cinema, di un gruppo di amici e del peso dei ricordi. Un racconto che attraversa il tempo e celebra la forza dell’amore e dell’amicizia, l",
-    "fonteUrl": "https://romateatrocinema.it/?mec-events=nella-gioia-e-nel-dolore&occurrence=2027-01-01"
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=nella-gioia-e-nel-dolore&occurrence=2027-01-03"
   },
   {
     "tipoContenuto": "evento",
@@ -575,6 +575,20 @@
     "costo": "Non specificato nella fonte",
     "descrizione": "A Palazzo Fornari la rassegna alterna letture, attività creative e cinema per bambini. Verificare con gli organizzatori il laboratorio del giorno e i posti disponibili.",
     "fonteUrl": "https://puglia.piazzainfesta.it/cerignola/natale-a-palazzo-iv-edizione-186572"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cerignola",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "NELLA GIOIA E NEL DOLORE",
+    "dataTesto": "Lun 04 Gen 2027",
+    "dataInizio": "2027-01-04",
+    "dataFine": "2027-01-04",
+    "luogo": "Roma Teatro Cinema E…",
+    "indirizzoMappa": "Roma Teatro Cinema E…, Corso Roma, 49, Cerignola",
+    "costo": "€8,00",
+    "descrizione": "Nella Gioia e nel Dolore , il film di Ferzan Ozpetek, è la storia di una diva del cinema, di un gruppo di amici e del peso dei ricordi. Un racconto che attraversa il tempo e celebra la forza dell’amore e dell’amicizia, l",
+    "fonteUrl": "https://romateatrocinema.it/?mec-events=nella-gioia-e-nel-dolore&occurrence=2027-01-03"
   },
   {
     "tipoContenuto": "evento",
@@ -788,7 +802,6 @@
   },
   {
     "organizzatore": "Storia Cultura e Turismo Pro Barletta",
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Teatro & Spettacoli",
@@ -800,7 +813,8 @@
     "indirizzoMappa": "Teatro Curci, Corso Vittorio Emanuele II, Barletta",
     "costo": "Ingresso gratuito",
     "descrizione": "Esposizione di pupi siciliani, armature e scenografie della collezione Immesi. Inaugurazione 5 gennaio; visite gratuite 6 gennaio–14 febbraio, in orari compatibili con gli spettacoli del Curci.",
-    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_398120_725_1.html"
+    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_398120_725_1.html",
+    "raccoltaAutomatica": true
   },
   {
     "raccoltaAutomatica": true,
@@ -1118,7 +1132,6 @@
   },
   {
     "organizzatore": "Chorus Inside Puglia APS ETS",
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Attività diurne",
@@ -1130,7 +1143,8 @@
     "indirizzoMappa": "Castello di Barletta, Piazza Castello, Barletta",
     "costo": "Da verificare con l'organizzatore",
     "descrizione": "Incontro dedicato al canto corale, aperto anche a partecipanti esterni all'associazione. Orario e iscrizioni da verificare con l'organizzatore.",
-    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_397142_725_1.html"
+    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_397142_725_1.html",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/10/331606_20260928_110948.jpg",
@@ -1253,7 +1267,6 @@
   },
   {
     "organizzatore": "Chorus Inside Puglia APS ETS",
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Attività diurne",
@@ -1265,7 +1278,8 @@
     "indirizzoMappa": "Castello di Barletta, Piazza Castello, Barletta",
     "costo": "Da verificare con l'organizzatore",
     "descrizione": "Incontro dedicato al canto corale, aperto anche a partecipanti esterni all'associazione. Orario e iscrizioni da verificare con l'organizzatore.",
-    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_397142_725_1.html"
+    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_397142_725_1.html",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/02/331611_20260928_111342.jpg",
@@ -1389,7 +1403,6 @@
   },
   {
     "organizzatore": "Chorus Inside Puglia APS ETS",
-    "raccoltaAutomatica": true,
     "tipoContenuto": "evento",
     "citta": "Barletta",
     "categoria": "Attività diurne",
@@ -1401,7 +1414,8 @@
     "indirizzoMappa": "Castello di Barletta, Piazza Castello, Barletta",
     "costo": "Da verificare con l'organizzatore",
     "descrizione": "Incontro dedicato al canto corale, aperto anche a partecipanti esterni all'associazione. Performance conclusiva prevista nell'ultimo incontro.",
-    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_397142_725_1.html"
+    "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_397142_725_1.html",
+    "raccoltaAutomatica": true
   },
   {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2026/11/332978_20261009_161009.jpg",
