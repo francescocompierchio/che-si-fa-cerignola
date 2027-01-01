@@ -69,6 +69,7 @@ class RaccoltaPortaliTests(unittest.TestCase):
         <html><body>
           <a href="/eventi/">Tutti gli eventi</a>
           <a href="/scheda/concerto-2026">Concerto live in piazza</a>
+          <a href="/scheda/concerto-2025">Concerto passato</a>
           <a href="/eventi/123.html">Scheda 123</a>
           <a href="/privacy/">Privacy</a>
         </body></html>
@@ -93,7 +94,8 @@ class RaccoltaPortaliTests(unittest.TestCase):
             "curata": True,
         }
 
-        with patch.object(motore, "analizza_pagina_evento", return_value=[]) as analizza:
+        with patch.object(motore, "oggi_dt", return_value=datetime(2026, 11, 23)), \
+             patch.object(motore, "analizza_pagina_evento", return_value=[]) as analizza:
             motore.raccogli_da_portale_generico(SessioneFinta(), fonte)
 
         url_analizzate = [call.args[1] for call in analizza.call_args_list]
