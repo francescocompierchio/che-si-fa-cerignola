@@ -1,7 +1,9 @@
 import unittest
 from datetime import datetime,timezone,timedelta
 from guardiano import decisione, allarmi_raccolta, SOGLIA_COMMUNITY, verifica_community, COMMUNITY
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
+import json
+from guardiano import verifica_archivio
 
 class GuardianoTest(unittest.TestCase):
     def setUp(self):
@@ -26,7 +28,23 @@ class GuardianoTest(unittest.TestCase):
         self.assertTrue(allarmi_raccolta([self.run_data(5,"failure"),self.run_data(20,"failure")],self.now))
         self.assertTrue(allarmi_raccolta([self.run_data(190)],self.now))
         self.assertFalse(allarmi_raccolta([self.run_data(5),self.run_data(20,"failure")],self.now))
-        self.assertFalse(allarmi_raccolta([self.run_data(5,"failure"),self.run_data(20)],self.now))
+        self.assertTrue(allarmi_raccolta([self.run_data(5,"failure"),self.run_data(20)],self.now))
+    def test_archivio_mezzanotte_italiana(self):
+        rows = [{"tipoContenuto":"evento","dataInizio":"2026-12-31"},
+                {"tipoContenuto":"evento","dataInizio":"2027-01-01"}]
+        response=MagicMock(status=200)
+        response.read.return_value=json.dumps(rows).encode()
+        with patch("guardiano.urlopen") as conn:
+            conn.return_value.__enter__.return_value=response
+            stats=verifica_archivio(datetime(2026,12,31,23,1,tzinfo=timezone.utc))
+        self.assertEqual(stats["eventi"],1)
+        self.assertEqual(stats["eventiScaduti"],1)
+    def test_storico_senza_successi(self):
+        self.assertTrue(allarmi_raccolta([self.run_data(5,"failure")],self.now))
+    def test_timeout_recuperabile_non_mascherato(self):
+        runs=[{**self.run_data(95,"timed_out"),"event":"schedule"},self.run_data(120)]
+        self.assertFalse(allarmi_raccolta(runs,self.now))
+        self.assertEqual(decisione(runs,self.now),"recupera")
     def test_soglia_community(self):
         self.assertEqual(decisione([self.run_data(26)],self.now,SOGLIA_COMMUNITY),"recupera")
         self.assertEqual(decisione([self.run_data(24)],self.now,SOGLIA_COMMUNITY),"raccolta_recente")
