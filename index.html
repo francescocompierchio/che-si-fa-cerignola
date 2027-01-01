@@ -2516,7 +2516,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
           <span id="agenda-picker-label">📅 Altra data</span>
           <input type="date" id="agenda-future-date" aria-label="Scegli una data futura">
         </label>
-        <button type="button" id="agenda-new-year" class="agenda-special" aria-pressed="false">🎆 Capodanno</button>
+        <button type="button" id="agenda-new-year" class="agenda-special" aria-pressed="false" hidden>🎆 Capodanno</button>
       </div>
       <p id="agenda-selected-info" class="agenda-selected-info" aria-live="polite" hidden></p>
     </section>
@@ -2524,9 +2524,9 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     <div class="filters" id="filters"></div>
     </div></details>
     <button type="button" id="csf-new-year-shortcut" class="csf-new-year-shortcut" aria-pressed="false" hidden><span><svg aria-hidden="true" style="vertical-align:-3px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3M4 9h.1M9 4h.1M15 4h.1M20 9h.1M20 15h.1M15 20h.1M9 20h.1M4 15h.1"/><circle cx="12" cy="12" r="1.2"/></svg> Capodanno <span id="csf-new-year-year"></span></span><small id="csf-new-year-count"></small></button>
-    <a class="csf-new-year-hub-link" href="eventi/hub-capodanno.html" aria-label="Capodanno 2027 a Cerignola e dintorni">Guida Capodanno ›</a>
+    <a class="csf-new-year-hub-link" href="eventi/hub-capodanno.html" hidden aria-label="Capodanno 2027 a Cerignola e dintorni">Guida Capodanno ›</a>
     </div>
-    <div class="csf-events-heading"><div><h2 id="csf-events-title">Eventi da scoprire</h2><a class="csf-new-year-hub-link csf-new-year-hub-mobile" href="eventi/hub-capodanno.html" aria-label="Capodanno 2027 a Cerignola e dintorni">Guida Capodanno ›</a></div><span id="csf-result-count" role="status" hidden></span><button type="button" class="discovery-btn" id="csf-surprise-more">🎲 Sorprendimi</button><button type="button" class="csf-decide" id="csf-decide-open" aria-haspopup="dialog">✦ Decidi per me</button></div>
+    <div class="csf-events-heading"><div><h2 id="csf-events-title">Eventi da scoprire</h2><a class="csf-new-year-hub-link csf-new-year-hub-mobile" href="eventi/hub-capodanno.html" hidden aria-label="Capodanno 2027 a Cerignola e dintorni">Guida Capodanno ›</a></div><span id="csf-result-count" role="status" hidden></span><button type="button" class="discovery-btn" id="csf-surprise-more">🎲 Sorprendimi</button><button type="button" class="csf-decide" id="csf-decide-open" aria-haspopup="dialog">✦ Decidi per me</button></div>
     <p id="csf-search-context" hidden></p>
     <p id="csf-active-filters" aria-live="polite" hidden></p>
     <details id="csf-list-composition" hidden><summary id="csf-list-total"></summary><p id="csf-list-order"></p></details>
@@ -4751,11 +4751,18 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const nyCount=eventiCapodanno(eventi,nyStart,nyEnd).length;
       const nyTotal=eventiCapodanno(tuttiEventiAttivi,nyStart,nyEnd).length;
       const nyFiltered=nyCount!==nyTotal;
-      if(ny){ny.setAttribute("aria-pressed",String(nyActive));ny.textContent="🎆 Capodanno · "+nyCount;ny.setAttribute("aria-label",nyFiltered?"Eventi di Capodanno filtrati: "+nyCount+" su "+nyTotal:"Eventi di Capodanno: "+nyCount);}
+      // La promozione stagionale termina alla mezzanotte italiana del 1° gennaio.
+      // Il giorno di Capodanno resta ricercabile nell’agenda e nel calendario.
+      // Un filtro già selezionato resta disponibile fino a fine giornata per poterlo annullare.
+      const nyPromossa=oggi>=nyStart.slice(0,4)+"-11-01"&&oggi<=nyStart&&nyTotal>0;
+      document.querySelectorAll(".csf-new-year-hub-link").forEach(link=>{
+        link.hidden=!nyPromossa;
+        link.setAttribute("aria-label","Capodanno "+nyEnd.slice(0,4)+" a Cerignola e dintorni");
+      });
+      if(ny){ny.hidden=!(nyPromossa||nyActive);ny.setAttribute("aria-pressed",String(nyActive));ny.textContent="🎆 Capodanno · "+nyCount;ny.setAttribute("aria-label",nyFiltered?"Eventi di Capodanno filtrati: "+nyCount+" su "+nyTotal:"Eventi di Capodanno: "+nyCount);}
       const quick=document.getElementById("csf-new-year-shortcut");
       if(quick){
-        const mese=Number(oggi.slice(5,7));
-        quick.hidden=!(mese>=11||oggi===nyEnd||nyActive);
+        quick.hidden=!nyPromossa;
         const count=nyCount;
         document.getElementById("csf-new-year-year").textContent=nyEnd.slice(0,4);
         const countLabel=count+(count===1?" evento":" eventi")+(nyFiltered?" su "+nyTotal:"");
@@ -6630,7 +6637,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const seen="csf_guida_v1",pref="csf_conferma_uscita";
       const steps=[
         ["Che si fa oggi?", "Cerca un evento, un locale o una città."],
-        ["Scegli quando e come", "Prova Stasera o Weekend. Combina Gratis e Serate, oppure scopri Capodanno."],
+        ["Scegli quando e come", "Prova Stasera o Weekend. Combina Gratis e Serate, oppure scegli un’altra data."],
         ["Non sai cosa scegliere?", "Tocca «Decidi per me» e scegli con chi esci, il budget e la distanza."],
         ["Tieni il tuo programma", "Tocca la stella per salvare un evento. Apri la scheda per condividerlo o aggiungerlo al calendario."]
       ];
