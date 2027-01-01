@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "e5c1165b-5023-4f0b-b127-967344de36f5",
+  "action": "evidenzia",
+  "event": {
+    "titolo": "A Cerignola il 2027 si apre con il concerto di Mario Biondi",
+    "citta": "Cerignola",
+    "luogo": "Corso Gramsci",
+    "dataInizio": "2027-01-01"
+  },
+  "expected": null
+}
