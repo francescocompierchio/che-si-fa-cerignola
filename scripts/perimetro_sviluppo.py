@@ -170,7 +170,7 @@ def validate_raw(raw, branch=""):
     """Solo file esplicitamente ammessi, normali (non link/submodule/eseguibili)."""
     # PR #606: tutela permalink esatta dopo revisione indipendente del titolare.
     tango_permalink = (branch == "sviluppo/tango-permalink-20270101" and
-                       hashlib.sha256(raw).hexdigest() == "67a7545d35b2694ae04a942f540d2694d89c15226f1eca31be97a77a6010fc39")
+                       hashlib.sha256(raw).hexdigest() == "06afc993398cad805450419e1f7e3fa1e35525771c46e5503453f7c090cc8ec2")
     # PR #604: solo la proposta esatta dopo revisione indipendente del titolare.
     qualita_agenda = (branch == "sviluppo/qualita-agenda-20270101" and
                       hashlib.sha256(raw).hexdigest() == "28562415fedc532091c34c6a5fdeb44153a5ae8a919443fcefa234b5c7d139fc")
