@@ -151,6 +151,13 @@ coppie.push({...presepeTrani, rinvia:[presepeTrani.rinvia[0],presepeTrani.rinvia
 for(const p of coppie.filter(x=>x.rinvia[0]==="https://iltaccodibacco.it/puglia/eventi/341584.html"))p.oraSecondaria="13:00";
 for(const p of coppie.filter(x=>x.data==="2026-12-24"&&x.conserva[2]==="andria-2026-12-24-la-sanda-vigilia-andrisound-mat-toni-e-amarena999"))p.sempreAlias=true;
 
+// Stessa serata DJ Tennis, stesso locale e giorno: conserva la biglietteria più completa.
+coppie.push({
+    comune:"Bisceglie", data:"2027-01-05", dataFineConserva:"2027-01-06", ora:"22:30", oraRinviataAssente:true,
+    conserva:["https://www.ticketsms.it/event/Around-Us-X-Iterum-Dj-Tennis-Bisceglie-Divine-Club-Invernale-05-01-2027","Divine Club - Invernale","bisceglie-2027-01-05-dj-tennis-around-us-x-iterum"],
+    rinvia:["https://nightoutz.it/eventi/dj-tennis-al-divine/","Divine Club","bisceglie-2027-01-05-dj-tennis-al-divine"]
+  });
+
 function completa(ev){
   if(!ev||!tools.dataCompleta(ev).includes("Orario da confermare")||/da confermare|da verificare/i.test(ev.dataTesto))return ev;
   const dato=orari.get(ev.fonteUrl);
@@ -407,6 +414,16 @@ function revisiona(originale){
  if(locandinaProvata&&!ev.locandinaUrl&&!ev.locandine?.length)ev.locandinaUrl=locandinaProvata.url;
  const sede=tools.norm(ev.luogo),titolo=tools.norm(ev.titolo);
  const sospendi=motivo=>({motivo,id});
+ // L'articolo del 31/12 documenta l'ordinanza 27/2026, non un appuntamento.
+ if(id==="minervino-murge-2027-01-06-minervino-murge-capodanno-senza-botti-scatta-il-divieto-fino-al-6-gennaio"&&
+    ev.dataInizio===ev.dataFine&&ev.fonteUrl==="https://www.minervinoviva.it/notizie/minervino-murge-capodanno-senza-botti-scatta-il-divieto-fino-al-6-gennaio/")
+   return sospendi("Ordinanza comunale: nessun evento in programma");
+ // Fonti originali e archivio storico del locale riportano esplicitamente aprile/maggio 2026.
+ if(ev.citta==="Manfredonia"&&ev.luogo==="Calamarando"&&ev.dataFine===ev.dataInizio&&[
+   ["2027-04-25","manfredonia-2027-04-25-pranzo-del-25-aprile-con-dj-set-di-maxime-calamarando","https://manfredoniaeventi.com/evento/pranzo-del-25-aprile-con-dj-set-di-maxime-calamarando-manfredonia-25-aprile-2026/"],
+   ["2027-05-01","manfredonia-2027-05-01-pranzo-del-1-maggio-con-dj-set-di-daniele-marasco-calamarando","https://manfredoniaeventi.com/evento/pranzo-del-1-maggio-con-dj-set-di-daniele-marasco-calamarando-manfredonia-1-maggio-2026/"]
+ ].some(([d,k,u])=>d===ev.dataInizio&&k===id&&[u,u.replace("https://","https://www.")].includes(ev.fonteUrl)))
+   return sospendi("Edizione 2026: replica 2027 non confermata");
  // Le edizioni storiche documentate dal Comune non sono eventi futuri.
  if(ev.citta==="Cerignola"&&ev.dataInizio===ev.dataFine&&[
    ["2027-03-31","https://comune.cerignola.fg.it/vivere-il-comune/eventi/il-sangue-mai-lavato/","cerignola-2027-03-31-il-sangue-mai-lavato"],

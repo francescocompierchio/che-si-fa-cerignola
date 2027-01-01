@@ -876,3 +876,92 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
  const nascosto={key:mod.chiave(nini),...mod.record(nini,"nascosto")};
  assert.ok(!genera([nini],[],"2027-01-01",[],[nascosto])[path]);
 }
+
+// Duplicato verificato DJ Tennis e tre false date/ordinanze. Nessun titolo generico soppresso.
+{
+ const {prepara}=require("../scripts/genera-archivio-pubblico.cjs"),{revisiona,riconcilia}=require("../agenda-editoriale.js");
+ const {primary,secondary,excluded}={
+  "primary": {
+    "titolo": "DJ Tennis – Around Us x Iterum",
+    "citta": "Bisceglie",
+    "luogo": "Divine Club - Invernale",
+    "categoria": "Locali & Serate",
+    "tipoContenuto": "evento",
+    "dataInizio": "2027-01-05",
+    "dataFine": "2027-01-06",
+    "dataTesto": "Mar 5 Gen 2027 · Ore 22:30–05:00 del 06/01",
+    "indirizzoMappa": "Viale Ponte Lama, 9, Bisceglie",
+    "costo": "Da 11,50 € secondo la biglietteria",
+    "descrizione": "DJ set di DJ Tennis al Divine Club nella notte della Befana. Ingresso consentito dai 23 anni secondo la biglietteria ufficiale. Prevendita TicketSMS.",
+    "fonteUrl": "https://www.ticketsms.it/event/Around-Us-X-Iterum-Dj-Tennis-Bisceglie-Divine-Club-Invernale-05-01-2027",
+    "locandinaUrl": "https://rivieradisco.it/wp-content/uploads/2026/12/48cdafa9-d846-4afe-8cf8-4778b14270f5.jpg"
+  },
+  "secondary": {
+    "titolo": "DJ Tennis al Divine",
+    "citta": "Bisceglie",
+    "luogo": "Divine Club",
+    "categoria": "Locali & Serate",
+    "tipoContenuto": "evento",
+    "dataInizio": "2027-01-05",
+    "dataFine": "2027-01-05",
+    "dataTesto": "Mar 05 Gen 2027",
+    "indirizzoMappa": "Divine Club, Bisceglie, BT, Italia",
+    "costo": "Consulta la fonte",
+    "descrizione": "Serata pubblicata sul calendario Nightz. Verifica condizioni di ingresso e disponibilità con il locale.",
+    "fonteUrl": "https://nightoutz.it/eventi/dj-tennis-al-divine/",
+    "locandinaUrl": "https://nightoutz.it/wp-content/uploads/locandina-dj-tennis-al-divine-2027-01-05.webp"
+  },
+  "excluded": [
+    {
+      "titolo": "Minervino Murge, Capodanno senza botti: scatta il divieto fino al 6 gennaio",
+      "citta": "Minervino Murge",
+      "luogo": "pubblico",
+      "categoria": "Attività diurne",
+      "tipoContenuto": "evento",
+      "dataInizio": "2027-01-06",
+      "dataFine": "2027-01-06",
+      "dataTesto": "Mer 06 Gen 2027",
+      "indirizzoMappa": "pubblico, Minervino Murge",
+      "costo": "Non specificato nella fonte",
+      "descrizione": "Festeggiare l'arrivo del nuovo anno senza botti, nel rispetto delle persone e degli animali.",
+      "fonteUrl": "https://www.minervinoviva.it/notizie/minervino-murge-capodanno-senza-botti-scatta-il-divieto-fino-al-6-gennaio/"
+    },
+    {
+      "titolo": "Pranzo del 25 aprile con DJ Set di Maxime | Calamarando",
+      "citta": "Manfredonia",
+      "luogo": "Calamarando",
+      "categoria": "Locali & Serate",
+      "tipoContenuto": "evento",
+      "dataInizio": "2027-04-25",
+      "dataFine": "2027-04-25",
+      "dataTesto": "Dom 25 Apr 2027",
+      "indirizzoMappa": "Calamarando, Manfredonia",
+      "costo": "Non specificato nella fonte",
+      "descrizione": "Il 25 aprile si accende anche a pranzo 🎧",
+      "fonteUrl": "https://manfredoniaeventi.com/evento/pranzo-del-25-aprile-con-dj-set-di-maxime-calamarando-manfredonia-25-aprile-2026/"
+    },
+    {
+      "titolo": "Pranzo del 1 maggio con DJ Set di Daniele Marasco | Calamarando",
+      "citta": "Manfredonia",
+      "luogo": "Calamarando",
+      "categoria": "Locali & Serate",
+      "tipoContenuto": "evento",
+      "dataInizio": "2027-05-01",
+      "dataFine": "2027-05-01",
+      "dataTesto": "Sab 01 Mag 2027",
+      "indirizzoMappa": "Calamarando, Manfredonia",
+      "costo": "Non specificato nella fonte",
+      "descrizione": "Il 1 maggio da Calamarando , sul lungomare di Manfredonia, si accende una giornata tra pranzo, musica e dj set .",
+      "fonteUrl": "https://manfredoniaeventi.com/evento/pranzo-del-1-maggio-con-dj-set-di-daniele-marasco-calamarando-manfredonia-1-maggio-2026/"
+    }
+  ]
+};
+ const input=[secondary,primary,...excluded];
+ const out=prepara(input,[],[],"2027-01-01",[],[],[],"2027-01-01T12:46:00+01:00").pagine;
+ const rows=JSON.parse(out["eventi/agenda.json"]);assert.equal(rows.length,1);
+ assert.equal(u.id(rows[0]),u.id(primary));assert.equal(rows[0].locandinaUrl,primary.locandinaUrl);assert.equal(rows[0].dataFine,primary.dataFine);
+ assert.ok(out["eventi/"+u.id(secondary)+".html"].includes(u.id(primary)));
+ for(const e of excluded){const path="eventi/"+u.id(e)+".html";assert.ok(out[path].includes("noindex,follow"));assert.ok(!out["sitemap.xml"].includes(path));assert.ok(revisiona({...e,fonteUrl:"https://example.test/annuncio2027"}).ev);}
+ assert.ok(!riconcilia([secondary]).rinvii.has(secondary));assert.equal(riconcilia([primary,secondary]).rinvii.get(secondary),primary);
+ for(const q of [{...secondary,fonteUrl:"https://example.test/altro"},{...secondary,luogo:"altro"},{...secondary,dataInizio:"2027-01-06",dataFine:"2027-01-06"},{...secondary,dataTesto:"Ore 16:00"}])assert.ok(!riconcilia([primary,q]).rinvii.has(q));
+}
