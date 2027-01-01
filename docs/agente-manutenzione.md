@@ -287,3 +287,8 @@ Revisione del titolare limitata ai due file `genera_pagine_eventi.js` e `tests/s
 La fonte regionale attribuiva Salmo a Foggia il 31/12, mentre la rettifica verificata lo ricollocava al 30/12. Controllare la scadenza anche dopo la rettifica mantiene agenda, sitemap, calendario e territori coerenti. La regressione SEO ha riprodotto il fallimento prima della patch; dopo il ricalcolo isolato ha generato 145 schede canoniche, comprese le tre proposte editoriali già approvate. Nessuna modifica di dati, moderazione, credenziali o workflow.
 
 Solo dopo la revisione indipendente del titolare e l'integrazione separata della presente proposta di perimetro, riallineare la #583 a main preservando il diff integrale e attendere tutti i collaudi sul commit risultante. Non si autorizzano varianti o deroghe ai controlli obbligatori.
+
+
+## Proposta per la disponibilità delle promozioni (#585, 1 gennaio 2027)
+
+Revisione del titolare limitata a `promozioni.js` del ramo `sviluppo/gestori-affidabilita-20270101`, candidato `560e9fde6af56a01ecfabf2d11cec694d175042e`. L’impronta SHA-256 `f12e76d4147abee2adf05e3f602faf6ff5b4bb513784e37e487bc8d3df896e91` del confronto Git raw completo vincola il solo file, il modo e i blob di partenza e arrivo. Il perimetro ordinario e i controlli restano invariati. Sono esclusi modifiche a credenziali, codici dei prodotti, prezzi, configurazioni e firma Android. Dopo la revisione indipendente del titolare e l’integrazione separata del perimetro, riallineare la #585 a main e rieseguire tutti i controlli previsti.
