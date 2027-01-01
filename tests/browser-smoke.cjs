@@ -1459,10 +1459,20 @@ async function verificaStaseraCerignola(browser, errors) {
         assert.equal(dock.activeColor,"rgb(255, 255, 255)");
         assert.equal(dock.activeBg,dock.quickBg,"Gradiente uguale al comando rapido attivo");
         assert.ok(dock.items.length===4&&dock.items.every(b=>b.height>=44&&b.left>=dock.left&&b.right<=dock.right&&b.bg.includes("linear-gradient")&&b.shadow!=="none"),"Dock leggibile e in rilievo: "+theme+" "+width);
+        const publish=page.getByRole("button",{name:"Pubblica evento",exact:true});
+        assert.ok(await publish.isVisible(),"Azione principale riconoscibile");
+        assert.equal(dock.items[3].color,"rgb(20, 43, 82)");
+        assert.ok(dock.items[3].bg.includes("rgb(255, 229, 167)")&&dock.items.slice(0,3).every(b=>!b.bg.includes("rgb(255, 229, 167)")),"Solo Pubblica evento dorato");
+        assert.ok(dock.items[3].right-dock.items[3].left>=dock.items[2].right-dock.items[2].left,"Azione più ampia ma nella barra");
+        assert.ok(await publish.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.querySelector("span").scrollWidth<=el.querySelector("span").clientWidth+1),"Testo non tagliato");
       }
     }
     await page.evaluate(()=>document.documentElement.dataset.csfTheme="light");
     await page.setViewportSize({width:393,height:852});
+    await page.getByRole("button",{name:"Pubblica evento",exact:true}).click();
+    assert.ok(await page.locator("#modal-segnala").isVisible());
+    await page.locator("#btn-chiudi-modale").click();
+    assert.ok(await page.locator("#modal-segnala").isHidden());
     await page.locator("#dock-weekend").click();
     assert.equal(await page.locator("#dock-weekend").getAttribute("aria-pressed"), "true");
     const savedBefore=await page.evaluate(()=>localStorage.getItem("csf_eventi_preferiti_v1"));
