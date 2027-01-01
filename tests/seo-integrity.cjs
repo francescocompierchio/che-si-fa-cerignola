@@ -978,11 +978,12 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
  assert.ok(!first["sitemap.xml"].includes(oldPath));
  const next=genera([r("2027-01-13"),r("2027-01-20")],[],"2027-01-14");
  assert.ok(next[oldPath].includes("cerignola-2027-01-20-corso-di-tango-argentino.html"));
- const expired=genera([r("2027-01-13")],[],"2027-05-27");
+ const expired=genera([r("2027-01-13")],[],"2027-05-27",[oldPath.slice(7)]);
  assert.ok(expired[oldPath].includes("noindex,follow")&&expired[oldPath].includes("Consulta la fonte"));
  assert.ok(!expired["sitemap.xml"].includes(oldPath));
- const unrelated=genera([{...r("2027-01-20"),fonteUrl:"https://example.test/altro"}],[],"2027-01-14");
+ const unrelated=genera([{...r("2027-01-20"),fonteUrl:"https://example.test/altro"}],[],"2027-01-14",[oldPath.slice(7)]);
  assert.ok(!unrelated[oldPath].includes("cerignola-2027-01-20-corso-di-tango-argentino.html"));
+ assert.ok(!genera([],[],"2027-01-14")[oldPath]);
  const legacy=genera([{...r("2027-01-14"),dataFine:"2027-05-27"}],[],"2027-01-01");
  assert.ok(!legacy[oldPath].includes("Il vecchio intervallo non rappresentava"));
 }
