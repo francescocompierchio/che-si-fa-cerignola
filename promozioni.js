@@ -47,17 +47,32 @@ window.CsfPromozioni=(()=>{
    }
    return output;
  }
+ let started=false,catalogTask=null;
+ function refreshCatalog(){
+   if(catalogTask)return catalogTask;
+   catalogTask=(async()=>{
+     try{
+       const c=await call("catalog");
+       online=c.live===true&&Array.isArray(c.providers)&&c.prices?.week===500&&
+         c.prices?.month===1500&&c.prices?.year===8000&&
+         (webview?play&&c.providers.includes("play"):c.providers.includes("stripe"));
+     }catch{online=false;}
+     finally{mode(manager);}
+   })().finally(()=>{catalogTask=null;});
+   return catalogTask;
+ }
  async function init(refresh){
    if(location.origin!=="https://chesifacerignola.it"||window.top!==window)return;
    refreshList=refresh;
-   try{
-     const c=await call("catalog");
-     if(c.live!==true||!Array.isArray(c.providers)||c.prices.week!==500||c.prices.month!==1500||c.prices.year!==8000)return;
-     online=webview?play&&c.providers.includes("play"):c.providers.includes("stripe");
-     mode(manager);void sync();
-     setInterval(()=>{if(!document.hidden)void sync();},15000);
-     document.addEventListener("visibilitychange",()=>{if(!document.hidden)void sync();});
-   }catch{online=false;mode(manager);}
+   if(started)return;
+   started=true;
+   // Paid listings must remain readable even when new sales are unavailable.
+   setInterval(()=>{if(!document.hidden)void sync();},15000);
+   setInterval(()=>{if(!document.hidden)void refreshCatalog();},60000);
+   document.addEventListener("visibilitychange",()=>{
+     if(!document.hidden){void sync();void refreshCatalog();}
+   });
+   await Promise.all([sync(),refreshCatalog()]);
  }
  return {init,mode,merge};
 })();
