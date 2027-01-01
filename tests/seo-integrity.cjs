@@ -631,3 +631,43 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
   assert.ok(require("fs").readFileSync("index.html","utf8").includes('class="smart-filter-btn csf-sport-link" href="eventi/sport.html"'));
   assert.ok(require("fs").readFileSync("index.html","utf8").includes('querySelectorAll(".smart-filter-btn[data-smart-filter]")'));
 }
+{
+ // I due URL della segnalazione Search Console e la replica del 4 aprile.
+ const teatro=(data,titolo,scheda)=>({
+   titolo,citta:"Manfredonia",luogo:"Teatro Comunale Lucio Dalla",categoria:"Teatro & Spettacoli",
+   dataInizio:data,dataFine:data,dataTesto:"Ore 10:00",tipoContenuto:"evento",
+   fonteUrl:"https://iltaccodibacco.it/puglia/eventi/"+scheda+".html",descrizione:"Spettacolo teatrale."
+ });
+ const nini=teatro("2027-03-15","Ninì e la Balena",335528);
+ const smile="Smile. Un sorriso e forse una lacrima";
+ const mellone={...teatro("2027-04-02","Ripetizioni d’amore: ditemi se ho capito bene! – Angelo Mellone",331613),
+   citta:"Cerignola",luogo:"Teatro Mercadante"};
+ const casi=[
+   [{...teatro("2027-03-10","Lenor – Nunzia Antonino",335526),dataFine:"2027-03-11"},"manfredonia-2027-03-10-manfredonia-lenor-nunzia-antonino"],
+   [teatro("2027-03-12","Arrivano i dunque. (Avannotti, sole Blu e la storia della giovane Saracinesca) – Ales",335527),
+     "manfredonia-2027-03-12-manfredonia-arrivano-i-dunque-avannotti-sole-blu-e-la-storia-della-giovane-sarac"],
+   [nini,"manfredonia-2027-03-15-manfredonia-nini-e-la-balena"],
+   [teatro("2027-04-04",smile,335532),"manfredonia-2027-04-04-manfredonia-smile-un-sorriso-e-forse-una-lacrima"],
+   [teatro("2027-04-05",smile,335533),"manfredonia-2027-04-05-manfredonia-smile-un-sorriso-e-forse-una-lacrima"],
+   [teatro("2027-04-08","L’angelo del Focolare – Emma Dante",335534),"manfredonia-2027-04-08-manfredonia-l-angelo-del-focolare-emma-dante"],
+   [mellone,"cerignola-2027-04-02-ripetizioni-d-amore-ditemi-se-ho-capito-bene"]
+ ];
+ const pagine=genera(casi.map(([e])=>e),[],"2027-01-01");
+ for(const [e,vecchio] of casi){
+   const path="eventi/"+vecchio+".html",dest="eventi/"+u.id(e)+".html",url=base+dest;
+   const alias=pagine[path];
+   assert.ok(alias?.includes('http-equiv="refresh" content="0;url='+url+'"'),path);
+   assert.ok(alias.includes('rel="canonical" href="'+url+'"')&&alias.includes('content="noindex,follow"'));
+   assert.ok(alias.includes('<a href="'+url+'">'));
+   assert.ok(pagine[dest].includes('rel="canonical" href="'+url+'"')&&!pagine[dest].includes('http-equiv="refresh"'));
+   assert.ok(pagine["sitemap.xml"].includes("<loc>"+url+"</loc>"));
+   for(const k of ["sitemap.xml","eventi/index.html","eventi/calendario.ics"])assert.ok(!pagine[k].includes(path));
+ }
+ const path="eventi/manfredonia-2027-03-15-manfredonia-nini-e-la-balena.html";
+ for(const cambio of [{luogo:"Altro teatro"},{fonteUrl:"https://example.test/altro"},{dataFine:"2027-03-16"},{titolo:"Altro spettacolo"}])
+   assert.ok(!genera([{...nini,...cambio}],[],"2027-01-01")[path]);
+ assert.ok(!genera([nini],[],"2027-03-16")[path]);
+ const mod=require("../event-moderation.js");
+ const nascosto={key:mod.chiave(nini),...mod.record(nini,"nascosto")};
+ assert.ok(!genera([nini],[],"2027-01-01",[],[nascosto])[path]);
+}
