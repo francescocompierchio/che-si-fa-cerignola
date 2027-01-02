@@ -38,10 +38,11 @@ LOCATION:Teatro Comunale Saverio Mercadante – Piazza Matteotti 1\, Cerign
 DESCRIPTION:sabato 2 gennaio 2027 · Ore 19:00\nCabaret tra musica e parodi
  e nella rassegna natalizia. Ingresso gratuito fino a esaurimento posti\, p
  renotazione obbligatoria su Eventbrite dal 23 dicembre\, massimo due posti
-  per indirizzo e-mail. Disponibilità da verificare.\nAccesso: Prezzo da v
- erificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://ches
- ifacerignola.it/eventi/cerignola-2027-01-02-dado-show-mercadante-che-ride.
- html
+  per indirizzo e-mail. Disponibilità da verificare. Apertura porte alle 1
+ 8:30\; il posto prenotato è riservato fino alle 18:45. Verifica la dispon
+ ibilità sulla scheda ufficiale Eventbrite.\nAccesso: Gratis · su prenota
+ zione\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifac
+ erignola.it/eventi/cerignola-2027-01-02-dado-show-mercadante-che-ride.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-01-02-dado-show-merca
  dante-che-ride.html
 TRANSP:TRANSPARENT
@@ -182,6 +183,24 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-01-05-biblio-game-con
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-01-05-natale-a-palazzo-escape-room-della-befana@chesifac
+ erignola
+DTSTAMP:20270102T000000Z
+DTSTART:20270105T160000Z
+SUMMARY:Natale a Palazzo – Escape room della Befana – Cerignola
+LOCATION:Palazzo Fornari – Cerignola\, Piazzale San Rocco 32
+DESCRIPTION:martedì 5 gennaio 2027 · Ore 17:00 e 18:30 · due turni\nEsca
+ pe room a Palazzo Fornari\, due turni alle 17:00 e alle 18:30. Massimo 10 
+ partecipanti per turno\, abbigliamento scuro e prenotazione obbligatoria. 
+ Verificare con gli organizzatori l'età minima e la disponibilità.\nAcces
+ so: Prezzo da verificare\nVerifica variazioni\, orari e fonte nella scheda
+ .\nhttps://chesifacerignola.it/eventi/cerignola-2027-01-05-natale-a-palazz
+ o-escape-room-della-befana.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-05-natale-a-palazz
+ o-escape-room-della-befana.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-01-05-laboratorio-di-biscotti-e-pizza-a-7-sfoglie-torre-
  alemanna@chesifacerignola
 DTSTAMP:20270102T000000Z
@@ -197,24 +216,6 @@ DESCRIPTION:martedì 5 gennaio 2027 · Ore 18:00\nLaboratorio creativo di b
  foglie-torre-alemanna.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-01-05-laboratorio-di-
  biscotti-e-pizza-a-7-sfoglie-torre-alemanna.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:cerignola-2027-01-05-natale-a-palazzo-escape-room-della-befana@chesifac
- erignola
-DTSTAMP:20270102T000000Z
-DTSTART;VALUE=DATE:20270105
-DTEND;VALUE=DATE:20270106
-SUMMARY:Natale a Palazzo – Escape room della Befana – Cerignola
-LOCATION:Palazzo Fornari – Cerignola\, Piazzale San Rocco 32
-DESCRIPTION:martedì 5 gennaio 2027 · Orario da confermare\nGioco di squad
- ra per le famiglie a Palazzo Fornari\, alla vigilia dell’Epifania. Verif
- icare turni e modalità di accesso con gli organizzatori.\nAccesso: Prezzo
-  da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps:/
- /chesifacerignola.it/eventi/cerignola-2027-01-05-natale-a-palazzo-escape-r
- oom-della-befana.html
-URL:https://chesifacerignola.it/eventi/cerignola-2027-01-05-natale-a-palazz
- o-escape-room-della-befana.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -250,10 +251,12 @@ LOCATION:Teatro Comunale Saverio Mercadante – Piazza Matteotti 1\, Cerign
 DESCRIPTION:mercoledì 6 gennaio 2027 · Ore 19:00\nSerata conclusiva della
   rassegna natalizia di cabaret. Ingresso gratuito fino a esaurimento posti
  \, prenotazione obbligatoria su Eventbrite dal 23 dicembre\, massimo due p
- osti per indirizzo e-mail. Disponibilità da verificare.\nAccesso: Prezzo 
- da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://
- chesifacerignola.it/eventi/cerignola-2027-01-06-maria-pia-timo-mercadante-
- che-ride.html
+ osti per indirizzo e-mail. Disponibilità da verificare. Apertura porte al
+ le 18:30\; il posto prenotato è riservato fino alle 18:45. Verifica la di
+ sponibilità sulla scheda ufficiale Eventbrite.\nAccesso: Gratis · su pre
+ notazione\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://ches
+ ifacerignola.it/eventi/cerignola-2027-01-06-maria-pia-timo-mercadante-che-
+ ride.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-01-06-maria-pia-timo-
  mercadante-che-ride.html
 TRANSP:TRANSPARENT

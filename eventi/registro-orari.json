@@ -188,5 +188,13 @@
     "verifica": "2027-01-02",
     "fonte": "https://www.multisalacorso.com/film/bentornati-al-sud/",
     "metodo": "confronto automatico degli archivi"
+  },
+  {
+    "id": "cerignola-2027-01-05-natale-a-palazzo-escape-room-della-befana",
+    "precedente": null,
+    "ora": "17:00",
+    "verifica": "2027-01-02",
+    "fonte": "https://puglia.piazzainfesta.it/cerignola/natale-a-palazzo-iv-edizione-186572",
+    "metodo": "confronto automatico degli archivi"
   }
 ]
