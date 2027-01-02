@@ -2652,6 +2652,11 @@ async function verificaVigilia(browser){
       }
       for(const city of ["Andria","Trani","Barletta","Foggia"])assert.ok(await p.locator("#csf-vigilia-nearby").getByRole("link",{name:new RegExp("^"+city+":")}).count());
       assert.equal(await p.getByRole("link",{name:"Capodanno 2027 a Cerignola e dintorni",exact:true}).getAttribute("href"),"eventi/hub-capodanno.html");
+      // Il feed reale può avere una descrizione che non ripete la parola "vigilia".
+      // La ricerca deve interpretare la data del 5 gennaio, anche senza quella parola.
+      const vigiliaBefana=await p.evaluate(()=>{const q=intentoRicercaAgenda("vigilia befana cerignola",["Cerignola"]);return {data:q.data,parole:q.parole,epifania:q.epifania};});
+      assert.equal(vigiliaBefana.data,"2027-01-05");
+      assert.ok(vigiliaBefana.epifania&&!vigiliaBefana.parole.includes("vigilia"),"Interpreta la vigilia dell'Epifania come data");
       await p.locator("#search-input").fill("vigilia befana cerignola");
       await p.locator("#events-container details").filter({hasText:"Escape room della Befana"}).waitFor();
       assert.ok(await p.locator("#csf-vigilia-nearby").isHidden());
