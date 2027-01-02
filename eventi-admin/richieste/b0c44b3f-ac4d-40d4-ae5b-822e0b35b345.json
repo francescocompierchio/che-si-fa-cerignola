@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "b0c44b3f-ac4d-40d4-ae5b-822e0b35b345",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Presepe vivente di Pezze di Greco – 38ª edizione",
+    "citta": "Fasano",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Villaggio Rupestre Lama del Trappeto – Pezze di Greco",
+    "dataInizio": "2027-01-02",
+    "dataFine": "2027-01-02",
+    "dataTesto": "sabato 2 gennaio 2027 · 16:00–21:00",
+    "indirizzoMappa": "Lama del Trappeto, Pezze di Greco, Fasano (BR)",
+    "descrizione": "38ª edizione del presepe vivente nel villaggio rupestre di Pezze di Greco, fra tradizioni, antichi mestieri e scene della Natività. Ingresso dalle 16:00 alle 21:00; visita anche con passeggino o sedia a rotelle. Biglietti e condizioni sul sito ufficiale dell’organizzatore.",
+    "costo": "7 € intero, 3 € ridotto + eventuali diritti; condizioni sul sito ufficiale",
+    "fonteUrl": "https://presepeviventepezzedigreco.it/",
+    "inEvidenza": false
+  },
+  "poster": "8f357b8a406e30d87d280f42a27b47571e06f5f3c4494a13c18dd0d6613f4996"
+}
