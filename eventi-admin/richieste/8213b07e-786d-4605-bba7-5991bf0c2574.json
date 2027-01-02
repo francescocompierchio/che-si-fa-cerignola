@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "8213b07e-786d-4605-bba7-5991bf0c2574",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Calata della Befana",
+    "citta": "Alberobello",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Largo Martellotta",
+    "dataInizio": "2027-01-06",
+    "dataFine": "2027-01-06",
+    "dataTesto": "17:30",
+    "indirizzoMappa": "Largo Martellotta, Alberobello (BA)",
+    "descrizione": "La tradizionale Calata della Befana, a cura della Pro Loco APS, ai piedi del Rione Monti nel programma We Are in Trulli. Destinazione speciale fuori raggio.",
+    "costo": "",
+    "fonteUrl": "https://www.comune.alberobello.ba.it/novita/ad-alberobello-e-coreggia-il-natale-si-accende-di-magia-ecco-il-programma-completo-di-we-are-in-trulli-winter-christmas-edition/",
+    "inEvidenza": false
+  },
+  "poster": "e18f9cc53a1e575b2e540af658aef61c462dec09f0d7bcbad06e6226ed51ca54"
+}
