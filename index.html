@@ -6377,6 +6377,8 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         filtrati.sort((a,b)=>giornoAgenda(a,giornoRiferimento).localeCompare(giornoAgenda(b,giornoRiferimento))||
           distanzaAgenda(a.citta)-distanzaAgenda(b.citta)||punteggi.get(b)-punteggi.get(a));
       }
+      // Borghi: prima giorno effettivo, poi distanza, anche con Oggi, Stasera o intervalli.
+      if(filtroAttivo==="BORGHI")filtrati.sort((a,b)=>ordinaEventiAgenda(a,b,giornoRiferimento,false));
       const numeroEventi = tuttiEventiAttivi.filter(ev => ev.tipoContenuto !== "esperienza").length;
       const esiti = document.getElementById("csf-result-count");
       esiti.hidden = modalitaRapida==="ALL" && !filtriBaseAttivi() && filtroSmart==="ALL" && !filtroSerate&&!filtroFamiglie&&!filtroGratis&&!filtroOggi && !dataSelezionata && !queryRicerca.trim();
