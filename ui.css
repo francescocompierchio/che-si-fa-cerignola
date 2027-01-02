@@ -109,3 +109,43 @@ html[data-csf-theme=dark] #csf-wellness small{color:#ffe2d8}
   #csf-wellness-panel #spa-range{width:100px}
   #csf-wellness-panel .spa-hero{min-height:160px;padding:14px}
 }
+/* Proposte per due e fotografie caricate solo con una richiesta esplicita. */
+#csf-wellness-panel .spa-pair{display:flex;align-items:stretch;gap:8px;margin-bottom:8px}
+#csf-wellness-panel #spa-surprise{flex:1;background:linear-gradient(115deg,#762e46,#a44757);color:#fff7ee;font-weight:650;font-size:.95rem;min-height:48px;box-shadow:0 3px 8px #55203320}
+#csf-wellness-panel #spa-surprise svg{flex:none;color:#ffdfc8}
+#csf-wellness-panel :is(#spa-budget,#spa-range){width:165px;border:1px solid var(--edge);background:var(--tile);color:var(--wine);padding:0 9px;min-height:48px}
+#csf-wellness-panel #spa-budget{border-color:var(--rose)}
+#csf-wellness-panel :is(#spa-budget,#spa-range).active{color:var(--tile);background:var(--rose)}
+#csf-wellness-panel .spa-price b{display:block;color:var(--rose);margin-bottom:4px;font-size:.97rem}
+#csf-wellness-panel .spa-deal{background:var(--mist);color:var(--sage);border-radius:12px;padding:12px;margin:0 0 12px;font-size:.91rem}
+#csf-wellness-panel .spa-deal b{display:block;margin-bottom:4px}
+#csf-wellness-panel #spa-cost-note{margin-bottom:6px;color:var(--rose);font-weight:600}
+#csf-wellness-panel #spa-pick{background:var(--tint);display:flex;align-items:center;justify-content:space-between;padding:4px 10px 4px 14px;border-radius:14px;margin:14px 0 0;color:var(--wine);gap:8px;scroll-margin-top:12px}
+#csf-wellness-panel #spa-pick strong{font:600 1.14rem/1.2 var(--serif)}
+#csf-wellness-panel #spa-pick button{color:var(--rose);text-decoration:underline;padding:0 3px}
+#csf-wellness-panel .spa-photos{margin:0 0 10px}
+#csf-wellness-panel .spa-photos button,#csf-wellness-panel .spa-photos a{color:var(--rose);background:var(--paper);border:1px solid var(--edge);min-height:44px;font-size:.82rem;padding-inline:12px}
+#csf-wellness-panel .spa-photo-tools{display:flex;flex-wrap:wrap;gap:6px}
+#csf-wellness-panel .spa-photos figure{margin:10px 0 0;overflow:hidden;border-radius:14px;background:var(--paper);position:relative}
+#csf-wellness-panel .spa-photos img{display:block;width:100%;height:auto;max-height:380px;object-fit:contain;aspect-ratio:3/2;margin:0;border:0}
+#csf-wellness-panel .spa-photos figcaption{font-size:.77rem;display:flex;align-items:center;justify-content:space-between;color:var(--sub);padding:6px 9px;gap:6px;overflow-wrap:anywhere}
+#csf-wellness-panel .spa-photos figcaption button{background:var(--tile);min-width:44px;flex-shrink:0}
+#csf-wellness-panel .spa-place{line-height:1.55}
+@media(max-width:680px){
+ #csf-wellness-panel :is(#spa-budget,#spa-range){width:137px;padding-inline:6px;font-size:.79rem}
+ #csf-wellness-panel #spa-surprise{font-size:.88rem;padding:0 5px}
+ #csf-wellness-panel .spa-choices button{padding-inline:9px}
+}
+@media(max-width:369px){
+ #csf-wellness-panel :is(#spa-budget,#spa-range){width:123px;font-size:.75rem}
+ #csf-wellness-panel #spa-surprise{font-size:.8rem}
+ #csf-wellness-panel #spa-surprise svg{display:none}
+ #csf-wellness-panel #spa-search::placeholder{font-size:.81rem}
+}
+#csf-wellness-panel .spa-day{display:block;color:var(--sub);font-size:.82rem;margin-top:5px;font-weight:450}
+#csf-wellness-panel #spa-surprise:disabled{opacity:.68;cursor:default}
+#csf-wellness-panel .spa-links a,#csf-wellness-panel .spa-photos a{overflow-wrap:anywhere}
+@media(max-width:369px){
+ #csf-wellness-panel :is(#spa-budget,#spa-range){width:129px;padding-inline:5px}
+ #csf-wellness-panel #spa-search::placeholder{font-size:.77rem}
+}
