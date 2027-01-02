@@ -3550,8 +3550,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const evento=illuminandiaInVetrinaHome(rows,giorno);
       if(!evento)return rows;
       const resto=rows.filter(ev=>ev!==evento);
-      const posizione=resto[0]&&comuneAgenda(resto[0].citta)==="cerignola"&&resto[0].tipoContenuto!=="esperienza"?1:0;
-      return [...resto.slice(0,posizione),evento,...resto.slice(posizione)];
+      return [evento,...resto];
     }
 
     function getDataLocaleOggi() {
