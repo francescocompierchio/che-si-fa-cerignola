@@ -3494,7 +3494,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     // Coordinate: geocoding-comuni (blob 0ba9b28982a6bb15818e817c9eda6d1588210c1a), © OpenStreetMap contributors
     // https://github.com/marcolardera/geocoding-comuni ; https://www.openstreetmap.org/copyright
     // Monticchio: riferimento ai laghi, https://segretiditalia.it/luoghi/laghi-di-monticchio/
-    const DISTANZE_CERIGNOLA_KM = new Map(Object.entries({"cerignola":0,"stornara":11.312,"stornarella":14.231,"san ferdinando di puglia":14.878,"orta nova":17.371,"trinitapoli":18.849,"canosa di puglia":14.902,"ordona":23.44,"carapelle":20.515,"margherita di savoia":24.201,"lavello":26.022,"ascoli satriano":29.011,"zapponeta":21.887,"castelluccio dei sauri":35.399,"barletta":32.958,"candela":35.166,"minervino murge":24.935,"foggia":36.955,"melfi":36.198,"venosa":34.486,"deliceto":43.21,"rapolla":37.408,"andria":33.35,"barile":40.199,"palazzo san gervasio":37.7,"rocchetta sant antonio":40.8,"sant agata di puglia":45.231,"manfredonia":40.112,"rionero in vulture":42.308,"trani":43.189,"bovino":46.708,"lacedonia":46.377,"spinazzola":36.464,"monteverde":42.558,"montemilone":26.75,"atella":47.595,"troia":50.255,"accadia":48.97,"aquilonia":47.166,"lucera":54.141,"bisceglie":50.345,"monticchio":44.469,"canosa":14.902,"san ferdinando":14.878}));
+    const DISTANZE_CERIGNOLA_KM = new Map(Object.entries({"cerignola":0,"stornara":11.312,"stornarella":14.231,"san ferdinando di puglia":14.878,"orta nova":17.371,"trinitapoli":18.849,"canosa di puglia":14.902,"ordona":23.44,"carapelle":20.515,"margherita di savoia":24.201,"lavello":26.022,"ascoli satriano":29.011,"zapponeta":21.887,"castelluccio dei sauri":35.399,"barletta":32.958,"candela":35.166,"minervino murge":24.935,"foggia":36.955,"melfi":36.198,"venosa":34.486,"deliceto":43.21,"rapolla":37.408,"andria":33.35,"barile":40.199,"palazzo san gervasio":37.7,"rocchetta sant antonio":40.8,"sant agata di puglia":45.231,"manfredonia":40.112,"rionero in vulture":42.308,"trani":43.189,"bovino":46.708,"lacedonia":46.377,"spinazzola":36.464,"monteverde":42.558,"montemilone":26.75,"atella":47.595,"troia":50.255,"accadia":48.97,"aquilonia":47.166,"lucera":54.141,"bisceglie":50.345,"monticchio":44.469,"canosa":14.902,"san ferdinando":14.878,"alberobello":124.321,"cisternino":140.59,"conversano":107.011,"fasano":131.35,"locorotondo":132.451,"martina franca":136.021,"monopoli":122.356,"ostuni":152.869,"polignano a mare":114.513}));
     function distanzaAgenda(citta) {
       return DISTANZE_CERIGNOLA_KM.get(CsfEventTools.norm(citta)) ?? Number.MAX_SAFE_INTEGER;
     }
@@ -3536,6 +3536,21 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         prioritaMovida(a)-prioritaMovida(b) ||
         Number(!!b.inEvidenza)-Number(!!a.inEvidenza) ||
         (a.titolo||"").localeCompare(b.titolo||"","it");
+    }
+
+    // Una sola scelta editoriale richiesta dal titolare per il 2 gennaio 2027.
+    // Scade insieme a Illuminandia; non modifica le precedenze degli altri eventi.
+    function illuminandiaInVetrinaHome(rows,giorno) {
+      return rows.find(ev=>ev.tipoContenuto!=="esperienza" && ev.inEvidenza===true &&
+        ev.titolo==="Illuminandia – Le avventure di Pinocchio" && comuneAgenda(ev.citta)==="monopoli" &&
+        ev.luogo==="Piazza Vittorio Emanuele II" && ev.dataInizio==="2026-12-05" &&
+        giorno>="2027-01-02" && giorno<="2027-01-24" && (ev.dataFine||ev.dataInizio)>=giorno);
+    }
+    function portaIlluminandiaInVetrinaHome(rows,giorno) {
+      const evento=illuminandiaInVetrinaHome(rows,giorno);
+      if(!evento)return rows;
+      const resto=rows.filter(ev=>ev!==evento);
+      return [evento,...resto];
     }
 
     function getDataLocaleOggi() {
@@ -4806,10 +4821,19 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const intento=CsfExtras.interpretaRicerca?.(query,comuni)||{modo:"",parole:normalizzaRicerca(query).split(/\s+/).filter(Boolean)};
       if(esplicita)intento.data=esplicita.data;
       const epifania=intento.parole.some(p=>p==="befana"||p==="epifania");
+      // "Vigilia della Befana" è il 5 gennaio, non una parola da cercare
+      // obbligatoriamente nel testo della locandina o della descrizione.
+      const vigiliaEpifania=epifania&&intento.parole.includes("vigilia");
+      if(vigiliaEpifania&&!esplicita){
+        let anno=Number(oggi.slice(0,4));
+        if(Date.parse(oggi)-Date.parse(anno+"-01-05")>180*86400000)anno++;
+        intento.data=anno+"-01-05";
+      }
       const capodanno=intento.parole.includes("capodanno");
       const vigiliaNatale=intento.parole.includes("vigilia")&&!capodanno&&!intento.parole.some(p=>["befana","epifania","silvestro"].includes(p));
       let parole=intento.parole.filter(p=>!/^(?:del|della|delle|dei|degli|dello|e)$/.test(p));
       if(epifania)parole=parole.filter(p=>!["befana","epifania","eventi","evento","dell"].includes(p));
+      if(vigiliaEpifania)parole=parole.filter(p=>p!=="vigilia");
       if(capodanno||vigiliaNatale)parole=parole.filter(p=>capodanno?p!=="capodanno":!["vigilia","natale"].includes(p));
       // Per le ricorrenze e date esplicite riconosci anche il comune senza preposizione.
       if((capodanno||vigiliaNatale||epifania||esplicita)&&!intento.comune){
@@ -6272,6 +6296,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const primaEvidenza = filtroCategoria==="CAT:Sport" ||
         Boolean(dataSelezionata&&(!fineDataSelezionata||fineDataSelezionata===dataSelezionata));
       filtrati.sort((a,b)=> (esplorazione ? Number(localeImminente(b))-Number(localeImminente(a)) : 0) || (["TONIGHT","TOMORROW"].includes(filtroSmart) ? Number(comuneAgenda(b.citta)==="cerignola")-Number(comuneAgenda(a.citta)==="cerignola") || prioritaMovida(a)-prioritaMovida(b) || (comuneAgenda(a.citta)==="cerignola" ? 0 : interesseVetrina(a)-interesseVetrina(b)) : 0) || ordinaEventiAgenda(a,b,giornoRiferimento,primaEvidenza));
+      if(esplorazione&&modalitaRapida==="ALL"&&filtroSmart==="ALL")filtrati=portaIlluminandiaInVetrinaHome(filtrati,giornoRiferimento);
       if(fineDataSelezionata&&!queryRicerca.trim()){
         const area=ev=>distanzaAgenda(ev.citta)===0?0:distanzaAgenda(ev.citta)<=50?1:2;
         const ora=ev=>CsfEventTools.fasciaOraria(ev)?.[0]||"23:59";
