@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "5dfec882-5f64-4983-9285-fc741e2ed102",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Natale in Gozzo – Mercatino dell’artigianato",
+    "citta": "Monopoli",
+    "categoria": "Sagre & Food",
+    "luogo": "Via Cristoforo Colombo",
+    "dataInizio": "2027-01-02",
+    "dataFine": "2027-01-03",
+    "dataTesto": "10:00–21:00 · ogni giorno",
+    "indirizzoMappa": "Via Cristoforo Colombo, Monopoli (BA)",
+    "descrizione": "Mercatino sul mare con artigianato e atmosfera natalizia. Domenica 3 gennaio musica dalle 10:00 alle 13:30 e laboratorio Aspettando la Befana dalle 11:00 alle 13:00, senza prenotazione; degustazioni presso la Biblioteca Rendella. Locandina ufficiale della rassegna.",
+    "costo": "Ingresso gratuito",
+    "fonteUrl": "https://www.comune.monopoli.ba.it/Vivere-il-Comune/Eventi/Natale-in-Gozzo-2026",
+    "inEvidenza": false
+  },
+  "poster": "e00f0ea5d64b8674601b3e560781b936e3db4b4fb782427bd92c7c8a56e3779f"
+}
