@@ -2390,7 +2390,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       html[data-csf-theme] .mobile-dock #dock-suggest:active{background:linear-gradient(155deg,#f3cf7a,#e9b957);box-shadow:inset 0 2px 4px #70490835}
     }
   </style>
-  <link rel="stylesheet" href="ui.css?v=terme2">
+  <link rel="stylesheet" href="ui.css?v=terme3">
 </head>
 <body>
 
@@ -2624,9 +2624,36 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
             <button type="button" data-choice="deal" aria-pressed="false">Offerte</button>
             <button type="button" data-choice="saved" aria-pressed="false"><span aria-hidden="true">♡</span> Salvate</button>
           </div>
-          <div class="spa-meta"><strong id="spa-count" aria-live="polite"></strong><button type="button" id="spa-clear" hidden>Azzera filtri</button></div>
+          <div class="spa-meta">
+            <strong id="spa-count" aria-live="polite"></strong>
+            <label class="spa-sort">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4"/></svg>
+              <span id="spa-order-label">Ordina</span>
+              <select id="spa-order" aria-label="Ordina le strutture" aria-describedby="spa-order-note">
+                <option value="near">Distanza · più vicine</option>
+                <option value="far">Distanza · più lontane</option>
+                <option value="time">Meno tempo in auto</option>
+                <option value="smart">Consigliate per due</option>
+                <option value="match">Pertinenza della ricerca</option>
+                <option value="cheap">Prezzo per due · crescente</option>
+                <option value="dear">Prezzo per due · decrescente</option>
+                <option value="value">Rapporto qualità-prezzo</option>
+                <option value="rating">Voto più alto</option>
+                <option value="popular">Più recensioni</option>
+                <option value="stars">Stelle hotel · decrescenti</option>
+                <option value="lowStars">Stelle hotel · crescenti</option>
+              </select>
+            </label>
+            <button type="button" id="spa-clear" hidden>Azzera filtri</button>
+          </div>
+          <p id="spa-order-note" class="spa-note" role="status" hidden></p>
           <p id="spa-cost-note" class="spa-note" hidden></p>
           <p class="spa-note">In auto da Cerignola al centro di ogni comune, senza traffico. Apri Indicazioni per il tragitto fino alla struttura.</p>
+          <div class="spa-intro-links">
+            <details><summary>Voti e stelle</summary>
+              <p>Le recensioni riguardano la struttura e possono includere il soggiorno. Le stelle indicano la categoria dell’hotel dichiarata sul sito ufficiale. Voti e conteggi sono una rilevazione da pagine pubbliche consultate il 2 gennaio 2027, anche indicizzate in precedenza. Tocca le recensioni per i dati aggiornati. Un voto assente non vale zero.</p>
+            </details>
+          </div>
         </div>
         <div id="spa-pick" hidden><strong tabindex="-1">Una proposta per voi</strong><button type="button">Torna ai risultati</button></div>
         <div class="csf-wellness-grid"></div>
@@ -3195,6 +3222,252 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       {"km":111.22,"name":"Palazzo Cestari Hotel","town":"Montesano sulla Marcellana","address":"Via Dottor Nicola Cestari 60","phone":"0975861786","category":"hotel","details":"Ingresso alla SPA dell’hotel su richiesta. Chiedi gli orari dei percorsi e l’accesso senza soggiorno.","url":"https://www.palazzocestarihotel.it/spa/","id":224,"path":true,"photos":["https://www.palazzocestarihotel.it/wp-content/uploads/2016/06/ingresso-spa-1920x1200.jpg"]},
       {"km":111.22,"name":"Daphne Benessere e Salute","town":"Montesano sulla Marcellana","address":"Via Nazionale, Centro Commerciale Larocca","phone":"3465795621","category":"spa","details":"Percorso con sauna finlandese e bagno turco. Tra i massaggi disponibili c’è quello con la cera calda delle candele.","url":"https://www.daphnebes.it/servizi/","id":226,"gallery":"https://www.daphnebes.it/chi_siamo/"}
     ];
+    // Canali pubblici e giudizi sulla struttura, consultati il 2 gennaio 2027.
+    // Una sola fonte per voto e numero di recensioni. Le stelle sono la categoria alberghiera.
+    const channels={
+      "0":{"review":"https://www.booking.com/hotel/it/grieco-business-amp-sp.it.html#tab-reviews","source":"Booking.com","book":"https://secure.iperbooking.net/be/it/grieco-resort-foggia/","kind":"stay","score":8.5,"scale":10,"reviews":313,"valueScore":8.7},
+      "1":{"review":"https://www.booking.com/hotel/it/b-amp-b-piazza-duomo.it.html#tab-reviews","source":"Booking.com","book":"https://www.bbpiazzaduomocerignola.it/white-suite-idro/#booknow","kind":"stay","score":8.1,"scale":10,"reviews":58,"valueScore":7.9},
+      "2":{"book":"https://bubblenights.kross.travel/bubblenights-villa-bautier-cerignola-foggia","kind":"stay"},
+      "3":{"book":"https://wa.me/393466745096","kind":"whatsapp","review":"https://www.nuovaopinione.it/cerignola/centri-benessere-e-spa/sublime-centro-olistico-estetico-382730","source":"NuovaOpinione","score":4.9,"scale":5,"reviews":71},
+      "4":{"review":"https://www.booking.com/hotel/it/villa-pesce-1820-residenza-d-39-epoca-amp-spa-canosa-di-puglia.en-gb.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/villa-pesce-1820-residenza-d-39-epoca-amp-spa-canosa-di-puglia.en-gb.html","kind":"booking","score":9.2,"scale":10,"reviews":113,"valueScore":9.2},
+      "5":{"review":"https://www.booking.com/hotel/it/principe-boemondo-luxury-room.it.html#tab-reviews","source":"Booking.com","book":"https://prenotazioni.principeboemondoroom.it","kind":"stay","score":9.6,"scale":10,"reviews":30,"valueScore":9.8},
+      "6":{"review":"https://www.booking.com/hotel/it/novelli.it.html#tab-reviews","source":"Booking.com","book":"https://www.hotelresortnovelli.it/ricerca-camere.html","kind":"stay","stars":4,"score":8.1,"scale":10,"reviews":71,"valueScore":8.5},
+      "7":{"review":"https://www.booking.com/hotel/it/giardino-degli-ulivi.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/giardino-degli-ulivi.it.html","kind":"booking","stars":4,"score":9.2,"scale":10,"reviews":123,"valueScore":8.9},
+      "8":{"review":"https://www.tripadvisor.it/Attraction_Review-g494954-d7168669-Reviews-Terme_Margherita_di_Savoia-Margherita_di_Savoia_Province_of_Barletta_Andria_Trani.html","source":"Tripadvisor","book":"https://shop.termemargherita.it/prodotto/gift-card-benessere/","kind":"voucher","score":3.9,"scale":5,"reviews":88},
+      "9":{"review":"https://www.booking.com/hotel/it/san-barbato-resort-golf-amp-spa.it.html#tab-reviews","source":"Booking.com","book":"https://booking.passepartout.cloud/booking?oidPortale=23639&lingua=it","kind":"stay","stars":5,"score":8.2,"scale":10,"reviews":166,"valueScore":8.1},
+      "10":{"review":"https://www.booking.com/hotel/it/moma.it.html#tab-reviews","source":"Booking.com","book":"https://www.momahotel.eu/prodotto/percorso-benessere-spa/","kind":"voucher","score":9.0,"scale":10,"reviews":275,"valueScore":8.9,"roomUrl":"https://www.booking.com/hotel/it/moma.it.html"},
+      "11":{"book":"https://www.spathodea.it/contatti/","kind":"contact","review":"https://www.trustindex.io/reviews/prenotaspa.com-listing-spathodea","source":"Trustindex","score":4.7,"scale":5,"reviews":103},
+      "12":{"review":"https://www.booking.com/hotel/it/best-western-dei-cavalieri.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/best-western-dei-cavalieri.it.html","kind":"booking","stars":4,"score":8.2,"scale":10,"reviews":486,"valueScore":8.2},
+      "13":{"review":"https://www.booking.com/hotel/it/vinslounge-bed-and-breakfast.it.html#tab-reviews","source":"Booking.com","book":"https://vinslounge.it/prenota/","kind":"stay","score":8.5,"scale":10,"reviews":143,"valueScore":8.8},
+      "14":{"review":"https://www.booking.com/hotel/it/suite88-barletta.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/suite88-barletta.it.html","kind":"booking","score":9.4,"scale":10,"reviews":37,"valueScore":9.8},
+      "15":{"book":"https://www.bewelly.it/web.login.php?division_id=313","kind":"spa","review":"https://bewelly.it/calmamente-barletta-313","source":"BeWelly","score":4.9,"scale":5,"reviews":461},
+      "16":{"book":"https://www.anirbasesteticaebenessere.com/contatti","kind":"contact","review":"https://plumeitalia.it/anirbas-estetica-e-benessere/","source":"PlumeItalia","score":4.7,"scale":5,"reviews":106,"reported":true},
+      "17":{"book":"https://be.bookingexpert.it/book/home/single?layout=10020053&lang=it","kind":"stay","review":"https://www.google.it/travel/hotels/entity/ChkIksLXstX9u5hUGg0vZy8xMXZqNTZtemJfEAE","source":"Google","score":4.7,"scale":5,"reviews":147},
+      "18":{"review":"https://www.booking.com/hotel/it/bed-amp-breakfast-il-falco.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/bed-amp-breakfast-il-falco.it.html","kind":"booking","score":9.3,"scale":10,"reviews":75},
+      "19":{"review":"https://www.booking.com/hotel/it/lama-di-luna-biomasseria.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/lama-di-luna-biomasseria.it.html","kind":"booking","score":9.1,"scale":10,"reviews":77,"valueScore":8.7},
+      "20":{"review":"https://www.booking.com/hotel/it/quarto-di-monte-suite-amp-spa.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/quarto-di-monte-suite-amp-spa.it.html","kind":"booking","score":9.5,"scale":10,"reviews":33,"valueScore":9.3},
+      "21":{"review":"https://www.booking.com/hotel/it/villa-vittoria-relais.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/villa-vittoria-relais.it.html","kind":"booking","score":9.5,"scale":10,"reviews":31,"valueScore":9.4},
+      "22":{"review":"https://www.tripadvisor.it/Hotel_Review-g187876-d23342146-Reviews-Residenze_Romano_Albergo_Diffuso_Spa-Foggia_Province_of_Foggia_Puglia.html","source":"Tripadvisor","book":"https://wa.me/393290311705?text=Buongiorno%2C%20vorrei%20prenotare%20un%20ingresso%20in%20SPA.","kind":"whatsapp","score":4.2,"scale":5,"reviews":12},
+      "23":{"review":"https://www.booking.com/hotel/it/bella-napoli-foggia.it.html#tab-reviews","source":"Booking.com","book":"https://www.bellanapolihotel.com/prenota/","kind":"contact","stars":4,"score":9.3,"scale":10,"reviews":196,"valueScore":9.5},
+      "24":{"review":"https://www.booking.com/hotel/it/up-foggia.it.html#tab-reviews","source":"Booking.com","book":"https://www.simplebooking.it/ibe/search?hid=8186&lang=IT&cur=EUR#/","kind":"stay","stars":4,"score":8.8,"scale":10,"reviews":934,"valueScore":9.1},
+      "25":{"review":"https://www.booking.com/hotel/it/residenza-ricci-amp-spa.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/residenza-ricci-amp-spa.it.html","kind":"booking","score":9.9,"scale":10,"reviews":35,"valueScore":10.0},
+      "26":{"book":"https://www.centroauraaps.com/i-nostri-servizi-e-corsi#form","kind":"contact","review":"https://www.google.com/maps/search/?api=1&query=Aura%20%C2%B7%20Non%20Conventional%20Relax%20Foggia&query_place_id=ChIJtZlSblnYORMR_6rqqn7LiUk","source":"Google"},
+      "27":{"book":"https://beautycenterfoggia.it/prodotto/massaggi/","kind":"voucher","source":"ValerioCervelli.it","review":"https://valeriocervelli.it/beauty-center-di-dagnello-angela/","score":4.9,"scale":5,"reviews":23,"reported":true},
+      "28":{"review":"https://www.tripadvisor.it/Hotel_Review-g187876-d299333-Reviews-NSM_Hotel_Cicolella-Foggia_Province_of_Foggia_Puglia.html","source":"Tripadvisor","book":"https://hotelcicolella.it/aurea-benessere/","kind":"contact","score":3.0,"scale":5,"reviews":269},
+      "29":{"review":"https://www.booking.com/hotel/it/terme-di-rapolla.it.html#tab-reviews","source":"Booking.com","book":"https://www.termedirapolla.it/contatti/","kind":"contact","score":7.1,"scale":10,"reviews":15,"valueScore":7.4,"roomUrl":"https://www.booking.com/hotel/it/terme-di-rapolla.it.html"},
+      "30":{"review":"https://www.booking.com/hotel/it/gabbiano-manfredonia.it.html#tab-reviews","source":"Booking.com","book":"https://book.ermeshotels.com/#/hotel/3000/channel/1558/language/2/rooms","kind":"stay","score":8.8,"scale":10,"reviews":427,"valueScore":8.9},
+      "31":{"review":"https://www.booking.com/hotel/it/manfredimanfredonia.it.html#tab-reviews","source":"Booking.com","book":"https://www.simplebooking.it/ibe2/hotel/7351?lang=IT&cur=EUR","kind":"stay","stars":4,"score":8.5,"scale":10,"reviews":1611,"valueScore":8.7},
+      "32":{"review":"https://www.booking.com/hotel/it/relais-del-corso-manfredonia.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/relais-del-corso-manfredonia.it.html","kind":"booking","score":8.9,"scale":10,"reviews":257,"valueScore":9.0},
+      "33":{"review":"https://share.google/IRiScIrsLBlsPqe69","source":"Google","book":"https://unicawellness.it/prenota-servizi","kind":"spa","score":4.9,"scale":5,"reviews":41},
+      "34":{"review":"https://www.booking.com/hotel/it/grand-garden-srl.it.html#tab-reviews","source":"Booking.com","book":"https://book.octorate.com/octobook/site/reservation/index.xhtml?codice=473603","kind":"stay","stars":3,"score":8.0,"scale":10,"reviews":97,"valueScore":7.9},
+      "35":{"review":"https://www.tripadvisor.it/Hotel_Review-g7110314-d17764651-Reviews-Honey_Spa-Ripacandida_Province_of_Potenza_Basilicata.html","source":"Tripadvisor","book":"https://docs.google.com/forms/d/e/1FAIpQLSecoVzuqSA9DscAe4rAVUg1X2qjqNpzee8xAC152B6tZN5buA/viewform","kind":"contact","score":4.2,"scale":5,"reviews":12},
+      "36":{"review":"https://www.booking.com/hotel/it/ognissanti-trani.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/ognissanti-trani.it.html","kind":"booking","score":9,"scale":10,"reviews":217},
+      "37":{"review":"https://www.tripadvisor.it/Attraction_Review-g608901-d8826267-Reviews-Sun_Store_Private_spa-Trani_Province_of_Barletta_Andria_Trani_Puglia.html","source":"Tripadvisor","book":"https://sunstorespa.it/negozio/privatespa/percorso-gold-spa/","kind":"voucher","score":4.7,"scale":5,"reviews":23},
+      "38":{"review":"https://www.booking.com/hotel/it/fabris-palace.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/fabris-palace.it.html","kind":"booking","score":7.8,"scale":10,"reviews":132,"valueScore":8.0},
+      "39":{"review":"https://www.booking.com/hotel/it/palazzo-dogali-suites-collection.it.html#tab-reviews","source":"Booking.com","book":"https://booking.slope.it/f17692a0-bc98-43b5-b8a2-bb801940c199","kind":"stay","score":9.3,"scale":10,"reviews":41,"valueScore":9.1},
+      "40":{"review":"https://www.booking.com/hotel/it/volpe-e-uva-winesuites-amp-spa.it.html#tab-reviews","source":"Booking.com","book":"https://booking.ireservation.it/it/puglia/volpe-e-uva-winesuites-spa-trani/64806","kind":"stay","score":9.9,"scale":10,"reviews":134,"valueScore":9.8},
+      "41":{"review":"https://www.booking.com/hotel/it/tenuta-vigna-del-noce.it.html#tab-reviews","source":"Booking.com","book":"https://tenutavignadelnoce.it/prenota/","kind":"stay","score":8.7,"scale":10,"reviews":175,"valueScore":8.7},
+      "42":{"book":"https://wa.me/message/DTARIQESNDEYN1","kind":"whatsapp","review":"https://www.google.com/maps/search/?api=1&query=Imperial%20Suite%20Corato%20Corato&query_place_id=ChIJ-USVbysPOBMRS7_x1vsc5qc","source":"Google","score":4.9,"scale":5,"reviews":227},
+      "43":{"book":"https://imperialsuitecorato.it/blog-detail/post/208016/rubino-luxury-private-spa-corato","kind":"contact","review":"https://www.google.com/maps/search/?api=1&query=Rubino%20Suite%20Corato&query_place_id=ChIJdZlxvRcPOBMRCicIwm7iGkU","source":"Google","score":4.9,"scale":5,"reviews":140},
+      "44":{"review":"https://www.booking.com/hotel/it/relais-dei-normanni.it.html#tab-reviews","source":"Booking.com","book":"https://booking.ericsoft.com/BookingEngine/Book?idh=158FDD036AB25B79","kind":"stay","stars":4,"score":8.5,"scale":10,"reviews":122,"valueScore":8.4},
+      "45":{"review":"https://www.booking.com/hotel/it/le-dimore-di-mariuccia-1.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/le-dimore-di-mariuccia-1.it.html","kind":"booking","score":8.0,"scale":10,"reviews":4,"valueScore":7.5},
+      "46":{"review":"https://www.tripadvisor.com/Attraction_Review-g580228-d11512800-Reviews-Altheeis_Spa_Relax-Bisceglie_Province_of_Barletta_Andria_Trani_Puglia.html","source":"Tripadvisor","book":"https://www.altheeis.it/product/private-spa-ritual/","kind":"voucher","score":4.6,"scale":5,"reviews":25},
+      "47":{"review":"https://www.booking.com/hotel/it/hotelvillabisceglie.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/hotelvillabisceglie.it.html","kind":"booking","stars":4,"score":9.0,"scale":10,"reviews":32,"valueScore":9.1},
+      "48":{"review":"https://www.booking.com/hotel/it/baia-dei-faraglioni-beach-resort-l.it.html#tab-reviews","source":"Booking.com","book":"https://baiadeifaraglioni.kross.travel/","kind":"stay","stars":4,"score":8.3,"scale":10,"reviews":936,"valueScore":7.6},
+      "49":{"review":"https://www.booking.com/hotel/it/la-locanda-del-carrubo.it.html#tab-reviews","source":"Booking.com","book":"https://book.ermeshotels.com/#/hotel/2019/channel/909/language/2/rooms","kind":"stay","stars":5,"score":8.7,"scale":10,"reviews":57,"valueScore":8.4},
+      "50":{"review":"https://www.booking.com/hotel/it/torre-santamaria-mattinata.it.html#tab-reviews","source":"Booking.com","book":"https://wubook.net/nneb/bk?f=today&n=1&ep=f40f89df","kind":"stay","stars":4,"score":9.1,"scale":10,"reviews":1121,"valueScore":9.2},
+      "51":{"review":"https://www.booking.com/hotel/it/gran-paradiso-san-giovanni-rotondo.it.html#tab-reviews","source":"Booking.com","book":"https://booking.ericsoft.com/BookingEngine/book.aspx?idh=7014B60F0653DCEA&lang=it","kind":"stay","stars":4,"score":8.5,"scale":10,"reviews":754,"valueScore":8.5},
+      "52":{"review":"https://www.booking.com/hotel/it/pineta-ruvo-di-puglia.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/pineta-ruvo-di-puglia.it.html","kind":"booking","stars":4,"score":8.2,"scale":10,"reviews":359,"valueScore":8.3},
+      "53":{"review":"https://www.privatespa.com/spa/alibisuites","source":"PrivateSpa","book":"https://alibisuites.it/#apartmentIframeAll","kind":"stay","score":4.9,"scale":5,"reviews":162},
+      "54":{"review":"https://www.booking.com/hotel/it/rubis-relais-amp-spa.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/rubis-relais-amp-spa.it.html","kind":"booking","score":10,"scale":10,"reviews":27},
+      "55":{"review":"https://www.tripadvisor.it/Hotel_Review-g1028921-d23200026-Reviews-Suite_San_Rocco_Wellness_Spa-Ruvo_Di_Puglia_Province_of_Bari_Puglia.html","source":"Tripadvisor","book":"https://www.suitesanrocco.it/prenota","kind":"stay","score":5.0,"scale":5,"reviews":14},
+      "56":{"review":"https://www.tripadvisor.it/Hotel_Review-g3373411-d3367818-Reviews-Tenuta_Corigliano-Rignano_Garganico_Province_of_Foggia_Puglia.html","source":"Tripadvisor","book":"https://www.tenutacorigliano.com/it/contatti.html","kind":"contact","stars":4,"score":3.5,"scale":5,"reviews":176},
+      "57":{"review":"https://www.booking.com/hotel/it/grand-vigna-nocelli.it.html#tab-reviews","source":"Booking.com","book":"https://be.bookingexpert.it/book/home/index?layout=10019698&lang=it","kind":"stay","stars":5,"score":7.6,"scale":10,"reviews":397,"valueScore":7.7},
+      "58":{"review":"https://www.booking.com/hotel/it/palace-lucera.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/palace-lucera.it.html","kind":"booking","stars":4,"score":7.8,"scale":10,"reviews":343,"valueScore":8.2},
+      "59":{"review":"https://www.booking.com/hotel/it/malucri-resort-amp-spa.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/malucri-resort-amp-spa.it.html","kind":"booking","score":7.8,"scale":10,"reviews":222,"valueScore":7.8},
+      "60":{"book":"https://www.lagrottadisuonnsuonn.it/","kind":"contact","review":"https://www.google.com/maps/search/?api=1&query=La%20Grotta%20di%20Suonn%E2%80%99%20Suonn%E2%80%99%20Calitri&query_place_id=ChIJGX-6tryhORMRyVznFIFEEBo","source":"Google"},
+      "61":{"review":"https://www.booking.com/hotel/it/vicolo72.it.html#tab-reviews","source":"Booking.com","book":"https://vicolo-72-luxury-rooms.amenitiz.io/it/booking/room","kind":"stay","score":9.6,"scale":10,"reviews":42,"valueScore":8.9},
+      "62":{"review":"https://www.booking.com/hotel/it/dogana-resort.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/dogana-resort.it.html","kind":"booking","score":9.0,"scale":10,"reviews":510,"valueScore":8.6},
+      "63":{"book":"https://tusianoconcept.it/","kind":"spa","review":"https://tusianoconcept.it/","source":"Sito ufficiale","score":4.8,"scale":5,"reviews":140},
+      "64":{"review":"https://www.booking.com/hotel/it/miryam-house-san-severo12345678910111213.it.html#tab-reviews","source":"Booking.com","book":"https://miryamhouse.com/prenota","kind":"stay","score":9.4,"scale":10,"reviews":50,"valueScore":9.5},
+      "65":{"book":"https://www.vistazzurragiovinazzo.com/","kind":"contact","review":"https://www.booking.com/hotel/it/b-amp-b-vistazzurra-casa-saldarelli.it.html#tab-reviews","source":"Booking.com","score":9.7,"scale":10,"reviews":63,"valueScore":9.5,"roomUrl":"https://www.booking.com/hotel/it/b-amp-b-vistazzurra-casa-saldarelli.it.html"},
+      "66":{"review":"https://www.tripadvisor.it/Attraction_Review-g1077046-d4954974-Reviews-Hammam_Qui_Si_Sana-Gravina_in_Puglia_Province_of_Bari_Puglia.html","source":"Tripadvisor","book":"https://www.hammamquisisana.it/book-online?category=ebbb6345-d984-4b97-b070-b23d77de49fc","kind":"spa","score":4.3,"scale":5,"reviews":181},
+      "67":{"review":"https://www.booking.com/hotel/it/principe-relais.it.html#tab-reviews","source":"Booking.com","book":"https://principerelais.it/prenota-ora","kind":"stay","score":8.8,"scale":10,"reviews":256},
+      "68":{"review":"https://www.booking.com/hotel/it/san-nicola-room.it.html#tab-reviews","source":"Booking.com","book":"https://www.sannicolaroom.it/book-a-room","kind":"stay","score":9.1,"scale":10,"reviews":50,"valueScore":9.2},
+      "69":{"review":"https://www.booking.com/hotel/it/palazzo-fontana-gravina-in-puglia1.it.html#tab-reviews","source":"Booking.com","book":"https://hospitality-guest.teamsystem.cloud/booking-engine/palazzo-fontana","kind":"stay","score":9.2,"scale":10,"reviews":528,"valueScore":9.4},
+      "70":{"review":"https://www.booking.com/hotel/it/agriturismo-petrilli.it.html#tab-reviews","source":"Booking.com","book":"https://www.petrilli.it/camere/#prenota-ora","kind":"stay","score":7.1,"scale":10,"reviews":42,"valueScore":7.5},
+      "71":{"review":"https://www.tripadvisor.it/Hotel_Review-g1972586-d2051545-Reviews-Park_Hotel_Elizabeth-Bitonto_Province_of_Bari_Puglia.html","source":"Tripadvisor","book":"https://www.parkhotelelizabeth.it/promozioni/pacchetto-elizabeth--117","kind":"contact","stars":4,"score":3.4,"scale":5,"reviews":215},
+      "72":{"review":"https://www.booking.com/hotel/it/grand-biffy.it.html#tab-reviews","source":"Booking.com","book":"https://www.grandhotelbiffy.it/i-nostri-pacchetti/","kind":"voucher","score":8.8,"scale":10,"reviews":629,"valueScore":8.7,"roomUrl":"https://www.booking.com/hotel/it/grand-biffy.it.html"},
+      "73":{"review":"https://www.booking.com/hotel/it/incontro.it.html#tab-reviews","source":"Booking.com","book":"https://booking.ericsoft.com/it/BookingEngine/Book?idh=6D19DB338A5563FC","kind":"stay","stars":4,"score":7.6,"scale":10,"reviews":76,"valueScore":7.4},
+      "74":{"book":"https://amadabeautyandspa.wordpress.com/contatti/","kind":"contact","review":"https://www.google.com/maps/search/?api=1&query=Amada%20Beauty%20%26%20Spa%20Apricena&query_place_id=ChIJJS7tjvdrNxMRn_b-dYqOqrE","source":"Google"},
+      "75":{"book":"https://www.centrospavenere.it/","kind":"contact","review":"https://www.tripadvisor.it/Attraction_Review-g187773-d13399765-Reviews-Venere-Potenza_Province_of_Potenza_Basilicata.html","source":"Tripadvisor","score":4.8,"scale":5,"reviews":10},
+      "76":{"book":"https://wa.me/390884991580?text=Buongiorno%20Valle%20d%E2%80%99Oro%2C%20vorrei%20informazioni%20e%20disponibilit%C3%A0%20per%3A%20Area%20priv%C3%A9%20%2F%20idromassaggio","kind":"whatsapp","review":"https://www.booking.com/hotel/it/camping-valle-d-39-oro.it.html#tab-reviews","source":"Booking.com","score":9.2,"scale":10,"reviews":40},
+      "77":{"review":"https://www.booking.com/hotel/it/suite-123-luxury-b-amp-b-jacuzzi.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/suite-123-luxury-b-amp-b-jacuzzi.it.html","kind":"booking","score":10.0,"scale":10,"reviews":6,"valueScore":10.0},
+      "78":{"review":"https://www.booking.com/hotel/it/vincent-suite-luxury-b-amp-b.it.html#tab-reviews","source":"Booking.com","book":"https://vincentsuite.it/stanze","kind":"stay","score":9.4,"scale":10,"reviews":104,"valueScore":9.6},
+      "79":{"review":"https://www.booking.com/hotel/it/aurora-vieste.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/aurora-vieste.it.html","kind":"booking","stars":3,"score":8.9,"scale":10,"reviews":135,"valueScore":8.9},
+      "80":{"review":"https://www.booking.com/hotel/it/mediterraneo-vieste.it.html#tab-reviews","source":"Booking.com","book":"https://booking.isidorosoftware.com/MEDITERRANEO","kind":"stay","stars":4,"score":7.4,"scale":10,"reviews":127,"valueScore":7.3},
+      "81":{"review":"https://www.booking.com/hotel/it/delle-more.it.html#tab-reviews","source":"Booking.com","book":"https://www.simplebooking.it/ibe2/hotel/4465/?lang=IT&cur=EUR","kind":"stay","stars":4,"score":8.3,"scale":10,"reviews":256,"valueScore":8.0},
+      "82":{"review":"https://www.booking.com/hotel/it/le-ginestre-beauty-wellness.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/le-ginestre-beauty-wellness.it.html","kind":"booking","stars":4,"score":9.1,"scale":10,"reviews":1439,"valueScore":9.0},
+      "83":{"review":"https://www.booking.com/hotel/it/pizzomunno-vieste.it.html#tab-reviews","source":"Booking.com","book":"https://www.simplebooking.it/ibe/hotelbooking/search?hid=4438&lang=it","kind":"stay","stars":5,"score":8.8,"scale":10,"reviews":165,"valueScore":8.3},
+      "84":{"review":"https://www.booking.com/hotel/it/the-cave-suites-spa.en-gb.html#tab-reviews","source":"Booking.com","book":"https://www.thecavevieste.it/hotel-spa-foggia/hotel-con-centro-benessere-vieste-foggia.html#contact-form","kind":"contact","score":9.1,"scale":10,"reviews":167,"roomUrl":"https://www.booking.com/hotel/it/the-cave-suites-spa.en-gb.html"},
+      "85":{"review":"https://www.booking.com/hotel/it/club-vacanze-viestemare.it.html#tab-reviews","source":"Booking.com","book":"https://www.viestemare.it/it/contatti","kind":"contact","stars":4,"score":9.0,"scale":10,"reviews":143,"valueScore":8.7,"roomUrl":"https://www.booking.com/hotel/it/club-vacanze-viestemare.it.html"},
+      "86":{"review":"https://www.booking.com/hotel/it/white.it.html#tab-reviews","source":"Booking.com","book":"https://booking.scidoo.com/?shop-id=02c8a5dd-2933-4233-94d0-66d72abf5994","kind":"stay","stars":4,"score":8.4,"scale":10,"reviews":496,"valueScore":8.3},
+      "87":{"review":"https://www.booking.com/hotel/it/relais-viesti.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/relais-viesti.it.html","kind":"booking","score":8.7,"scale":10,"reviews":221,"valueScore":8.4},
+      "88":{"review":"https://www.booking.com/hotel/it/evo-suite-amp-spa.it.html#tab-reviews","source":"Booking.com","book":"https://evosuitevieste.com/prenota-ora","kind":"stay","score":7.6,"scale":10,"reviews":53,"valueScore":7.2},
+      "89":{"review":"https://www.booking.com/hotel/it/il-trappeto-vieste.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/il-trappeto-vieste.it.html","kind":"booking","score":8.2,"scale":10,"reviews":97,"valueScore":7.8},
+      "90":{"book":"https://www.charmevieste.com/contatti","kind":"contact"},
+      "91":{"review":"https://www.booking.com/hotel/it/manoli-luxury-rooms.it.html#tab-reviews","source":"Booking.com","book":"https://booking.ireservation.it/it/puglia/manoli-luxury-rooms-vieste/70763","kind":"stay","score":9.9,"scale":10,"reviews":20,"valueScore":9.2},
+      "92":{"review":"https://www.booking.com/hotel/it/una-volta-sul-mare-vieste1.it.html#tab-reviews","source":"Booking.com","book":"https://checkout.lodgify.com/it/walterprincipi-unknown/721961/reservation?currency=EUR","kind":"stay","score":9.7,"scale":10,"reviews":19,"valueScore":9.5},
+      "93":{"review":"https://www.tripadvisor.it/Hotel_Review-g1076849-d1080814-Reviews-Hotel_Bouganville-Picerno_Province_of_Potenza_Basilicata.html","source":"Tripadvisor","book":"https://www.hotelbouganville.it/contatti","kind":"contact","score":4.5,"scale":5,"reviews":442},
+      "94":{"book":"https://www.dimoracagnazzi.it/contatti/","kind":"contact","review":"https://www.google.com/maps/search/?api=1&query=Dimora+Cagnazzi+Altamura&query_place_id=ChIJD8PHthmHRxMRIwsEZpY4eUQ","source":"Google"},
+      "95":{"review":"https://www.booking.com/hotel/it/elementi-b-amp-b-altamura.it.html#tab-reviews","source":"Booking.com","book":"https://elementibnb.it/rooms/terrafuoco/","kind":"stay","score":8.9,"scale":10,"reviews":7,"valueScore":8.5},
+      "96":{"review":"https://www.booking.com/hotel/it/iris-luxury-suite.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/iris-luxury-suite.it.html","kind":"booking","score":9.8,"scale":10,"reviews":78,"valueScore":9.5},
+      "97":{"review":"https://www.booking.com/hotel/it/frontemare-village-rodi-garganico.it.html#tab-reviews","source":"Booking.com","book":"https://frontemarepuglia.it/home-1#fc848620-3290-4075-85b5-d34b33f8563c","kind":"contact","score":8.2,"scale":10,"reviews":263,"valueScore":8.6,"roomUrl":"https://www.booking.com/hotel/it/frontemare-village-rodi-garganico.it.html"},
+      "98":{"review":"https://www.booking.com/hotel/it/adria-rodi-garganico1.html#tab-reviews","source":"Booking.com","book":"https://spapuglia.it/contatti/","kind":"contact","stars":4,"score":3.5,"scale":10,"reviews":2},
+      "99":{"review":"https://www.tripadvisor.it/Hotel_Review-g194886-d563885-Reviews-Hotel_residence_Tramonto-Rodi_Garganico_Province_of_Foggia_Puglia.html","source":"Tripadvisor","book":"https://booking.passepartout.cloud/booking/formv1?oidPortale=17703&lingua=it","kind":"stay","stars":3,"score":4.2,"scale":5,"reviews":705},
+      "100":{"review":"https://www.tripadvisor.it/Attraction_Review-g4609536-d7142690-Reviews-Terme_di_Castelnuovo_della_Daunia-Castelnuovo_della_Daunia_Province_of_Foggia_Pu.html","source":"Tripadvisor","book":"https://www.termedicastelnuovo.com/contatti/","kind":"contact","score":4.1,"scale":5,"reviews":9},
+      "101":{"review":"https://www.tripadvisor.it/Attraction_Review-g1932015-d28840643-Reviews-Biolea_Benessere-Gesualdo_Province_of_Avellino_Campania.html","source":"Tripadvisor","book":"https://www.bioleabenessere.it/percorsibenessere/relax/#wpcf7-f2704-p2696-o1","kind":"contact","score":5.0,"scale":5,"reviews":7},
+      "102":{"review":"https://www.booking.com/hotel/it/morcavallo-wellness.it.html#tab-reviews","source":"Booking.com","book":"https://www.hotelmorcavallo.com/prenotazione-diretta.html","kind":"stay","stars":4,"score":8.2,"scale":10,"reviews":260,"valueScore":7.9},
+      "103":{"review":"https://www.tripadvisor.it/Hotel_Review-g16871111-d507113-Reviews-Maritalia_Hotel_Club_Village-Valle_Clavia_Peschici_Province_of_Foggia_Puglia.html","source":"Tripadvisor","book":"https://www.maritalia-peschici.it/#preventivo","kind":"contact","stars":4,"score":3.5,"scale":5,"reviews":1575},
+      "104":{"review":"https://www.booking.com/hotel/it/suite-le-dune.it.html#tab-reviews","source":"Booking.com","book":"https://booking.valturbaiadelgusmay.com/book/home/index","kind":"stay","stars":4,"score":7.5,"scale":10,"reviews":29,"valueScore":6.9},
+      "105":{"review":"https://www.booking.com/hotel/it/b-amp-b-maison-grace.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/b-amp-b-maison-grace.it.html","kind":"booking","score":9.6,"scale":10,"reviews":67,"valueScore":9.6},
+      "106":{"review":"https://avisterni.it/max-luxury-suite-bed-and-breakfast-peschici-gargano/","source":"AvisTerni.it","book":"https://www.maxluxurysuite.it/it/info-contatti.html","kind":"contact","score":4.8,"scale":5,"reviews":44,"reported":true},
+      "107":{"review":"https://www.booking.com/hotel/it/giubileo.it.html#tab-reviews","source":"Booking.com","book":"https://www.giubileomaison.it/contatti/","kind":"contact","stars":4,"score":7.9,"scale":10,"reviews":34,"valueScore":7.7,"roomUrl":"https://www.booking.com/hotel/it/giubileo.it.html"},
+      "108":{"review":"https://www.booking.com/hotel/it/glamping-amp-beerspa-scialla-sul-lago.it.html#tab-reviews","source":"Booking.com","book":"https://www.sciallasullago.it/prenotazione/","kind":"stay","score":9.4,"scale":10,"reviews":23,"valueScore":8.3},
+      "109":{"review":"https://www.booking.com/hotel/it/balneum-room-amp-spa.it.html#tab-reviews","source":"Booking.com","book":"https://wa.me/393889009749","kind":"whatsapp","score":9.2,"scale":10,"reviews":197,"valueScore":9.2,"roomUrl":"https://www.booking.com/hotel/it/balneum-room-amp-spa.it.html"},
+      "110":{"review":"https://www.booking.com/hotel/it/orsini-resort-suite-e-spa.it.html#tab-reviews","source":"Booking.com","book":"https://www.orsiniresort.it/book-now/","kind":"stay","score":9.4,"scale":10,"reviews":6,"valueScore":9.4},
+      "111":{"review":"https://www.tripadvisor.it/Hotel_Review-g2287631-d2590110-Reviews-Radici_Resort-Mirabella_Eclano_Province_of_Avellino_Campania.html","source":"Tripadvisor","book":"https://mastroberardinoexperience.it/spa-experience","kind":"spa","score":4.4,"scale":5,"reviews":112},
+      "112":{"review":"https://www.tripadvisor.it/Attraction_Review-g187876-d4832189-Reviews-Agriturismo_Masseria_Avellaneta-Foggia_Province_of_Foggia_Puglia.html","source":"Tripadvisor","book":"https://agriturismoavellaneta.it/#templatemo-contact","kind":"contact","score":3.8,"scale":5,"reviews":12},
+      "113":{"review":"https://www.tripadvisor.it/Attraction_Review-g10368972-d28331297-Reviews-Farah_Hammam_E_Wellness-Carbonara_di_Bari_Bari_Province_of_Bari_Puglia.html","source":"Tripadvisor","book":"https://hammamfarah.it/percorso/hammam/25","kind":"voucher","score":1.0,"scale":5,"reviews":2},
+      "114":{"review":"https://www.tripadvisor.it/Attraction_Review-g187874-d33036158-Reviews-Samadhi_Spa_Hair-Bari_Province_of_Bari_Puglia.html","source":"Tripadvisor","book":"https://www.samadhi.it/contatto.html","kind":"contact","score":3.0,"scale":5,"reviews":2},
+      "115":{"review":"https://www.booking.com/hotel/it/bra.it.html#tab-reviews","source":"Booking.com","book":"https://book.ermeshotels.com/hotel/2910/channel/1449/language/2/rooms","kind":"stay","stars":5,"score":9.7,"scale":10,"reviews":200,"valueScore":9.3},
+      "116":{"review":"https://www.booking.com/hotel/it/hilton-garden-inn-bari.it.html#tab-reviews","source":"Booking.com","book":"https://be.synxis.com/?currency=EUR&hotel=65869&start=availresults&locale=it-IT","kind":"stay","stars":4,"score":8.9,"scale":10,"reviews":1127,"valueScore":8.6},
+      "117":{"review":"https://www.booking.com/hotel/it/parco-dei-principi-congress.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/parco-dei-principi-congress.it.html","kind":"booking","stars":4,"score":8.2,"scale":10,"reviews":2004,"valueScore":7.6},
+      "118":{"review":"https://www.booking.com/hotel/it/hotel-terranobile.it.html#tab-reviews","source":"Booking.com","book":"https://terranobile.it/spa/#wpcf7-f128-p10-o1","kind":"contact","stars":4,"score":7.8,"scale":10,"reviews":298,"valueScore":7.5,"roomUrl":"https://www.booking.com/hotel/it/hotel-terranobile.it.html"},
+      "119":{"review":"https://www.booking.com/hotel/it/nicolaus-bari.it.html#tab-reviews","source":"Booking.com","book":"https://www.thenicolaushotel.com/prenota-percorso-benessere","kind":"spa","stars":4,"score":9.0,"scale":10,"reviews":1726,"valueScore":8.5,"roomUrl":"https://www.booking.com/hotel/it/nicolaus-bari.it.html"},
+      "120":{"review":"https://www.booking.com/hotel/it/vis-urban-suites-amp-spa.it.html#tab-reviews","source":"Booking.com","book":"https://book.ermeshotels.com/hotel/2779/channel/1334/language/2","kind":"stay","score":8.6,"scale":10,"reviews":217,"valueScore":7.8},
+      "121":{"review":"https://www.booking.com/hotel/it/mercure-villa-romanazzi-carducci.it.html#tab-reviews","source":"Booking.com","book":"https://www.villaromanazzi.com/it/wellness-location/termale/#landing_contacts_btn_713","kind":"contact","stars":4,"score":8.3,"scale":10,"reviews":1456,"valueScore":7.7,"roomUrl":"https://www.booking.com/hotel/it/mercure-villa-romanazzi-carducci.it.html"},
+      "122":{"review":"https://www.booking.com/hotel/it/harmonies-bnb.it.html#tab-reviews","source":"Booking.com","book":"https://www.harmoniespuglia.it/contattaci/","kind":"contact","score":9.5,"scale":10,"reviews":459,"valueScore":9.2,"roomUrl":"https://www.booking.com/hotel/it/harmonies-bnb.it.html"},
+      "123":{"review":"https://www.booking.com/hotel/it/palazzo-italia-suites.it.html#tab-reviews","source":"Booking.com","book":"https://www.palazzoitaliasuite.it/#prenota","kind":"stay","score":9.2,"scale":10,"reviews":363,"valueScore":9.2},
+      "124":{"book":"https://www.esteticavenusbari.it/2026/10/ritrova-il-tuo-benessere/#wpcf7-f1852-o1","kind":"contact","source":"EsteticaVicino","review":"https://esteticavicino.com/estetiste/bari/estetica-venus/"},
+      "125":{"book":"https://www.estesiabari.com/contatti/","kind":"contact","source":"Wanderlog","review":"https://wanderlog.com/place/details/15818748/estesia-hair--spa-parrucchiere-e-spa-aveda-miglior-parrucchiere-e-spa-bari","score":4.8,"scale":5,"reviews":390},
+      "126":{"review":"https://www.booking.com/hotel/it/dolomiti-castelmezzano.it.html#tab-reviews","source":"Booking.com","book":"https://api.whatsapp.com/send?phone=393332038290","kind":"whatsapp","score":8.9,"scale":10,"reviews":375,"valueScore":8.5,"roomUrl":"https://www.booking.com/hotel/it/dolomiti-castelmezzano.it.html"},
+      "127":{"review":"https://www.booking.com/hotel/it/palazzo-novecento-cassano-delle-murge.it.html#tab-reviews","source":"Booking.com","book":"https://palazzo-novecento.com/#second","kind":"contact","score":9.6,"scale":10,"reviews":60,"valueScore":9.5,"roomUrl":"https://www.booking.com/hotel/it/palazzo-novecento-cassano-delle-murge.it.html"},
+      "128":{"review":"https://www.booking.com/hotel/it/antica-loggia-san-marco-dei-cavoti.html#tab-reviews","source":"Booking.com","book":"https://www.lanticaloggia.it/prenota","kind":"stay","score":9.6,"scale":10,"reviews":10,"valueScore":10.0},
+      "129":{"review":"https://www.booking.com/hotel/it/aca-suite-luxury.it.html#tab-reviews","source":"Booking.com","book":"https://www.acasuiteluxuryadelfia.it/contatti#prenotaora","kind":"stay","score":7.0,"scale":10,"reviews":3,"valueScore":7.5},
+      "130":{"review":"https://www.booking.com/hotel/it/terme-capasso.it.html#tab-reviews","source":"Booking.com","book":"https://www.scidoo.com/preventivov2/?cod=e0f219a0-b4bb-4f91-a0ac-ccc02663f0cc&settore=2&settore_unico=1#stepperstat15","kind":"spa","stars":4,"score":8.5,"scale":10,"reviews":2234,"valueScore":8.5,"roomUrl":"https://www.booking.com/hotel/it/terme-capasso.it.html"},
+      "131":{"review":"https://www.booking.com/hotel/it/terme-cappetta.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/terme-cappetta.it.html","kind":"booking","stars":3,"score":6.8,"scale":10,"reviews":40,"valueScore":7.1},
+      "132":{"review":"https://www.booking.com/hotel/it/albergo-terme-forlenza.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking-engine.it/Scripts/index.pl?hotel_id=194","kind":"stay","score":7.3,"scale":10,"reviews":348,"valueScore":7.6},
+      "133":{"review":"https://www.tripadvisor.it/Attraction_Review-g1053763-d4407273-Reviews-Terme_Rosapepe_Spa-Contursi_Terme_Province_of_Salerno_Campania.html","source":"Tripadvisor","book":"https://www.termerosapepe.com/percorso-termale/","kind":"spa","score":3.1,"scale":5,"reviews":244},
+      "134":{"book":"https://www.termevulpacchio.it/pag/3/prenotazioni","kind":"spa","source":"Wanderlog","review":"https://wanderlog.com/it/place/details/12338200/terme-vulpacchio","score":4.4,"scale":5,"reviews":553},
+      "135":{"review":"https://www.booking.com/hotel/it/termedeltufaro.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/termedeltufaro.it.html","kind":"booking","score":6.0,"scale":10,"reviews":24,"valueScore":6.7},
+      "136":{"review":"https://www.booking.com/hotel/it/tenuta-barone-resort-amp-spa.it.html#tab-reviews","source":"Booking.com","book":"https://book.ermeshotels.com/hotel/3227/channel/1695/language/2/rooms","kind":"stay","score":8.9,"scale":10,"reviews":98},
+      "137":{"review":"https://www.tripadvisor.it/Attraction_Review-g3574590-d14189561-Reviews-Kendro-Triggiano_Province_of_Bari_Puglia.html","source":"Tripadvisor","book":"https://www.kendro.it/contatti/","kind":"contact","score":1.4,"scale":5,"reviews":25},
+      "138":{"review":"https://www.tripadvisor.it/Hotel_Review-g1972538-d27714039-Reviews-Suite_Santeramo-Santeramo_in_Colle_Province_of_Bari_Puglia.html","source":"Tripadvisor","book":"https://suitesanteramo.it/contatti/","kind":"contact","noReviews":true},
+      "139":{"book":"https://almaresort.it/contatti/","kind":"contact","source":"FloralEventi","review":"https://floraleventi.it/aziende/bari/acquaviva-delle-fonti/alma-resort/","score":4.3,"scale":5,"reviews":369},
+      "140":{"book":"https://vitalityurbanspa.it/","kind":"contact","review":"https://vitalityurbanspa.it/","source":"Sito ufficiale","score":5,"scale":5,"reviews":17},
+      "141":{"review":"https://www.booking.com/hotel/it/alvino-1884-meeting.it.html#tab-reviews","source":"Booking.com","book":"https://book.ermeshotels.com/hotel/3253/channel/1712/language/2/rooms","kind":"stay","score":9.4,"scale":10,"reviews":518,"valueScore":9.2},
+      "142":{"review":"https://www.booking.com/hotel/it/antico-convicino-rooms-amp-suites.en-gb.html#tab-reviews","source":"Booking.com","book":"https://anticoconvicino.it/prenota","kind":"stay","score":9.1,"scale":10,"reviews":667},
+      "143":{"review":"https://www.booking.com/hotel/it/aquatio-cave-luxury-amp-spa.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/aquatio-cave-luxury-amp-spa.it.html","kind":"booking","stars":5,"score":9.4,"scale":10,"reviews":1129,"valueScore":8.9},
+      "144":{"review":"https://www.booking.com/hotel/it/cenobio.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/cenobio.it.html","kind":"booking","stars":4,"score":8.9,"scale":10,"reviews":469,"valueScore":8.4},
+      "145":{"review":"https://www.booking.com/hotel/it/la-suite-matera.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/la-suite-matera.it.html","kind":"booking","stars":5,"score":9.3,"scale":10,"reviews":758,"valueScore":9.0},
+      "146":{"review":"https://www.booking.com/hotel/it/locanda-di-san-martino-matera.it.html#tab-reviews","source":"Booking.com","book":"https://neuma.fluido.cc/book/locanda-di-san-martino","kind":"spa","score":8.9,"scale":10,"reviews":2757,"valueScore":8.5,"roomUrl":"https://www.booking.com/hotel/it/locanda-di-san-martino-matera.it.html"},
+      "147":{"review":"https://www.booking.com/hotel/it/palazzo-gattini-luxury.it.html#tab-reviews","source":"Booking.com","book":"https://www.vretreats.com/palazzo-gattini/contatti/","kind":"contact","stars":5,"score":9.3,"scale":10,"reviews":383,"valueScore":9.0,"roomUrl":"https://www.booking.com/hotel/it/palazzo-gattini-luxury.it.html"},
+      "148":{"review":"https://www.booking.com/hotel/it/hilton-garden-inn-matera.it.html#tab-reviews","source":"Booking.com","book":"https://www.mhmaterahotel.com/prenota/","kind":"stay","stars":4,"score":8.4,"scale":10,"reviews":1485,"valueScore":8.4},
+      "149":{"review":"https://www.booking.com/hotel/it/vetera-matera.it.html#tab-reviews","source":"Booking.com","book":"https://www.veteramatera.com/pacchetti-spa/percorso-benessere-elysium#form-contatto","kind":"spa","stars":5,"score":9.6,"scale":10,"reviews":277,"valueScore":9.3,"roomUrl":"https://www.booking.com/hotel/it/vetera-matera.it.html"},
+      "150":{"review":"https://www.booking.com/hotel/it/endrius.it.html#tab-reviews","source":"Booking.com","book":"https://endea-suite-rooms.reservio.com/","kind":"spa","score":9.6,"scale":10,"reviews":598,"valueScore":9.5,"roomUrl":"https://www.booking.com/hotel/it/endrius.it.html"},
+      "151":{"review":"https://www.booking.com/hotel/it/fiorentini-22.it.html#tab-reviews","source":"Booking.com","book":"https://www.fiorentini22.it/","kind":"contact","score":9.6,"scale":10,"reviews":61,"valueScore":9.3,"roomUrl":"https://www.booking.com/hotel/it/fiorentini-22.it.html"},
+      "152":{"review":"https://www.booking.com/hotel/it/pietre-di-fiume.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/pietre-di-fiume.it.html","kind":"booking","score":9.4,"scale":10,"reviews":119,"valueScore":8.8},
+      "153":{"review":"https://www.booking.com/hotel/it/casa-massima-suites-amp-spa.it.html#tab-reviews","source":"Booking.com","book":"https://www.casa-massima.it/it/prenotazione-spa/","kind":"spa","score":9.4,"scale":10,"reviews":114,"valueScore":9.5,"roomUrl":"https://www.booking.com/hotel/it/casa-massima-suites-amp-spa.it.html"},
+      "154":{"book":"https://wa.me/393773968702","kind":"whatsapp","source":"Google","review":"https://www.google.it/travel/hotels/entity/CgoIx9WWmPfLj5sEEAE","score":4.8,"scale":5,"reviews":13},
+      "155":{"review":"https://www.booking.com/hotel/it/villa-traiano.it.html#tab-reviews","source":"Booking.com","book":"https://www.villatraiano.com/contatti/?tipo=spa","kind":"contact","stars":4,"score":8.3,"scale":10,"reviews":504,"valueScore":7.9,"roomUrl":"https://www.booking.com/hotel/it/villa-traiano.it.html"},
+      "156":{"review":"https://www.booking.com/hotel/it/regina-noicattaro.it.html#tab-reviews","source":"Booking.com","book":"https://booking.unaitalianhospitality.com/?adult=2&chain=33116&child=0&currency=EUR&hotel=47871&level=hotel&locale=it-IT&productcurrency=EUR&rooms=1","kind":"stay","stars":4,"score":7.7,"scale":10,"reviews":209,"valueScore":7.6},
+      "157":{"book":"https://www.karmarelax.it/contattaci","kind":"contact","review":"https://aromavero.it/bari/rutigliano/karma-relax-centro-estetico/","source":"AromaVero","score":5,"scale":5,"reviews":7},
+      "158":{"review":"https://www.booking.com/hotel/it/via-del-mare-apulia-b-amp-b-e-spa-suites.it.html#tab-reviews","source":"Booking.com","book":"https://www.viadelmareapuliabnb.com/it/camera/suite","kind":"stay","score":9.2,"scale":10,"reviews":212,"valueScore":9.2},
+      "159":{"review":"https://www.booking.com/hotel/it/casa-minerva-b-amp-b.it.html#tab-reviews","source":"Booking.com","book":"https://www.booking.com/hotel/it/casa-minerva-b-amp-b.it.html","kind":"booking","score":9.6,"scale":10,"reviews":56,"valueScore":9.3},
+      "160":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/solofrapalacehotelresort.it.html#tab-reviews","book":"https://www.solofrapalacehotel.it/prodotto/lusso-per-due-in-love/","kind":"voucher","stars":4,"score":6.8,"scale":10,"reviews":60,"valueScore":7.3,"roomUrl":"https://www.booking.com/hotel/it/solofrapalacehotelresort.it.html"},
+      "161":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/altapuglia.it.html#tab-reviews","book":"https://wa.me/393773947483","kind":"whatsapp","score":9.1,"scale":10,"reviews":22,"valueScore":9.4,"roomUrl":"https://www.booking.com/hotel/it/altapuglia.it.html"},
+      "162":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/relais-il-santissimo.it.html#tab-reviews","book":"https://book.ermeshotels.com/hotel/3261/channel/1722/language/2/rooms","kind":"stay","stars":4,"score":9.1,"scale":10,"reviews":26,"valueScore":8.9},
+      "163":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/le-carasse-boutique.it.html#tab-reviews","book":"https://book.ermeshotels.com/hotel/2796/channel/1357/language/2/package/view/6581","kind":"spa","stars":4,"score":8.8,"scale":10,"reviews":207,"valueScore":8.4,"roomUrl":"https://www.booking.com/hotel/it/le-carasse-boutique.it.html"},
+      "164":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/resort-nuvola-srls.it.html#tab-reviews","book":"https://www.resortnuvola.it/contatti/","kind":"contact","score":9.7,"scale":10,"reviews":17},
+      "165":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/la-suite-del-marchese.it.html#tab-reviews","book":"https://www.booking.com/hotel/it/la-suite-del-marchese.it.html","kind":"booking","score":8.0,"scale":10,"reviews":4,"valueScore":8.3},
+      "166":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/grand-irpinia.it.html#tab-reviews","book":"https://www.grandhotelirpinia.it/#prenota","kind":"stay","stars":4,"score":7.4,"scale":10,"reviews":345,"valueScore":7.3},
+      "167":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/casale-madonna-grande-wine-resort.it.html#tab-reviews","book":"https://www.casalemadonnagrande.com/spa/#calendario-spa-2ore","kind":"spa","score":8.2,"scale":10,"reviews":20,"valueScore":6.7,"roomUrl":"https://www.booking.com/hotel/it/casale-madonna-grande-wine-resort.it.html"},
+      "168":{"source":"Google","review":"https://www.google.com/maps/search/?api=1&query=K%C3%ABmar%C3%AC%20Day%20Resort%2C%20Campomarino%2C%20Italia&query_place_id=ChIJO0ydD94zNxMRhJLC2dzsnQM","book":"https://kemari.it/prenota","kind":"beach"},
+      "169":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/corte-altavilla.it.html#tab-reviews","book":"https://www.thermariumspa.it/#contatti","kind":"contact","stars":4,"score":8.4,"scale":10,"reviews":328,"valueScore":8.1,"roomUrl":"https://www.booking.com/hotel/it/corte-altavilla.it.html"},
+      "170":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/grand-d-aragona.it.html#tab-reviews","book":"https://hoteldaragona.it/vouchers/#benessere","kind":"voucher","score":8.4,"scale":10,"reviews":896,"valueScore":8.4,"roomUrl":"https://www.booking.com/hotel/it/grand-d-aragona.it.html"},
+      "171":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/donguglielmo.it.html#tab-reviews","book":"https://www.booking.com/hotel/it/donguglielmo.it.html","kind":"booking","score":8.6,"scale":10,"reviews":623,"valueScore":8.6},
+      "172":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/palazzo-cannavina-campobasso1.it.html#tab-reviews","book":"https://www.palazzocannavina.com/prenotazioni/","kind":"stay","score":9.1,"scale":10,"reviews":146,"valueScore":8.7},
+      "173":{"book":"https://lavidawellness.bigcartel.com/","kind":"voucher","source":"Wellhub","review":"https://wellhub.com/it-it/search/partners/la-vida-wellness-center/","score":4.9,"scale":5,"reviews":10},
+      "174":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/lumia-termoli.it.html#tab-reviews","book":"https://www.booking.com/hotel/it/lumia-termoli.it.html","kind":"booking","stars":4,"score":9.1,"scale":10,"reviews":676,"valueScore":9.0},
+      "175":{"source":"Tripadvisor","review":"https://www.tripadvisor.it/Hotel_Review-g194930-d10236499-Reviews-MSCamere-Termoli_Province_of_Campobasso_Molise.html","book":"https://www.mscamere.it/booking/prenota-hotel/315_struttura.html","kind":"stay","score":4.6,"scale":5,"reviews":50},
+      "176":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/luxury-suite-amp-spa-trullo-monte-farella.html#tab-reviews","book":"https://montefarella.com/search-availability/","kind":"stay","score":8.2,"scale":10,"reviews":11,"valueScore":8.5},
+      "177":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/petrantiche.it.html#tab-reviews","book":"https://www.booking.com/hotel/it/petrantiche.it.html","kind":"booking","score":9.2,"scale":10,"reviews":256},
+      "178":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/dimora-nonna-maria-home-amp-spa.it.html#tab-reviews","book":"https://www.dimoranonnamaria.eu/index.html#form02-6","kind":"contact","score":9.8,"scale":10,"reviews":11,"valueScore":9.2,"roomUrl":"https://www.booking.com/hotel/it/dimora-nonna-maria-home-amp-spa.it.html"},
+      "179":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/borgobianco-resort-spa.it.html#tab-reviews","book":"https://all.accor.com/hotel/A3J6/index.it.shtml","kind":"stay","stars":5,"score":8.8,"scale":10,"reviews":354,"valueScore":8.4},
+      "180":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/calaponte-resort-amp-spa-polignano-a-mare4.it.html#tab-reviews","book":"https://www.booking.com/hotel/it/calaponte-resort-amp-spa-polignano-a-mare4.it.html","kind":"booking","stars":5,"score":9.1,"scale":10,"reviews":124,"valueScore":8.4},
+      "181":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/apartment-donfranco.it.html#tab-reviews","book":"https://casettaziofranco.it/outside-spa/#prenota-spa","kind":"spa","score":9.5,"scale":10,"reviews":264,"valueScore":9.4,"roomUrl":"https://www.booking.com/hotel/it/apartment-donfranco.it.html"},
+      "182":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/giova-relais.it.html#tab-reviews","book":"https://www.giovirelais.com/prenota-hotel-polignano-a-mare/","kind":"contact","score":8.9,"scale":10,"reviews":100,"valueScore":8.5,"roomUrl":"https://www.booking.com/hotel/it/giova-relais.it.html"},
+      "183":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/masseria-auraterrae.it.html#tab-reviews","book":"https://www.masseriaauraterrae.com/it/benessere-spa#footer","kind":"contact","stars":5,"score":9.5,"scale":10,"reviews":113,"valueScore":8.9,"roomUrl":"https://www.booking.com/hotel/it/masseria-auraterrae.it.html"},
+      "184":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/montegrottone-spa-resort-polignano-a-mare.it.html#tab-reviews","book":"https://booking.slope.it/c5bfd710-c9a5-42a5-93d1-e1a4a24ac332","kind":"stay","score":9.5,"scale":10,"reviews":129,"valueScore":9.3},
+      "185":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/musae-relais-amp-spa.it.html#tab-reviews","book":"https://api.whatsapp.com/send?phone=393388733008&text=Ciao,%20vorrei%20prenotare%20il%20percorso%20SPA%20and%20Relax.","kind":"whatsapp","score":9.3,"scale":10,"reviews":339,"valueScore":8.9,"roomUrl":"https://www.booking.com/hotel/it/musae-relais-amp-spa.it.html"},
+      "186":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/pietrablu-resort-spa.it.html#tab-reviews","book":"https://cdshotels.it/booking-mobile/?hotel_code=cdspietrablu&hotel_name=Pietra+Blu","kind":"stay","stars":4,"score":8.0,"scale":10,"reviews":1116,"valueScore":7.6},
+      "187":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/san-lorenzo-boutique-amp-spa.it.html#tab-reviews","book":"https://www.booking.com/hotel/it/san-lorenzo-boutique-amp-spa.it.html","kind":"booking","score":8.5,"scale":10,"reviews":589,"valueScore":7.9},
+      "188":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/suite-10.it.html#tab-reviews","book":"https://booking.slope.it/0e086c56-b3e6-4ac0-b807-bd62cb22a936","kind":"stay","score":9.0,"scale":10,"reviews":78,"valueScore":8.6},
+      "189":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/tra-le-mura.it.html#tab-reviews","book":"https://www.tralemura.com/prenota-la-tua-vacanza-a-polignano-a-mare/","kind":"stay","score":8.8,"scale":10,"reviews":200,"valueScore":8.5},
+      "190":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/approdo-polignano-a-mare.it.html#tab-reviews","book":"https://www.al22suite.com/prenota","kind":"stay","score":9.1,"scale":10,"reviews":227,"valueScore":8.7},
+      "191":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/dimora-valmar.it.html#tab-reviews","book":"https://dimoravalmar.kross.travel/","kind":"stay","score":9.2,"scale":10,"reviews":357},
+      "192":{"source":"Tripadvisor","review":"https://www.tripadvisor.it/Attraction_Review-g1575052-d2318127-Reviews-Terme_di_Telese-Telese_Terme_Province_of_Benevento_Campania.html","book":"https://termeditelese.it/le-piscine-termali/#wpcf7-f3378-o1","kind":"contact","score":3.6,"scale":5,"reviews":188},
+      "193":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/aquapetra-resort-spa.it.html#tab-reviews","book":"https://www.booking.com/hotel/it/aquapetra-resort-spa.it.html","kind":"booking","stars":4,"score":8.7,"scale":10,"reviews":387,"valueScore":7.8},
+      "194":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/demsi-palace-amp-restaurant.it.html#tab-reviews","book":"https://www.demsipalacehotel.com/prenota/","kind":"stay","score":8.7,"scale":10,"reviews":1095,"valueScore":9.0},
+      "195":{"book":"https://reginadisaba.com/contatti/","kind":"contact","source":"Google","review":"https://www.google.com/maps/search/?api=1&query=Regina%20di%20Saba%2C%20San%20Giovanni%20Rotondo%2C%20Italia&query_place_id=ChIJnfegOi50NxMR1L5ZeINuP1U"},
+      "196":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/colonne-san-giovanni-rotondo.it.html#tab-reviews","book":"https://www.booking.com/hotel/it/colonne-san-giovanni-rotondo.it.html","kind":"booking","score":8.3,"scale":10,"reviews":1410,"valueScore":8.6},
+      "197":{"source":"Tripadvisor","review":"https://www.tripadvisor.it/Hotel_Review-g194820-d19775707-Reviews-Charming_Hotel_Al_Porto-Mattinata_Province_of_Foggia_Puglia.html","book":"https://www.charminghotelalporto.it/suite-deluxe-vista-mare/#wpcf7-f5636-p5512-o1","kind":"contact","noReviews":true},
+      "198":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/centro-storico-rooms-amp-suites.it.html#tab-reviews","book":"https://centrostoricobnb.it/contatti/","kind":"contact","score":9.6,"scale":10,"reviews":548,"valueScore":9.7,"roomUrl":"https://www.booking.com/hotel/it/centro-storico-rooms-amp-suites.it.html"},
+      "199":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/residence-del-sole-manfredonia.it.html#tab-reviews","book":"https://www.residencedelsolemanfredonia.it/prenotazioni/","kind":"stay","score":8.9,"scale":10,"reviews":265,"valueScore":8.9},
+      "200":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/la-suite-di-filoga.it.html#tab-reviews","book":"https://www.lasuitedifilogavieste.it/prenota-la-suite-a-vieste-vista-mare/","kind":"stay","score":9.8,"scale":10,"reviews":24},
+      "201":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/ale-den-b-amp-b.it.html#tab-reviews","book":"https://aledenvieste.it/verifica-disponibilita","kind":"stay","score":9.0,"scale":10,"reviews":134,"valueScore":8.8},
+      "202":{"book":"https://www.villamatteovieste.it/prenota-la-tua-vacanza-a-vieste-relax-a-pochi-metri-dal-mare/","kind":"contact","source":"Google","review":"https://www.google.com/maps/search/?api=1&query=Villa%20Matteo%2C%20Vieste%2C%20Italia&query_place_id=ChIJHdv41X63NxMRDKo8ZuPMIg4"},
+      "203":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/palace-vieste.it.html#tab-reviews","book":"https://www.palacehotelvieste.it/it/richieste.html","kind":"contact","stars":4,"score":8.2,"scale":10,"reviews":184,"valueScore":7.8,"roomUrl":"https://www.booking.com/hotel/it/palace-vieste.it.html"},
+      "204":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/galileo-suite.it.html#tab-reviews","book":"https://www.booking.com/hotel/it/galileo-suite.it.html","kind":"booking","score":9.6,"scale":10,"reviews":153,"valueScore":9.7},
+      "205":{"source":"Tripadvisor","review":"https://www.tripadvisor.it/Hotel_Review-g580228-d33219239-Reviews-Bue_Marino_Suite-Bisceglie_Province_of_Barletta_Andria_Trani_Puglia.html","book":"https://www.buemarinosuite.it/camere-e-suite/","kind":"stay","score":5.0,"scale":5,"reviews":1},
+      "206":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/b-amp-b-torre-canina-suite-amp-rooms.it.html#tab-reviews","book":"https://www.booking.com/hotel/it/b-amp-b-torre-canina-suite-amp-rooms.it.html","kind":"booking","score":9.4,"scale":10,"reviews":133,"valueScore":9.5},
+      "207":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/sebel-camere-di-charme.html#tab-reviews","book":"https://www.sebelhc.it/prenotazione/","kind":"stay","score":9.5,"scale":10,"reviews":212,"valueScore":9.5},
+      "208":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/maison-chene.it.html#tab-reviews","book":"https://www.booking.com/hotel/it/maison-chene.it.html","kind":"booking","score":9.6,"scale":10,"reviews":71,"valueScore":9.2},
+      "209":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/le-terrazze-suites.it.html#tab-reviews","book":"https://www.booking.com/hotel/it/le-terrazze-suites.it.html","kind":"booking","score":8.8,"scale":10,"reviews":653,"valueScore":8.6},
+      "210":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/dilman-luxury-stay.it.html#tab-reviews","book":"https://www.dilman.it/custom-booking","kind":"stay","score":9.4,"scale":10,"reviews":598,"valueScore":9.1},
+      "211":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/giardino-principi-dafagi.it.html#tab-reviews","book":"https://nuvellohotels.com/it/hotel/luxury-suite-jacuzzi-private-spa-10min-bari","kind":"stay","score":9.3,"scale":10,"reviews":16},
+      "212":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/suite17-luxury-guesthouse.it.html#tab-reviews","book":"https://suite17.it/pages/prenota-ora","kind":"stay","score":8.6,"scale":10,"reviews":21,"valueScore":8.1},
+      "213":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/suite169.it.html#tab-reviews","book":"https://www.suite169.it/it/booking/room","kind":"stay","score":9.5,"scale":10,"reviews":159,"valueScore":9.3},
+      "214":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/moira-suite.html#tab-reviews","book":"https://wa.me/393888603387","kind":"whatsapp","score":10.0,"scale":10,"reviews":19,"valueScore":10.0,"roomUrl":"https://www.booking.com/hotel/it/moira-suite.html"},
+      "215":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/the-bridge-suites.it.html#tab-reviews","book":"https://www.thebridgesuitesgravina.it/#prenota","kind":"stay","score":8.7,"scale":10,"reviews":61,"valueScore":8.5},
+      "216":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/giglio-suite.html#tab-reviews","book":"https://www.piervi.it/#prenota","kind":"stay","score":9.1,"scale":10,"reviews":13},
+      "217":{"source":"Google","review":"https://share.google/JPLZ4eAyDDFTCbPbJ","book":"https://www.dofelysuites.it/prenota/","kind":"stay"},
+      "218":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/aeris-suite-and-relax.it.html#tab-reviews","book":"https://booking.slope.it/6d161b28-ce9a-433d-9f60-fac236baf846","kind":"stay","score":9.6,"scale":10,"reviews":462,"valueScore":9.5},
+      "219":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/trulli-terra-magica-putignano.it.html#tab-reviews","book":"https://www.simplebooking.it/ibe2/hotel/10223?lang=IT","kind":"stay","score":9.3,"scale":10,"reviews":265,"valueScore":9.1},
+      "220":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/agriturismo-lama-s-giorgio.it.html#tab-reviews","book":"https://www.simplebooking.it/ibe2/hotel/11414","kind":"stay","score":8.7,"scale":10,"reviews":1098,"valueScore":8.7},
+      "221":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/metamare.it.html#tab-reviews","book":"https://www.booking.com/hotel/it/metamare.it.html","kind":"booking","score":9.3,"scale":10,"reviews":482,"valueScore":9.0},
+      "222":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/rimir-amp-spa.it.html#tab-reviews","book":"https://rimir.it/shop-negozio/crea-esperienza/percorso-benessere-90-min/","kind":"voucher","score":9.4,"scale":10,"reviews":12,"valueScore":9.0,"roomUrl":"https://www.booking.com/hotel/it/rimir-amp-spa.it.html"},
+      "223":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/le-coccole.it.html#tab-reviews","book":"https://www.agriturismolecoccole.it/pacchetti/","kind":"stay","score":8.8,"scale":10,"reviews":914,"valueScore":9.3},
+      "224":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/palazzo-cestari.it.html#tab-reviews","book":"https://www.booking.com/hotel/it/palazzo-cestari.it.html","kind":"booking","score":8.2,"scale":10,"reviews":185,"valueScore":8.2},
+      "225":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/villa-venus-resort-amp-spa.it.html#tab-reviews","book":"https://booking.passepartout.cloud/booking?oidPortale=14135&lingua=it","kind":"stay","stars":4,"score":8.5,"scale":10,"reviews":171,"valueScore":8.4},
+      "226":{"book":"https://www.daphnebes.it/","kind":"contact","source":"EsteticaUno","review":"https://esteticauno.it/daphne-benessere-e-salute/","score":5,"scale":5,"reviews":33,"reported":true},
+      "227":{"book":"https://www.greenparkcentroturistico.it/contatti","kind":"contact"},
+      "228":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/san-luca-battipaglia.it.html#tab-reviews","book":"https://www.simplebooking.it/ibe2/hotel/11426?lang=IT&cur=EUR","kind":"stay","score":8.7,"scale":10,"reviews":1076,"valueScore":9.0},
+      "229":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/villa-rizzo-masseria-della-nocciola.it.html#tab-reviews","book":"https://www.booking.com/hotel/it/villa-rizzo-masseria-della-nocciola.it.html","kind":"booking","score":8.9,"scale":10,"reviews":227,"valueScore":8.8},
+      "230":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/araba-fenice.it.html#tab-reviews","book":"https://www.astreaspa.com/product/love-secret/","kind":"voucher","stars":5,"score":7.8,"scale":10,"reviews":164,"valueScore":8.0,"roomUrl":"https://www.booking.com/hotel/it/araba-fenice.it.html"},
+      "231":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/san-severino-park-amp-spa.it.html#tab-reviews","book":"https://thespa.it/shop/percorsi/relax-in-pausa-percorso-spa-infrasettimanale/","kind":"voucher","stars":4,"score":8.8,"scale":10,"reviews":1485,"valueScore":8.7,"roomUrl":"https://www.booking.com/hotel/it/san-severino-park-amp-spa.it.html"},
+      "232":{"book":"https://www.capricciodivenere.it/benessere/#wpcf7-f152-p3107-o2","kind":"contact","source":"AromaVero","review":"https://aromavero.it/avellino/atripalda/capriccio-di-venere-grotta-di-sale-solarium-estetica-atripalda-avellino/","score":4.7,"scale":5,"reviews":178},
+      "233":{"source":"Tripadvisor","review":"https://www.tripadvisor.it/Attraction_Review-g12816310-d4456165-Reviews-Country_Sport_Avellino-Picarelli_Avellino_Province_of_Avellino_Campania.html","book":"https://www.countrysportavellino.com/contatti/","kind":"contact","score":3.9,"scale":5,"reviews":350},
+      "234":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/villapiana-country-house.it.html#tab-reviews","book":"https://villapiana.info/prodotto/percorso-benessere-riservato/","kind":"voucher","score":8.7,"scale":10,"reviews":321,"valueScore":8.9,"roomUrl":"https://www.booking.com/hotel/it/villapiana-country-house.it.html"},
+      "235":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/lemi.it.html#tab-reviews","book":"https://www.hotellemi.com/prenotare.html","kind":"stay","stars":4,"score":8.1,"scale":10,"reviews":405,"valueScore":8.2},
+      "236":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/grand-telese.it.html#tab-reviews","book":"https://book.ermeshotels.com/#/hotel/2218/channel/764/language/2/rooms","kind":"stay","score":8.5,"scale":10,"reviews":1146,"valueScore":8.6},
+      "237":{"book":"https://www.alto59.it/#contatti","kind":"contact","source":"Google","review":"https://www.google.com/maps/search/?api=1&query=Alto%2059%2C%20Ceppaloni%2C%20Italia&query_place_id=ChIJH2Eiq1M3OhMRDKIPGrvNvtc"},
+      "238":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/degli-ulivi.it.html#tab-reviews","book":"https://book.ermeshotels.com/#/hotel/2212/channel/756/language/2/rooms","kind":"stay","score":7.8,"scale":10,"reviews":449,"valueScore":8.1},
+      "239":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/affittacamere-dolce-vita.it.html#tab-reviews","book":"https://www.booking.com/hotel/it/affittacamere-dolce-vita.it.html","kind":"booking","score":8.1,"scale":10,"reviews":210,"valueScore":8.7},
+      "240":{"source":"Booking.com","review":"https://www.booking.com/hotel/it/dimora-storica-giorni.it.html#tab-reviews","book":"https://pay.syshotelonline.it/booking/sc_scheda.php?hotel=157&lingua=I&stile=dimoragiorni.css","kind":"stay","score":9.5,"scale":10,"reviews":68,"valueScore":9.4}
+    };
+    for(const place of places)Object.assign(place,channels[place.id]);
     const savedKey="csf_wellness_saved_v1";
     let saved=new Set();
     try{
@@ -3209,7 +3482,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     // Stime OSRM su rete OpenStreetMap del 2 gennaio 2027, tra centri comunali.
     const roads={"Canosa di Puglia": [16, 19], "Orta Nova": [20, 22], "Trinitapoli": [20, 23], "Margherita di Savoia": [29, 29], "Lavello": [30, 33], "Barletta": [37, 36], "Andria": [47, 39], "Venosa": [44, 50], "Foggia": [39, 42], "Rapolla": [47, 52], "Manfredonia": [43, 53], "Barile": [70, 54], "Ripacandida": [81, 62], "Trani": [49, 44], "Corato": [63, 50], "Monte Sant’Angelo": [63, 73], "Bisceglie": [57, 52], "Mattinata": [63, 72], "San Giovanni Rotondo": [81, 72], "Ruvo di Puglia": [71, 59], "Rignano Garganico": [96, 81], "Lucera": [66, 59], "San Marco in Lamis": [90, 72], "Calitri": [88, 77], "Molfetta": [73, 53], "San Severo": [71, 51], "Giovinazzo": [81, 61], "Gravina in Puglia": [80, 82], "Flumeri": [83, 72], "Bitonto": [85, 61], "Ariano Irpino": [99, 83], "Apricena": [81, 65], "Potenza": [111, 86], "Vico del Gargano": [153, 120], "Palo del Colle": [92, 70], "Vieste": [101, 116], "Picerno": [135, 106], "Altamura": [94, 91], "Rodi Garganico": [148, 120], "Castelnuovo della Daunia": [94, 89], "Gesualdo": [96, 80], "Peschici": [165, 131], "Pignola": [121, 96], "Mirabella Eclano": [92, 76], "San Marco la Catola": [104, 98], "Bari": [101, 73], "Castelmezzano": [136, 108], "Cassano delle Murge": [125, 88], "San Marco dei Cavoti": [142, 124], "Adelfia": [107, 78], "Contursi Terme": [138, 124], "Capurso": [105, 74], "Triggiano": [105, 74], "Santeramo in Colle": [140, 97], "Acquaviva delle Fonti": [118, 79], "Matera": [113, 104], "San Giorgio del Sannio": [106, 90], "Casamassima": [116, 83], "Benevento": [114, 97], "Noicattaro": [112, 82], "Rutigliano": [115, 85], "Gioia del Colle": [130, 86], "Solofra": [134, 120], "Turi": [125, 94], "Mola di Bari": [118, 87], "Ripabottoni": [169, 126], "Laterza": [158, 111], "Mercogliano": [130, 113], "Campomarino": [127, 86], "Conversano": [126, 98], "Campobasso": [136, 129], "Termoli": [126, 85], "Putignano": [138, 109], "Castellana Grotte": [136, 107], "Polignano a Mare": [134, 97], "Telese Terme": [142, 123], "Montecilfone": [151, 109], "Guardiaregia": [166, 145], "Montesano sulla Marcellana": [196, 154], "Atena Lucana": [157, 123], "Pontecagnano Faiano": [166, 146], "Battipaglia": [165, 145], "San Cipriano Picentino": [166, 152], "Altavilla Silentina": [167, 154], "Mercato San Severino": [144, 129], "Atripalda": [122, 104], "Avellino": [126, 110], "Pellezzano": [151, 139], "Torrecuso": [132, 114], "Ceppaloni": [124, 111], "Ferrandina": [139, 134], "Sala Consilina": [164, 135]};
     const budget=by("#spa-budget"),surprise=by("#spa-surprise"),pick=by("#spa-pick");
-    let chosen=null,lastPick=null,currentDay="";
+    let chosen=null,lastPick=null,shared=null,currentDay="";
     const road=p=>roads[p.town]||[0,0];
     const driveTime=n=>n<60?n+" min":Math.floor(n/60)+" h"+(n%60?" "+(n%60)+" min":"");
     const isOption=k=>["couple","priced","saved","deal"].includes(k);
@@ -3234,6 +3507,61 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       if(p.id===130&&today.slice(5,7)==="08")return weekend[1];
       if(p.id===2&&(today.slice(5)<="01-06"||today.slice(5)>="12-30"))return null;
       return weekday>=weekend[0]?weekend[1]:amount(p,today);
+    }
+    const order=by("#spa-order"),orderNote=by("#spa-order-note");
+    const sortText={
+      near:["Ordina",""],
+      far:["Più lontane","Distanza decrescente da Cerignola."],
+      time:["Tempo in auto","Prima i tragitti più brevi in auto."],
+      cheap:["Prezzo ↑","Prezzo minimo per due, dal più basso. Controlla cosa include ogni proposta."],
+      dear:["Prezzo ↓","Prezzo minimo per due, dal più alto. Controlla cosa include ogni proposta."],
+      rating:["Voto","Voto degli ospiti, dal più alto. Per il confronto i voti su 5 sono riportati su 10. A parità vince il maggior numero di recensioni."],
+      popular:["Recensioni","Prima le strutture con più recensioni sulla fonte indicata."],
+      stars:["Stelle ↓","Prima gli hotel con più stelle. Le stelle indicano la categoria alberghiera."],
+      lowStars:["Stelle ↑","Prima gli hotel con meno stelle. Le stelle indicano la categoria alberghiera."],
+      value:["Qualità-prezzo","Giudizio degli ospiti su Booking.com per la voce «Rapporto qualità-prezzo» del soggiorno."],
+      match:["Pertinenza","Prima il nome e il comune, poi i dettagli. Senza ricerca vale la distanza."],
+      smart:["Consigliate","Per due, in base a giudizi e numero di recensioni (40%), vicinanza (25%), costo per due (20%) e possibilità di stare in coppia o in esclusiva (15%)."]
+    };
+    const decimal=n=>n.toFixed(1).replace(".",",");
+    const rating=p=>p.score?p.score*10/p.scale:null;
+    const availablePrice=(p,today)=>availableSeason(p,today)?amount(p,today):null;
+    function recommended(p,today){
+      // Con poche recensioni il giudizio incide meno. Il dato assente resta neutro.
+      const cost=availablePrice(p,today),weight=p.reviews?p.reviews/(p.reviews+35):0;
+      const quality=weight*((rating(p)||0)/10)+(1-weight)*0.75;
+      const couple=(p.couple||p.duo?0.65:0)+(p.private?0.35:0);
+      return 40*quality+25/(1+road(p)[0]/55)+20*(cost?100/(100+cost):0.5)+15*couple;
+    }
+    function relevance(p,terms){
+      const name=normalize(p.name),town=normalize(p.town),phrase=terms.join(" ");
+      if(!phrase)return 0;
+      if(name===phrase||town===phrase)return 100;
+      return (name.startsWith(phrase)?5:name.includes(phrase)?3:0)+
+        terms.reduce((n,t)=>n+(name.includes(t)?2:town.includes(t)?1:0),0)/terms.length;
+    }
+    function sorted(items,today,terms){
+      const key=order.value,[label,explanation]=sortText[key];
+      const byValue={
+        near:p=>road(p)[0],far:p=>-road(p)[0],time:p=>road(p)[1],
+        cheap:p=>availablePrice(p,today),dear:p=>availablePrice(p,today),
+        rating,popular:p=>p.reviews,stars:p=>p.stars,lowStars:p=>p.stars,
+        value:p=>p.valueScore,match:p=>relevance(p,terms),smart:p=>availableSeason(p,today)?recommended(p,today):null
+      };
+      const dir=["near","far","time","cheap","lowStars"].includes(key)?1:-1;
+      const values=new Map(items.map(p=>[p,byValue[key](p)]));
+      const known=items.filter(p=>values.get(p)!=null).length;
+      by("#spa-order-label").textContent=label;
+      const missing=known===items.length?"":known?" Dato disponibile per "+known+" su "+items.length+". Le altre seguono per distanza.":" Dato assente per questi risultati. Ordine per distanza.";
+      orderNote.textContent=explanation+missing;
+      orderNote.hidden=!explanation;
+      return items.sort((a,b)=>{
+        const x=values.get(a),y=values.get(b);
+        if((x==null)!==(y==null))return x==null?1:-1;
+        if(x!=null&&x!==y)return dir*(x-y);
+        if(x!=null&&(key==="rating"||key==="value")&&a.reviews!==b.reviews)return b.reviews-a.reviews;
+        return road(a)[0]-road(b)[0];
+      });
     }
     function photos(card,p){
       if(!p.photos&&(!p.gallery||p.gallery===p.url))return;
@@ -3275,13 +3603,59 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const a=put(parent,"a","",label);
       a.href=href;
       if(href.startsWith("https:")){a.rel="noopener noreferrer";a.target="_blank";}
+      return a;
     }
+    const guideUrl="https://chesifacerignola.it/#terme-spa";
+    // Gli id sono permanenti e non dipendono dalla posizione nell'elenco.
+    const sharedHash=p=>"#terme-spa/"+p.id+"-"+normalize(p.name).replace(/ /g,"-");
+    function share(parent,p){
+      const url=p?"https://chesifacerignola.it/"+sharedHash(p):guideUrl;
+      const title=p?p.name+" · "+p.town:"Tempo per noi · Terme e SPA vicino a Cerignola";
+      const a=link(parent,"","https://wa.me/?text="+encodeURIComponent(title+"\n"+url));
+      a.className="spa-share";
+      a.setAttribute("aria-label","Condividi su WhatsApp · "+title);
+      a.title="Condividi su WhatsApp";
+      a.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"><path d="M4.2 17.4A9.6 9.6 0 1 1 7 20.2L2 22Z"/><path fill="currentColor" stroke="none" d="M8.2 6.8c.4-.2 1-.2 1.3.4l1.1 2.5c.2.6-.8 1.1-1 1.6.7 1.6 1.9 2.6 3.6 3.2l1.3-1.4c.3-.3.6-.2 1.1 0l2 1c.7.4.3 1.7-.2 2.3-1.4 1.5-3.8 1-6.1-.4-2.6-1.6-5.3-5-4.5-7.5.2-.8.8-1.4 1.4-1.7Z"/></svg>';
+      put(a,"span","",p?"WhatsApp":"Condividi su WhatsApp");
+    }
+    function opinions(card,p,target){
+      const row=put(card,"div","spa-opinions");
+      const a=link(row,"",p.review||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(target));
+      a.className="spa-reviews";
+      const site=(p.reported?"Dati da ":"")+(p.source||"Google Maps");
+      if(p.score)put(a,"b","spa-vote",decimal(p.score)+"/"+p.scale);
+      const text=put(a,"span","");
+      put(text,"span","",p.reviews?p.reviews.toLocaleString("it-IT")+(p.reviews===1?" recensione":" recensioni"):p.noReviews?"Verifica nuovi giudizi":p.review?"Leggi recensioni":"Cerca recensioni");
+      put(text,"small","",site+" ↗︎");
+      a.setAttribute("aria-label",(p.score?decimal(p.score)+" su "+p.scale+", "+p.reviews+" recensioni":"Recensioni")+" su "+site+" · "+p.name);
+      if(p.stars){
+        const stars=put(row,"span","spa-class","★".repeat(p.stars));
+        stars.setAttribute("aria-label","Hotel "+p.stars+" stelle");
+        stars.title="Hotel "+p.stars+" stelle";
+      }
+      if(p.valueScore&&order.value==="value")put(card,"p","spa-value","Qualità-prezzo "+decimal(p.valueScore)+"/10");
+    }
+    const actionNames={beach:"Richiedi giornata al mare",stay:"Prenota soggiorno",spa:"Prenota percorso",booking:"Soggiorno su Booking.com",contact:"Chiedi disponibilità",voucher:"Percorsi e voucher",whatsapp:"Chiedi su WhatsApp"};
+    function reservation(card,p){
+      const area=put(card,"div","spa-booking");
+      const a=link(area,actionNames[p.kind]+" ↗︎",p.book);
+      a.className="spa-book";
+      a.setAttribute("aria-label",actionNames[p.kind]+" · "+p.name);
+      if(p.kind==="stay"||p.kind==="booking")put(area,"small","","Verifica se il soggiorno include la SPA.");
+      if(p.kind==="voucher")put(area,"small","","Concorda la data con la struttura.");
+      if(p.roomUrl){
+        link(area,"Soggiorno su Booking.com ↗︎",p.roomUrl).className="spa-room";
+        put(area,"small","","Verifica se il soggiorno include la SPA.");
+      }
+    }
+    share(by(".spa-intro-links"));
     function build(p,today){
       const card=document.createElement("article");
       card.className="csf-wellness-card";
       card.dataset.distance=road(p)[0];card.dataset.kind=p.package?"pacchetto":p.category==="terme"?"termale":p.category;
       const top=put(card,"div","spa-topline");
       put(top,"span","spa-kind",p.package?"Soggiorno con percorso abbinato":kinds[p.category]);
+      share(top,p);
       const heart=put(top,"button","spa-heart");
       heart.type="button";
       heart.innerHTML='<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 21 3.8 13C-2 6.4 6.5-.7 12 5.9 17.5-.7 26 6.4 20.2 13Z"/></svg>';
@@ -3301,6 +3675,9 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       put(card,"h3","",p.name);
       const [km,minutes]=road(p);
       put(card,"p","spa-place",p.town+(km?" · "+km+" km · "+driveTime(minutes):" · In città"));
+      const mapName=p.name.split(" · ")[0];
+      const target=[mapName,p.address,p.town,"Italia"].filter(Boolean).join(", ");
+      opinions(card,p,target);
       put(card,"p","spa-description",p.details);
       photos(card,p);
       const promo=promoActive(p,today),cost=amount(p,today);
@@ -3321,13 +3698,12 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       }
       const contact=[p.address,!p.price&&!promo?"Prezzo su richiesta":type==="private"&&!cost?"Costo dell’esclusiva da confermare":""].filter(Boolean).join(" · ");
       put(card,"p","spa-contact",contact);
+      reservation(card,p);
       const links=put(card,"div","spa-links");
       link(links,p.gallery===p.url?"Fonte e foto ↗︎":"Fonte ufficiale ↗︎",p.url);
-      const mapName=p.name.split(" · ")[0];
-      const target=[mapName,p.address,p.town,"Italia"].filter(Boolean).join(", ");
       link(links,"Indicazioni","https://www.google.com/maps/dir/?api=1&origin=Cerignola%2C%20Italia&destination="+encodeURIComponent(target)+"&travelmode=driving");
       if(p.phone)link(links,"Chiama","tel:+39"+p.phone);
-      for(const [label,url] of p.links||[])if(!promo||p.promo.url!==url)link(links,label+" ↗︎",url);
+      for(const [label,url] of p.links||[])if(url!==p.book&&(!promo||p.promo.url!==url))link(links,label+" ↗︎",url);
       if(promo)link(links,p.promo.label+" ↗︎",p.promo.url);
       return card;
     }
@@ -3344,13 +3720,16 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     function render(append=false,draw=false){
       const today=nowRome(),terms=normalize(query.value).split(" ");currentDay=today;
       if(toggles.has("deal")&&!places.some(p=>promoActive(p,today)))toggles.delete("deal");
-      const filtered=places.filter(p=>matches(p,today,terms));
+      const filtered=sorted(places.filter(p=>matches(p,today,terms)),today,terms);
       const pool=filtered.filter(p=>(p.couple||p.duo)&&availableSeason(p,today));
       if(draw&&pool.length){
         const candidates=pool.length===1?pool:pool.filter(p=>p!==lastPick);
         chosen=lastPick=candidates[Math.floor(Math.random()*candidates.length)];
       }
       if(!pool.includes(chosen))chosen=null;
+      const single=shared||chosen;
+      by("#spa-pick strong").textContent=shared?"Una proposta condivisa":"Una proposta per voi";
+      by("#spa-pick button").textContent=shared?"Vedi tutte":"Torna ai risultati";
       chips.forEach(b=>{
         const key=b.dataset.choice;
         b.setAttribute("aria-pressed",String(isOption(key)?toggles.has(key):type===key));
@@ -3359,32 +3738,40 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       [range,budget].forEach(el=>el.classList.toggle("active",Boolean(el.value)));
       const start=append?grid.childElementCount:0;
       if(!append)grid.replaceChildren();
-      grid.append(...(chosen?[chosen]:filtered.slice(start,limit)).map(p=>build(p,today)));
-      pick.hidden=!chosen;
+      grid.append(...(single?[single]:filtered.slice(start,limit)).map(p=>build(p,today)));
+      pick.hidden=!single;
       surprise.disabled=!pool.length;
       surprise.lastElementChild.textContent=chosen&&pool.length>1?"Un’altra sorpresa":!pool.length?"Nessuna idea per due":"Sorprendimi in due";
       by("#spa-count").textContent=filtered.length===1?"1 struttura":filtered.length+" strutture";
-      clear.hidden=type==="all"&&!toggles.size&&!query.value&&!range.value&&!budget.value&&!chosen;
+      clear.hidden=type==="all"&&!toggles.size&&!query.value&&!range.value&&!budget.value&&!single&&order.value==="near";
       const note=by("#spa-cost-note");
       note.hidden=!budget.value&&type!=="private";
       note.textContent=budget.value?"Totale minimo per due fino a "+budget.value+" €"+(type==="private"?", in esclusiva":"")+". Il prezzo può cambiare in base alla data.":"Strutture con SPA riservabile. Controlla se l’esclusiva è inclusa.";
       empty.hidden=filtered.length!==0;
       by(".spa-empty p").textContent=toggles.has("saved")&&!saved.size?"Tocca il cuore per salvare qui i tuoi posti preferiti.":budget.value?"Nessun prezzo per due confermato entro il budget. Alza il limite o cambia filtri.":"Nessun risultato. Prova un altro comune o allarga la distanza.";
-      more.hidden=!!chosen||filtered.length<=limit;
+      more.hidden=!!single||filtered.length<=limit;
       more.textContent="Mostra altre "+Math.min(12,Math.max(0,filtered.length-limit));
       if(append)grid.children[start]?.querySelector("button")?.focus({preventScroll:true});
-      if(draw&&chosen){
+      if(draw&&single){
         by("#spa-pick strong").focus({preventScroll:true});
         pick.scrollIntoView({block:"start",behavior:"instant"});
       }
     }
-    function filter(){chosen=null;limit=12;render();}
+    function leaveShared(){
+      if(shared)history.replaceState(history.state,"","#terme-spa");
+      shared=null;
+    }
+    function filter(){leaveShared();chosen=null;limit=12;render();}
+    function defaults(){
+      type="all";query.value="";range.value="";budget.value="";order.value="near";toggles.clear();limit=12;chosen=null;
+    }
     function reset(){
-      type="all";query.value="";range.value="";budget.value="";toggles.clear();filter();
+      defaults();filter();
       by(".spa-body").scrollTop=0;by('[data-choice="all"]').focus({preventScroll:true});
     }
-    surprise.addEventListener("click",()=>render(false,true));
-    by("#spa-pick button").addEventListener("click",()=>{chosen=null;render();by(".spa-body").scrollTop=0;surprise.focus({preventScroll:true});});
+    order.addEventListener("change",filter);
+    surprise.addEventListener("click",()=>{leaveShared();render(false,true);});
+    by("#spa-pick button").addEventListener("click",()=>{filter();by(".spa-body").scrollTop=0;surprise.focus({preventScroll:true});});
     budget.addEventListener("change",filter);
     chips.forEach(b=>b.addEventListener("click",()=>{
       const k=b.dataset.choice;
@@ -3440,16 +3827,28 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     });
     function openGuide(){
       if(panel.open)return;
-      message("");filter();panel.showModal();
+      message("");chosen=null;limit=12;render();panel.showModal();
       clearInterval(refreshDay);refreshDay=setInterval(()=>{if(!document.hidden&&currentDay!==nowRome())render();},60000);
       by(".spa-body").scrollTop=0;
       panel.dispatchEvent(new Event("wellnessaudiochange"));
       wanted=preference??(panel.dataset.musicAllowed==="true");
       if(wanted)start();
     }
+    const isGuide=()=>location.hash==="#terme-spa"||location.hash.startsWith("#terme-spa/");
     function follow(){
-      if(location.hash==="#terme-spa")openGuide();
-      else if(panel.open)panel.close();
+      if(!isGuide()){if(panel.open)panel.close();return;}
+      const match=location.hash.match(/^#terme-spa\/(\d+)(?:-[a-z0-9-]+)?$/);
+      const next=match?places.find(p=>String(p.id)===match[1])||null:null;
+      if(panel.open&&next===shared)return;
+      if(next)defaults();
+      shared=next;
+      if(!panel.open)openGuide();else render();
+      if(shared){
+        by("#spa-pick strong").focus({preventScroll:true});
+        pick.scrollIntoView({block:"start",behavior:"instant"});
+      }else if(location.hash!=="#terme-spa"){
+        message("Questa scheda non è disponibile. Puoi cercare un altro luogo nella guida.");
+      }
     }
     openButton.addEventListener("click",()=>{
       if(location.hash!=="#terme-spa")history.pushState({...history.state,spaEntry:true},"","#terme-spa");
@@ -3459,7 +3858,8 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     panel.addEventListener("close",()=>{
       if(panel.open)return;
       clearInterval(refreshDay);wanted=false;stop();panel.dispatchEvent(new Event("wellnessaudiochange"));
-      if(location.hash==="#terme-spa"){
+      shared=null;
+      if(isGuide()){
         if(history.state?.spaEntry)history.back();
         else history.replaceState(history.state,"",location.pathname+location.search);
       }
