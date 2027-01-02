@@ -2725,10 +2725,10 @@ async function verificaLocalitaOggi(browser){
     assert.equal(await options.getAttribute("open"),null);
     await borghi.click();
     assert.equal(await borghi.getAttribute("aria-pressed"),"true");
-    assert.deepEqual((await p.locator("#events-container details h3").allTextContents()).sort(),["Test Alberobello oggi","Test Monopoli oggi","Test Polignano domani"].sort());
+    assert.deepEqual(await p.locator("#events-container details h3").allTextContents(),await p.evaluate(()=>["Alberobello","Monopoli"].sort((a,b)=>distanzaAgenda(a)-distanzaAgenda(b)).map(c=>"Test "+c+" oggi").concat("Test Polignano domani")),"Borghi: ordine per data poi distanza");
     assert.match(await p.locator("#csf-options-status").innerText(),/Borghi e gite/);
     await oggiFast.click();
-    assert.deepEqual((await p.locator("#events-container details h3").allTextContents()).sort(),["Test Alberobello oggi","Test Monopoli oggi"].sort());
+    assert.deepEqual(await p.locator("#events-container details h3").allTextContents(),await p.evaluate(()=>["Alberobello","Monopoli"].sort((a,b)=>distanzaAgenda(a)-distanzaAgenda(b)).map(c=>"Test "+c+" oggi")),"Oggi + Borghi: ordine per distanza");
     await borghi.click();
     assert.equal(await oggiFast.getAttribute("aria-pressed"),"true","Togliere Borghi mantiene Oggi");
     assert.ok((await p.locator("#events-container details h3").allTextContents()).includes("Test Cerignola oggi"));
