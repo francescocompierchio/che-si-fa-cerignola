@@ -747,6 +747,21 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-01-05-natale-a-palazz
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:barletta-2027-01-05-luma-club-presents-noche-de-reyes@chesifacerignola
+DTSTAMP:20270102T000000Z
+DTSTART:20270105T225900Z
+SUMMARY:Luma Club presents NOCHE DE REYES – Barletta
+LOCATION:Luma Club – Viale Regina Elena 100\, Barletta
+DESCRIPTION:martedì 5 gennaio 2027 · Ore 23:59\nLuma Club presents NOCHE 
+ DE REYES è in programma al Luma Club di Barletta.\nAccesso: A pagamento 
+ · importo da verificare\nVerifica variazioni\, orari e fonte nella scheda
+ .\nhttps://chesifacerignola.it/eventi/barletta-2027-01-05-luma-club-presen
+ ts-noche-de-reyes.html
+URL:https://chesifacerignola.it/eventi/barletta-2027-01-05-luma-club-presen
+ ts-noche-de-reyes.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:barletta-2027-01-05-toy-room-epiphany-special@chesifacerignola
 DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270105
