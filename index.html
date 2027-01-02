@@ -3538,20 +3538,20 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         (a.titolo||"").localeCompare(b.titolo||"","it");
     }
 
-    // La home riserva un posto alle gite realmente in evidenza e in corso,
-    // senza alterare l'ordine del resto dell'agenda né dei filtri espliciti.
-    function giteInVetrinaHome(rows,giorno) {
-      return rows.filter(ev=>ev.tipoContenuto!=="esperienza" && ev.inEvidenza===true &&
-        ev.dataInizio<=giorno && (ev.dataFine||ev.dataInizio)>=giorno &&
-        distanzaAgenda(ev.citta)>50 && distanzaAgenda(ev.citta)<Number.MAX_SAFE_INTEGER).slice(0,2);
+    // Una sola scelta editoriale richiesta dal titolare per il 2 gennaio 2027.
+    // Scade insieme a Illuminandia; non modifica le precedenze degli altri eventi.
+    function illuminandiaInVetrinaHome(rows,giorno) {
+      return rows.find(ev=>ev.tipoContenuto!=="esperienza" && ev.inEvidenza===true &&
+        ev.titolo==="Illuminandia – Le avventure di Pinocchio" && comuneAgenda(ev.citta)==="monopoli" &&
+        ev.luogo==="Piazza Vittorio Emanuele II" && ev.dataInizio==="2026-12-05" &&
+        giorno>="2027-01-02" && giorno<="2027-01-24" && (ev.dataFine||ev.dataInizio)>=giorno);
     }
-    function portaGiteInVetrinaHome(rows,giorno) {
-      const gite=giteInVetrinaHome(rows,giorno);
-      if(!gite.length)return rows;
-      const resto=rows.filter(ev=>!gite.includes(ev));
-      // La prima proposta locale mantiene il suo posto. Le gite vanno subito dopo.
+    function portaIlluminandiaInVetrinaHome(rows,giorno) {
+      const evento=illuminandiaInVetrinaHome(rows,giorno);
+      if(!evento)return rows;
+      const resto=rows.filter(ev=>ev!==evento);
       const posizione=resto[0]&&comuneAgenda(resto[0].citta)==="cerignola"&&resto[0].tipoContenuto!=="esperienza"?1:0;
-      return [...resto.slice(0,posizione),...gite,...resto.slice(posizione)];
+      return [...resto.slice(0,posizione),evento,...resto.slice(posizione)];
     }
 
     function getDataLocaleOggi() {
@@ -6288,7 +6288,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const primaEvidenza = filtroCategoria==="CAT:Sport" ||
         Boolean(dataSelezionata&&(!fineDataSelezionata||fineDataSelezionata===dataSelezionata));
       filtrati.sort((a,b)=> (esplorazione ? Number(localeImminente(b))-Number(localeImminente(a)) : 0) || (["TONIGHT","TOMORROW"].includes(filtroSmart) ? Number(comuneAgenda(b.citta)==="cerignola")-Number(comuneAgenda(a.citta)==="cerignola") || prioritaMovida(a)-prioritaMovida(b) || (comuneAgenda(a.citta)==="cerignola" ? 0 : interesseVetrina(a)-interesseVetrina(b)) : 0) || ordinaEventiAgenda(a,b,giornoRiferimento,primaEvidenza));
-      if(esplorazione&&modalitaRapida==="ALL"&&filtroSmart==="ALL")filtrati=portaGiteInVetrinaHome(filtrati,giornoRiferimento);
+      if(esplorazione&&modalitaRapida==="ALL"&&filtroSmart==="ALL")filtrati=portaIlluminandiaInVetrinaHome(filtrati,giornoRiferimento);
       if(fineDataSelezionata&&!queryRicerca.trim()){
         const area=ev=>distanzaAgenda(ev.citta)===0?0:distanzaAgenda(ev.citta)<=50?1:2;
         const ora=ev=>CsfEventTools.fasciaOraria(ev)?.[0]||"23:59";
@@ -6330,7 +6330,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       document.getElementById("csf-list-composition").hidden=!filtrati.length;
       const nEventi=filtrati.length-numEsperienze;
       document.getElementById("csf-list-total").textContent=nEventi+(nEventi===1?" evento":" eventi")+" · "+numEsperienze+(numEsperienze===1?" esperienza":" esperienze");
-      document.getElementById("csf-list-order").textContent=(fineDataSelezionata?"Capodanno del 31 dicembre e 1° gennaio con data confermata. Per data e ora in ogni zona, da Cerignola ai dintorni entro 50 km, poi fuori raggio.":"In Esplora: Cerignola e le gite in evidenza in corso; le altre proposte per data e distanza.")+" I luoghi sono in una sezione separata.";
+      document.getElementById("csf-list-order").textContent=(fineDataSelezionata?"Capodanno del 31 dicembre e 1° gennaio con data confermata. Per data e ora in ogni zona, da Cerignola ai dintorni entro 50 km, poi fuori raggio.":"Per data e distanza. In Esplora hanno precedenza le prossime date a Cerignola.")+" I luoghi sono in una sezione separata.";
       const contestoRicerca=document.getElementById("csf-search-context"), criteri=[];
       if(queryRicerca.trim()){
         const periodo=({TODAY:"Oggi",TONIGHT:"Stasera",TOMORROW:"Domani",WEEKEND:"Weekend",WEEKDAY:["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"][intento.giorno]})[intento.modo];
