@@ -1509,33 +1509,6 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 .csf-borghi-fast[aria-pressed="true"]{background:#f5d485;color:#142b52;border-color:#c49b4c}
 .csf-borghi-fast[aria-pressed="true"] :is(small,svg){color:#142b52}
 .csf-borghi-fast:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.csf-wellness{margin:8px 0 10px;min-width:0}
-.csf-wellness>summary{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 14px;cursor:pointer;border:1px solid #d5b66d;border-radius:17px;background:linear-gradient(135deg,#102f36,#1b6056);color:#fff;list-style:none;box-shadow:0 3px 12px #164c4a22}
-.csf-wellness>summary::-webkit-details-marker{display:none}
-.csf-wellness>summary:focus-visible{outline:2px solid #d5b66d;outline-offset:3px}
-.csf-wellness-icon{width:32px;height:32px;flex:none;color:#f5d485}
-.csf-wellness-icon svg{width:100%;height:100%}
-.csf-wellness-copy{flex:1;min-width:0}
-.csf-wellness-copy strong,.csf-wellness-copy small{display:block;line-height:1.28}
-.csf-wellness-copy strong{font-size:1.03rem;font-weight:800}
-.csf-wellness-copy small{font-size:.77rem;color:#f8e4b7}
-.csf-wellness-chevron{font-size:1.45rem;color:#f5d485;line-height:1}
-.csf-wellness[open] .csf-wellness-chevron{transform:rotate(180deg)}
-.csf-wellness-body{margin-top:8px;padding:14px;border:1px solid #b5c8bb;border-radius:18px;background:var(--card,#fff)}
-.csf-wellness-body h2{margin:0 0 8px;font-size:1.25rem}
-.csf-wellness-body p{margin:6px 0;line-height:1.42;overflow-wrap:anywhere}
-.csf-wellness-note{font-size:.78rem;opacity:.85}
-.csf-wellness-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px;margin-top:12px}
-.csf-wellness-card{min-width:0;padding:13px;border:1px solid #aebfb4;border-radius:14px;background:var(--card,#fff);box-shadow:0 1px 5px #164c4a15}
-.csf-wellness-card h3{margin:6px 0 0;font-size:1.05rem;line-height:1.25}
-.csf-wellness-tag{display:inline-block;padding:3px 8px;border-radius:999px;background:#dceee7;color:#195447;font-size:.72rem;font-weight:750}
-.csf-wellness-card[data-kind="termale"] .csf-wellness-tag{background:#f8e4b7;color:#694717}
-.csf-wellness-place,.csf-wellness-address{font-size:.82rem;opacity:.85}
-.csf-wellness-price{font-weight:750;color:inherit;border-left:3px solid #c5a35b;padding-left:9px}
-.csf-wellness-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.csf-wellness-links a{display:inline-flex;align-items:center;gap:4px;padding:8px 10px;min-height:44px;max-width:100%;border:1px solid #8da99e;border-radius:10px;font-size:.77rem;line-height:1.3;text-decoration:none;color:inherit;font-weight:700}
-.csf-wellness-links a:focus-visible{outline:2px solid #c5a35b}
-
 .csf-home-options:has(#csf-new-year-shortcut[hidden]):not(:has(.csf-discovery-options[open])){display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:7px;align-items:stretch}
 .csf-home-options:has(#csf-new-year-shortcut[hidden]):not(:has(.csf-discovery-options[open])) .csf-discovery-options{margin:0;min-width:0}
 .csf-home-options:has(#csf-new-year-shortcut:not([hidden])) .csf-borghi-fast{grid-column:1/-1;order:-1}
@@ -2417,6 +2390,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       html[data-csf-theme] .mobile-dock #dock-suggest:active{background:linear-gradient(155deg,#f3cf7a,#e9b957);box-shadow:inset 0 2px 4px #70490835}
     }
   </style>
+  <link rel="stylesheet" href="ui.css?v=terme1">
 </head>
 <body>
 
@@ -2611,403 +2585,48 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         <button type="button" class="smart-filter-btn" data-smart-filter="CULTURE" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 9-5 9 5ZM5 11v7m5-7v7m4-7v7m5-7v7M3 21h18"/></svg></span><span>Cultura</span></button>
       </div>
     </div>
-    <details id="csf-wellness" class="csf-wellness">
-      <summary><span class="csf-wellness-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18C5 18 2 14 2 8c5 0 9 3 10 10Zm0 0c7 0 10-4 10-10-5 0-9 3-10 10Zm0-4c-4-4-4-8 0-12 4 4 4 8 0 12ZM4 21h16"/></svg></span><span class="csf-wellness-copy"><strong>Terme e benessere</strong><small>43 indirizzi · SPA e momenti a due</small></span><span class="csf-wellness-chevron" aria-hidden="true">⌄</span></summary>
-      <section class="csf-wellness-body" aria-label="Terme, hotel e SPA nei dintorni">
-        <h2>Il benessere, da condividere</h2>
-        <p>Un momento speciale da vivere in due. Scopri terme naturali e percorsi SPA, dai più vicini a Cerignola fino al Gargano, alla Murgia e a Bari.</p>
-        <p class="csf-wellness-note">Distanze indicative in linea d'aria tra i centri dei comuni, non chilometri stradali. Apri Indicazioni per il tragitto effettivo. Prezzi dalle fonti ufficiali consultate il 2 gennaio 2027: conferma tariffe, disponibilità e prenotazione con la struttura.</p>
-        <div class="csf-wellness-grid">
-          <article class="csf-wellness-card" data-distance="0" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Grieco Resort SPA</h3>
-            <p class="csf-wellness-place">Cerignola · In città</p>
-            <p class="csf-wellness-price">Prezzo su richiesta</p>
-            <p>Idromassaggi per due, sauna, bagno turco, docce e relax. Percorsi di coppia su prenotazione.</p>
-            <p class="csf-wellness-address">Corso Scuola Agraria 13</p>
-            <div class="csf-wellness-links"><a href="https://www.griecohotel.it/spa/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Grieco%20Resort%20SPA%2C%20Corso%20Scuola%20Agraria%2013%2C%20Cerignola%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="14.8" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Villa Pesce 1820</h3>
-            <p class="csf-wellness-place">Canosa di Puglia · circa 15 km</p>
-            <p class="csf-wellness-price">Da €45 • 90 min condivisi (unità da confermare); privato giorno €100/persona, notte €70/persona</p>
-            <p>Sauna, bagno turco, doccia emozionale, cascata di ghiaccio e piscina idromassaggio. Aperitivo a parte.</p>
-            <p class="csf-wellness-address">SS93 km 19</p>
-            <div class="csf-wellness-links"><a href="https://villapesce1820.com/la-spa/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://villapesce1820.com/wp-content/uploads/2025/10/spa1.png" target="_blank" rel="noopener noreferrer">Listino / offerta originale <span aria-hidden="true">↗</span></a><a href="https://villapesce1820.com/wp-content/uploads/2025/10/spa2.png" target="_blank" rel="noopener noreferrer">Listino massaggi <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Villa%20Pesce%201820%2C%20SS93%20km%2019%2C%20Canosa%20di%20Puglia%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="24.2" data-kind="termale">
-            <span class="csf-wellness-tag">Terme naturali</span>
-            <h3>Terme Margherita – Acqua di Sale</h3>
-            <p class="csf-wellness-place">Margherita di Savoia · circa 24 km</p>
-            <p class="csf-wellness-price">Listino in allestimento • chiedere preventivo</p>
-            <p>Piscina termale, Kneipp, hammam, idromassaggio salino, massaggi. Verificare apertura e disponibilità stagionale.</p>
-            <p class="csf-wellness-address">Via Garibaldi 1</p>
-            <div class="csf-wellness-links"><a href="https://termemargherita.it/spa-acqua-di-sale/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Terme%20Margherita%20%E2%80%93%20Acqua%20di%20Sale%2C%20Via%20Garibaldi%201%2C%20Margherita%20di%20Savoia%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="26" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Borgo San Barbato – Vitas SPA</h3>
-            <p class="csf-wellness-place">Lavello · circa 26 km</p>
-            <p class="csf-wellness-price">Prezzo su richiesta • 90 min</p>
-            <p>Sauna, bagno turco, Rasul, stanza del sale, docce, cascata di ghiaccio e idromassaggio; kit incluso. Dai 16 anni, su appuntamento.</p>
-            <p class="csf-wellness-address">SS93 km 53,300</p>
-            <div class="csf-wellness-links"><a href="https://sanbarbatoresort.com/home/spa-pool/vitas-spa/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Borgo%20San%20Barbato%20%E2%80%93%20Vitas%20SPA%2C%20SS93%20km%2053%2C300%2C%20Lavello%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="32.9" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Anirbas SPA</h3>
-            <p class="csf-wellness-place">Andria · circa 33 km</p>
-            <p class="csf-wellness-price">Prezzo su richiesta</p>
-            <p>Percorso privato: sauna, bagno turco, idromassaggio, docce emozionali e tisane.</p>
-            <p class="csf-wellness-address">Via La Specchia 26</p>
-            <div class="csf-wellness-links"><a href="https://www.anirbasesteticaebenessere.com/spa-per-adulti" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.anirbasesteticaebenessere.com/centro-benessere" target="_blank" rel="noopener noreferrer">Galleria ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Anirbas%20SPA%2C%20Via%20La%20Specchia%2026%2C%20Andria%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="32.9" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Campi Elisi Resort</h3>
-            <p class="csf-wellness-place">Andria · circa 33 km</p>
-            <p class="csf-wellness-price">Prezzo su richiesta</p>
-            <p>SPA nella roccia con piscina riscaldata, sauna, bagno turco, sala massaggi e area relax.</p>
-            <p class="csf-wellness-address">Contrada Zagaria</p>
-            <div class="csf-wellness-links"><a href="https://campielisiresort.it/spa/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Campi%20Elisi%20Resort%2C%20Contrada%20Zagaria%2C%20Andria%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="33.1" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Hotel dei Cavalieri</h3>
-            <p class="csf-wellness-place">Barletta · circa 33 km</p>
-            <p class="csf-wellness-price">€70/persona SPA + pasto; €110/persona notte romantica</p>
-            <p>SPA 60 min, sauna, bagno turco, idromassaggio, docce e tisana. Pacchetti su disponibilità.</p>
-            <p class="csf-wellness-address">Via Foggia 40</p>
-            <div class="csf-wellness-links"><a href="https://www.hoteldeicavalieri.net/pacchetti/pacchetti/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Hotel%20dei%20Cavalieri%2C%20Via%20Foggia%2040%2C%20Barletta%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="33.1" data-kind="pacchetto">
-            <span class="csf-wellness-tag">Soggiorno e benessere</span>
-            <h3>VinsLounge B&amp;B</h3>
-            <p class="csf-wellness-place">Barletta · circa 33 km</p>
-            <p class="csf-wellness-price">€150/coppia notte + percorso; €200 con massaggio</p>
-            <p>Pernottamento e colazione con percorso Romano. Confermare in anticipo luogo di erogazione della SPA e disponibilità. Il B&amp;B non è uno stabilimento termale autonomo.</p>
-            <p class="csf-wellness-address">Via del Duomo 5</p>
-            <div class="csf-wellness-links"><a href="https://vinslounge.it/benessere-spa/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=VinsLounge%20B%26B%2C%20Via%20del%20Duomo%205%2C%20Barletta%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="36.6" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Hotel Bella Napoli</h3>
-            <p class="csf-wellness-place">Foggia · circa 37 km</p>
-            <p class="csf-wellness-price">Prezzo su richiesta</p>
-            <p>90 min privati, piscina interna adulti, sauna, bagno turco, doccia sensoriale, drink di benvenuto e day use.</p>
-            <p class="csf-wellness-address">Via Callisto Azzariti 26/28</p>
-            <div class="csf-wellness-links"><a href="https://www.bellanapolihotel.com/spa/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Hotel%20Bella%20Napoli%2C%20Via%20Callisto%20Azzariti%2026%2F28%2C%20Foggia%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="36.6" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Residenze Romano SPA</h3>
-            <p class="csf-wellness-place">Foggia · circa 37 km</p>
-            <p class="csf-wellness-price">Ingresso €28 lun–gio / €35 ven–dom e festivi; coppia con prosecco €69 feriale / €79 weekend</p>
-            <p>Esclusiva 2 ingressi e prosecco €109/coppia lun–gio mattina; con massaggi 30 min €130 condivisa o €170 privata. Sauna, idromassaggio, bagno turco.</p>
-            <p class="csf-wellness-address">Via Eolo 2</p>
-            <div class="csf-wellness-links"><a href="https://www.residenzeromano.it/centro-benessere-spa/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Residenze%20Romano%20SPA%2C%20Via%20Eolo%202%2C%20Foggia%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="36.6" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>UP Hotel SPA</h3>
-            <p class="csf-wellness-place">Foggia · circa 37 km</p>
-            <p class="csf-wellness-price">€35 condivisa 60 min (unità da confermare); privato €129/coppia</p>
-            <p>Privato 90 min €149/coppia; due idromassaggi, sauna, bagno turco, docce e tisane.</p>
-            <p class="csf-wellness-address">Via Trieste 14</p>
-            <div class="csf-wellness-links"><a href="https://spahotelup.it/up-spa/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=UP%20Hotel%20SPA%2C%20Via%20Trieste%2014%2C%20Foggia%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="37.4" data-kind="termale">
-            <span class="csf-wellness-tag">Terme naturali</span>
-            <h3>Hotel Terme di Rapolla</h3>
-            <p class="csf-wellness-place">Rapolla · circa 37 km</p>
-            <p class="csf-wellness-price">Pacchetto Relax €75 (unità da confermare)</p>
-            <p>Pacchetto con trattamento termale o idromassaggio, inalazioni e massaggio 30 min. Soggiorni da €400 (3 giorni, 2 notti; unità da confermare). Apertura 2027 da verificare.</p>
-            <p class="csf-wellness-address">Via Melfi 170</p>
-            <div class="csf-wellness-links"><a href="https://www.termedirapolla.it/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.termedirapolla.it/pacchetti/" target="_blank" rel="noopener noreferrer">Listino ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Hotel%20Terme%20di%20Rapolla%2C%20Via%20Melfi%20170%2C%20Rapolla%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="40.3" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Maiorano Boutique Hotel</h3>
-            <p class="csf-wellness-place">Manfredonia · circa 40 km</p>
-            <p class="csf-wellness-price">€35/persona 90 min; AperiSPA €50/persona</p>
-            <p>SPA + massaggio €65/persona, SPA + cena €70/persona, notte benessere €190/coppia. Piscina idromassaggio, sauna e bagno turco.</p>
-            <p class="csf-wellness-address">Viale Eunostides 20</p>
-            <div class="csf-wellness-links"><a href="https://www.hotelmaiorano.it/wellness-spa/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Maiorano%20Boutique%20Hotel%2C%20Viale%20Eunostides%2020%2C%20Manfredonia%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="40.3" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Regiohotel Manfredi Wellness</h3>
-            <p class="csf-wellness-place">Manfredonia · circa 40 km</p>
-            <p class="csf-wellness-price">Prezzo su richiesta</p>
-            <p>Vasca idroterapica, sauna, bagno turco, sale, ghiaccio, doccia sensoriale, Zerobody e massaggi.</p>
-            <p class="csf-wellness-address">SP58 km 12</p>
-            <div class="csf-wellness-links"><a href="https://regiohotel.it/it/benessere" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Regiohotel%20Manfredi%20Wellness%2C%20SP58%20km%2012%2C%20Manfredonia%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="43.1" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Ognissanti SPA</h3>
-            <p class="csf-wellness-place">Trani · circa 43 km</p>
-            <p class="csf-wellness-price">Prezzo su richiesta</p>
-            <p>Percorsi riservati giorno/notte, hammam, cromoterapia, massaggi per due e suite.</p>
-            <p class="csf-wellness-address">Via Banchina al Porto 6/8</p>
-            <div class="csf-wellness-links"><a href="https://ognissanti.eu/spa/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Ognissanti%20SPA%2C%20Via%20Banchina%20al%20Porto%206%2F8%2C%20Trani%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="43.1" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Sun Store Private SPA</h3>
-            <p class="csf-wellness-place">Trani · circa 43 km</p>
-            <p class="csf-wellness-price">Listino ufficiale da confermare</p>
-            <p>Percorsi riservati, idromassaggio, sauna, bagno turco, massaggi anche in coppia; su prenotazione.</p>
-            <p class="csf-wellness-address">Via Bari 39</p>
-            <div class="csf-wellness-links"><a href="https://sunstorespa.it/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://sunstorespa.it/listino-prezzi/" target="_blank" rel="noopener noreferrer">Info / listino originale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Sun%20Store%20Private%20SPA%2C%20Via%20Bari%2039%2C%20Trani%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="44.4" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Vigna del Noce</h3>
-            <p class="csf-wellness-place">Corato · circa 44 km</p>
-            <p class="csf-wellness-price">Prezzo su richiesta</p>
-            <p>Sauna, bagno turco, doccia emozionale, idromassaggio e tisaneria. Su prenotazione, supplemento al soggiorno.</p>
-            <p class="csf-wellness-address">SP231 uscita SP30 Castel del Monte km 4</p>
-            <div class="csf-wellness-links"><a href="https://tenutavignadelnoce.it/percorso-benessere/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Vigna%20del%20Noce%2C%20SP231%20uscita%20SP30%20Castel%20del%20Monte%20km%204%2C%20Corato%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="49.4" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Palace Hotel San Michele – Relais dei Normanni</h3>
-            <p class="csf-wellness-place">Monte Sant&#39;Angelo · circa 49 km</p>
-            <p class="csf-wellness-price">€15/persona • 75 min per ospiti maggiorenni</p>
-            <p>Piscina interna, idromassaggio, percorso vascolare, bagno turco, saune, doccia e tisane. Kit facoltativo €12/persona; formule day SPA per esterni.</p>
-            <p class="csf-wellness-address">Via Madonna degli Angeli</p>
-            <div class="csf-wellness-links"><a href="https://www.palacehotelsanmichele.it/it/centro-welness-puglia.html" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.palacehotelsanmichele.it/it/7116-pacchetti-day-spa.html" target="_blank" rel="noopener noreferrer">Info / listino originale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Palace%20Hotel%20San%20Michele%20%E2%80%93%20Relais%20dei%20Normanni%2C%20Via%20Madonna%20degli%20Angeli%2C%20Monte%20Sant&#39;Angelo%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="50.4" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Hotel Villa – 4Emotions</h3>
-            <p class="csf-wellness-place">Bisceglie · circa 50 km</p>
-            <p class="csf-wellness-price">Supplemento SPA €30/persona per ospiti dell&#39;hotel</p>
-            <p>Area riservata fino a quattro persone, bagno turco, docce, idromassaggio con acqua sulfurea, relax e massaggi. Durata e listino esterni da confermare.</p>
-            <p class="csf-wellness-address">Viale La Testa 2</p>
-            <div class="csf-wellness-links"><a href="https://hotelvilla.it/spa-4emotions/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://hotelvilla.it/listino-prezzi/" target="_blank" rel="noopener noreferrer">Info / listino originale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Hotel%20Villa%20%E2%80%93%204Emotions%2C%20Viale%20La%20Testa%202%2C%20Bisceglie%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="51.3" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Gran Paradiso Hotel SPA</h3>
-            <p class="csf-wellness-place">San Giovanni Rotondo · circa 51 km</p>
-            <p class="csf-wellness-price">€179/coppia You &amp; Me • 140 min</p>
-            <p>Include massaggio di coppia 50 min, sauna, frigidarium, bagno turco, Kneipp e idromassaggio.</p>
-            <p class="csf-wellness-address">Viale Aldo Moro</p>
-            <div class="csf-wellness-links"><a href="https://www.hotelgranparadiso.it/it/offerte-spa.php" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.hotelgranparadiso.it/it/you-me-relax-e-benessere-di-coppia" target="_blank" rel="noopener noreferrer">Listino / offerta originale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Gran%20Paradiso%20Hotel%20SPA%2C%20Viale%20Aldo%20Moro%2C%20San%20Giovanni%20Rotondo%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="52" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Hotel Pineta</h3>
-            <p class="csf-wellness-place">Ruvo di Puglia · circa 52 km</p>
-            <p class="csf-wellness-price">€48/persona 90 min festivi; privata €120/coppia 90 min lun–ven (verificare)</p>
-            <p>Piscina riscaldata, bagno turco, stanza del sale, tisaneria e percorsi privati. Tariffe da riconfermare.</p>
-            <p class="csf-wellness-address">Via Carlo Marx 5</p>
-            <div class="csf-wellness-links"><a href="https://www.hotelpinetaruvo.it/percorso-benessere/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Hotel%20Pineta%2C%20Via%20Carlo%20Marx%205%2C%20Ruvo%20di%20Puglia%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="54.4" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Grand Hotel Vigna Nocelli</h3>
-            <p class="csf-wellness-place">Lucera · circa 54 km</p>
-            <p class="csf-wellness-price">€59/persona SPA + pasto; €99/coppia SPA + day use</p>
-            <p>€199/coppia sabato con notte; €289 romantico con massaggio. SPA 90 min. Struttura tra Foggia e Lucera.</p>
-            <p class="csf-wellness-address">SS17 km 329</p>
-            <div class="csf-wellness-links"><a href="https://www.grandhotelvignanocelli.com/spa/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.grandhotelvignanocelli.com/it/lastminute.php" target="_blank" rel="noopener noreferrer">Listino / offerta originale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Grand%20Hotel%20Vigna%20Nocelli%2C%20SS17%20km%20329%2C%20Lucera%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="54.4" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Hotel Palace Lucera – Aquam</h3>
-            <p class="csf-wellness-place">Lucera · circa 54 km</p>
-            <p class="csf-wellness-price">€15/persona o €25/coppia • 45 min</p>
-            <p>Jacuzzi, sauna finlandese, bagno turco, doccia emozionale e tisaneria. Serenity 100 min €150/coppia con massaggio. Solarium stagionale.</p>
-            <p class="csf-wellness-address">Strada Provinciale 5</p>
-            <div class="csf-wellness-links"><a href="https://www.hotelpalacelucera.com/servizi-hotel-lucera/spa/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Hotel%20Palace%20Lucera%20%E2%80%93%20Aquam%2C%20Strada%20Provinciale%205%2C%20Lucera%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="54.5" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Malucri Resort SPA</h3>
-            <p class="csf-wellness-place">San Marco in Lamis – Borgo Celano · circa 55 km</p>
-            <p class="csf-wellness-price">Prezzo su richiesta</p>
-            <p>Piscina idromassaggio riscaldata, sauna, massaggi e palestra.</p>
-            <p class="csf-wellness-address">Corso del Popolo snc</p>
-            <div class="csf-wellness-links"><a href="https://malucri.it/centro-benessere/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Malucri%20Resort%20SPA%2C%20Corso%20del%20Popolo%20snc%2C%20San%20Marco%20in%20Lamis%20%E2%80%93%20Borgo%20Celano%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="55" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e talassoterapia</span>
-            <h3>La Locanda del Carrubo</h3>
-            <p class="csf-wellness-place">Mattinata · circa 55 km</p>
-            <p class="csf-wellness-price">Prezzo su richiesta</p>
-            <p>Talassoterapia, piscina riscaldata con acqua marina, Jacuzzi, sauna, bagno turco e grotta di sale. Apertura stagionale da verificare.</p>
-            <p class="csf-wellness-address">SP53 km 4 – Località Montelci</p>
-            <div class="csf-wellness-links"><a href="https://www.lalocandadelcarrubo.it/it/benessere/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=La%20Locanda%20del%20Carrubo%2C%20SP53%20km%204%20%E2%80%93%20Localit%C3%A0%20Montelci%2C%20Mattinata%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="58.7" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Dogana Resort</h3>
-            <p class="csf-wellness-place">Molfetta · circa 59 km</p>
-            <p class="csf-wellness-price">Prezzo su richiesta</p>
-            <p>Resort sul porto storico con centro benessere; verificare disponibilità dei percorsi e formule di coppia.</p>
-            <p class="csf-wellness-address">Banchina Seminario 3</p>
-            <div class="csf-wellness-links"><a href="https://doganaresort.it/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://doganaresort.it/contatti/" target="_blank" rel="noopener noreferrer">Info / listino originale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Dogana%20Resort%2C%20Banchina%20Seminario%203%2C%20Molfetta%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="64.4" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Tusiano Concept</h3>
-            <p class="csf-wellness-place">San Severo · circa 64 km</p>
-            <p class="csf-wellness-price">€35 ingresso; €65/coppia; esclusiva €100 (unità da confermare)</p>
-            <p>Percorso SPA, sauna e massaggi; consultare il listino e confermare la durata.</p>
-            <p class="csf-wellness-address">Via E. de Deo 28</p>
-            <div class="csf-wellness-links"><a href="https://tusianoconcept.it/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.tusianoconcept.it/SPA.aspx" target="_blank" rel="noopener noreferrer">Info / listino originale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Tusiano%20Concept%2C%20Via%20E.%20de%20Deo%2028%2C%20San%20Severo%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="66" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Principe Relais &amp; SPA</h3>
-            <p class="csf-wellness-place">Gravina in Puglia · circa 66 km</p>
-            <p class="csf-wellness-price">€50/persona • percorso esclusivo 90 min</p>
-            <p>Grotta del sale, bagno turco, sauna, docce, idromassaggio. Aperitivo €10/persona.</p>
-            <p class="csf-wellness-address">Via XX Settembre 8</p>
-            <div class="csf-wellness-links"><a href="https://principerelais.it/percorsi/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Principe%20Relais%20%26%20SPA%2C%20Via%20XX%20Settembre%208%2C%20Gravina%20in%20Puglia%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="66" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Palazzo Fontana – Private SPA</h3>
-            <p class="csf-wellness-place">Gravina in Puglia · circa 66 km</p>
-            <p class="csf-wellness-price">Prezzo su richiesta</p>
-            <p>Percorso privato con sauna finlandese, idromassaggio e massaggi. Possibilità di soggiorno e buoni regalo.</p>
-            <p class="csf-wellness-address">Via Fontana la Stella 13–15</p>
-            <div class="csf-wellness-links"><a href="https://palazzofontana.it/private-spa/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Palazzo%20Fontana%20%E2%80%93%20Private%20SPA%2C%20Via%20Fontana%20la%20Stella%2013%E2%80%9315%2C%20Gravina%20in%20Puglia%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="68.4" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Park Hotel Elizabeth</h3>
-            <p class="csf-wellness-place">Bitonto – Mariotto · circa 68 km</p>
-            <p class="csf-wellness-price">€89/persona a notte nel weekend (offerta da confermare)</p>
-            <p>SPA Basic 60 min, sauna, bagno turco, percorso Kneipp, idromassaggio e docce. Offerta con mezza pensione; verificare validità e kit.</p>
-            <p class="csf-wellness-address">Tenuta Quarto di Palo</p>
-            <div class="csf-wellness-links"><a href="https://www.parkhotelelizabeth.it/spa" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.parkhotelelizabeth.it/promozioni" target="_blank" rel="noopener noreferrer">Info / listino originale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Park%20Hotel%20Elizabeth%2C%20Tenuta%20Quarto%20di%20Palo%2C%20Bitonto%20%E2%80%93%20Mariotto%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="72" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Le Ginestre SPA &amp; Wellness</h3>
-            <p class="csf-wellness-place">Vieste · circa 72 km</p>
-            <p class="csf-wellness-price">Prezzo su richiesta</p>
-            <p>Sauna bio, bagno turco, idromassaggio, piscina interna e trattamenti. Apertura stagionale 2027 da confermare.</p>
-            <p class="csf-wellness-address">Località Mandrione</p>
-            <div class="csf-wellness-links"><a href="https://www.hotelginestre.it/centro-benessere-a-vieste/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Le%20Ginestre%20SPA%20%26%20Wellness%2C%20Localit%C3%A0%20Mandrione%2C%20Vieste%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="72" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>White Hotel</h3>
-            <p class="csf-wellness-place">Vieste · circa 72 km</p>
-            <p class="csf-wellness-price">Prezzo su richiesta</p>
-            <p>Sauna, bagno turco, idromassaggio anche con acqua salata riscaldata e massaggi. Verificare stagione.</p>
-            <p class="csf-wellness-address">Via Italia 2</p>
-            <div class="csf-wellness-links"><a href="https://www.whitehotel.it/it/benessere-white-hotel.php" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=White%20Hotel%2C%20Via%20Italia%202%2C%20Vieste%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="72" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Hotel Delle More</h3>
-            <p class="csf-wellness-place">Vieste · circa 72 km</p>
-            <p class="csf-wellness-price">Prezzo su richiesta</p>
-            <p>Sauna, bagno turco, vasca idromassaggio, trattamenti e massaggi. Apertura 2027 non ancora confermata.</p>
-            <p class="csf-wellness-address">Località Sant&#39;Andrea – Lungomare Europa</p>
-            <div class="csf-wellness-links"><a href="https://www.hoteldellemorevieste.com/centro-benessere/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Hotel%20Delle%20More%2C%20Localit%C3%A0%20Sant&#39;Andrea%20%E2%80%93%20Lungomare%20Europa%2C%20Vieste%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="72" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>The Cave Suites &amp; SPA</h3>
-            <p class="csf-wellness-place">Vieste · circa 72 km</p>
-            <p class="csf-wellness-price">Prezzo su richiesta</p>
-            <p>Sauna, doccia sensoriale, vasca e trattamenti; verificare disponibilità e stagione.</p>
-            <p class="csf-wellness-address">Via Pietro Giannone 32</p>
-            <div class="csf-wellness-links"><a href="https://www.thecavevieste.it/hotel-spa-foggia/hotel-con-centro-benessere-vieste-foggia.html" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=The%20Cave%20Suites%20%26%20SPA%2C%20Via%20Pietro%20Giannone%2032%2C%20Vieste%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="72" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Hotel Mediterraneo</h3>
-            <p class="csf-wellness-place">Vieste · circa 72 km</p>
-            <p class="csf-wellness-price">Prezzo su richiesta</p>
-            <p>Bagno turco, sauna, idromassaggio e palestra. Apertura stagionale da verificare.</p>
-            <p class="csf-wellness-address">Via Madonna della Libera 46</p>
-            <div class="csf-wellness-links"><a href="https://mediterraneo-hotel.it/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Hotel%20Mediterraneo%2C%20Via%20Madonna%20della%20Libera%2046%2C%20Vieste%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="72" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Pizzomunno Vieste Palace Hotel</h3>
-            <p class="csf-wellness-place">Vieste · circa 72 km</p>
-            <p class="csf-wellness-price">Prezzo su richiesta</p>
-            <p>Sauna, Jacuzzi riservabile per coppie, massaggio e aromaterapia. Stagione 2027 da confermare.</p>
-            <p class="csf-wellness-address">Lungomare Enrico Mattei</p>
-            <div class="csf-wellness-links"><a href="https://hotelpizzomunno.it/centro-benessere/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Pizzomunno%20Vieste%20Palace%20Hotel%2C%20Lungomare%20Enrico%20Mattei%2C%20Vieste%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="73.6" data-kind="termale">
-            <span class="csf-wellness-tag">Terme naturali</span>
-            <h3>Terme di Castelnuovo della Daunia</h3>
-            <p class="csf-wellness-place">Castelnuovo della Daunia · circa 74 km</p>
-            <p class="csf-wellness-price">Bagno termale €20/cura; fango + bagno €30/cura</p>
-            <p>Cure termali in vasca singola, fangoterapia e trattamenti specifici; sono prestazioni terapeutiche, non ingresso SPA di coppia. Confermare stagione e prenotazione.</p>
-            <p class="csf-wellness-address">Contrada Crocella</p>
-            <div class="csf-wellness-links"><a href="https://www.termedicastelnuovo.com/listino/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Terme%20di%20Castelnuovo%20della%20Daunia%2C%20Contrada%20Crocella%2C%20Castelnuovo%20della%20Daunia%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="73.9" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Hotel Adria</h3>
-            <p class="csf-wellness-place">Rodi Garganico · circa 74 km</p>
-            <p class="csf-wellness-price">Prezzo su richiesta</p>
-            <p>Bagno ai sali del Mar Morto, idromassaggio, sauna, Kneipp, bagno turco, stanza del sale e massaggi. Stagione da confermare.</p>
-            <p class="csf-wellness-address">Via delle More snc</p>
-            <div class="csf-wellness-links"><a href="https://www.hoteladria.it/centro-benessere/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://spapuglia.it/centro-benessere/" target="_blank" rel="noopener noreferrer">Info / listino originale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Hotel%20Adria%2C%20Via%20delle%20More%20snc%2C%20Rodi%20Garganico%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="73.9" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Hotel Residence Tramonto</h3>
-            <p class="csf-wellness-place">Rodi Garganico · circa 74 km</p>
-            <p class="csf-wellness-price">Prezzo su richiesta</p>
-            <p>Sauna, bagno turco, doccia sensoriale e trattamenti. Apertura stagionale da confermare.</p>
-            <p class="csf-wellness-address">Lungomare di Via Trieste 85</p>
-            <div class="csf-wellness-links"><a href="https://www.hoteltramonto.it/it/centro-benessere-rodi-garganico.html" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Hotel%20Residence%20Tramonto%2C%20Lungomare%20di%20Via%20Trieste%2085%2C%20Rodi%20Garganico%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="76.4" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Hotel Morcavallo</h3>
-            <p class="csf-wellness-place">Peschici · circa 76 km</p>
-            <p class="csf-wellness-price">Prezzo su richiesta</p>
-            <p>Sauna, bagno turco, vasca idroterapica, cromoterapia e massaggi. Apertura stagionale da confermare.</p>
-            <p class="csf-wellness-address">Via Spiaggia</p>
-            <div class="csf-wellness-links"><a href="https://www.hotelmorcavallo.com/il-centro-benessere.html" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Hotel%20Morcavallo%2C%20Via%20Spiaggia%2C%20Peschici%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="76.4" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Elaia SPA – Maritalia Hotel Club Village</h3>
-            <p class="csf-wellness-place">Peschici · circa 76 km</p>
-            <p class="csf-wellness-price">Prezzo su richiesta</p>
-            <p>Sauna, bagno turco, doccia cromoterapica, Kneipp, mini piscina idromassaggio e massaggi. Resort stagionale: apertura 2027 da confermare.</p>
-            <p class="csf-wellness-address">Località Baia di Peschici</p>
-            <div class="csf-wellness-links"><a href="https://www.maritalia.it/spa-elaia.html" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Elaia%20SPA%20%E2%80%93%20Maritalia%20Hotel%20Club%20Village%2C%20Localit%C3%A0%20Baia%20di%20Peschici%2C%20Peschici%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="82.7" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>Hi Hotel Bari</h3>
-            <p class="csf-wellness-place">Bari · circa 83 km</p>
-            <p class="csf-wellness-price">€79/coppia • aperitivo in SPA esclusiva 50 min</p>
-            <p>Sauna, idromassaggio, doccia cromoterapica, relax, tisana e aperitivo. Fascia 21–22:30, prenotazione almeno 48 ore prima.</p>
-            <p class="csf-wellness-address">Via Don Guanella 15/L</p>
-            <div class="csf-wellness-links"><a href="https://hihotelbari.com/offerte/aperitivo-in-spa-o-29" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Hi%20Hotel%20Bari%2C%20Via%20Don%20Guanella%2015%2FL%2C%20Bari%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="csf-wellness-card" data-distance="82.7" data-kind="spa">
-            <span class="csf-wellness-tag">SPA e benessere</span>
-            <h3>The Nicolaus Hotel</h3>
-            <p class="csf-wellness-place">Bari · circa 83 km</p>
-            <p class="csf-wellness-price">Tariffe da confermare • prenotazione online non disponibile al controllo</p>
-            <p>Piscina riscaldata, sauna, bagno turco, massaggi e relax. Verificare apertura con l&#39;hotel; non presentare offerte inattive come prenotabili.</p>
-            <p class="csf-wellness-address">Via C.A. Ciasca 27</p>
-            <div class="csf-wellness-links"><a href="https://www.thenicolaushotel.com/wellness-in-hotel" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.thenicolaushotel.com/prenota-percorso-benessere" target="_blank" rel="noopener noreferrer">Info / listino originale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=The%20Nicolaus%20Hotel%2C%20Via%20C.A.%20Ciasca%2027%2C%20Bari%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
-          </article>
+    <button id="csf-wellness" type="button" aria-haspopup="dialog" aria-controls="csf-wellness-panel">
+      <span class="spa-flower" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M16 25C8 25 3 19 3 11c8 0 13 7 13 14Zm0 0c8 0 13-6 13-14-8 0-13 7-13 14ZM11 14c0-4 2-8 5-11 3 3 5 7 5 11M6 28h20"/></svg></span>
+      <span class="spa-button-title">Terme &amp; SPA<small>194 luoghi di benessere</small></span>
+      <span class="spa-arrow" aria-hidden="true">→</span>
+    </button>
+    <dialog id="csf-wellness-panel" aria-labelledby="spa-title">
+      <div class="spa-bar">
+        <strong id="spa-title">Terme &amp; SPA</strong>
+        <button type="button" id="spa-audio" aria-pressed="false" aria-label="Ascolta Tempo per noi"><span aria-hidden="true">♫</span> <span>Ascolta</span></button>
+        <button type="button" id="spa-close" aria-label="Chiudi Terme e SPA" autofocus>×</button>
+      </div>
+      <div class="spa-body">
+        <div class="spa-hero">
+          <h2>Tempo<br>per <em>noi</em></h2>
+          <p>A te, il mio posto<br>preferito.</p>
         </div>
-      </section>
-    </details>
+        <div id="spa-message" role="status" hidden></div>
+        <div class="spa-tools">
+          <div class="spa-query">
+            <label><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="spa-search" type="search" aria-label="Cerca per luogo, comune o servizio" placeholder="Cerca un luogo" autocomplete="off"></label>
+            <select id="spa-range" aria-label="Distanza massima da Cerignola"><option value="115">Distanza</option><option value="0">In città</option><option value="25">Entro 25 km</option><option value="50">Entro 50 km</option><option value="75">Entro 75 km</option><option value="100">Entro 100 km</option></select>
+          </div>
+          <div class="spa-choices" role="group" aria-label="Filtra le strutture">
+            <button type="button" data-choice="all" aria-pressed="true">Tutte</button>
+            <button type="button" data-choice="terme" aria-pressed="false">Terme</button>
+            <button type="button" data-choice="spa" aria-pressed="false">SPA</button>
+            <button type="button" data-choice="hotel" aria-pressed="false">Hotel</button>
+            <button type="button" data-choice="suite" aria-pressed="false">Suite</button>
+            <button type="button" data-choice="centro" aria-pressed="false">Trattamenti</button>
+            <button type="button" data-choice="couple" aria-pressed="false">Per due</button>
+            <button type="button" data-choice="priced" aria-pressed="false">Con prezzo</button>
+            <button type="button" data-choice="saved" aria-pressed="false"><span aria-hidden="true">♡</span> Salvate</button>
+          </div>
+          <div class="spa-meta"><strong id="spa-count" aria-live="polite"></strong><button type="button" id="spa-clear" hidden>Azzera filtri</button></div>
+          <p class="spa-note">Fino a 115 km in linea d’aria da Cerignola, tra i centri dei comuni. Per il tragitto su strada apri Indicazioni.</p>
+        </div>
+        <div class="csf-wellness-grid"></div>
+        <div class="spa-empty" hidden><p></p><button type="button">Mostra tutte</button></div>
+        <button id="spa-more" type="button" hidden>Mostra altre strutture</button>
+        <div class="spa-foot">Fonti consultate il 2 gennaio 2027. Verifica prezzi, apertura e disponibilità prima di partire. Distanze da <a href="https://github.com/marcolardera/geocoding-comuni" target="_blank" rel="noopener noreferrer">geocoding-comuni</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>.</div>
+      </div>
+    </dialog>
     <div class="csf-home-options">
     <details id="csf-discovery-options" class="csf-discovery-options"><summary><span class="csf-options-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="17" r="2" fill="currentColor"/></svg></span><span class="csf-options-copy"><strong>Quando e dove</strong><small id="csf-options-status">Tutte le date · Tutte le zone</small></span><span class="csf-options-chevron" aria-hidden="true">⌄</span></summary><div class="csf-options-body">
     <section class="agenda-panel" aria-label="Agenda degli eventi e date future">
@@ -3314,6 +2933,385 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
   <script src="event-moderation.js?v=1"></script>
   <!-- Avvia il lettore locale prima degli SDK esterni. -->
   <script src="event-page.js?v=74"></script>
+  <script>
+  // Guida locale indipendente dall'archivio degli eventi.
+  // Distanze fra centri comunali con Haversine (R=6371 km) su geocoding-comuni
+  // 0ba9b28982a6bb15818e817c9eda6d1588210c1a, © OpenStreetMap contributors.
+  (function(){
+    const openButton=document.getElementById("csf-wellness");
+    const panel=document.getElementById("csf-wellness-panel");
+    const by=selector=>panel.querySelector(selector);
+    const query=by("#spa-search"),range=by("#spa-range"),grid=by(".csf-wellness-grid");
+    const empty=by(".spa-empty"),more=by("#spa-more"),clear=by("#spa-clear");
+    const kinds={terme:"Terme",hotel:"Soggiorno e benessere",spa:"SPA",suite:"Suite e relax",centro:"Trattamenti"};
+    const places=[
+      {"name":"Grieco Business & SPA Hotel","town":"Cerignola","category":"hotel","url":"https://www.griecohotel.it/spa/","details":"Un percorso da riservare in coppia, con vasche per due, sauna, bagno turco e docce emozionali.","address":"Corso Scuola Agraria 13","phone":"0885422581","links":[["Percorso","https://www.griecohotel.it/opening-spa/"]],"km":0,"couple":true,"path":true},
+      {"name":"B&B Piazza Duomo · White Suite Idro","town":"Cerignola","category":"suite","url":"https://www.bbpiazzaduomocerignola.it/white-suite-idro/","details":"Camera doppia con vasca idromassaggio privata a pochi passi dal Duomo.","address":"Via San Francesco d’Assisi 3","phone":"3388792594","km":0},
+      {"name":"Bubble Nights · Villa Bautier","town":"Cerignola","category":"suite","url":"https://bubblenights.it/puglia-villa-bautier-buono-regalo-infrasettimanale/","details":"Una notte tra gli ulivi in una bolla trasparente, con vasca esterna riscaldata e colazione.","price":"Buono per due 265 € da domenica a giovedì. Escluse festività e settimane speciali, dal 30 dicembre al 6 gennaio compresi.","address":"Contrada Quarto","phone":"0458000741","km":0,"couple":true},
+      {"name":"Sublime Centro Olistico Estetico","town":"Cerignola","category":"centro","url":"https://www.centrolisticoesteticosublime.it/","details":"Massaggi californiani, hawaiani e con pietre calde.","price":"Massaggio californiano 120 € per 60 min o 180 € per 90 min.","address":"Via Magenta 16","phone":"3466745096","km":0},
+      {"name":"Villa Pesce 1820","town":"Canosa di Puglia","category":"hotel","url":"https://villapesce1820.com/la-spa/","details":"Sauna, bagno turco, cascata di ghiaccio e piscina idromassaggio. Si possono aggiungere massaggi in coppia e aperitivo.","price":"90 min condivisi a 45 € (quota da confermare). In esclusiva, 100 € a persona di giorno per 90 min o 70 € di sera per 60 min.","address":"SS93 km 19","phone":"08831927880","links":[["Listino SPA","https://villapesce1820.com/wp-content/uploads/2025/10/spa1.png"],["Massaggi","https://villapesce1820.com/wp-content/uploads/2025/10/spa2.png"]],"km":14.9,"couple":true,"path":true},
+      {"name":"Principe Boemondo Room","town":"Canosa di Puglia","category":"suite","url":"https://www.principeboemondoroom.it/","details":"La camera Boemondo I d’Antiochia dispone di una vasca idromassaggio privata e si affaccia sulla città.","address":"Corso San Sabino 92","phone":"08831916340","km":14.9},
+      {"name":"Hotel Resort Novelli","town":"Orta Nova","category":"hotel","url":"https://www.hotelresortnovelli.it/home.html","details":"Centro benessere, palestra e sauna. Alcune camere hanno una vasca idromassaggio al posto della doccia.","address":"SS16 km 695+132","phone":"0885787432","km":17.37},
+      {"name":"Giardino degli Ulivi Resort","town":"Trinitapoli","category":"hotel","url":"https://www.giardinoulivi.com/spa-wellness/","details":"Percorso con bagno turco e idromassaggio, una sosta per la tisana e la possibilità di aggiungere un massaggio.","address":"SP 61, km 0,500","phone":"0883630022","km":18.85,"path":true},
+      {"name":"Terme Margherita · Acqua di Sale","town":"Margherita di Savoia","category":"terme","url":"https://termemargherita.it/spa-acqua-di-sale/","details":"Il Grand Hotel Terme affianca la SPA con acque termali, hammam e massaggi di coppia. Verifica le aperture stagionali di SPA e stabilimento.","address":"Via Garibaldi 1","phone":"0883656888","links":[["Hotel e terme","https://termemargherita.it/"]],"km":24.2,"couple":true,"path":true},
+      {"name":"Borgo San Barbato · Vitas SPA","town":"Lavello","category":"hotel","url":"https://sanbarbatoresort.com/home/spa-pool/vitas-spa/","details":"In 90 minuti si passa dal Rasul alla stanza del sale, dalla cascata di ghiaccio alla grande vasca idromassaggio. Kit incluso, dai 16 anni su appuntamento.","address":"SS 93 km 53,300","phone":"0972816011","km":26.02},
+      {"name":"Moma Hotel Wellness & SPA","town":"Lavello","category":"hotel","url":"https://www.momahotel.eu/categoria-prodotto/spa/","details":"Il percorso Cluny unisce sauna, docce profumate e piscina con idromassaggio e cascata cervicale.","price":"45 € per il percorso benessere.","address":"Via Enrico Fermi 2","phone":"097286415","km":26.02,"path":true},
+      {"name":"Spathodea","town":"Barletta","category":"spa","url":"https://www.spathodea.it/","details":"Percorso Kneipp, sauna, bagno turco e idromassaggio. Si può scegliere tra area condivisa e SPA privata.","address":"Via Rosario Livatino 40","phone":"08831958250","km":32.96},
+      {"name":"Hotel dei Cavalieri","town":"Barletta","category":"hotel","url":"https://www.hoteldeicavalieri.net/pacchetti/pacchetti/","details":"SPA 60 min, sauna, bagno turco, idromassaggio, docce e tisana. Pacchetti su disponibilità.","price":"70 € a persona con pranzo o cena. Soggiorno romantico a 110 € a persona con mezza pensione.","address":"Via Foggia 40","phone":"0883571461","km":32.96,"couple":true,"path":true},
+      {"name":"VinsLounge","town":"Barletta","category":"hotel","url":"https://vinslounge.it/benessere-spa/","details":"Il B&B abbina il soggiorno al percorso Romano con piscina idromassaggio, tisana e lettini. Chiedi dove si svolge il percorso.","price":"Una notte per due con colazione e percorso a 150 €, con massaggio a 200 €.","address":"Via del Duomo 5","phone":"0883390788","km":32.96,"couple":true,"package":true},
+      {"name":"Suite 88","town":"Barletta","category":"suite","url":"https://www.suite88.it/","details":"Una SPA per due con idromassaggio, doccia sensoriale e lettini riscaldati. Si può anche pernottare.","address":"Via Santa Marta 88","phone":"3289726806","km":32.96,"couple":true,"path":true},
+      {"name":"Calmamente","town":"Barletta","category":"centro","url":"https://www.calmamentebenessere.it/trattamenti/","details":"Percorsi che abbinano SPA e massaggio, con trattamenti personalizzati su prenotazione.","address":"Via degli Ulivi 3","phone":"0883891225","km":32.96,"path":true},
+      {"name":"Anirbas SPA","town":"Andria","category":"spa","url":"https://www.anirbasesteticaebenessere.com/spa-per-adulti","details":"Zona umida riservata, kit con accappatoio e telo, tisana in area relax.","address":"Via La Specchia 26","phone":"3271081853","links":[["Galleria","https://www.anirbasesteticaebenessere.com/centro-benessere"]],"km":33.35},
+      {"name":"Campi Elisi Resort","town":"Andria","category":"hotel","url":"https://campielisiresort.it/spa/","details":"SPA nella roccia con piscina riscaldata, sauna finlandese, bagno turco e sala massaggi.","address":"Contrada Zagaria","phone":"0883883018","km":33.35,"path":true},
+      {"name":"Il Falco · Camera Federico","town":"Andria","category":"suite","url":"https://bbilfalco.com/federico.html","details":"Una camera con sauna e vasca idromassaggio private vicino a Castel del Monte.","address":"Contrada San Vittore, Viale dei Pini","phone":"3208081155","km":33.35},
+      {"name":"Lama di Luna · Biomasseria","town":"Andria","category":"suite","url":"https://www.lamadiluna.com/it/rooms","details":"La Family Suite Masseria ha una sauna privata. La Deluxe offre una minipiscina e una terrazza panoramica.","price":"Family Suite Masseria da 390 € a notte, Deluxe da 410 € a notte.","address":"Contrada Lama di Luna, Montegrosso","phone":"0883569505","km":33.35},
+      {"name":"Quarto di Monte Suite & Spa","town":"Andria","category":"suite","url":"https://quartodimontesuite.com/","details":"Soggiorno con Elysian SPA nella zona di Castel del Monte. Chiedere alla struttura i servizi inclusi nella camera.","address":"Viale Residenziale, Castel del Monte","phone":"3284165802","km":33.35,"path":true},
+      {"name":"Villa Vittoria Relais","town":"Venosa","category":"hotel","url":"https://www.bebconpiscinavenosa.it/","details":"Una sauna finlandese in legno con doccia dedicata e una piscina esterna con solarium sulle colline del Vulture.","address":"SP 10","phone":"3773886177","km":34.49,"path":true},
+      {"name":"Residenze Romano SPA","town":"Foggia","category":"spa","url":"https://www.residenzeromano.it/centro-benessere-spa/","details":"Sauna, cascate cervicali, bagno turco e idromassaggio. Due ingressi con prosecco e due massaggi di 30 min a 130 €, o 170 € in esclusiva.","price":"28 € lun–gio, 35 € ven–dom e festivi. In due con prosecco 69 € nei feriali o 79 € nei weekend. In esclusiva da 109 € lun–gio mattina.","address":"Via Eolo 2","phone":"3290311705","km":36.96,"couple":true},
+      {"name":"Hotel Bella Napoli","town":"Foggia","category":"hotel","url":"https://www.bellanapolihotel.com/spa/","details":"90 min privati, piscina interna adulti, sauna, bagno turco, doccia sensoriale, drink di benvenuto e day use.","address":"Via Callisto Azzariti 26/28","phone":"0881720916","km":36.96,"couple":true,"path":true},
+      {"name":"UP Hotel SPA","town":"Foggia","category":"hotel","url":"https://spahotelup.it/up-spa/","details":"Due idromassaggi, sauna, bagno turco e docce. Il percorso privato di 90 minuti include prosecco e frutta.","price":"60 min condivisi a 35 € (quota da confermare). SPA privata per due a 129 € per 60 min o 149 € per 90 min.","address":"Via Trieste 14","phone":"0881721599","km":36.96,"couple":true,"path":true},
+      {"name":"Residenza Ricci & SPA","town":"Foggia","category":"suite","url":"https://www.residencepetrone.it/copia-di-l-appartamento-1","details":"Appartamento per due con sauna e vasca idromassaggio a lume di candela. Possibilità di allestimento romantico.","address":"Via Amicangelo Ricci 47","phone":"3463354567","km":36.96,"couple":true,"path":true},
+      {"name":"Aura · Non Conventional Relax","town":"Foggia","category":"centro","url":"https://www.centroauraaps.com/i-nostri-servizi-e-corsi","details":"Trattamenti manuali shiatsu e ayurvedici, riflessologia plantare e corsi di yoga.","address":"Via Alfonso Torelli 4","phone":"3286225384","km":36.96},
+      {"name":"Beauty Center Foggia","town":"Foggia","category":"centro","url":"https://beautycenterfoggia.it/prodotto/massaggi/","details":"Massaggi parziali o completi, anche con candela o con tecniche ayurvediche.","price":"Da 20 a 270 € a seconda del trattamento o del ciclo scelto.","address":"Via Camporeale km 1,2","phone":"0881206731","km":36.96},
+      {"name":"Hotel Cicolella · Aurea Benessere","town":"Foggia","category":"centro","url":"https://hotelcicolella.it/aurea-benessere/","details":"Massaggi anche di coppia, scrub al sale rosa e trattamenti per viso e corpo. Saletta per una tisana dopo il massaggio.","price":"Golden Relax per due a 90 € per 30 min o 125 € per 60 min.","address":"Viale XXIV Maggio 60","phone":"0881566111","links":[["Listino PDF","https://hotelcicolella.it/wp-content/uploads/2026/12/Golden_Wellness_Collection.pdf"]],"km":36.96,"couple":true},
+      {"name":"Hotel Terme di Rapolla","town":"Rapolla","category":"terme","url":"https://www.termedirapolla.it/","details":"Relax abbina fango e bagno oppure idromassaggio a trattamenti inalatori e a un massaggio di 30 minuti. Verifica il periodo di apertura.","price":"Pacchetto Relax a 75 €. Sinfonia, due notti con pensione completa, a 400 €. Conferma il numero di ospiti incluso.","address":"Via Melfi 170","phone":"0972760113","links":[["Pacchetti","https://www.termedirapolla.it/pacchetti/"]],"km":37.41},
+      {"name":"Maiorano Boutique Hotel","town":"Manfredonia","category":"hotel","url":"https://www.hotelmaiorano.it/wellness-spa/","details":"Piscina con idromassaggio, sauna e bagno turco. Ingresso su prenotazione dai 18 anni.","price":"35 € a persona per 90 min, 50 € con aperitivo o 70 € con cena. Notte benessere a 190 € a coppia.","address":"Viale Eunostides 20","phone":"08841952256","km":40.11,"couple":true,"path":true},
+      {"name":"Regiohotel Manfredi Wellness","town":"Manfredonia","category":"hotel","url":"https://regiohotel.it/it/benessere","details":"Vasca riscaldata, sauna, vapore, stanza del sale, docce emozionali e area relax con tisane.","address":"SP58 km 12","phone":"0884530122","promo":{"until":"2027-01-10","text":"Epifania, 6–10 gennaio 2027. Due notti con cene, SPA di 90 min e massaggio o Zerobody a 189 € a persona, tassa esclusa. Solo maggiorenni in SPA.","url":"https://regiohotel.it/it/promo/epifania-in-centro-benessere-e-spa-con-cena-in-puglia"},"km":40.11,"path":true},
+      {"name":"Relais del Corso","town":"Manfredonia","category":"suite","url":"https://www.relaisdelcorsomanfredonia.it/","details":"Suite con idromassaggio in un palazzo del centro storico. La struttura offre anche la colazione in camera.","address":"Corso Manfredi 33","phone":"3492951293","km":40.11},
+      {"name":"Unica Wellness","town":"Manfredonia","category":"centro","url":"https://unicawellness.it/Massaggi-e-head-spa-a-Manfredonia-11","details":"Rituale Head SPA con scrub e massaggio a testa, collo e spalle. Disponibili anche buoni regalo.","address":"Via Luigi Allegato 92/94","phone":"0884596321","km":40.11},
+      {"name":"Grand Hotel Garden","town":"Barile","category":"hotel","url":"https://www.grandhotelgarden.com/","details":"Sauna, bagno turco e idromassaggio in hotel. I trattamenti si concordano con il personale.","address":"SS 93 km 75, località Giardino","phone":"0972761533","km":40.2,"path":true},
+      {"name":"Honey SPA","town":"Ripacandida","category":"spa","url":"https://www.honeyspa.org/","details":"Una SPA tra gli alveari del Vulture, con grotta di sale, bagno giapponese, sauna e trattamenti al miele.","price":"Pacchetto Bureau a 189 € con una notte in matrimoniale e un ingresso alla grotta. Verifica quanti ospiti sono inclusi.","address":"Via Raffaele Ciriello 32","phone":"3914067385","km":41.9},
+      {"name":"Ognissanti SPA","town":"Trani","category":"spa","url":"https://ognissanti.eu/spa/","details":"Percorsi riservati di giorno e di sera, hammam, cromoterapia, massaggi per due e suite sul porto.","address":"Via Banchina al Porto 6/8","phone":"08831750000","km":43.19,"couple":true},
+      {"name":"Sun Store SPA","town":"Trani","category":"spa","url":"https://sunstorespa.it/negozio/privatespa/percorso-gold-spa/","details":"Sauna, bagno turco, idromassaggio e due massaggi di 50 min. Luxury aggiunge trattamenti esfolianti o viso. Conferma la data prima di acquistare.","price":"Gold a 210 € per due, circa 140 min. Luxury da 260 € per due, circa 180 min.","phone":"3475024317","links":[["Luxury","https://sunstorespa.it/negozio/privatespa/percorso-luxury-spa-2/"],["Listino","https://sunstorespa.it/listino-prezzi/"]],"km":43.19,"couple":true},
+      {"name":"Fabris Palace · Love Room","town":"Trani","category":"suite","url":"https://www.fabrispalace.it/fabrispalace/index.php?page=rooms&room_id=9","details":"Camera con ingresso indipendente, doccia doppia e minipiscina privata.","address":"Vico II Cambio 6","phone":"0883500109","km":43.19},
+      {"name":"Palazzo Dogali · Camera 1","town":"Trani","category":"suite","url":"https://palazzodogali.it/camere/camera-1","details":"Vasca idromassaggio e bagno turco in una suite privata al piano terra.","address":"Vico Dogali 1","phone":"0883780013","km":43.19,"path":true},
+      {"name":"Volpe e Uva Winesuites & Spa","town":"Trani","category":"suite","url":"https://www.volpeuva.it/it/","details":"La suite scavata nel tufo ospita una minipiscina, un bagno turco e un camino.","address":"Via Casale 1","phone":"3791918419","km":43.19,"path":true},
+      {"name":"Tenuta Vigna del Noce","town":"Corato","category":"hotel","url":"https://tenutavignadelnoce.it/percorso-benessere/","details":"Sauna, vapore e doccia con cromoterapia. SPA e massaggi si prenotano a parte, con supplemento sul soggiorno.","address":"SP 30 per Castel del Monte, km 4","phone":"0802227155","km":44.59,"path":true},
+      {"name":"Imperial Suite Corato","town":"Corato","category":"suite","url":"https://imperialsuitecorato.it/","details":"Una pausa di qualche ora oppure una notte in suite con idromassaggio, prosecco e colazione.","price":"Da 99 € a coppia per il giorno, da 180 € a coppia con pernottamento. Tariffe variabili.","address":"Via Einaudi 16","phone":"3927774758","km":44.59,"couple":true},
+      {"name":"Rubino Suite & Luxury Private SPA","town":"Corato","category":"suite","url":"https://imperialsuitecorato.it/imperial-suite-rubino-spa-rubino-suite-e-luxury-private-spa","details":"Una SPA a uso esclusivo per coppie o piccoli gruppi, anche con pernottamento.","address":"Via Rosa Taddei 46","phone":"3927774758","km":44.59,"couple":true,"path":true},
+      {"name":"Relais dei Normanni · Palace San Michele","town":"Monte Sant’Angelo","category":"hotel","url":"https://www.hotelrelaisdeinormanni.it/it/hotel-benessere-gargano-puglia.html","details":"Il centro comune ai due hotel offre piscina riscaldata, getti cervicali, saune e bagno turco. Si può richiedere la SPA privata serale.","price":"Per gli ospiti maggiorenni, 75 min a 15 € a persona. Kit facoltativo a 12 €. Esclusiva serale a parte.","address":"Via Raffaele Ciuffreda snc","phone":"0884565653","links":[["Palace Hotel","https://www.palacehotelsanmichele.it/it/centro-welness-puglia.html"],["Day SPA","https://www.palacehotelsanmichele.it/it/7116-pacchetti-day-spa.html"]],"km":49.32,"path":true},
+      {"name":"Le Dimore di Mariuccia","town":"Monte Sant’Angelo","category":"suite","url":"https://www.ledimoredimariuccia.it/","details":"In contrada San Pasquale, vicino a Manfredonia, la villa offre un solarium con idromassaggio vista mare. Percorso SPA come servizio aggiuntivo.","address":"Contrada San Pasquale","phone":"3939498361","km":49.32,"path":true},
+      {"name":"Altheeis Spa & Relax","town":"Bisceglie","category":"spa","url":"https://www.altheeis.it/","details":"Due ore in esclusiva tra sauna, vapore, idromassaggio e cascata cervicale. Variante con massaggio di coppia.","price":"Per due persone, 120 min a 200 € oppure 250 € con massaggio.","address":"Vico Interno Labirinto 6","phone":"3395651828","km":50.34,"couple":true},
+      {"name":"Hotel Villa · 4Emotions","town":"Bisceglie","category":"hotel","url":"https://hotelvilla.it/spa-4emotions/","details":"SPA per un massimo di quattro persone, con bagno turco, idromassaggio e docce tropicale e scozzese. Conferma le tariffe aggiornate prima di prenotare.","address":"Viale La Testa 2","phone":"0803980031","links":[["Listino hotel 2025","https://hotelvilla.it/listino-prezzi/"],["Massaggi 2023","https://hotelvilla.it/wp-content/uploads/2023/10/listino-prezzi-massaggi-4emotions-2023.pdf"]],"km":50.34,"path":true},
+      {"name":"Hotel Baia dei Faraglioni","town":"Mattinata","category":"hotel","url":"https://www.apuliabaiadeifaraglioni.it/servizi-extra","details":"Percorso Kneipp, stanza del sale, docce emozionali, bagno turco, sauna e fontana di ghiaccio. Massaggi disponibili.","address":"Litoranea Mattinata–Vieste km 16","phone":"0884322111","km":51.11},
+      {"name":"La Locanda del Carrubo","town":"Mattinata","category":"hotel","url":"https://www.lalocandadelcarrubo.it/it/benessere/","details":"Talassoterapia, piscina riscaldata con acqua marina, Jacuzzi, sauna, bagno turco e grotta di sale. Apertura stagionale da verificare.","address":"SP53 km 4 – Località Montelci","phone":"0884550276","km":51.11,"path":true},
+      {"name":"Torre Santamaria Resort","town":"Mattinata","category":"hotel","url":"https://www.torresantamaria.it/piscina-torresantamaria-mattinata/","details":"Zona benessere in piscina con sedute idromassaggio e cascata cervicale. Chiedi alla struttura il periodo di apertura.","address":"Contrada Funni 25","phone":"3791249465","km":51.11},
+      {"name":"Gran Paradiso Hotel SPA","town":"San Giovanni Rotondo","category":"hotel","url":"https://www.hotelgranparadiso.it/it/offerte-spa.php","details":"Accesso anche agli esterni. Idropiscina, percorso Kneipp e docce sensoriali. You & Me aggiunge sauna, bagno turco e frigidarium.","price":"Acqua a 26 € a persona per 60 min. You & Me a 179 € a coppia per 140 min, massaggio di 50 min incluso.","address":"Viale Aldo Moro","phone":"0882452846","links":[["You & Me","https://www.hotelgranparadiso.it/it/you-me-relax-e-benessere-di-coppia"],["Percorsi","https://www.hotelgranparadiso.it/it/percorsi-benessere.php"]],"km":51.18,"couple":true,"path":true},
+      {"name":"Hotel Pineta · Manaar Urban SPA","town":"Ruvo di Puglia","category":"hotel","url":"https://www.hotelpinetaruvo.it/percorso-benessere/","details":"SPA privata per due con piscina idromassaggio riscaldata, lettini e angolo tisane. Cuffia obbligatoria.","price":"90 min per due a 120 € da lunedì a venerdì, 150 € nei weekend e festivi.","address":"Via Carlo Marx 5","phone":"0803611578","km":51.62,"couple":true,"path":true},
+      {"name":"Alibi Suites","town":"Ruvo di Puglia","category":"suite","url":"https://alibisuites.it/","details":"Area relax con sauna a infrarossi e vasca idromassaggio. È separata dalle suite e va prenotata.","address":"Piazza Giovanni Bovio 26","phone":"3716241857","km":51.62,"path":true},
+      {"name":"Rubis Relais & SPA","town":"Ruvo di Puglia","category":"suite","url":"https://casarubis.com/rubis-relais-spa/","details":"Sauna e idromassaggio riservati agli ospiti del relais nel centro storico.","address":"Via Francesco Salamone 5","phone":"3478173304","km":51.62,"path":true},
+      {"name":"Suite San Rocco","town":"Ruvo di Puglia","category":"suite","url":"https://www.suitesanrocco.it/lasuite-it","details":"Un solo soggiorno alla volta, con accesso riservato alla SPA e sauna a infrarossi.","address":"Via Fanfulla 15","phone":"3505744462","km":51.62,"path":true},
+      {"name":"Tenuta Corigliano","town":"Rignano Garganico","category":"hotel","url":"https://www.tenutacorigliano.com/it/spa.html","details":"SPA affacciata sulla piscina, con percorso Kneipp, sauna, idromassaggio, doccia emozionale e bagno turco.","address":"SS Pedegarganica km 8","phone":"0882227035","km":52.7,"path":true},
+      {"name":"Grand Hotel Vigna Nocelli","town":"Lucera","category":"hotel","url":"https://www.grandhotelvignanocelli.com/spa/","details":"Tra Foggia e Lucera, percorso di 90 min con bagno romano, saune, idromassaggio, Kneipp e tisaneria.","price":"Relax Day a 59 € a persona. Day use con SPA a 99 € a coppia. Conferma date e condizioni.","address":"SS17 km 329","phone":"0881548109","links":[["Offerte","https://www.grandhotelvignanocelli.com/it/lastminute.php"]],"km":54.14,"couple":true,"path":true},
+      {"name":"Hotel Palace Lucera · Aquam","town":"Lucera","category":"hotel","url":"https://www.hotelpalacelucera.com/servizi-hotel-lucera/spa/","details":"Jacuzzi, sauna finlandese, bagno turco e doccia con cascata. Sono disponibili anche rituali più lunghi per due.","price":"45 minuti a 15 € a persona o 25 € a coppia.","phone":"0881371456","links":[["Listino PDF","https://www.hotelpalacelucera.com/wp-content/uploads/sites/256/2026/12/Listino_Benessere.pdf"]],"km":54.14,"couple":true,"path":true},
+      {"name":"Malucri Resort · La Principessa Dolce Bruna","town":"San Marco in Lamis","category":"hotel","url":"https://malucri.it/pacchetto-you-me/","details":"A Borgo Celano, il pacchetto You & Me unisce 60 minuti di SPA con piscina riscaldata, sauna e vapore a un massaggio di coppia di 40 minuti.","price":"169 € per due, kit incluso. Solo maggiorenni, su prenotazione.","address":"Corso del Popolo 80, Borgo Celano","phone":"3331771644","km":54.35,"couple":true,"path":true},
+      {"name":"La Grotta di Suonn’ Suonn’","town":"Calitri","category":"suite","url":"https://www.lagrottadisuonnsuonn.it/","details":"In una grotta di tufo del centro storico, la suite ha una SPA privata con piscina idromassaggio, sauna finlandese e angolo tisane.","address":"Via Alfonso del Re 45","phone":"3928799162","km":56.32,"path":true},
+      {"name":"Vicolo 72 · Luxury 46","town":"Calitri","category":"suite","url":"https://vicolo72.it/luxury46/","details":"La suite ha una SPA privata separata dalla camera, con sauna finlandese, idromassaggio e parete di sale.","price":"Day use a 210 € a coppia dalle 15:30 a mezzanotte, escluso il sabato. Soggiorno standard 280 € a coppia, 330 € nelle date speciali.","phone":"3358393873","km":56.32,"couple":true,"path":true},
+      {"name":"Dogana Resort","town":"Molfetta","category":"hotel","url":"https://doganaresort.it/spa-wellness/","details":"Il percorso inizia con sapone nero e scrub marino e continua con bagno di vapore, sauna finlandese e docce emozionali.","address":"Banchina Seminario 3","phone":"0803978089","links":[["Contatti","https://doganaresort.it/contatti/"]],"km":58.75,"path":true},
+      {"name":"Tusiano Concept","town":"San Severo","category":"spa","url":"https://tusianoconcept.it/","details":"Area benessere con sauna, ingressi di coppia, massaggi e Head SPA.","price":"Ingresso 35 € singolo o 65 € per due. Formula Exclusive 100 €.","address":"Via E. de Deo 28","phone":"0882335245","links":[["Percorsi","https://www.tusianoconcept.it/SPA.aspx"]],"km":64.22,"couple":true},
+      {"name":"Miryam House · Suite Versace","town":"San Severo","category":"suite","url":"https://miryamhouse.com/suite","details":"Suite per due con letto rotondo e vasca idromassaggio con luci colorate nel bagno privato.","address":"Via Teresa Masselli 104","phone":"3288983972","km":64.22,"couple":true},
+      {"name":"Vistazzurra","town":"Giovinazzo","category":"suite","url":"https://www.vistazzurragiovinazzo.com/","details":"Una delle camere dà accesso alla SPA privata con piccola piscina idromassaggio e doccia cromoterapica.","address":"Via Lecce 56","phone":"3756144142","km":65.13,"path":true},
+      {"name":"Hammam Qui Si Sana","town":"Gravina in Puglia","category":"spa","url":"https://www.hammamquisisana.it/service-page/percorso-cupido","details":"Il pacchetto Cupido unisce hammam nelle grotte, massaggio, piscina salina e aperitivo a un soggiorno con colazione.","price":"460 € per due, percorso di 3 ore e pernottamento inclusi.","address":"Via Piaggio 1","phone":"3295967027","links":[["Listino PDF","https://www.hammamquisisana.it/wp-content/uploads/2023/12/massaggi.pdf#page=4"]],"km":66.14,"couple":true},
+      {"name":"Principe Relais & Spa","town":"Gravina in Puglia","category":"hotel","url":"https://principerelais.it/percorsi/","details":"Il Percorso da Principe riserva la SPA agli ospiti della prenotazione. Include grotta del sale, idromassaggio e sauna.","price":"Percorso esclusivo di 90 min a 50 € a persona, kit incluso.","address":"Via XX Settembre 8","phone":"0809140330","km":66.14,"path":true},
+      {"name":"San Nicola Room","town":"Gravina in Puglia","category":"hotel","url":"https://www.sannicolaroom.it/about-3-6","details":"Camera e percorso di coppia con massaggio di 30 minuti. Il percorso si svolge presso il vicino Hammam Qui Si Sana.","address":"Via San Nicola 6","phone":"3935124678","km":66.14,"package":true,"couple":true},
+      {"name":"Palazzo Fontana · Private SPA","town":"Gravina in Puglia","category":"hotel","km":66.14,"url":"https://palazzofontana.it/private-spa/","address":"Via Fontana la Stella 13–15","phone":"0809266839","details":"SPA privata con sauna finlandese e vasca idromassaggio. Sono disponibili massaggi e buoni regalo.","price":"Percorso di 50 min a 30 €. Chiedi quante persone sono incluse nel prezzo.","path":true},
+      {"name":"Agriturismo Petrilli","town":"Flumeri","category":"hotel","url":"https://www.petrilli.it/centro-benessere-spa/","details":"Sauna finlandese, vasca idromassaggio e bagni di fieno. I trattamenti usano olio, miele e vino prodotti dalla stessa azienda.","address":"Via Scampata","phone":"0825443319","km":66.28,"path":true},
+      {"name":"Park Hotel Elizabeth","town":"Bitonto","category":"hotel","url":"https://www.parkhotelelizabeth.it/promozioni/pacchetto-elizabeth--117","details":"A Mariotto, un soggiorno in mezza pensione con SPA di 60 minuti tra sauna, Kneipp, vapore e idromassaggio.","price":"Pacchetto weekend a 89 € a persona per notte in doppia, su disponibilità.","address":"SP 89 Mariotto–Mellitto, km 11,30","phone":"0803756983","links":[["Offerte","https://www.parkhotelelizabeth.it/promozioni"]],"km":68.51,"path":true},
+      {"name":"Grand Hotel Biffy","town":"Ariano Irpino","category":"hotel","url":"https://www.grandhotelbiffy.it/suite-junior/","details":"Nella Junior Suite la mini SPA è divisa in due ambienti, con vasca idromassaggio, cromoterapia e chaise longue.","address":"Via Cardito, località Torana","phone":"0825828682","km":68.99,"path":true},
+      {"name":"Hotel Incontro","town":"Ariano Irpino","category":"hotel","url":"https://www.hotelincontro.it/wellness-spa/","details":"Nel percorso privato Twin SPA si alternano bagno turco e idromassaggio, con bollicine e dolci nell’area relax.","price":"Twin SPA a 80 € a coppia su prenotazione.","address":"Via Nazionale Manna","phone":"0825891857","km":68.99,"couple":true,"path":true},
+      {"name":"Amada Beauty & Spa","town":"Apricena","category":"spa","url":"https://amadabeautyandspa.wordpress.com/spa/","details":"Percorso di 90 minuti con sauna finlandese, bagno turco, idromassaggio e doccia emozionale. Minimo due persone. Opzione con massaggio di 30 minuti.","address":"Via Cristoforo Colombo 17","phone":"3313142731","km":69.25,"couple":true},
+      {"name":"Centro SPA Venere","town":"Potenza","category":"centro","url":"https://www.centrospavenere.it/","details":"Centro estetico e olistico. Per i trattamenti di viso e corpo e per i massaggi contatta la struttura mentre il sito è in aggiornamento.","address":"Via Mohandas Gandhi 32","phone":"097146640","km":70.13},
+      {"name":"Valle d’Oro Experience","town":"Vico del Gargano","category":"centro","url":"https://www.campingvalledoro.it/valle-doro-experience","details":"A San Menaio, area riservata con lettini e idromassaggio riscaldato all’aperto. Informati sul supplemento per l’accesso.","address":"Via Aia del Cervone, San Menaio","phone":"0884991580","km":70.61},
+      {"name":"Luxury Suite 123","town":"Palo del Colle","category":"suite","url":"https://www.luxurysuite123.it/la-suite/8","details":"Idromassaggio in camera, doccia emozionale e angolo tisane. Si può scegliere tra poche ore e pernottamento.","price":"Fino a 6 ore per due a 120 €, esclusi sabato e festivi. Soggiorno da 160 € a coppia da lunedì a giovedì.","address":"Corso Garibaldi 123","phone":"3461026040","km":70.91,"couple":true},
+      {"name":"Vincent Suite","town":"Palo del Colle","category":"suite","url":"https://vincentsuite.it/","details":"B&B con vasca idromassaggio in camera. Verificare quale suite la include al momento della prenotazione.","address":"Via Venezia 17","phone":"3791797036","km":70.91},
+      {"name":"Hotel Aurora","town":"Vieste","category":"hotel","url":"https://www.hotelauroravieste.com/it/hotel-con-centro-benessere-mare-puglia.html","details":"Centro benessere in hotel con sauna, doccia emozionale e vasca idromassaggio.","address":"Piazza Santa Maria delle Grazie 1","phone":"0884708001","km":72.54,"path":true},
+      {"name":"Hotel Mediterraneo","town":"Vieste","category":"hotel","url":"https://mediterraneo-hotel.it/servizi/","details":"SPA con idromassaggio, sauna e bagno turco. La struttura dispone anche di una palestra.","address":"Via Madonna della Libera 46","phone":"0884707025","km":72.54,"path":true},
+      {"name":"Hotel delle More","town":"Vieste","category":"hotel","url":"https://www.hoteldellemorevieste.com/centro-benessere/","details":"Sauna, bagno turco e idromassaggio. Possibilità di prenotare la SPA in esclusiva con prosecco e aperitivo.","address":"Località Sant’Andrea, Lungomare Europa","phone":"0884701445","links":[["Listino PDF","https://www.hoteldellemorevieste.com/wp-content/uploads/2026/05/Listino-Centro-benessere-hotel_delle_more.pdf"]],"km":72.54,"path":true},
+      {"name":"Le Ginestre Family Wellness Hotel","town":"Vieste","category":"hotel","url":"https://www.hotelginestre.it/centro-benessere-a-vieste/","details":"Sauna bio ai profumi di montagna, bagno turco, idromassaggio e trattamenti della beauty farm.","address":"Località Mandrione","phone":"0884707663","km":72.54,"path":true},
+      {"name":"Pizzomunno Vieste Palace Hotel","town":"Vieste","category":"hotel","url":"https://hotelpizzomunno.it/centro-benessere/","details":"Angolo riservato con idromassaggio per due, massaggi e rituali aromatici. Verifica le date della stagione.","address":"Lungomare Enrico Mattei km 1","phone":"0884708741","km":72.54,"couple":true},
+      {"name":"The Cave Rooms & SPA","town":"Vieste","category":"hotel","url":"https://www.thecavevieste.it/hotel-spa-foggia/hotel-con-centro-benessere-vieste-foggia.html","details":"Sauna, doccia emozionale e idromassaggio, con una zona dove riposare dopo i trattamenti.","address":"Via Pietro Giannone","phone":"0884931784","km":72.54,"path":true},
+      {"name":"Viestemare Resort & SPA","town":"Vieste","category":"hotel","url":"https://www.viestemare.it/it/servizi.php","details":"Piscina esterna panoramica, idromassaggi, sauna, bagno turco e docce emozionali. Massaggi su prenotazione.","address":"Località Molinella 15","phone":"0884702702","km":72.54,"path":true},
+      {"name":"White Hotel","town":"Vieste","category":"hotel","url":"https://www.whitehotel.it/it/benessere-white-hotel.php","details":"Piccola SPA in hotel con sauna, idromassaggio e una scelta di massaggi.","address":"Viale Italia 2","phone":"0884701326","km":72.54,"path":true},
+      {"name":"B&B Relais Viesti","town":"Vieste","category":"suite","url":"https://www.charmevieste.com/relais-viesti","details":"Le suite Cristalda e Angelina hanno un balcone e una vasca idromassaggio in camera.","address":"Viale XXIV Maggio 12","phone":"3485107369","km":72.54},
+      {"name":"EVO Suite & SPA","town":"Vieste","category":"suite","url":"https://evosuitevieste.com/","details":"In un antico frantoio, SPA privata con piscina interna riscaldata, getti idromassaggio e cromoterapia.","address":"Via Uria 7","phone":"3286843303","km":72.54,"path":true},
+      {"name":"Il Trappeto Relais","town":"Vieste","category":"suite","url":"https://www.charmevieste.com/il-trappeto-relais","details":"Suite scavate nella roccia con piscina interna o vasca idromassaggio, secondo la camera scelta.","address":"Via Santa Croce 64","phone":"3485107369","km":72.54},
+      {"name":"Lenoir Resort","town":"Vieste","category":"suite","url":"https://www.charmevieste.com/lenoir-resort","details":"Suite con piscina idromassaggio privata integrata nel soggiorno, in centro a Vieste.","address":"Via Cesare Battisti 75","phone":"3485107369","km":72.54},
+      {"name":"Manoli Luxury Rooms","town":"Vieste","category":"suite","url":"https://beb.it/manoliluxuryrooms/it/","details":"Camere in attico con vasca idromassaggio privata e sedute ergonomiche.","address":"Viale Italia 12","phone":"3505940273","km":72.54},
+      {"name":"Una Volta Sul Mare","town":"Vieste","category":"suite","url":"https://unavoltasulmare.com/it/una-volta-sul-mare","details":"Casa nel centro storico con SPA privata in camera. Vasca di pietra per due, bagno di vapore e doccia sensoriale.","price":"Da 150 € a notte per l’alloggio. Supplemento di 20 € a notte per ogni ospite oltre il secondo.","phone":"3494339321","km":72.54,"couple":true,"path":true},
+      {"name":"Bouganville Hill Resort · Magadì SPA","town":"Picerno","category":"hotel","url":"https://www.hotelbouganville.it/pacchetti/fuga-relax-basilicata","details":"Il pacchetto di coppia abbina piscina, bagno turco e percorso Kneipp a un massaggio con oli caldi di 30 minuti.","price":"184 € a persona con SPA, massaggio, cena di tre portate, notte e colazione. Bevande escluse.","address":"SP 83","phone":"0971991084","km":73.09,"couple":true,"path":true},
+      {"name":"Dimora Cagnazzi","town":"Altamura","category":"hotel","url":"https://www.dimoracagnazzi.it/bed-breakfast-altamura-zona-benessere/","details":"Nella zona benessere ci sono vasca idromassaggio riscaldata, sauna e area relax. Accesso su richiesta con il soggiorno.","address":"Strada Comunale Esterna San Tommaso 3","phone":"3516125335","km":73.16,"path":true},
+      {"name":"Elementi B&B · Terra Fuoco","town":"Altamura","category":"suite","url":"https://elementibnb.it/","details":"La camera Terra Fuoco ha una veranda, una vasca idromassaggio e una sauna privata.","address":"Via Tina Laudati 29, scala A","phone":"3791334957","km":73.16,"path":true},
+      {"name":"Iris Luxury Suite","town":"Altamura","category":"suite","url":"https://www.bebirisaltamura.com/luxury-suite.html","details":"Nella suite ricavata in un edificio storico, la vasca idromassaggio ha luci per la cromoterapia.","address":"Via Bisanzio Filo 39","phone":"3499821408","km":73.16},
+      {"name":"Frontemare Hotel Village & SPA","town":"Rodi Garganico","category":"hotel","url":"https://frontemarepuglia.it/","details":"Villaggio sul mare con SPA. Verifica direttamente con la struttura i trattamenti e le date di apertura.","address":"Via Belvedere","phone":"0884965579","km":73.84,"path":true},
+      {"name":"Hotel Residence Adria","town":"Rodi Garganico","category":"hotel","url":"https://spapuglia.it/centro-benessere/","details":"Percorso Kneipp, grotta del sale, bagno turco con luci colorate e piscina con sali del Mar Morto.","address":"Via delle More snc","phone":"0884917040","links":[["Hotel","https://www.hoteladria.it/centro-benessere/"]],"km":73.84,"path":true},
+      {"name":"Hotel Residence Tramonto","town":"Rodi Garganico","category":"hotel","url":"https://www.hoteltramonto.it/it/centro-benessere-rodi-garganico.html","details":"Sauna finlandese, doccia emozionale, bagno turco e zona relax con mosaici e ceramiche di Vietri.","address":"Lungomare di Via Trieste 85","phone":"0884965368","km":73.84,"path":true},
+      {"name":"Terme di Castelnuovo della Daunia","town":"Castelnuovo della Daunia","category":"terme","url":"https://www.termedicastelnuovo.com/listino/","details":"Stabilimento per cure termali con fanghi e bagni in vasca singola. Chiedi i requisiti e prenota prima di partire.","price":"Singola prestazione termale a 20 € per il bagno, 30 € con fango. Tariffe per cure, senza accesso a una SPA.","address":"Contrada Crocella","phone":"0881559766","km":73.93},
+      {"name":"Biolea Benessere","town":"Gesualdo","category":"spa","url":"https://www.bioleabenessere.it/percorsibenessere/relax/","details":"Il percorso Relax comprende sauna, bagno turco, doccia emozionale e zona con chaise longue. Kit di benvenuto incluso.","price":"60 minuti a 25 € a persona o 45 € a coppia.","address":"Via Colonne","phone":"3533535499","km":74.99,"couple":true},
+      {"name":"Hotel Morcavallo","town":"Peschici","category":"hotel","url":"https://www.hotelmorcavallo.com/il-centro-benessere.html","details":"Vasca per idroterapia, sauna e bagno turco. Si possono abbinare massaggi e trattamenti estetici.","address":"Via Spiaggia","phone":"0884964005","km":76.63,"path":true},
+      {"name":"Maritalia Hotel Club Village · Elaia SPA","town":"Peschici","category":"hotel","url":"https://www.maritalia-peschici.it/","details":"Sauna, bagno turco, percorso Kneipp, minipiscina idromassaggio e massaggi. Verifica le date di apertura stagionale.","address":"Località Valle Clavia","phone":"0884360003","links":[["Elaia SPA","https://www.maritalia.it/spa-elaia.html"]],"km":76.63,"path":true},
+      {"name":"Valtur Baia del Gusmay · Tramontana Wellness","town":"Peschici","category":"hotel","url":"https://www.valturbaiadelgusmay.com/wellness.html","details":"Tra le dune di Manacore, area benessere vista mare con massaggi, yoga e trattamenti con campane tibetane.","address":"Località Manacore, SP52 km 14","phone":"0884911046","km":76.63},
+      {"name":"B&B Maison Grace","town":"Peschici","category":"suite","url":"https://www.bebmaisongrace.it/Default.asp","details":"Suite con terrazza affacciata sul centro storico e vasca idromassaggio in camera. Al secondo piano senza ascensore.","address":"Via Magenta 12","phone":"3711097552","km":76.63},
+      {"name":"Max Luxury Suite","town":"Peschici","category":"suite","url":"https://www.maxluxurysuite.it/it/suites.html","details":"Le suite dispongono di idromassaggio privato accanto alla vetrata panoramica. Le camere Deluxe hanno la doccia a getti.","address":"Valle dello Schiaffo","phone":"3495856847","km":76.63},
+      {"name":"Giubileo Maison","town":"Pignola","category":"hotel","url":"https://www.giubileomaison.it/spa/","details":"Una piscina coperta di 160 m² nel bosco di Rifreddo, con sauna finlandese e bagno turco aromatico.","address":"SS 92, zona turistica Rifreddo","phone":"0971479910","km":77.47,"path":true},
+      {"name":"Scialla sul Lago · Beer SPA","town":"Pignola","category":"suite","url":"https://www.sciallasullago.it/tariffe-glampingbeerspa/","details":"Glamping a due sul lago del Pantano. Si può aggiungere un bagno privato in tinozza riscaldata a legna, con luppolo e malto.","price":"245 € a coppia per una notte con colazione. Beer SPA esclusiva a 65 € in più per il soggiorno.","address":"Via Stantiera","phone":"3249955475","km":77.47,"couple":true},
+      {"name":"Balneum Rooms & SPA","town":"Mirabella Eclano","category":"hotel","url":"https://balneumitalia.it/percorsi-benessere-e-relax/","details":"Sauna bio e vasca idromassaggio per due su prenotazione. Si può aggiungere un massaggio rilassante al soggiorno.","price":"Massaggio relax abbinato alla camera a 30 € per 30 minuti o 55 € per 50 minuti.","address":"Via Capuozzo 41","phone":"3889009749","km":79.29,"couple":true,"path":true},
+      {"name":"Orsini Resort Suite & SPA","town":"Mirabella Eclano","category":"hotel","url":"https://www.orsiniresort.it/","details":"La SPA offre quattro vasche con getti diversi, sauna, bagno turco e una tisaneria. Tra i pacchetti per due c’è anche la cena con cucina a vista.","price":"Emotional a 450 € per due, con suite Deluxe e 2 ore di SPA. Love con cena a 600 € per due.","address":"Via dell’Alambicco","phone":"0825449786","km":79.29,"couple":true,"path":true},
+      {"name":"Radici Resort","town":"Mirabella Eclano","category":"hotel","url":"https://mastroberardinoexperience.it/spa-experience","details":"Un’ora tra tepidarium, bagno turco e docce tropicali e scozzesi. L’esperienza è prenotabile da due a otto persone.","price":"SPA Experience a 50 €. Verifica il totale per il gruppo.","address":"Contrada Corpo di Cristo, località Piano Pantano","phone":"0825431293","km":79.29,"couple":true,"path":true},
+      {"name":"Masseria Avellaneta · Casanatura","town":"San Marco la Catola","category":"centro","url":"https://agriturismoavellaneta.it/","details":"Centro benessere nella masseria biologica dei Monti Dauni, vicino al lago di Occhito. Verifica in anticipo quali attività sono disponibili.","address":"Contrada Avellaneta","phone":"3472749067","km":79.96},
+      {"name":"Hammam Farah · Villa Camilla","town":"Bari","category":"spa","url":"https://hammamfarah.it/percorso/hammam/25","details":"Tepidarium, calidarium e piscina Mille e una Notte, con sapone e scrub da applicare in autonomia. Per maggiori di 16 anni.","address":"Via Salvatore Matarrese 21","phone":"0805045504","km":81.99},
+      {"name":"Samadhi Spa & Hair","town":"Bari","category":"spa","url":"https://www.samadhi.it/spa-day.html","details":"Con il percorso SPA Relax si può stare accanto al camino e immergersi nella minipiscina idromassaggio privata.","price":"SPA Relax a 70 € a persona o 140 € per due.","address":"Via Principe Amedeo 283","phone":"3510302318","km":81.99,"couple":true},
+      {"name":"Bra Hotel · Bra SPA","town":"Bari","category":"hotel","url":"https://www.brahotel.com/bra-spa/","details":"Un’ora con piscina riscaldata, sauna, vapore e docce sensoriali. Chiedere il costo aggiornato dell’uso in esclusiva.","address":"Via Abate Giacinto Gimma 35","phone":"0802443160","links":[["Listino PDF","https://www.brahotel.com/wp-content/uploads/2026/03/spa-informativa-ita.pdf#page=1"]],"km":81.99,"path":true},
+      {"name":"Hi Hotel Bari","town":"Bari","category":"hotel","url":"https://www.hihotelbari.com/hotel-bari-wellness","details":"SPA in esclusiva con sauna, doccia cromoterapica, vasca idromassaggio e angolo tisane.","price":"Per due, aperitivo e 50 min di SPA privata con kit a 79 €. Dalle 21 alle 22.30, da prenotare almeno 48 ore prima.","address":"Via Don Guanella 15/L","phone":"0805026815","links":[["Aperitivo","https://hihotelbari.com/offerte/aperitivo-in-spa-o-29"]],"km":81.99,"couple":true,"path":true},
+      {"name":"Hotel Parco dei Principi","town":"Bari","category":"hotel","url":"https://parcodeiprincipibari.it/addio-stress-di-coppia/","details":"La proposta per due abbina un percorso benessere al massaggio antistress di 50 minuti. Verificare la disponibilità del pacchetto.","address":"Via Vito Vasile 3","phone":"0805394811","km":81.99,"couple":true},
+      {"name":"Terranobile Metaresort","town":"Bari","category":"hotel","url":"https://terranobile.it/spa/","details":"Percorso Oasi di 60 minuti in esclusiva con sauna, bagno turco e idromassaggio. Si possono aggiungere colazione o aperitivo.","address":"Via Bitritto 101","phone":"0805053081","km":81.99,"path":true},
+      {"name":"The Nicolaus Hotel","town":"Bari","category":"hotel","url":"https://www.thenicolaushotel.com/prenota-percorso-benessere","details":"Percorso di 60 minuti dai 16 anni, con cuffia obbligatoria. La disponibilità va verificata per telefono.","price":"30 € a persona per gli ospiti esterni.","address":"Via Cardinale Agostino Ciasca 27","phone":"0805682111","km":81.99},
+      {"name":"VIS Urban Suites & Spa","town":"Bari","category":"hotel","url":"https://www.visurbansuites.com/vis-spa/","details":"Sauna, bagno turco, doccia cromoterapica e piscina con lettini idromassaggio nel centro di Bari.","address":"Via Sagarriga Visconti 35","phone":"0809198834","km":81.99,"path":true},
+      {"name":"Villa Romanazzi Carducci","town":"Bari","category":"hotel","url":"https://www.villaromanazzi.com/it/wellness-location/termale/","details":"Il centro benessere dell’hotel comprende sauna finlandese, bagno turco e vasca idromassaggio.","address":"Via Giuseppe Capruzzi 326","phone":"0809184704","km":81.99,"path":true},
+      {"name":"Harmonies BnB","town":"Bari","category":"suite","url":"https://www.harmoniespuglia.it/","details":"A Palese, una camera con idromassaggio che si può richiedere già pronto all’arrivo.","address":"Vicolo II Modugno, Palese","phone":"3274107762","km":81.99},
+      {"name":"Palazzo Italia Suites & Apartments","town":"Bari","category":"suite","url":"https://www.palazzoitaliasuite.it/","details":"A pochi minuti a piedi dalla stazione, alcune suite dispongono di una sauna o di una vasca idromassaggio.","address":"Via Quintino Sella 253","phone":"3927515504","km":81.99,"path":true},
+      {"name":"Centro Benessere Venus","town":"Bari","category":"centro","url":"https://www.esteticavenusbari.it/2026/10/ritrova-il-tuo-benessere/","details":"Sauna finlandese e massaggio relax, anche per due. Verificare in quale sede si svolge l’esperienza.","address":"Via Orfeo Mazzitelli 260","phone":"3461556251","km":81.99,"couple":true,"path":true},
+      {"name":"Estesia","town":"Bari","category":"centro","url":"https://www.estesiabari.com/benessere-di-coppia/","details":"Rituali di coppia con massaggi ayurvedici, bagno di vapore indiano e trattamento viso.","price":"Rituale di coppia Luxury di 180 min a 400 €.","address":"Viale della Repubblica 113","phone":"0805020710","km":81.99,"couple":true,"path":true},
+      {"name":"Hotel Dolomiti","town":"Castelmezzano","category":"hotel","url":"https://hoteldolomiticastelmezzano.com/wellness-e-spa/","details":"Tra le Dolomiti Lucane si può scegliere un bagno a due o un percorso con hammam, sauna, doccia emozionale e idromassaggio.","price":"Love SPA con Jacuzzi 20 min a 70 € a coppia. Dolomiti in Armonia 80 min a 80 € a persona.","address":"Via Michele Volini 19","phone":"0971288425","links":[["Listino PDF","https://hoteldolomiticastelmezzano.com/wp-content/uploads/2023/05/menu_spa_dolomiti_A4_WEB.pdf"]],"km":82.61,"couple":true,"path":true},
+      {"name":"Palazzo Novecento","town":"Cassano delle Murge","category":"suite","url":"https://palazzo-novecento.com/","details":"In centro, una suite con terrazza, sauna e idromassaggio riservati agli ospiti.","address":"Piazza Giuseppe Garibaldi 54","phone":"3467905926","km":83.86},
+      {"name":"L’Antica Loggia · La Marchesa","town":"San Marco dei Cavoti","category":"suite","url":"https://www.lanticaloggia.it/domande-frequenti","details":"In una dimora storica del borgo, la camera La Marchesa ha sauna e vasca idromassaggio private.","address":"Via Mercato","phone":"3773641424","km":85.43,"path":true},
+      {"name":"ACA Suite Luxury","town":"Adelfia","category":"suite","url":"https://www.acasuiteluxuryadelfia.it/aca-suite-luxury-adelfia","details":"Suite per due con vasca idromassaggio privata in camera e spumante di benvenuto.","address":"Via Ricchetti 31","phone":"3516121323","km":86.4,"couple":true},
+      {"name":"Terme Capasso","town":"Contursi Terme","category":"terme","url":"https://www.termecapasso.it/it/parco-termale/","details":"Nel parco termale l’ingresso giornaliero comprende piscine e cascate all’aperto, spogliatoi e parcheggio.","price":"15 € a ingresso dal lunedì al venerdì. 20 € nei weekend, ponti, festivi e per tutto agosto.","address":"Via Nazionale Bagni km 100,2","phone":"0828995618","links":[["Listino PDF","https://www.termecapasso.it/source/listino-trattamenti.pdf"]],"km":88.07},
+      {"name":"Terme Cappetta","town":"Contursi Terme","category":"terme","url":"https://www.termecappetta.com/struttura_servizi/piscine-termali/listino-prezzi/","details":"La SPA con idromassaggio e cromoterapia è disponibile tutto l’anno. Le piscine termali stagionali aprono da maggio a settembre.","price":"SPA da 35 € a persona. Piscine stagionali, giornata adulti a 10 € dal lunedì al venerdì o 14 € nei weekend e festivi.","address":"SS 91 km 102, Bagni di Contursi","phone":"0828995403","km":88.07,"path":true},
+      {"name":"Terme Forlenza","town":"Contursi Terme","category":"terme","url":"https://www.termeforlenza.it/","details":"Nel parco trovi piscine termali all’aperto e idromassaggi. Chiedi le date di apertura e le formule Day SPA.","address":"SP 429a, Bagni Forlenza","phone":"0828991140","km":88.07,"path":true},
+      {"name":"Terme Rosapepe 1907","town":"Contursi Terme","category":"terme","url":"https://www.termerosapepe.com/percorso-termale/","details":"Dopo il percorso di 45 minuti, si può restare nella piscina termale coperta e nelle vasche sulfuree del parco.","price":"Online da 25 € a persona lun–gio, da 35 € ven–dom e festivi. Kit facoltativo a 12 €.","address":"Località Pruno Sottano 53","phone":"0828995663","km":88.07},
+      {"name":"Terme Vulpacchio","town":"Contursi Terme","category":"terme","url":"https://www.comune.contursiterme.sa.it/vivere-il-comune/luoghi/struttura-ricettiva/hotel-terme-vulpacchio","details":"Complesso termale in un parco lungo il fiume Sele, con sentieri e area picnic. Conferma apertura e servizi prima della visita.","address":"Località Vulpacchio, Ponte Mefita","phone":"0828791324","km":88.07},
+      {"name":"Terme del Tufaro","town":"Contursi Terme","category":"terme","url":"https://termedeltufaro.it/one-day/","details":"Benessere One Day comprende piscine termali, aperitivo e un trattamento a scelta tra massaggio di 20 minuti, fango o maschera al viso. Cuffia obbligatoria.","price":"40 € a persona ven–dom. Verifica le date di apertura del parco.","address":"Località Tufaro","phone":"0828995013","km":88.07},
+      {"name":"Tenuta Barone Resort & Spa","town":"Capurso","category":"hotel","url":"https://tenutabaroneresort.it/spa/","details":"Una SPA privata sotto le volte in pietra, con idromassaggio, sauna e bagno turco.","address":"Via Triggiano 56","phone":"0805794374","km":88.43,"path":true},
+      {"name":"Kendro Sports District","town":"Triggiano","category":"centro","url":"https://www.kendro.it/kendro/","details":"Centro sportivo con area benessere. Nella piscina ludica ci sono tre vasche, idromassaggio e una zona relax. Verificare gli accessi per la giornata.","address":"Via Giovanni Battista Pirelli","phone":"0804685112","km":88.44},
+      {"name":"Suite Santeramo","town":"Santeramo in Colle","category":"suite","url":"https://suitesanteramo.it/","details":"Cottage e Square con idromassaggio, Cathedral anche con sauna. La Fountain dispone di una SPA privata.","price":"A notte da 130 € con idromassaggio, 200 € per Cathedral e 290 € per Fountain.","address":"Via Alessandro Volta 28","phone":"3289210366","km":88.9,"path":true},
+      {"name":"Alma Resort","town":"Acquaviva delle Fonti","category":"hotel","url":"https://www.almaresort.axeleroweb.it/it/contents/il-resort","details":"Il resort segnala un centro benessere nel bosco di Curtomartino. Chiedere conferma dell’apertura della SPA e dei servizi prima di partire.","address":"Strada Provinciale per Santeramo, km 5","phone":"3938983589","km":88.94,"path":true},
+      {"name":"Vitality Urban SPA","town":"Matera","category":"spa","url":"https://vitalityurbanspa.it/","details":"Percorso per due con sauna, bagno turco, cascata di ghiaccio e idromassaggio. Nella versione privata di tre ore ci sono anche massaggio e aperitivo.","price":"Percorso di coppia di 80 min a 79 €. Formula privata di 180 min con massaggio a 300 €. Verifica la variante in prenotazione.","address":"Via delle Comunicazioni, presso Aqvaworld","phone":"08351973570","km":89.1,"couple":true},
+      {"name":"Alvino Relais","town":"Matera","category":"hotel","url":"https://alvinorelais.it/spa-e-centro-benessere-matera/","details":"Il pass SPA Day per gli ospiti comprende accesso a sauna finlandese, bagno turco, docce emozionali e piscina idromassaggio con kit di cortesia.","address":"Via Guglielmo Marconi 28","phone":"08351970600","km":89.1,"path":true},
+      {"name":"Antico Convicino Suites & SPA","town":"Matera","category":"hotel","url":"https://www.anticoconvicino.it/spa","details":"La SPA in grotta si riserva in esclusiva per coppie o piccoli gruppi. Solo per chi soggiorna, su prenotazione con qualche giorno di anticipo.","address":"Via San Pietro Caveoso 18/30","phone":"0835332669","km":89.1,"couple":true,"path":true},
+      {"name":"Aquatio Cave Luxury Hotel & SPA","town":"Matera","category":"hotel","url":"https://www.aquatiohotel.com/spa/","details":"Una piscina riscaldata tra antiche cisterne dei Sassi, con getti d’acqua, sauna e bagno turco. Si può riservare la SPA per due.","price":"60 min a 40 € lun–gio, 50 € ven–dom, ponti e festivi. Esclusiva di coppia di 60 min a 250 € o 320 € secondo il giorno.","address":"Via Conche 12","phone":"08351891014","links":[["Listino PDF","https://www.aquatiohotel.com/menu_spa.pdf"]],"km":89.1,"couple":true,"path":true},
+      {"name":"Cenobio Hotel","town":"Matera","category":"hotel","url":"https://www.cenobiohotelmatera.it/spaprivata/","details":"SPA privata nei Sassi per un massimo di otto ospiti. Piscina con cascata, sauna in cedro e doccia con cromoterapia.","price":"Pacchetto Relax di 90 minuti a 70 € a persona. Massaggio relax di coppia di 50 minuti a 170 € extra.","address":"Via Civita 10","phone":"0835331512","km":89.1,"couple":true,"path":true},
+      {"name":"Eurostars Matera La Suite","town":"Matera","category":"hotel","url":"https://www.eurostarshotels.it/eurostars-matera-la-suite/promozioni/accesso-spa.html","details":"SPA privata con piscina idromassaggio, sauna, bagno turco, doccia emozionale e lettini. Si prenota come integrazione al soggiorno.","price":"25 € per un accesso di un’ora aggiunto alla prenotazione della camera.","address":"Via Lucana 137","phone":"3425492876","km":89.1,"path":true},
+      {"name":"Locanda di San Martino · Antiche Termae Romanae","town":"Matera","category":"hotel","url":"https://www.locandadisanmartino.it/termae-romanae/","details":"Percorso ispirato ai bagni romani, tra hammam, biosauna e piscina in grotta. Solo maggiorenni, massimo 90 minuti su prenotazione.","price":"Ingresso separato dal soggiorno. Massaggio olistico extra di 50 min a 70 € a persona o 140 € a coppia.","address":"Via Fiorentini 71","phone":"0835256600","km":89.1,"couple":true,"path":true},
+      {"name":"Palazzo Gattini Luxury Hotel","town":"Matera","category":"hotel","url":"https://www.ehc.it/palazzo-gattini-matera/it/spa.html","details":"Massaggi per due nelle grotte del palazzo e piscina con cinque postazioni idromassaggio nella cisterna più grande.","address":"Piazza Duomo 13","phone":"0835334358","km":89.1,"couple":true},
+      {"name":"UNA Hotels MH Matera · Olos SPA","town":"Matera","category":"hotel","url":"https://www.unahotelsmhmatera.it/the-spa/","details":"Piscina riscaldata, getti cervicali, hammam e sette docce emozionali. Prenotazione e cuffia obbligatorie, dai 16 anni.","price":"90 min per esterni 30 € lun–ven o 35 € weekend e festivi. Per chi soggiorna 25 € o 30 €.","address":"Via Germania","phone":"0835215111","links":[["Listino PDF","https://www.unahotelsmhmatera.it/wp-content/uploads/2024/06/UNAHOTELS-MH-Matera.pdf"]],"km":89.1,"path":true},
+      {"name":"Vetera Matera · Elysium SPA","town":"Matera","category":"hotel","url":"https://www.veteramatera.com/pacchetti-spa/percorso-benessere-elysium","details":"Il percorso alterna hammam, sauna e doccia emozionale alle sale calde e fredde. Si conclude in tisaneria. Accesso anche agli esterni su prenotazione.","price":"90 minuti a 80 € a persona.","address":"Rione Vetere 28","phone":"08351670514","km":89.1,"path":true},
+      {"name":"Endea Suite Rooms & Lounge SPA","town":"Matera","category":"suite","url":"https://www.endeamatera.it/lounge-spa","details":"Lounge SPA in una grotta dei Sassi, con vasca idromassaggio. Si può richiedere un aperitivo con bollicine.","address":"Via San Vito 10","phone":"3497301296","km":89.1,"path":true},
+      {"name":"Fiorentini 22","town":"Matera","category":"suite","url":"https://www.fiorentini22.it/","details":"Nel Sasso Barisano, una casa su più livelli con una SPA privata scavata nella roccia, ampia vasca idromassaggio e zona doccia.","address":"Via Fiorentini 22","phone":"3476718962","km":89.1,"path":true},
+      {"name":"Pietre di Fiume","town":"San Giorgio del Sannio","category":"hotel","url":"https://pietredifiume.com/spa-benessere/","details":"Solo per chi soggiorna. SPA interna, massaggi e idromassaggio all’aperto. La piscina riscaldata è disponibile da giugno a settembre.","address":"Via Recupo","phone":"3287667810","km":90.41,"path":true},
+      {"name":"Casa Massima Suites & Spa","town":"Casamassima","category":"hotel","url":"https://www.casa-massima.it/it/pacchetti/","details":"Romantic Private Spa riserva la SPA per due ore. Il pacchetto Signature prevede tre ore in esclusiva, compreso un massaggio di coppia.","price":"Supplemento sul soggiorno per due di 160 € per Romantic Private Spa o 350 € per Signature.","address":"Corso Umberto I 8","phone":"3518651367","km":92.1,"couple":true,"path":true},
+      {"name":"S’Agapò Luxury Suite","town":"Casamassima","category":"suite","url":"https://www.sagaposuite.it/","details":"Una minipiscina privata riscaldata, con idromassaggio e luci, all’interno di una dimora in pietra.","address":"Via Unità 1","phone":"3773968702","km":92.1},
+      {"name":"Hotel Villa Traiano","town":"Benevento","category":"hotel","url":"https://www.villatraiano.com/spa/","details":"Sauna, bagno turco, idromassaggio e doccia emozionale sulla terrazza panoramica. La SPA si prenota in esclusiva.","price":"60 minuti in due a 70 €, oppure 60 € per gli ospiti dell’hotel.","address":"Viale dei Rettori 9","phone":"0824326241","km":94.68,"couple":true,"path":true},
+      {"name":"UNA Regina Bari · Regina SPA","town":"Noicattaro","category":"hotel","url":"https://hotelreginabari.it/benessere","details":"Tra Torre a Mare e Noicattaro, piscina con idromassaggio, hammam in pietra e massaggi di coppia.","address":"SP 57 Torre a Mare – Noicattaro","phone":"0805430907","km":94.7,"couple":true,"path":true},
+      {"name":"Karma Relax","town":"Rutigliano","category":"spa","url":"https://www.karmarelax.it/servizi/spa","details":"Mini SPA con sauna a infrarossi, idromassaggio e doccia emozionale. Il centro propone anche rituali di coppia e massaggi.","address":"Via Vitantonio De Bellis 78","phone":"0802041937","km":96.8,"couple":true},
+      {"name":"Via del Mare Apulia B&B","town":"Rutigliano","category":"suite","url":"https://www.viadelmareapuliabnb.com/it/camera/suite","details":"Nella suite la vasca idromassaggio e la sauna sono a uso privato.","address":"SP 111","phone":"3887912996","km":96.8,"path":true},
+      {"name":"Casa Minerva Suite & Relax","town":"Gioia del Colle","category":"suite","url":"https://bookonline.pro/it/property/350441","details":"La King Suite offre una vasca idromassaggio nel centro storico di Gioia del Colle.","address":"Via Minerva 37","phone":"3518018646","km":100.43},
+      {"name":"Solofra Palace Hotel & Resort","town":"Solofra","category":"hotel","url":"https://www.solofrapalacehotel.com/promozioni/lusso-per-due-in-love/","details":"Fuga a due include SPA privata di circa 90 minuti con vasca a lume di candela, sauna, bagno turco e sala del sale, oltre a cena, notte in matrimoniale e colazione.","price":"185 € a coppia o 205 € con pernottamento il sabato. Bevande escluse.","address":"Via Melito 28","phone":"0825531466","km":100.79,"couple":true,"path":true},
+      {"name":"AltaPuglia · Private SPA","town":"Turi","category":"hotel","url":"https://altapuglia.it/spa/","details":"Solo per chi soggiorna, SPA privata con sauna finlandese, bagno turco, idromassaggio, doccia emozionale e lettini.","price":"Una notte con SPA da 170 € per il pacchetto. Verificare la tariffa del venerdì.","address":"Via della Conciliazione 2","phone":"3773947483","km":101.62,"path":true},
+      {"name":"Relais Il Santissimo · Alcova dei Sensi","town":"Turi","category":"hotel","url":"https://www.ilsantissimo.it/hotel","details":"La SPA della villa seicentesca ospita sauna e idromassaggio in ambienti di pietra. Sono disponibili massaggi e trattamenti viso.","address":"SS 172, 121","phone":"0808911330","km":101.62,"path":true},
+      {"name":"Le Carasse Boutique Hotel","town":"Mola di Bari","category":"hotel","url":"https://www.lecarasse.it/day-use/","details":"Camera per la giornata, drink e percorso di 90 minuti nella SPA scavata nel tufo. Le formule Gold e Platinum aggiungono un massaggio per due.","address":"Via Giovanni Bovio 90","phone":"0804163921","km":102.32,"couple":true,"path":true},
+      {"name":"Nuvola Resort","town":"Ripabottoni","category":"hotel","url":"https://www.resortnuvola.it/percorsi-spa/","details":"Piscina interna con cromoterapia, stanza del sale, bagno turco e idromassaggio. La formula privata per due aggiunge un aperitivo a bordo piscina.","price":"Ingresso 45 € in settimana, 60 € nel weekend. Uso esclusivo per due a 120 € in settimana o 150 € nel weekend.","address":"Corso Vittorio Emanuele 18","phone":"3356554735","km":102.44,"couple":true,"path":true},
+      {"name":"La Suite del Marchese","town":"Laterza","category":"suite","url":"https://www.lasuitedelmarchese.it/it","details":"Una grotta privata scavata nel tufo ospita la vasca idromassaggio, sotto le volte del centro storico.","address":"Via San Carlo 53","phone":"3281252652","km":103.46},
+      {"name":"Grand Hotel Irpinia · Acquafidia","town":"Mercogliano","category":"hotel","url":"https://www.grandhotelirpinia.it/spa/","details":"SPA per famiglie con due biopiscine al sale rosa, hammam, saune e stanza del ghiaccio. Verifica le fasce orarie per i bambini.","address":"Via Rivarano","phone":"0825683672","km":104.57,"path":true},
+      {"name":"Casale Madonna Grande Wine Resort","town":"Campomarino","category":"hotel","url":"https://www.casalemadonnagrande.com/spa/","details":"Sauna, bagno turco, piscina idromassaggio e area relax. Sono inclusi il kit e un calice di prosecco.","price":"2 ore a 40 € a persona o mezza giornata con tagliere a 60 € a persona.","address":"Via San Leo 4","phone":"0875940044","km":105.29,"path":true},
+      {"name":"Këmarì Day Resort","town":"Campomarino","category":"centro","url":"https://kemari.it/","details":"Benessere in spiaggia con massaggi, yoga all’alba e rituali al tramonto. Chiedi il calendario stagionale.","address":"Via Francesco Crispi 85","phone":"0875940048","km":105.29},
+      {"name":"Corte Altavilla · Sibilla Thermarium SPA","town":"Conversano","category":"hotel","url":"https://www.thermariumspa.it/blog/catalogo-e-listino/","details":"Un percorso per due con bagno turco, idromassaggio e sapone nero. L’esclusiva è disponibile solo in alcune fasce.","price":"Rituale Salus Per Aquam di 90 min a 129 € a coppia. Esclusi sabato, domenica mattina e festivi.","address":"Vico Goffredo Altavilla 8","phone":"0804959668","km":107.01,"couple":true,"path":true},
+      {"name":"Hotel D’Aragona · Wadi Spa","town":"Conversano","category":"hotel","url":"https://hoteldaragona.it/shop/voucher-wadi-spa/wadi-experience/","details":"Wadi Experience dura 80 minuti e include la vasca salina, la stanza del sale, la sauna, il bagno turco e il percorso Kneipp. Chiedere l’età minima.","price":"A persona 28 € il giovedì, 40 € il sabato e la domenica.","address":"Via San Donato 5","phone":"0804952344","links":[["Listino PDF","https://hoteldaragona.it/wp-content/uploads/2026/02/Listino-Pieghevole-Wadi-26.pdf#page=2"]],"km":107.01,"path":true},
+      {"name":"Hotel Don Guglielmo","town":"Campobasso","category":"hotel","url":"https://donguglielmo.it/area-benessere/","details":"Bagno turco, sauna, idromassaggio e docce tropicali. L’accesso è separato dal soggiorno ed è aperto anche agli esterni su prenotazione telefonica.","address":"Strada Comunale Rione San Vito 15","phone":"0874418178","km":108.43,"path":true},
+      {"name":"Palazzo Cannavina · Acquavite","town":"Campobasso","category":"hotel","url":"https://www.palazzocannavina.com/servizi/","details":"Un antico caveau in pietra ospita la SPA privata con vasca idromassaggio, sauna a infrarossi e cromoterapia.","address":"Via Vittorino Cannavina 24","phone":"3934820000","km":108.43,"path":true},
+      {"name":"La Vida Wellness","town":"Termoli","category":"spa","url":"https://www.lavidawellness.it/heaven-percorso-di-coppia-con-massaggi/","details":"Heaven è un percorso riservato di due ore con due massaggi, idromassaggio, sauna, bagno turco e percorso Kneipp.","address":"Via dei Palissandri 8","phone":"0875752122","km":110.99,"couple":true},
+      {"name":"Lumia Hotel","town":"Termoli","category":"hotel","url":"https://lumiahotel.it/","details":"L’hotel in centro segnala una SPA interna. Chiedi conferma dei servizi attivi, delle tariffe e dell’accesso senza soggiorno.","address":"Corso Fratelli Brigida 102","phone":"0875730728","km":110.99,"path":true},
+      {"name":"MSCamere","town":"Termoli","category":"suite","url":"https://www.mscamere.it/offerte-speciale-sauna-relax-e-benessere_1184/","details":"L’affittacamere propone una pausa in sauna a infrarossi anche per coppie e gruppi di amici.","address":"Via Elba 5","phone":"3490667993","km":110.99,"couple":true},
+      {"name":"Monte Farella · Luxury Trullo & Spa","town":"Putignano","category":"suite","url":"https://montefarella.com/","details":"Un trullo di campagna con area benessere privata e vasca idromassaggio per un soggiorno di coppia.","address":"Strada Comunale Giampietro 38–46","phone":"3295645877","km":112.47,"couple":true},
+      {"name":"Petrantiche Albergo Diffuso","town":"Putignano","category":"suite","url":"https://www.petrantiche.it/","details":"Le dimore nel centro storico hanno dotazioni diverse. Si può scegliere una sistemazione con sauna o vasca idromassaggio.","address":"Corso Vittorio Emanuele 28","phone":"0809720081","km":112.47,"path":true},
+      {"name":"Dimora Nonna Maria Home & Spa","town":"Castellana Grotte","category":"suite","url":"https://www.dimoranonnamaria.eu/","details":"Al piano terra della dimora, SPA privata con piscina idromassaggio, cascata cervicale, sauna e doccia emozionale.","address":"Via Solferino 2","phone":"3495362958","km":114.14,"path":true},
+      {"name":"Borgobianco Resort · Unica Spa","town":"Polignano a Mare","category":"hotel","url":"https://mgallery.accor.com/it/hotels/A3J6/wellness-spa.html","details":"Piscina interna riscaldata, hammam e trattamenti che impiegano olio d’oliva, rosmarino e lavanda.","address":"Contrada Casello Cavuzzi","phone":"0802149060","km":114.51,"path":true},
+      {"name":"Cala Ponte Hotel","town":"Polignano a Mare","category":"hotel","url":"https://www.hotelcalaponte.com/it/soggiorno-benessere-polignano-a-mare/percorsi-ed-esperienze-spa","details":"Il percorso privato per due include sauna, bagno di vapore, frutta, pasticcini e prosecco.","address":"Via San Vito","phone":"0804240747","km":114.51,"couple":true,"path":true},
+      {"name":"Casetta Zio Franco","town":"Polignano a Mare","category":"hotel","url":"https://casettaziofranco.it/outside-spa/","details":"Percorso di coppia presso una SPA vicina alla struttura. Sono inclusi la piscina riscaldata, il bagno turco, la sauna e la tisaneria.","price":"90 min per due a 120 € nella SPA esterna.","address":"Via Giacomo Matteotti 34","phone":"3409830121","km":114.51,"couple":true,"package":true},
+      {"name":"Giovì Relais","town":"Polignano a Mare","category":"hotel","url":"https://www.giovirelais.com/spa-polignano-a-mare/","details":"Percorso privato di 90 minuti, con possibilità di prenotare la giornata in SPA o abbinare il pernottamento.","address":"Via Roma 26","phone":"0804251510","links":[["Listino PDF","https://www.giovirelais.com/listino_spa.pdf#page=2"]],"km":114.51,"path":true},
+      {"name":"Masseria Auraterrae","town":"Polignano a Mare","category":"hotel","url":"https://www.masseriaauraterrae.com/it/benessere-spa","details":"Sauna panoramica a botte e piscina esterna con idromassaggio affacciata sull’abbazia di San Vito. La piscina è riscaldata nei periodi più freschi.","address":"Strada Comunale Maringelli","phone":"080995566","km":114.51,"path":true},
+      {"name":"Montegrottone Nature Retreat","town":"Polignano a Mare","category":"hotel","url":"https://montegrottoneresort.com/spazi-servizi/","details":"Percorso con sauna, bagno turco e lettino Zero Body. La struttura propone anche massaggi e rituali.","address":"Contrada Fusella","phone":"0809684470","km":114.51,"path":true},
+      {"name":"Musae Relais & Spa","town":"Polignano a Mare","category":"hotel","url":"https://www.relaismusae.it/pacchetti-promozionali/day-spa-relax/","details":"Day Spa & Relax abbina 90 minuti di SPA in esclusiva a una camera diurna dalle 12 alle 20, senza pernottamento.","price":"180 € per due persone, escluso il sabato. Passaggio in suite a 80 € in più.","address":"Via Giacomo Matteotti 26","phone":"0804723982","km":114.51,"couple":true,"path":true},
+      {"name":"Pietrablu Resort & SPA","town":"Polignano a Mare","category":"hotel","url":"https://cdshotels.it/pietrablu-resort-spa/","details":"Biosauna, bagno turco, idromassaggio e massaggi. L’hotel indica un percorso incluso nei soggiorni di oltre quattro notti.","address":"Contrada Fontanelle 230","phone":"0809958870","km":114.51,"path":true},
+      {"name":"San Lorenzo Boutique Hotel · Senso SPA","town":"Polignano a Mare","category":"hotel","url":"https://www.sanlorenzoboutiquehotel.it/soggiorno-benessere-polignano-a-mare","details":"Stanza del sale, cascata di ghiaccio, vasca riscaldata, sauna e bagno turco. Quattro cabine sono dedicate ai trattamenti.","address":"SP 120, km 1/4","phone":"0808875849","km":114.51,"path":true},
+      {"name":"Suite 10 Boutique Hotel","town":"Polignano a Mare","category":"hotel","url":"https://www.suite10.it/spa/promozioni-spa/","details":"Il percorso Relax Week alterna docce sensoriali, bagno turco e parete di sale. Disponibile anche con massaggio a schiena e collo.","price":"90 min per due a 100 €, con massaggio 180 €. Da lunedì a giovedì, esclusi ponti e festività particolari.","address":"Via Conversano 53","phone":"0804249209","km":114.51,"couple":true,"path":true},
+      {"name":"Tra le Mura B&B","town":"Polignano a Mare","category":"hotel","url":"https://www.tralemura.com/it/servizi/s-p-a-per-il-tuo-benessere-020.html","details":"Il B&B propone una SPA convenzionata a pochi metri dalla struttura. Il percorso comprende bagno turco e piscina riscaldata in grotta.","price":"90 min a 60 € a persona nella SPA convenzionata.","address":"Piazza Santa Maria delle Grazie 23","phone":"3385232412","km":114.51,"package":true},
+      {"name":"Al 22 Suite & SPA","town":"Polignano a Mare","category":"suite","url":"https://www.al22suite.com/","details":"La suite Acquaroom ha sauna e vasca idromassaggio private, con vista sul mare e sul centro antico.","address":"Via Gelso I 22","phone":"3283287303","km":114.51,"path":true},
+      {"name":"Dimora Valmar","town":"Polignano a Mare","category":"suite","url":"https://dimoravalmar.it/i-servizi/","details":"L’attico dispone di un terrazzo con vista sul mare e una vasca idromassaggio riscaldata.","address":"Via Ciclopi 30","phone":"3281114348","km":114.51},
+      {"name":"Terme di Telese","town":"Telese Terme","category":"terme","url":"https://termeditelese.it/le-piscine-termali/","details":"Piscine con acqua sulfurea a circa 20–21 °C. Verifica le date della stagione e gli orari delle singole vasche.","address":"Piazza A. Minieri 1","phone":"0824976888","links":[["Contatti","https://termeditelese.it/contatti-terme-di-telese/"]],"km":114.9},
+      {"name":"Aquapetra Resort · Aqua Spa","town":"Telese Terme","category":"hotel","url":"https://www.aquapetra.com/aquaspa-pool-wellness/aqua-spa/","details":"Tra gli ulivi del Sannio, una SPA affacciata sul verde e trattamenti nel bosco o in piscina.","address":"SS Telesina 1","phone":"0824941878","km":114.9,"path":true}
+    ];
+    const savedKey="csf_wellness_saved_v1";
+    let saved=new Set();
+    try{
+      const data=JSON.parse(localStorage.getItem(savedKey)||"[]");
+      if(Array.isArray(data))saved=new Set(places.filter(p=>data.includes(p.url)).map(p=>p.url));
+    }catch(_){}
+    const normalize=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+    const cache=new Map(places.map(p=>[p,normalize([p.name,p.town,p.address,p.details,p.price,kinds[p.category]].join(" "))]));
+    let type="all",limit=12;
+    const toggles=new Set();
+    const chips=[...panel.querySelectorAll("[data-choice]")];
+    const isOption=k=>["couple","priced","saved"].includes(k);
+    const nowRome=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+    const promoActive=(p,today)=>p.promo&&today<=p.promo.until;
+    function put(parent,tag,cls,value){
+      const el=document.createElement(tag);el.className=cls;el.textContent=value||"";parent.append(el);return el;
+    }
+    function link(parent,label,href){
+      const a=put(parent,"a","",label);
+      a.href=href;
+      if(href.startsWith("https:")){a.rel="noopener noreferrer";a.target="_blank";}
+    }
+    function build(p,today){
+      const card=document.createElement("article");
+      card.className="csf-wellness-card";
+      card.dataset.distance=p.km;card.dataset.kind=p.package?"pacchetto":p.category==="terme"?"termale":p.category;
+      const top=put(card,"div","spa-topline");
+      put(top,"span","spa-kind",p.package?"Soggiorno con percorso abbinato":kinds[p.category]);
+      const heart=put(top,"button","spa-heart");
+      heart.type="button";
+      heart.innerHTML='<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 21 3.8 13C-2 6.4 6.5-.7 12 5.9 17.5-.7 26 6.4 20.2 13Z"/></svg>';
+      heart.setAttribute("aria-label","Salva "+p.name);
+      heart.setAttribute("aria-pressed",String(saved.has(p.url)));
+      heart.addEventListener("click",()=>{
+        if(saved.has(p.url))saved.delete(p.url);else saved.add(p.url);
+        try{localStorage.setItem(savedKey,JSON.stringify([...saved]));}
+        catch(_){message("Preferiti disponibili solo finché tieni aperta la pagina.");}
+        heart.setAttribute("aria-pressed",String(saved.has(p.url)));
+        if(toggles.has("saved")){
+          const i=[...grid.children].indexOf(card);
+          render();
+          (grid.children[Math.min(i,grid.children.length-1)]?.querySelector("button")||by(".spa-empty button")).focus();
+        }
+      });
+      put(card,"h3","",p.name);
+      put(card,"p","spa-place",p.town+(p.km?" · "+Math.round(p.km)+" km":" · In città"));
+      put(card,"p","spa-description",p.details);
+      const promo=promoActive(p,today);
+      if(p.price||promo)put(card,"p","spa-price",promo?p.promo.text:p.price);
+      const contact=[p.address,!p.price&&!promo?"Prezzo su richiesta":""].filter(Boolean).join(" · ");
+      put(card,"p","spa-contact",contact);
+      const links=put(card,"div","spa-links");
+      link(links,"Fonte ufficiale ↗︎",p.url);
+      const mapName=p.name.split(" · ")[0];
+      const target=[mapName,p.address,p.town,"Italia"].filter(Boolean).join(", ");
+      link(links,"Indicazioni","https://www.google.com/maps/dir/?api=1&origin=Cerignola%2C%20Italia&destination="+encodeURIComponent(target)+"&travelmode=driving");
+      if(p.phone)link(links,"Chiama","tel:+39"+p.phone);
+      for(const [label,url] of p.links||[])link(links,label+" ↗︎",url);
+      if(promo)link(links,"Epifania ↗︎",p.promo.url);
+      return card;
+    }
+    function render(append=false){
+      const today=nowRome(),terms=normalize(query.value).split(" ");
+      const filtered=places.filter(p=>p.km<=Number(range.value)&&
+        (type==="all"||type===p.category||(type==="spa"&&p.path))&&
+        (!toggles.has("couple")||p.couple)&&(!toggles.has("saved")||saved.has(p.url))&&
+        (!toggles.has("priced")||p.price||promoActive(p,today))&&terms.every(word=>cache.get(p).includes(word)));
+      chips.forEach(b=>b.setAttribute("aria-pressed",String(isOption(b.dataset.choice)?toggles.has(b.dataset.choice):type===b.dataset.choice)));
+      const start=append?grid.childElementCount:0;
+      if(!append)grid.replaceChildren();
+      grid.append(...filtered.slice(start,limit).map(p=>build(p,today)));
+      by("#spa-count").textContent=filtered.length===1?"1 struttura":filtered.length+" strutture";
+      clear.hidden=type==="all"&&!toggles.size&&!query.value&&range.value==="115";
+      empty.hidden=filtered.length!==0;
+      by(".spa-empty p").textContent=toggles.has("saved")&&!saved.size?"Tocca il cuore per salvare qui i tuoi posti preferiti.":"Nessun risultato. Prova un altro comune o allarga la distanza.";
+      more.hidden=filtered.length<=limit;
+      more.textContent="Mostra altre "+Math.min(12,Math.max(0,filtered.length-limit));
+      if(append)grid.children[start]?.querySelector("button")?.focus({preventScroll:true});
+    }
+    function filter(){limit=12;render();}
+    function reset(){
+      type="all";query.value="";range.value="115";toggles.clear();filter();
+      by(".spa-body").scrollTop=0;by('[data-choice="all"]').focus({preventScroll:true});
+    }
+    chips.forEach(b=>b.addEventListener("click",()=>{
+      const k=b.dataset.choice;
+      if(isOption(k)){if(toggles.has(k))toggles.delete(k);else toggles.add(k);}
+      else{type=k;if(k==="all")toggles.clear();}
+      filter();
+    }));
+    query.addEventListener("input",filter);
+    range.addEventListener("change",filter);
+    more.addEventListener("click",()=>{limit+=12;render(true);});
+    clear.addEventListener("click",reset);by(".spa-empty button").addEventListener("click",reset);
+    function message(text){
+      const label=by("#spa-message");label.textContent=text;label.hidden=!text;
+    }
+
+    // Il brano è locale e viene richiesto soltanto per l'ascolto nella guida.
+    const sound=by("#spa-audio");
+    let player=null,wanted=false,request=0,preference=null;
+    function paintSound(status){
+      const active=status==="playing",loading=status==="loading";
+      sound.setAttribute("aria-pressed",String(active));
+      sound.setAttribute("aria-label",(active?"Metti in pausa":loading?"Annulla avvio di":"Ascolta")+" Tempo per noi");
+      sound.lastElementChild.textContent=active?"Pausa":loading?"Annulla":"Ascolta";
+    }
+    function stop(){
+      ++request;
+      if(player)player.pause();
+      paintSound("paused");
+    }
+    async function start(){
+      if(!panel.open||document.hidden||!wanted)return;
+      const id=++request;
+      message("");paintSound("loading");
+      try{
+        if(!player){
+          const {createWellnessAudio}=await import("./ui.js?v=tempo1");
+          if(id!==request||!panel.open||document.hidden)return;
+          player=createWellnessAudio();player.hidden=true;player.id="spa-track";panel.append(player);
+          player.addEventListener("pause",()=>{if(player.paused)paintSound("paused");});
+        }
+        await player.play();
+        if(id===request)paintSound("playing");
+      }catch(err){
+        if(id!==request)return;
+        wanted=false;paintSound("paused");
+        message(err?.name==="NotAllowedError"?"Tocca Ascolta per avviare il brano.":"Audio non disponibile. Controlla la connessione e tocca Ascolta.");
+      }
+    }
+    sound.addEventListener("click",()=>{
+      preference=wanted=!wanted;
+      if(wanted)start();else stop();
+    });
+    function openGuide(){
+      if(panel.open)return;
+      message("");filter();panel.showModal();by(".spa-body").scrollTop=0;
+      panel.dispatchEvent(new Event("wellnessaudiochange"));
+      wanted=preference??(panel.dataset.musicAllowed==="true");
+      if(wanted)start();
+    }
+    function follow(){
+      if(location.hash==="#terme-spa")openGuide();
+      else if(panel.open)panel.close();
+    }
+    openButton.addEventListener("click",()=>{
+      if(location.hash!=="#terme-spa")history.pushState({...history.state,spaEntry:true},"","#terme-spa");
+      openGuide();
+    });
+    by("#spa-close").addEventListener("click",()=>panel.close());
+    panel.addEventListener("close",()=>{
+      if(panel.open)return;
+      wanted=false;stop();panel.dispatchEvent(new Event("wellnessaudiochange"));
+      if(location.hash==="#terme-spa"){
+        if(history.state?.spaEntry)history.back();
+        else history.replaceState(history.state,"",location.pathname+location.search);
+      }
+      openButton.focus({preventScroll:true});
+    });
+    window.addEventListener("hashchange",follow);
+    window.addEventListener("popstate",follow);
+    document.addEventListener("visibilitychange",()=>{
+      if(document.hidden)stop();
+      else if(panel.open){render();if(wanted)start();}
+    });
+    window.addEventListener("pagehide",stop);
+    window.addEventListener("pageshow",e=>{if(e.persisted&&panel.open&&wanted)start();});
+    follow();
+  })();
+  </script>
+
   <!-- SDK Firebase -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
