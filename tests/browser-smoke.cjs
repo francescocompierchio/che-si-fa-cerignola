@@ -2729,12 +2729,14 @@ async function verificaLocalitaOggi(browser){
     assert.equal(await wellness.getAttribute("open"),null);
     assert.ok(!(await wellness.locator(".csf-wellness-card").first().isVisible()));
     await wellnessSummary.click();
-    assert.equal(await wellness.locator(".csf-wellness-card").count(),15);
-    assert.equal(await wellness.locator('[data-kind="termale"]').count(),2);
+    assert.equal(await wellness.locator(".csf-wellness-card").count(),43);
+    assert.equal(await wellness.locator('[data-kind="termale"]').count(),3);
+    assert.equal(await wellness.locator('[data-kind="pacchetto"]').count(),1);
     const distances=await wellness.locator(".csf-wellness-card").evaluateAll(cards=>cards.map(c=>Number(c.dataset.distance)));
     assert.deepEqual(distances,[...distances].sort((a,b)=>a-b),"Terme ordinate per distanza");
     assert.match(await wellness.locator(".csf-wellness-card").nth(1).innerText(),/€45/);
-    assert.equal(await wellness.locator('a[href^="https://www.google.com/maps/dir/"]').count(),15);
+    assert.equal(await wellness.locator('a[href^="https://www.google.com/maps/dir/"]').count(),43);
+    assert.equal(new Set(await wellness.locator(".csf-wellness-card h3").allTextContents()).size,43,"Schede senza duplicati");
     assert.equal(await wellness.locator(".csf-wellness-grid").evaluate(el=>el.scrollWidth>el.clientWidth+1),false);
     await wellnessSummary.click();
     assert.equal(await wellness.getAttribute("open"),null);
