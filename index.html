@@ -1498,6 +1498,9 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 .csf-options-body .agenda-panel{box-shadow:none;margin:0 0 9px}
 .csf-options-body .csf-filter-label{font-size:.88rem}
 .csf-options-body .filters{margin-bottom:0}
+.csf-localita-filter{display:grid;gap:4px;margin:9px 0 12px;color:var(--text);font-size:.84rem;font-weight:700}
+.csf-localita-filter select{width:100%;min-height:44px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:11px;padding:8px 10px;font:inherit;cursor:pointer}
+.csf-localita-filter select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .csf-new-year-shortcut:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;margin:0 0 8px;padding:8px 12px;border:1px solid #d5b66d;border-radius:13px;background:var(--card);color:var(--text);font:inherit;font-size:.84rem;font-weight:750;cursor:pointer}
 .csf-new-year-shortcut small{font-size:.73rem;color:var(--muted);font-weight:650;text-align:right}
 .csf-new-year-shortcut[aria-pressed="true"]{background:#1746a2;color:#fff;border-color:#1746a2}
@@ -2555,6 +2558,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     <div class="smart-filters" aria-label="Filtri intelligenti, scorri per altre categorie">
       
       <div class="smart-filters-row">
+        <button type="button" class="smart-filter-btn" id="csf-today-fast" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15l2 2 4-4"/></svg></span><span>Oggi</span></button>
         <button type="button" class="smart-filter-btn" data-smart-filter="NIGHT" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.1A8.8 8.8 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z"/><path d="M17 3v4m-2-2h4"/></svg></span><span>Serate</span></button>
         <button type="button" class="smart-filter-btn" data-smart-filter="TONIGHT" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.8 6.2 6.7.8-5 4.7 1.4 6.6-5.9-3.4-5.9 3.4 1.4-6.6-5-4.7 6.7-.8Z"/></svg></span><span>Stasera</span></button>
         <button type="button" class="smart-filter-btn" data-smart-filter="TOMORROW" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-9 5h5m-2.5-2.5L17 15l-2.5 2.5"/></svg></span><span>Domani</span></button>
@@ -2582,6 +2586,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       </div>
       <p id="agenda-selected-info" class="agenda-selected-info" aria-live="polite" hidden></p>
     </section>
+    <label class="csf-localita-filter" for="csf-localita-select"><span>Località (anche fuori raggio)</span><select id="csf-localita-select"><option value="ALL">Tutte le località</option></select></label>
     <div class="csf-filter-label">Esplora per zona e categoria</div>
     <div class="filters" id="filters"></div>
     </div></details>
@@ -4738,6 +4743,11 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         bottone.classList.toggle("active", attivo);
         bottone.setAttribute("aria-pressed", String(attivo));
       });
+      const oggiRapido=document.getElementById("csf-today-fast");
+      oggiRapido.classList.toggle("active",filtroOggi);oggiRapido.setAttribute("aria-pressed",String(filtroOggi));
+      const localitaSelect=document.getElementById("csf-localita-select");
+      const filtroLocalita=filtroAttivo.startsWith("CITY:")?filtroAttivo:"ALL";
+      localitaSelect.value=Array.from(localitaSelect.options).some(o=>o.value===filtroLocalita)?filtroLocalita:"ALL";
       document.querySelectorAll(".filter-btn[data-filter-id]").forEach(b=>{
         const id=b.dataset.filterId;
         const attivo=id==="OGGI"?filtroOggi:id==="ALL"?!filtriBaseAttivi()&&!filtroOggi&&!filtroSerate&&!filtroFamiglie&&!filtroGratis&&filtroSmart==="ALL":id.startsWith("CAT:")?filtroCategoria===id:["ENTRO_25_KM","RAGGIO_50_KM"].includes(id)?filtroRaggio===id:filtroAttivo===id;
@@ -4840,6 +4850,9 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         const citta=[...new Set(comuni)].filter(c=>{const tokens=CsfEventTools.norm(c).split(" ");return tokens.length&&tokens.every(t=>parole.includes(t));});
         if(citta.length===1){intento.comune=citta[0];const tokens=CsfEventTools.norm(citta[0]).split(" ");parole=parole.filter(p=>!tokens.includes(p));}
       }
+      // In una domanda con città e periodo riconosciuti, "eventi" da solo
+      // non è una parola obbligatoria nel titolo della scheda.
+      if(intento.comune&&(intento.data||intento.modo)&&parole.length===1&&/^(?:eventi|evento|appuntamenti|appuntamento)$/.test(parole[0]))parole=[];
       return {...intento,gratis,capodanno,vigiliaNatale,epifania,parole};
     }
     function corrispondeRicercaAgenda(ev,intento,giorno){
@@ -6088,8 +6101,33 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
+    function impostaOggiDiretto(){
+      filtroOggi=!filtroOggi;
+      if(filtroOggi){
+        if(modalitaRapida==="WEEKEND")modalitaRapida="ALL";
+        dataSelezionata=fineDataSelezionata="";
+        if(["TONIGHT","TOMORROW","NEXT7"].includes(filtroSmart))filtroSmart="ALL";
+      }
+    }
+    function localitaDisponibili(eventi){
+      const comuni=new Map();
+      for(const ev of eventi){
+        const nome=String(ev.citta||"").trim(),chiave=comuneAgenda(nome);
+        if(nome&&chiave&&!comuni.has(chiave))comuni.set(chiave,nome);
+      }
+      return [...comuni.values()].sort((a,b)=>a.localeCompare(b,"it"));
+    }
+    document.getElementById("csf-today-fast").addEventListener("click",()=>{
+      impostaOggiDiretto();aggiornaComandiRapidi();renderEventi();
+    });
+    document.getElementById("csf-localita-select").addEventListener("change",e=>{
+      filtroAttivo=e.target.value;aggiornaComandiRapidi();renderEventi();
+    });
     function costruisciFiltri(eventi) {
       filtersBar.innerHTML = "";
+      const localitaSelect=document.getElementById("csf-localita-select");
+      const opzioni=[new Option("Tutte le località","ALL"),...localitaDisponibili(eventi).map(nome=>new Option(nome,"CITY:"+nome))];
+      localitaSelect.replaceChildren(...opzioni);
       const categorieUniche = [...new Set(eventi.map(e => e.categoria).filter(Boolean))];
       const bottoniBase = [
         { id: "ALL", label: "Tutti" },
@@ -6114,7 +6152,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
           if(item.id==="ALL")modalitaRapida = "ALL";
           if(item.id==="ALL"){filtroAttivo=filtroCategoria=filtroRaggio=filtroSmart="ALL";filtroSerate=filtroFamiglie=filtroGratis=filtroOggi=false;}
           else if(item.id==="OGGI"){
-            filtroOggi=!filtroOggi;if(filtroOggi){if(modalitaRapida==="WEEKEND")modalitaRapida="ALL";dataSelezionata=fineDataSelezionata="";if(filtroSmart==="TOMORROW"||filtroSmart==="NEXT7")filtroSmart="ALL";}
+            impostaOggiDiretto();
           } else if(item.id.startsWith("CAT:"))filtroCategoria=filtroCategoria===item.id?"ALL":item.id;
           else if(["ENTRO_25_KM","RAGGIO_50_KM"].includes(item.id))filtroRaggio=filtroRaggio===item.id?"ALL":item.id;
           else filtroAttivo=filtroAttivo===item.id?"ALL":item.id;
@@ -6249,7 +6287,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         if (filtroRaggio === "RAGGIO_50_KM" && distanzaAgenda(ev.citta)>50) return false;
         if (filtroAttivo.startsWith("CITY:")) {
           const cittaRichiesta = filtroAttivo.replace("CITY:", "").toLowerCase();
-          if (cittaEv !== cittaRichiesta) return false;
+          if (comuneAgenda(cittaEv) !== comuneAgenda(cittaRichiesta)) return false;
         }
         if (filtroCategoria.startsWith("CAT:")) {
           const catRichiesta = filtroCategoria.replace("CAT:", "");
@@ -6367,7 +6405,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       renderTendenze(proposte);
       const optionsStatus = document.getElementById("csf-options-status");
       if(optionsStatus){
-        const dateLabel = fineDataSelezionata ? "Capodanno" : dataSelezionata ? new Date(dataSelezionata+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"}) : filtroSmart==="TOMORROW" ? "Domani" : filtroSmart==="TONIGHT" ? "Stasera" : "Tutte le date";
+        const dateLabel = fineDataSelezionata ? "Capodanno" : dataSelezionata ? new Date(dataSelezionata+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"}) : filtroOggi ? "Oggi" : filtroSmart==="TOMORROW" ? "Domani" : filtroSmart==="TONIGHT" ? "Stasera" : filtroSmart==="NEXT7" ? "7 giorni" : "Tutte le date";
         const areaLabel = [filtroAttivo.startsWith("CITY:")?filtroAttivo.slice(5):"",filtroRaggio==="ENTRO_25_KM"?"Entro 25 km":filtroRaggio==="RAGGIO_50_KM"?"Entro 50 km":"",filtroCategoria.startsWith("CAT:")?filtroCategoria.slice(4):""].filter(Boolean).join(" + ")||"Tutte le zone";
         optionsStatus.textContent = dateLabel + " · " + areaLabel;
       }

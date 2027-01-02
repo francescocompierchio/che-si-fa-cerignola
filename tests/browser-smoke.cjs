@@ -1347,6 +1347,7 @@ async function verificaStaseraCerignola(browser, errors) {
     await verificaVillaggi(browser);
     await verificaVigilia(browser);
     await verificaRicercaDateEsplicite(browser);
+    await verificaLocalitaOggi(browser);
     const page = await browser.newPage({viewport:{width:393,height:852},isMobile:true,hasTouch:true,serviceWorkers:"block",timezoneId:"Europe/Rome",userAgent:"Mozilla/5.0 (Linux; Android 16; Pixel 9; wv) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36"});
     const errors = []; page.on("pageerror", e => errors.push(e.message));
     await page.route("**/*", r => r.request().url().startsWith("http://127.0.0.1:8765/") ? r.continue() : r.abort());
@@ -2703,6 +2704,46 @@ async function verificaVigilia(browser){
     assert.equal(await p.locator("#csf-music-toggle").getAttribute("data-music-state"),"off");
   }finally{await p.close();}
   console.log("OK Vigilia Natale e separazione Befana, alternative, Capodanno, gesto non audio.");
+}
+
+async function verificaLocalitaOggi(browser){
+  const base="http://127.0.0.1:8765/", giorno="2027-01-02", domani="2027-01-03";
+  const ev=(titolo,citta,d=giorno)=>({titolo,citta,luogo:"Sede prova "+citta,categoria:"Famiglie & Bambini",dataInizio:d,dataFine:d,dataTesto:"Ore 17:00",tipoContenuto:"evento",fonteUrl:"https://example.test/fixture"});
+  const rows=[ev("Test Monopoli oggi","Monopoli"),ev("Test Alberobello oggi","Alberobello"),ev("Test Polignano domani","Polignano a Mare",domani),ev("Test Cerignola oggi","Cerignola")];
+  const p=await browser.newPage({viewport:{width:393,height:852},isMobile:true,hasTouch:true,serviceWorkers:"block",timezoneId:"Europe/Rome"});
+  try{
+    await p.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
+    await p.route("**/eventi/agenda.json*",r=>r.fulfill({contentType:"application/json",body:JSON.stringify(rows)}));
+    await p.clock.setFixedTime(new Date("2027-01-02T12:00:00+01:00"));
+    await p.goto(base);
+    await p.locator("#events-container details").first().waitFor();
+    const oggiFast=p.locator("#csf-today-fast"),options=p.locator("#csf-discovery-options");
+    assert.ok(await oggiFast.isVisible(),"Oggi è accessibile senza aprire i filtri");
+    await oggiFast.click();
+    assert.equal(await oggiFast.getAttribute("aria-pressed"),"true");
+    assert.match(await p.locator("#csf-options-status").innerText(),/Oggi/);
+    await options.locator("summary").click();
+    const select=p.locator("#csf-localita-select");
+    for(const nome of ["Monopoli","Alberobello","Polignano a Mare"])assert.equal(await select.locator('option[value="CITY:'+nome+'"]').count(),1,"Località "+nome+" disponibile");
+    await select.selectOption("CITY:Monopoli");
+    assert.deepEqual(await p.locator("#events-container details h3").allTextContents(),["Test Monopoli oggi"]);
+    assert.match(await p.locator("#csf-options-status").innerText(),/Oggi.*Monopoli/);
+    await select.selectOption("CITY:Alberobello");
+    assert.deepEqual(await p.locator("#events-container details h3").allTextContents(),["Test Alberobello oggi"]);
+    await select.selectOption("CITY:Polignano a Mare");
+    assert.equal(await p.locator("#events-container details").count(),0);
+    await select.selectOption("ALL");
+    assert.equal(await oggiFast.getAttribute("aria-pressed"),"true","Cancella solo la località, non la data");
+    assert.ok(await p.locator("#events-container details").filter({hasText:"Test Monopoli oggi"}).count());
+    await oggiFast.click();
+    await p.locator("#search-input").fill("eventi oggi a Monopoli");
+    await p.waitForFunction(()=>document.querySelector("#csf-result-count").textContent==="1 risultato"&&document.querySelector("#events-container details h3")?.textContent==="Test Monopoli oggi");
+    assert.deepEqual(await p.locator("#events-container details h3").allTextContents(),["Test Monopoli oggi"]);
+    await p.locator("#search-input").fill("eventi oggi ad Alberobello");
+    await p.waitForFunction(()=>document.querySelector("#csf-result-count").textContent==="1 risultato"&&document.querySelector("#events-container details h3")?.textContent==="Test Alberobello oggi");
+    assert.deepEqual(await p.locator("#events-container details h3").allTextContents(),["Test Alberobello oggi"]);
+    console.log("OK Oggi rapido, comuni dinamici, filtro geografico indipendente e ricerca naturale.");
+  }finally{await p.close();}
 }
 
 async function verificaRicercaDateEsplicite(browser){
