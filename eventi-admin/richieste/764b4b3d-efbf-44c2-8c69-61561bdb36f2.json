@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "764b4b3d-efbf-44c2-8c69-61561bdb36f2",
+  "action": "inserisci",
+  "event": {
+    "titolo": "NAZA – proiezione e incontro",
+    "citta": "Cerignola",
+    "luogo": "Biblioteca Ikigai – Palazzo Fornari",
+    "categoria": "Teatro & Spettacoli",
+    "dataInizio": "2027-01-02",
+    "dataFine": "2027-01-02",
+    "dataTesto": "Sab 02 Gen 2027 · Ore 18:00",
+    "indirizzoMappa": "Piazzale San Rocco, 32, Cerignola",
+    "descrizione": "Proiezione gratuita del documentario di Yuval Abraham e Rachel Szor, Premio speciale della giuria a Venezia 83. Segue un momento di confronto aperto al pubblico.",
+    "costo": "Gratuito",
+    "fonteUrl": "https://www.blog.puglia.it/cerignola-proiezione-gratuita-docufilm-naza-palazzo-fornari/",
+    "inEvidenza": false
+  },
+  "poster": "d4fac4adabfecc67ce5be2c93e1d10a728ec194c87e50bba4425444350550a74"
+}
