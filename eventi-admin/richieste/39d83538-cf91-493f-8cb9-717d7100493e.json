@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "39d83538-cf91-493f-8cb9-717d7100493e",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Presepe di Luce – VI edizione",
+    "citta": "Alberobello",
+    "categoria": "Luoghi da visitare",
+    "luogo": "Hotel dei Trulli",
+    "dataInizio": "2026-11-29",
+    "dataFine": "2027-01-10",
+    "dataTesto": "Lun–gio 16:00–22:00 · ven–dom 16:00–23:30",
+    "indirizzoMappa": "Hotel dei Trulli, Alberobello (BA)",
+    "descrizione": "Sesta edizione del presepe luminoso nella capitale dei trulli, a cura di Da Betlemme a Gerusalemme APS. Orari e date tratti dalla locandina comunale We Are in Trulli 2026. Destinazione speciale fuori raggio.",
+    "costo": "",
+    "fonteUrl": "https://www.comune.alberobello.ba.it/novita/ad-alberobello-e-coreggia-il-natale-si-accende-di-magia-ecco-il-programma-completo-di-we-are-in-trulli-winter-christmas-edition/",
+    "inEvidenza": false
+  },
+  "poster": "e18f9cc53a1e575b2e540af658aef61c462dec09f0d7bcbad06e6226ed51ca54"
+}
