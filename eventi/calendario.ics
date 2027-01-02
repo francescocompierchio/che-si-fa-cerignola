@@ -384,6 +384,24 @@ URL:https://chesifacerignola.it/eventi/trani-2026-12-05-sere-d-incanto-xii-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:alberobello-2026-11-29-presepe-di-luce-vi-edizione@chesifacerignola
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20270111
+SUMMARY:Presepe di Luce – VI edizione – Alberobello
+LOCATION:Hotel dei Trulli\, Alberobello (BA)
+DESCRIPTION:domenica 29 novembre 2026 – domenica 10 gennaio 2027 · 16:00
+ –22:00 · ven–dom 16:00–23:30\nSesta edizione del presepe luminoso n
+ ella capitale dei trulli\, a cura di Da Betlemme a Gerusalemme APS. Orari 
+ e date tratti dalla locandina comunale We Are in Trulli 2026. Destinazione
+  speciale fuori raggio.\nAccesso: Prezzo da verificare\nVerifica variazion
+ i\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/albero
+ bello-2026-11-29-presepe-di-luce-vi-edizione.html
+URL:https://chesifacerignola.it/eventi/alberobello-2026-11-29-presepe-di-lu
+ ce-vi-edizione.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:foggia-2027-01-03-ri-show-di-natale-in-piazza-sant-eligio@chesifacerign
  ola
 DTSTAMP:20270102T000000Z
@@ -921,6 +939,38 @@ DESCRIPTION:mercoledì 6 gennaio 2027 – domenica 10 gennaio 2027 · ogni
  coli-delle-feste.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-01-06-circo-citta-di-
  roma-spettacoli-delle-feste.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:polignano-a-mare-2027-01-06-evviva-la-befana@chesifacerignola
+DTSTAMP:20270102T000000Z
+DTSTART:20270106T160000Z
+SUMMARY:Evviva la Befana – Polignano a Mare
+LOCATION:Piazza San Benedetto\, Polignano a Mare (BA)
+DESCRIPTION:mercoledì 6 gennaio 2027 · 17:00\nUna festa per i più piccol
+ i nel borgo sul mare\, con giochi\, musica\, animazione e gadget. L’appu
+ ntamento chiude il cartellone natalizio cittadino. Destinazione speciale f
+ uori raggio.\nAccesso: Gratis\nVerifica variazioni\, orari e fonte nella s
+ cheda.\nhttps://chesifacerignola.it/eventi/polignano-a-mare-2027-01-06-evv
+ iva-la-befana.html
+URL:https://chesifacerignola.it/eventi/polignano-a-mare-2027-01-06-evviva-l
+ a-befana.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:alberobello-2027-01-06-calata-della-befana@chesifacerignola
+DTSTAMP:20270102T000000Z
+DTSTART:20270106T163000Z
+SUMMARY:Calata della Befana – Alberobello
+LOCATION:Largo Martellotta\, Alberobello (BA)
+DESCRIPTION:mercoledì 6 gennaio 2027 · 17:30\nLa tradizionale Calata dell
+ a Befana\, a cura della Pro Loco APS\, ai piedi del Rione Monti nel progra
+ mma We Are in Trulli. Destinazione speciale fuori raggio.\nAccesso: Prezzo
+  da verificare\nVerifica variazioni\, orari e fonte nella scheda.\nhttps:/
+ /chesifacerignola.it/eventi/alberobello-2027-01-06-calata-della-befana.htm
+ l
+URL:https://chesifacerignola.it/eventi/alberobello-2027-01-06-calata-della-
+ befana.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
