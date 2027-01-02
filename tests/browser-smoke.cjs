@@ -1969,8 +1969,7 @@ async function verificaStaseraCerignola(browser, errors) {
       const prioritaria=ev=>comuneAgenda(ev.citta)==="cerignola"&&giornoAgenda(ev)<=spostaGiorniISO(oggi,3);
       const evento=illuminandiaInVetrinaHome(rows,oggi);
       const normali=rows.filter(ev=>ev!==evento);
-      const posizione=normali[0]&&comuneAgenda(normali[0].citta)==="cerignola"?1:0;
-      return (!evento||rows[posizione]===evento)&&normali.every((ev,i)=>i===0||Number(prioritaria(normali[i-1]))>Number(prioritaria(ev))||
+      return (!evento||rows[0]===evento)&&normali.every((ev,i)=>i===0||Number(prioritaria(normali[i-1]))>Number(prioritaria(ev))||
         (prioritaria(normali[i-1])===prioritaria(ev)&&giornoAgenda(normali[i-1])<=giornoAgenda(ev)));
     }),"In Esplora priorità locale invariata, salvo la sola scelta editoriale Illuminandia");
     assert.ok(ordinati.length>0);
@@ -1979,7 +1978,7 @@ async function verificaStaseraCerignola(browser, errors) {
       const rows=[fixture("Cerignola oggi","Cerignola",false),fixture("Cerignola domani","Cerignola",true,"2027-01-03","2027-01-03"),fixture("Altra gita in evidenza","Polignano a Mare",true),fixture("Illuminandia – Le avventure di Pinocchio","Monopoli",true,"2026-12-05","2027-01-24","evento","Piazza Vittorio Emanuele II"),fixture("Altra locandina in evidenza","Alberobello",true)];
       return {prima:rows.map(e=>e.titolo),dopo:portaIlluminandiaInVetrinaHome(rows,day).map(e=>e.titolo),scaduta:portaIlluminandiaInVetrinaHome(rows,"2027-01-25").map(e=>e.titolo),primaRichiesta:portaIlluminandiaInVetrinaHome(rows,"2027-01-01").map(e=>e.titolo),senzaEvidenza:portaIlluminandiaInVetrinaHome(rows.map(e=>({...e,inEvidenza:false})),day).map(e=>e.titolo),monopoli:distanzaAgenda("Monopoli"),polignano:distanzaAgenda("Polignano a Mare"),alberobello:distanzaAgenda("Alberobello")};
     });
-    assert.deepEqual(vetrinaTemporanea.dopo,["Cerignola oggi","Illuminandia – Le avventure di Pinocchio",...vetrinaTemporanea.prima.filter(x=>x!=="Cerignola oggi"&&x!=="Illuminandia – Le avventure di Pinocchio")],"Solo Illuminandia in primo piano, primo evento locale e ordine degli altri preservati");
+    assert.deepEqual(vetrinaTemporanea.dopo,["Illuminandia – Le avventure di Pinocchio",...vetrinaTemporanea.prima.filter(x=>x!=="Illuminandia – Le avventure di Pinocchio")],"Solo Illuminandia come prima scheda, ordine degli altri preservato");
     assert.deepEqual(vetrinaTemporanea.scaduta,vetrinaTemporanea.prima,"Nessuna precedenza dopo il 24 gennaio");
     assert.deepEqual(vetrinaTemporanea.primaRichiesta,vetrinaTemporanea.prima,"Eccezione limitata alla richiesta del 2 gennaio");
     assert.deepEqual(vetrinaTemporanea.senzaEvidenza,vetrinaTemporanea.prima,"Rispetta rimozione evidenza");
