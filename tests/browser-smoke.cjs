@@ -1967,20 +1967,23 @@ async function verificaStaseraCerignola(browser, errors) {
       const map=new Map(tuttiEventiAttivi.map(ev=>[chiaveEvento(ev),ev]));
       const rows=[...document.querySelectorAll("#events-container details")].map(el=>map.get(el.dataset.eventKey)).filter(ev=>ev&&ev.tipoContenuto!=="esperienza");
       const prioritaria=ev=>comuneAgenda(ev.citta)==="cerignola"&&giornoAgenda(ev)<=spostaGiorniISO(oggi,3);
-      const gite=giteInVetrinaHome([...rows].sort((a,b)=>Number(prioritaria(b))-Number(prioritaria(a))||ordinaEventiAgenda(a,b)),oggi);
-      const normali=rows.filter(ev=>!gite.includes(ev));
-      const limite=normali[0]&&comuneAgenda(normali[0].citta)==="cerignola"?1:0;
-      return gite.every((ev,i)=>rows[limite+i]===ev)&&normali.every((ev,i)=>i===0||Number(prioritaria(normali[i-1]))>Number(prioritaria(ev))||
+      const evento=illuminandiaInVetrinaHome(rows,oggi);
+      const normali=rows.filter(ev=>ev!==evento);
+      const posizione=normali[0]&&comuneAgenda(normali[0].citta)==="cerignola"?1:0;
+      return (!evento||rows[posizione]===evento)&&normali.every((ev,i)=>i===0||Number(prioritaria(normali[i-1]))>Number(prioritaria(ev))||
         (prioritaria(normali[i-1])===prioritaria(ev)&&giornoAgenda(normali[i-1])<=giornoAgenda(ev)));
-    }),"In Esplora gli eventi imminenti di Cerignola precedono le altre date");
+    }),"In Esplora priorità locale invariata, salvo la sola scelta editoriale Illuminandia");
     assert.ok(ordinati.length>0);
-    const vetrinaGite=await page.evaluate(()=>{
-      const day="2032-01-03", fixture=(titolo,citta,inEvidenza,dataInizio=day,dataFine=day,tipoContenuto="evento")=>({titolo,citta,inEvidenza,dataInizio,dataFine,tipoContenuto});
-      const rows=[fixture("Cerignola oggi","Cerignola",false),fixture("Cerignola domani","Cerignola",true,"2032-01-04","2032-01-04"),fixture("Normale fuori raggio","Polignano a Mare",false),fixture("Illuminandia","Monopoli",true,"2032-01-01","2032-01-24"),fixture("Scaduto","Alberobello",true,"2032-01-01","2032-01-02"),fixture("Futuro","Locorotondo",true,"2032-01-04","2032-01-06"),fixture("Esperienza","Cisternino",true,day,day,"esperienza")];
-      return {prima:rows.map(e=>e.titolo),dopo:portaGiteInVetrinaHome(rows,day).map(e=>e.titolo),monopoli:distanzaAgenda("Monopoli"),polignano:distanzaAgenda("Polignano a Mare"),alberobello:distanzaAgenda("Alberobello")};
+    const vetrinaTemporanea=await page.evaluate(()=>{
+      const day="2027-01-02", fixture=(titolo,citta,inEvidenza,dataInizio=day,dataFine=day,tipoContenuto="evento",luogo="Locale prova")=>({titolo,citta,inEvidenza,dataInizio,dataFine,tipoContenuto,luogo});
+      const rows=[fixture("Cerignola oggi","Cerignola",false),fixture("Cerignola domani","Cerignola",true,"2027-01-03","2027-01-03"),fixture("Altra gita in evidenza","Polignano a Mare",true),fixture("Illuminandia – Le avventure di Pinocchio","Monopoli",true,"2026-12-05","2027-01-24","evento","Piazza Vittorio Emanuele II"),fixture("Altra locandina in evidenza","Alberobello",true)];
+      return {prima:rows.map(e=>e.titolo),dopo:portaIlluminandiaInVetrinaHome(rows,day).map(e=>e.titolo),scaduta:portaIlluminandiaInVetrinaHome(rows,"2027-01-25").map(e=>e.titolo),primaRichiesta:portaIlluminandiaInVetrinaHome(rows,"2027-01-01").map(e=>e.titolo),senzaEvidenza:portaIlluminandiaInVetrinaHome(rows.map(e=>({...e,inEvidenza:false})),day).map(e=>e.titolo),monopoli:distanzaAgenda("Monopoli"),polignano:distanzaAgenda("Polignano a Mare"),alberobello:distanzaAgenda("Alberobello")};
     });
-    assert.deepEqual(vetrinaGite.dopo,["Cerignola oggi","Illuminandia",...vetrinaGite.prima.filter(x=>x!=="Cerignola oggi"&&x!=="Illuminandia")],"Gita in evidenza visibile subito, primo evento locale e tutto il resto preservati");
-    assert.deepEqual([vetrinaGite.monopoli,vetrinaGite.polignano,vetrinaGite.alberobello],[122.356,114.513,124.321]);
+    assert.deepEqual(vetrinaTemporanea.dopo,["Cerignola oggi","Illuminandia – Le avventure di Pinocchio",...vetrinaTemporanea.prima.filter(x=>x!=="Cerignola oggi"&&x!=="Illuminandia – Le avventure di Pinocchio")],"Solo Illuminandia in primo piano, primo evento locale e ordine degli altri preservati");
+    assert.deepEqual(vetrinaTemporanea.scaduta,vetrinaTemporanea.prima,"Nessuna precedenza dopo il 24 gennaio");
+    assert.deepEqual(vetrinaTemporanea.primaRichiesta,vetrinaTemporanea.prima,"Eccezione limitata alla richiesta del 2 gennaio");
+    assert.deepEqual(vetrinaTemporanea.senzaEvidenza,vetrinaTemporanea.prima,"Rispetta rimozione evidenza");
+    assert.deepEqual([vetrinaTemporanea.monopoli,vetrinaTemporanea.polignano,vetrinaTemporanea.alberobello],[122.356,114.513,124.321]);
     const esitoOrdine=await page.evaluate(()=>{
       const fixture=(titolo,citta,dataInizio,inEvidenza=false,tipoContenuto="evento")=>({titolo,citta,dataInizio,inEvidenza,tipoContenuto});
       const items=[
