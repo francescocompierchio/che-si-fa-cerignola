@@ -177,6 +177,20 @@ URL:https://chesifacerignola.it/eventi/trani-2027-01-02-gran-concerto-d-ini
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cisternino-2027-01-02-concerto-a-lume-di-candela@chesifacerignola
+DTSTAMP:20270102T000000Z
+DTSTART:20270102T190000Z
+SUMMARY:Concerto a lume di candela – Cisternino
+LOCATION:Chiesa del Purgatorio\, Cisternino
+DESCRIPTION:sabato 2 gennaio 2027 · Ore 20:00\nAppuntamento nel programma 
+ ufficiale del Comune di Cisternino.\nAccesso: Prezzo da verificare\nVerifi
+ ca variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/e
+ venti/cisternino-2027-01-02-concerto-a-lume-di-candela.html
+URL:https://chesifacerignola.it/eventi/cisternino-2027-01-02-concerto-a-lum
+ e-di-candela.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:monopoli-2026-12-05-illuminandia-le-avventure-di-pinocchio@chesifacerig
  nola
 DTSTAMP:20270102T000000Z
@@ -212,6 +226,20 @@ DESCRIPTION:sabato 2 gennaio 2027 · Ore 20:30\nSpettacolo per le famiglie
  -al-teatro-giordano.html
 URL:https://chesifacerignola.it/eventi/foggia-2027-01-02-la-favola-dello-sc
  hiaccianoci-al-teatro-giordano.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cisternino-2027-01-02-tombolata-per-famiglie@chesifacerignola
+DTSTAMP:20270102T000000Z
+DTSTART:20270102T193000Z
+SUMMARY:Tombolata per famiglie – Cisternino
+LOCATION:Salesiani\, Cisternino
+DESCRIPTION:sabato 2 gennaio 2027 · Ore 20:30\nAppuntamento nel programma 
+ ufficiale del Comune di Cisternino.\nAccesso: Prezzo da verificare\nVerifi
+ ca variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/e
+ venti/cisternino-2027-01-02-tombolata-per-famiglie.html
+URL:https://chesifacerignola.it/eventi/cisternino-2027-01-02-tombolata-per-
+ famiglie.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -626,6 +654,22 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-01-03-nella-gioia-e-n
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cisternino-2027-01-04-mattine-insieme-letture-giochi-creativita@chesifa
+ cerignola
+DTSTAMP:20270102T000000Z
+DTSTART:20270104T070000Z
+SUMMARY:Mattine insieme: letture\, giochi\, creatività – Cisternino
+LOCATION:Janet\, Cisternino
+DESCRIPTION:lunedì 4 gennaio 2027 · Dalle ore 8:00\nAppuntamento nel prog
+ ramma ufficiale del Comune di Cisternino.\nAccesso: Prezzo da verificare\n
+ Verifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignol
+ a.it/eventi/cisternino-2027-01-04-mattine-insieme-letture-giochi-creativit
+ a.html
+URL:https://chesifacerignola.it/eventi/cisternino-2027-01-04-mattine-insiem
+ e-letture-giochi-creativita.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-01-04-bentornati-al-sud@chesifacerignola
 DTSTAMP:20270102T000000Z
 DTSTART:20270104T190000Z
@@ -639,6 +683,19 @@ DESCRIPTION:lunedì 4 gennaio 2027 · Ore 20:00 e 22:00\nCommedia di Luca M
  04-bentornati-al-sud.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-01-04-bentornati-al-s
  ud.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cisternino-2027-01-04-amortango@chesifacerignola
+DTSTAMP:20270102T000000Z
+DTSTART:20270104T190000Z
+SUMMARY:Amortango – Cisternino
+LOCATION:Teatro Paolo Grassi\, Cisternino
+DESCRIPTION:lunedì 4 gennaio 2027 · Ore 20:00\nAppuntamento nel programma
+  ufficiale del Comune di Cisternino.\nAccesso: Prezzo da verificare\nVerif
+ ica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/
+ eventi/cisternino-2027-01-04-amortango.html
+URL:https://chesifacerignola.it/eventi/cisternino-2027-01-04-amortango.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -689,6 +746,22 @@ DESCRIPTION:lunedì 4 gennaio 2027 · Orario da confermare\nNella Gioia e n
  it/eventi/cerignola-2027-01-04-nella-gioia-e-nel-dolore.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-01-04-nella-gioia-e-n
  el-dolore.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cisternino-2027-01-05-mattine-insieme-letture-giochi-creativita@chesifa
+ cerignola
+DTSTAMP:20270102T000000Z
+DTSTART:20270105T070000Z
+SUMMARY:Mattine insieme: letture\, giochi\, creatività – Cisternino
+LOCATION:Janet\, Cisternino
+DESCRIPTION:martedì 5 gennaio 2027 · Dalle ore 8:00\nAppuntamento nel pro
+ gramma ufficiale del Comune di Cisternino.\nAccesso: Prezzo da verificare\
+ nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerigno
+ la.it/eventi/cisternino-2027-01-05-mattine-insieme-letture-giochi-creativi
+ ta.html
+URL:https://chesifacerignola.it/eventi/cisternino-2027-01-05-mattine-insiem
+ e-letture-giochi-creativita.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -953,6 +1026,20 @@ DESCRIPTION:martedì 5 gennaio 2027 · Orario da confermare\nSerata pubblic
  7-01-05-toy-room-epiphany-special.html
 URL:https://chesifacerignola.it/eventi/barletta-2027-01-05-toy-room-epiphan
  y-special.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cisternino-2027-01-06-epifania-tra-magia-e-tradizioni@chesifacerignola
+DTSTAMP:20270102T000000Z
+DTSTART:20270106T090000Z
+SUMMARY:Epifania tra magia e tradizioni – Cisternino
+LOCATION:Piazza Garibaldi\, Cisternino
+DESCRIPTION:mercoledì 6 gennaio 2027 · Ore 10:00\nAppuntamento nel progra
+ mma ufficiale del Comune di Cisternino.\nAccesso: Prezzo da verificare\nVe
+ rifica variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.
+ it/eventi/cisternino-2027-01-06-epifania-tra-magia-e-tradizioni.html
+URL:https://chesifacerignola.it/eventi/cisternino-2027-01-06-epifania-tra-m
+ agia-e-tradizioni.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

@@ -154,6 +154,20 @@
     "fonteUrl": "https://xceed.me/it/barletta/event/classic-saturday-sabato-2-gennaio-2027/257523"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Cisternino",
+    "categoria": "Musica & Concerti",
+    "titolo": "Concerto a lume di candela",
+    "dataTesto": "Sab 02 Gen 2027 · Ore 20:00",
+    "dataInizio": "2027-01-02",
+    "dataFine": "2027-01-02",
+    "luogo": "Chiesa del Purgatorio",
+    "indirizzoMappa": "Chiesa del Purgatorio, Cisternino",
+    "costo": "Consulta la fonte",
+    "descrizione": "Appuntamento nel programma ufficiale del Comune di Cisternino.",
+    "fonteUrl": "https://comune.cisternino.br.it/eventi/3691639/natale-cisternino-2026"
+  },
+  {
     "organizzatore": "Civicocinque Americanbar",
     "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/a36d08b33ece61f34952d5061c46a31133c68c3b-1448x1086.png?w=1200&h=630&fit=crop&q=80",
     "tipoContenuto": "evento",
@@ -230,6 +244,20 @@
     "fonteUrl": "https://iltaccodibacco.it/puglia/eventi/342313.html"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Cisternino",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Tombolata per famiglie",
+    "dataTesto": "Sab 02 Gen 2027 · Ore 20:30",
+    "dataInizio": "2027-01-02",
+    "dataFine": "2027-01-02",
+    "luogo": "Salesiani",
+    "indirizzoMappa": "Salesiani, Cisternino",
+    "costo": "Consulta la fonte",
+    "descrizione": "Appuntamento nel programma ufficiale del Comune di Cisternino.",
+    "fonteUrl": "https://comune.cisternino.br.it/eventi/3691639/natale-cisternino-2026"
+  },
+  {
     "locandinaUrl": "https://iltaccodibacco.it/img_eventi/2027/01/332949_20261009_105513.jpg",
     "tipoContenuto": "evento",
     "citta": "Foggia",
@@ -285,6 +313,20 @@
     "costo": "8 € intero; 12 € adulto + bambino",
     "descrizione": "Spettacolo teatrale domenicale per famiglie, rassegna La Scena dei Ragazzi di Puglia Culture.",
     "fonteUrl": "https://www.pugliaculture.it/evento/la-favola-dello-schiaccianoci-2/"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cisternino",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Il paese diventa Presepe",
+    "dataTesto": "Dom 03 Gen 2027 · Dalle ore 16:00 alle 20:30",
+    "dataInizio": "2027-01-03",
+    "dataFine": "2027-01-03",
+    "luogo": "Ingresso da Piazza Mazzini",
+    "indirizzoMappa": "Ingresso da Piazza Mazzini, Cisternino",
+    "costo": "Consulta la fonte",
+    "descrizione": "Appuntamento nel programma ufficiale del Comune di Cisternino.",
+    "fonteUrl": "https://comune.cisternino.br.it/eventi/3691639/natale-cisternino-2026"
   },
   {
     "prenotazioniUrl": "https://iltaccodibacco.it/puglia/eventi/342321.html",
@@ -376,6 +418,34 @@
     "costo": "€8,00",
     "descrizione": "Nella Gioia e nel Dolore , il film di Ferzan Ozpetek, è la storia di una diva del cinema, di un gruppo di amici e del peso dei ricordi. Un racconto che attraversa il tempo e celebra la forza dell’amore e dell’amicizia, l",
     "fonteUrl": "https://romateatrocinema.it/?mec-events=nella-gioia-e-nel-dolore&occurrence=2027-01-03"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cisternino",
+    "categoria": "Teatro & Spettacoli",
+    "titolo": "Amortango",
+    "dataTesto": "Lun 04 Gen 2027 · Ore 20:00",
+    "dataInizio": "2027-01-04",
+    "dataFine": "2027-01-04",
+    "luogo": "Teatro Paolo Grassi",
+    "indirizzoMappa": "Teatro Paolo Grassi, Cisternino",
+    "costo": "Consulta la fonte",
+    "descrizione": "Appuntamento nel programma ufficiale del Comune di Cisternino.",
+    "fonteUrl": "https://comune.cisternino.br.it/eventi/3691639/natale-cisternino-2026"
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cisternino",
+    "categoria": "Attività diurne",
+    "titolo": "Mattine insieme: letture, giochi, creatività",
+    "dataTesto": "Lun 04 Gen 2027 · Dalle ore 8:00",
+    "dataInizio": "2027-01-04",
+    "dataFine": "2027-01-04",
+    "luogo": "Janet",
+    "indirizzoMappa": "Janet, Cisternino",
+    "costo": "Consulta la fonte",
+    "descrizione": "Appuntamento nel programma ufficiale del Comune di Cisternino.",
+    "fonteUrl": "https://comune.cisternino.br.it/eventi/3691639/natale-cisternino-2026"
   },
   {
     "tipoContenuto": "evento",
@@ -512,6 +582,20 @@
     "fonteUrl": "https://xceed.me/it/barletta/event/martedi-5-gennaio-toyroom-tour-ad-atrio22/257564"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Cisternino",
+    "categoria": "Attività diurne",
+    "titolo": "Mattine insieme: letture, giochi, creatività",
+    "dataTesto": "Mar 05 Gen 2027 · Dalle ore 8:00",
+    "dataInizio": "2027-01-05",
+    "dataFine": "2027-01-05",
+    "luogo": "Janet",
+    "indirizzoMappa": "Janet, Cisternino",
+    "costo": "Consulta la fonte",
+    "descrizione": "Appuntamento nel programma ufficiale del Comune di Cisternino.",
+    "fonteUrl": "https://comune.cisternino.br.it/eventi/3691639/natale-cisternino-2026"
+  },
+  {
     "organizzatore": "Comune di Manfredonia",
     "locandinaUrl": "https://cdn.sanity.io/images/pz4xml6g/production/86ecd66c7ede5091ec44d7b64859c7e98e94f105-1672x941.png?w=1200&h=630&fit=crop&q=80",
     "tipoContenuto": "evento",
@@ -603,6 +687,20 @@
     "fonteUrl": "https://www.minervinoviva.it/notizie/minervino-murge-capodanno-senza-botti-scatta-il-divieto-fino-al-6-gennaio/"
   },
   {
+    "tipoContenuto": "evento",
+    "citta": "Cisternino",
+    "categoria": "Attività diurne",
+    "titolo": "Epifania tra magia e tradizioni",
+    "dataTesto": "Mer 06 Gen 2027 · Ore 10:00",
+    "dataInizio": "2027-01-06",
+    "dataFine": "2027-01-06",
+    "luogo": "Piazza Garibaldi",
+    "indirizzoMappa": "Piazza Garibaldi, Cisternino",
+    "costo": "Consulta la fonte",
+    "descrizione": "Appuntamento nel programma ufficiale del Comune di Cisternino.",
+    "fonteUrl": "https://comune.cisternino.br.it/eventi/3691639/natale-cisternino-2026"
+  },
+  {
     "organizzatore": "Storia Cultura e Turismo Pro Barletta",
     "tipoContenuto": "evento",
     "citta": "Barletta",
@@ -617,6 +715,20 @@
     "descrizione": "Esposizione di pupi siciliani, armature e scenografie della collezione Immesi. Inaugurazione 5 gennaio; visite gratuite 6 gennaio–14 febbraio, in orari compatibili con gli spettacoli del Curci.",
     "fonteUrl": "https://trasparenza.comune.barletta.bt.it/archivio28_provvedimenti-amministrativi_0_398120_725_1.html",
     "raccoltaAutomatica": true
+  },
+  {
+    "tipoContenuto": "evento",
+    "citta": "Cisternino",
+    "categoria": "Famiglie & Bambini",
+    "titolo": "Il paese diventa Presepe",
+    "dataTesto": "Mer 06 Gen 2027 · Dalle ore 16:00 alle 20:30",
+    "dataInizio": "2027-01-06",
+    "dataFine": "2027-01-06",
+    "luogo": "Ingresso da Piazza Mazzini",
+    "indirizzoMappa": "Ingresso da Piazza Mazzini, Cisternino",
+    "costo": "Consulta la fonte",
+    "descrizione": "Appuntamento nel programma ufficiale del Comune di Cisternino.",
+    "fonteUrl": "https://comune.cisternino.br.it/eventi/3691639/natale-cisternino-2026"
   },
   {
     "raccoltaAutomatica": true,
