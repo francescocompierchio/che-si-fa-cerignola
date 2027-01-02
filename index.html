@@ -3494,7 +3494,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     // Coordinate: geocoding-comuni (blob 0ba9b28982a6bb15818e817c9eda6d1588210c1a), © OpenStreetMap contributors
     // https://github.com/marcolardera/geocoding-comuni ; https://www.openstreetmap.org/copyright
     // Monticchio: riferimento ai laghi, https://segretiditalia.it/luoghi/laghi-di-monticchio/
-    const DISTANZE_CERIGNOLA_KM = new Map(Object.entries({"cerignola":0,"stornara":11.312,"stornarella":14.231,"san ferdinando di puglia":14.878,"orta nova":17.371,"trinitapoli":18.849,"canosa di puglia":14.902,"ordona":23.44,"carapelle":20.515,"margherita di savoia":24.201,"lavello":26.022,"ascoli satriano":29.011,"zapponeta":21.887,"castelluccio dei sauri":35.399,"barletta":32.958,"candela":35.166,"minervino murge":24.935,"foggia":36.955,"melfi":36.198,"venosa":34.486,"deliceto":43.21,"rapolla":37.408,"andria":33.35,"barile":40.199,"palazzo san gervasio":37.7,"rocchetta sant antonio":40.8,"sant agata di puglia":45.231,"manfredonia":40.112,"rionero in vulture":42.308,"trani":43.189,"bovino":46.708,"lacedonia":46.377,"spinazzola":36.464,"monteverde":42.558,"montemilone":26.75,"atella":47.595,"troia":50.255,"accadia":48.97,"aquilonia":47.166,"lucera":54.141,"bisceglie":50.345,"monticchio":44.469,"canosa":14.902,"san ferdinando":14.878}));
+    const DISTANZE_CERIGNOLA_KM = new Map(Object.entries({"cerignola":0,"stornara":11.312,"stornarella":14.231,"san ferdinando di puglia":14.878,"orta nova":17.371,"trinitapoli":18.849,"canosa di puglia":14.902,"ordona":23.44,"carapelle":20.515,"margherita di savoia":24.201,"lavello":26.022,"ascoli satriano":29.011,"zapponeta":21.887,"castelluccio dei sauri":35.399,"barletta":32.958,"candela":35.166,"minervino murge":24.935,"foggia":36.955,"melfi":36.198,"venosa":34.486,"deliceto":43.21,"rapolla":37.408,"andria":33.35,"barile":40.199,"palazzo san gervasio":37.7,"rocchetta sant antonio":40.8,"sant agata di puglia":45.231,"manfredonia":40.112,"rionero in vulture":42.308,"trani":43.189,"bovino":46.708,"lacedonia":46.377,"spinazzola":36.464,"monteverde":42.558,"montemilone":26.75,"atella":47.595,"troia":50.255,"accadia":48.97,"aquilonia":47.166,"lucera":54.141,"bisceglie":50.345,"monticchio":44.469,"canosa":14.902,"san ferdinando":14.878,"alberobello":124.321,"cisternino":140.59,"conversano":107.011,"fasano":131.35,"locorotondo":132.451,"martina franca":136.021,"monopoli":122.356,"ostuni":152.869,"polignano a mare":114.513}));
     function distanzaAgenda(citta) {
       return DISTANZE_CERIGNOLA_KM.get(CsfEventTools.norm(citta)) ?? Number.MAX_SAFE_INTEGER;
     }
@@ -3536,6 +3536,22 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         prioritaMovida(a)-prioritaMovida(b) ||
         Number(!!b.inEvidenza)-Number(!!a.inEvidenza) ||
         (a.titolo||"").localeCompare(b.titolo||"","it");
+    }
+
+    // La home riserva un posto alle gite realmente in evidenza e in corso,
+    // senza alterare l'ordine del resto dell'agenda né dei filtri espliciti.
+    function giteInVetrinaHome(rows,giorno) {
+      return rows.filter(ev=>ev.tipoContenuto!=="esperienza" && ev.inEvidenza===true &&
+        ev.dataInizio<=giorno && (ev.dataFine||ev.dataInizio)>=giorno &&
+        distanzaAgenda(ev.citta)>50 && distanzaAgenda(ev.citta)<Number.MAX_SAFE_INTEGER).slice(0,2);
+    }
+    function portaGiteInVetrinaHome(rows,giorno) {
+      const gite=giteInVetrinaHome(rows,giorno);
+      if(!gite.length)return rows;
+      const resto=rows.filter(ev=>!gite.includes(ev));
+      // La prima proposta locale mantiene il suo posto. Le gite vanno subito dopo.
+      const posizione=resto[0]&&comuneAgenda(resto[0].citta)==="cerignola"&&resto[0].tipoContenuto!=="esperienza"?1:0;
+      return [...resto.slice(0,posizione),...gite,...resto.slice(posizione)];
     }
 
     function getDataLocaleOggi() {
@@ -6272,6 +6288,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const primaEvidenza = filtroCategoria==="CAT:Sport" ||
         Boolean(dataSelezionata&&(!fineDataSelezionata||fineDataSelezionata===dataSelezionata));
       filtrati.sort((a,b)=> (esplorazione ? Number(localeImminente(b))-Number(localeImminente(a)) : 0) || (["TONIGHT","TOMORROW"].includes(filtroSmart) ? Number(comuneAgenda(b.citta)==="cerignola")-Number(comuneAgenda(a.citta)==="cerignola") || prioritaMovida(a)-prioritaMovida(b) || (comuneAgenda(a.citta)==="cerignola" ? 0 : interesseVetrina(a)-interesseVetrina(b)) : 0) || ordinaEventiAgenda(a,b,giornoRiferimento,primaEvidenza));
+      if(esplorazione&&modalitaRapida==="ALL"&&filtroSmart==="ALL")filtrati=portaGiteInVetrinaHome(filtrati,giornoRiferimento);
       if(fineDataSelezionata&&!queryRicerca.trim()){
         const area=ev=>distanzaAgenda(ev.citta)===0?0:distanzaAgenda(ev.citta)<=50?1:2;
         const ora=ev=>CsfEventTools.fasciaOraria(ev)?.[0]||"23:59";
@@ -6313,7 +6330,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       document.getElementById("csf-list-composition").hidden=!filtrati.length;
       const nEventi=filtrati.length-numEsperienze;
       document.getElementById("csf-list-total").textContent=nEventi+(nEventi===1?" evento":" eventi")+" · "+numEsperienze+(numEsperienze===1?" esperienza":" esperienze");
-      document.getElementById("csf-list-order").textContent=(fineDataSelezionata?"Capodanno del 31 dicembre e 1° gennaio con data confermata. Per data e ora in ogni zona, da Cerignola ai dintorni entro 50 km, poi fuori raggio.":"Per data e distanza. In Esplora hanno precedenza le prossime date a Cerignola.")+" I luoghi sono in una sezione separata.";
+      document.getElementById("csf-list-order").textContent=(fineDataSelezionata?"Capodanno del 31 dicembre e 1° gennaio con data confermata. Per data e ora in ogni zona, da Cerignola ai dintorni entro 50 km, poi fuori raggio.":"In Esplora: Cerignola e le gite in evidenza in corso; le altre proposte per data e distanza.")+" I luoghi sono in una sezione separata.";
       const contestoRicerca=document.getElementById("csf-search-context"), criteri=[];
       if(queryRicerca.trim()){
         const periodo=({TODAY:"Oggi",TONIGHT:"Stasera",TOMORROW:"Domani",WEEKEND:"Weekend",WEEKDAY:["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"][intento.giorno]})[intento.modo];
