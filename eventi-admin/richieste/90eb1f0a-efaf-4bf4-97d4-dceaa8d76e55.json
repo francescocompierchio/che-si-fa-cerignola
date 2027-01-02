@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "90eb1f0a-efaf-4bf4-97d4-dceaa8d76e55",
+  "action": "inserisci",
+  "event": {
+    "titolo": "K-Pop Stars – Illuminandia",
+    "citta": "Monopoli",
+    "categoria": "Musica & Concerti",
+    "luogo": "Grande Teatrino di Mangiafuoco",
+    "dataInizio": "2027-01-06",
+    "dataFine": "2027-01-06",
+    "dataTesto": "19:00",
+    "indirizzoMappa": "Piazza Vittorio Emanuele II, Monopoli (BA)",
+    "descrizione": "Spettacolo K-Pop Stars nel grande teatrino del parco di luminarie Illuminandia, come da programma ufficiale comunale. Locandina ufficiale della rassegna Illuminandia.",
+    "costo": "Gratis",
+    "fonteUrl": "https://www.comune.monopoli.ba.it/Vivere-il-Comune/Eventi/La-seconda-edizione-di-Illuminandia-Il-parco-di-luminarie-pugliesi-gratuito-piu-grande-d-Europa",
+    "inEvidenza": false
+  },
+  "poster": "b6d605189907766c30bd882ed5b78125ecaa0be3d885856e6f334325bc2482cb"
+}
