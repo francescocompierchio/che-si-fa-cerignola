@@ -29,6 +29,22 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-01-01-circo-citta-di-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-01-02-naza-proiezione-e-incontro@chesifacerignola
+DTSTAMP:20270102T000000Z
+DTSTART:20270102T170000Z
+SUMMARY:NAZA – proiezione e incontro – Cerignola
+LOCATION:Biblioteca Ikigai – Palazzo Fornari – Piazzale San Rocco\, 32\
+ , Cerignola
+DESCRIPTION:sabato 2 gennaio 2027 · Ore 18:00\nProiezione gratuita del doc
+ umentario di Yuval Abraham e Rachel Szor\, Premio speciale della giuria a 
+ Venezia 83. Segue un momento di confronto aperto al pubblico.\nAccesso: Gr
+ atis\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesiface
+ rignola.it/eventi/cerignola-2027-01-02-naza-proiezione-e-incontro.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-02-naza-proiezione
+ -e-incontro.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-01-02-dado-show-mercadante-che-ride@chesifacerignola
 DTSTAMP:20270102T000000Z
 DTSTART:20270102T180000Z
