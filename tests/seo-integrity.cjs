@@ -843,6 +843,17 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
   assert.ok(!page["eventi/index.html"].includes("Cosenza – Audace Cerignola"));
   assert.ok(!page["eventi/calendario.ics"].includes("Cosenza"));
   assert.ok(!genera([],[],"2027-01-03")[path].includes('data-sport-date="2027-01-02"'));
+  for(const giorno of ["2027-01-01","2027-01-02"]){
+    const sport=genera([],[],giorno)[path];
+    const cards=[...sport.matchAll(/<li class="sport-fixture"[^>]*>.*?<\/li>/g)].map(m=>m[0]);
+    const match=cards.filter(x=>x.includes("Cosenza – Audace Cerignola"));
+    assert.equal(match.length,1);
+    for(const text of ["San Vito – Gigi Marulla","10 €","1 gennaio 2027, ore 19:00","provincia di Foggia","Disponibilità non verificata","Indicazioni ONMS"]){assert.ok(match[0].includes(text));assert.ok(!cards.filter(x=>x!==match[0]).some(x=>x.includes(text)));}
+    assert.ok(!match[0].includes("vivaticket.com"));
+  }
+  const rollover=genera([],[],"2027-01-03")[path];
+  assert.ok(!rollover.includes("Termine annunciato"));
+  assert.match(rollover,/<ul class="sport-fixtures sport-next"><li[^>]*data-sport-date="2027-01-11"/);
   assert.equal((genera([],[],"2027-06-01")[path].match(/data-sport-date=/g)||[]).length,0);
   assert.equal(c.podistica.incontri.length,0);
   assert.equal(c.calcio.incontri.length,12);assert.equal(c.volley.incontri.length,15);
