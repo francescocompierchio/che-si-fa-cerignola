@@ -1149,3 +1149,15 @@ assert.ok(!JSON.stringify(canonico.feed).includes(m2.titolo));
  assert.ok(out.pagine['eventi/'+u.id(r)+'.html'].includes(escape));
  assert.equal(rows.filter(r=>r.locandinaUrl===film).length,2);
 }
+
+// Befana a Torre Alemanna: orario letto sulla locandina ufficiale, nessun orario di fine presunto.
+{
+ const {completa}=require('../agenda-editoriale.js'),{prepara}=require('../scripts/genera-archivio-pubblico.cjs');
+ const e={titolo:'Arrivo della Befana e laboratorio – Torre Alemanna',tipoContenuto:'evento',citta:'Cerignola',categoria:'Famiglie & Bambini',luogo:'Complesso Museale di Torre Alemanna',dataInizio:'2027-01-06',dataFine:'2027-01-06',dataTesto:'Mer 06 Gen 2027',indirizzoMappa:'SP95, Borgo Libertà, Cerignola (FG)',costo:'Ingresso gratuito',descrizione:'Laboratorio creativo dell’Epifania per bambini e famiglie.',fonteUrl:'https://www.cerignolaviva.it/notizie/torre-alemanna-accende-il-natale-di-borgo-liberta-un-mese-di-magie-e-sorprese/',locandinaUrl:'https://cerignola.gocity.it/library/foto/2016/calendario_eventi_natale_insieme_a_torre_alemanna.jpg'};
+ const expected={...e,dataTesto:'Mer 06 Gen 2027 · Ore 10:30'};
+ assert.deepEqual(completa(e),expected);assert.deepEqual(completa(expected),expected);
+ assert.equal(u.id(expected),u.id(e));assert.equal(u.fasciaOraria(expected)[0],'10:30');
+ for(const mod of [{dataFine:'2027-01-08'},{dataInizio:'2027-01-07'},{citta:'Foggia'},{luogo:'Altra sede'},{titolo:'Altro'},{fonteUrl:'https://example.test/evento'},{locandinaUrl:'https://example.test/poster.jpg'},{dataTesto:'Ore 11:10'},{dataTesto:'Orario da confermare'}]){const v={...e,...mod};assert.deepEqual(completa(v),v);}
+ const out=prepara([e],[],[],'2027-01-02',[],[],[],'2027-01-02T00:00:00Z');
+ const rows=JSON.parse(out.pagine['eventi/agenda.json']);assert.deepEqual(rows,[expected]);assert.ok(out.pagine['eventi/'+u.id(e)+'.html'].includes('10:30'));assert.ok(out.pagine['sitemap.xml'].includes(u.id(e)+'.html'));
+}
