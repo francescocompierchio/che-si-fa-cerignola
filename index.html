@@ -1501,6 +1501,18 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 .csf-localita-filter{display:grid;gap:4px;margin:9px 0 12px;color:var(--text);font-size:.84rem;font-weight:700}
 .csf-localita-filter select{width:100%;min-height:44px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:11px;padding:8px 10px;font:inherit;cursor:pointer}
 .csf-localita-filter select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.csf-borghi-fast{min-height:50px;width:100%;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 10px;border:1px solid #d5b66d;border-radius:16px;background:linear-gradient(145deg,#173b68,#102a50);color:#fff;font:inherit;font-weight:750;text-align:center;cursor:pointer}
+.csf-borghi-fast svg{width:24px;height:24px;flex:none;color:#f2d18a}
+.csf-borghi-fast strong,.csf-borghi-fast small{display:block;line-height:1.2}
+.csf-borghi-fast strong{font-size:.86rem}
+.csf-borghi-fast small{font-size:.67rem;color:#f5dc9e;font-weight:600;margin-top:3px}
+.csf-borghi-fast[aria-pressed="true"]{background:#f5d485;color:#142b52;border-color:#c49b4c}
+.csf-borghi-fast[aria-pressed="true"] :is(small,svg){color:#142b52}
+.csf-borghi-fast:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.csf-home-options:has(#csf-new-year-shortcut[hidden]):not(:has(.csf-discovery-options[open])){display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:7px;align-items:stretch}
+.csf-home-options:has(#csf-new-year-shortcut[hidden]):not(:has(.csf-discovery-options[open])) .csf-discovery-options{margin:0;min-width:0}
+.csf-home-options:has(#csf-new-year-shortcut:not([hidden])) .csf-borghi-fast{grid-column:1/-1}
+@media(max-width:600px){.csf-borghi-fast{min-height:44px;padding:4px 5px;gap:5px;border-radius:13px}.csf-borghi-fast svg{width:19px;height:19px}.csf-borghi-fast strong{font-size:.76rem}.csf-borghi-fast small{font-size:.62rem;margin-top:2px}}
 .csf-new-year-shortcut:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;margin:0 0 8px;padding:8px 12px;border:1px solid #d5b66d;border-radius:13px;background:var(--card);color:var(--text);font:inherit;font-size:.84rem;font-weight:750;cursor:pointer}
 .csf-new-year-shortcut small{font-size:.73rem;color:var(--muted);font-weight:650;text-align:right}
 .csf-new-year-shortcut[aria-pressed="true"]{background:#1746a2;color:#fff;border-color:#1746a2}
@@ -2590,6 +2602,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     <div class="csf-filter-label">Esplora per zona e categoria</div>
     <div class="filters" id="filters"></div>
     </div></details>
+    <button type="button" id="csf-borghi-fast" class="csf-borghi-fast" aria-pressed="false" aria-label="Borghi e gite: eventi fuori dai 50 km"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V11l5-4 5 4v9M13 20V6l4-3 4 3v14M2 20h20M6 20v-4h4v4M16 9h2m-2 4h2"/><path d="M8 7V4"/></svg><span><strong>Borghi e gite</strong><small>Fuori dai 50 km</small></span></button>
     <button type="button" id="csf-new-year-shortcut" class="csf-new-year-shortcut" aria-pressed="false" hidden><span><svg aria-hidden="true" style="vertical-align:-3px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3M4 9h.1M9 4h.1M15 4h.1M20 9h.1M20 15h.1M15 20h.1M9 20h.1M4 15h.1"/><circle cx="12" cy="12" r="1.2"/></svg> Capodanno <span id="csf-new-year-year"></span></span><small id="csf-new-year-count"></small></button>
     <a class="csf-new-year-hub-link" href="eventi/hub-capodanno.html" hidden aria-label="Guida di Capodanno">Guida Capodanno ›</a>
     </div>
@@ -3515,6 +3528,10 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     function interesseVetrina(ev) {
       const t=CsfEventTools.norm([ev.titolo,ev.descrizione].join(" "));
       return /\b(?:dj set|karaoke|jam session|party|discoteca|musica dal vivo|live|dinner show|cena spettacolo|tributo|cover band)\b/.test(t)?0:/\b(?:quiz|ballo|tango)\b/.test(t)?1:2;
+    }
+    function eventoFuoriRaggio(ev){
+      const km=distanzaAgenda(ev.citta);
+      return km===Number.MAX_SAFE_INTEGER ? ["bari","putignano"].includes(comuneAgenda(ev.citta)) : km>50;
     }
     function etichettaDistanza(ev){
       const km=distanzaAgenda(ev.citta);
@@ -4746,7 +4763,9 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const oggiRapido=document.getElementById("csf-today-fast");
       oggiRapido.classList.toggle("active",filtroOggi);oggiRapido.setAttribute("aria-pressed",String(filtroOggi));
       const localitaSelect=document.getElementById("csf-localita-select");
-      const filtroLocalita=filtroAttivo.startsWith("CITY:")?filtroAttivo:"ALL";
+      const borghiFast=document.getElementById("csf-borghi-fast");
+      borghiFast.setAttribute("aria-pressed",String(filtroAttivo==="BORGHI"));
+      const filtroLocalita=filtroAttivo==="BORGHI"||filtroAttivo.startsWith("CITY:")?filtroAttivo:"ALL";
       localitaSelect.value=Array.from(localitaSelect.options).some(o=>o.value===filtroLocalita)?filtroLocalita:"ALL";
       document.querySelectorAll(".filter-btn[data-filter-id]").forEach(b=>{
         const id=b.dataset.filterId;
@@ -6120,13 +6139,18 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
     document.getElementById("csf-today-fast").addEventListener("click",()=>{
       impostaOggiDiretto();aggiornaComandiRapidi();renderEventi();
     });
+    document.getElementById("csf-borghi-fast").addEventListener("click",()=>{
+      filtroAttivo=filtroAttivo==="BORGHI"?"ALL":"BORGHI";
+      if(filtroAttivo==="BORGHI"){filtroRaggio="ALL";if(modalitaRapida==="FAVORITES")modalitaRapida="ALL";}
+      aggiornaComandiRapidi();renderEventi();
+    });
     document.getElementById("csf-localita-select").addEventListener("change",e=>{
-      filtroAttivo=e.target.value;aggiornaComandiRapidi();renderEventi();
+      filtroAttivo=e.target.value;if(filtroAttivo==="BORGHI")filtroRaggio="ALL";aggiornaComandiRapidi();renderEventi();
     });
     function costruisciFiltri(eventi) {
       filtersBar.innerHTML = "";
       const localitaSelect=document.getElementById("csf-localita-select");
-      const opzioni=[new Option("Tutte le località","ALL"),...localitaDisponibili(eventi).map(nome=>new Option(nome,"CITY:"+nome))];
+      const opzioni=[new Option("Tutte le località","ALL"),new Option("Borghi e gite (fuori 50 km)","BORGHI"),...localitaDisponibili(eventi).map(nome=>new Option(nome,"CITY:"+nome))];
       localitaSelect.replaceChildren(...opzioni);
       const categorieUniche = [...new Set(eventi.map(e => e.categoria).filter(Boolean))];
       const bottoniBase = [
@@ -6154,7 +6178,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
           else if(item.id==="OGGI"){
             impostaOggiDiretto();
           } else if(item.id.startsWith("CAT:"))filtroCategoria=filtroCategoria===item.id?"ALL":item.id;
-          else if(["ENTRO_25_KM","RAGGIO_50_KM"].includes(item.id))filtroRaggio=filtroRaggio===item.id?"ALL":item.id;
+          else if(["ENTRO_25_KM","RAGGIO_50_KM"].includes(item.id)){filtroRaggio=filtroRaggio===item.id?"ALL":item.id;if(filtroRaggio!=="ALL"&&filtroAttivo==="BORGHI")filtroAttivo="ALL";}
           else filtroAttivo=filtroAttivo===item.id?"ALL":item.id;
           aggiornaComandiRapidi();
           renderEventi();
@@ -6285,6 +6309,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         if(filtroSerate&&!CsfEventTools.evening(ev))return false;
         if (filtroRaggio === "ENTRO_25_KM" && distanzaAgenda(ev.citta)>25) return false;
         if (filtroRaggio === "RAGGIO_50_KM" && distanzaAgenda(ev.citta)>50) return false;
+        if (filtroAttivo==="BORGHI"&&!eventoFuoriRaggio(ev)) return false;
         if (filtroAttivo.startsWith("CITY:")) {
           const cittaRichiesta = filtroAttivo.replace("CITY:", "").toLowerCase();
           if (comuneAgenda(cittaEv) !== comuneAgenda(cittaRichiesta)) return false;
@@ -6365,7 +6390,7 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       if(filtroSerate)attivi.push("Serate");
        if(filtroFamiglie)attivi.push("Famiglie");
       if(filtroGratis)attivi.push("Gratis");
-      if(filtroAttivo!=="ALL")attivi.push(filtroAttivo.slice(5));
+      if(filtroAttivo!=="ALL")attivi.push(filtroAttivo==="BORGHI"?"Borghi e gite":filtroAttivo.slice(5));
        if(filtroCategoria!=="ALL")attivi.push(filtroCategoria.slice(4));
        if(filtroRaggio!=="ALL")attivi.push(filtroRaggio==="ENTRO_25_KM"?"Entro 25 km":"Entro 50 km");
       if(dataSelezionata)attivi.push(fineDataSelezionata?"Capodanno":dataSelezionata);
@@ -6406,11 +6431,11 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const optionsStatus = document.getElementById("csf-options-status");
       if(optionsStatus){
         const dateLabel = fineDataSelezionata ? "Capodanno" : dataSelezionata ? new Date(dataSelezionata+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"}) : filtroOggi ? "Oggi" : filtroSmart==="TOMORROW" ? "Domani" : filtroSmart==="TONIGHT" ? "Stasera" : filtroSmart==="NEXT7" ? "7 giorni" : "Tutte le date";
-        const areaLabel = [filtroAttivo.startsWith("CITY:")?filtroAttivo.slice(5):"",filtroRaggio==="ENTRO_25_KM"?"Entro 25 km":filtroRaggio==="RAGGIO_50_KM"?"Entro 50 km":"",filtroCategoria.startsWith("CAT:")?filtroCategoria.slice(4):""].filter(Boolean).join(" + ")||"Tutte le zone";
+        const areaLabel = [filtroAttivo==="BORGHI"?"Borghi e gite":filtroAttivo.startsWith("CITY:")?filtroAttivo.slice(5):"",filtroRaggio==="ENTRO_25_KM"?"Entro 25 km":filtroRaggio==="RAGGIO_50_KM"?"Entro 50 km":"",filtroCategoria.startsWith("CAT:")?filtroCategoria.slice(4):""].filter(Boolean).join(" + ")||"Tutte le zone";
         optionsStatus.textContent = dateLabel + " · " + areaLabel;
       }
       const heading = document.getElementById("csf-events-title");
-      if (heading) heading.textContent = modalitaRapida === "FAVORITES" ? "I tuoi salvati" : modalitaRapida === "WEEKEND" ? "Il tuo weekend" : filtroSmart === "TONIGHT" ? "Cosa fare stasera" : filtroSmart === "TOMORROW" ? "Cosa fare domani" : filtroSerate ? "Serate e movida" : fineDataSelezionata ? "Capodanno" : "Eventi da scoprire";
+      if (heading) heading.textContent = modalitaRapida === "FAVORITES" ? "I tuoi salvati" : modalitaRapida === "WEEKEND" ? "Il tuo weekend" : filtroSmart === "TONIGHT" ? "Cosa fare stasera" : filtroSmart === "TOMORROW" ? "Cosa fare domani" : filtroSerate ? "Serate e movida" : fineDataSelezionata ? "Capodanno" : filtroAttivo==="BORGHI" ? "Borghi e gite" : "Eventi da scoprire";
       counterBadge.textContent = `${numeroEventi} ${numeroEventi === 1 ? "evento" : "eventi"}`;
       counterBadge.setAttribute("aria-label", `${numeroEventi} ${numeroEventi === 1 ? "evento in programma" : "eventi in programma"}`);
       aggiornaVigilia(intento,filtrati);
