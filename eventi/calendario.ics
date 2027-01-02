@@ -8,6 +8,26 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:monopoli-2027-01-02-natale-in-gozzo-mercatino-dell-artigianato@chesifac
+ erignola
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270104
+SUMMARY:Natale in Gozzo – Mercatino dell’artigianato – Monopoli
+LOCATION:Via Cristoforo Colombo\, Monopoli (BA)
+DESCRIPTION:sabato 2 gennaio 2027 – domenica 3 gennaio 2027 · 10:00–21
+ :00 · ogni giorno\nMercatino sul mare con artigianato e atmosfera nataliz
+ ia. Domenica 3 gennaio musica dalle 10:00 alle 13:30 e laboratorio Aspetta
+ ndo la Befana dalle 11:00 alle 13:00\, senza prenotazione\; degustazioni p
+ resso la Biblioteca Rendella. Locandina ufficiale della rassegna.\nAccesso
+ : Gratis\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://chesi
+ facerignola.it/eventi/monopoli-2027-01-02-natale-in-gozzo-mercatino-dell-a
+ rtigianato.html
+URL:https://chesifacerignola.it/eventi/monopoli-2027-01-02-natale-in-gozzo-
+ mercatino-dell-artigianato.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:manfredonia-2027-01-02-dj-set-con-teo-valentini-civicocinque@chesifacer
  ignola
 DTSTAMP:20270102T000000Z
@@ -133,6 +153,28 @@ DESCRIPTION:sabato 2 gennaio 2027 · Ore 19:30\nLa grande musica inaugura i
  1-02-gran-concerto-d-inizio-anno-al-polo-museale-di-trani.html
 URL:https://chesifacerignola.it/eventi/trani-2027-01-02-gran-concerto-d-ini
  zio-anno-al-polo-museale-di-trani.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:monopoli-2026-12-05-illuminandia-le-avventure-di-pinocchio@chesifacerig
+ nola
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20270125
+SUMMARY:Illuminandia – Le avventure di Pinocchio – Monopoli
+LOCATION:Piazza Vittorio Emanuele II\, Monopoli (BA)
+DESCRIPTION:sabato 5 dicembre 2026 – domenica 24 gennaio 2027 · Ogni ser
+ a · 20:00–23:30 (calendario comunale)\nIl grande parco gratuito di lumi
+ narie pugliesi dedicato a Pinocchio: nove scene interattive\, installazion
+ i luminose\, ruota luminosa in Piazza XX Settembre\, tunnel di luci in Via
+  Garibaldi e presepe in Piazza Garibaldi. Il comunicato comunale indica le
+  luci dall’imbrunire fino a mezzanotte\; il calendario della scheda indi
+ ca 20:00–23:30. Verificare eventuali variazioni. Destinazione speciale f
+ uori…\nAccesso: Gratis\nVerifica variazioni\, orari e fonte nella scheda
+ .\nhttps://chesifacerignola.it/eventi/monopoli-2026-12-05-illuminandia-le-
+ avventure-di-pinocchio.html
+URL:https://chesifacerignola.it/eventi/monopoli-2026-12-05-illuminandia-le-
+ avventure-di-pinocchio.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -355,6 +397,21 @@ DESCRIPTION:domenica 3 gennaio 2027 · Ore 16:30\nSpettacolo pomeridiano a
  zza-sant-eligio.html
 URL:https://chesifacerignola.it/eventi/foggia-2027-01-03-ri-show-di-natale-
  in-piazza-sant-eligio.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:monopoli-2027-01-03-monopoli-christmas-groove-dj-set@chesifacerignola
+DTSTAMP:20270102T000000Z
+DTSTART:20270103T163000Z
+SUMMARY:Monopoli Christmas Groove – DJ set – Monopoli
+LOCATION:Largo San Giovanni\, Monopoli (BA)
+DESCRIPTION:domenica 3 gennaio 2027 · 17:30\nLa musica accende le piazze d
+ el centro storico: DJ set della rassegna Monopoli Christmas Groove. Ingres
+ so gratuito\; programma del Comune.\nAccesso: Gratis\nVerifica variazioni\
+ , orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/monopoli
+ -2027-01-03-monopoli-christmas-groove-dj-set.html
+URL:https://chesifacerignola.it/eventi/monopoli-2027-01-03-monopoli-christm
+ as-groove-dj-set.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -828,6 +885,23 @@ URL:https://chesifacerignola.it/eventi/foggia-2027-01-06-arriva-la-befana-a
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:monopoli-2027-01-06-befana-dal-mare-natale-in-gozzo@chesifacerignola
+DTSTAMP:20270102T000000Z
+DTSTART:20270106T100000Z
+DTEND:20270106T120000Z
+SUMMARY:Befana dal Mare – Natale in Gozzo – Monopoli
+LOCATION:Porto Antico\, Monopoli (BA)
+DESCRIPTION:mercoledì 6 gennaio 2027 · 11:00–13:00\nLa Befana arriva da
+ l mare al Porto Antico. Musica dalle 10:00 alle 13:30\, mercatino dell’a
+ rtigianato dalle 10:00 alle 21:00 in Via Cristoforo Colombo. Locandina uff
+ iciale della rassegna Natale in Gozzo.\nAccesso: Gratis\nVerifica variazio
+ ni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/monop
+ oli-2027-01-06-befana-dal-mare-natale-in-gozzo.html
+URL:https://chesifacerignola.it/eventi/monopoli-2027-01-06-befana-dal-mare-
+ natale-in-gozzo.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-01-06-circo-citta-di-roma-spettacoli-delle-feste@chesifa
  cerignola
 DTSTAMP:20270102T000000Z
@@ -916,6 +990,22 @@ DESCRIPTION:mercoledì 6 gennaio 2027 · Ore 19:00\nSerata conclusiva della
  ride.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-01-06-maria-pia-timo-
  mercadante-che-ride.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:monopoli-2027-01-06-k-pop-stars-illuminandia@chesifacerignola
+DTSTAMP:20270102T000000Z
+DTSTART:20270106T180000Z
+SUMMARY:K-Pop Stars – Illuminandia – Monopoli
+LOCATION:Grande Teatrino di Mangiafuoco – Piazza Vittorio Emanuele II\, M
+ onopoli (BA)
+DESCRIPTION:mercoledì 6 gennaio 2027 · 19:00\nSpettacolo K-Pop Stars nel 
+ grande teatrino del parco di luminarie Illuminandia\, come da programma uf
+ ficiale comunale. Locandina ufficiale della rassegna Illuminandia.\nAccess
+ o: Gratis\nVerifica variazioni\, orari e fonte nella scheda.\nhttps://ches
+ ifacerignola.it/eventi/monopoli-2027-01-06-k-pop-stars-illuminandia.html
+URL:https://chesifacerignola.it/eventi/monopoli-2027-01-06-k-pop-stars-illu
+ minandia.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
