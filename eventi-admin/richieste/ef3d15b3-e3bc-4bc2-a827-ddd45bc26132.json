@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "ef3d15b3-e3bc-4bc2-a827-ddd45bc26132",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Monopoli Christmas Groove – DJ set",
+    "citta": "Monopoli",
+    "categoria": "Musica & Concerti",
+    "luogo": "Largo San Giovanni",
+    "dataInizio": "2027-01-03",
+    "dataFine": "2027-01-03",
+    "dataTesto": "17:30",
+    "indirizzoMappa": "Largo San Giovanni, Monopoli (BA)",
+    "descrizione": "La musica accende le piazze del centro storico: DJ set della rassegna Monopoli Christmas Groove. Ingresso gratuito; programma del Comune.",
+    "costo": "Gratis",
+    "fonteUrl": "https://www.comune.monopoli.ba.it/Novita/Comunicati/Monopoli-Christmas-Groove-la-musica-accende-il-Natale-nelle-piazze",
+    "inEvidenza": false
+  },
+  "poster": "3a59f02e39e88190f00f2dfe7ffa01f022b9d2fd56d6044a407bebaa3f71ef8f"
+}
