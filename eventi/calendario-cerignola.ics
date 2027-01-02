@@ -235,6 +235,22 @@ URL:https://chesifacerignola.it/eventi/cerignola-2027-01-05-laboratorio-di-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cerignola-2027-01-06-arrivo-della-befana-e-laboratorio-torre-alemanna@c
+ hesifacerignola
+DTSTAMP:20270102T000000Z
+DTSTART:20270106T093000Z
+SUMMARY:Arrivo della Befana e laboratorio – Torre Alemanna – Cerignola
+LOCATION:Complesso Museale di Torre Alemanna – SP95\, Borgo Libertà\, Ce
+ rignola (FG)
+DESCRIPTION:mercoledì 6 gennaio 2027 · Ore 10:30\nLaboratorio creativo de
+ ll’Epifania per bambini e famiglie.\nAccesso: Gratis\nVerifica variazion
+ i\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/eventi/cerign
+ ola-2027-01-06-arrivo-della-befana-e-laboratorio-torre-alemanna.html
+URL:https://chesifacerignola.it/eventi/cerignola-2027-01-06-arrivo-della-be
+ fana-e-laboratorio-torre-alemanna.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cerignola-2027-01-06-circo-citta-di-roma-spettacoli-delle-feste@chesifa
  cerignola
 DTSTAMP:20270102T000000Z
@@ -275,24 +291,6 @@ DESCRIPTION:mercoledì 6 gennaio 2027 · Ore 19:00\nSerata conclusiva della
  ride.html
 URL:https://chesifacerignola.it/eventi/cerignola-2027-01-06-maria-pia-timo-
  mercadante-che-ride.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:cerignola-2027-01-06-arrivo-della-befana-e-laboratorio-torre-alemanna@c
- hesifacerignola
-DTSTAMP:20270102T000000Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
-SUMMARY:Arrivo della Befana e laboratorio – Torre Alemanna – Cerignola
-LOCATION:Complesso Museale di Torre Alemanna – SP95\, Borgo Libertà\, Ce
- rignola (FG)
-DESCRIPTION:mercoledì 6 gennaio 2027 · Orario da confermare\nLaboratorio 
- creativo dell’Epifania per bambini e famiglie.\nAccesso: Gratis\nVerific
- a variazioni\, orari e fonte nella scheda.\nhttps://chesifacerignola.it/ev
- enti/cerignola-2027-01-06-arrivo-della-befana-e-laboratorio-torre-alemanna
- .html
-URL:https://chesifacerignola.it/eventi/cerignola-2027-01-06-arrivo-della-be
- fana-e-laboratorio-torre-alemanna.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

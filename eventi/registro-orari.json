@@ -196,5 +196,13 @@
     "verifica": "2027-01-02",
     "fonte": "https://puglia.piazzainfesta.it/cerignola/natale-a-palazzo-iv-edizione-186572",
     "metodo": "confronto automatico degli archivi"
+  },
+  {
+    "id": "cerignola-2027-01-06-arrivo-della-befana-e-laboratorio-torre-alemanna",
+    "precedente": null,
+    "ora": "10:30",
+    "verifica": "2027-01-02",
+    "fonte": "https://www.cerignolaviva.it/notizie/torre-alemanna-accende-il-natale-di-borgo-liberta-un-mese-di-magie-e-sorprese/",
+    "metodo": "confronto automatico degli archivi"
   }
 ]
