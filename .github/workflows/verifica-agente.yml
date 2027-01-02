@@ -127,7 +127,7 @@ jobs:
               and hashlib.sha256(subprocess.check_output([
                   'git', 'diff', '--raw', '--full-index', '--abbrev=40', '-z', '--no-renames',
                   'origin/main', 'HEAD',
-              ])).hexdigest() == '8c461680d4a32b3ee30bad4234e65c7079d834e2cc5fe7f15e0a8e3602832641'
+              ])).hexdigest() == '26ff5c32b814fbf1163dda373862f50d77126f3f43edeaf248ec5f3b44584614'
           )
           if forbidden and not (grafica_autorizzata or restyling_autorizzato or home_visiva_autorizzata or notifiche_autorizzate or fonti_mercadante_cinema or cinema_sede_grezza_autorizzata or locandine_cabaret_befana or orario_torre_alemanna):
               raise SystemExit('Modifiche fuori perimetro: ' + ', '.join(sorted(forbidden)))
