@@ -2737,10 +2737,10 @@ async function verificaLocalitaOggi(browser){
     assert.ok(await p.locator("#events-container details").filter({hasText:"Test Monopoli oggi"}).count());
     await oggiFast.click();
     await p.locator("#search-input").fill("eventi oggi a Monopoli");
-    await p.locator("#events-container details").filter({hasText:"Test Monopoli oggi"}).waitFor();
+    await p.waitForFunction(()=>document.querySelector("#csf-result-count").textContent==="1 risultato"&&document.querySelector("#events-container details h3")?.textContent==="Test Monopoli oggi");
     assert.deepEqual(await p.locator("#events-container details h3").allTextContents(),["Test Monopoli oggi"]);
     await p.locator("#search-input").fill("eventi oggi ad Alberobello");
-    await p.locator("#events-container details").filter({hasText:"Test Alberobello oggi"}).waitFor();
+    await p.waitForFunction(()=>document.querySelector("#csf-result-count").textContent==="1 risultato"&&document.querySelector("#events-container details h3")?.textContent==="Test Alberobello oggi");
     assert.deepEqual(await p.locator("#events-container details h3").allTextContents(),["Test Alberobello oggi"]);
     console.log("OK Oggi rapido, comuni dinamici, filtro geografico indipendente e ricerca naturale.");
   }finally{await p.close();}
