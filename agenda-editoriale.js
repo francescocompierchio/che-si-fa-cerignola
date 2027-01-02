@@ -160,6 +160,10 @@ coppie.push({
 
 function completa(ev){
   if(!ev||!tools.dataCompleta(ev).includes("Orario da confermare")||/da confermare|da verificare/i.test(ev.dataTesto))return ev;
+  // Orari verificati il 2 gennaio 2027; singole occorrenze esatte, non estendere il calendario.
+  const id=tools.id(ev);
+  if(id==="cerignola-2027-01-06-arrivo-della-befana-e-laboratorio-torre-alemanna"&&ev.citta==="Cerignola"&&ev.dataInizio==="2027-01-06"&&ev.dataFine===ev.dataInizio&&ev.luogo==="Complesso Museale di Torre Alemanna"&&ev.fonteUrl==="https://www.cerignolaviva.it/notizie/torre-alemanna-accende-il-natale-di-borgo-liberta-un-mese-di-magie-e-sorprese/"&&ev.locandinaUrl==="https://cerignola.gocity.it/library/foto/2016/calendario_eventi_natale_insieme_a_torre_alemanna.jpg"&&ev.dataTesto==="Mer 06 Gen 2027")
+    return {...ev,dataTesto:ev.dataTesto+" · Ore 10:30"};
   const dato=orari.get(ev.fonteUrl);
   if(dato&&ev.dataInizio===dato[0]&&ev.dataFine===dato[0])
     return {...ev,dataTesto:[ev.dataTesto,"Ore "+dato[1]].filter(Boolean).join(" · ")};
