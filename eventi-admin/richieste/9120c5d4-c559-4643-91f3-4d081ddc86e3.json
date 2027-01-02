@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "9120c5d4-c559-4643-91f3-4d081ddc86e3",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Evviva la Befana",
+    "citta": "Polignano a Mare",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Piazza San Benedetto",
+    "dataInizio": "2027-01-06",
+    "dataFine": "2027-01-06",
+    "dataTesto": "17:00",
+    "indirizzoMappa": "Piazza San Benedetto, Polignano a Mare (BA)",
+    "descrizione": "Una festa per i più piccoli nel borgo sul mare, con giochi, musica, animazione e gadget. L’appuntamento chiude il cartellone natalizio cittadino. Destinazione speciale fuori raggio.",
+    "costo": "Gratis",
+    "fonteUrl": "https://www.comune.polignanoamare.ba.it/Vivere-il-Comune/Eventi/Natale-2026-Evviva-la-Befana",
+    "inEvidenza": false
+  },
+  "poster": "60f35fa736c69420ba18fc08400da8e2d7196dce0312342445eef4219c21884f"
+}
