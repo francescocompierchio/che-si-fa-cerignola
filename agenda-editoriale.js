@@ -306,6 +306,9 @@ const locandineVerificate=[
     "url": "https://www.multisalacorso.com/wp-content/uploads/2026/12/image002-16.jpg",
     "proof": "https://www.multisalacorso.com/film/nella-gioia-e-nel-dolore/"
   },
+  {"id":"cerignola-2027-01-03-nella-gioia-e-nel-dolore","end":"2027-01-03","source":"https://romateatrocinema.it/?mec-events=nella-gioia-e-nel-dolore&occurrence=2027-01-03","venue":"roma teatro cinema","url":"https://www.multisalacorso.com/wp-content/uploads/2026/12/image002-16.jpg","proof":"https://www.multisalacorso.com/film/nella-gioia-e-nel-dolore/"},
+  {"id":"cerignola-2027-01-04-nella-gioia-e-nel-dolore","end":"2027-01-04","source":"https://romateatrocinema.it/?mec-events=nella-gioia-e-nel-dolore&occurrence=2027-01-03","venue":"roma teatro cinema","url":"https://www.multisalacorso.com/wp-content/uploads/2026/12/image002-16.jpg","proof":"https://www.multisalacorso.com/film/nella-gioia-e-nel-dolore/"},
+  {"id":"cerignola-2027-01-04-nella-gioia-e-nel-dolore","end":"2027-01-04","source":"https://romateatrocinema.it/?mec-events=nella-gioia-e-nel-dolore&occurrence=2027-01-04","venue":"roma teatro cinema","url":"https://www.multisalacorso.com/wp-content/uploads/2026/12/image002-16.jpg","proof":"https://www.multisalacorso.com/film/nella-gioia-e-nel-dolore/"},
   {
     "id": "cerignola-2027-01-06-circo-citta-di-roma-spettacoli-delle-feste",
     "end": "2027-01-10",
@@ -433,6 +436,25 @@ function revisiona(originale){
    Object.assign(ev,{descrizione:"Cenone con indagine interattiva al ristorante Da Italo 1966 di Foggia. Prenotazioni tramite Vivo Eventi.",luogo:"Da Italo 1966"});
  const locandinaProvata=locandineVerificate.find(p=>p.id===id&&p.end===ev.dataFine&&p.source===ev.fonteUrl&&p.venue===tools.norm(ev.luogo));
  if(locandinaProvata&&!ev.locandinaUrl&&!ev.locandine?.length)ev.locandinaUrl=locandinaProvata.url;
+ // Due appuntamenti gratuiti: link ufficiali, nessuna disponibilità garantita.
+ const mercadanteGratis={"cerignola-2027-01-02-dado-show-mercadante-che-ride":"https://www.eventbrite.it/e/biglietti-dado-show-mercadante-che-ride-serate-di-cabaret-2007705746935","cerignola-2027-01-06-maria-pia-timo-mercadante-che-ride":"https://www.eventbrite.it/e/biglietti-maria-pia-timo-mercadante-che-ride-serata-di-cabaret-2007705731890"};
+ if(mercadanteGratis[id]&&ev.citta==="Cerignola"&&tools.norm(ev.luogo)==="teatro comunale saverio mercadante"&&ev.dataFine===ev.dataInizio&&ev.fonteUrl==="https://www.foggiareporter.it/merignola-al-mercadante-tre-serate-gratuite-di-cabaret.html"&&tools.fasciaOraria(ev)?.[0]==="19:00"&&(!ev.prenotazioniUrl||ev.prenotazioniUrl===mercadanteGratis[id])&&(!ev.fonteSecondaria||ev.fonteSecondaria===mercadanteGratis[id])&&["Gratis · prenotazione obbligatoria","Gratis su prenotazione"].includes(ev.costo)){
+   ev.costo="Gratis su prenotazione";
+   ev.fonteSecondaria=mercadanteGratis[id];
+   ev.prenotazioniUrl=mercadanteGratis[id];
+   const nota=" Apertura porte alle 18:30; il posto prenotato è riservato fino alle 18:45. Verifica la disponibilità sulla scheda ufficiale Eventbrite.";
+   if(!ev.descrizione?.includes("posto prenotato è riservato fino alle 18:45"))ev.descrizione=(ev.descrizione||"")+nota;
+ }
+ // Locandina specifica del Comune: non inferire l'età minima dall'aggregatore.
+ if(id==="cerignola-2027-01-05-natale-a-palazzo-escape-room-della-befana"&&ev.citta==="Cerignola"&&tools.norm(ev.luogo)==="palazzo fornari"&&ev.dataFine===ev.dataInizio&&ev.fonteUrl==="https://puglia.piazzainfesta.it/cerignola/natale-a-palazzo-iv-edizione-186572"){
+   // Non sostituire un successivo comunicato con orari o condizioni aggiornati.
+   if(ev.categoria==="Famiglie & Bambini"&&ev.dataTesto==="Mar 05 Gen 2027 · Orario da confermare"&&ev.descrizione==="Gioco di squadra per le famiglie a Palazzo Fornari, alla vigilia dell’Epifania. Verificare turni e modalità di accesso con gli organizzatori."){
+     ev.categoria="Attività diurne";
+     ev.dataTesto="Ore 17:00 e 18:30 · due turni";
+     ev.descrizione="Escape room a Palazzo Fornari, due turni alle 17:00 e alle 18:30. Massimo 10 partecipanti per turno, abbigliamento scuro e prenotazione obbligatoria. Verificare con gli organizzatori l'età minima e la disponibilità.";
+   }
+   if(!ev.locandinaUrl||ev.locandinaUrl==="https://puglia.piazzainfesta.it/locandina/30346")ev.locandinaUrl="https://puglia.piazzainfesta.it/locandina/48608";
+ }
  const sede=tools.norm(ev.luogo),titolo=tools.norm(ev.titolo);
  const sospendi=motivo=>({motivo,id});
  // L'articolo del 31/12 documenta l'ordinanza 27/2026, non un appuntamento.
