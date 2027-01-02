@@ -119,7 +119,17 @@ jobs:
                   'origin/main', 'HEAD',
               ])).hexdigest() == '072f0586ac850761ff4eec13dbcf3f2339fa407c124f5a3eb03db0fa791cb1d3'
           )
-          if forbidden and not (grafica_autorizzata or restyling_autorizzato or home_visiva_autorizzata or notifiche_autorizzate or fonti_mercadante_cinema or cinema_sede_grezza_autorizzata or locandine_cabaret_befana):
+          # PR #620: eccezione stretta per l'orario ufficiale di Torre Alemanna, soggetta a revisione indipendente.
+          orario_torre_alemanna = (
+              os.environ.get('BRANCH') == 'agente/orario-torre-alemanna-20270102'
+              and set(changed) == {'agenda-editoriale.js', 'tests/seo-integrity.cjs'}
+              and subprocess.run(['git', 'merge-base', '--is-ancestor', 'origin/main', 'HEAD']).returncode == 0
+              and hashlib.sha256(subprocess.check_output([
+                  'git', 'diff', '--raw', '--full-index', '--abbrev=40', '-z', '--no-renames',
+                  'origin/main', 'HEAD',
+              ])).hexdigest() == '26ff5c32b814fbf1163dda373862f50d77126f3f43edeaf248ec5f3b44584614'
+          )
+          if forbidden and not (grafica_autorizzata or restyling_autorizzato or home_visiva_autorizzata or notifiche_autorizzate or fonti_mercadante_cinema or cinema_sede_grezza_autorizzata or locandine_cabaret_befana or orario_torre_alemanna):
               raise SystemExit('Modifiche fuori perimetro: ' + ', '.join(sorted(forbidden)))
           print('Perimetro valido:', ', '.join(changed))
           PY
