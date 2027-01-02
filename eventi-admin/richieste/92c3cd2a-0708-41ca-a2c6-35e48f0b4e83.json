@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "92c3cd2a-0708-41ca-a2c6-35e48f0b4e83",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Il paese diventa Presepe – Una porta aperta… (5ª edizione)",
+    "citta": "Cisternino",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Centro storico – ingresso da Piazza Mazzini",
+    "dataInizio": "2027-01-03",
+    "dataFine": "2027-01-03",
+    "dataTesto": "domenica 3 gennaio 2027 · 16:00–20:30",
+    "indirizzoMappa": "Piazza Mazzini, Cisternino (BR)",
+    "descrizione": "Quinta edizione del presepe vivente organizzato dall’Opera Salesiana e dall’APS Piccoli Passi Grandi Sogni, con il Comune. Percorso nel centro storico, ingresso libero da Piazza Mazzini dalle 16:00 alle 20:30. Verificare le modifiche alla viabilità del centro, attive dalle 14:00.",
+    "costo": "Ingresso libero",
+    "fonteUrl": "https://comune.cisternino.br.it/eventi/3691639/natale-cisternino-2026",
+    "inEvidenza": false
+  },
+  "poster": "eaea86fabe849cc104411fd79928730aaf296bb9e16ee07203041e847dd57dd6"
+}
