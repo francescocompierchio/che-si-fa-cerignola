@@ -475,6 +475,7 @@
     }
     return out;
   }
+  const guide=document.getElementById("csf-wellness-panel");
   function running(){return Boolean(enabled&&!document.hidden&&playing&&media&&!media.paused);}
   function sessionePlayback(reset=false){
     try{const session=navigator.audioSession;if(session){if(reset)session.type="auto";session.type="playback";}}catch(_){}
@@ -497,7 +498,7 @@
     el.volume=.16;
     el.src=new URL(tracks[index].id+".mp3",root).href;
     el.addEventListener("loadedmetadata",()=>{if(media!==el||!resumePosition)return;const pos=resumePosition;resumePosition=0;if(el.duration>pos+1)try{el.currentTime=pos;}catch(_){}},{once:true});
-    el.addEventListener("playing",()=>{if(media!==el)return;if(!enabled||document.hidden){el.pause();return;}confirmOpening();playing=true;blocked=false;error=false;failed=0;render();});
+    el.addEventListener("playing",()=>{if(media!==el)return;if(!enabled||document.hidden||guide?.open){el.pause();return;}confirmOpening();playing=true;blocked=false;error=false;failed=0;render();});
     for(const ev of ["pause","waiting","stalled"])el.addEventListener(ev,()=>{if(media===el){playing=false;render();}});
     el.addEventListener("ended",()=>{if(media!==el)return;advance();if(enabled&&!document.hidden)play();});
     el.addEventListener("error",()=>{if(media!==el)return;playing=false;pending=false;error=true;if(enabled&&!document.hidden&&++failed<tracks.length){advance();play();}else render();});
@@ -508,7 +509,7 @@
     const el=ensureMedia();el.src=new URL(tracks[index].id+".mp3",root).href;render();
   }
   function play(){
-    if(!enabled||document.hidden||pending||running())return;
+    if(!enabled||document.hidden||guide?.open||pending||running())return;
     const el=ensureMedia();el.preload="auto";sessionePlayback(true);if(el.error)el.load();
     const id=++attempt;pending=true;blocked=false;error=false;render();
     try{Promise.resolve(el.play()).then(()=>{if(id!==attempt)return;pending=false;if(!enabled||document.hidden)el.pause();render();},err=>{if(id!==attempt)return;pending=false;playing=false;blocked=err?.name==="NotAllowedError";error=!blocked;render();});}
@@ -543,7 +544,13 @@
     const all=document.createElement("a");all.href=new URL("CREDITI.md",root).href;all.textContent="Crediti completi";note.append(all);footer.append(note);
     ensureMedia();render();
     button.addEventListener("click",toggle);
-    const gesture=ev=>{if(ev.isTrusted&&enabled&&!ev.target?.closest?.("#csf-music-toggle")&&!running())play();};
+    // La guida mette in pausa il lettore della home senza cambiare la preferenza globale.
+    guide?.addEventListener("wellnessaudiochange",()=>{
+      guide.dataset.musicAllowed=String(enabled);
+      if(guide.open)pause();
+      else if(enabled)play();
+    });
+    const gesture=ev=>{if(ev.isTrusted&&enabled&&!ev.target?.closest?.("#csf-music-toggle,#csf-wellness,#csf-wellness-panel")&&!running())play();};
     for(const name of ["pointerup","touchend","click","keydown"])document.addEventListener(name,gesture,{capture:true,passive:true});
     document.addEventListener("pointerdown",ev=>{if(ev.pointerType==="mouse")gesture(ev);},{capture:true,passive:true});
     function suspend(){if(hiddenAt===null)hiddenAt=Date.now();pause();}
@@ -553,7 +560,7 @@
       // Anche una riapertura rapida dall’icona può riusare la stessa pagina.
       const app=navigator.standalone||matchMedia("(display-mode: standalone)").matches||
         matchMedia("(display-mode: fullscreen)").matches||document.referrer.startsWith("android-app://")||/; wv\)/i.test(navigator.userAgent);
-      if(enabled&&elapsed>0&&(app||elapsed>=3000)){
+      if(enabled&&!guide?.open&&elapsed>0&&(app||elapsed>=3000)){
         setOrder(tracks,opening(tracks,tracks[index].id));const el=ensureMedia();
         ++attempt;pending=false;playing=false;blocked=false;error=false;el.src=new URL(tracks[index].id+".mp3",root).href;
       }
