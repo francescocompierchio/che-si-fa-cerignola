@@ -1509,6 +1509,33 @@ body #csfc.csf-community-docked:has(#csfc-panel:not([hidden])){z-index:280}
 .csf-borghi-fast[aria-pressed="true"]{background:#f5d485;color:#142b52;border-color:#c49b4c}
 .csf-borghi-fast[aria-pressed="true"] :is(small,svg){color:#142b52}
 .csf-borghi-fast:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.csf-wellness{margin:8px 0 10px;min-width:0}
+.csf-wellness>summary{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 14px;cursor:pointer;border:1px solid #d5b66d;border-radius:17px;background:linear-gradient(135deg,#102f36,#1b6056);color:#fff;list-style:none;box-shadow:0 3px 12px #164c4a22}
+.csf-wellness>summary::-webkit-details-marker{display:none}
+.csf-wellness>summary:focus-visible{outline:2px solid #d5b66d;outline-offset:3px}
+.csf-wellness-icon{width:32px;height:32px;flex:none;color:#f5d485}
+.csf-wellness-icon svg{width:100%;height:100%}
+.csf-wellness-copy{flex:1;min-width:0}
+.csf-wellness-copy strong,.csf-wellness-copy small{display:block;line-height:1.28}
+.csf-wellness-copy strong{font-size:1.03rem;font-weight:800}
+.csf-wellness-copy small{font-size:.77rem;color:#f8e4b7}
+.csf-wellness-chevron{font-size:1.45rem;color:#f5d485;line-height:1}
+.csf-wellness[open] .csf-wellness-chevron{transform:rotate(180deg)}
+.csf-wellness-body{margin-top:8px;padding:14px;border:1px solid #b5c8bb;border-radius:18px;background:var(--card,#fff)}
+.csf-wellness-body h2{margin:0 0 8px;font-size:1.25rem}
+.csf-wellness-body p{margin:6px 0;line-height:1.42;overflow-wrap:anywhere}
+.csf-wellness-note{font-size:.78rem;opacity:.85}
+.csf-wellness-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px;margin-top:12px}
+.csf-wellness-card{min-width:0;padding:13px;border:1px solid #aebfb4;border-radius:14px;background:var(--card,#fff);box-shadow:0 1px 5px #164c4a15}
+.csf-wellness-card h3{margin:6px 0 0;font-size:1.05rem;line-height:1.25}
+.csf-wellness-tag{display:inline-block;padding:3px 8px;border-radius:999px;background:#dceee7;color:#195447;font-size:.72rem;font-weight:750}
+.csf-wellness-card[data-kind="termale"] .csf-wellness-tag{background:#f8e4b7;color:#694717}
+.csf-wellness-place,.csf-wellness-address{font-size:.82rem;opacity:.85}
+.csf-wellness-price{font-weight:750;color:inherit;border-left:3px solid #c5a35b;padding-left:9px}
+.csf-wellness-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.csf-wellness-links a{display:inline-flex;align-items:center;gap:4px;padding:8px 10px;min-height:44px;max-width:100%;border:1px solid #8da99e;border-radius:10px;font-size:.77rem;line-height:1.3;text-decoration:none;color:inherit;font-weight:700}
+.csf-wellness-links a:focus-visible{outline:2px solid #c5a35b}
+
 .csf-home-options:has(#csf-new-year-shortcut[hidden]):not(:has(.csf-discovery-options[open])){display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:7px;align-items:stretch}
 .csf-home-options:has(#csf-new-year-shortcut[hidden]):not(:has(.csf-discovery-options[open])) .csf-discovery-options{margin:0;min-width:0}
 .csf-home-options:has(#csf-new-year-shortcut:not([hidden])) .csf-borghi-fast{grid-column:1/-1;order:-1}
@@ -2584,6 +2611,151 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
         <button type="button" class="smart-filter-btn" data-smart-filter="CULTURE" aria-pressed="false"><span class="csf-category-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 9-5 9 5ZM5 11v7m5-7v7m4-7v7m5-7v7M3 21h18"/></svg></span><span>Cultura</span></button>
       </div>
     </div>
+    <details id="csf-wellness" class="csf-wellness">
+      <summary><span class="csf-wellness-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18C5 18 2 14 2 8c5 0 9 3 10 10Zm0 0c7 0 10-4 10-10-5 0-9 3-10 10Zm0-4c-4-4-4-8 0-12 4 4 4 8 0 12ZM4 21h16"/></svg></span><span class="csf-wellness-copy"><strong>Terme e benessere</strong><small>15 indirizzi · SPA e momenti a due</small></span><span class="csf-wellness-chevron" aria-hidden="true">⌄</span></summary>
+      <section class="csf-wellness-body" aria-label="Terme, hotel e SPA nei dintorni">
+        <h2>Il benessere, da condividere</h2>
+        <p>Un momento speciale da vivere in due. Scopri terme naturali e percorsi SPA, dai più vicini a Cerignola.</p>
+        <p class="csf-wellness-note">Distanze indicative in linea d'aria tra i centri dei comuni, non chilometri stradali. Apri Indicazioni per il tragitto effettivo. Prezzi dalle fonti ufficiali consultate il 2 gennaio 2027: conferma tariffe, disponibilità e prenotazione con la struttura.</p>
+        <div class="csf-wellness-grid">
+          <article class="csf-wellness-card" data-distance="0" data-kind="spa">
+            <span class="csf-wellness-tag">SPA e benessere</span>
+            <h3>Grieco Resort SPA</h3>
+            <p class="csf-wellness-place">Cerignola · In città</p>
+            <p class="csf-wellness-price">Prezzo su richiesta</p>
+            <p>Idromassaggi per due, sauna, bagno turco, docce e relax. Percorsi di coppia su prenotazione.</p>
+            <p class="csf-wellness-address">Corso Scuola Agraria 13</p>
+            <div class="csf-wellness-links"><a href="https://www.griecohotel.it/spa/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Grieco%20Resort%20SPA%2C%20Corso%20Scuola%20Agraria%2013%2C%20Cerignola%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="csf-wellness-card" data-distance="14.8" data-kind="spa">
+            <span class="csf-wellness-tag">SPA e benessere</span>
+            <h3>Villa Pesce 1820</h3>
+            <p class="csf-wellness-place">Canosa di Puglia · circa 15 km</p>
+            <p class="csf-wellness-price">Da €45 • 90 min condivisi (unità da confermare); privato giorno €100/persona, notte €70/persona</p>
+            <p>Sauna, bagno turco, doccia emozionale, cascata di ghiaccio e piscina idromassaggio. Aperitivo a parte.</p>
+            <p class="csf-wellness-address">SS93 km 19</p>
+            <div class="csf-wellness-links"><a href="https://villapesce1820.com/la-spa/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://villapesce1820.com/wp-content/uploads/2025/10/spa1.png" target="_blank" rel="noopener noreferrer">Listino / offerta originale <span aria-hidden="true">↗</span></a><a href="https://villapesce1820.com/wp-content/uploads/2025/10/spa2.png" target="_blank" rel="noopener noreferrer">Listino massaggi <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Villa%20Pesce%201820%2C%20SS93%20km%2019%2C%20Canosa%20di%20Puglia%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="csf-wellness-card" data-distance="24.2" data-kind="termale">
+            <span class="csf-wellness-tag">Terme naturali</span>
+            <h3>Terme Margherita – Acqua di Sale</h3>
+            <p class="csf-wellness-place">Margherita di Savoia · circa 24 km</p>
+            <p class="csf-wellness-price">Listino in allestimento • chiedere preventivo</p>
+            <p>Piscina termale, Kneipp, hammam, idromassaggio salino, massaggi. Verificare apertura e disponibilità stagionale.</p>
+            <p class="csf-wellness-address">Via Garibaldi 1</p>
+            <div class="csf-wellness-links"><a href="https://termemargherita.it/spa-acqua-di-sale/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Terme%20Margherita%20%E2%80%93%20Acqua%20di%20Sale%2C%20Via%20Garibaldi%201%2C%20Margherita%20di%20Savoia%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="csf-wellness-card" data-distance="32.9" data-kind="spa">
+            <span class="csf-wellness-tag">SPA e benessere</span>
+            <h3>Anirbas SPA</h3>
+            <p class="csf-wellness-place">Andria · circa 33 km</p>
+            <p class="csf-wellness-price">Prezzo su richiesta</p>
+            <p>Percorso privato: sauna, bagno turco, idromassaggio, docce emozionali e tisane.</p>
+            <p class="csf-wellness-address">Via La Specchia 26</p>
+            <div class="csf-wellness-links"><a href="https://www.anirbasesteticaebenessere.com/spa-per-adulti" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.anirbasesteticaebenessere.com/centro-benessere" target="_blank" rel="noopener noreferrer">Galleria ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Anirbas%20SPA%2C%20Via%20La%20Specchia%2026%2C%20Andria%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="csf-wellness-card" data-distance="33.1" data-kind="spa">
+            <span class="csf-wellness-tag">SPA e benessere</span>
+            <h3>Hotel dei Cavalieri</h3>
+            <p class="csf-wellness-place">Barletta · circa 33 km</p>
+            <p class="csf-wellness-price">€70/persona SPA + pasto; €110/persona notte romantica</p>
+            <p>SPA 60 min, sauna, bagno turco, idromassaggio, docce e tisana. Pacchetti su disponibilità.</p>
+            <p class="csf-wellness-address">Via Foggia 40</p>
+            <div class="csf-wellness-links"><a href="https://www.hoteldeicavalieri.net/pacchetti/pacchetti/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Hotel%20dei%20Cavalieri%2C%20Via%20Foggia%2040%2C%20Barletta%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="csf-wellness-card" data-distance="36.6" data-kind="spa">
+            <span class="csf-wellness-tag">SPA e benessere</span>
+            <h3>Hotel Bella Napoli</h3>
+            <p class="csf-wellness-place">Foggia · circa 37 km</p>
+            <p class="csf-wellness-price">Prezzo su richiesta</p>
+            <p>90 min privati, piscina interna adulti, sauna, bagno turco, doccia sensoriale, drink di benvenuto e day use.</p>
+            <p class="csf-wellness-address">Via Callisto Azzariti 26/28</p>
+            <div class="csf-wellness-links"><a href="https://www.bellanapolihotel.com/spa/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Hotel%20Bella%20Napoli%2C%20Via%20Callisto%20Azzariti%2026%2F28%2C%20Foggia%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="csf-wellness-card" data-distance="36.6" data-kind="spa">
+            <span class="csf-wellness-tag">SPA e benessere</span>
+            <h3>Residenze Romano SPA</h3>
+            <p class="csf-wellness-place">Foggia · circa 37 km</p>
+            <p class="csf-wellness-price">Ingresso €28 lun–gio / €35 ven–dom e festivi; coppia da €109</p>
+            <p>Due ore e prosecco €109/coppia lun–gio mattina; con massaggi 30 min €130 condivisa o €170 privata. Sauna, idromassaggio, bagno turco.</p>
+            <p class="csf-wellness-address">Via Eolo 2</p>
+            <div class="csf-wellness-links"><a href="https://www.residenzeromano.it/centro-benessere-spa/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Residenze%20Romano%20SPA%2C%20Via%20Eolo%202%2C%20Foggia%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="csf-wellness-card" data-distance="36.6" data-kind="spa">
+            <span class="csf-wellness-tag">SPA e benessere</span>
+            <h3>UP Hotel SPA</h3>
+            <p class="csf-wellness-place">Foggia · circa 37 km</p>
+            <p class="csf-wellness-price">€35 condivisa 60 min (unità da confermare); privato €129/coppia</p>
+            <p>Privato 90 min €149/coppia; due idromassaggi, sauna, bagno turco, docce e tisane.</p>
+            <p class="csf-wellness-address">Via Trieste 14</p>
+            <div class="csf-wellness-links"><a href="https://spahotelup.it/up-spa/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=UP%20Hotel%20SPA%2C%20Via%20Trieste%2014%2C%20Foggia%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="csf-wellness-card" data-distance="37.4" data-kind="termale">
+            <span class="csf-wellness-tag">Terme naturali</span>
+            <h3>Hotel Terme di Rapolla</h3>
+            <p class="csf-wellness-place">Rapolla · circa 37 km</p>
+            <p class="csf-wellness-price">Prezzo su richiesta</p>
+            <p>Fanghi, bagni termali, aerosol, inalazioni, massaggi e soggiorni. Stagionalità 2027 da confermare.</p>
+            <p class="csf-wellness-address">Via Melfi 170</p>
+            <div class="csf-wellness-links"><a href="https://www.termedirapolla.it/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Hotel%20Terme%20di%20Rapolla%2C%20Via%20Melfi%20170%2C%20Rapolla%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="csf-wellness-card" data-distance="40.3" data-kind="spa">
+            <span class="csf-wellness-tag">SPA e benessere</span>
+            <h3>Maiorano Boutique Hotel</h3>
+            <p class="csf-wellness-place">Manfredonia · circa 40 km</p>
+            <p class="csf-wellness-price">€35/persona 90 min; AperiSPA €50/persona</p>
+            <p>SPA + massaggio €65/persona, SPA + cena €70/persona, notte benessere €190/coppia. Piscina idromassaggio, sauna e bagno turco.</p>
+            <p class="csf-wellness-address">Viale Eunostides 20</p>
+            <div class="csf-wellness-links"><a href="https://www.hotelmaiorano.it/wellness-spa/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Maiorano%20Boutique%20Hotel%2C%20Viale%20Eunostides%2020%2C%20Manfredonia%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="csf-wellness-card" data-distance="40.3" data-kind="spa">
+            <span class="csf-wellness-tag">SPA e benessere</span>
+            <h3>Regiohotel Manfredi Wellness</h3>
+            <p class="csf-wellness-place">Manfredonia · circa 40 km</p>
+            <p class="csf-wellness-price">Prezzo su richiesta</p>
+            <p>Vasca idroterapica, sauna, bagno turco, sale, ghiaccio, doccia sensoriale, Zerobody e massaggi.</p>
+            <p class="csf-wellness-address">SP58 km 12</p>
+            <div class="csf-wellness-links"><a href="https://regiohotel.it/it/benessere" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Regiohotel%20Manfredi%20Wellness%2C%20SP58%20km%2012%2C%20Manfredonia%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="csf-wellness-card" data-distance="43.1" data-kind="spa">
+            <span class="csf-wellness-tag">SPA e benessere</span>
+            <h3>Ognissanti SPA</h3>
+            <p class="csf-wellness-place">Trani · circa 43 km</p>
+            <p class="csf-wellness-price">Prezzo su richiesta</p>
+            <p>Percorsi riservati giorno/notte, hammam, cromoterapia, massaggi per due e suite.</p>
+            <p class="csf-wellness-address">Via Banchina al Porto 6/8</p>
+            <div class="csf-wellness-links"><a href="https://ognissanti.eu/spa/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Ognissanti%20SPA%2C%20Via%20Banchina%20al%20Porto%206%2F8%2C%20Trani%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="csf-wellness-card" data-distance="51.3" data-kind="spa">
+            <span class="csf-wellness-tag">SPA e benessere</span>
+            <h3>Gran Paradiso Hotel SPA</h3>
+            <p class="csf-wellness-place">San Giovanni Rotondo · circa 51 km</p>
+            <p class="csf-wellness-price">€179/coppia You &amp; Me • 140 min</p>
+            <p>Include massaggio di coppia 50 min, sauna, frigidarium, bagno turco, Kneipp e idromassaggio.</p>
+            <p class="csf-wellness-address">Viale Aldo Moro</p>
+            <div class="csf-wellness-links"><a href="https://www.hotelgranparadiso.it/it/offerte-spa.php" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.hotelgranparadiso.it/it/you-me-relax-e-benessere-di-coppia" target="_blank" rel="noopener noreferrer">Listino / offerta originale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Gran%20Paradiso%20Hotel%20SPA%2C%20Viale%20Aldo%20Moro%2C%20San%20Giovanni%20Rotondo%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="csf-wellness-card" data-distance="54.4" data-kind="spa">
+            <span class="csf-wellness-tag">SPA e benessere</span>
+            <h3>Grand Hotel Vigna Nocelli</h3>
+            <p class="csf-wellness-place">Lucera · circa 54 km</p>
+            <p class="csf-wellness-price">€59/persona SPA + pasto; €99/coppia SPA + day use</p>
+            <p>€199/coppia sabato con notte; €289 romantico con massaggio. SPA 90 min. Struttura tra Foggia e Lucera.</p>
+            <p class="csf-wellness-address">SS17 km 329</p>
+            <div class="csf-wellness-links"><a href="https://www.grandhotelvignanocelli.com/spa/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.grandhotelvignanocelli.com/it/lastminute.php" target="_blank" rel="noopener noreferrer">Listino / offerta originale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=Grand%20Hotel%20Vigna%20Nocelli%2C%20SS17%20km%20329%2C%20Lucera%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="csf-wellness-card" data-distance="55" data-kind="spa">
+            <span class="csf-wellness-tag">SPA e talassoterapia</span>
+            <h3>La Locanda del Carrubo</h3>
+            <p class="csf-wellness-place">Mattinata · circa 55 km</p>
+            <p class="csf-wellness-price">Prezzo su richiesta</p>
+            <p>Talassoterapia, piscina riscaldata con acqua marina, Jacuzzi, sauna, bagno turco e grotta di sale. Apertura stagionale da verificare.</p>
+            <p class="csf-wellness-address">SP53 km 4 – Località Montelci</p>
+            <div class="csf-wellness-links"><a href="https://www.lalocandadelcarrubo.it/it/benessere/" target="_blank" rel="noopener noreferrer">Foto e fonte ufficiale <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cerignola%2C%20Italia&amp;destination=La%20Locanda%20del%20Carrubo%2C%20SP53%20km%204%20%E2%80%93%20Localit%C3%A0%20Montelci%2C%20Mattinata%2C%20Italia&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Indicazioni <span aria-hidden="true">↗</span></a></div>
+          </article>
+        </div>
+      </section>
+    </details>
     <div class="csf-home-options">
     <details id="csf-discovery-options" class="csf-discovery-options"><summary><span class="csf-options-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="17" r="2" fill="currentColor"/></svg></span><span class="csf-options-copy"><strong>Quando e dove</strong><small id="csf-options-status">Tutte le date · Tutte le zone</small></span><span class="csf-options-chevron" aria-hidden="true">⌄</span></summary><div class="csf-options-body">
     <section class="agenda-panel" aria-label="Agenda degli eventi e date future">
