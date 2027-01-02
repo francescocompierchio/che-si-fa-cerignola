@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "829d89e6-c0e9-4d1f-93e5-3b736adb4b2d",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Illuminandia – Le avventure di Pinocchio",
+    "citta": "Monopoli",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Piazza Vittorio Emanuele II",
+    "dataInizio": "2026-12-05",
+    "dataFine": "2027-01-24",
+    "dataTesto": "Ogni sera · 20:00–23:30 (calendario comunale)",
+    "indirizzoMappa": "Piazza Vittorio Emanuele II, Monopoli (BA)",
+    "descrizione": "Il grande parco gratuito di luminarie pugliesi dedicato a Pinocchio: nove scene interattive, installazioni luminose, ruota luminosa in Piazza XX Settembre, tunnel di luci in Via Garibaldi e presepe in Piazza Garibaldi. Il comunicato comunale indica le luci dall’imbrunire fino a mezzanotte; il calendario della scheda indica 20:00–23:30. Verificare eventuali variazioni. Destinazione speciale fuori raggio.",
+    "costo": "Gratis",
+    "fonteUrl": "https://www.comune.monopoli.ba.it/Vivere-il-Comune/Eventi/La-seconda-edizione-di-Illuminandia-Il-parco-di-luminarie-pugliesi-gratuito-piu-grande-d-Europa",
+    "inEvidenza": true
+  },
+  "poster": "b6d605189907766c30bd882ed5b78125ecaa0be3d885856e6f334325bc2482cb"
+}
