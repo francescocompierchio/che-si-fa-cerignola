@@ -4821,10 +4821,19 @@ html[data-csf-theme="dark"] #venues-drawer .btn-soft{background:#573259;color:#f
       const intento=CsfExtras.interpretaRicerca?.(query,comuni)||{modo:"",parole:normalizzaRicerca(query).split(/\s+/).filter(Boolean)};
       if(esplicita)intento.data=esplicita.data;
       const epifania=intento.parole.some(p=>p==="befana"||p==="epifania");
+      // "Vigilia della Befana" è il 5 gennaio, non una parola da cercare
+      // obbligatoriamente nel testo della locandina o della descrizione.
+      const vigiliaEpifania=epifania&&intento.parole.includes("vigilia");
+      if(vigiliaEpifania&&!esplicita){
+        let anno=Number(oggi.slice(0,4));
+        if(Date.parse(oggi)-Date.parse(anno+"-01-05")>180*86400000)anno++;
+        intento.data=anno+"-01-05";
+      }
       const capodanno=intento.parole.includes("capodanno");
       const vigiliaNatale=intento.parole.includes("vigilia")&&!capodanno&&!intento.parole.some(p=>["befana","epifania","silvestro"].includes(p));
       let parole=intento.parole.filter(p=>!/^(?:del|della|delle|dei|degli|dello|e)$/.test(p));
       if(epifania)parole=parole.filter(p=>!["befana","epifania","eventi","evento","dell"].includes(p));
+      if(vigiliaEpifania)parole=parole.filter(p=>p!=="vigilia");
       if(capodanno||vigiliaNatale)parole=parole.filter(p=>capodanno?p!=="capodanno":!["vigilia","natale"].includes(p));
       // Per le ricorrenze e date esplicite riconosci anche il comune senza preposizione.
       if((capodanno||vigiliaNatale||epifania||esplicita)&&!intento.comune){
