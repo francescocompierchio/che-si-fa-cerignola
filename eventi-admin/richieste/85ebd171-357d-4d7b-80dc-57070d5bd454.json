@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "85ebd171-357d-4d7b-80dc-57070d5bd454",
+  "action": "inserisci",
+  "event": {
+    "titolo": "Befana dal Mare – Natale in Gozzo",
+    "citta": "Monopoli",
+    "categoria": "Famiglie & Bambini",
+    "luogo": "Porto Antico",
+    "dataInizio": "2027-01-06",
+    "dataFine": "2027-01-06",
+    "dataTesto": "11:00–13:00",
+    "indirizzoMappa": "Porto Antico, Monopoli (BA)",
+    "descrizione": "La Befana arriva dal mare al Porto Antico. Musica dalle 10:00 alle 13:30, mercatino dell’artigianato dalle 10:00 alle 21:00 in Via Cristoforo Colombo. Locandina ufficiale della rassegna Natale in Gozzo.",
+    "costo": "Ingresso gratuito",
+    "fonteUrl": "https://www.comune.monopoli.ba.it/Vivere-il-Comune/Eventi/Natale-in-Gozzo-2026",
+    "inEvidenza": false
+  },
+  "poster": "e00f0ea5d64b8674601b3e560781b936e3db4b4fb782427bd92c7c8a56e3779f"
+}
